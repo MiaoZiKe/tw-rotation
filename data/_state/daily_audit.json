@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-11-28T06:23:59+08:00",
-  "today": "2026-11-28",
+  "checked_at": "2026-11-29T05:22:00+08:00",
+  "today": "2026-11-29",
   "expected_price_date": "2026-11-27",
   "is_trading_day": false,
   "summary": {
-    "fail": 1,
+    "fail": 0,
     "pending": 0,
-    "ok": 4,
+    "ok": 5,
     "skip": 3,
     "disabled": 0
   },
@@ -121,10 +121,10 @@
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 6d31581，已包含最新資料；Cloudflare 主站 部署到 6d31581，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 5d48f05，已包含最新資料；Cloudflare 主站 部署到 5d48f05，已包含最新資料",
           "evidence": [
-            "6d315817b64e383cae917f4cc2244fb6b4d48083",
-            "6d315817b64e383cae917f4cc2244fb6b4d48083"
+            "5d48f059caf6e14341df8f1fee4bf525ee2c5104",
+            "5d48f059caf6e14341df8f1fee4bf525ee2c5104"
           ],
           "busy": false,
           "hard": false,
@@ -150,9 +150,9 @@
           "ok": true,
           "why": "healing_post 今天有成功執行 4 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46075441950",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46073513649",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46071466657"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46190429757",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46188769740",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46186879904"
           ],
           "busy": false,
           "hard": false
@@ -177,7 +177,7 @@
           "hard": false
         }
       },
-      "deadline": "2026-11-28T21:40:00+08:00",
+      "deadline": "2026-11-29T21:40:00+08:00",
       "remedy": null
     },
     {
@@ -217,11 +217,11 @@
     {
       "id": "meta",
       "name": "Meta 權杖（剩餘天數）",
-      "status": "fail",
+      "status": "ok",
       "gates": {
         "run": {
-          "ok": false,
-          "why": "權杖檔更新於 2026-11-24T11:41:18+00:00",
+          "ok": true,
+          "why": "權杖檔更新於 2026-11-28T09:34:47+00:00",
           "evidence": [
             "meta_token.json"
           ],
@@ -246,12 +246,7 @@
         }
       },
       "deadline": null,
-      "remedy": {
-        "action": "dispatch",
-        "workflow": "meta_token_refresh.yml",
-        "inputs": {}
-      },
-      "remedy_note": "今天已自動補救 3 次，不再自動派（等人工看）"
+      "remedy": null
     },
     {
       "id": "website",
@@ -260,11 +255,11 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "pages.yml 今天有成功執行 45 次",
+          "why": "pages.yml 今天有成功執行 28 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46072720796",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46071211981",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46067080391"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46186416910",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46145321585",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46135528479"
           ],
           "busy": false,
           "hard": false
@@ -279,10 +274,10 @@
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 6d31581，已包含最新資料；Cloudflare 主站 部署到 6d31581，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 5d48f05，已包含最新資料；Cloudflare 主站 部署到 5d48f05，已包含最新資料",
           "evidence": [
-            "6d315817b64e383cae917f4cc2244fb6b4d48083",
-            "6d315817b64e383cae917f4cc2244fb6b4d48083"
+            "5d48f059caf6e14341df8f1fee4bf525ee2c5104",
+            "5d48f059caf6e14341df8f1fee4bf525ee2c5104"
           ],
           "busy": false,
           "hard": false,
@@ -295,22 +290,6 @@
   ],
   "errors": [],
   "remedies": {
-    "website": {
-      "date": "2026-11-27",
-      "count": 1,
-      "attempts": [
-        {
-          "at": "2026-11-27T02:30:48+08:00",
-          "workflow": "pages.yml",
-          "inputs": {},
-          "ok": true,
-          "msg": "https://github.com/MiaoZiKe/tw-rotation/actions/runs/45876587089",
-          "run_id": null,
-          "run_status": null,
-          "run_conclusion": null
-        }
-      ]
-    },
     "meta": {
       "date": "2026-11-28",
       "count": 3,
@@ -344,24 +323,6 @@
           "run_id": 46058683205,
           "run_status": "completed",
           "run_conclusion": "success"
-        }
-      ]
-    },
-    "data": {
-      "date": "2026-11-27",
-      "count": 1,
-      "attempts": [
-        {
-          "at": "2026-11-27T03:50:46+08:00",
-          "workflow": "daily.yml",
-          "inputs": {
-            "phase": "full"
-          },
-          "ok": true,
-          "msg": "https://github.com/MiaoZiKe/tw-rotation/actions/runs/45886699933",
-          "run_id": null,
-          "run_status": null,
-          "run_conclusion": null
         }
       ]
     }
