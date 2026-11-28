@@ -423,5 +423,26 @@
     "link": "https://www.threads.com/@talk_01010909/post/DgPsAjjkQna"
    }
   }
+ },
+ "20261128v_avgwage": {
+  "ig": {
+   "id": "18121865741073886",
+   "link": "https://www.instagram.com/reel/DgSQyhQqofp/",
+   "at": "2026-11-28T20:32:07+08:00",
+   "format": "video",
+   "video_via": "site"
+  },
+  "at": "2026-11-28T20:32:07+08:00",
+  "threads": {
+   "id": "18122101148084486",
+   "link": "https://www.threads.com/@talk_01010909/post/DgSQ6QMR3Dg",
+   "at": "2026-11-28T20:32:07+08:00",
+   "format": "video",
+   "video_via": "site",
+   "reply": {
+    "id": "18103092896081569",
+    "link": "https://www.threads.com/@talk_01010909/post/DgSQ_0olkpP"
+   }
+  }
  }
 }
