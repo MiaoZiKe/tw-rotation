@@ -186,10 +186,35 @@
     ],
     "paymix": [
       "年薪"
+    ],
+    "glass": [
+      "玻璃基板"
+    ],
+    "tester": [
+      "測試機"
+    ],
+    "finaltest": [
+      "最終測試"
+    ],
+    "icdist": [
+      "通路"
+    ],
+    "ccl": [
+      "銅箔基板"
+    ],
+    "cufoil": [
+      "玻纖布"
     ]
   },
-  "legal_pending": [],
-  "legal_pending_note": "列在這裡的代號＝新增文案還沒過法遵：程式照樣回覆，但改送 default（已審過的那份）。法遵審過後把代號拿掉。2nm：2026-11-15 法遵審完「改完可發」，文章 2026-11-15-tech-2nm 已上 main（1419d8ebb），已拿掉。2026-11-25：系列 2 的 wafer1、wafer2、mask1、mask2、resist1、resist2（留言拉晶、磊晶、光罩、光罩盒、光阻、顯影）回覆文字新增，先放這裡，待法遵審過再拿掉；審過前一律改送預設文字。 2026-11-27：系列 2 的 gas、pad、utility、probe1 與系列 3 的 dicing（留言氣體、研磨墊、水氣電、探針卡、切割）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。2026-11-27 法遵審完這 5 支（貼文文案＋IG 私訊＋Threads 回覆）：無投資建議、無個股推薦或目標價，公司描述中立且標出處；dicing 把「切割研磨機主要是日本迪思科」改成「國際有日本迪思科」（市占查不到一致數字，「主要是」無出處）並補「（媒體報導）」，其餘原樣通過，已拿掉。 2026-11-27 晚：Andy 22:52「上面有的影片都 OK」，系列 2 的 twequip、target、precursor、chem、parts、cleanroom、probe2 與系列 3 的 wirebond、pkgmat、flipchip、fanout、pkgequip、abf（留言設備廠、靶材、前驅物、化學品、耗材、無塵室、探針卡廠、打線、錫球、覆晶、扇出、封裝設備、ABF）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。 2026-11-27 法遵審完這 13 支（貼文文案＋IG 私訊＋Threads 回覆＋網站文章公司段）：無投資建議、無個股推薦或目標價，公司描述中立且標出處、市占一律不寫；twequip「前段清洗機多是外商」有 TechNews 出處保留；wirebond、flipchip 文案公司句補「（公司官網）」，其餘原樣通過，已拿掉。 2026-11-27 法遵審完系列 2 剩下 11 支 wafer1～kla（貼文文案＋IG 私訊＋Threads 回覆＋網站文章公司段）：無投資建議、無個股推薦或目標價，公司描述中立且標出處；wafer2「台灣最大」、mask1 空白光罩來源、mask2 專業光罩廠、resist1「以日本廠為主」補出處標籤；amat 把「答案是應用材料」改「其中一家大廠是」（沉積另有其他設備商）；tel「約九成」是公司引述 Gartner 並列第三方 86.6%、影片也念這個數字，標出處保留；其餘原樣通過，已拿掉。 2026-11-28：Andy 04:00 前後「這都OK」，系列 3 的 abfsub、bt（留言載板、BT）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。 2026-11-28 法遵審完 abfsub、bt（貼文文案＋IG 私訊＋Threads 回覆＋網站文章），已拿掉。 2026-11-29：中游補充篇 mature、memfab、compound、reclaim、carrier、fa（留言成熟製程、記憶體廠、化合物、再生晶圓、晶圓盒、故障分析）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。 2026-11-29 法遵審完中游補充篇 mature、memfab、compound、reclaim、carrier、fa（貼文文案＋IG 私訊＋Threads 回覆＋網站文章含相關公司欄）：無投資建議、無個股推薦或目標價，公司描述中立且標出處、市占不寫；mature「聯電 TrendForce 2026 第二季營收排名第四」具名具期別、多家媒體轉述一致，保留；memfab「大廠」兩處改「廠商」「設有工廠」；其餘原樣通過，已拿掉。 2026-11-29：中午待遇輪播 paymix（留言年薪）回覆文字新增（沒有網站文章，私訊直接附主計總處數字與原始新聞稿連結），待法遵審過再拿掉。 2026-11-29 法遵審完 paymix（貼文文案＋圖上文字＋IG 私訊＋Threads 回覆＋封面授權）：結論改完可發；標題改「快一半」、年節績效獎金原因改標「製造業」並標經濟日報轉述、公司法 235-1 只講員工酬勞、CC BY-SA 補原檔連結與裁切後同授權、Threads 回覆改「原始新聞稿在這」，已套用，已拿掉。",
+  "legal_pending": [
+    "glass",
+    "tester",
+    "finaltest",
+    "icdist",
+    "ccl",
+    "cufoil"
+  ],
+  "legal_pending_note": "列在這裡的代號＝新增文案還沒過法遵：程式照樣回覆，但改送 default（已審過的那份）。法遵審過後把代號拿掉。2nm：2026-11-15 法遵審完「改完可發」，文章 2026-11-15-tech-2nm 已上 main（1419d8ebb），已拿掉。2026-11-25：系列 2 的 wafer1、wafer2、mask1、mask2、resist1、resist2（留言拉晶、磊晶、光罩、光罩盒、光阻、顯影）回覆文字新增，先放這裡，待法遵審過再拿掉；審過前一律改送預設文字。 2026-11-27：系列 2 的 gas、pad、utility、probe1 與系列 3 的 dicing（留言氣體、研磨墊、水氣電、探針卡、切割）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。2026-11-27 法遵審完這 5 支（貼文文案＋IG 私訊＋Threads 回覆）：無投資建議、無個股推薦或目標價，公司描述中立且標出處；dicing 把「切割研磨機主要是日本迪思科」改成「國際有日本迪思科」（市占查不到一致數字，「主要是」無出處）並補「（媒體報導）」，其餘原樣通過，已拿掉。 2026-11-27 晚：Andy 22:52「上面有的影片都 OK」，系列 2 的 twequip、target、precursor、chem、parts、cleanroom、probe2 與系列 3 的 wirebond、pkgmat、flipchip、fanout、pkgequip、abf（留言設備廠、靶材、前驅物、化學品、耗材、無塵室、探針卡廠、打線、錫球、覆晶、扇出、封裝設備、ABF）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。 2026-11-27 法遵審完這 13 支（貼文文案＋IG 私訊＋Threads 回覆＋網站文章公司段）：無投資建議、無個股推薦或目標價，公司描述中立且標出處、市占一律不寫；twequip「前段清洗機多是外商」有 TechNews 出處保留；wirebond、flipchip 文案公司句補「（公司官網）」，其餘原樣通過，已拿掉。 2026-11-27 法遵審完系列 2 剩下 11 支 wafer1～kla（貼文文案＋IG 私訊＋Threads 回覆＋網站文章公司段）：無投資建議、無個股推薦或目標價，公司描述中立且標出處；wafer2「台灣最大」、mask1 空白光罩來源、mask2 專業光罩廠、resist1「以日本廠為主」補出處標籤；amat 把「答案是應用材料」改「其中一家大廠是」（沉積另有其他設備商）；tel「約九成」是公司引述 Gartner 並列第三方 86.6%、影片也念這個數字，標出處保留；其餘原樣通過，已拿掉。 2026-11-28：Andy 04:00 前後「這都OK」，系列 3 的 abfsub、bt（留言載板、BT）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。 2026-11-28 法遵審完 abfsub、bt（貼文文案＋IG 私訊＋Threads 回覆＋網站文章），已拿掉。 2026-11-29：中游補充篇 mature、memfab、compound、reclaim、carrier、fa（留言成熟製程、記憶體廠、化合物、再生晶圓、晶圓盒、故障分析）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。 2026-11-29 法遵審完中游補充篇 mature、memfab、compound、reclaim、carrier、fa（貼文文案＋IG 私訊＋Threads 回覆＋網站文章含相關公司欄）：無投資建議、無個股推薦或目標價，公司描述中立且標出處、市占不寫；mature「聯電 TrendForce 2026 第二季營收排名第四」具名具期別、多家媒體轉述一致，保留；memfab「大廠」兩處改「廠商」「設有工廠」；其餘原樣通過，已拿掉。 2026-11-29：中午待遇輪播 paymix（留言年薪）回覆文字新增（沒有網站文章，私訊直接附主計總處數字與原始新聞稿連結），待法遵審過再拿掉。 2026-11-29 法遵審完 paymix（貼文文案＋圖上文字＋IG 私訊＋Threads 回覆＋封面授權）：結論改完可發；標題改「快一半」、年節績效獎金原因改標「製造業」並標經濟日報轉述、公司法 235-1 只講員工酬勞、CC BY-SA 補原檔連結與裁切後同授權、Threads 回覆改「原始新聞稿在這」，已套用，已拿掉。 2026-11-29：系列 3 後段 glass、tester、finaltest、icdist、ccl、cufoil（留言玻璃基板、測試機、最終測試、通路、銅箔基板、玻纖布）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。",
   "ig_dm": {
     "enabled": true,
     "mode": "poll",
@@ -266,7 +291,13 @@
       "reclaim": "謝謝留言！「再生晶圓：不做晶片的晶圓，拿來幹嘛」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-28-tech-reclaim",
       "carrier": "謝謝留言！「光罩盒與晶圓載具：晶圓盒長怎樣」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-29-tech-carrier",
       "fa": "謝謝留言！「材料分析與故障分析：晶片壞在哪，誰來找」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-30-tech-fa",
-      "paymix": "謝謝留言！「電子零組件業的月薪與年薪」整理給你：主計總處 2025 年全年平均（全體受僱員工），電子零組件製造業每月經常性薪資 57,096 元、全年總薪資 1,332,924 元，全年總薪資等於 23.3 個月的月薪；金融及保險業是 18.6 個月，全體受僱員工 15.9 個月（依主計總處數字計算）。原始新聞稿：https://www.stat.gov.tw/News_Content.aspx?n=2724&s=235863"
+      "paymix": "謝謝留言！「電子零組件業的月薪與年薪」整理給你：主計總處 2025 年全年平均（全體受僱員工），電子零組件製造業每月經常性薪資 57,096 元、全年總薪資 1,332,924 元，全年總薪資等於 23.3 個月的月薪；金融及保險業是 18.6 個月，全體受僱員工 15.9 個月（依主計總處數字計算）。原始新聞稿：https://www.stat.gov.tw/News_Content.aspx?n=2724&s=235863",
+      "glass": "謝謝留言！「玻璃基板：載板的芯換成一片玻璃，好在哪」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-09-tech-glass",
+      "tester": "謝謝留言！「測試的三種機器：晶片封好，誰來測」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-10-tech-tester",
+      "finaltest": "謝謝留言！「最終測試：晶片出貨前的最後一關」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-11-tech-finaltest",
+      "icdist": "謝謝留言！「IC 通路：晶片怎麼送到工廠」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-12-tech-icdist",
+      "ccl": "謝謝留言！「銅箔基板：主機板是什麼做的」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-13-tech-ccl",
+      "cufoil": "謝謝留言！「銅箔與玻纖布：電路板的原料要多平」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-14-tech-cufoil"
     },
     "unlock_note": "2026-11-16：私訊（確認追蹤後才發）的網站連結，程式會自動在網址後接 ?tc=頻道憑證（來自 GitHub Secret TC_UNLOCK_CODE，scripts/tc_dm_keys.with_unlock）。註冊會員用這個連結開啟就解鎖「科技透明圈」全部文章；沒設 Secret 就原樣送（只能看單篇）。公開回覆（threads_reply／public_fallback）不帶憑證。contents 裡連結照舊寫 https://liguligu-puipui.com/#article/…，不用手動加。",
     "per_user_per_day": 1,
@@ -464,6 +495,24 @@
       ],
       "paymix": [
         "「電子零組件業的月薪與年薪」的主計總處原始新聞稿在這：https://www.stat.gov.tw/News_Content.aspx?n=2724&s=235863"
+      ],
+      "glass": [
+        "已經將「玻璃基板：載板的芯換成一片玻璃，好在哪」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-09-tech-glass"
+      ],
+      "tester": [
+        "已經將「測試的三種機器：晶片封好，誰來測」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-10-tech-tester"
+      ],
+      "finaltest": [
+        "已經將「最終測試：晶片出貨前的最後一關」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-11-tech-finaltest"
+      ],
+      "icdist": [
+        "已經將「IC 通路：晶片怎麼送到工廠」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-12-tech-icdist"
+      ],
+      "ccl": [
+        "已經將「銅箔基板：主機板是什麼做的」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-13-tech-ccl"
+      ],
+      "cufoil": [
+        "已經將「銅箔與玻纖布：電路板的原料要多平」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-14-tech-cufoil"
       ]
     }
   }
