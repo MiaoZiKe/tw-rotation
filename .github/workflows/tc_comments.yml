@@ -61,8 +61,10 @@ jobs:
         id: igdm
         continue-on-error: true
         env:
-          TC_IG_TOKEN: ${{ secrets.TECH_IG_ACCESS_TOKEN_AUTO || secrets.TECH_IG_ACCESS_TOKEN }}
-          TC_IG_TOKEN_ALT: ${{ secrets.TECH_IG_ACCESS_TOKEN }}   # 診斷用：跟自動續期那把比對讀留言
+          # 2026-11-29 修：自動續期那把（_AUTO）讀 /comments 一律回 0 則（平台計數 107 則也讀到 0），
+          # 原本那把讀得到。留言回覆改用原本那把優先，_AUTO 只當備援。
+          TC_IG_TOKEN: ${{ secrets.TECH_IG_ACCESS_TOKEN || secrets.TECH_IG_ACCESS_TOKEN_AUTO }}
+          TC_IG_TOKEN_ALT: ${{ secrets.TECH_IG_ACCESS_TOKEN_AUTO }}   # 平台有留言但主權杖讀到 0 時的比對
           TC_IG_USER_ID: ${{ secrets.TECH_IG_USER_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           TC_UNLOCK_CODE: ${{ secrets.TC_UNLOCK_CODE }}   # 私訊連結帶頻道憑證（site/articles/unlock.json 只放它的 sha256）
