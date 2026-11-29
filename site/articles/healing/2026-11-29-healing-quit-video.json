@@ -56,7 +56,21 @@
   },
   {
    "t": "p",
-   "text": "排程於台北時間 2026-11-29 20:27 發布到 Instagram 與 Threads；發出後補上公開網址。"
+   "text": "已於台北時間 2026-11-29 20:31 發布到 Instagram 與 Threads。"
+  },
+  {
+   "t": "links",
+   "title": "公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/DgU1e-psyoA/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@talk_01010909/post/DgU1mGSlb-h"
+    }
+   ]
   }
  ],
  "sources": [
@@ -75,8 +89,8 @@
  "confidence": "官方或一手發布者數字經兩個獨立來源一致；原表未能開啟，發布前人工複核",
  "status": "published",
  "social": {
-  "ig": null,
-  "threads": null,
+  "ig": "https://www.instagram.com/reel/DgU1e-psyoA/",
+  "threads": "https://www.threads.com/@talk_01010909/post/DgU1mGSlb-h",
   "queue": "20261129v_quit",
   "format": "video",
   "video": "https://liguligu-puipui.com/media/healing/20261129v_quit/video.mp4"
