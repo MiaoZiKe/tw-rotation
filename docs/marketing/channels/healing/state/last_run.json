@@ -1,24 +1,20 @@
 {
- "at": "2026-11-28T20:32:07+08:00",
+ "at": "2026-11-29T12:29:26+08:00",
  "mode": "live",
- "item": "20261128v_avgwage",
+ "item": "20261129_quit",
  "posted": {
   "ig": {
-   "id": "18121865741073886",
-   "link": "https://www.instagram.com/reel/DgSQyhQqofp/",
-   "at": "2026-11-28T20:32:07+08:00",
-   "format": "video",
-   "video_via": "site"
+   "id": "18135695674755397",
+   "link": "https://www.instagram.com/p/DgT-ZJRGsXW/",
+   "at": "2026-11-29T12:29:26+08:00"
   },
   "threads": {
-   "id": "18122101148084486",
-   "link": "https://www.threads.com/@talk_01010909/post/DgSQ6QMR3Dg",
-   "at": "2026-11-28T20:32:07+08:00",
-   "format": "video",
-   "video_via": "site",
+   "id": "17880296820651128",
+   "link": "https://www.threads.com/@talk_01010909/post/DgT-efTjdsG",
+   "at": "2026-11-29T12:29:26+08:00",
    "reply": {
-    "id": "18103092896081569",
-    "link": "https://www.threads.com/@talk_01010909/post/DgSQ_0olkpP"
+    "id": "18085654094369315",
+    "link": "https://www.threads.com/@talk_01010909/post/DgT-fx2DQer"
    }
   }
  },
@@ -26,5 +22,5 @@
  "notes": [
   "20261116v_worktime：還沒到 2026-12-02T20:27:00+08:00"
  ],
- "summary": "20261128v_avgwage：已發 ig https://www.instagram.com/reel/DgSQyhQqofp/；threads https://www.threads.com/@talk_01010909/post/DgSQ6QMR3Dg"
+ "summary": "20261129_quit：已發 ig https://www.instagram.com/p/DgT-ZJRGsXW/；threads https://www.threads.com/@talk_01010909/post/DgT-efTjdsG"
 }

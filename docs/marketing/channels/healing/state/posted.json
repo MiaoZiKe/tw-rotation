@@ -444,5 +444,22 @@
     "link": "https://www.threads.com/@talk_01010909/post/DgSQ_0olkpP"
    }
   }
+ },
+ "20261129_quit": {
+  "ig": {
+   "id": "18135695674755397",
+   "link": "https://www.instagram.com/p/DgT-ZJRGsXW/",
+   "at": "2026-11-29T12:29:26+08:00"
+  },
+  "at": "2026-11-29T12:29:26+08:00",
+  "threads": {
+   "id": "17880296820651128",
+   "link": "https://www.threads.com/@talk_01010909/post/DgT-efTjdsG",
+   "at": "2026-11-29T12:29:26+08:00",
+   "reply": {
+    "id": "18085654094369315",
+    "link": "https://www.threads.com/@talk_01010909/post/DgT-fx2DQer"
+   }
+  }
  }
 }
