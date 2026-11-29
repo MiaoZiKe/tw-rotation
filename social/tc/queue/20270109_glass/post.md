@@ -13,7 +13,7 @@ hook_type: 問句（接上一支）
 # 頻道②「科技透明圈」：影片「玻璃基板：載板的芯換成一片玻璃，好在哪」
 
 - status 寫 approved：Andy 2026-11-29 看過系列 3 後段成片後說「都 OK」。成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-glass.v2.mp4（commit 7627168，67.4 秒、1080×1920、30fps、md5 c984295c5f51e14e6c44265a15be3f96）。審片紀錄見 ai-mp4 videos/tech-glass/README.md。換版時只換 tech-glass.mp4 與 cover.jpg（網站 site/media/tech/20270109v_glass/ 同步換，網站用的是同一支重新壓縮的小檔）。
-- 法遵：待審（2026-11-29 送獨立法遵聊天室：貼文文案、IG 私訊、Threads 回覆、網站文章）；dm_config 先列 legal_pending。
+- 法遵：2026-11-29 法遵審過，可發（無投資建議、無個股推薦或目標價、無股票代號；公司標出處、市占不寫；原樣通過）。
 - 排程：2027-01-09（六）18:00（`TZ=Asia/Taipei date -d 2027-01-09 +%a` 算出），照 industry_map_order.md 發文順序；時間照 lessons 第 95 條固定 18:00。
 - 影片：封面取第 40 幀，看過無重疊（成片已過審，片頭若有「查證截至」框屬 #101 之前已完成、Andy 說 OK 的片，不重渲）。
 - 內容用 ai-mp4 videos/tech-glass/ 的 script.json（旁白為主文骨架）、research.md（狀態標籤與出處）；數字只用 research 有出處的。
