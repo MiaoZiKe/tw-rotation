@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-11-29T18:00+08:00
 weekday: 日
 platforms: ig, threads
@@ -9,6 +9,22 @@ video: tech-metrology.mp4
 images: cover.jpg
 title: 科技透明圈影片：量測與檢測，每做完一步都要量一次（tech-metrology v2）
 hook_type: 問句（承上一支）
+urls_ig: https://www.instagram.com/reel/DgUk0OLu3-7/
+ids_ig: 18203540788386266
+verified_ig: VIDEO
+urls_threads: https://www.threads.com/@tech_01010909/post/DgUk5QQBvLY
+ids_threads: 18073986863780550
+ids_threads_reply: 18646504132056535
+verified_threads: VIDEO
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/DgUlAR-G7yr
+ids_fb: 4787859398151022
+urls_fb: https://www.facebook.com/reel/4787859398151022/
+fb_posted_at: 2026-11-29T18:05+08:00
+fb_error: 
+done: ig, threads
+urls: https://www.instagram.com/reel/DgUk0OLu3-7/ https://www.threads.com/@tech_01010909/post/DgUk5QQBvLY https://www.threads.com/@tech_01010909/post/DgUlAR-G7yr
+posted_at: 2026-11-29T18:05+08:00
+error: 
 ---
 # 頻道②「科技透明圈」：影片「量測與檢測：每做完一步，都要量一次」
 
