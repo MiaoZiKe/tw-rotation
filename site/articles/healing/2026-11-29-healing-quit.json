@@ -66,7 +66,21 @@
   },
   {
    "t": "p",
-   "text": "排程於台北時間 2026-11-29 12:27 發布到 Instagram 與 Threads；發出後補上公開網址。"
+   "text": "已於台北時間 2026-11-29 12:29 發布到 Instagram 與 Threads。"
+  },
+  {
+   "t": "links",
+   "title": "公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/p/DgT-ZJRGsXW/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@talk_01010909/post/DgT-efTjdsG"
+    }
+   ]
   }
  ],
  "sources": [
@@ -85,8 +99,8 @@
  "confidence": "官方或一手發布者數字經兩個獨立來源一致；原表未能開啟，發布前人工複核",
  "status": "published",
  "social": {
-  "ig": null,
-  "threads": null,
+  "ig": "https://www.instagram.com/p/DgT-ZJRGsXW/",
+  "threads": "https://www.threads.com/@talk_01010909/post/DgT-efTjdsG",
   "queue": "20261129_quit"
  }
 }
