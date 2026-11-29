@@ -62,6 +62,7 @@ jobs:
         continue-on-error: true
         env:
           TC_IG_TOKEN: ${{ secrets.TECH_IG_ACCESS_TOKEN_AUTO || secrets.TECH_IG_ACCESS_TOKEN }}
+          TC_IG_TOKEN_ALT: ${{ secrets.TECH_IG_ACCESS_TOKEN }}   # 診斷用：跟自動續期那把比對讀留言
           TC_IG_USER_ID: ${{ secrets.TECH_IG_USER_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           TC_UNLOCK_CODE: ${{ secrets.TC_UNLOCK_CODE }}   # 私訊連結帶頻道憑證（site/articles/unlock.json 只放它的 sha256）

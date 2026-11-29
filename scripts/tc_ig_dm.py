@@ -202,6 +202,24 @@ def run(env: dict, now: datetime, dry_run: bool, config_path: Path = CONFIG, sta
             T.log(f"✗ 讀不到留言（多半是沒有 instagram_business_manage_comments）：{e}")
             rc = 1
             continue
+        if not rows and (m.get("comments_count") or 0) > 0:
+            # 診斷（2026-11-29）：平台有留言但 /comments 讀到 0 → 試欄位展開與備用權杖，只記錄筆數
+            try:
+                ex = T.api("ig", "GET", f"/{m['id']}", tok, {"fields": "comments.limit(50){id,timestamp}"})
+                T.log(f"診斷：{post} 欄位展開讀到 {len((ex.get('comments') or {}).get('data') or [])} 則")
+            except T.PostError as e:
+                T.log(f"診斷：{post} 欄位展開失敗：{e}")
+            alt = os.environ.get("TC_IG_TOKEN_ALT") or ""
+            if alt and alt != tok:
+                try:
+                    ra = T.api("ig", "GET", f"/{m['id']}/comments", alt, {"fields": "id,timestamp", "limit": "50"}).get("data") or []
+                    T.log(f"診斷：{post} 備用權杖讀到 {len(ra)} 則")
+                except T.PostError as e:
+                    T.log(f"診斷：{post} 備用權杖失敗：{e}")
+            elif not alt:
+                T.log("診斷：沒有備用權杖可比對")
+            else:
+                T.log("診斷：備用權杖與主權杖相同")
         n_nofrom = sum(1 for c in rows if not str((c.get("from") or {}).get("id") or ""))
         n_kw = sum(1 for c in rows if has_kw(c.get("text", ""), kws))
         T.log(f"診斷：貼文 {post}（{m.get('timestamp','')[:10]}）平台計數 {m.get('comments_count')}、API 讀到 {len(rows)} 則、含關鍵字 {n_kw} 則、缺留言者 id {n_nofrom} 則；關鍵字 {kws}")
