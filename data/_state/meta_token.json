@@ -1,22 +1,26 @@
 {
-  "updated_at": "2026-11-29T09:31:40+00:00",
-  "mode": "check",
+  "updated_at": "2026-11-29T10:41:36+00:00",
+  "mode": "refresh",
   "platforms": {
     "threads": {
       "source": "auto",
       "ok": true,
-      "last_ok_at": "2026-11-15T09:33:03+00:00",
-      "expires_at": "2027-01-14T09:33:03+00:00",
-      "status": "check-ok",
-      "days_left": 46.0
+      "last_ok_at": "2026-11-29T10:41:36+00:00",
+      "expires_at": "2027-01-28T10:41:36+00:00",
+      "status": "refreshed",
+      "saved": "written",
+      "source_after": "auto",
+      "days_left": 60.0
     },
     "ig": {
       "source": "auto",
       "ok": true,
-      "last_ok_at": "2026-11-15T09:33:03+00:00",
-      "expires_at": "2027-01-14T09:33:03+00:00",
-      "status": "check-ok",
-      "days_left": 46.0
+      "last_ok_at": "2026-11-29T10:41:36+00:00",
+      "expires_at": "2027-01-28T10:41:36+00:00",
+      "status": "refreshed",
+      "saved": "written",
+      "source_after": "auto",
+      "days_left": 60.0
     },
     "tc_threads": {
       "source": "original",
@@ -37,15 +41,17 @@
     "healing_threads": {
       "source": "auto",
       "ok": true,
-      "last_ok_at": "2026-11-15T09:33:03+00:00",
-      "expires_at": "2027-01-14T09:33:03+00:00",
-      "status": "check-ok",
-      "days_left": 46.0
+      "last_ok_at": "2026-11-29T10:41:36+00:00",
+      "expires_at": "2027-01-27T12:33:15+00:00",
+      "status": "refreshed",
+      "saved": "written",
+      "source_after": "auto",
+      "days_left": 59.1
     },
     "healing_ig": {
       "source": "original",
       "ok": true,
-      "last_ok_at": "2026-11-29T09:31:40+00:00",
+      "last_ok_at": "2026-11-29T10:41:36+00:00",
       "expires_at": null,
       "fb": true,
       "via": "assigned_instagram_accounts（@talk_01010909）",
@@ -57,31 +63,37 @@
     "tech_threads": {
       "source": "auto",
       "ok": true,
-      "last_ok_at": "2026-11-15T09:33:03+00:00",
-      "expires_at": "2027-01-14T09:33:03+00:00",
-      "status": "check-ok",
-      "days_left": 46.0
+      "last_ok_at": "2026-11-29T10:41:36+00:00",
+      "expires_at": "2027-01-28T10:41:36+00:00",
+      "status": "refreshed",
+      "saved": "written",
+      "source_after": "auto",
+      "days_left": 60.0
     },
     "tech_ig": {
       "source": "auto",
       "ok": true,
-      "last_ok_at": "2026-11-24T11:41:18+00:00",
-      "expires_at": null,
-      "status": "check-ok",
-      "days_left": null
+      "last_ok_at": "2026-11-29T10:41:36+00:00",
+      "expires_at": "2027-01-28T10:41:36+00:00",
+      "status": "refreshed",
+      "saved": "written",
+      "source_after": "auto",
+      "days_left": 60.0
     },
     "caffaine_threads": {
       "source": "auto",
       "ok": true,
-      "last_ok_at": "2026-11-15T09:33:03+00:00",
-      "expires_at": "2027-01-14T09:33:03+00:00",
-      "status": "check-ok",
-      "days_left": 46.0
+      "last_ok_at": "2026-11-29T10:41:36+00:00",
+      "expires_at": "2027-01-28T10:41:36+00:00",
+      "status": "refreshed",
+      "saved": "written",
+      "source_after": "auto",
+      "days_left": 60.0
     },
     "caffaine_ig": {
       "source": "original",
       "ok": true,
-      "last_ok_at": "2026-11-29T09:31:40+00:00",
+      "last_ok_at": "2026-11-29T10:41:36+00:00",
       "expires_at": null,
       "fb": true,
       "via": "assigned_instagram_accounts（@caffaine.ai）",
