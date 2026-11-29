@@ -94,6 +94,20 @@
    ]
   },
   {
+   "t": "mp4",
+   "src": "media/tech/20261225v_mature/video.mp4",
+   "poster": "media/tech/20261225v_mature/cover.jpg",
+   "title": "成熟製程代工：每顆晶片都要 3 奈米嗎",
+   "note": "影片 1080×1920；影片為示意動畫，非特定機型、非實際比例。"
+  },
+  {
+   "t": "cover",
+   "src": "media/tech/20261225v_mature/cover.jpg",
+   "alt": "成熟製程代工：每顆晶片都要 3 奈米嗎：影片封面",
+   "title": "成熟製程代工：每顆晶片都要 3 奈米嗎",
+   "note": "影片封面原圖（1080×1920），可直接下載。"
+  },
+  {
    "t": "h",
    "text": "可以怎麼做"
   },
