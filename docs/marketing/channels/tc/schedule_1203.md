@@ -29,6 +29,15 @@ Andy 11-23 原話：「有片接著做，並且原本提到以下改成通用，
 | 12/22（二） | 20:00 | 廠務-2：水、氣、電 | 廠務 | https://liguligu-puipui.com/#article/2026-12-22-tech-facility |
 | 12/23（三） | 18:00 | 探針卡-1：幾萬根針一次戳一整片 | 探針卡 | https://liguligu-puipui.com/#article/2026-12-23-tech-probe1 |
 | 12/24（四） | 20:00 | 探針卡-2：誰在做（系列收尾，預告系列 3） | 探針 | https://liguligu-puipui.com/#article/2026-12-24-tech-probe2 |
+| 12/25（五） | 18:00 | 中游補充 M1：成熟製程代工 | 成熟製程 | https://liguligu-puipui.com/#article/2026-12-25-tech-mature |
+| 12/26（六） | 18:00 | 中游補充 M2：記憶體製造 | 記憶體廠 | https://liguligu-puipui.com/#article/2026-12-26-tech-memfab |
+| 12/27（日） | 18:00 | 中游補充 M3：化合物半導體（碳化矽、氮化鎵） | 化合物 | https://liguligu-puipui.com/#article/2026-12-27-tech-compound |
+| 12/28（一） | 18:00 | 中游補充 M4：再生晶圓 | 再生晶圓 | https://liguligu-puipui.com/#article/2026-12-28-tech-reclaim |
+| 12/29（二） | 18:00 | 中游補充 M5：光罩盒與晶圓載具 | 晶圓盒 | https://liguligu-puipui.com/#article/2026-12-29-tech-carrier |
+| 12/30（三） | 18:00 | 中游補充 M6：材料分析與故障分析 | 故障分析 | https://liguligu-puipui.com/#article/2026-12-30-tech-fa |
+| 12/31（四） | 18:00 | 系列 3-1：晶圓切割與薄化 | 切割 | https://liguligu-puipui.com/#article/2026-12-31-tech-dicing |
+
+（2026-11-29 補 12/25～12/31：中游補充篇 M1～M6 與 3-1；關鍵字以 social/tc/dm_config.json post_keywords 為準，探針卡-2 實際關鍵字是「探針卡廠」。）
 
 ## Meta 規則（每支片發出後新增一條）
 
