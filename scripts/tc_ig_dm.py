@@ -202,6 +202,9 @@ def run(env: dict, now: datetime, dry_run: bool, config_path: Path = CONFIG, sta
             T.log(f"✗ 讀不到留言（多半是沒有 instagram_business_manage_comments）：{e}")
             rc = 1
             continue
+        n_nofrom = sum(1 for c in rows if not str((c.get("from") or {}).get("id") or ""))
+        n_kw = sum(1 for c in rows if has_kw(c.get("text", ""), kws))
+        T.log(f"診斷：貼文 {post}（{m.get('timestamp','')[:10]}）留言 {len(rows)} 則、含關鍵字 {n_kw} 則、缺留言者 id {n_nofrom} 則；關鍵字 {kws}")
         for c in rows:
             who = str((c.get("from") or {}).get("id") or "")
             if not c.get("id") or not who or who == uid or not has_kw(c.get("text", ""), kws):
