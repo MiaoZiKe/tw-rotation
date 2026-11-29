@@ -1,12 +1,14 @@
 ---
 channel: tc
 status: draft
-scheduled_at: 2026-12-02T11:30+08:00
-weekday: 三
+scheduled_at: 2099-12-31T11:30+08:00
+weekday: 四
 platforms: ig, threads
 title: 科技透明圈輪播：一顆晶片從砂子到你手上，要過 6 關（中午輪播第 1 篇）
 hook_type: 冷知識（#1）＋全貌清單
 ---
+> 2026-11-29 改為備用（知識類，不排）：Andy 11-29 把中午輪播改成待遇方向，本篇移出 social/tc/queue/，scheduled_at 改 2099-12-31 只為防誤發；要用時重新排日期並重算 weekday。
+
 # 頻道②「科技透明圈」：中午輪播「一顆晶片從砂子到你手上，要過 6 關」
 
 - 依據：Andy 11-29「規劃繼續發輪播貼文 在中午」；規劃全文 docs/marketing/channels/tc/carousel_noon_plan.md（主題 #1，證據：waferflow 全期觀看 38,004、收藏 620 第一）。
