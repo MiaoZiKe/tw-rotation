@@ -13,13 +13,13 @@ hook_type: 問句（接上一支）
 # 頻道②「科技透明圈」：影片「材料分析與故障分析：晶片壞在哪，誰來找」（中游補充篇 M6）
 
 - status 寫 draft：v2 是重做版（修掉 v1 的 4 幀撕裂、撕裂 0），已傳 Andy、**待 Andy 看 v2**，他說 OK 才改 approved。成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-fa.v2.mp4（64.2 秒、1080×1920、30fps、md5 735efddf12c7ef68357b22236eb2fe19）。審片紀錄見 ai-mp4 videos/tech-fa/README.md。換版時只換 tech-fa.mp4 與 cover.jpg（網站 site/media/tech/20261230v_fa/ 同步換，網站用的是同一支重新壓縮的小檔）。
-- 法遵：**還沒審**。貼文文案、IG 私訊、Threads 回覆、網站文章待 legal-compliance 審；dm_config 已把 fa 放進 legal_pending（審過前回覆一律改送預設文字）。
+- 法遵 2026-11-29 審過：原樣通過。貼文文案、IG 私訊、Threads 回覆、網站文章（含相關公司欄）：無投資建議、無個股推薦或目標價，公司描述中立且標出處，市占不寫；網站文章相關公司欄放股票代號比照 probe2 先例（只列代號與產業分工，附「本文只說明產業分工」）；dm_config 已從 legal_pending 拿掉。
 - 排程：2026-12-30（三）18:00（`TZ=Asia/Taipei date -d 2026-12-30 +%a` 算出），中游補充篇 M1～M6 排 12/25～12/30（handoff_20261129.md）；時間照 lessons 第 95 條固定 18:00。
 - 影片：封面取第 40 幀（約 1.3 秒，script.json cover.frame）：kicker「接上集：光罩盒」＋大字「晶片壞在哪？」。
 - 內容用 ai-mp4 videos/tech-fa/ 的 script.json（旁白為主文骨架）、research.md（狀態標籤與出處）；數字只用 research 有出處的。
 - 鏈：上一支 12/29 M5 光罩盒與晶圓載具（片頭「前一集說晶片會壞」）；下一支 12/31 3-1 晶圓切割與薄化（片尾「下一集看晶圓切割」）。
 - 社群文不放股票代號；市占一律不寫；不用沒有出處的市場地位字眼（主要是、龍頭、第一、最大、數一數二）；不寫「非投資建議」（#46）；不放比比。
-- 留言關鍵字：故障分析（與 script.json 片尾 endCard.comment 一致）→ 回覆隱藏文章 https://liguligu-puipui.com/#article/2026-12-30-tech-fa（dm_config 已登記；放 legal_pending，等法遵）。
+- 留言關鍵字：故障分析（與 script.json 片尾 endCard.comment 一致）→ 回覆隱藏文章 https://liguligu-puipui.com/#article/2026-12-30-tech-fa（dm_config 已登記；法遵 2026-11-29 審過）。
 - 去 AI 味自查：第 1～12 類 0 筆；段與段有因果（#47）、開頭接上一支＋問句（#81）；白話用詞（#92）。
 - lessons 自查（逐條比對 1～96）：文案相關全過——#5 無保留語／AI 腔、#8 每個數字標出處、#11 無單一公司比全國、#16 出處只放文案、#31／#40／#81 接上一支＋預告下一支、#46 不寫非投資建議、#79 片尾與文案關鍵字一致且寫進 dm_config、#92 白話用詞、#95 固定 18:00。影片類（節奏、捲舌、物理感、擬真度）屬成片審查。
 
