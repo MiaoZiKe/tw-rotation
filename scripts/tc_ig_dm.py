@@ -188,7 +188,7 @@ def run(env: dict, now: datetime, dry_run: bool, config_path: Path = CONFIG, sta
 
     # ---- 第 1 段：留言 → Private Reply ----
     try:
-        media = T.api("ig", "GET", f"/{uid}/media", tok, {"fields": "id,timestamp", "limit": "10"}).get("data") or []
+        media = T.api("ig", "GET", f"/{uid}/media", tok, {"fields": "id,timestamp,comments_count", "limit": "10"}).get("data") or []
     except T.PostError as e:
         T.log(f"✗ 讀不到自己的貼文：{e}")
         return 1, res
@@ -204,7 +204,7 @@ def run(env: dict, now: datetime, dry_run: bool, config_path: Path = CONFIG, sta
             continue
         n_nofrom = sum(1 for c in rows if not str((c.get("from") or {}).get("id") or ""))
         n_kw = sum(1 for c in rows if has_kw(c.get("text", ""), kws))
-        T.log(f"診斷：貼文 {post}（{m.get('timestamp','')[:10]}）留言 {len(rows)} 則、含關鍵字 {n_kw} 則、缺留言者 id {n_nofrom} 則；關鍵字 {kws}")
+        T.log(f"診斷：貼文 {post}（{m.get('timestamp','')[:10]}）平台計數 {m.get('comments_count')}、API 讀到 {len(rows)} 則、含關鍵字 {n_kw} 則、缺留言者 id {n_nofrom} 則；關鍵字 {kws}")
         for c in rows:
             who = str((c.get("from") or {}).get("id") or "")
             if not c.get("id") or not who or who == uid or not has_kw(c.get("text", ""), kws):
