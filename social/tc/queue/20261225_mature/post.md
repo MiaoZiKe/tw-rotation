@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: draft
+status: approved
 scheduled_at: 2026-12-25T18:00+08:00
 weekday: 五
 platforms: ig, threads
@@ -12,7 +12,7 @@ hook_type: 問句（接上一支）
 ---
 # 頻道②「科技透明圈」：影片「成熟製程代工：每顆晶片都要 3 奈米嗎」（中游補充篇 M1）
 
-- status 寫 draft：⛔ 待 Andy 看 v1（原音 atempo 1.22 加速，語速偏快）。Andy 看過點頭才改 approved；若嫌太快就重做配音或調低倍率後重渲染，只換 tech-mature.mp4 與 cover.jpg（網站 site/media/tech/20261225v_mature/ 同步換）。成片來源：ai-mp4 素材分支 renders/series2（commit fd41040）的 renders/tech-mature.v1.mp4（60.93 秒、1080×1920、30fps、H.264＋AAC、md5 5451bc448a2a77ddeed0941eeb104658）。審片紀錄（2026-11-29）：撕裂 0、無聲段 0；原音 atempo 1.22（偏快，待 Andy 判斷）；封面第 40 幀人工看過，大字、kicker、卡片、字幕無重疊。網站用同一支重新壓縮的小檔（video_in_articles.md 規格：crf 26、maxrate 3M、AAC 128k、faststart；7.2 MB、60.95 秒、md5 05c3108f910c6c08f0e27be396f9beb6）。
+- status 寫 draft：Andy 2026-11-29 看過 v1：「M1 OK」（原音 atempo 1.22 照用），改 approved。Andy 看過點頭才改 approved；若嫌太快就重做配音或調低倍率後重渲染，只換 tech-mature.mp4 與 cover.jpg（網站 site/media/tech/20261225v_mature/ 同步換）。成片來源：ai-mp4 素材分支 renders/series2（commit fd41040）的 renders/tech-mature.v1.mp4（60.93 秒、1080×1920、30fps、H.264＋AAC、md5 5451bc448a2a77ddeed0941eeb104658）。審片紀錄（2026-11-29）：撕裂 0、無聲段 0；原音 atempo 1.22（偏快，待 Andy 判斷）；封面第 40 幀人工看過，大字、kicker、卡片、字幕無重疊。網站用同一支重新壓縮的小檔（video_in_articles.md 規格：crf 26、maxrate 3M、AAC 128k、faststart；7.2 MB、60.95 秒、md5 05c3108f910c6c08f0e27be396f9beb6）。
 - 法遵 2026-11-29 審過：原樣通過。貼文文案、IG 私訊、Threads 回覆、網站文章（含相關公司欄）：無投資建議、無個股推薦或目標價，公司描述中立且標出處，市占不寫；網站文章相關公司欄放股票代號比照 probe2 先例（只列代號與產業分工，附「本文只說明產業分工」）；dm_config 已從 legal_pending 拿掉。「聯電在 TrendForce 2026 第二季晶圓代工營收排名第四」保留：是第三方研究機構具名、具期別的營收排名（不是市占百分比，也不是無出處的「龍頭／第一」），2026-11-29 另以 WebSearch 查到鉅亨、中時、東方財富等多家轉述 TrendForce 2026/9/9 新聞稿一致；條件是不得改寫成「全球第四大」「僅次於…」之類去掉出處與期別的說法。中國產能占比已標「預估」，保留。
 - 排程：2026-12-25（五）18:00（`TZ=Asia/Taipei date -d 2026-12-25 +%a` 算出），中游補充篇 M1～M6 排 12/25～12/30（handoff_20261129.md）；時間照 lessons 第 95 條固定 18:00。
 - 影片：片頭 kicker「接上集：晶圓測完了」＋大字「都要 3 奈米？」（script.json）；封面取第 40 幀（約 1.3 秒）：kicker「接上集：晶圓測完了」＋大字「都要 3 奈米？」。
