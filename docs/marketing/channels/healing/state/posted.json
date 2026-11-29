@@ -461,5 +461,26 @@
     "link": "https://www.threads.com/@talk_01010909/post/DgT-fx2DQer"
    }
   }
+ },
+ "20261129v_quit": {
+  "ig": {
+   "id": "17979460638139700",
+   "link": "https://www.instagram.com/reel/DgU1e-psyoA/",
+   "at": "2026-11-29T20:31:14+08:00",
+   "format": "video",
+   "video_via": "site"
+  },
+  "at": "2026-11-29T20:31:14+08:00",
+  "threads": {
+   "id": "17917963107506520",
+   "link": "https://www.threads.com/@talk_01010909/post/DgU1mGSlb-h",
+   "at": "2026-11-29T20:31:14+08:00",
+   "format": "video",
+   "video_via": "site",
+   "reply": {
+    "id": "18103421915560634",
+    "link": "https://www.threads.com/@talk_01010909/post/DgU1tACG4KF"
+   }
+  }
  }
 }
