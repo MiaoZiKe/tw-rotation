@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: draft
+status: approved
 scheduled_at: 2026-12-30T18:00+08:00
 weekday: 三
 platforms: ig, threads
@@ -12,7 +12,7 @@ hook_type: 問句（接上一支）
 ---
 # 頻道②「科技透明圈」：影片「材料分析與故障分析：晶片壞在哪，誰來找」（中游補充篇 M6）
 
-- status 寫 draft：v2 是重做版（修掉 v1 的 4 幀撕裂、撕裂 0），已傳 Andy、**待 Andy 看 v2**，他說 OK 才改 approved。成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-fa.v2.mp4（64.2 秒、1080×1920、30fps、md5 735efddf12c7ef68357b22236eb2fe19）。審片紀錄見 ai-mp4 videos/tech-fa/README.md。換版時只換 tech-fa.mp4 與 cover.jpg（網站 site/media/tech/20261230v_fa/ 同步換，網站用的是同一支重新壓縮的小檔）。
+- status 寫 draft：v2 是重做版（修掉 v1 的 4 幀撕裂、撕裂 0），Andy 2026-11-29 看過 v2：「影片都ok」，改 approved。成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-fa.v2.mp4（64.2 秒、1080×1920、30fps、md5 735efddf12c7ef68357b22236eb2fe19）。審片紀錄見 ai-mp4 videos/tech-fa/README.md。換版時只換 tech-fa.mp4 與 cover.jpg（網站 site/media/tech/20261230v_fa/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵 2026-11-29 審過：原樣通過。貼文文案、IG 私訊、Threads 回覆、網站文章（含相關公司欄）：無投資建議、無個股推薦或目標價，公司描述中立且標出處，市占不寫；網站文章相關公司欄放股票代號比照 probe2 先例（只列代號與產業分工，附「本文只說明產業分工」）；dm_config 已從 legal_pending 拿掉。
 - 排程：2026-12-30（三）18:00（`TZ=Asia/Taipei date -d 2026-12-30 +%a` 算出），中游補充篇 M1～M6 排 12/25～12/30（handoff_20261129.md）；時間照 lessons 第 95 條固定 18:00。
 - 影片：封面取第 40 幀（約 1.3 秒，script.json cover.frame）：kicker「接上集：光罩盒」＋大字「晶片壞在哪？」。

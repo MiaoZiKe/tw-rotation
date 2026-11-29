@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: draft
+status: approved
 scheduled_at: 2026-12-26T18:00+08:00
 weekday: 六
 platforms: ig, threads
@@ -12,7 +12,7 @@ hook_type: 問句（接上一支）
 ---
 # 頻道②「科技透明圈」：影片「記憶體製造：記憶體在哪做」（中游補充篇 M2）
 
-- status 寫 draft：v2 是重做版（API 重配），已傳 Andy、**待 Andy 看 v2**，他說 OK 才改 approved。成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-memfab.v2.mp4（64.8 秒、1080×1920、30fps、md5 5e3a485d03eab85d69c78558469235f5）。審片紀錄見 ai-mp4 videos/tech-memfab/README.md。換版時只換 tech-memfab.mp4 與 cover.jpg（網站 site/media/tech/20261226v_memfab/ 同步換，網站用的是同一支重新壓縮的小檔）。
+- status 寫 draft：v2 是重做版（API 重配），Andy 2026-11-29 看過 v2：「影片都ok」，改 approved。成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-memfab.v2.mp4（64.8 秒、1080×1920、30fps、md5 5e3a485d03eab85d69c78558469235f5）。審片紀錄見 ai-mp4 videos/tech-memfab/README.md。換版時只換 tech-memfab.mp4 與 cover.jpg（網站 site/media/tech/20261226v_memfab/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵 2026-11-29 審過：改字後通過。貼文文案、IG 私訊、Threads 回覆、網站文章（含相關公司欄）：無投資建議、無個股推薦或目標價，公司描述中立且標出處，市占不寫；網站文章相關公司欄放股票代號比照 probe2 先例（只列代號與產業分工，附「本文只說明產業分工」）；dm_config 已從 legal_pending 拿掉。改兩處用字（沒加事實）：「記憶體廠商多半自己設計」改「記憶體廠商多半」、「美光在台中、桃園也設有工廠」改「也設有工廠」（「大廠」屬無出處的規模字眼）；網站文章結論段同步改。
 - 排程：2026-12-26（六）18:00（`TZ=Asia/Taipei date -d 2026-12-26 +%a` 算出），中游補充篇 M1～M6 排 12/25～12/30（handoff_20261129.md）；時間照 lessons 第 95 條固定 18:00。
 - 影片：封面取第 40 幀（約 1.3 秒，script.json cover.frame）：kicker「接上集：成熟製程代工」＋大字「記憶體在哪做？」。
