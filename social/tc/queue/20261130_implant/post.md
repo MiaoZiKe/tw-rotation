@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-11-30T18:00+08:00
 weekday: 一
 platforms: ig, threads
@@ -9,6 +9,22 @@ video: tech-implant.mp4
 images: cover.jpg
 title: 科技透明圈影片：離子佈植，把離子打進矽，矽才會導電（tech-implant v3）
 hook_type: 數字＋問句（承上一支）
+urls_ig: https://www.instagram.com/reel/DgXJyz9v8By/
+ids_ig: 18223787794358016
+verified_ig: VIDEO
+urls_threads: https://www.threads.com/@tech_01010909/post/DgXJ6dXCt01
+ids_threads: 18117833879464749
+ids_threads_reply: 17982284142132223
+verified_threads: VIDEO
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/DgXKBRmIU6h
+ids_fb: 1160290343167273
+urls_fb: https://www.facebook.com/reel/1160290343167273/
+fb_posted_at: 2026-11-30T18:07+08:00
+fb_error: 
+done: ig, threads
+urls: https://www.instagram.com/reel/DgXJyz9v8By/ https://www.threads.com/@tech_01010909/post/DgXJ6dXCt01 https://www.threads.com/@tech_01010909/post/DgXKBRmIU6h
+posted_at: 2026-11-30T18:07+08:00
+error: 
 ---
 # 頻道②「科技透明圈」：影片「離子佈植：把離子打進矽，矽才會導電」
 
