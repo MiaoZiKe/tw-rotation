@@ -1,8 +1,8 @@
-"""科技透明圈 中午輪播 20261203_anymajor：5 張 1080×1350 產圖＋程式重疊檢查。
+"""科技透明圈 中午輪播 20261202_anymajor：6 張 1080×1350 產圖＋程式重疊檢查。
 
 版型沿用 20261115_salaryrank／paymix（social/tc/carousel_kit.py）。字型 Noto Sans TC（SIL OFL）。
-執行：python3 social/tc/queue/20261203_anymajor/render.py
-輸出：同資料夾 1_cover.jpg～5_todo.jpg、overlap_report.json。
+執行：python3 social/tc/queue/20261202_anymajor/render.py
+輸出：同資料夾 1_cover.jpg～6_todo.jpg、overlap_report.json。
 無 AI 生成元素：封面是 Wikimedia Commons 實景照（CC BY-SA 4.0），其餘圖形全部由程式畫。
 """
 from __future__ import annotations
@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 from carousel_kit import (BLUE, BLUE_L, F, INK, MUTE, ORANGE, ORANGE_D, ORANGE_L, SUB,  # noqa: E402
                           WHITE, Page, _ensure_fonts, check, wrap_check)
 
-N = 5
+N = 6
 GREY = (148, 163, 184)
 GREY_BAR = (237, 242, 247)
 
@@ -54,7 +54,7 @@ def p1():
 def p2():
     pg = Page(2, N)
     pg.text((40, 160), "每月 4.7 萬個職缺在找人", F(64, 900), INK, "標題")
-    pg.text((40, 252), "104 人力銀行 2026 半導體業人才報告書（2026/9）", F(32, 500), SUB, "副標")
+    pg.text((40, 252), "104 平台職缺統計・2026 半導體業人才報告書（2026/9）", F(32, 500), SUB, "副標")
     # 上：徵才總數
     pg.card((40, 320, 1040, 560), "總數卡")
     pg.text((80, 356), "半導體業每月徵才", F(32, 700), MUTE, "總數標", "總數卡")
@@ -83,7 +83,7 @@ def p2():
         pg.reg(f"條{i}", "比例卡", (bx, y, bx + 560, y + 60))
         pg.text((1000, y + 30), f"{v}%", F(44, 900), ORANGE_D if i else SUB, f"值{i}", "比例卡", anchor="rm")
         y += 90
-    pg.text((80, 1180), "三大職類裡比例最高，", F(32, 700), INK, "註1", "比例卡")
+    pg.text((80, 1180), "三大職類裡占比最多，", F(32, 700), INK, "註1", "比例卡")
     pg.text((80, 1232), "而且比去年報告又多了 2 個百分點", F(32, 500), SUB, "註2", "比例卡")
     pg.save(HERE / "2_numbers.jpg")
     return pg
@@ -129,11 +129,37 @@ def p3():
 
 def p4():
     pg = Page(4, N)
+    pg.text((40, 160), "不是工程師，也有 AI 職缺", F(64, 900), INK, "標題")
+    pg.text((40, 252), "104 AI 人才趨勢報告・平台月均職缺（2026/7）", F(32, 500), SUB, "副標")
+    rows = [("專案／產品管理", 951, 3453, "3.6 倍"), ("業務銷售", 1801, 6263, "3.5 倍"), ("行銷", 2270, 6023, "2.7 倍")]
+    vmax = 6263
+    y = 320
+    for i, (lab, a, b, mult) in enumerate(rows):
+        box = (40, y, 1040, y + 290)
+        pg.card(box, f"卡{i}")
+        pg.text((80, y + 36), lab, F(40, 900), INK, f"職{i}", f"卡{i}")
+        pg.card((800, y + 30, 1000, y + 96), f"倍框{i}", f"卡{i}", fill=ORANGE_L, r=18)
+        pg.text((900, y + 63), mult, F(36, 900), ORANGE_D, f"倍字{i}", f"倍框{i}", anchor="mm")
+        for k, (yr, v, col, vc) in enumerate([("2022", a, GREY, SUB), ("2026", b, BLUE, BLUE)]):
+            yy = y + 130 + k * 76
+            pg.text((80, yy + 26), yr, F(30, 700), MUTE, f"年{i}{k}", f"卡{i}", anchor="lm")
+            bx, bw = 190, 560
+            pg.d.rounded_rectangle((bx, yy, bx + bw, yy + 52), 12, fill=GREY_BAR)
+            pg.d.rounded_rectangle((bx, yy, bx + max(24, int(bw * v / vmax)), yy + 52), 12, fill=col)
+            pg.reg(f"條{i}{k}", f"卡{i}", (bx, yy, bx + bw, yy + 52))
+            pg.text((1000, yy + 26), f"{v:,}", F(40, 900), vc, f"值{i}{k}", f"卡{i}", anchor="rm")
+        y += 314
+    pg.save(HERE / "4_nontech.jpg")
+    return pg
+
+
+def p5():
+    pg = Page(5, N)
     pg.text((40, 160), "真的有人這樣轉進去", F(64, 900), INK, "標題")
     pg.text((40, 252), "勞動部桃竹苗分署 × 陽明交大 人才發展基地", F(32, 500), SUB, "副標")
     stats = [
         ("近千名", "4 年培育的學員", "2022 年底成立，2025/12 成果發表"),
-        ("約 1/3", "來自跨領域背景", "例如護理、外文、商管背景"),
+        ("約 1/3", "來自跨領域背景", "不是相關科系出身"),
         ("逾 7 成", "就業學員進科技大廠", "指已就業的學員中的比例"),
     ]
     y = 320
@@ -146,18 +172,18 @@ def p4():
         pg.text((460, y + 84), lab, F(40, 900), INK, f"標{i}", f"卡{i}")
         pg.text((460, y + 160), note, F(28, 500), SUB, f"註{i}", f"卡{i}")
         y += 310
-    pg.save(HERE / "4_proof.jpg")
+    pg.save(HERE / "5_proof.jpg")
     return pg
 
 
-def p5():
-    pg = Page(5, N)
+def p6():
+    pg = Page(6, N)
     pg.text((40, 160), "不是本科，先做這三件事", F(64, 900), INK, "標題")
-    pg.text((40, 252), "科系不拘的職缺，多在操作、技術、維修", F(32, 500), SUB, "副標")
+    pg.text((40, 252), "讀完就能做的三件事", F(32, 500), SUB, "副標")
     items = [
         ("搜職缺勾「科系不拘」", "先看操作、技術、維修類"),
-        ("查公部門職訓", "看勞動力發展署半導體班的資格與補助"),
-        ("面試講具體經驗", "照流程做事、細心、做過現場的例子"),
+        ("等公部門職訓下一期", "看分署公告的簡章：資格、日期、補助"),
+        ("非工程也看 AI 職缺", "專案、業務、行銷都在找會用 AI 的人"),
     ]
     y = 320
     for i, (h, s) in enumerate(items):
@@ -174,13 +200,13 @@ def p5():
     pg.card((40, 1120, 1040, 1300), "收尾卡", fill=BLUE_L)
     pg.text((80, 1154), "科系是一張入場券，", F(44, 900), INK, "收尾1", "收尾卡")
     pg.text((80, 1222), "但不是唯一一張。", F(44, 900), BLUE, "收尾2", "收尾卡")
-    pg.save(HERE / "5_todo.jpg")
+    pg.save(HERE / "6_todo.jpg")
     return pg
 
 
 def main():
     _ensure_fonts()
-    pages = [p1(), p2(), p3(), p4(), p5()]
+    pages = [p1(), p2(), p3(), p4(), p5(), p6()]
     rep, total = {}, 0
     for pg in pages:
         iss = check(pg)

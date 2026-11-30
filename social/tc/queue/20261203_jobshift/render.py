@@ -1,7 +1,7 @@
-"""科技透明圈 中午輪播 20261202_jobshift：6 張 1080×1350 產圖＋程式重疊檢查。
+"""科技透明圈 中午輪播 20261203_jobshift：6 張 1080×1350 產圖＋程式重疊檢查。
 
 版型沿用 20261115_salaryrank／paymix（social/tc/carousel_kit.py）。字型 Noto Sans TC（SIL OFL）。
-執行：python3 social/tc/queue/20261202_jobshift/render.py
+執行：python3 social/tc/queue/20261203_jobshift/render.py
 輸出：同資料夾 1_cover.jpg～6_todo.jpg、overlap_report.json。
 無 AI 生成元素：封面是 Wikimedia Commons 實景照（CC BY 4.0），其餘圖形全部由程式畫。
 """
@@ -164,7 +164,7 @@ def p4():
 def p5():
     pg = Page(5, N)
     pg.text((40, 160), "軟體職缺少了，卻更難招", F(64, 900), INK, "標題")
-    pg.text((40, 252), "1111 調查：企業最難招募的職務（2026/10）", F(32, 500), SUB, "副標")
+    pg.text((40, 252), "1111 調查 834 份受訪企業問卷：最難招募的職務（2026/10）", F(32, 500), SUB, "副標")
     pg.card((40, 320, 1040, 900), "長條卡")
     rows = [("設備工程師", 20.7), ("軟體工程師", 16.6), ("硬體工程師", 11.3), ("產線作業員", 10.8)]
     y = 360
