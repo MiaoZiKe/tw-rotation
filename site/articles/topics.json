@@ -1,6 +1,119 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-11-30",
  "topics": [
+  {
+   "id": "n_fi_sell10_rebound",
+   "cat": "news",
+   "title": "台股一週彈 3,274 點、外資連 10 賣：誰在買",
+   "why": "11-27 加權收 39,308 點、一週反彈 3,274 點（中央社、工商時報 11-27 兩來源對得上），外資卻連 10 個交易日賣超；11-30 盤中再站上 40,000 點（本站 intl_daily 收 40,241）。讀者想問：外資一直賣，漲的錢從哪來。",
+   "score": 5,
+   "format_hint": "兩者",
+   "added": "2026-11-30",
+   "site_links": [
+    "#flow",
+    "#overview"
+   ]
+  },
+  {
+   "id": "n_fi_sell_bank_1127",
+   "cat": "news",
+   "title": "外資一週賣銀行股 37 萬張：金融股為何被倒貨",
+   "why": "本站資料湖 11-20→11-27：外資賣超銀行金融族群約 36.9 萬張、居各族群之首（晶圓代工約 18.6 萬張居次），族群同期成交值加權跌 2.39%；同期 AI 互連元件、機殼滑軌、電源等族群漲 23～26%。讀者想問：升息預期下金融股為何反而被賣。",
+   "score": 4,
+   "format_hint": "兩者",
+   "added": "2026-11-30",
+   "site_links": [
+    "#industry/group/bank",
+    "#flow"
+   ]
+  },
+  {
+   "id": "n_twd_328_330",
+   "cat": "news",
+   "title": "新台幣守在 32.8～33 元：外資連賣為何沒貶破",
+   "why": "自由時報 11-11、11-13 報導新台幣盤中貶至 32.968、收 32.838；本站 intl_daily 11-30 美元兌台幣 32.935，整月在 32.8～33.0 區間。外資連續賣超下匯率卻沒失守，讀者想問誰在撐、壽險與出口商怎麼影響。",
+   "score": 3,
+   "format_hint": "文章",
+   "added": "2026-11-30",
+   "site_links": [
+    "#overview"
+   ]
+  },
+  {
+   "id": "i_container_shipping",
+   "cat": "intro",
+   "title": "貨櫃航運鏈：造船、船公司到碼頭怎麼分段",
+   "why": "既有航運鏈題把貨櫃、散裝、航空混在一起講；貨櫃線單獨拆開看造船、租櫃、船公司、港埠與攬貨各在哪一段，讀者常問運價變動先傳到哪一環。",
+   "score": 3,
+   "format_hint": "文章",
+   "added": "2026-11-30",
+   "site_links": [
+    "#industry/group/shipping_container"
+   ]
+  },
+  {
+   "id": "i_bulk_shipping",
+   "cat": "intro",
+   "title": "散裝航運鏈：鐵礦、穀物到船東怎麼分工",
+   "why": "散裝與貨櫃的運價邏輯不同（看大宗原物料而非消費品），站內有散裝航運族群頁，拆開貨主、船東、租船與船型級距，回答「散裝指數在量什麼」。",
+   "score": 3,
+   "format_hint": "文章",
+   "added": "2026-11-30",
+   "site_links": [
+    "#industry/group/shipping_bulk"
+   ]
+  },
+  {
+   "id": "i_life_insurance",
+   "cat": "intro",
+   "title": "壽險業鏈：保費、投資到再保怎麼運作",
+   "why": "金融業鏈只概略帶過壽險；照證券業鏈的拆法，單獨講收保費、資產配置、匯率避險與再保四段，讀者常問壽險為何對美債殖利率與匯率特別敏感。",
+   "score": 3,
+   "format_hint": "文章",
+   "added": "2026-11-30",
+   "site_links": [
+    "#industry/group/life_fhc"
+   ]
+  },
+  {
+   "id": "k_eml_vcsel",
+   "cat": "know",
+   "title": "EML 與 VCSEL 差在哪？光模組裡的雷射晶粒",
+   "why": "光模組題多次講到雷射晶粒卻沒解釋兩種雷射的差別；用 3D 場景 switch_wireless（800G 光模組切開）＋站內磊晶與雷射晶粒族群頁，回答「短距與長距為何用不同雷射」。",
+   "score": 4,
+   "format_hint": "文章＋3D 圖",
+   "added": "2026-11-30",
+   "site_links": [
+    "#industry/group/switch_wireless",
+    "#industry/group/siph_laser"
+   ]
+  },
+  {
+   "id": "k_pcie_retimer",
+   "cat": "know",
+   "title": "PCIe 重定時晶片是什麼？訊號跑遠為何要補一手",
+   "why": "AI 伺服器 GPU、網卡、SSD 都走 PCIe，速度每代翻倍、走線距離卻不變，重定時晶片負責把變形的訊號重整；用 3D 場景 ai_server 與 ai_interconnect 標出它在主機板上的位置。",
+   "score": 4,
+   "format_hint": "文章＋3D 圖",
+   "added": "2026-11-30",
+   "site_links": [
+    "#industry/ai_server",
+    "#industry/group/ai_interconnect"
+   ]
+  },
+  {
+   "id": "k_solder_ball",
+   "cat": "know",
+   "title": "錫球是什麼？晶片底下上千顆小球怎麼焊上去",
+   "why": "覆晶、微凸塊、底部填充膠都已寫過，唯獨封裝最外層接到主機板的 BGA 錫球沒講；用 3D 場景 ic_substrate（ABF 增層剖面）與 semiconductor（CoWoS-L 立體剖面）補齊從晶片到電路板的最後一層。",
+   "score": 3,
+   "format_hint": "文章＋3D 圖",
+   "added": "2026-11-30",
+   "site_links": [
+    "#industry/group/ic_substrate",
+    "#industry/group/ai_adv_packaging"
+   ]
+  },
   {
    "id": "n_anthropic_ipo_retail",
    "cat": "news",
