@@ -1,13 +1,15 @@
 ---
 channel: tc
 status: draft
-scheduled_at: 2026-12-03T11:30+08:00
+scheduled_at: 2099-12-31T11:30+08:00
 weekday: 四
 platforms: ig, threads
 images: 1_cover.jpg, 2_1111.jpg, 3_104.jpg, 4_why.jpg, 5_hard.jpg, 6_todo.jpg
 title: 科技透明圈輪播：軟體職缺連三年降，作業員職缺增 35%（中午輪播 A 職缺冷熱反差）
 hook_type: 反差（#2）
 ---
+
+> 2026-11-30 排程待定：Andy 11-30 退件（lessons 第 107、108 條）並指示「目前主題都還是太發散，還沒有結論，不用急，寧可把主題弄好」。原排 2026-12-03T11:30+08:00 取消，scheduled_at 改 2099-12-31 只為防誤發（status 仍 draft）；先交主題企劃 docs/marketing/channels/tc/career_topics_v2.md，Andy 定結論後才改稿、重出圖、重排日期並重算 weekday。現有圖卡與文案是舊版，含第 107 條禁用口徑（retention）與廠房封面，不可沿用。
 # 頻道②「科技透明圈」：中午輪播 A「職缺冷熱反差」
 
 - 依據：Andy 11-30 對第八節 4-2 有興趣、選定方向 A；social_hot_topics_1130.md 方向 A。

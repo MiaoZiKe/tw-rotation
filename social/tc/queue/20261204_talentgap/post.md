@@ -1,13 +1,15 @@
 ---
 channel: tc
 status: draft
-scheduled_at: 2026-12-04T11:30+08:00
-weekday: 五
+scheduled_at: 2099-12-31T11:30+08:00
+weekday: 四
 platforms: ig, threads
 images: 1_cover.jpg, 2_numbers.jpg, 3_three.jpg, 4_cross.jpg, 5_fix.jpg, 6_todo.jpg
 title: 科技透明圈輪播：77.7% 受訪半導體業者，說國內招人有困難（中午輪播 F 人才缺口）
 hook_type: 數字（#1）＋反差
 ---
+
+> 2026-11-30 排程待定：Andy 11-30 退件（lessons 第 107、108 條）並指示「目前主題都還是太發散，還沒有結論，不用急，寧可把主題弄好」。原排 2026-12-04T11:30+08:00 取消，scheduled_at 改 2099-12-31 只為防誤發（status 仍 draft）；先交主題企劃 docs/marketing/channels/tc/career_topics_v2.md，Andy 定結論後才改稿、重出圖、重排日期並重算 weekday。現有圖卡與文案是舊版，含第 107 條禁用口徑（retention）與廠房封面，不可沿用。
 # 頻道②「科技透明圈」：中午輪播 F「人才缺口地圖」
 
 - 依據：Andy 11-30 選定方向 F；social_hot_topics_1130.md 方向 F；carousel_noon_plan.md 第九節 9-13（與第八節 4-1 不同源、不重複）。
