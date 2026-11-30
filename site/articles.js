@@ -522,6 +522,21 @@
 @media (max-width:640px){.artchl{font-size:13px}.artchl .btn{width:100%;text-align:center}}
 .artdisc{margin:var(--sp-4) 0 0;font-size:var(--fs-min);color:var(--ink-3);line-height:1.6}
 .artend{display:flex;justify-content:center;margin-top:var(--sp-4)}
+.artlive{margin:var(--sp-5) 0 var(--sp-4);padding:var(--sp-4);border:1px solid color-mix(in srgb,var(--k,var(--cyan)) 40%,var(--line,rgba(127,127,127,.25)));border-radius:12px;background:color-mix(in srgb,var(--k,var(--cyan)) 6%,var(--panel,transparent))}
+.artlive .alh{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;margin-bottom:var(--sp-3)}
+.artlive .alh b{font-size:var(--fs-md,16px);font-weight:600;color:var(--ink)}
+.artlive .alh span{font-size:var(--fs-sm,13px);color:var(--ink-2)}
+.artlive .alg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+.artlive .alk{display:flex;align-items:center;gap:var(--sp-3);min-height:56px;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line,rgba(127,127,127,.3));border-radius:10px;background:var(--panel,transparent);color:var(--ink);text-decoration:none}
+.artlive .alk:hover{border-color:var(--k,var(--cyan));background:color-mix(in srgb,var(--k,var(--cyan)) 10%,var(--panel,transparent))}
+.artlive .alk i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;font-style:normal;font-size:16px;color:var(--k,var(--cyan));background:color-mix(in srgb,var(--k,var(--cyan)) 16%,transparent)}
+.artlive .alk span{display:flex;flex-direction:column;min-width:0;flex:1}
+.artlive .alk b{font-size:var(--fs-md,15px);font-weight:600}
+.artlive .alk small{font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.artlive .alk em{font-style:normal;color:var(--ink-2);font-size:18px}
+.artlive .alea{display:inline-block;margin-top:var(--sp-3);font-size:var(--fs-sm,13px);color:var(--amber,#f5a524);text-decoration:none}
+.artlive .alea:hover{text-decoration:underline}
+@media (max-width:640px){.artlive .alg{grid-template-columns:1fr}}
 .artend a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 18px;border:1px solid var(--k,var(--cyan));border-radius:999px;color:var(--k,var(--cyan));text-decoration:none;font-size:var(--fs-sm);font-weight:600}
 .artend a:hover{background:color-mix(in srgb,var(--k,var(--cyan)) 12%,transparent)}
 .arterr{padding:var(--sp-5) var(--sp-3);text-align:center;color:var(--ink-2);font-size:var(--fs-body)}
@@ -2515,6 +2530,25 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     if (!memberOn()) return `<div class="artchl" id="artChl" data-st="guest"><span>這是「${nm}」的單篇分享，只能看這一篇。<b>註冊並追蹤頻道，即可看全部文章。</b></span><button type="button" class="btn" id="artChlLogin">登入／註冊</button></div>`;
     return `<div class="artchl" id="artChl" data-st="nogate"><span>已登入，但這台裝置還沒解鎖「${nm}」全部文章。追蹤頻道、留言關鍵字後，從私訊的連結再開一次就會解鎖。</span></div>`;
   }
+  /* ★ 2026-11-30 階段 A（docs/site_plan/20261130_開放與收費規劃.md；Andy：「網站照規劃做」）：每篇文章底部「看即時數據」入口。
+     只連桌機已穩定的兩頁：資金流向排行（#flow/rotation：輪動時鐘＋族群資金排行）、族群熱度（#heatmap/industry）。
+     文章模式（site_mode.js）會放行這兩頁（LIVE）；手機開到會由 site_mode.js 顯示「請用電腦開完整版」。
+     功能鍵 art.live（features.js），關掉時整段不顯示。點下去先記住這篇（sessionStorage tw.artlive.from），頁上「回到文章」用。 */
+  const LIVE_LINKS = [
+    { h: '#flow/rotation', t: '資金流向排行', s: '今天錢往哪些族群跑', ic: '⇄' },
+    { h: '#heatmap/industry', t: '族群熱度', s: '全市場冷熱一眼看完', ic: '▦' },
+  ];
+  function liveHTML() {
+    try { const P = window.TwPerm; if (P && P.can && P.can('art.live') === false) return ''; } catch (e) { /* 權限還沒載入：照常顯示 */ }
+    return `<section class="artlive" id="artLive" aria-label="看即時數據"><div class="alh"><b>看即時數據</b><span>文章裡的族群，現在盤面怎麼走</span></div>`
+      + `<div class="alg">${LIVE_LINKS.map((x) => `<a class="alk" href="${x.h}" data-live="${x.h}"><i aria-hidden="true">${x.ic}</i><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><em aria-hidden="true">›</em></a>`).join('')}</div>`
+      + `<a class="alea" href="#pricing/early" id="artEarly">預約早鳥：付費開放時享終身折扣（現在不收費）</a></section>`;
+  }
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest && ev.target.closest('#artLive a.alk');
+    if (!a) return;
+    try { sessionStorage.setItem('tw.artlive.from', location.hash || '#articles'); } catch (e) { /* 私密視窗：回到文章改回清單 */ }
+  }, true);
   function postHTML(d, meta, acc) {
     acc = acc || access();
     const qnote = meta && meta.unl ? '' : isOpenArt(meta) ? (acc.mode === 'full' ? '' : `<span class="artqt free" title="這篇暫時開放給所有人閱讀，不佔 Plus 全文額度">${CHK_IC}限時公開・不佔額度</span>`)
@@ -2542,6 +2576,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
   ${chBanner(d, cat, meta)}
   ${hdHTML(d, groups)}
   <div class="artbody" id="artBody">${blocks.map(blockHTML).join('')}</div>
+  ${liveHTML()}
   ${links.length ? `<details class="artsec artfold" id="artLinks" data-fold="links"${foldOpen('links')}><summary><h4>站內相關頁面<small>${links.length}</small></h4></summary><div class="artlinks">${links.map((l) => `<a href="${esc(l.hash)}">${esc(l.label)}</a>`).join('')}</div></details>` : ''}
   ${srcs.length ? `<details class="artsec artfold" id="artSrc" data-fold="src"${foldOpen('src')}><summary><h4>資料來源<small>${srcs.length}</small></h4></summary><ol class="artsrc">${srcs.map((s) => {
     const t = esc(s.title || s.url), info = [s.publisher, s.date].filter(Boolean).map(esc).join('，');
@@ -2655,6 +2690,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
   <h2 class="artttl">${esc(title)}</h2>
   ${groups.length ? `<div class="artgps"><span class="lb">相關族群</span>${groups.map((g) => `<span class="artgp">${esc(g.name)}</span>`).join('')}</div>` : ''}
   <div class="artlock" id="artLock">${card}${unl}</div>
+  ${liveHTML()}
   <p class="artdisc">${esc(DISC)}</p>
   <div class="artend"><a href="${listHash}" id="artEnd">${icon(kk, 15)}回到${esc(catT(cat))}清單</a></div>
 </article>
