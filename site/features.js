@@ -121,6 +121,8 @@
     /* ★ 2026-11-30 階段 A（docs/site_plan/20261130_開放與收費規劃.md）：文章底部「看即時數據」入口（連資金流向排行、族群熱度）。
        四個方案都開、不計次＝導流入口；被連過去的頁照各自的功能鍵計次（flow.rot、heat.market）。關掉＝文章底部那一段不出現。 */
     { id: 'art.live', name: '文章底部「看即時數據」入口', cat: 'articles', def: true, kind: 'bool', desc: '每篇文章底部兩顆入口（資金流向排行、族群熱度）＋預約早鳥連結；關掉：整段不顯示', veil: [], mark: [], block: [] },
+    /* ★ 2026-11-30（docs/site_plan/20261130_開放與收費規劃.md）：定價頁「預約早鳥」列（冷啟動期才出現；付款維持預約制、不扣款）。四個方案都開、不計次。 */
+    { id: 'promo.early', name: '預約早鳥入口', cat: 'global', def: true, kind: 'bool', desc: '訂閱方案頁上方「預約早鳥」一列（付費開放時享終身折扣）；關掉：那一列不出現', veil: [], mark: [], block: [] },
     Object.assign(box('art.cat.news', 'articles', '比比快訊（單篇）', ['#artPost[data-cat="news"]'], '「比比快訊」類別的文章內文（關掉：只有這一類的單篇蓋需開通卡，其他類別照常）'), { route: /^#article\//, qunit: '篇' }),
     Object.assign(box('art.cat.intro', 'articles', '比比產業鏈（單篇）', ['#artPost[data-cat="intro"]'], '「比比產業鏈」類別的文章內文（關掉：只有這一類的單篇蓋需開通卡，其他類別照常）'), { route: /^#article\//, qunit: '篇' }),
     Object.assign(box('art.cat.know', 'articles', '比比知識（單篇）', ['#artPost[data-cat="know"]'], '「比比知識」類別的文章內文（關掉：只有這一類的單篇蓋需開通卡，其他類別照常）'), { route: /^#article\//, qunit: '篇' }),
@@ -129,7 +131,8 @@
     Object.assign(box('art.ch.tech', 'articles', '科技透明圈全部文章（頻道清單）', ['#artCard[data-cat="tech"]'], '科技透明圈頻道的全部文章清單：註冊會員從 IG 私訊連結解鎖後可看（單篇連結不受這個鍵管）；每日次數＝每天進幾次'),
       { route: /^#articles\/tech/, qunit: '看' }),
     // ---- 資金流向
-    box('flow.rot', 'flow', '輪動時鐘＋族群資金排行', ['#flowRotCard'], '族群相對強弱四象限與成交值／法人排行（同一張卡）'),
+    /* ★ 2026-11-30 規劃（docs/site_plan/20261130_開放與收費規劃.md）：進階功能訪客每天 1 次、註冊會員每天 5 次（第 2 次起冷啟動卡叫訪客免費註冊）；範本 lims 有寫就以範本為準，Andy 在 #admin/perm 可改 */ 
+    Object.assign(box('flow.rot', 'flow', '輪動時鐘＋族群資金排行', ['#flowRotCard'], '族群相對強弱四象限與成交值／法人排行（同一張卡）'), { limBy: { guest: 1, free: 5 } }),
     box('flow.sankey', 'flow', '資金分流樹（桑基）', ['#flowSankeyCard'], '大盤 → 產業鏈 → 族群的資金分流圖'),
     box('flow.inst', 'flow', '族群 × 法人', ['#flowInstCard'], '三大法人淨買超落在哪些族群'),
     box('flow.conc', 'flow', '資金集中度', ['#flowConcCard'], '前 5／10 大族群佔成交值比重'),
@@ -257,7 +260,7 @@
        同一檔同一天重複打開不重算，比照 stock.page。計數走 quota.js 的捕獲點擊（qblock／block）＋畫面上真的開著（四週期的格子）；
        用完：鈕反灰＋工具列中段一行小字（qnoteAfter），點了不動作、不跳卡；停在四週期就退回單一週期（qoff）。
        畫線的計次鈕是 qblock（桌機左側工具列常駐、點了某個畫線工具才算；選取／橡皮擦不算），鎖頭仍用 block（#drawTgl＋整塊 veil）。*/
-    { id: 'stock.mtf', name: '四週期同看', cat: 'stockk', def: true, kind: 'bool', desc: '一次看四個週期的小圖', limBy: { free: 5 },
+    { id: 'stock.mtf', name: '四週期同看', cat: 'stockk', def: true, kind: 'bool', desc: '一次看四個週期的小圖', limBy: { guest: 1, free: 5 },   // 11-30 多週期判讀：訪客 1（原本只靠範本關）
       qbtn: '四週期今日 {n} 次已用完', qnoteAfter: '#skTools > .sp', qoff: '#mtfBtn',
       veil: [['#chartWrap', '#mtfGrid']], mark: [], block: ['#mtfBtn'] },
     { id: 'stock.ind', name: '指標設定', cat: 'stockk', def: true, kind: 'bool', desc: 'K 線上的指標開關、參數、顏色（關掉時沿用預設指標）', limBy: { free: 5 },
@@ -288,9 +291,9 @@
     stab('stock.revenue', '營收', 'revenue', ['rev'], '月營收、年增率'),
     stab('stock.profit', '獲利', 'profit', ['profit', 'fin'], '季獲利、三率、本益比（手機的「財務」也算這一項）'),
     stab('stock.dividend', '除權息', 'dividend', ['div'], '股利與除權息'),
-    stab('stock.inst', '法人', 'inst', ['inst'], '三大法人買賣超'),
+    Object.assign(stab('stock.inst', '法人', 'inst', ['inst'], '三大法人買賣超'), { limBy: { guest: 1, free: 5 } }),   // 11-30 籌碼細節：訪客 1、註冊會員 5
     stab('stock.margin', '資券', 'margin', ['margin'], '融資融券'),
-    stab('stock.holders', '大戶／散戶', 'holders', ['big'], '集保大戶與散戶持股'),
+    Object.assign(stab('stock.holders', '大戶／散戶', 'holders', ['big'], '集保大戶與散戶持股'), { limBy: { guest: 1, free: 5 } }),   // 11-30 籌碼細節：訪客 1、註冊會員 5
     /* ★ 2026-11-07 Andy：「個股可以看到 大戶 散戶 當前買賣狀況，即時的資訊 以及 日K級別資訊 這功能記得也要顯在權限內 但暫不開放」（DECISIONS #384）。
        「大戶／散戶」分頁裡的「大戶／散戶買賣（推估）」卡（site/bigsmall.js）：日 K 級別（每日大單／小單淨買賣＋日 K 對照）＋今日即時。
        暫不開放＝def false、plan_presets.js 四個方案（訪客／註冊會員／Plus／Pro）都寫 false；站主不受限（perm.js owner）。

@@ -438,6 +438,13 @@
 #v-pricing .prpre-m a{color:var(--cyan);text-decoration:none}
 @media (max-width:640px){#v-pricing .prcard .prpre{display:none}#v-pricing .prpre-m{display:inline}#v-pricing p.prapply{font-size:12px;line-height:1.5}}
 #v-pricing .prpre a:hover{text-decoration:underline}
+#v-pricing .prearly{display:flex;align-items:center;gap:16px;max-width:880px;margin:12px auto 0;padding:12px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--amber,#f5a524) 55%,transparent);background:color-mix(in srgb,var(--amber,#f5a524) 12%,var(--panel,transparent))}
+#v-pricing .prearly>div{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+#v-pricing .prearly>div>b{font-size:16px;font-weight:600;color:var(--amber,#f5a524)}
+#v-pricing .prearly span{font-size:13px;line-height:1.6;color:var(--ink-2)}
+#v-pricing .prearly span b{color:var(--ink)}
+#v-pricing .prearly button{flex:none;min-height:40px;padding:0 20px;border-radius:999px;border:0;background:var(--amber,#f5a524);color:#1a1200;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+@media (max-width:640px){#v-pricing .prearly{flex-direction:column;align-items:stretch;text-align:left}#v-pricing .prearly button{width:100%;min-height:44px}}
 #v-pricing .prapply{text-align:center;font-size:13px;color:var(--ink-2);margin:20px 0 0}
 #v-pricing .prapply b{color:var(--ink)}
 #v-pricing .prcmp{margin-top:44px}
@@ -552,6 +559,7 @@
         <button type="button" role="tab" data-per="year" class="${S.per === 'year' ? 'on' : ''}" aria-selected="${S.per === 'year'}">年繳${saveTxt ? `<span class="save" id="prSave">${esc(saveTxt)}</span>` : ''}</button></div></div>` : ''}
       <div class="prhero"><h1>依你的研究深度選方案</h1>
         <p>${cold() ? '目前為試營運期，進階功能開放免費體驗。' : fits.length >= 2 ? esc(fits.join('，') + '。') : '從資金流向、產業鏈到個股技術面，一個網站看完台股輪動。免費就能用大部分功能，付費方案開放更多分析與更高的每日瀏覽次數。'}</p></div>
+      ${cold() && earlyOn() ? `<div class="prearly" id="prEarly"><div><b>預約早鳥</b><span>付費方案開放時，預約過的人享<b>終身折扣</b>。現在不收費、不扣款，只先記下你的 Email。</span></div><button type="button" id="prEarlyGo">預約早鳥</button></div>` : ''}
       ${needF ? `<div class="prneed" id="prNeed" role="status">你剛剛點的 <b>「${esc(needF.name)}」</b>${needIds.length ? `在標成<b>「可解鎖」</b>的方案裡開放（或次數更多）` : '目前沒有方案開放更多，可以從右下角客服跟我們說'}<a href="#pricing" id="prNeedX">清除標示</a></div>` : ''}
       ${S.layout === 'merged' ? compare(plans, look, hot, needF, { me, needIds }) : `<div class="prcards" id="prCards" style="--n:${Math.min(4, Math.max(1, plans.length))}">${plans.map((p) => card(p, look.get(p.id), p === hot, me, needIds.includes(p.id))).join('')}</div>`}
       ${cold() ? `<p class="prapply"><b>目前為試營運期，所有功能免費體驗。</b>付費方案開放時會另行公告；想第一時間收到通知，請登入後按方案卡上的「預約通知」（不會扣款）。${S.src === 'fallback' ? '　（暫時讀不到方案資料）' : ''}</p>` : `<p class="prapply"><b>付費方案開放線上付款</b>（綠界金流；本站不經手卡號）。<span class="prpre-m">付款前請先閱讀<a href="#refund">《退款與取消訂閱政策》</a><a href="#terms">《使用條款》</a></span>${S.src === 'fallback' ? '　（暫時讀不到付費方案）' : S.src === 'demo' ? '　（示範資料）' : ''}</p>`}
@@ -562,6 +570,8 @@
     v.querySelectorAll('#prLayout button[data-lay]').forEach((b) => { b.onclick = () => { if (S.layout === b.dataset.lay) return; S.layout = b.dataset.lay; paint(); }; });
     v.querySelectorAll('#prPeriod button[data-per]').forEach((b) => { b.onclick = () => { if (S.per === b.dataset.per) return; S.per = b.dataset.per; paint(); }; });
     v.querySelectorAll('.prgo[data-go]').forEach((b) => { b.onclick = () => go(plans.find((p) => p.id === b.dataset.go)); });
+    { const eb = v.querySelector('#prEarlyGo'); if (eb) eb.onclick = () => early(plans); }
+    if (/^#pricing\/early/.test(location.hash || '')) { const e = v.querySelector('#prEarly'); if (e && e.scrollIntoView) setTimeout(() => e.scrollIntoView({ block: 'center' }), 60); }
     if (needIds.length && S.layout === 'cards') { const c = v.querySelector(`.prcard[data-plan="${CSS.escape(needIds[0])}"]`); if (c && c.scrollIntoView) setTimeout(() => c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); }
   }
   const whoOf = (p) => p.tagline || (tierOf(p) === 'free' ? '用 Google 帳號登入即可' : '進階分析與更高的每日次數');
@@ -680,6 +690,21 @@
     if (!u) { toast('登入後就能預約開放通知'); a.login(); return; }
     const j = await call('/v1/subscribe/request', { plan: p.id, period: 'month', contact: u.email || '', note: '[預約開放通知] 冷啟動期預約，非訂閱申請、不扣款', user_note: '', consent: 'reserve_only' });
     if (j && j._s === 200 && j.ok) toast(`已記下，付費方案開放時會通知 ${u.email || '你'}（不會扣款）`);
+    else if (j && j._s === 429) toast('今天已經預約過了，開放時一定會通知你');
+    else toast('預約失敗，請稍後再試，或從右下角「客服」留言');
+  }
+  /* ★ 2026-11-30 預約早鳥（docs/site_plan/20261130_開放與收費規劃.md：付款維持預約制，預約者階段 C 享終身折扣）：
+     跟「預約通知」同一支後端 /v1/subscribe/request（不需新後端），note 開頭 [預約早鳥]，管理區「訂閱申請」分得出來。不扣款、不開結帳。
+     功能鍵 promo.early（features.js），關掉＝定價頁不出現這一列。 */
+  const earlyOn = () => { try { const P = window.TwPerm; return !(P && P.can && P.can('promo.early') === false); } catch (e) { return true; } };
+  async function early(plans) {
+    try { if (window.TwFunnel) window.TwFunnel('early_click'); } catch (e) { /* 統計失敗不影響預約 */ }
+    const a = A(); const u = a && a.on() ? a.user() : null;
+    if (!a || !a.on()) { toast('會員功能尚未開放，想預約請從右下角「客服」留言'); return; }
+    if (!u) { toast('先用 Google 登入，登入後再按一次「預約早鳥」'); a.login(); return; }
+    const paid = (plans || []).find((p) => tierOf(p) !== 'free' && tierOf(p) !== 'guest') || { id: 'plus' };
+    const j = await call('/v1/subscribe/request', { plan: paid.id, period: 'month', contact: u.email || '', note: '[預約早鳥] 付費開放時享終身折扣，非訂閱申請、不扣款', user_note: '', consent: 'reserve_only' });
+    if (j && j._s === 200 && j.ok) toast(`已預約早鳥，付費開放時會通知 ${u.email || '你'}並套用終身折扣（不會扣款）`);
     else if (j && j._s === 429) toast('今天已經預約過了，開放時一定會通知你');
     else toast('預約失敗，請稍後再試，或從右下角「客服」留言');
   }
