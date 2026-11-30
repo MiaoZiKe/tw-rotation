@@ -7,8 +7,8 @@
    "sha256": "4c960f1d862172852b6a40f38dd2c7c615ca5facce6e96d324f25250c3c8b78d"
   },
   "A_入口與總規則.md": {
-   "id": "1SGpW28TToQSHt0qlOJMgDP3Qd62q05c9",
-   "sha256": "3132674f3c32c83cd5f56506bff4b1f5b1c570db35aa1e86cd0a1d13d5aeab59"
+   "id": "17dATLrw19g_4151n1ZXFy-u98jftL5O5",
+   "sha256": "fd5ae44f7aa65ca30f182430d7a55a160353af78394f1ad59208d13ccfb936b5"
   },
   "B_網站系統與資料管線.md": {
    "id": "1zaqreDmonhy2EjOncykzQqLJ5OdfkPIk",
@@ -23,16 +23,16 @@
    "sha256": "da21cd474f9fdb2c6940e99584803822db83a4d65f0d54fd051576e02eac78f6"
   },
   "E_社群發文.md": {
-   "id": "1QtTIiQUOV4_7DL226Kb9JHm20MdCWsOW",
-   "sha256": "cb69e7db5430c8d249f05e3b2eb1642bd1f78232fc6b876031ced08b85b90d90"
+   "id": "1VVSsG6rRrxbs4E5IC8bjjX4fKi79zuUA",
+   "sha256": "ca8b9c393d5bff2bbac2077b4d9d433eb7b724bd92c7ad9c9316c5e700b00063"
   },
   "F-1_頻道①哩股哩股.md": {
    "id": "1821uLjlJFC34fy9KWUuZLZdMA8C3QYJb",
    "sha256": "e41eef30ef2de5db0e779a6475d12a9810dd489c8f8edd87468e80089e52ac40"
   },
   "F-2_頻道②科技透明圈.md": {
-   "id": "1-tAotUFxE8J1-oIoBINEqUSS4lvzbHBl",
-   "sha256": "cb55b2ab8fe66e020ec63790f8a527fccfe045e6dfdb3e503f7d1e4bba766155"
+   "id": "1YI0QAJ4rkvXIZNskPr3GFHUDrKbSWsQ6",
+   "sha256": "12cf73f6df6efb418742c771c475759f7f18031eb418bffde328d84d988983ee"
   },
   "F-3_頻道③CaffAIne.md": {
    "id": "1wyaIMfdOyu-FlHs1cJzTYWQoBnF9yuRz",
@@ -47,8 +47,8 @@
    "sha256": "f523e62d5ae6e4d73ce4d750027cf50a78e222efc8468bbd9a0b8b242fa3f146"
   },
   "H_組織與對話管理.md": {
-   "id": "1axAXlwKySFE5rOZb757ChkzekWAG__Du",
-   "sha256": "7a8bbc616e2bafc430bee9785ef6083d8fd081321f93d838e583c9e2afa2d38f"
+   "id": "1ZZgStoblQ6HA9EuSgrODqpT7cP0co8St",
+   "sha256": "40c095148929b64d0ae9ee8af5a8b04dd8fcc1bfa0f6e60c020e3294a16b1ba3"
   },
   "I_影片製作_ai-mp4_CaffAIne分支.md": {
    "id": "1z8toiRhL05sgLRRgpVRBR5qv6ejR5qCJ",
@@ -84,6 +84,10 @@
   "1f9YTMTy9H2ESIzGnPD0ZoB4FueJR3boW": "I_影片製作_ai-mp4_科技透明圈分支_至1128.md",
   "1Avg-XSa3zDSmrfY9Z3Mzx8oFYqj60Nnn": "F-2_頻道②科技透明圈_至1129.md",
   "1Yu76Uyi1mwIGkHd6u9nQJ9oDtei86nuS": "H_組織與對話管理_至1129.md",
-  "1GH2xjL4EA_mRlleWyVGY9P7h8ojcKHZk": "I_影片製作_ai-mp4_科技透明圈分支_至1129.md"
+  "1GH2xjL4EA_mRlleWyVGY9P7h8ojcKHZk": "I_影片製作_ai-mp4_科技透明圈分支_至1129.md",
+  "1SGpW28TToQSHt0qlOJMgDP3Qd62q05c9": "A_入口與總規則_至1130.md",
+  "1QtTIiQUOV4_7DL226Kb9JHm20MdCWsOW": "E_社群發文_至1130.md",
+  "1-tAotUFxE8J1-oIoBINEqUSS4lvzbHBl": "F-2_頻道②科技透明圈_至1130.md",
+  "1axAXlwKySFE5rOZb757ChkzekWAG__Du": "H_組織與對話管理_至1130.md"
  }
 }
