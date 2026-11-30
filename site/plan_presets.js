@@ -71,6 +71,9 @@
    · ★ 2026-11-09（Andy 點頭 P-1107-06「02 05 03 04 06」）：新鍵 stock.eventstudy（個股「歷史統計」分頁：除息／財報公布前後的歷史走勢）
      訪客關；註冊會員、Plus、Pro **同權限**：開＋每日 5 檔（法遵 docs/feature_proposals/p1107_06_legal_review.md R14／五之一：律師回覆第 14、15 題前不做 Plus 收費解鎖，
      所以 Plus／Pro 不多給次數、不多給內容）。不在 GRANT_BAN，會出現在「編輯：新會員體驗」清單；體驗次數不預設。
+   · ★★ 2026-11-30（Andy 核准「網站照規劃做」，docs/site_plan/20261130_開放與收費規劃.md）：進階功能（資金輪動 flow.rot、產業鏈 3D ind.3d、籌碼細節 stock.inst／stock.holders、多週期判讀 stock.mtf）
+     訪客每天各 1 次（第 2 次起冷啟動卡叫訪客「免費註冊」）、註冊會員每天各 5 次；訪客 stock.mtf 由關改開＋1 次。Plus／Pro 不動（不限）。體驗額度不預設。
+     features.js 的 limBy 也寫了同樣的值（範本沒寫時就生效）；線上範本已有值的，要 Andy 按「套用建議方案」或在 #admin/perm 手改才會變。
    這支是**資料**，不是設定：改了不會自動生效，要管理者在 #admin/perm 按一次「套用建議方案」。
    ============================================================================ */
 window.TW_PLAN_PRESETS = {
@@ -129,7 +132,7 @@ window.TW_PLAN_PRESETS = {
     "stock.tick": true,
     "stock.k_min": false,
     "stock.k_hour": false,
-    "stock.mtf": false,
+    "stock.mtf": true,
     "stock.ind": false,
     "stock.draw": false,
     "stock.ai": false,
@@ -137,6 +140,7 @@ window.TW_PLAN_PRESETS = {
     "stock.holdings": true,
     "art.list": true,
     "art.read": true,
+    "promo.early": true,
     "art.cat.news": true,
     "art.cat.intro": true,
     "art.cat.know": true,
@@ -148,7 +152,7 @@ window.TW_PLAN_PRESETS = {
     "stock.dividend": true,
     "stock.inst": true,
     "stock.margin": false,
-    "stock.holders": false,
+    "stock.holders": true,
     "stock.bigsmall": false,
     "stock.bigsmall.live": false,
     "stock.news": false,
@@ -190,6 +194,10 @@ window.TW_PLAN_PRESETS = {
     "etf.ret.period": false
    },
    "lims": {
+    "stock.mtf": 1,
+    "stock.holders": 1,
+    "stock.inst": 1,
+    "flow.rot": 1,
     "news.open": 3,
     "flow.sankey.drill": 3,
     "flow.inst.filter": 5,
@@ -297,6 +305,7 @@ window.TW_PLAN_PRESETS = {
     "stock.holdings": true,
     "art.list": true,
     "art.read": true,
+    "promo.early": true,
     "art.cat.news": true,
     "art.cat.intro": true,
     "art.cat.know": true,
@@ -347,6 +356,9 @@ window.TW_PLAN_PRESETS = {
     "etf.ret.period": false
    },
    "lims": {
+    "stock.holders": 5,
+    "stock.inst": 5,
+    "flow.rot": 5,
     "stock.eventstudy": 5,
     "news.open": 5,
     "flow.sankey.drill": 10,
@@ -469,6 +481,7 @@ window.TW_PLAN_PRESETS = {
     "stock.holdings": true,
     "art.list": true,
     "art.read": true,
+    "promo.early": true,
     "art.cat.news": true,
     "art.cat.intro": true,
     "art.cat.know": true,
@@ -613,6 +626,7 @@ window.TW_PLAN_PRESETS = {
     "stock.holdings": true,
     "art.list": true,
     "art.read": true,
+    "promo.early": true,
     "art.cat.news": true,
     "art.cat.intro": true,
     "art.cat.know": true,
