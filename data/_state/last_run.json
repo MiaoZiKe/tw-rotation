@@ -3,7 +3,7 @@
     "twse.price_daily": {
       "ok": true,
       "rows": 1342,
-      "seconds": 0.6,
+      "seconds": 1.4,
       "stale": true
     },
     "official_refresh": {
@@ -16,8 +16,8 @@
     },
     "twse.market": {
       "ok": true,
-      "rows": 20,
-      "seconds": 0.0
+      "rows": 21,
+      "seconds": 0.1
     },
     "market_daily": {
       "stored": 0
@@ -25,12 +25,12 @@
     "tpex.price_daily": {
       "ok": true,
       "rows": 1015,
-      "seconds": 9.5
+      "seconds": 7.1
     },
     "tape.collect": {
       "ok": true,
       "rows": 507769,
-      "seconds": 90.1,
+      "seconds": 117.9,
       "dates_todo": [
         "20261130",
         "20261127",
@@ -62,24 +62,23 @@
     "mis.index_minute": {
       "ok": true,
       "rows": 840,
-      "seconds": 1.1
+      "seconds": 3.0
     },
     "index_intraday": {
-      "stored": 0
+      "stored": 840
     },
     "taifex.futures_minute": {
       "ok": true,
-      "rows": 0,
-      "seconds": 2.0,
-      "skipped": "窗內候選日都處理過或今天的檔還沒出"
+      "rows": 840,
+      "seconds": 1.8
     },
     "news.collect": {
       "ok": true,
       "rows": 141,
-      "seconds": 3.3
+      "seconds": 2.8
     },
     "news": {
-      "stored": 37
+      "stored": 2
     },
     "news.broker_views": {
       "ok": true,
@@ -89,32 +88,32 @@
     },
     "mops.material_news": {
       "ok": true,
-      "rows": 5,
-      "seconds": 0.7
+      "rows": 132,
+      "seconds": 2.0
     },
     "material_news": {
-      "stored": 0
+      "stored": 132
     },
     "macro.intl": {
       "ok": true,
       "rows": 4504,
-      "seconds": 1.0
+      "seconds": 2.1
     },
     "intl_daily": {
-      "stored": 5
+      "stored": 0
     },
     "macro.fred": {
       "ok": true,
-      "rows": 15695,
-      "seconds": 3.9
+      "rows": 15696,
+      "seconds": 5.0
     },
     "macro": {
-      "stored": 0
+      "stored": 1
     },
     "macro.fred_calendar": {
       "ok": true,
       "rows": 20,
-      "seconds": 1.2
+      "seconds": 1.6
     },
     "macro_calendar": {
       "stored": 0
@@ -180,9 +179,15 @@
       "2026-11-30"
     ]
   },
-  "started_at": "2026-11-30T20:39:02.633059+00:00",
-  "finished_at": "2026-11-30T20:56:44.004021+00:00",
-  "duration_seconds": 1061.4,
+  "taifex_minute_days": {
+    "FUT_N": [
+      "2026-11-30",
+      "2026-12-01"
+    ]
+  },
+  "started_at": "2026-11-30T21:32:07.404432+00:00",
+  "finished_at": "2026-11-30T21:50:10.889377+00:00",
+  "duration_seconds": 1083.5,
   "trade_date": null,
   "complete": true,
   "freshness": {
@@ -247,7 +252,7 @@
     },
     {
       "table": "margin_daily",
-      "rows": 2731733,
+      "rows": 2731783,
       "latest": "2026-11-30"
     },
     {
@@ -382,7 +387,7 @@
     },
     {
       "table": "news",
-      "rows": 15540,
+      "rows": 15542,
       "latest": "2026-12-01"
     },
     {
@@ -397,7 +402,7 @@
     },
     {
       "table": "macro",
-      "rows": 15695,
+      "rows": 15696,
       "latest": "2026-11-30"
     },
     {
@@ -452,13 +457,13 @@
     },
     {
       "table": "index_intraday",
-      "rows": 389806,
+      "rows": 390646,
       "latest": "—"
     },
     {
       "table": "material_news",
-      "rows": 7105,
-      "latest": "2026-11-29"
+      "rows": 7237,
+      "latest": "2026-11-30"
     },
     {
       "table": "company_website",
@@ -467,7 +472,7 @@
     },
     {
       "table": "daytrade_daily",
-      "rows": 766575,
+      "rows": 767031,
       "latest": "2026-11-30"
     },
     {
