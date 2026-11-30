@@ -144,7 +144,7 @@ window.TW_SITE_MODE = {
       '#artPcOnly h3{margin:0 0 8px;font-size:20px;font-weight:700}' +
       '#artPcOnly p{margin:0 0 16px;font-size:14px;line-height:1.6;color:var(--ink-2,#aaa)}' +
       '#artPcOnly button,#artPcOnly a{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;border-radius:10px;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}' +
-      '#artPcOnly button{border:0;background:var(--cyan,#22d3ee);color:#00141a}' +
+      '#artPcOnly button{border:0;background:#1d4ed8;color:#fff}' /* 11-30 主控：深底深字看不清→固定深藍底白字（只在手機這張卡） */ +
       '#artPcOnly a{border:1px solid var(--line,rgba(127,127,127,.4));color:var(--ink,#eee);background:transparent}' +
       'html.artpc-on body{overflow:hidden}' +
       '#siteModeBar button{font:inherit;font-size:12px;min-height:28px;padding:2px 12px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}' +
