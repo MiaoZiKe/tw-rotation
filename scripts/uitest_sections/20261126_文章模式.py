@@ -104,12 +104,12 @@ def t_article_mode_1126(b, base, code):
 
     # 站主：完整網站、頁首小標、一般人視角預覽
     c, pg = ctx("admin@example.com")
-    pg.goto(base + "#flow", wait_until="domcontentloaded")
+    pg.goto(base + "#overview", wait_until="domcontentloaded")
     try:
         ag = pg.get_by_role("button", name="同意並繼續"); ag.first.wait_for(timeout=800); ag.first.click(timeout=1000)
     except Exception: pass
     pg.wait_for_timeout(2500)
-    ok(f"★ [{T}] 站主：打 #flow 不被導走", pg.evaluate("location.hash").startswith("#flow"), pg.evaluate("location.hash"))
+    ok(f"★ [{T}] 站主：打 #overview 不被導走", pg.evaluate("location.hash").startswith("#overview"), pg.evaluate("location.hash"))
     ok(f"★ [{T}] 站主：頁首有「文章模式中（一般人只看得到文章）」小標", pg.evaluate("() => /文章模式中/.test((document.getElementById('siteModeBar') || {}).innerText || '')"))
     n_adm = len(pg.evaluate(side))
     ok(f"[{T}] 站主：側欄看得到完整選單（>1 項）", n_adm > 3, n_adm)
