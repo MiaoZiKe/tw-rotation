@@ -103,7 +103,7 @@ Hi 您好～👋
 | 項目 | 狀態（2026-11-30） |
 |---|---|
 | Andy 看片核准（post.md status → approved） | 未 |
-| 法遵審過三支文案與回覆文字（`dm_config.json` legal_pending 拿掉 downstream、mobo、upstream） | 未 |
+| 法遵審過三支文案與回覆文字（`dm_config.json` legal_pending 拿掉 downstream、mobo、upstream） | 11-30 下游、主機板審過已拿掉；上游未過（開場接上一支違反 lessons #104＋公司句補出處，修改句見 `social/tc/queue/20270117_upstream/post.md`），規則 3 先別啟用 |
 | 網站文章三篇上線（連結打得開） | 未建立 |
 | 下游總覽：系列 3 順延一天已套用（`shift_draft_series3_1231.md`） | 草稿，等 Andy 確認下游片過關 |
 | Threads 回覆：程式自動處理（`dm_config.json` post_keywords、threads_reply.texts 已登記），Andy 不用設 | 已登記 |
