@@ -1,6 +1,6 @@
 {
   "_note": "2026-11-09 自動回覆開關（Andy：「CEO 要像人一樣做回覆」）。說明：docs/marketing/social_unit/auto_reply.md。A 層＝回自己貼文底下的留言（預設開）；B 層＝到別人熱門財經串底下回覆（預設關，CEO 確認權限與風險後才開，要開只改 enabled）。",
-  "_updated": "2026-11-09",
+  "_updated": "2026-11-30",
   "a_own": {
     "enabled": true,
     "threads": true,
@@ -12,15 +12,33 @@
     "max_delay_min": 75
   },
   "b_others": {
-    "enabled": false,
+    "enabled": true,
     "threads": true,
-    "per_day_min": 8,
-    "per_day_max": 15,
-    "min_gap_min": 25,
+    "per_day_min": 1,
+    "per_day_max": 2,
+    "min_gap_min": 60,
     "max_post_age_hours": 12,
     "per_keyword": 10,
-    "keywords": ["台股", "外資", "台積電", "ETF", "高股息", "財報", "輝達", "AI伺服器", "美股", "降息", "股市", "0050"]
+    "keywords": [
+      "台股",
+      "外資",
+      "台積電",
+      "ETF",
+      "高股息",
+      "財報",
+      "輝達",
+      "AI伺服器",
+      "美股",
+      "降息",
+      "股市",
+      "0050"
+    ],
+    "search": false,
+    "_note": "2026-11-30 Andy「①提案都做」：恢復熱門串留言，每天 1～2 則（守則見 auto_reply.md 第七節）。search=false：關鍵字搜尋沒過 Meta 審查（403），只用 social/reply/b_targets.txt 的人工網址。"
   },
-  "window": {"start": "09:00", "end": "23:00"},
+  "window": {
+    "start": "09:00",
+    "end": "23:00"
+  },
   "blacklist": []
 }

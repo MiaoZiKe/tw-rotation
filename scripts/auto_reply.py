@@ -233,7 +233,7 @@ def collect_b(st, q, env, now, search=S.search, tcall=threads_call) -> dict:
     """B 層：關鍵字搜熱門串，挑「最近 12 小時、不是自己、沒碰過的作者、內容不踩紅線」的當候選。
     權限還沒過審（只搜得到自己的貼文）→ 記錄 permission=own_only，不產生候選。"""
     b, res = q["b_others"], {"new": 0, "skipped": 0, "errors": [], "permission": "off"}
-    if not b.get("enabled"):
+    if not b.get("enabled") or not b.get("search", True):   # 2026-11-30：search=false＝只用 b_targets.txt 人工網址，不打關鍵字搜尋（沒過審只會 403）
         return res
     tok = (env.get("THREADS_ACCESS_TOKEN") or "").strip()
     if not tok:

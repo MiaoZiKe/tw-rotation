@@ -52,8 +52,9 @@ def test_skip_reason():
 
 def test_quota_defaults_a_on_b_off():
     x = AR.load_quota(ROOT / "docs" / "marketing" / "social_unit" / "reply_quota.json")
-    assert x["a_own"]["enabled"] is True and x["b_others"]["enabled"] is False
-    assert 8 <= x["b_others"]["per_day_min"] <= x["b_others"]["per_day_max"] <= 15
+    # 2026-11-30 Andy「①提案都做」：B 層開、只用人工網址（search=false）、每天 1～2 則（守則上限 3）
+    assert x["a_own"]["enabled"] is True and x["b_others"]["enabled"] is True and x["b_others"]["search"] is False
+    assert 1 <= x["b_others"]["per_day_min"] <= x["b_others"]["per_day_max"] <= 3
     assert x["window"] == {"start": "09:00", "end": "23:00"}
 
 
@@ -213,13 +214,19 @@ def test_prune_drops_text_after_7_days():
 def test_b_collect_own_only_makes_no_candidates():
     st = {"items": {}}
     rows = [{"id": "1", "text": "x", "username": "liguligu0818", "keyword": "台股"}]
-    r = AR.collect_b(st, q(enabled=True), {"THREADS_ACCESS_TOKEN": "x"}, NOW, search=lambda *a, **k: (rows, ""),
+    r = AR.collect_b(st, q(enabled=True, search=True), {"THREADS_ACCESS_TOKEN": "x"}, NOW, search=lambda *a, **k: (rows, ""),
                      tcall=fake_threads)
     assert r["permission"] == "own_only" and st["items"] == {}
 
 
+def test_b_collect_search_off_skips_keyword_search():
+    r = AR.collect_b({"items": {}}, q(enabled=True, search=False), {"THREADS_ACCESS_TOKEN": "x"}, NOW,
+                     search=lambda *a, **k: 1 / 0)
+    assert r["permission"] == "off"
+
+
 def test_b_collect_off_by_default():
-    r = AR.collect_b({"items": {}}, q(), {"THREADS_ACCESS_TOKEN": "x"}, NOW, search=lambda *a, **k: 1 / 0)
+    r = AR.collect_b({"items": {}}, q(enabled=False), {"THREADS_ACCESS_TOKEN": "x"}, NOW, search=lambda *a, **k: 1 / 0)
     assert r["permission"] == "off"
 
 
