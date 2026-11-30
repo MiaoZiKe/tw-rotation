@@ -44,7 +44,7 @@ def test_channels_json三個頻道與資料夾開關_水下蝦米不接():
         assert c["per_day"] == (2 if code in ("caffaine", "healing") else 1)   # 2026-11-15 Andy：「我決定每天兩隻 Reels」（caffaine）；2026-11-16 Andy「放寬」（healing）
         assert c["queue"] == ROOT / f"docs/marketing/channels/{code}/queue"
     q = {k: json.loads(v["quota"].read_text(encoding="utf-8")) for k, v in chs.items()}
-    assert q["tech"]["live"] is True and q["caffaine"]["live"] is True
+    assert q["tech"]["live"] is True and q["caffaine"]["live"] is False   # 2026-11-30 Andy：「AI頻道也是」停擺
     assert not (ROOT / "docs/marketing/channels/shrimp").exists(), "Andy 11-09：「Shrimp_01010909 不用」"
     # 2026-11-15 Andy 同意談晴說礙放量（影片＋輪播同一天＝IG 2 則）→ healing 上限 2，其他頻道維持 1
     # 2026-11-15 Andy：「我決定每天兩隻 Reels」→ caffaine 也是 2（兩個時段各 1 則）；tech 維持 1

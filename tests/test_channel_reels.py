@@ -437,7 +437,7 @@ def test_caffaine設定_兩時段_release_每天2則():
     c = hp.load_channels()["caffaine"]
     assert c["slots"] == SLOTS and c["video_host"] == "release" and c["per_day"] == 2
     q = json.loads(c["quota"].read_text(encoding="utf-8"))
-    assert q["live"] is True and q["per_day"] == 2
+    assert q["live"] is False and q["per_day"] == 2   # 2026-11-30 Andy：「AI頻道也是」停擺
     for code in ("healing", "tech"):                                   # 其他頻道不變
         o = hp.load_channels()[code]
         assert "slots" not in o and "video_host" not in o

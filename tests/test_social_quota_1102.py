@@ -67,14 +67,16 @@ def manifest(tmp_path, kind, t="2026-11-02T08:20:00+08:00", **extra):
 def test_真開關檔就是降量規格():
     q = json.loads(REAL.read_text(encoding="utf-8"))
     assert "同意降量" in q["note"]
-    # 11-09 暫停 → 2026-11-16 Andy：「B 同意，恢復盤後自動主貼文」→ 盤後 Threads 開、限動仍關
-    assert q["live"]["close"]["threads"] is True and q["live"]["close"]["ig_story"] is False
+    # 11-09 暫停 → 11-16 恢復盤後 Threads → 2026-11-30 Andy：「哩股哩股 完全停擺 暫時不規劃」→ 全關
+    assert q["live"]["close"]["threads"] is False and q["live"]["close"]["ig_story"] is False
+    assert "完全停擺" in q["pause_1130"]
+    assert q["queue"]["manual"] == {"threads": False, "ig": False} and q["ig"]["reels_weekly"] is False
     assert "恢復盤後自動主貼文" in q["live"]["close"]["_note"]
     for k in ("premarket", "intraday", "credit"):
         assert q["live"][k] == {"threads": False, "ig_story": False}, k
     assert q["queue"]["news"] == {"threads": False, "ig": False}
-    assert q["queue"]["manual"] == {"threads": True, "ig": True}
-    assert post_quota.any_on("close") and not post_quota.any_on("premarket") and not post_quota.any_on("news")
+    assert q["queue"]["manual"] == {"threads": False, "ig": False}      # 11-30 頻道①停擺，手寫也關
+    assert not post_quota.any_on("close") and not post_quota.any_on("premarket") and not post_quota.any_on("news")
 
 
 def test_開關檔壞掉或不見就用內建降量規格(tmp_path, monkeypatch):
@@ -159,7 +161,7 @@ def test_close_inst_開關():
     assert post_quota.live_kind({"kind": "close"}) == "close"
     assert post_quota.live_kind({}) == "intraday"
     q = json.loads(REAL.read_text(encoding="utf-8"))
-    assert not post_quota.any_on("close_inst", q) and post_quota.any_on("close", q)      # 11-16 起 close 恢復，補充貼文仍關
+    assert not post_quota.any_on("close_inst", q) and not post_quota.any_on("close", q)      # 11-30 頻道①停擺：close 與補充貼文都關
     assert not post_quota.any_on("close_inst", {"live": {"close": {"threads": True}}, "queue": {}})      # 不吃 close 的開關
     assert post_quota.any_on("close_inst", {"live": {"close_inst": {"threads": True}}, "queue": {}})      # Andy 說要放量才加這一格
 
@@ -188,7 +190,17 @@ def _q(tmp_path, name, body, images=""):
     return q
 
 
+
+def _手寫開(tmp_path, monkeypatch):
+    """11-30 起真開關檔的手寫佇列也關了；這兩支測的是「主題文章擋、手寫照發」的邏輯，改用手寫開著的副本。"""
+    q = json.loads(REAL.read_text(encoding="utf-8"))
+    q["queue"]["manual"] = {"threads": True, "ig": True}
+    p = tmp_path / "quota_manual_on.json"
+    p.write_text(json.dumps(q, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setenv("POST_QUOTA_FILE", str(p))
+
 def test_Threads_主題文章不送請求_改回草稿_手寫照發(tmp_path, monkeypatch, capsys):
+    _手寫開(tmp_path, monkeypatch)
     sent = []
     monkeypatch.setattr(tp, "publish_chain", lambda posts, token, images=None: sent.append(posts) or [{"id": "1", "permalink": "https://threads/x"}])
     monkeypatch.setattr(tp, "_call", lambda *a, **k: (_ for _ in ()).throw(AssertionError("不該連 Threads API")))
@@ -206,6 +218,7 @@ def test_Threads_主題文章不送請求_改回草稿_手寫照發(tmp_path, mo
 
 
 def test_IG_主題文章不送請求_改回草稿_手寫照發(tmp_path, monkeypatch, capsys):
+    _手寫開(tmp_path, monkeypatch)
     sent = []
     monkeypatch.setattr(ip, "publish", lambda imgs, cap, token: sent.append(cap) or {"permalink": "https://www.instagram.com/p/x/"})
     monkeypatch.setattr(ip, "_call", lambda *a, **k: (_ for _ in ()).throw(AssertionError("不該連 IG API")))
