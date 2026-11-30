@@ -66,81 +66,9 @@
   "disclaimer": "研究用，不是買賣建議，不會下單。",
   "start": "2026-10-29",
   "status": "ok",
-  "rows_added": 2,
+  "rows_added": 0,
   "signal_rows_added": 0,
   "data_last": "2026-11-30",
-  "watch_top": [
-   {
-    "rank": 1,
-    "code": "3029",
-    "name": "零壹",
-    "group": "ind_資訊服務業",
-    "score": 96.5
-   },
-   {
-    "rank": 2,
-    "code": "6667",
-    "name": "信紘科",
-    "group": "semi_facility",
-    "score": 93.6
-   },
-   {
-    "rank": 3,
-    "code": "4916",
-    "name": "事欣科",
-    "group": "ems",
-    "score": 91.9
-   },
-   {
-    "rank": 4,
-    "code": "6199",
-    "name": "天品",
-    "group": "ind_其他",
-    "score": 91.3
-   },
-   {
-    "rank": 5,
-    "code": "6108",
-    "name": "競國",
-    "group": "ind_電子零組件業",
-    "score": 89.5
-   },
-   {
-    "rank": 6,
-    "code": "2480",
-    "name": "敦陽科",
-    "group": "ind_資訊服務業",
-    "score": 89.2
-   },
-   {
-    "rank": 7,
-    "code": "3701",
-    "name": "大眾控",
-    "group": "ind_電腦及週邊設備業",
-    "score": 88.8
-   },
-   {
-    "rank": 8,
-    "code": "3147",
-    "name": "大綜",
-    "group": "ind_資訊服務業",
-    "score": 88.2
-   },
-   {
-    "rank": 9,
-    "code": "2355",
-    "name": "敬鵬",
-    "group": "ind_電子零組件業",
-    "score": 88.1
-   },
-   {
-    "rank": 10,
-    "code": "6782",
-    "name": "視陽",
-    "group": "ind_生技醫療業",
-    "score": 86.3
-   }
-  ],
   "SWING": {
    "nav": 9349730.902114296,
    "positions": [],
@@ -152,5 +80,5 @@
    "tomorrow_candidates": []
   }
  },
- "generated": "2026-11-30T08:11Z"
+ "generated": "2026-11-30T08:23Z"
 }
