@@ -7,12 +7,30 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pandas as pd
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import social_live_news as LN
 import social_snap as ss
 
 TPE = ZoneInfo("Asia/Taipei")
+
+# 公司簡稱固定成假名單：原本讀本機資料湖 company_info（要有 pyarrow＋data/），環境不齊時名單變空，
+# 「台積電…」這類標題就判不出提到上市櫃公司（2026-11-30 修：測試不再依賴執行環境）。
+# 名單＝真實 company_info 裡、會出現在本檔假資料的那幾個簡稱（含「聯發」「通訊」這類會被子字串比中的）。
+FAKE_NAMES = sorted(["91APP", "全台", "創意", "力士", "台積電", "數字", "是方", "智原", "欣興", "穩懋", "聯發", "聯發科", "通訊"],
+                    key=len, reverse=True)
+
+
+# news_facts（新聞描述取數字時找主體）也是讀資料湖的代號→簡稱，一樣換成固定假名單
+FAKE_CODE_NAMES = {"2330": "台積電", "2454": "聯發科", "3035": "智原", "3037": "欣興", "3105": "穩懋", "3443": "創意", "6561": "是方"}
+
+
+@pytest.fixture(autouse=True)
+def _fixed_company_names(monkeypatch):
+    import news_facts as NF
+    monkeypatch.setattr(LN, "_NAMES", FAKE_NAMES)
+    monkeypatch.setattr(NF, "_NAMES", dict(FAKE_CODE_NAMES))
 NOW_ID = datetime(2026, 10, 29, 12, 0, tzinfo=TPE)
 NOW_CL = datetime(2026, 10, 29, 16, 30, tzinfo=TPE)
 

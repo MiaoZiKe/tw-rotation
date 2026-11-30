@@ -4,6 +4,7 @@
 FB 失敗不影響 IG／Threads；不重發；--fb-only 補發；只讀檢查不印權杖。
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -249,9 +250,10 @@ def bfrun(tmp_path, now, bf=BF):
     return tc.fb_backfill(dict(FENV), T(now), False, queue=tmp_path / "q", state_dir=tmp_path / "s", bf=bf)
 
 
-def test_正式補發設定檔_起點2nm_時段0800與2000():
+def test_正式補發設定檔_起點2nm_時段0800_1200_1800():
+    # 2026-11-25 Andy：「要更快追上的話 好」→ 加一個時段；同日「08:00、14:00->12:00、20:00-> 18:00」→ 改成 08:00、12:00、18:00
     bf = tc.load_backfill()
-    assert bf["start"] == "20261115_2nm" and bf["slots"] == ["08:00", "20:00"] and bf["max_tries"] == 3
+    assert bf["start"] == "20261115_2nm" and bf["slots"] == ["08:00", "12:00", "18:00"] and bf["max_tries"] == 3
     assert T(bf["not_before"]) == T("2026-11-23T20:00+08:00")
 
 
@@ -344,12 +346,14 @@ def test_清單清空後新影片恢復馬上同步FB(monkeypatch, tmp_path):
     assert "fb_slot" not in (a / "post.md").read_text()
 
 
-def test_800v試發紀錄已清_回到待補清單():
+def test_800v試發紀錄已清_之後由追進度正式補發():
+    # 11-23 試發那支（1627704606040910）已清掉、回到待補清單；11-26 18:00 時段由追進度正式補發，兩邊紀錄要一致
     head = (Path(tc.ROOT) / "social" / "tc" / "queue" / "20261122_800v" / "post.md").read_text()
-    assert "ids_fb" not in head and "1627704606040910" not in head
+    assert "1627704606040910" not in head and "fb_via: backfill" in head
+    ids = re.search(r"^ids_fb: (\d+)$", head, re.M).group(1)
     st = json.loads((Path(tc.ROOT) / "state" / "tc" / "posted.json").read_text())
     e = next(x for x in st["posts"] if x["id"] == "20261122_800v")
-    assert "fb" not in e and "ids_fb" not in e
+    assert "1627704606040910" not in json.dumps(e) and e["ids_fb"] == ids and ids in e["fb"]
 
 
 def test_工作流有追進度一步且監工看得到():
