@@ -29,6 +29,9 @@ window.TW_SITE_MODE = {
   var root = document.documentElement;
   var PV_KEY = 'tw.artonly.pv';
   /* 放行的路由第一段（其餘一律導去 #articles） */
+  /* ★ 2026-11-30 階段 A：文章底部「看即時數據」連過去的兩頁（桌機已穩定）也放行；手機開到會蓋「請用電腦開完整版」（liveUI） */
+  var LIVE = ['flow', 'heatmap'];
+  var FROM_KEY = 'tw.artlive.from';
   var ALLOW = ['articles', 'article', 'pricing', 'notices', 'support', 'terms', 'privacy', 'privacy-promo', 'disclaimer', 'refund', 'data-deletion', 'leave'];
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -61,7 +64,7 @@ window.TW_SITE_MODE = {
   function guard() {
     if (!active()) return false;
     var h = headOf();
-    if (h && ALLOW.indexOf(h) >= 0) return false;
+    if (h && (ALLOW.indexOf(h) >= 0 || LIVE.indexOf(h) >= 0)) return false;
     location.replace('#articles');
     return true;
   }
@@ -72,6 +75,45 @@ window.TW_SITE_MODE = {
     root.classList.toggle('artonly-adm', !!C.articlesOnly && isAdmin() && !on);
     banner();
     if (on) guard();
+    liveUI();
+  }
+
+  /* ---------------- 看即時數據：桌機頂部一條「回到文章」；手機整頁蓋「請用電腦開完整版」 ---------------- */
+  function isPhone() { return root.classList.contains('m4') || window.innerWidth <= 640; }
+  function backHash() { var f = ssGet(FROM_KEY); return f && /^#article(s)?(\/|$)/.test(f) ? f : '#articles'; }
+  function liveUI() {
+    var on = active() && LIVE.indexOf(headOf()) >= 0;
+    var phone = on && isPhone();
+    root.classList.toggle('artlive-on', on && !phone);
+    var bar = document.getElementById('artLiveBar');
+    if (on && !phone) {
+      if (!bar) {
+        bar = document.createElement('div'); bar.id = 'artLiveBar'; bar.setAttribute('role', 'status');
+        document.body.insertBefore(bar, document.body.firstChild);
+      }
+      var h = '<b>即時數據</b><span>目前開放資金流向排行、族群熱度兩頁，其他功能整理中</span><a href="' + backHash() + '" id="artLiveBack">← 回到文章</a>';
+      if (bar.dataset.h !== h) { bar.innerHTML = h; bar.dataset.h = h; }
+    } else if (bar) bar.remove();
+    var ov = document.getElementById('artPcOnly');
+    if (phone) {
+      if (!ov) {
+        ov = document.createElement('div'); ov.id = 'artPcOnly'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'artPcT');
+        document.body.appendChild(ov);
+        ov.addEventListener('click', function (ev) {
+          var b = ev.target.closest && ev.target.closest('#artPcCopy'); if (!b) return;
+          var url = location.href;
+          var done = function () { b.textContent = '已複製網址'; };
+          try { navigator.clipboard.writeText(url).then(done, function () { window.prompt('複製這個網址，用電腦打開', url); }); } catch (e) { window.prompt('複製這個網址，用電腦打開', url); }
+        });
+      }
+      ov.innerHTML = '<div class="pcc"><div class="pci" aria-hidden="true">🖥</div><h3 id="artPcT">請用電腦開完整版</h3>' +
+        '<p>這一頁的手機版還在整理中，用電腦打開同一個網址就能看完整的即時數據。</p>' +
+        '<button type="button" id="artPcCopy">複製網址</button><a href="' + backHash() + '" id="artPcBack">回到文章</a></div>';
+      root.classList.add('artpc-on');
+    } else {
+      if (ov) ov.remove();
+      root.classList.remove('artpc-on');
+    }
   }
 
   /* ---------------- 樣式：只留「精選文章」 ---------------- */
@@ -92,6 +134,19 @@ window.TW_SITE_MODE = {
       /* 站主頁首小標 */
       '#siteModeBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;padding:6px 16px;font-size:12.5px;line-height:1.5;background:color-mix(in srgb,var(--amber,#f5a524) 18%,var(--panel,#111));color:var(--ink,#eee);border-bottom:1px solid color-mix(in srgb,var(--amber,#f5a524) 45%,transparent)}' +
       '#siteModeBar b{font-weight:700}' +
+      /* 看即時數據：桌機頂部回到文章條；手機全頁提示 */
+      '#artLiveBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 16px;font-size:13px;line-height:1.5;background:color-mix(in srgb,var(--cyan,#22d3ee) 12%,var(--panel,#111));color:var(--ink,#eee);border-bottom:1px solid color-mix(in srgb,var(--cyan,#22d3ee) 40%,transparent)}' +
+      '#artLiveBar b{font-weight:700}#artLiveBar span{color:var(--ink-2,#aaa)}' +
+      '#artLiveBar a{margin-left:auto;display:inline-flex;align-items:center;min-height:28px;padding:2px 14px;border-radius:999px;border:1px solid currentColor;color:var(--cyan,#22d3ee);text-decoration:none;font-weight:600}' +
+      '#artPcOnly{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px;background:var(--bg,#0b0f14)}' +
+      '#artPcOnly .pcc{width:100%;max-width:360px;padding:24px 16px;border:1px solid var(--line,rgba(127,127,127,.3));border-radius:12px;background:var(--panel,#111);text-align:center;color:var(--ink,#eee)}' +
+      '#artPcOnly .pci{font-size:40px;line-height:1;margin-bottom:12px}' +
+      '#artPcOnly h3{margin:0 0 8px;font-size:20px;font-weight:700}' +
+      '#artPcOnly p{margin:0 0 16px;font-size:14px;line-height:1.6;color:var(--ink-2,#aaa)}' +
+      '#artPcOnly button,#artPcOnly a{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;border-radius:10px;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}' +
+      '#artPcOnly button{border:0;background:var(--cyan,#22d3ee);color:#00141a}' +
+      '#artPcOnly a{border:1px solid var(--line,rgba(127,127,127,.4));color:var(--ink,#eee);background:transparent}' +
+      'html.artpc-on body{overflow:hidden}' +
       '#siteModeBar button{font:inherit;font-size:12px;min-height:28px;padding:2px 12px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}' +
       '#siteModeBar button:hover{background:color-mix(in srgb,currentColor 14%,transparent)}';
     document.head.appendChild(s);
@@ -122,9 +177,10 @@ window.TW_SITE_MODE = {
   function boot() { css(); paint(); }
   /* 先在最早的時間點決定一次（還沒畫任何東西）：沒登入記號的訪客一進站就直接落在 #articles，不會先閃一下總覽 */
   if (C.articlesOnly && !hasTok() && !preview()) { root.classList.add('artonly'); guard(); }
-  window.addEventListener('hashchange', function () { guard(); });
+  window.addEventListener('hashchange', function () { guard(); liveUI(); });
+  window.addEventListener('resize', function () { liveUI(); });
   ['tw:account', 'tw:account-config'].forEach(function (ev) { window.addEventListener(ev, function () { try { var A = window.TwAccount; if (A && A.user && A.user()) settled = true; } catch (e) { /* 等 3 秒保底 */ } paint(); }); });
-  window.TwSiteMode = { active: active, paint: paint, allow: ALLOW.slice(), articlesOnly: function () { return !!C.articlesOnly; } };
+  window.TwSiteMode = { active: active, paint: paint, allow: ALLOW.slice(), live: LIVE.slice(), articlesOnly: function () { return !!C.articlesOnly; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   /* 登入快取還沒被確認前，持有權杖的人可能是站主：3 秒後若仍不是站主就補一次守門 */
   if (hasTok()) setTimeout(function () { settled = true; paint(); }, 3000);

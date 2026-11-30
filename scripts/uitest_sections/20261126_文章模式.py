@@ -8,7 +8,8 @@ import json as _am_json
 import re as _am_re
 
 _AM_API = "https://acct1126am.example.test"
-_AM_TOOLS = ["#overview", "#flow", "#stock/2330", "#industry", "#heatmap", "#market/credit", "#etf", "#watch", "#explore", "#season", "#earnings", ""]
+# 11-30 階段 A：#flow、#heatmap 改為放行（文章底部「看即時數據」），驗收在 20261130_文章看即時數據.py
+_AM_TOOLS = ["#overview", "#stock/2330", "#industry", "#market/credit", "#etf", "#watch", "#explore", "#season", "#earnings", ""]
 
 
 def t_article_mode_1126(b, base, code):

@@ -118,6 +118,9 @@
       desc: '精選文章內嵌影片下方的「下載影片」鈕（關掉：鈕換成「登入後可下載」，影片仍可直接播放）', veil: [], mark: [], block: [] },
     Object.assign(box('art.read', 'articles', '閱讀文章（單篇）', ['#artPost'], '點進去讀一篇文章（內文、圖表、相關台股）；每日次數＝每天能讀幾篇，同一篇同一天重看不重算'),
       { route: /^#article\//, qunit: '篇' }),
+    /* ★ 2026-11-30 階段 A（docs/site_plan/20261130_開放與收費規劃.md）：文章底部「看即時數據」入口（連資金流向排行、族群熱度）。
+       四個方案都開、不計次＝導流入口；被連過去的頁照各自的功能鍵計次（flow.rot、heat.market）。關掉＝文章底部那一段不出現。 */
+    { id: 'art.live', name: '文章底部「看即時數據」入口', cat: 'articles', def: true, kind: 'bool', desc: '每篇文章底部兩顆入口（資金流向排行、族群熱度）＋預約早鳥連結；關掉：整段不顯示', veil: [], mark: [], block: [] },
     Object.assign(box('art.cat.news', 'articles', '比比快訊（單篇）', ['#artPost[data-cat="news"]'], '「比比快訊」類別的文章內文（關掉：只有這一類的單篇蓋需開通卡，其他類別照常）'), { route: /^#article\//, qunit: '篇' }),
     Object.assign(box('art.cat.intro', 'articles', '比比產業鏈（單篇）', ['#artPost[data-cat="intro"]'], '「比比產業鏈」類別的文章內文（關掉：只有這一類的單篇蓋需開通卡，其他類別照常）'), { route: /^#article\//, qunit: '篇' }),
     Object.assign(box('art.cat.know', 'articles', '比比知識（單篇）', ['#artPost[data-cat="know"]'], '「比比知識」類別的文章內文（關掉：只有這一類的單篇蓋需開通卡，其他類別照常）'), { route: /^#article\//, qunit: '篇' }),
