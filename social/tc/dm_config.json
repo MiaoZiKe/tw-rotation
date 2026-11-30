@@ -1,567 +1,567 @@
 {
- "note": "頻道②「科技透明圈」留言關鍵字自動回覆設定（2026-11-08 Andy：「讀主留言我自動傳訊息功能，傳之前還會檢查是否有追蹤」）。Worker workers/tc-dm（IG 私訊）與 scripts/tc_threads_replies.py（Threads 公開回覆）都讀這個檔；改這裡、推 main 即生效（Worker 5 分鐘內會讀到新版）。",
- "legal_reviewed": true,
- "legal_note": "2026-11-09 法遵審過，修改後可用；追蹤門檻屬未確認風險，依 Andy 指示保留，可用 follow_gate 關閉。2026-11-15 法遵再審：2nm 留言回覆、預設文字、廣達出處句改完可發（措辭「完整解說」、待遇數字固定附「出處：網友公開分享，非公司公告」）。2026-11-16 euv（曝光機）回覆文字照 2nm 已審過的同一套措辭只換標題與文章網址；tc-channel-lead 依法遵清單自查（無投資建議、估算／廠商規格有標），。2026-11-16 法遵複審：euv（曝光機）貼文、留言回覆句可發。 2026-11-16 offer（兩份 offer 怎麼比）回覆文字照 euv 已審過的同一套措辭只換標題與文章網址。 2026-11-17 yield（晶圓良率）回覆文字照 offer 已審過的同一套措辭只換標題與文章網址。 2026-11-23 依 Andy 指示（「幫我先把留言回覆改成『已經將XXX完整內容私訊您囉!~』」「Threads請他訊IG」）：IG 與 Threads 的公開回覆只改措辭成一句話（IG＝已經將「主題」完整內容私訊您囉!~；Threads＝請到 IG 私訊關鍵字），沒有新事實、不放網址；主題沿用各篇已審過的標題。 2026-11-27 法遵審過 gas（特用氣體）、pad（研磨墊）、utility（水氣電）、probe1（探針卡-1）、dicing（晶圓切割）五支貼文與回覆文字，可發（dicing 改一句市場地位措辭）。 2026-11-27 法遵審過 twequip、target、precursor、chem、parts、cleanroom、probe2、wirebond、pkgmat、flipchip、fanout、pkgequip、abf 十三支貼文與回覆文字，可發（wirebond、flipchip 文案公司句補「（公司官網）」出處）。 2026-11-27 法遵審過 wafer1、wafer2、mask1、mask2、resist1、resist2、asml、amat、lam、tel、kla 十一支貼文與回覆文字，可發（wafer2、mask1、mask2、resist1 文案市場地位句補出處；amat「答案是應用材料」改「其中一家大廠是」，網站文章結論同步）。 2026-11-28 法遵審過 abfsub（ABF 載板）、bt（BT 載板）兩支貼文、IG 私訊、Threads 回覆與網站文章，可發：無投資建議、無個股推薦或目標價，公司描述中立且標出處、市占不寫；bt「約九成出自日東紡」依頻道負責人決定保留（TrendForce、DIGITIMES 2026/2/4、Tom's Hardware 三家一致），文案、出處列、文章每處標「媒體報導（研調估計）」；「分析師認為」補「（媒體轉述）」；日東紡擴廠、台玻出貨分開標出處；文章日東紡 3.6 倍標「媒體轉述、尚未讀到原文」；abfsub 原樣通過。 2026-11-29 法遵審過系列 3 後段 glass、tester、finaltest、icdist、ccl、cufoil（貼文文案＋IG 私訊＋Threads 回覆＋網站文章）：無投資建議、無個股推薦或目標價、無股票代號，公司描述中立且標出處、市占一律不寫；tester「媒體報導公司說法」改「媒體報導、公司說法」並補測試機廠商出處標籤；finaltest「快的賣高價」改「快的分到較高等級」（無價格出處）、測試時間倍數標明為媒體轉述愛德萬執行長說法；icdist「原廠通常只接大客戶」補「（媒體報導）」；cufoil 公司句出處標籤改「媒體報導、公司說法」、「這最難」改「兩者互相拉扯」（無出處的難度排名）；glass、ccl 原樣通過，已拿掉。 2026-11-30 法遵審過 downstream（下游總覽）、mobo（AI 伺服器主機板）貼文文案＋IG 私訊＋Threads 回覆：無投資建議、無個股推薦或目標價、無股票代號，公司描述中立且標出處、市占不寫，原樣通過，已拿掉。upstream（上游總覽）未過：開場接上一支違反 lessons #104、公司句缺出處標籤，待改完複審。",
- "keywords": [
-  "透明"
- ],
- "keywords_note": "全域關鍵字：任何一篇的留言含這些字都會觸發，回該篇的內容（該篇沒設就回 default）。沒有專屬關鍵字的貼文就靠它。",
- "post_keywords": {
-  "_note": "每篇專屬關鍵字（2026-11-15 Andy：「往後製作影片後面可以補上 留言『XXXX』我就把資訊傳給他，IG Thread 都是」）。鍵＝佇列資料夾名稱（例 20261122_2nm），或只寫日期後那段（例 2nm，影片還沒排進佇列時用）。只在那一篇觸發；影片文案最後一行「留言「X」…」的 X 一定要列在這裡（pytest 會查）。規則在 scripts/tc_dm_keys.py。",
-  "2nm": [
-   "2奈米",
-   "兩奈米",
-   "2nm"
-  ],
-  "euv": [
-   "曝光機",
-   "EUV",
-   "極紫外光"
-  ],
-  "offer": [
-   "整包",
-   "offer"
-  ],
-  "yield": [
-   "良率"
-  ],
-  "packaging": [
-   "封裝"
-  ],
-  "hbm": [
-   "堆疊",
-   "HBM"
-  ],
-  "cooling": [
-   "液冷"
-  ],
-  "server": [
-   "伺服器"
-  ],
-  "800v": [
-   "供電"
-  ],
-  "waferflow": [
-   "流程"
-  ],
-  "etch": [
-   "蝕刻"
-  ],
-  "deposition": [
-   "沉積"
-  ],
-  "cmp": [
-   "研磨"
-  ],
-  "icdesign": [
-   "IC設計"
-  ],
-  "foundry": [
-   "代工"
-  ],
-  "metrology": [
-   "量測"
-  ],
-  "clean": [
-   "清洗"
-  ],
-  "implant": [
-   "佈植",
-   "離子"
-  ],
-  "oxidation": [
-   "氧化"
-  ],
-  "wafer1": [
-   "拉晶"
-  ],
-  "wafer2": [
-   "磊晶"
-  ],
-  "mask1": [
-   "光罩"
-  ],
-  "mask2": [
-   "光罩盒"
-  ],
-  "resist1": [
-   "光阻"
-  ],
-  "resist2": [
-   "顯影"
-  ],
-  "asml": [
-   "ASML"
-  ],
-  "amat": [
-   "應材"
-  ],
-  "lam": [
-   "科林"
-  ],
-  "tel": [
-   "東京威力"
-  ],
-  "kla": [
-   "科磊",
-   "KLA"
-  ],
-  "twequip": [
-   "設備廠"
-  ],
-  "gas": [
-   "氣體"
-  ],
-  "chem": [
-   "化學品"
-  ],
-  "pad": [
-   "研磨墊"
-  ],
-  "utility": [
-   "水氣電"
-  ],
-  "probe1": [
-   "探針卡"
-  ],
-  "dicing": [
-   "切割"
-  ],
-  "target": [
-   "靶材"
-  ],
-  "precursor": [
-   "前驅物"
-  ],
-  "parts": [
-   "耗材"
-  ],
-  "cleanroom": [
-   "無塵室"
-  ],
-  "probe2": [
-   "探針卡廠"
-  ],
-  "wirebond": [
-   "打線"
-  ],
-  "pkgmat": [
-   "錫球"
-  ],
-  "flipchip": [
-   "覆晶"
-  ],
-  "fanout": [
-   "扇出"
-  ],
-  "pkgequip": [
-   "封裝設備"
-  ],
-  "abf": [
-   "ABF"
-  ],
-  "abfsub": [
-   "載板"
-  ],
-  "bt": [
-   "BT"
-  ],
-  "mature": [
-   "成熟製程"
-  ],
-  "memfab": [
-   "記憶體廠"
-  ],
-  "compound": [
-   "化合物"
-  ],
-  "reclaim": [
-   "再生晶圓"
-  ],
-  "carrier": [
-   "晶圓盒"
-  ],
-  "fa": [
-   "故障分析"
-  ],
-  "paymix": [
-   "年薪"
-  ],
-  "glass": [
-   "玻璃基板"
-  ],
-  "tester": [
-   "測試機"
-  ],
-  "finaltest": [
-   "最終測試"
-  ],
-  "icdist": [
-   "通路"
-  ],
-  "ccl": [
-   "銅箔基板"
-  ],
-  "cufoil": [
-   "玻纖布"
-  ],
-  "jobshift": [
-   "職缺"
-  ],
-  "anymajor": [
-   "科系"
-  ],
-  "downstream": [
-   "下游"
-  ],
-  "mobo": [
-   "主機板"
-  ],
-  "upstream": [
-   "設計公司"
-  ],
-  "talentgap": [
-   "缺人"
-  ],
-  "retention": [
-   "留任"
-  ]
- },
- "legal_pending": [
-  "anymajor",
-  "jobshift",
-  "upstream",
-  "talentgap",
-  "retention"
- ],
- "legal_pending_note": "列在這裡的代號＝新增文案還沒過法遵：程式照樣回覆，但改送 default（已審過的那份）。法遵審過後把代號拿掉。2nm：2026-11-15 法遵審完「改完可發」，文章 2026-11-15-tech-2nm 已上 main（1419d8ebb），已拿掉。2026-11-25：系列 2 的 wafer1、wafer2、mask1、mask2、resist1、resist2（留言拉晶、磊晶、光罩、光罩盒、光阻、顯影）回覆文字新增，先放這裡，待法遵審過再拿掉；審過前一律改送預設文字。 2026-11-27：系列 2 的 gas、pad、utility、probe1 與系列 3 的 dicing（留言氣體、研磨墊、水氣電、探針卡、切割）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。2026-11-27 法遵審完這 5 支（貼文文案＋IG 私訊＋Threads 回覆）：無投資建議、無個股推薦或目標價，公司描述中立且標出處；dicing 把「切割研磨機主要是日本迪思科」改成「國際有日本迪思科」（市占查不到一致數字，「主要是」無出處）並補「（媒體報導）」，其餘原樣通過，已拿掉。 2026-11-27 晚：Andy 22:52「上面有的影片都 OK」，系列 2 的 twequip、target、precursor、chem、parts、cleanroom、probe2 與系列 3 的 wirebond、pkgmat、flipchip、fanout、pkgequip、abf（留言設備廠、靶材、前驅物、化學品、耗材、無塵室、探針卡廠、打線、錫球、覆晶、扇出、封裝設備、ABF）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。 2026-11-27 法遵審完這 13 支（貼文文案＋IG 私訊＋Threads 回覆＋網站文章公司段）：無投資建議、無個股推薦或目標價，公司描述中立且標出處、市占一律不寫；twequip「前段清洗機多是外商」有 TechNews 出處保留；wirebond、flipchip 文案公司句補「（公司官網）」，其餘原樣通過，已拿掉。 2026-11-27 法遵審完系列 2 剩下 11 支 wafer1～kla（貼文文案＋IG 私訊＋Threads 回覆＋網站文章公司段）：無投資建議、無個股推薦或目標價，公司描述中立且標出處；wafer2「台灣最大」、mask1 空白光罩來源、mask2 專業光罩廠、resist1「以日本廠為主」補出處標籤；amat 把「答案是應用材料」改「其中一家大廠是」（沉積另有其他設備商）；tel「約九成」是公司引述 Gartner 並列第三方 86.6%、影片也念這個數字，標出處保留；其餘原樣通過，已拿掉。 2026-11-28：Andy 04:00 前後「這都OK」，系列 3 的 abfsub、bt（留言載板、BT）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。 2026-11-28 法遵審完 abfsub、bt（貼文文案＋IG 私訊＋Threads 回覆＋網站文章），已拿掉。 2026-11-29：中游補充篇 mature、memfab、compound、reclaim、carrier、fa（留言成熟製程、記憶體廠、化合物、再生晶圓、晶圓盒、故障分析）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。 2026-11-29 法遵審完中游補充篇 mature、memfab、compound、reclaim、carrier、fa（貼文文案＋IG 私訊＋Threads 回覆＋網站文章含相關公司欄）：無投資建議、無個股推薦或目標價，公司描述中立且標出處、市占不寫；mature「聯電 TrendForce 2026 第二季營收排名第四」具名具期別、多家媒體轉述一致，保留；memfab「大廠」兩處改「廠商」「設有工廠」；其餘原樣通過，已拿掉。 2026-11-29：中午待遇輪播 paymix（留言年薪）回覆文字新增（沒有網站文章，私訊直接附主計總處數字與原始新聞稿連結），待法遵審過再拿掉。 2026-11-29 法遵審完 paymix（貼文文案＋圖上文字＋IG 私訊＋Threads 回覆＋封面授權）：結論改完可發；標題改「快一半」、年節績效獎金原因改標「製造業」並標經濟日報轉述、公司法 235-1 只講員工酬勞、CC BY-SA 補原檔連結與裁切後同授權、Threads 回覆改「原始新聞稿在這」，已套用，已拿掉。 2026-11-29：系列 3 後段 glass、tester、finaltest、icdist、ccl、cufoil（留言玻璃基板、測試機、最終測試、通路、銅箔基板、玻纖布）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。 2026-11-30：中午輪播 jobshift（留言職缺）、anymajor（留言科系）回覆文字新增（沒有網站文章，私訊附 104 報告與 1111 報導連結），待法遵審過再拿掉。20261202_paymix 已移到 social/tc/backlog/paymix（踩 lessons #100，Andy 換題），post_keywords.paymix 保留不影響。 2026-11-30：下游總覽（downstream）、AI 伺服器主機板（mobo）、上游總覽（upstream）三支回覆文字新增（措辭照 icdist 那套只換標題與文章網址），網站文章尚未建立、法遵尚未審，先放這裡；文章上線且法遵審過再拿掉。 2026-11-30 法遵審完 downstream、mobo（貼文文案＋IG 私訊＋Threads 回覆＋Meta 私訊規則文字）：無投資建議、無個股推薦或目標價、無股票代號，公司描述中立且標出處、市占不寫，原樣通過，已拿掉；兩篇網站文章尚未建立，文章建好後的公司段另送法遵，Meta 規則照 meta_rules_1231_0117.md 第四節等文章上線才啟用。upstream 未過、保留：開場「上一支的伺服器主機板」違反 lessons #104（上游總覽要獨立），影片 v1 開場同樣有「前一集」需重配音重渲；公司句缺出處標籤、「力旺專做」改字；修改句見 social/tc/queue/20270117_upstream/post.md 法遵紀錄，改完再送複審。 2026-11-30 晚：中午輪播 talentgap（留言缺人）、retention（留言留任）回覆文字新增（沒有網站文章，私訊附 SEMI 新聞稿與 104 報告連結），待法遵審過再拿掉；anymajor 的 104 報告連結改成 104data-semicon-report-2026（原網址查不到）。",
- "ig_dm": {
-  "enabled": true,
-  "mode": "poll",
-  "mode_note": "poll＝tc_post.yml 每 15 分鐘輪詢（不需 webhook／App Review）；webhook＝workers/tc-dm 即時（要 App Live＋Advanced Access）。同時只開一種。",
-  "follow_gate": true,
-  "follow_gate_note": "true＝兩段式：先私訊請追蹤，對方回「好了」才查追蹤、有追蹤才送重點（Andy 指示）。false＝法遵給的替代做法：不查追蹤，留言後直接送重點，追蹤只當鼓勵（用 prompt_no_gate＋重點內容）。",
-  "prompt": "謝謝留言！追蹤 @{handle} 後回覆「好了」，我把重點整理傳給你",
-  "followed_keywords": [
-   "好了",
-   "好囉",
-   "好喔",
-   "已追蹤",
-   "追蹤了"
-  ],
-  "not_following": "還沒看到你追蹤喔，追蹤 @{handle} 後再回一次「好了」",
-  "already_sent": "這篇的重點整理已經傳給你囉，往上滑就看得到",
-  "contents": {
-   "default": "謝謝留言！科技透明圈的整理都放在這：https://liguligu-puipui.com/",
-   "20261105_quanta": "廣達碩畢待遇重點整理：\n・碩畢月薪：約 58～69K（中位約 61K）\n・整包：約 18～22 個月（含底薪，隨單位差很多）\n・工時：網友普遍回報工時長，隨單位與專案差很多\n・網友分享的面試方向：C 語言（指標、bitwise）＋ I2C／SPI／UART\n出處：網友公開分享，非公司公告；隨單位而異。\n更多整理：https://liguligu-puipui.com/",
-   "2nm": "謝謝留言！「2 奈米不是尺寸」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-15-tech-2nm",
-   "_note": "鍵同 post_keywords。可以寫成清單（2～3 句輪流，用留言 id 雜湊挑）。內容裡還有「待填」就不送，改送 default（保底）。",
-   "euv": "謝謝留言！「曝光機：光比線還粗」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-16-tech-euv",
-   "offer": "謝謝留言！「兩份 offer 怎麼比」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-17-tech-offer",
-   "yield": "謝謝留言！「晶圓良率：晶片越大，能用的比例越低」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-17-tech-yield",
-   "packaging": "謝謝留言！「先進封裝：晶片太大做不好，拆小再拼回去」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-18-tech-packaging",
-   "hbm": "謝謝留言！「HBM：十二層記憶體，比一張信用卡還薄」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-19-tech-hbm",
-   "cooling": "謝謝留言！「液冷：一櫃 AI 伺服器吃 120 千瓦，風扇吹不走」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-21-tech-cooling",
-   "server": "謝謝留言！「AI 伺服器：一櫃約 1.4 公噸，裡面到底裝了什麼」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-20-tech-server",
-   "800v": "謝謝留言！「八百伏特：AI 機櫃為什麼要把電壓拉高」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-22-tech-800v",
-   "waferflow": "謝謝留言！「一片晶圓要經過哪些流程」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-25-tech-waferflow",
-   "etch": "謝謝留言！「蝕刻機：把圖形刻進晶圓」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-26-tech-etch",
-   "deposition": "謝謝留言！「薄膜沉積：一層幾個原子厚的膜怎麼長上去」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-27-tech-deposition",
-   "cmp": "謝謝留言！「化學機械研磨：每一層都要磨平」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-28-tech-cmp",
-   "icdesign": "謝謝留言！「IC 設計：晶片公司沒有工廠，交出去的只是一張設計圖」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-23-tech-icdesign",
-   "foundry": "謝謝留言！「晶圓代工：超過七成二的營收，都是台積電的」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-24-tech-foundry",
-   "metrology": "謝謝留言！「量測與檢測：每做完一步，都要量一次」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-29-tech-metrology",
-   "clean": "謝謝留言！「清洗：先進晶片為什麼要洗五十次以上」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-01-tech-clean",
-   "implant": "謝謝留言！「離子佈植：把離子打進矽，矽才會導電」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-30-tech-implant",
-   "oxidation": "謝謝留言！「氧化與熱處理：破千度只要千分之一秒」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-02-tech-oxidation",
-   "wafer1": "謝謝留言！「矽晶圓：一塊砂怎麼變成晶圓」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-03-tech-wafer1",
-   "wafer2": "謝謝留言！「矽晶圓：台灣誰在做」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-04-tech-wafer2",
-   "mask1": "謝謝留言！「光罩：晶片的底片」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-05-tech-mask1",
-   "mask2": "謝謝留言！「光罩：誰做光罩、怎麼運送」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-06-tech-mask2",
-   "resist1": "謝謝留言！「光阻：照到光就會變的膠」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-07-tech-resist1",
-   "resist2": "謝謝留言！「塗佈顯影機：塗上去、洗出來的機器」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-08-tech-resist2",
-   "asml": "謝謝留言！「曝光機：全世界只有一家做得出最先進的」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-09-tech-asml",
-   "amat": "謝謝留言！「薄膜誰來鋪：應用材料的集群機台」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-10-tech-amat",
-   "lam": "謝謝留言！「蝕刻機：怎麼把多的刻掉，又直又深」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-11-tech-lam",
-   "tel": "謝謝留言！「東京威力科創：塗光阻、長薄膜的日本設備商」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-12-tech-tel",
-   "kla": "謝謝留言！「科磊：每一步做對了沒有，誰來檢查」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-13-tech-kla",
-   "gas": "謝謝留言！「特用氣體：一瓶氣怎麼安全送進晶圓廠」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-17-tech-gas",
-   "pad": "謝謝留言！「研磨墊：誰來把晶圓真正磨平」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-19-tech-pad",
-   "utility": "謝謝留言！「水、氣、電：晶圓廠背後的廠務」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-22-tech-utility",
-   "probe1": "謝謝留言！「探針卡：哪顆晶片是好的，怎麼知道」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-23-tech-probe1",
-   "dicing": "謝謝留言！「晶圓切割與薄化：一片晶圓怎麼切成一顆顆」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-31-tech-dicing",
-   "twequip": "謝謝留言！「台灣自己的設備廠：晶圓怎麼洗乾淨」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-14-tech-twequip",
-   "target": "謝謝留言！「濺鍍靶材：一塊會被打掉原子的金屬板」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-15-tech-target",
-   "precursor": "謝謝留言！「前驅物：鍍膜用的氣體從哪來」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-16-tech-precursor",
-   "chem": "謝謝留言！「濕式化學品與研磨液：一桶藥水為什麼連一粒灰都不行」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-18-tech-chem",
-   "parts": "謝謝留言！「零組件耗材：機台裡哪些零件一直被吃掉」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-20-tech-parts",
-   "cleanroom": "謝謝留言！「無塵室：機台住的房間到底多乾淨」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-21-tech-cleanroom",
-   "probe2": "謝謝留言！「探針卡-2：好幾萬根針的卡，誰做得出來」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-24-tech-probe2",
-   "wirebond": "謝謝留言！「封裝打線：晶片切好了，電怎麼接出來」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-01-tech-wirebond",
-   "pkgmat": "謝謝留言！「封裝材料：晶片還光著，要怎麼保護」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-02-tech-pkgmat",
-   "flipchip": "謝謝留言！「覆晶：晶片翻過來，電怎麼接出去」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-03-tech-flipchip",
-   "fanout": "謝謝留言！「扇出型與晶圓級封裝：不用載板，線怎麼拉出去」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-04-tech-fanout",
-   "pkgequip": "謝謝留言！「先進封裝設備：晶片怎麼精準疊在一起」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-05-tech-pkgequip",
-   "abf": "謝謝留言！「ABF 膜：載板裡的絕緣膜到底在隔什麼」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-06-tech-abf",
-   "abfsub": "謝謝留言！「ABF 載板：整塊載板怎麼一層層蓋出來」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-07-tech-abfsub",
-   "bt": "謝謝留言！「BT 載板：便宜的載板，為什麼也缺料」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-08-tech-bt",
-   "mature": "謝謝留言！「成熟製程代工：每顆晶片都要 3 奈米嗎」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-25-tech-mature",
-   "memfab": "謝謝留言！「記憶體製造：記憶體在哪做」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-26-tech-memfab",
-   "compound": "謝謝留言！「化合物半導體：矽撐不住高壓，那換什麼」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-27-tech-compound",
-   "reclaim": "謝謝留言！「再生晶圓：不做晶片的晶圓，拿來幹嘛」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-28-tech-reclaim",
-   "carrier": "謝謝留言！「光罩盒與晶圓載具：晶圓盒長怎樣」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-29-tech-carrier",
-   "fa": "謝謝留言！「材料分析與故障分析：晶片壞在哪，誰來找」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-30-tech-fa",
-   "paymix": "謝謝留言！「電子零組件業的月薪與年薪」整理給你：主計總處 2025 年全年平均（全體受僱員工），電子零組件製造業每月經常性薪資 57,096 元、全年總薪資 1,332,924 元，全年總薪資等於 23.3 個月的月薪；金融及保險業是 18.6 個月，全體受僱員工 15.9 個月（依主計總處數字計算）。原始新聞稿：https://www.stat.gov.tw/News_Content.aspx?n=2724&s=235863",
-   "glass": "謝謝留言！「玻璃基板：載板的芯換成一片玻璃，好在哪」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-09-tech-glass",
-   "tester": "謝謝留言！「測試的三種機器：晶片封好，誰來測」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-10-tech-tester",
-   "finaltest": "謝謝留言！「最終測試：晶片出貨前的最後一關」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-11-tech-finaltest",
-   "icdist": "謝謝留言！「IC 通路：晶片怎麼送到工廠」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-12-tech-icdist",
-   "ccl": "謝謝留言！「銅箔基板：主機板是什麼做的」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-13-tech-ccl",
-   "cufoil": "謝謝留言！「銅箔與玻纖布：電路板的原料要多平」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-14-tech-cufoil",
-   "jobshift": "謝謝留言！「科技業職缺往哪移」整理給你：1111 人力銀行 2026 年工作機會數，軟體工程師連 3 年下滑、年減 23%，包裝及作業員年增 35%，半導體製造年增 24%（2026/11/11 發布）；104 人力銀行 2026 科技業人才報告書，軟體及網路業每月徵才從 2024 下半年高峰約 8 萬降到 6.3 萬，半導體業從 2.7 萬升到 4.1 萬。工作機會數是平台職缺，不是就業人數，也不代表薪水高低。104 報告：https://blog.104.com.tw/104data-tech-industry-recruit-2026/ ；1111 統計報導：https://udn.com/news/story/7240/9876488",
-   "anymajor": "謝謝留言！「半導體不限科系的職缺」整理給你：104 人力銀行 2026 半導體業人才報告書，半導體業每月徵才 4.7 萬人，操作、技術、維修類職缺 60% 寫科系不拘（2025 年報告 58%）。公部門職訓可以查勞動部勞動力發展署桃竹苗分署與陽明交大合辦的「半導體與重點科技產業人才發展基地」，資格與補助以各班簡章為準。104 報告：https://blog.104.com.tw/104data-semicon-report-2026/",
-   "downstream": "謝謝留言！「下游總覽：晶片做好後還要過幾關」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-31-tech-downstream",
-   "mobo": "謝謝留言！「AI 伺服器主機板：為什麼越疊越多層」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-16-tech-mobo",
-   "upstream": "謝謝留言！「上游總覽：晶片設計公司有哪幾類」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-17-tech-upstream",
-   "talentgap": "謝謝留言！「半導體業者缺哪種人」整理給你：SEMI 國際半導體產業協會 2026 年首次台灣會員調查（2026/1/27～2/23 調查會員管理階層，3/18 發布），77.7% 受訪業者國內招募有困難，人才充足度自評 5.44 分（滿分 10）；最缺製程／製造工程、研發創新、設備製程支援，42.0% 認為跨領域人才不足是未來 3 年最大瓶頸。SEMI 2026/8 測試與量測調查：最難招募光學量測、跨領域系統整合、先進封裝測試。數字是受訪業者比例，不是全產業。SEMI 新聞稿：https://www.semi.org/zh/node/170301",
-   "retention": "謝謝留言！「新人留任」整理給你：104 人力銀行 2025 人資 F.B.I. 報告（企業人資問卷），電子資訊業新人到職 6 個月仍在職的比例，2023 年 72.5%、2024 年 66.2%，全體產業 2024 年 65.4%。主計總處受僱員工進退統計，2025 年離職的人近 74% 服務年資未滿 3 年。1111 新鮮人就業追蹤（立意抽樣 1,069 份）換工作前三原因：想趁年輕多方嘗試 68.7%、不滿意薪資 62.5%、工作沒有成就感 56.2%。104 報告：https://blog.104.com.tw/104data-fbi-investigation-2025/"
+  "note": "頻道②「科技透明圈」留言關鍵字自動回覆設定（2026-11-08 Andy：「讀主留言我自動傳訊息功能，傳之前還會檢查是否有追蹤」）。Worker workers/tc-dm（IG 私訊）與 scripts/tc_threads_replies.py（Threads 公開回覆）都讀這個檔；改這裡、推 main 即生效（Worker 5 分鐘內會讀到新版）。",
+  "legal_reviewed": true,
+  "legal_note": "2026-11-09 法遵審過，修改後可用；追蹤門檻屬未確認風險，依 Andy 指示保留，可用 follow_gate 關閉。2026-11-15 法遵再審：2nm 留言回覆、預設文字、廣達出處句改完可發（措辭「完整解說」、待遇數字固定附「出處：網友公開分享，非公司公告」）。2026-11-16 euv（曝光機）回覆文字照 2nm 已審過的同一套措辭只換標題與文章網址；tc-channel-lead 依法遵清單自查（無投資建議、估算／廠商規格有標），。2026-11-16 法遵複審：euv（曝光機）貼文、留言回覆句可發。 2026-11-16 offer（兩份 offer 怎麼比）回覆文字照 euv 已審過的同一套措辭只換標題與文章網址。 2026-11-17 yield（晶圓良率）回覆文字照 offer 已審過的同一套措辭只換標題與文章網址。 2026-11-23 依 Andy 指示（「幫我先把留言回覆改成『已經將XXX完整內容私訊您囉!~』」「Threads請他訊IG」）：IG 與 Threads 的公開回覆只改措辭成一句話（IG＝已經將「主題」完整內容私訊您囉!~；Threads＝請到 IG 私訊關鍵字），沒有新事實、不放網址；主題沿用各篇已審過的標題。 2026-11-27 法遵審過 gas（特用氣體）、pad（研磨墊）、utility（水氣電）、probe1（探針卡-1）、dicing（晶圓切割）五支貼文與回覆文字，可發（dicing 改一句市場地位措辭）。 2026-11-27 法遵審過 twequip、target、precursor、chem、parts、cleanroom、probe2、wirebond、pkgmat、flipchip、fanout、pkgequip、abf 十三支貼文與回覆文字，可發（wirebond、flipchip 文案公司句補「（公司官網）」出處）。 2026-11-27 法遵審過 wafer1、wafer2、mask1、mask2、resist1、resist2、asml、amat、lam、tel、kla 十一支貼文與回覆文字，可發（wafer2、mask1、mask2、resist1 文案市場地位句補出處；amat「答案是應用材料」改「其中一家大廠是」，網站文章結論同步）。 2026-11-28 法遵審過 abfsub（ABF 載板）、bt（BT 載板）兩支貼文、IG 私訊、Threads 回覆與網站文章，可發：無投資建議、無個股推薦或目標價，公司描述中立且標出處、市占不寫；bt「約九成出自日東紡」依頻道負責人決定保留（TrendForce、DIGITIMES 2026/2/4、Tom's Hardware 三家一致），文案、出處列、文章每處標「媒體報導（研調估計）」；「分析師認為」補「（媒體轉述）」；日東紡擴廠、台玻出貨分開標出處；文章日東紡 3.6 倍標「媒體轉述、尚未讀到原文」；abfsub 原樣通過。 2026-11-29 法遵審過系列 3 後段 glass、tester、finaltest、icdist、ccl、cufoil（貼文文案＋IG 私訊＋Threads 回覆＋網站文章）：無投資建議、無個股推薦或目標價、無股票代號，公司描述中立且標出處、市占一律不寫；tester「媒體報導公司說法」改「媒體報導、公司說法」並補測試機廠商出處標籤；finaltest「快的賣高價」改「快的分到較高等級」（無價格出處）、測試時間倍數標明為媒體轉述愛德萬執行長說法；icdist「原廠通常只接大客戶」補「（媒體報導）」；cufoil 公司句出處標籤改「媒體報導、公司說法」、「這最難」改「兩者互相拉扯」（無出處的難度排名）；glass、ccl 原樣通過，已拿掉。 2026-11-30 法遵審過 downstream（下游總覽）、mobo（AI 伺服器主機板）貼文文案＋IG 私訊＋Threads 回覆：無投資建議、無個股推薦或目標價、無股票代號，公司描述中立且標出處、市占不寫，原樣通過，已拿掉。upstream（上游總覽）未過：開場接上一支違反 lessons #104、公司句缺出處標籤，待改完複審。",
+  "keywords": [
+    "透明"
+  ],
+  "keywords_note": "全域關鍵字：任何一篇的留言含這些字都會觸發，回該篇的內容（該篇沒設就回 default）。沒有專屬關鍵字的貼文就靠它。",
+  "post_keywords": {
+    "_note": "每篇專屬關鍵字（2026-11-15 Andy：「往後製作影片後面可以補上 留言『XXXX』我就把資訊傳給他，IG Thread 都是」）。鍵＝佇列資料夾名稱（例 20261122_2nm），或只寫日期後那段（例 2nm，影片還沒排進佇列時用）。只在那一篇觸發；影片文案最後一行「留言「X」…」的 X 一定要列在這裡（pytest 會查）。規則在 scripts/tc_dm_keys.py。",
+    "2nm": [
+      "2奈米",
+      "兩奈米",
+      "2nm"
+    ],
+    "euv": [
+      "曝光機",
+      "EUV",
+      "極紫外光"
+    ],
+    "offer": [
+      "整包",
+      "offer"
+    ],
+    "yield": [
+      "良率"
+    ],
+    "packaging": [
+      "封裝"
+    ],
+    "hbm": [
+      "堆疊",
+      "HBM"
+    ],
+    "cooling": [
+      "液冷"
+    ],
+    "server": [
+      "伺服器"
+    ],
+    "800v": [
+      "供電"
+    ],
+    "waferflow": [
+      "流程"
+    ],
+    "etch": [
+      "蝕刻"
+    ],
+    "deposition": [
+      "沉積"
+    ],
+    "cmp": [
+      "研磨"
+    ],
+    "icdesign": [
+      "IC設計"
+    ],
+    "foundry": [
+      "代工"
+    ],
+    "metrology": [
+      "量測"
+    ],
+    "clean": [
+      "清洗"
+    ],
+    "implant": [
+      "佈植",
+      "離子"
+    ],
+    "oxidation": [
+      "氧化"
+    ],
+    "wafer1": [
+      "拉晶"
+    ],
+    "wafer2": [
+      "磊晶"
+    ],
+    "mask1": [
+      "光罩"
+    ],
+    "mask2": [
+      "光罩盒"
+    ],
+    "resist1": [
+      "光阻"
+    ],
+    "resist2": [
+      "顯影"
+    ],
+    "asml": [
+      "ASML"
+    ],
+    "amat": [
+      "應材"
+    ],
+    "lam": [
+      "科林"
+    ],
+    "tel": [
+      "東京威力"
+    ],
+    "kla": [
+      "科磊",
+      "KLA"
+    ],
+    "twequip": [
+      "設備廠"
+    ],
+    "gas": [
+      "氣體"
+    ],
+    "chem": [
+      "化學品"
+    ],
+    "pad": [
+      "研磨墊"
+    ],
+    "utility": [
+      "水氣電"
+    ],
+    "probe1": [
+      "探針卡"
+    ],
+    "dicing": [
+      "切割"
+    ],
+    "target": [
+      "靶材"
+    ],
+    "precursor": [
+      "前驅物"
+    ],
+    "parts": [
+      "耗材"
+    ],
+    "cleanroom": [
+      "無塵室"
+    ],
+    "probe2": [
+      "探針卡廠"
+    ],
+    "wirebond": [
+      "打線"
+    ],
+    "pkgmat": [
+      "錫球"
+    ],
+    "flipchip": [
+      "覆晶"
+    ],
+    "fanout": [
+      "扇出"
+    ],
+    "pkgequip": [
+      "封裝設備"
+    ],
+    "abf": [
+      "ABF"
+    ],
+    "abfsub": [
+      "載板"
+    ],
+    "bt": [
+      "BT"
+    ],
+    "mature": [
+      "成熟製程"
+    ],
+    "memfab": [
+      "記憶體廠"
+    ],
+    "compound": [
+      "化合物"
+    ],
+    "reclaim": [
+      "再生晶圓"
+    ],
+    "carrier": [
+      "晶圓盒"
+    ],
+    "fa": [
+      "故障分析"
+    ],
+    "paymix": [
+      "年薪"
+    ],
+    "glass": [
+      "玻璃基板"
+    ],
+    "tester": [
+      "測試機"
+    ],
+    "finaltest": [
+      "最終測試"
+    ],
+    "icdist": [
+      "通路"
+    ],
+    "ccl": [
+      "銅箔基板"
+    ],
+    "cufoil": [
+      "玻纖布"
+    ],
+    "jobshift": [
+      "職缺"
+    ],
+    "anymajor": [
+      "科系"
+    ],
+    "downstream": [
+      "下游"
+    ],
+    "mobo": [
+      "主機板"
+    ],
+    "upstream": [
+      "設計公司"
+    ],
+    "talentgap": [
+      "缺人"
+    ],
+    "retention": [
+      "留任"
+    ]
   },
-  "unlock_note": "2026-11-16：私訊（確認追蹤後才發）的網站連結，程式會自動在網址後接 ?tc=頻道憑證（來自 GitHub Secret TC_UNLOCK_CODE，scripts/tc_dm_keys.with_unlock）。註冊會員用這個連結開啟就解鎖「科技透明圈」全部文章；沒設 Secret 就原樣送（只能看單篇）。公開回覆（threads_reply／public_fallback）不帶憑證。contents 裡連結照舊寫 https://liguligu-puipui.com/#article/…，不用手動加。",
-  "per_user_per_day": 1,
-  "max_per_minute": 10,
-  "prompt_no_gate": "謝謝留言！重點整理在下面，想看後續可以追蹤 @{handle}",
-  "public_fallback": false,
-  "public_fallback_note": "私訊接不通（EAA 權杖看不到連結的粉絲專頁）時，改成公開回覆那則留言一句；2026-11-23 起文字是 ack_public（不放網址），連結由 Andy 在 Meta Business Suite 設的自動私訊規則「科技透明圈-索取來源」送。私訊一接通會自動改回本程式的私訊流程（那時會和 Meta 自動私訊重複，要先關掉其中一邊）。false＝接不通就安靜跳過（舊行為）。 2026-11-23 Andy：「關掉 IG 公開回覆」——IG 留言的公開回覆與私訊改由 Meta Business Suite「留言以傳送訊息給」規則（每支影片一條＋通用「透明圈」）負責，這裡關掉避免同一則留言被回兩次；Threads 公開回覆不受影響。",
-  "public_max_per_minute": 3,
-  "public_max_per_post_hour": 30,
-  "public_limit_note": "防洗版（2026-11-15）：IG 公開回覆每輪（＝每分鐘）最多 3 則、每篇每小時最多 30 則，超過的留到下一輪。",
-  "ack_public": "已經將「{topic}」完整內容私訊您囉!~",
-  "ack_public_default": "已經將完整內容私訊您囉!~",
-  "ack_public_note": "2026-11-23 Andy：「幫我先把留言回覆改成『已經將XXX完整內容私訊您囉!~』，XXX內容可以依據影片主題更改」。{topic}＝threads_reply.texts[代號] 第一句「」裡的字（不另外維護清單）；取不到（default、待填、legal_pending）用 ack_public_default。只改措辭，沒有新事實、沒有網址。規則在 scripts/tc_dm_keys.ig_public_ack。"
- },
- "threads_reply": {
-  "enabled": true,
-  "text": "已經將完整資訊給你囉～整理放在這：https://liguligu-puipui.com/",
-  "ig_handle": "tech_01010909",
-  "ig_handle_note": "IG 帳號名稱（不加 @）。依據：佇列 post.md 的發文網址 threads.com/@tech_01010909 與 scripts/tc_ig_dm.py 註明的 IG 帳號 @tech_01010909。留空就改用 ask_ig_nohandle（寫 IG「科技透明圈」）。",
-  "ask_ig": "「{topic}」完整內容請到 IG @{handle} 私訊「{keyword}」，馬上傳給您!~",
-  "ask_ig_nohandle": "「{topic}」完整內容請到 IG「科技透明圈」私訊「{keyword}」，馬上傳給您!~",
-  "ask_ig_default": "完整內容請到 IG 私訊我們，馬上傳給您!~",
-  "ask_ig_note": "2026-11-23 Andy：「Threads請他訊IG」。Threads 不能私訊，所以公開回覆改成請對方到 IG 私訊該篇第一個關鍵字（post_keywords[代號][0]，沒有就用全域 keywords[0]），不放網址。{topic} 取法同 ig_dm.ack_public。text 與 texts 不再原樣送出，只當主題來源。規則在 scripts/tc_dm_keys.threads_ask_ig。只改措辭，沒有新事實。",
-  "lookback_posts": 5,
-  "max_per_run": 10,
-  "texts": {
-   "_note": "每篇的主題來源（2026-11-23 起不再原樣送出）：IG 與 Threads 的公開回覆都取第一句「」裡的字當主題，套進 ig_dm.ack_public／threads_reply.ask_ig；還有「待填」或在 legal_pending 就用不帶主題的預設句。鍵同 post_keywords。",
-   "2nm": [
-    "已經將「2 奈米不是尺寸」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-15-tech-2nm"
-   ],
-   "euv": [
-    "已經將「曝光機：光比線還粗」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-16-tech-euv"
-   ],
-   "offer": [
-    "已經將「兩份 offer 怎麼比」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-17-tech-offer"
-   ],
-   "yield": [
-    "已經將「晶圓良率：晶片越大，能用的比例越低」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-17-tech-yield"
-   ],
-   "packaging": [
-    "已經將「先進封裝：晶片太大做不好，拆小再拼回去」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-18-tech-packaging"
-   ],
-   "hbm": [
-    "已經將「HBM：十二層記憶體，比一張信用卡還薄」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-19-tech-hbm"
-   ],
-   "cooling": [
-    "已經將「液冷：一櫃 AI 伺服器吃 120 千瓦，風扇吹不走」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-21-tech-cooling"
-   ],
-   "server": [
-    "已經將「AI 伺服器：一櫃約 1.4 公噸，裡面到底裝了什麼」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-20-tech-server"
-   ],
-   "800v": [
-    "已經將「八百伏特：AI 機櫃為什麼要把電壓拉高」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-22-tech-800v"
-   ],
-   "waferflow": [
-    "已經將「一片晶圓要經過哪些流程」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-25-tech-waferflow"
-   ],
-   "etch": [
-    "已經將「蝕刻機：把圖形刻進晶圓」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-26-tech-etch"
-   ],
-   "deposition": [
-    "已經將「薄膜沉積：一層幾個原子厚的膜怎麼長上去」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-27-tech-deposition"
-   ],
-   "cmp": [
-    "已經將「化學機械研磨：每一層都要磨平」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-28-tech-cmp"
-   ],
-   "icdesign": [
-    "已經將「IC 設計：晶片公司沒有工廠，交出去的只是一張設計圖」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-23-tech-icdesign"
-   ],
-   "foundry": [
-    "已經將「晶圓代工：超過七成二的營收，都是台積電的」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-24-tech-foundry"
-   ],
-   "metrology": [
-    "已經將「量測與檢測：每做完一步，都要量一次」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-29-tech-metrology"
-   ],
-   "clean": [
-    "已經將「清洗：先進晶片為什麼要洗五十次以上」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-01-tech-clean"
-   ],
-   "implant": [
-    "已經將「離子佈植：把離子打進矽，矽才會導電」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-30-tech-implant"
-   ],
-   "oxidation": [
-    "已經將「氧化與熱處理：破千度只要千分之一秒」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-02-tech-oxidation"
-   ],
-   "wafer1": [
-    "已經將「矽晶圓：一塊砂怎麼變成晶圓」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-03-tech-wafer1"
-   ],
-   "wafer2": [
-    "已經將「矽晶圓：台灣誰在做」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-04-tech-wafer2"
-   ],
-   "mask1": [
-    "已經將「光罩：晶片的底片」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-05-tech-mask1"
-   ],
-   "mask2": [
-    "已經將「光罩：誰做光罩、怎麼運送」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-06-tech-mask2"
-   ],
-   "resist1": [
-    "已經將「光阻：照到光就會變的膠」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-07-tech-resist1"
-   ],
-   "resist2": [
-    "已經將「塗佈顯影機：塗上去、洗出來的機器」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-08-tech-resist2"
-   ],
-   "asml": [
-    "已經將「曝光機：全世界只有一家做得出最先進的」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-09-tech-asml"
-   ],
-   "amat": [
-    "已經將「薄膜誰來鋪：應用材料的集群機台」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-10-tech-amat"
-   ],
-   "lam": [
-    "已經將「蝕刻機：怎麼把多的刻掉，又直又深」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-11-tech-lam"
-   ],
-   "tel": [
-    "已經將「東京威力科創：塗光阻、長薄膜的日本設備商」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-12-tech-tel"
-   ],
-   "kla": [
-    "已經將「科磊：每一步做對了沒有，誰來檢查」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-13-tech-kla"
-   ],
-   "gas": [
-    "已經將「特用氣體：一瓶氣怎麼安全送進晶圓廠」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-17-tech-gas"
-   ],
-   "pad": [
-    "已經將「研磨墊：誰來把晶圓真正磨平」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-19-tech-pad"
-   ],
-   "utility": [
-    "已經將「水、氣、電：晶圓廠背後的廠務」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-22-tech-utility"
-   ],
-   "probe1": [
-    "已經將「探針卡：哪顆晶片是好的，怎麼知道」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-23-tech-probe1"
-   ],
-   "dicing": [
-    "已經將「晶圓切割與薄化：一片晶圓怎麼切成一顆顆」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-31-tech-dicing"
-   ],
-   "twequip": [
-    "已經將「台灣自己的設備廠：晶圓怎麼洗乾淨」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-14-tech-twequip"
-   ],
-   "target": [
-    "已經將「濺鍍靶材：一塊會被打掉原子的金屬板」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-15-tech-target"
-   ],
-   "precursor": [
-    "已經將「前驅物：鍍膜用的氣體從哪來」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-16-tech-precursor"
-   ],
-   "chem": [
-    "已經將「濕式化學品與研磨液：一桶藥水為什麼連一粒灰都不行」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-18-tech-chem"
-   ],
-   "parts": [
-    "已經將「零組件耗材：機台裡哪些零件一直被吃掉」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-20-tech-parts"
-   ],
-   "cleanroom": [
-    "已經將「無塵室：機台住的房間到底多乾淨」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-21-tech-cleanroom"
-   ],
-   "probe2": [
-    "已經將「探針卡-2：好幾萬根針的卡，誰做得出來」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-24-tech-probe2"
-   ],
-   "wirebond": [
-    "已經將「封裝打線：晶片切好了，電怎麼接出來」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-01-tech-wirebond"
-   ],
-   "pkgmat": [
-    "已經將「封裝材料：晶片還光著，要怎麼保護」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-02-tech-pkgmat"
-   ],
-   "flipchip": [
-    "已經將「覆晶：晶片翻過來，電怎麼接出去」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-03-tech-flipchip"
-   ],
-   "fanout": [
-    "已經將「扇出型與晶圓級封裝：不用載板，線怎麼拉出去」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-04-tech-fanout"
-   ],
-   "pkgequip": [
-    "已經將「先進封裝設備：晶片怎麼精準疊在一起」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-05-tech-pkgequip"
-   ],
-   "abf": [
-    "已經將「ABF 膜：載板裡的絕緣膜到底在隔什麼」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-06-tech-abf"
-   ],
-   "abfsub": [
-    "已經將「ABF 載板：整塊載板怎麼一層層蓋出來」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-07-tech-abfsub"
-   ],
-   "bt": [
-    "已經將「BT 載板：便宜的載板，為什麼也缺料」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-08-tech-bt"
-   ],
-   "mature": [
-    "已經將「成熟製程代工：每顆晶片都要 3 奈米嗎」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-25-tech-mature"
-   ],
-   "memfab": [
-    "已經將「記憶體製造：記憶體在哪做」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-26-tech-memfab"
-   ],
-   "compound": [
-    "已經將「化合物半導體：矽撐不住高壓，那換什麼」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-27-tech-compound"
-   ],
-   "reclaim": [
-    "已經將「再生晶圓：不做晶片的晶圓，拿來幹嘛」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-28-tech-reclaim"
-   ],
-   "carrier": [
-    "已經將「光罩盒與晶圓載具：晶圓盒長怎樣」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-29-tech-carrier"
-   ],
-   "fa": [
-    "已經將「材料分析與故障分析：晶片壞在哪，誰來找」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-30-tech-fa"
-   ],
-   "paymix": [
-    "「電子零組件業的月薪與年薪」的主計總處原始新聞稿在這：https://www.stat.gov.tw/News_Content.aspx?n=2724&s=235863"
-   ],
-   "glass": [
-    "已經將「玻璃基板：載板的芯換成一片玻璃，好在哪」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-09-tech-glass"
-   ],
-   "tester": [
-    "已經將「測試的三種機器：晶片封好，誰來測」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-10-tech-tester"
-   ],
-   "finaltest": [
-    "已經將「最終測試：晶片出貨前的最後一關」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-11-tech-finaltest"
-   ],
-   "icdist": [
-    "已經將「IC 通路：晶片怎麼送到工廠」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-12-tech-icdist"
-   ],
-   "ccl": [
-    "已經將「銅箔基板：主機板是什麼做的」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-13-tech-ccl"
-   ],
-   "cufoil": [
-    "已經將「銅箔與玻纖布：電路板的原料要多平」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-14-tech-cufoil"
-   ],
-   "jobshift": [
-    "「科技業職缺往哪移」的 104 報告在這：https://blog.104.com.tw/104data-tech-industry-recruit-2026/"
-   ],
-   "anymajor": [
-    "「半導體不限科系的職缺」的 104 報告在這：https://blog.104.com.tw/104data-semicon-report-2026/"
-   ],
-   "downstream": [
-    "已經將「下游總覽：晶片做好後還要過幾關」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-31-tech-downstream"
-   ],
-   "mobo": [
-    "已經將「AI 伺服器主機板：為什麼越疊越多層」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-16-tech-mobo"
-   ],
-   "upstream": [
-    "已經將「上游總覽：晶片設計公司有哪幾類」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-17-tech-upstream"
-   ],
-   "talentgap": [
-    "「半導體業者缺哪種人」的 SEMI 新聞稿在這：https://www.semi.org/zh/node/170301"
-   ],
-   "retention": [
-    "「新人留任」的 104 報告在這：https://blog.104.com.tw/104data-fbi-investigation-2025/"
-   ]
+  "legal_pending": [
+    "anymajor",
+    "jobshift",
+    "upstream",
+    "talentgap",
+    "retention"
+  ],
+  "legal_pending_note": "列在這裡的代號＝新增文案還沒過法遵：程式照樣回覆，但改送 default（已審過的那份）。法遵審過後把代號拿掉。2nm：2026-11-15 法遵審完「改完可發」，文章 2026-11-15-tech-2nm 已上 main（1419d8ebb），已拿掉。2026-11-25：系列 2 的 wafer1、wafer2、mask1、mask2、resist1、resist2（留言拉晶、磊晶、光罩、光罩盒、光阻、顯影）回覆文字新增，先放這裡，待法遵審過再拿掉；審過前一律改送預設文字。 2026-11-27：系列 2 的 gas、pad、utility、probe1 與系列 3 的 dicing（留言氣體、研磨墊、水氣電、探針卡、切割）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。2026-11-27 法遵審完這 5 支（貼文文案＋IG 私訊＋Threads 回覆）：無投資建議、無個股推薦或目標價，公司描述中立且標出處；dicing 把「切割研磨機主要是日本迪思科」改成「國際有日本迪思科」（市占查不到一致數字，「主要是」無出處）並補「（媒體報導）」，其餘原樣通過，已拿掉。 2026-11-27 晚：Andy 22:52「上面有的影片都 OK」，系列 2 的 twequip、target、precursor、chem、parts、cleanroom、probe2 與系列 3 的 wirebond、pkgmat、flipchip、fanout、pkgequip、abf（留言設備廠、靶材、前驅物、化學品、耗材、無塵室、探針卡廠、打線、錫球、覆晶、扇出、封裝設備、ABF）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。 2026-11-27 法遵審完這 13 支（貼文文案＋IG 私訊＋Threads 回覆＋網站文章公司段）：無投資建議、無個股推薦或目標價，公司描述中立且標出處、市占一律不寫；twequip「前段清洗機多是外商」有 TechNews 出處保留；wirebond、flipchip 文案公司句補「（公司官網）」，其餘原樣通過，已拿掉。 2026-11-27 法遵審完系列 2 剩下 11 支 wafer1～kla（貼文文案＋IG 私訊＋Threads 回覆＋網站文章公司段）：無投資建議、無個股推薦或目標價，公司描述中立且標出處；wafer2「台灣最大」、mask1 空白光罩來源、mask2 專業光罩廠、resist1「以日本廠為主」補出處標籤；amat 把「答案是應用材料」改「其中一家大廠是」（沉積另有其他設備商）；tel「約九成」是公司引述 Gartner 並列第三方 86.6%、影片也念這個數字，標出處保留；其餘原樣通過，已拿掉。 2026-11-28：Andy 04:00 前後「這都OK」，系列 3 的 abfsub、bt（留言載板、BT）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。 2026-11-28 法遵審完 abfsub、bt（貼文文案＋IG 私訊＋Threads 回覆＋網站文章），已拿掉。 2026-11-29：中游補充篇 mature、memfab、compound、reclaim、carrier、fa（留言成熟製程、記憶體廠、化合物、再生晶圓、晶圓盒、故障分析）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。 2026-11-29 法遵審完中游補充篇 mature、memfab、compound、reclaim、carrier、fa（貼文文案＋IG 私訊＋Threads 回覆＋網站文章含相關公司欄）：無投資建議、無個股推薦或目標價，公司描述中立且標出處、市占不寫；mature「聯電 TrendForce 2026 第二季營收排名第四」具名具期別、多家媒體轉述一致，保留；memfab「大廠」兩處改「廠商」「設有工廠」；其餘原樣通過，已拿掉。 2026-11-29：中午待遇輪播 paymix（留言年薪）回覆文字新增（沒有網站文章，私訊直接附主計總處數字與原始新聞稿連結），待法遵審過再拿掉。 2026-11-29 法遵審完 paymix（貼文文案＋圖上文字＋IG 私訊＋Threads 回覆＋封面授權）：結論改完可發；標題改「快一半」、年節績效獎金原因改標「製造業」並標經濟日報轉述、公司法 235-1 只講員工酬勞、CC BY-SA 補原檔連結與裁切後同授權、Threads 回覆改「原始新聞稿在這」，已套用，已拿掉。 2026-11-29：系列 3 後段 glass、tester、finaltest、icdist、ccl、cufoil（留言玻璃基板、測試機、最終測試、通路、銅箔基板、玻纖布）回覆文字新增，措辭照科磊那套只換標題與文章網址，待法遵審過再拿掉。 2026-11-30：中午輪播 jobshift（留言職缺）、anymajor（留言科系）回覆文字新增（沒有網站文章，私訊附 104 報告與 1111 報導連結），待法遵審過再拿掉。20261202_paymix 已移到 social/tc/backlog/paymix（踩 lessons #100，Andy 換題），post_keywords.paymix 保留不影響。 2026-11-30：下游總覽（downstream）、AI 伺服器主機板（mobo）、上游總覽（upstream）三支回覆文字新增（措辭照 icdist 那套只換標題與文章網址），網站文章尚未建立、法遵尚未審，先放這裡；文章上線且法遵審過再拿掉。 2026-11-30 法遵審完 downstream、mobo（貼文文案＋IG 私訊＋Threads 回覆＋Meta 私訊規則文字）：無投資建議、無個股推薦或目標價、無股票代號，公司描述中立且標出處、市占不寫，原樣通過，已拿掉；兩篇網站文章尚未建立，文章建好後的公司段另送法遵，Meta 規則照 meta_rules_1231_0117.md 第四節等文章上線才啟用。upstream 未過、保留：開場「上一支的伺服器主機板」違反 lessons #104（上游總覽要獨立），影片 v1 開場同樣有「前一集」需重配音重渲；公司句缺出處標籤、「力旺專做」改字；修改句見 social/tc/queue/20270117_upstream/post.md 法遵紀錄，改完再送複審。 2026-11-30 晚：中午輪播 talentgap（留言缺人）、retention（留言留任）回覆文字新增（沒有網站文章，私訊附 SEMI 新聞稿與 104 報告連結），待法遵審過再拿掉；anymajor 的 104 報告連結改成 104data-semicon-report-2026（原網址查不到）。",
+  "ig_dm": {
+    "enabled": true,
+    "mode": "poll",
+    "mode_note": "poll＝tc_post.yml 每 15 分鐘輪詢（不需 webhook／App Review）；webhook＝workers/tc-dm 即時（要 App Live＋Advanced Access）。同時只開一種。",
+    "follow_gate": true,
+    "follow_gate_note": "true＝兩段式：先私訊請追蹤，對方回「好了」才查追蹤、有追蹤才送重點（Andy 指示）。false＝法遵給的替代做法：不查追蹤，留言後直接送重點，追蹤只當鼓勵（用 prompt_no_gate＋重點內容）。",
+    "prompt": "謝謝留言！追蹤 @{handle} 後回覆「好了」，我把重點整理傳給你",
+    "followed_keywords": [
+      "好了",
+      "好囉",
+      "好喔",
+      "已追蹤",
+      "追蹤了"
+    ],
+    "not_following": "還沒看到你追蹤喔，追蹤 @{handle} 後再回一次「好了」",
+    "already_sent": "這篇的重點整理已經傳給你囉，往上滑就看得到",
+    "contents": {
+      "default": "謝謝留言！科技透明圈的整理都放在這：https://liguligu-puipui.com/",
+      "20261105_quanta": "廣達碩畢待遇重點整理：\n・碩畢月薪：約 58～69K（中位約 61K）\n・整包：約 18～22 個月（含底薪，隨單位差很多）\n・工時：網友普遍回報工時長，隨單位與專案差很多\n・網友分享的面試方向：C 語言（指標、bitwise）＋ I2C／SPI／UART\n出處：網友公開分享，非公司公告；隨單位而異。\n更多整理：https://liguligu-puipui.com/",
+      "2nm": "謝謝留言！「2 奈米不是尺寸」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-15-tech-2nm",
+      "_note": "鍵同 post_keywords。可以寫成清單（2～3 句輪流，用留言 id 雜湊挑）。內容裡還有「待填」就不送，改送 default（保底）。",
+      "euv": "謝謝留言！「曝光機：光比線還粗」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-16-tech-euv",
+      "offer": "謝謝留言！「兩份 offer 怎麼比」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-17-tech-offer",
+      "yield": "謝謝留言！「晶圓良率：晶片越大，能用的比例越低」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-17-tech-yield",
+      "packaging": "謝謝留言！「先進封裝：晶片太大做不好，拆小再拼回去」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-18-tech-packaging",
+      "hbm": "謝謝留言！「HBM：十二層記憶體，比一張信用卡還薄」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-19-tech-hbm",
+      "cooling": "謝謝留言！「液冷：一櫃 AI 伺服器吃 120 千瓦，風扇吹不走」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-21-tech-cooling",
+      "server": "謝謝留言！「AI 伺服器：一櫃約 1.4 公噸，裡面到底裝了什麼」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-20-tech-server",
+      "800v": "謝謝留言！「八百伏特：AI 機櫃為什麼要把電壓拉高」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-22-tech-800v",
+      "waferflow": "謝謝留言！「一片晶圓要經過哪些流程」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-25-tech-waferflow",
+      "etch": "謝謝留言！「蝕刻機：把圖形刻進晶圓」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-26-tech-etch",
+      "deposition": "謝謝留言！「薄膜沉積：一層幾個原子厚的膜怎麼長上去」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-27-tech-deposition",
+      "cmp": "謝謝留言！「化學機械研磨：每一層都要磨平」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-28-tech-cmp",
+      "icdesign": "謝謝留言！「IC 設計：晶片公司沒有工廠，交出去的只是一張設計圖」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-23-tech-icdesign",
+      "foundry": "謝謝留言！「晶圓代工：超過七成二的營收，都是台積電的」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-24-tech-foundry",
+      "metrology": "謝謝留言！「量測與檢測：每做完一步，都要量一次」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-29-tech-metrology",
+      "clean": "謝謝留言！「清洗：先進晶片為什麼要洗五十次以上」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-01-tech-clean",
+      "implant": "謝謝留言！「離子佈植：把離子打進矽，矽才會導電」完整解說放在這：https://liguligu-puipui.com/#article/2026-11-30-tech-implant",
+      "oxidation": "謝謝留言！「氧化與熱處理：破千度只要千分之一秒」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-02-tech-oxidation",
+      "wafer1": "謝謝留言！「矽晶圓：一塊砂怎麼變成晶圓」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-03-tech-wafer1",
+      "wafer2": "謝謝留言！「矽晶圓：台灣誰在做」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-04-tech-wafer2",
+      "mask1": "謝謝留言！「光罩：晶片的底片」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-05-tech-mask1",
+      "mask2": "謝謝留言！「光罩：誰做光罩、怎麼運送」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-06-tech-mask2",
+      "resist1": "謝謝留言！「光阻：照到光就會變的膠」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-07-tech-resist1",
+      "resist2": "謝謝留言！「塗佈顯影機：塗上去、洗出來的機器」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-08-tech-resist2",
+      "asml": "謝謝留言！「曝光機：全世界只有一家做得出最先進的」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-09-tech-asml",
+      "amat": "謝謝留言！「薄膜誰來鋪：應用材料的集群機台」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-10-tech-amat",
+      "lam": "謝謝留言！「蝕刻機：怎麼把多的刻掉，又直又深」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-11-tech-lam",
+      "tel": "謝謝留言！「東京威力科創：塗光阻、長薄膜的日本設備商」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-12-tech-tel",
+      "kla": "謝謝留言！「科磊：每一步做對了沒有，誰來檢查」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-13-tech-kla",
+      "gas": "謝謝留言！「特用氣體：一瓶氣怎麼安全送進晶圓廠」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-17-tech-gas",
+      "pad": "謝謝留言！「研磨墊：誰來把晶圓真正磨平」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-19-tech-pad",
+      "utility": "謝謝留言！「水、氣、電：晶圓廠背後的廠務」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-22-tech-utility",
+      "probe1": "謝謝留言！「探針卡：哪顆晶片是好的，怎麼知道」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-23-tech-probe1",
+      "dicing": "謝謝留言！「晶圓切割與薄化：一片晶圓怎麼切成一顆顆」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-31-tech-dicing",
+      "twequip": "謝謝留言！「台灣自己的設備廠：晶圓怎麼洗乾淨」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-14-tech-twequip",
+      "target": "謝謝留言！「濺鍍靶材：一塊會被打掉原子的金屬板」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-15-tech-target",
+      "precursor": "謝謝留言！「前驅物：鍍膜用的氣體從哪來」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-16-tech-precursor",
+      "chem": "謝謝留言！「濕式化學品與研磨液：一桶藥水為什麼連一粒灰都不行」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-18-tech-chem",
+      "parts": "謝謝留言！「零組件耗材：機台裡哪些零件一直被吃掉」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-20-tech-parts",
+      "cleanroom": "謝謝留言！「無塵室：機台住的房間到底多乾淨」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-21-tech-cleanroom",
+      "probe2": "謝謝留言！「探針卡-2：好幾萬根針的卡，誰做得出來」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-24-tech-probe2",
+      "wirebond": "謝謝留言！「封裝打線：晶片切好了，電怎麼接出來」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-01-tech-wirebond",
+      "pkgmat": "謝謝留言！「封裝材料：晶片還光著，要怎麼保護」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-02-tech-pkgmat",
+      "flipchip": "謝謝留言！「覆晶：晶片翻過來，電怎麼接出去」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-03-tech-flipchip",
+      "fanout": "謝謝留言！「扇出型與晶圓級封裝：不用載板，線怎麼拉出去」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-04-tech-fanout",
+      "pkgequip": "謝謝留言！「先進封裝設備：晶片怎麼精準疊在一起」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-05-tech-pkgequip",
+      "abf": "謝謝留言！「ABF 膜：載板裡的絕緣膜到底在隔什麼」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-06-tech-abf",
+      "abfsub": "謝謝留言！「ABF 載板：整塊載板怎麼一層層蓋出來」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-07-tech-abfsub",
+      "bt": "謝謝留言！「BT 載板：便宜的載板，為什麼也缺料」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-08-tech-bt",
+      "mature": "謝謝留言！「成熟製程代工：每顆晶片都要 3 奈米嗎」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-25-tech-mature",
+      "memfab": "謝謝留言！「記憶體製造：記憶體在哪做」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-26-tech-memfab",
+      "compound": "謝謝留言！「化合物半導體：矽撐不住高壓，那換什麼」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-27-tech-compound",
+      "reclaim": "謝謝留言！「再生晶圓：不做晶片的晶圓，拿來幹嘛」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-28-tech-reclaim",
+      "carrier": "謝謝留言！「光罩盒與晶圓載具：晶圓盒長怎樣」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-29-tech-carrier",
+      "fa": "謝謝留言！「材料分析與故障分析：晶片壞在哪，誰來找」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-30-tech-fa",
+      "paymix": "謝謝留言！「電子零組件業的月薪與年薪」整理給你：主計總處 2025 年全年平均（全體受僱員工），電子零組件製造業每月經常性薪資 57,096 元、全年總薪資 1,332,924 元，全年總薪資等於 23.3 個月的月薪；金融及保險業是 18.6 個月，全體受僱員工 15.9 個月（依主計總處數字計算）。原始新聞稿：https://www.stat.gov.tw/News_Content.aspx?n=2724&s=235863",
+      "glass": "謝謝留言！「玻璃基板：載板的芯換成一片玻璃，好在哪」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-09-tech-glass",
+      "tester": "謝謝留言！「測試的三種機器：晶片封好，誰來測」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-10-tech-tester",
+      "finaltest": "謝謝留言！「最終測試：晶片出貨前的最後一關」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-11-tech-finaltest",
+      "icdist": "謝謝留言！「IC 通路：晶片怎麼送到工廠」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-12-tech-icdist",
+      "ccl": "謝謝留言！「銅箔基板：主機板是什麼做的」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-13-tech-ccl",
+      "cufoil": "謝謝留言！「銅箔與玻纖布：電路板的原料要多平」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-14-tech-cufoil",
+      "jobshift": "謝謝留言！「科技業職缺往哪移」整理給你：1111 人力銀行 2026 年工作機會數，軟體工程師連 3 年下滑、年減 23%，包裝及作業員年增 35%，半導體製造年增 24%（2026/11/11 發布）；104 人力銀行 2026 科技業人才報告書，軟體及網路業每月徵才從 2024 下半年高峰約 8 萬降到 6.3 萬，半導體業從 2.7 萬升到 4.1 萬。工作機會數是平台職缺，不是就業人數，也不代表薪水高低。104 報告：https://blog.104.com.tw/104data-tech-industry-recruit-2026/ ；1111 統計報導：https://udn.com/news/story/7240/9876488",
+      "anymajor": "謝謝留言！「半導體不限科系的職缺」整理給你：104 人力銀行 2026 半導體業人才報告書，半導體業每月徵才 4.7 萬人，操作、技術、維修類職缺 60% 寫科系不拘（2025 年報告 58%）。公部門職訓可以查勞動部勞動力發展署桃竹苗分署與陽明交大合辦的「半導體與重點科技產業人才發展基地」，資格與補助以各班簡章為準。104 報告：https://blog.104.com.tw/104data-semicon-report-2026/",
+      "downstream": "謝謝留言！「下游總覽：晶片做好後還要過幾關」完整解說放在這：https://liguligu-puipui.com/#article/2026-12-31-tech-downstream",
+      "mobo": "謝謝留言！「AI 伺服器主機板：為什麼越疊越多層」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-16-tech-mobo",
+      "upstream": "謝謝留言！「上游總覽：晶片設計公司有哪幾類」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-17-tech-upstream",
+      "talentgap": "謝謝留言！「半導體業者缺哪種人」整理給你：SEMI 國際半導體產業協會 2026 年首次台灣會員調查（2026/1/27～2/23 調查會員管理階層，3/18 發布），77.7% 受訪業者國內招募有困難，人才充足度自評 5.44 分（滿分 10）；最缺製程／製造工程、研發創新、設備製程支援，42.0% 認為跨領域人才不足是未來 3 年最大瓶頸。SEMI 2026/8 測試與量測調查：最難招募光學量測、跨領域系統整合、先進封裝測試。數字是受訪業者比例，不是全產業。SEMI 新聞稿：https://www.semi.org/zh/node/170301",
+      "retention": "謝謝留言！「新人留任」整理給你：104 人力銀行 2025 人資 F.B.I. 報告（企業人資問卷），電子資訊業新人到職 6 個月仍在職的比例，2023 年 72.5%、2024 年 66.2%，全體產業 2024 年 65.4%。主計總處受僱員工進退統計，2025 年離職的人近 74% 服務年資未滿 3 年。1111 新鮮人就業追蹤（立意抽樣 1,069 份）換工作前三原因：想趁年輕多方嘗試 68.7%、不滿意薪資 62.5%、工作沒有成就感 56.2%。104 報告：https://blog.104.com.tw/104data-fbi-investigation-2025/"
+    },
+    "unlock_note": "2026-11-16：私訊（確認追蹤後才發）的網站連結，程式會自動在網址後接 ?tc=頻道憑證（來自 GitHub Secret TC_UNLOCK_CODE，scripts/tc_dm_keys.with_unlock）。註冊會員用這個連結開啟就解鎖「科技透明圈」全部文章；沒設 Secret 就原樣送（只能看單篇）。公開回覆（threads_reply／public_fallback）不帶憑證。contents 裡連結照舊寫 https://liguligu-puipui.com/#article/…，不用手動加。",
+    "per_user_per_day": 1,
+    "max_per_minute": 10,
+    "prompt_no_gate": "謝謝留言！重點整理在下面，想看後續可以追蹤 @{handle}",
+    "public_fallback": false,
+    "public_fallback_note": "私訊接不通（EAA 權杖看不到連結的粉絲專頁）時，改成公開回覆那則留言一句；2026-11-23 起文字是 ack_public（不放網址），連結由 Andy 在 Meta Business Suite 設的自動私訊規則「科技透明圈-索取來源」送。私訊一接通會自動改回本程式的私訊流程（那時會和 Meta 自動私訊重複，要先關掉其中一邊）。false＝接不通就安靜跳過（舊行為）。 2026-11-23 Andy：「關掉 IG 公開回覆」——IG 留言的公開回覆與私訊改由 Meta Business Suite「留言以傳送訊息給」規則（每支影片一條＋通用「透明圈」）負責，這裡關掉避免同一則留言被回兩次；Threads 公開回覆不受影響。",
+    "public_max_per_minute": 3,
+    "public_max_per_post_hour": 30,
+    "public_limit_note": "防洗版（2026-11-15）：IG 公開回覆每輪（＝每分鐘）最多 3 則、每篇每小時最多 30 則，超過的留到下一輪。",
+    "ack_public": "已經將「{topic}」完整內容私訊您囉!~",
+    "ack_public_default": "已經將完整內容私訊您囉!~",
+    "ack_public_note": "2026-11-23 Andy：「幫我先把留言回覆改成『已經將XXX完整內容私訊您囉!~』，XXX內容可以依據影片主題更改」。{topic}＝threads_reply.texts[代號] 第一句「」裡的字（不另外維護清單）；取不到（default、待填、legal_pending）用 ack_public_default。只改措辭，沒有新事實、沒有網址。規則在 scripts/tc_dm_keys.ig_public_ack。"
+  },
+  "threads_reply": {
+    "enabled": true,
+    "text": "已經將完整資訊給你囉～整理放在這：https://liguligu-puipui.com/",
+    "ig_handle": "tech_01010909",
+    "ig_handle_note": "IG 帳號名稱（不加 @）。依據：佇列 post.md 的發文網址 threads.com/@tech_01010909 與 scripts/tc_ig_dm.py 註明的 IG 帳號 @tech_01010909。留空就改用 ask_ig_nohandle（寫 IG「科技透明圈」）。",
+    "ask_ig": "「{topic}」完整內容請到 IG @{handle} 私訊「{keyword}」，馬上傳給您!~",
+    "ask_ig_nohandle": "「{topic}」完整內容請到 IG「科技透明圈」私訊「{keyword}」，馬上傳給您!~",
+    "ask_ig_default": "完整內容請到 IG 私訊我們，馬上傳給您!~",
+    "ask_ig_note": "2026-11-23 Andy：「Threads請他訊IG」。Threads 不能私訊，所以公開回覆改成請對方到 IG 私訊該篇第一個關鍵字（post_keywords[代號][0]，沒有就用全域 keywords[0]），不放網址。{topic} 取法同 ig_dm.ack_public。text 與 texts 不再原樣送出，只當主題來源。規則在 scripts/tc_dm_keys.threads_ask_ig。只改措辭，沒有新事實。",
+    "lookback_posts": 5,
+    "max_per_run": 10,
+    "texts": {
+      "_note": "每篇的主題來源（2026-11-23 起不再原樣送出）：IG 與 Threads 的公開回覆都取第一句「」裡的字當主題，套進 ig_dm.ack_public／threads_reply.ask_ig；還有「待填」或在 legal_pending 就用不帶主題的預設句。鍵同 post_keywords。",
+      "2nm": [
+        "已經將「2 奈米不是尺寸」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-15-tech-2nm"
+      ],
+      "euv": [
+        "已經將「曝光機：光比線還粗」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-16-tech-euv"
+      ],
+      "offer": [
+        "已經將「兩份 offer 怎麼比」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-17-tech-offer"
+      ],
+      "yield": [
+        "已經將「晶圓良率：晶片越大，能用的比例越低」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-17-tech-yield"
+      ],
+      "packaging": [
+        "已經將「先進封裝：晶片太大做不好，拆小再拼回去」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-18-tech-packaging"
+      ],
+      "hbm": [
+        "已經將「HBM：十二層記憶體，比一張信用卡還薄」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-19-tech-hbm"
+      ],
+      "cooling": [
+        "已經將「液冷：一櫃 AI 伺服器吃 120 千瓦，風扇吹不走」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-21-tech-cooling"
+      ],
+      "server": [
+        "已經將「AI 伺服器：一櫃約 1.4 公噸，裡面到底裝了什麼」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-20-tech-server"
+      ],
+      "800v": [
+        "已經將「八百伏特：AI 機櫃為什麼要把電壓拉高」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-22-tech-800v"
+      ],
+      "waferflow": [
+        "已經將「一片晶圓要經過哪些流程」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-25-tech-waferflow"
+      ],
+      "etch": [
+        "已經將「蝕刻機：把圖形刻進晶圓」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-26-tech-etch"
+      ],
+      "deposition": [
+        "已經將「薄膜沉積：一層幾個原子厚的膜怎麼長上去」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-27-tech-deposition"
+      ],
+      "cmp": [
+        "已經將「化學機械研磨：每一層都要磨平」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-28-tech-cmp"
+      ],
+      "icdesign": [
+        "已經將「IC 設計：晶片公司沒有工廠，交出去的只是一張設計圖」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-23-tech-icdesign"
+      ],
+      "foundry": [
+        "已經將「晶圓代工：超過七成二的營收，都是台積電的」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-24-tech-foundry"
+      ],
+      "metrology": [
+        "已經將「量測與檢測：每做完一步，都要量一次」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-29-tech-metrology"
+      ],
+      "clean": [
+        "已經將「清洗：先進晶片為什麼要洗五十次以上」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-01-tech-clean"
+      ],
+      "implant": [
+        "已經將「離子佈植：把離子打進矽，矽才會導電」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-11-30-tech-implant"
+      ],
+      "oxidation": [
+        "已經將「氧化與熱處理：破千度只要千分之一秒」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-02-tech-oxidation"
+      ],
+      "wafer1": [
+        "已經將「矽晶圓：一塊砂怎麼變成晶圓」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-03-tech-wafer1"
+      ],
+      "wafer2": [
+        "已經將「矽晶圓：台灣誰在做」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-04-tech-wafer2"
+      ],
+      "mask1": [
+        "已經將「光罩：晶片的底片」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-05-tech-mask1"
+      ],
+      "mask2": [
+        "已經將「光罩：誰做光罩、怎麼運送」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-06-tech-mask2"
+      ],
+      "resist1": [
+        "已經將「光阻：照到光就會變的膠」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-07-tech-resist1"
+      ],
+      "resist2": [
+        "已經將「塗佈顯影機：塗上去、洗出來的機器」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-08-tech-resist2"
+      ],
+      "asml": [
+        "已經將「曝光機：全世界只有一家做得出最先進的」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-09-tech-asml"
+      ],
+      "amat": [
+        "已經將「薄膜誰來鋪：應用材料的集群機台」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-10-tech-amat"
+      ],
+      "lam": [
+        "已經將「蝕刻機：怎麼把多的刻掉，又直又深」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-11-tech-lam"
+      ],
+      "tel": [
+        "已經將「東京威力科創：塗光阻、長薄膜的日本設備商」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-12-tech-tel"
+      ],
+      "kla": [
+        "已經將「科磊：每一步做對了沒有，誰來檢查」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-13-tech-kla"
+      ],
+      "gas": [
+        "已經將「特用氣體：一瓶氣怎麼安全送進晶圓廠」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-17-tech-gas"
+      ],
+      "pad": [
+        "已經將「研磨墊：誰來把晶圓真正磨平」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-19-tech-pad"
+      ],
+      "utility": [
+        "已經將「水、氣、電：晶圓廠背後的廠務」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-22-tech-utility"
+      ],
+      "probe1": [
+        "已經將「探針卡：哪顆晶片是好的，怎麼知道」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-23-tech-probe1"
+      ],
+      "dicing": [
+        "已經將「晶圓切割與薄化：一片晶圓怎麼切成一顆顆」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-31-tech-dicing"
+      ],
+      "twequip": [
+        "已經將「台灣自己的設備廠：晶圓怎麼洗乾淨」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-14-tech-twequip"
+      ],
+      "target": [
+        "已經將「濺鍍靶材：一塊會被打掉原子的金屬板」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-15-tech-target"
+      ],
+      "precursor": [
+        "已經將「前驅物：鍍膜用的氣體從哪來」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-16-tech-precursor"
+      ],
+      "chem": [
+        "已經將「濕式化學品與研磨液：一桶藥水為什麼連一粒灰都不行」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-18-tech-chem"
+      ],
+      "parts": [
+        "已經將「零組件耗材：機台裡哪些零件一直被吃掉」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-20-tech-parts"
+      ],
+      "cleanroom": [
+        "已經將「無塵室：機台住的房間到底多乾淨」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-21-tech-cleanroom"
+      ],
+      "probe2": [
+        "已經將「探針卡-2：好幾萬根針的卡，誰做得出來」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-24-tech-probe2"
+      ],
+      "wirebond": [
+        "已經將「封裝打線：晶片切好了，電怎麼接出來」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-01-tech-wirebond"
+      ],
+      "pkgmat": [
+        "已經將「封裝材料：晶片還光著，要怎麼保護」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-02-tech-pkgmat"
+      ],
+      "flipchip": [
+        "已經將「覆晶：晶片翻過來，電怎麼接出去」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-03-tech-flipchip"
+      ],
+      "fanout": [
+        "已經將「扇出型與晶圓級封裝：不用載板，線怎麼拉出去」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-04-tech-fanout"
+      ],
+      "pkgequip": [
+        "已經將「先進封裝設備：晶片怎麼精準疊在一起」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-05-tech-pkgequip"
+      ],
+      "abf": [
+        "已經將「ABF 膜：載板裡的絕緣膜到底在隔什麼」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-06-tech-abf"
+      ],
+      "abfsub": [
+        "已經將「ABF 載板：整塊載板怎麼一層層蓋出來」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-07-tech-abfsub"
+      ],
+      "bt": [
+        "已經將「BT 載板：便宜的載板，為什麼也缺料」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-08-tech-bt"
+      ],
+      "mature": [
+        "已經將「成熟製程代工：每顆晶片都要 3 奈米嗎」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-25-tech-mature"
+      ],
+      "memfab": [
+        "已經將「記憶體製造：記憶體在哪做」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-26-tech-memfab"
+      ],
+      "compound": [
+        "已經將「化合物半導體：矽撐不住高壓，那換什麼」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-27-tech-compound"
+      ],
+      "reclaim": [
+        "已經將「再生晶圓：不做晶片的晶圓，拿來幹嘛」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-28-tech-reclaim"
+      ],
+      "carrier": [
+        "已經將「光罩盒與晶圓載具：晶圓盒長怎樣」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-29-tech-carrier"
+      ],
+      "fa": [
+        "已經將「材料分析與故障分析：晶片壞在哪，誰來找」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-30-tech-fa"
+      ],
+      "paymix": [
+        "「電子零組件業的月薪與年薪」的主計總處原始新聞稿在這：https://www.stat.gov.tw/News_Content.aspx?n=2724&s=235863"
+      ],
+      "glass": [
+        "已經將「玻璃基板：載板的芯換成一片玻璃，好在哪」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-09-tech-glass"
+      ],
+      "tester": [
+        "已經將「測試的三種機器：晶片封好，誰來測」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-10-tech-tester"
+      ],
+      "finaltest": [
+        "已經將「最終測試：晶片出貨前的最後一關」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-11-tech-finaltest"
+      ],
+      "icdist": [
+        "已經將「IC 通路：晶片怎麼送到工廠」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-12-tech-icdist"
+      ],
+      "ccl": [
+        "已經將「銅箔基板：主機板是什麼做的」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-13-tech-ccl"
+      ],
+      "cufoil": [
+        "已經將「銅箔與玻纖布：電路板的原料要多平」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-14-tech-cufoil"
+      ],
+      "jobshift": [
+        "「科技業職缺往哪移」的 104 報告在這：https://blog.104.com.tw/104data-tech-industry-recruit-2026/"
+      ],
+      "anymajor": [
+        "「半導體不限科系的職缺」的 104 報告在這：https://blog.104.com.tw/104data-semicon-report-2026/"
+      ],
+      "downstream": [
+        "已經將「下游總覽：晶片做好後還要過幾關」完整資訊給你囉～https://liguligu-puipui.com/#article/2026-12-31-tech-downstream"
+      ],
+      "mobo": [
+        "已經將「AI 伺服器主機板：為什麼越疊越多層」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-16-tech-mobo"
+      ],
+      "upstream": [
+        "已經將「上游總覽：晶片設計公司有哪幾類」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-17-tech-upstream"
+      ],
+      "talentgap": [
+        "「半導體業者缺哪種人」的 SEMI 新聞稿在這：https://www.semi.org/zh/node/170301"
+      ],
+      "retention": [
+        "「新人留任」的 104 報告在這：https://blog.104.com.tw/104data-fbi-investigation-2025/"
+      ]
+    }
   }
- }
 }
