@@ -1,6 +1,51 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-11-30",
  "days": [
+  {
+   "date": "2026-11-30",
+   "items": [
+    {
+     "cat": "科技",
+     "title": "傳三星明年 CES 首秀人型機器人！「手指控制」成最大技術難題",
+     "url": "https://technews.tw/2026/11/30/samsung-first-humanoid-robot/",
+     "source": "科技新報",
+     "time": "2026-11-30T14:04:28+08:00",
+     "desc": "市場消息傳出，三星電子上週已向董事會展示首款人型機器人原型，計畫明年 1 月消費性電子展（CES）正式對外亮相"
+    },
+    {
+     "cat": "科技",
+     "title": "搶進 AI 高速訂單直達明年第二季！智賦科技預計 12/1 正式登錄興櫃",
+     "url": "https://finance.technews.tw/2026/11/30/pcie-gen6/",
+     "source": "科技新報",
+     "time": "2026-11-30T13:32:24+08:00",
+     "desc": "智賦科技預計 12 月 1 日正式登錄興櫃，董事長劉育維表示，面對伺服器傳輸規格從 PCIe Gen5（32"
+    },
+    {
+     "cat": "新聞",
+     "title": "亞股收盤／韓股漲6.21%、日經收復6萬點台股尾盤成交逾2,700億元",
+     "url": "https://news.cnyes.com/news/id/6675527",
+     "source": "鉅亨",
+     "time": "2026-11-30T15:30:12+08:00",
+     "desc": ""
+    },
+    {
+     "cat": "總經",
+     "title": "10 月製造業景氣燈號續亮黃紅燈，AI 投資回報疑慮牽動後市",
+     "url": "https://finance.technews.tw/2026/11/30/october-manufacturing-sector-business-climate-signal/",
+     "source": "科技新報",
+     "time": "2026-11-30T13:50:39+08:00",
+     "desc": "台經院今天公布 10 月製造業景氣燈號續亮黃紅燈，分數小幅增加，不過市場對 AI 資本支出回報疑慮升溫，影響廠"
+    },
+    {
+     "cat": "事件",
+     "title": "黃仁勳赴國會聽證前夕，川普力挺並稱超強晶片將登場",
+     "url": "https://technews.tw/2026/11/30/jensen-huang-trump-backs-super-chips-congress-hearing/",
+     "source": "科技新報",
+     "time": "2026-11-30T15:50:49+08:00",
+     "desc": "美國總統川普表示，輝達執行長黃仁勳將推出兩款新 AI 晶片，效能遠較目前旗艦 Blackwell 先進。川普此"
+    }
+   ]
+  },
   {
    "date": "2026-11-27",
    "items": [
