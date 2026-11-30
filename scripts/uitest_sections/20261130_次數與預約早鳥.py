@@ -20,6 +20,9 @@ def t_quota_early_1130(b, base, code):
         c = b.new_context(viewport={"width": W, "height": 844 if mob else 900}, **({"has_touch": True, "is_mobile": True} if mob else {}))
         c.add_init_script("try{localStorage.removeItem('tw.acct.tok');localStorage.setItem('tw.tour','done');localStorage.setItem('tw.live.on','0')}catch(e){}")
         c.route("**/fonts.googleapis.com/**", lambda r: r.abort())
+        # 驗收伺服器預設把冷啟動關掉；預約早鳥只在冷啟動期出現 → 這段回原檔（enabled: true）
+        _cold = (SITE / "coldstart_config.js").read_text(encoding="utf-8")
+        c.route("**/coldstart_config.js*", lambda r: r.fulfill(status=200, body=_cold, headers={"content-type": "application/javascript; charset=utf-8"}))
         pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(f"{W}:{e}"))
         pg.goto(base + "#pricing/early", wait_until="domcontentloaded")
         try:
