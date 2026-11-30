@@ -14,7 +14,7 @@ hook_type: 數字（#1）＋反差
 - 排程：2026-12-07（一）11:30（`TZ=Asia/Taipei date -d 2026-12-07 +%A` = Monday）。同日 18:00 光阻-1 影片，間隔 ≥6 小時。**status: draft，等 Andy 核准。**
 - **上稿前待開原頁核對**：全部數字只來自搜尋摘要（WebFetch 被擋），見 research.md「狀態」欄；66.2% 在 104 兩期報告各出現一次，核對前不送核准。
 - 5 張 1080×1350：1_cover、2_six（104 六個月留任）、3_tenure（主計總處近 74%、未滿 25 歲約 3 倍）、4_why（1111 換工作三原因＋圈內看法）、5_todo（進門前問三件事）。產圖 `render.py`。
-- 封面：南科 Fab 18 與農田（4300streetcar，CC BY 4.0，經裁切），只當場景。無 AI 圖。
+- 封面：新竹科學園區聯電聯合大樓（ABOVE THE SKY，CC BY-SA 4.0，經裁切去掉招牌），只當場景。12/2 art-director 視覺審查由「Fab 18 與農田」換掉（與 12/4 同廠重複），見 art_review.md。無 AI 圖。
 - 重疊檢查：程式 5 頁 109 個元素 0 筆（overlap_report.json）；人工 5 頁縮圖 0 筆。
 - 留言關鍵字「留任」：dm_config post_keywords.retention（已放 legal_pending）。
 - 法遵（2026-11-30 legal-compliance 審）：**未過，封面改完複審**（保留在 legal_pending）。無投資建議、無個股推薦或股票代號、無公司間待遇排行、無網友個資、未寫免費／保證／現在報得到；1111 已標立意抽樣、圈內看法已標非調查結論。

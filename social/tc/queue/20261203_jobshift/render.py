@@ -63,8 +63,8 @@ def p2():
     pg.text((40, 160), "三種職缺，三個方向", F(64, 900), INK, "標題")
     pg.text((40, 252), "1111 人力銀行資料庫・2026 年工作機會數・年增率", F(32, 500), SUB, "副標")
     pg.card((40, 320, 1040, 1110), "長條卡")
-    axis = 480          # 0% 軸
-    scale = 10          # 每 1% 的像素
+    axis = 470          # 0% 軸（左右各留 ≥80px 給數字，不貼卡片邊）
+    scale = 8          # 每 1% 的像素
     y = 360
     for i, (name, note, v) in enumerate(ROWS_1111):
         up = v > 0
@@ -143,7 +143,7 @@ def p4():
     ]
     y = 320
     for i, (tag, col, bg, lines) in enumerate(blocks):
-        box = (40, y, 1040, y + 340)
+        box = (40, y, 1040, y + 320)
         pg.card(box, f"卡{i}")
         pg.card((80, y + 40, 240, y + 120), f"標{i}", f"卡{i}", fill=bg, r=18)
         pg.text((160, y + 80), tag, F(44, 900), col, f"標字{i}", f"標{i}", anchor="mm")
@@ -151,12 +151,12 @@ def p4():
         for k, (s, c, wt) in enumerate(lines):
             wrap_check(pg, s, F(34, wt), 740)
             pg.text((280, yy), s, F(34, wt), c, f"句{i}{k}", f"卡{i}")
-            yy += 64 if k != 1 else 92
-        y += 370
-    pg.card((40, 1060, 1040, 1300), "例卡", fill=WHITE, outline=ORANGE)
-    pg.text((80, 1090), "例：2026/11 經濟部通過日月光投資案", F(32, 700), MUTE, "例1", "例卡")
-    pg.runs((80, 1200), [("投資 ", F(40, 700), INK), ("1,237", F(64, 900), ORANGE_D), (" 億元擴封測，", F(40, 700), INK)], "例2", "例卡")
-    pg.runs((80, 1276), [("預計增聘 ", F(40, 700), INK), ("3,553", F(64, 900), ORANGE_D), (" 名本國員工", F(40, 700), INK)], "例3", "例卡")
+            yy += 60 if k != 1 else 84
+        y += 344
+    pg.card((40, 1008, 1040, 1300), "例卡", fill=WHITE, outline=ORANGE)
+    pg.text((80, 1042), "例：2026/11 經濟部通過日月光投資案", F(32, 700), MUTE, "例1", "例卡")
+    pg.runs((80, 1160), [("投資 ", F(40, 700), INK), ("1,237", F(64, 900), ORANGE_D), (" 億元擴封測，", F(40, 700), INK)], "例2", "例卡")
+    pg.runs((80, 1244), [("預計增聘 ", F(40, 700), INK), ("3,553", F(64, 900), ORANGE_D), (" 名本國員工", F(40, 700), INK)], "例3", "例卡")
     pg.save(HERE / "4_why.jpg")
     return pg
 
@@ -164,15 +164,15 @@ def p4():
 def p5():
     pg = Page(5, N)
     pg.text((40, 160), "軟體職缺少了，卻更難招", F(64, 900), INK, "標題")
-    pg.text((40, 252), "1111 調查 834 份受訪企業問卷：最難招募的職務（2026/10）", F(32, 500), SUB, "副標")
-    pg.card((40, 320, 1040, 900), "長條卡")
+    pg.text((40, 252), "2026 年 10 月・1111 調查 834 份企業問卷，最難招募的職務", F(32, 500), SUB, "副標")
+    pg.card((40, 320, 1040, 870), "長條卡")
     rows = [("設備工程師", 20.7), ("軟體工程師", 16.6), ("硬體工程師", 11.3), ("產線作業員", 10.8)]
     y = 360
     for i, (name, v) in enumerate(rows):
         hl = name == "軟體工程師"
         if hl:
-            pg.d.rounded_rectangle((60, y - 14, 1020, y + 116), 18, fill=BLUE_L)
-            pg.reg("亮底", "長條卡", (60, y - 14, 1020, y + 116))
+            pg.d.rounded_rectangle((60, y - 12, 1020, y + 114), 18, fill=BLUE_L)
+            pg.reg("亮底", "長條卡", (60, y - 12, 1020, y + 114))
         par = "亮底" if hl else "長條卡"
         pg.text((80, y + 51), name, F(36, 900), INK, f"名{i}", par, anchor="lm")
         x0 = 330
@@ -180,8 +180,8 @@ def p5():
         pg.d.rounded_rectangle((x0, y + 26, x0 + bw, y + 76), 12, fill=BLUE if hl else (148, 163, 184))
         pg.reg(f"條{i}", par, (x0, y + 26, x0 + bw, y + 76))
         pg.text((x0 + bw + 16, y + 51), f"{v}%", F(40, 900), BLUE if hl else SUB, f"值{i}", par, anchor="lm")
-        y += 132
-    pg.card((40, 930, 1040, 1300), "解讀卡", fill=WHITE)
+        y += 128
+    pg.card((40, 900, 1040, 1300), "解讀卡", fill=WHITE)
     lines = [
         ("職缺數還排第二，但連三年在降；", INK, 700),
         ("企業卻說它第二難招。", INK, 700),
@@ -189,7 +189,7 @@ def p5():
         ("約 3 成是 AI 相關職務。", SUB, 500),
         ("職缺變少、要求變高，才會又少又難招。", BLUE, 900),
     ]
-    yy = 960
+    yy = 934
     for k, (s, c, wt) in enumerate(lines):
         wrap_check(pg, s, F(36, wt), 920)
         pg.text((80, yy), s, F(36, wt), c, f"解{k}", "解讀卡")
