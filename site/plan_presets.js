@@ -76,6 +76,10 @@
      features.js 的 limBy 也寫了同樣的值（範本沒寫時就生效）；線上範本已有值的，要 Andy 按「套用建議方案」或在 #admin/perm 手改才會變。
    這支是**資料**，不是設定：改了不會自動生效，要管理者在 #admin/perm 按一次「套用建議方案」。
    ============================================================================ */
+/* ★ 2026-12-02 Andy「訪客 ≤ 註冊 ≤ Plus ≤ Pro」防呆（features.js ladderCheck，套用前會檢查）：這份建議值原本有兩處倒掛，照「只往上拉、不減任何人」修：
+     · Plus 全站每日額度 300 → 不限（註冊會員是不限，Plus 不能比它少）。
+     · 註冊會員 族群總覽／產業鏈剖析圖／題材剖析圖／市場明細三項／選股策略頁 每日 5 → 15、週期統計 10 → 15
+       （訪客這幾項沒寫單項上限、吃全站 15 次，實際最多 15 次 > 註冊會員 5 次；10-09 定過訪客不寫單項上限，所以拉高註冊會員）。 */
 window.TW_PLAN_PRESETS = {
  "version": "1008",
  "tiers": [
@@ -377,12 +381,12 @@ window.TW_PLAN_PRESETS = {
     "etf.list.tab": 3,
     "etf.list.filter": 3,
     "season.pick": 10,
-    "explore.page": 5,
+    "explore.page": 15,
     "etf.returns": 3,
     "etf.list": 3,
-    "heat.detail": 5,
-    "ind.groups": 5,
-    "ind.diagram": 5,
+    "heat.detail": 15,
+    "ind.groups": 15,
+    "ind.diagram": 15,
     "ind.3d": 5,
     "stock.page": 20,
     "stock.ai": 3,
@@ -394,9 +398,9 @@ window.TW_PLAN_PRESETS = {
     "stock.draw": 5,
     "etf.cmp": 3,
     "etf.inc.comp": 3,
-    "mkt.updown": 5,
-    "mkt.streak": 5,
-    "mkt.ma": 5,
+    "mkt.updown": 15,
+    "mkt.streak": 15,
+    "mkt.ma": 15,
     "mkt.credit": 10,
     "ov.fear": 10,
     "share.card": 10,
@@ -404,7 +408,7 @@ window.TW_PLAN_PRESETS = {
     "mkt.fut": 10,
     "ov.advdec.tiles": 10,
     "mkt.inst.day": 10,
-    "season.month": 10,
+    "season.month": 15,
     "flow.rank.click": 10,
     "flow.filter": 10,
     "mkt.updown.filter": 5,
@@ -433,7 +437,7 @@ window.TW_PLAN_PRESETS = {
    "name": "Plus",
    "price": 299,
    "price_year": 2990,
-   "dq": 300,
+   "dq": null,
    "feats": {
     "flow.play": true,
     "season.groups": true,
