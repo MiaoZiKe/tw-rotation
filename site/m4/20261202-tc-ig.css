@@ -1,0 +1,10 @@
+/* 2026-12-02 Andy：科技透明圈「文章」先拿掉，原「影片｜文章」位置改放 LOGO＋IG 入口（articles.js .artkind.tcig）。
+   Andy 12-02「網頁 手機版本都需要調整適當寬度」：手機（≤640 的 m4）入口撐滿內容欄、和下方搜尋框同寬，LOGO 與文字留白對稱；
+   帳號名過長時省略，不准撐出橫向捲動；點擊區至少 48px。桌機在 articles.js：寬度貼合內容、左右留白對稱。 */
+@media (max-width:640px){
+  :root.m4 #artKind.artkind.tcig{display:flex;width:100%;max-width:100%;box-sizing:border-box}
+  :root.m4 #artKind.tcig .tcigl{width:100%;min-width:0;box-sizing:border-box;min-height:48px;padding:6px 16px 6px 8px}
+  :root.m4 #artKind.tcig .tcigt{flex:1 1 auto}
+  :root.m4 #artKind.tcig .tcigt b,:root.m4 #artKind.tcig .tcigt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+:root.m4 #artKind.artkind.tcig[hidden]{display:none}

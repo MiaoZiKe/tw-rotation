@@ -166,7 +166,7 @@
 .artkind[hidden]{display:none}
 /* 12-02 文章先拿掉：同一個位置改放科技透明圈 LOGO＋IG 連結 */
 .artkind.tcig{border:0;border-radius:0;overflow:visible;width:auto;max-width:100%}
-.artkind .tcigl{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 6px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);color:var(--ink-1,var(--ink));text-decoration:none;max-width:100%}
+.artkind .tcigl{display:inline-flex;align-items:center;gap:12px;min-height:48px;box-sizing:border-box;padding:6px 22px 6px 8px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);color:var(--ink-1,var(--ink));text-decoration:none;max-width:100%}
 .artkind .tcigl:hover{border-color:#e3b341}
 .artkind .tcigl .artlg{border-radius:50%;overflow:hidden}
 .artkind .tcigt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
@@ -1033,7 +1033,7 @@
     if (!acctApi()) return Promise.resolve(null);
     if (S.statsP && !force && Date.now() - S.statsAt < 60e3) return S.statsP;
     S.statsAt = Date.now();
-    S.statsP = apiPost('/v1/articles/stats', {}).then((j) => { if (j && j.views && typeof j.views === 'object') { putViews(j.views); paintViews(); } return S.views; });
+    S.statsP = apiPost('/v1/articles/stats', {}).then((j) => { if (j && j.views && typeof j.views === 'object') { S.statsOk = true; putViews(j.views); paintViews(); } return S.views; });
     return S.statsP;
   }
   function recordView(id) {
@@ -1167,7 +1167,9 @@
   const tagsHTML = (tags) => (Array.isArray(tags) && tags.length ? `<div class="arttags">${tags.slice(0, 8).map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : '');
   const EYE = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   /* 點閱數：只有拿到有效數字才寫（API 失敗、沒有這一篇 → 不畫，不顯示 0） */
-  const viewsOf = (id) => { const v = S.views && S.views[id]; return Number.isFinite(v) && v >= 0 ? Math.floor(v) : null; };
+  /* 12-02 Andy：「科技透明圈卡沒有點擊次數」→ 查清是「沒顯示」不是「沒資料」：Worker /v1/articles/stats 只回有人看過的文章（站主自己看不計），
+     科技透明圈多數篇還沒有紀錄，原本沒紀錄就整格藏起來。改成：統計讀成功後，沒紀錄的顯示「0 次觀看」；讀失敗（沒網路、Worker 掛）才藏。 */
+  const viewsOf = (id) => { const v = S.views && S.views[id]; if (Number.isFinite(v) && v >= 0) return Math.floor(v); return S.statsOk && okId(id) ? 0 : null; };
   const vwHTML = (id) => { const v = viewsOf(id); return `<span class="artvw" data-vw="${esc(id)}" title="觀看次數"${v == null ? ' hidden' : ''}>${EYE}<span>${v == null ? '' : v.toLocaleString('zh-TW') + ' 次觀看'}</span></span>`; };
   /* ------------------------------------------------------------------ 分級（2026-10-16，功能鍵 art.read.n）
      Andy：「精選貼文限制給 Pro 可以看，Plus 只能所有類別共 5 篇，其他的只能看到標題」。
@@ -1482,7 +1484,9 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     if (techKind() && S.kind === 'text') TCG.slice(1).forEach(([k, t]) => { const l = rest.filter((a) => tcgOf(a) === k); if (l.length) secs.push({ k: 'tg-' + k, t, l }); });
     else STAGES.slice(1).forEach(([k, t]) => { const l = rest.filter((a) => stageOf(a) === k); if (l.length) secs.push({ k, t, l }); });
     const fo = stgFold();
-    box.classList.toggle('grouped', secs.length > 1);
+    /* 12-02 修「卡片溢出壓頁尾」：清單一律包成分段（section＞.artgrid），只剩一段時原本沒加 grouped，整段被當成固定列高（236px）的一格，
+       卡片從框底溢出、蓋到頁尾（科技透明圈文章 3 篇全在「未發布」、或篩到只剩一個上中下游時都會發生）。有清單就一律 grouped。 */
+    box.classList.toggle('grouped', secs.length > 0);
     box.innerHTML = !list.length ? '' : secs.map((x) => {
       const open = secs.length === 1 || !!fo[x.k];
       return `<section class="artsec artstg s-${x.k}" data-stage="${x.k}"><button type="button" class="artsech" aria-expanded="${open}" data-stg="${x.k}"><span class="chev" aria-hidden="true">${open ? '▾' : '▸'}</span><span>${esc(x.t)}</span><em>${x.l.length} 篇</em></button><div class="artgrid"${open ? '' : ' hidden'}>${x.l.map((a) => cardHTML(a, acc)).join('')}</div></section>`;

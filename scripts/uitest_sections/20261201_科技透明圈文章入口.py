@@ -3,6 +3,7 @@
 # flake8: noqa
 # Andy 12-01：「精選內容要多一個文章入口，和影片分開放，把做過的文章都放那邊」「文章需要按照類別分」。
 # 真的操作（站主身分，1440 與 390）：點「文章」→ 網址、類別鈕、清單換；點類別篩選；點回「影片」；其他分頁不出現切換；文章直接連結打得開。
+# 12-02 改：文章入口先收起（articles.js TC_TEXT_ON=false），改驗 LOGO＋IG 入口、舊連結導回、只剩一段不溢出、0 次觀看；文章直接連結仍要打得開。
 import os as _tx_os
 import json as _tx_json
 import re as _tx_re
@@ -36,6 +37,10 @@ def t_tc_text_1201(b, base, code):
             out = {"ok": True, "n": 1}
         elif path == "/v1/articles/tabs":
             out = {"hidden": []}
+        elif path == "/v1/articles/stats":
+            out = {"views": {"2026-11-20-tech-server": 12}}
+        elif path == "/v1/articles/hidden":
+            out = {"ids": []}
         route.fulfill(status=200 if out.get("error") != "auth" else 401, body=_tx_json.dumps(out), headers={"access-control-allow-origin": "*", "content-type": "application/json"})
 
     def ctx(email, w):
@@ -64,25 +69,33 @@ def t_tc_text_1201(b, base, code):
         try:
             open_(pg, "#articles/tech")
             wait_until(pg, "() => document.querySelectorAll('#artList .artc').length > 0", 15000)
-            k = pg.evaluate("() => { const b = document.querySelector('#artKind'); return b && !b.hidden ? [...b.querySelectorAll('button')].map(x => [x.dataset.kind, x.classList.contains('on'), x.textContent]) : null }")
-            ok(f"[{T}] {w} 科技透明圈分頁有「影片｜文章」兩格、預設影片", bool(k) and len(k) == 2 and k[0][0] == "video" and k[0][1], str(k))
-            nv = pg.evaluate("() => document.querySelectorAll('#artList .artc').length")
-            pg.click("#artKind button[data-kind=text]"); pg.wait_for_timeout(1200)
-            st = pg.evaluate("() => ({h: location.hash, kind: document.querySelector('#artCard').dataset.kind, tg: document.querySelectorAll('#artStage button[data-tg]').length, n: document.querySelectorAll('#artList .artc').length})")
-            ok(f"[{T}] {w} 點「文章」→ 網址 #articles/tech/text、類別鈕 9 顆、清單換成文章（影片 {nv} 篇→文章 {st['n']} 篇）",
-               st["h"] == "#articles/tech/text" and st["kind"] == "text" and st["tg"] == 9 and 0 < st["n"] < nv, str(st))
-            if shot: pg.screenshot(path=f"{shot}/tc_text_{w}.png")
-            pg.click("#artStage button[data-tg=c1]"); pg.wait_for_timeout(500)
-            e1 = pg.evaluate("() => ({n: document.querySelectorAll('#artList .artc').length, e: !!document.querySelector('#artEmpty')})")
-            pg.click("#artStage button[data-tg=c4]"); pg.wait_for_timeout(500)
-            n4 = pg.evaluate("() => document.querySelectorAll('#artList .artc').length")
-            ok(f"[{T}] {w} 類別篩選真的換清單（缺人 0 篇＋空白提示、選科系 {n4} 篇）", e1["n"] == 0 and e1["e"] and n4 > 0, f"{e1} {n4}")
-            pg.click("#artKind button[data-kind=video]"); pg.wait_for_timeout(1200)
-            back = pg.evaluate("() => ({h: location.hash, n: document.querySelectorAll('#artList .artc').length, stg: document.querySelectorAll('#artStage button[data-stage]').length})")
-            ok(f"[{T}] {w} 點回「影片」→ 影片清單與上中下游分類回來", back["h"] == "#articles/tech" and back["n"] == nv and back["stg"] == 6, str(back))
+            # 12-02 Andy：「文章部分先拿掉」「放科技透明圈 LOGO＋IG」→ 切換鈕位置改成 IG 入口（TC_TEXT_ON=false）
+            ig = pg.evaluate("""() => { const b = document.querySelector('#artKind'); const a = b && !b.hidden && b.querySelector('a.tcigl');
+              if (!a) return null; const r = a.getBoundingClientRect();
+              return {href: a.href, tgt: a.target, rel: a.rel, logo: !!a.querySelector('.artlg, svg, img'), txt: a.textContent, btn: b.querySelectorAll('button[data-kind]').length, h: r.height, right: r.right} }""")
+            ok(f"[{T}] {w} 科技透明圈分頁顯示 LOGO＋IG 入口（新分頁開 tech_01010909、沒有「影片｜文章」鈕）",
+               bool(ig) and ig["href"] == "https://www.instagram.com/tech_01010909/" and ig["tgt"] == "_blank" and "noopener" in ig["rel"]
+               and ig["logo"] and "@tech_01010909" in ig["txt"] and ig["btn"] == 0 and ig["h"] >= 40 and ig["right"] <= w + 1, str(ig))
+            if shot: pg.screenshot(path=f"{shot}/tc_ig_{w}.png")
+            # 舊的文章網址導回影片清單
+            open_(pg, "#articles/tech/text")
+            wait_until(pg, "() => document.querySelectorAll('#artList .artc').length > 0", 15000)
+            rd = pg.evaluate("() => ({h: location.hash, kind: document.querySelector('#artCard').dataset.kind || '', tg: document.querySelectorAll('#artStage button[data-tg]').length})")
+            ok(f"[{T}] {w} 舊連結 #articles/tech/text 導回 #articles/tech、不出現文章類別鈕", rd["h"] == "#articles/tech" and rd["tg"] == 0, str(rd))
+            # 12-02 修溢出：篩到只剩一段（只點「其他」）時，卡片不准超出清單框、壓到頁尾
+            btn = pg.locator("#artStage button[data-stage]").last
+            if btn.count():
+                btn.click(); pg.wait_for_timeout(800)
+            ov = pg.evaluate("""() => { const card = document.querySelector('#artCard').getBoundingClientRect(); const ft = document.querySelector('footer');
+              const cs = [...document.querySelectorAll('#artList .artc')]; const lb = cs.length ? Math.max(...cs.map(c => c.getBoundingClientRect().bottom)) : 0;
+              return {n: cs.length, lb: Math.round(lb), cb: Math.round(card.bottom), ft: ft ? Math.round(ft.getBoundingClientRect().top) : 99999} }""")
+            ok(f"[{T}] {w} 只剩一段時卡片不溢出清單框、不壓頁尾", ov["n"] > 0 and ov["lb"] <= ov["cb"] + 1 and ov["lb"] <= ov["ft"], str(ov))
+            # 12-02 點擊次數：統計讀到後，沒紀錄的卡也顯示「0 次觀看」
+            vw = pg.evaluate("() => { const v = [...document.querySelectorAll('#artList .artc [data-vw]')]; return {n: v.length, shown: v.filter(x => !x.hidden).length, t: (v.find(x => !x.hidden) || {}).textContent || ''} }")
+            ok(f"[{T}] {w} 卡片顯示觀看次數（沒紀錄顯示 0 次觀看）", vw["n"] > 0 and vw["shown"] == vw["n"] and "次觀看" in vw["t"], str(vw))
             open_(pg, "#articles")
             hid = pg.evaluate("() => { const b = document.querySelector('#artKind'); return !b || b.hidden }")
-            ok(f"[{T}] {w} 其他分頁（全部文章）不顯示影片／文章切換", hid)
+            ok(f"[{T}] {w} 其他分頁（全部文章）不顯示 IG 入口／切換", hid)
             open_(pg, "#article/2026-12-01-tech-art-master-vs-bachelor")
             wait_until(pg, "() => !!document.querySelector('#artPost h4')", 15000)
             ok(f"[{T}] {w} 文章直接連結打得開、有小標與表格", pg.evaluate("() => document.querySelectorAll('#artPost h4').length > 2 && !!document.querySelector('#artPost table')"))
