@@ -463,6 +463,14 @@
 #v-pricing .prcmpw td.v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13.5px;color:var(--ink)}
 #v-pricing .prcmpw tr.hl td{background:color-mix(in srgb,var(--amber) 16%,var(--panel))}
 #v-pricing .prcmpw tr.base td{color:var(--ink-2);border-bottom:0}
+/* ★ 2026-12-02「其他基礎功能（N 項）」可點開：整格是一顆鈕，展開後下一列依權限順序分組列出名稱（預設收起）*/
+#v-pricing .prbasebtn{border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-align:left}
+#v-pricing .prbasebtn:hover{color:var(--ink)}#v-pricing .prbasebtn .car{color:var(--cyan);font-size:12px;width:10px}
+#v-pricing .prcmpw tr.baselist[hidden]{display:none}
+#v-pricing .prcmpw tr.baselist td{padding:4px 14px 14px;white-space:normal;color:var(--ink-2);font-size:13px;text-align:left}
+#v-pricing .prbg{display:flex;gap:10px;padding:5px 0;border-top:1px dashed var(--line)}#v-pricing .prbg:first-child{border-top:0}
+#v-pricing .prbg b{flex:0 0 auto;min-width:9em;color:var(--ink);font-weight:600}
+#v-pricing .prbg span{display:flex;flex-wrap:wrap;gap:2px 0;min-width:0}#v-pricing .prbg i{font-style:normal}#v-pricing .prbg i+i::before{content:'、'}
 #v-pricing .prcmpw tr.prmore{display:none}
 :root.m4 #v-pricing .prcmpw tr.prmore{display:table-row}
 :root.m4 #v-pricing #prTable:not(.prall) tr[data-more]{display:none}
@@ -649,19 +657,25 @@
     };
     const hc = (p) => ` pc-${look.get(p.id).color}` + (p === hot ? ' hot' : '');
     let rows = '', same = 0, fi = 0;
+    /* ★ 2026-12-02 Andy：「其他基礎功能（N 項）」可點開（預設收起）列出功能名稱，依權限順序分組，項數程式算 —— sameG＝[{ g 組名, ns 功能名[] }]，順序同下面列 */
+    const sameG = [], addSame = (g, n) => { let x = sameG.find((y) => y.g === g); if (!x) sameG.push(x = { g, ns: [] }); x.ns.push(n); same++; };
     /* ★ 2026-10-10 手機（≤640，html.m4）：比較表只先列前 MORE_N 項差異，其餘收在「看全部 N 項比較」後面（手機準則 1／5：≤3 屏、收展預設收起）。
        10-10 這批多了今日關注、▶ 播放、族群篩選、總覽／熱力圖跳頁四列，360 寬整頁超過 3 屏。桌機照舊全列（CSS 只在 :root.m4 生效）。*/
     const MORE_N = 8, more = () => (++fi > MORE_N ? ' data-more=""' : '');
-    /* 研究瀏覽（全站共用每日額度 quota.all，另一位同事在 quota.js 加）：範本的 lims 有這個鍵才列，放第一列；null／沒寫＝不限 */
+    /* 研究瀏覽（全站共用每日額度＝範本 dq；#admin/perm 開放功能表最上面那張「全站每日額度」小卡）：放第一列；null／沒寫＝不限 */
     if (plans.some((p) => qAll(p) !== undefined)) {
       const qa = plans.map((p) => { const n = qAll(p); return n === undefined || n === Infinity ? { c: 'y', t: '不限' } : n === 0 ? { c: 'n', t: '—' } : { c: 'v', t: `每日 ${n} 次` }; });
       if (new Set(qa.map((x) => x.t)).size > 1) rows += `<tr class="cat"><td colspan="${plans.length + 1}">研究瀏覽</td></tr><tr data-f="quota.all"${needF && needF.id === 'quota.all' ? ' class="hl"' : ''}><td title="個股、剖析圖、題材剖析等研究頁，全站合計的每日瀏覽次數">研究瀏覽（全站共用）</td>${qa.map((x, i) => `<td class="${x.c}${hc(plans[i])}">${esc(x.t)}</td>`).join('')}</tr>`;
-      else same++;
+      else if (qa[0].c !== 'n') addSame('研究瀏覽', '研究瀏覽（全站共用）');
     }
-    Ft.cats.filter((c) => c.id !== 'grp').forEach((c) => {
-      const fs = Ft.inCat(c.id).filter((f) => !f.adminOnly && f.id !== 'watch.size' && (f.kind === 'bool' || f.kind === 'limit'));   // 每頁檔數併進「自選分頁數」那一格（watchCell）
+    /* ★ 2026-12-02 Andy：分組與每列順序＝#admin/perm「觀看權限」開放功能表的卡片順序與卡內順序 → 讀同一支 TwFeatures.permOrder()（admin.js paintCats 也讀它），不另寫。
+       資料＝伺服器上的實際範本（/v1/plans/public：Andy 在權限頁存的開關、每日次數、dq），不是 plan_presets.js 建議值。
+       權限頁有的功能都要出現：有差異的列在表裡、全部一樣的進「其他基礎功能」；四個方案都沒開（站主設不開放）的不顯示。 */
+    const order = Ft.permOrder ? Ft.permOrder() : Ft.cats.filter((c) => c.id !== 'grp').map((c) => ({ cat: c, fs: Ft.inCat(c.id) }));
+    order.forEach(({ cat: c, fs: all }) => {
+      const fs = all.filter((f) => !f.adminOnly && !f.ownerOnly && f.id !== 'watch.size' && (f.kind === 'bool' || f.kind === 'limit'));   // 每頁檔數併進「自選分頁數」那一格（watchCell）；僅管理的不是方案權益
       /* 同一列有方案寫「每日 N 次」時，不限的那格寫「不限」而不是 ✓（不然看起來像「有」但不知道幾次）*/
-      const diff = fs.map((f) => { const cs = plans.map((p) => cell(p, f)); return [f, cs.some((x) => /^每日/.test(x.t)) ? cs.map((x) => (x.c === 'y' ? { c: 'y', t: '不限' } : x)) : cs]; }).filter(([, cs]) => { if (new Set(cs.map((x) => x.t)).size > 1) return true; if (cs.every((x) => x.c === 'n')) return false; same++; return false; });   // 2026-11-07：四個方案都沒開（暫不開放，例 stock.bigsmall）不算進「全部方案皆可用」
+      const diff = fs.map((f) => { const cs = plans.map((p) => cell(p, f)); return [f, cs.some((x) => /^每日/.test(x.t)) ? cs.map((x) => (x.c === 'y' ? { c: 'y', t: '不限' } : x)) : cs]; }).filter(([f, cs]) => { if (new Set(cs.map((x) => x.t)).size > 1) return true; if (cs.every((x) => x.c === 'n')) return false; addSame(c.name, f.name); return false; });   // 2026-11-07：四個方案都沒開（暫不開放，例 stock.bigsmall）不算進「全部方案皆可用」
       if (!diff.length) return;
       rows += `<tr class="cat"${fi + 1 > MORE_N ? ' data-more=""' : ''}><td colspan="${plans.length + 1}">${esc(c.name)}</td></tr>` + diff.map(([f, cs]) => `<tr data-f="${esc(f.id)}"${more()}${needF && needF.id === f.id ? ' class="hl"' : ''}><td title="${esc(f.desc || f.name)}">${esc(f.name)}</td>${cs.map((x, i) => `<td class="${x.c}${hc(plans[i])}">${esc(x.t)}</td>`).join('')}</tr>`).join('');
     });
@@ -669,8 +683,10 @@
     const gv = plans.map((p) => { const off = Object.keys(p.feats || {}).filter((k) => k.startsWith('grp.') && p.feats[k] === false).length + Object.keys(p.lims || {}).filter((k) => k.startsWith('grp.') && p.lims[k] === 0).length;
       return off === 0 ? '全部' : g.length ? (g.length - off) + '／' + g.length : '關閉 ' + off + ' 個'; });
     if (new Set(gv).size > 1) rows += `<tr class="cat"><td colspan="${plans.length + 1}">族群觀測</td></tr><tr data-f="grp"><td>可展開的族群</td>${gv.map((x, i) => `<td class="v${hc(plans[i])}">${esc(x)}</td>`).join('')}</tr>`;
+    else if (gv[0] !== '0／' + g.length) addSame('族群觀測', '可展開的族群');
     if (fi > MORE_N) rows += `<tr class="prmore"><td colspan="${plans.length + 1}"><button type="button" class="prmorebtn" aria-expanded="false">看全部 ${fi} 項比較 ›</button></td></tr>`;
-    if (same) rows += `<tr class="base"><td>其他基礎功能（${same} 項）</td><td colspan="${plans.length}">全部方案皆可用</td></tr>`;
+    if (same) rows += `<tr class="base" id="prBase"><td><button type="button" class="prbasebtn" id="prBaseBtn" aria-expanded="false" aria-controls="prBaseList"><span class="car" aria-hidden="true">▸</span>其他基礎功能（<span id="prBaseN">${same}</span> 項）</button></td><td colspan="${plans.length}">全部方案皆可用</td></tr>`
+      + `<tr class="baselist" id="prBaseList" hidden><td colspan="${plans.length + 1}">${sameG.map((x) => `<div class="prbg" data-g="${esc(x.g)}"><b>${esc(x.g)}</b><span>${x.ns.map((n) => `<i>${esc(n)}</i>`).join('')}</span></div>`).join('')}</td></tr>`;
     if (mg) {
       /* 合併表：欄頭＝圖示＋名稱＋定位句、價格、適合誰、行動鈕；頂端標籤浮在欄頭上緣；Plus（hot）整欄淡藍 */
       const head = plans.map((p) => { const lk = look.get(p.id), need = mg.needIds.includes(p.id);
@@ -806,6 +822,14 @@
   const unlockers = (fid) => { const f = F() && F().byId(fid); if (!S.plans || !f) return null; return S.plans.filter((p) => tierOf(p) !== 'guest' && on(p, f)).map((p) => ({ id: p.id, name: showName(p), dq: Number.isInteger(p.dq) ? p.dq : null })); };
   window.TwPricing = { reload: () => { S.plans = null; return show(); }, priceOf, priceAt, fromPreset, state: () => ({ src: S.src, plans: S.plans, need: S.need, pick: S.pick, per: S.per }),
     plans: () => S.plans, ensure, unlockers };
+  /* 「其他基礎功能（N 項）」展開／收起（不記狀態：每次進訂閱頁都是收起）*/
+  document.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest && e.target.closest('#v-pricing .prbasebtn'); if (!b) return;
+    const t = b.closest('table'), li = t && t.querySelector('tr.baselist'); if (!li) return;
+    const on = li.hidden; li.hidden = !on;
+    b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    const c = b.querySelector('.car'); if (c) c.textContent = on ? '▾' : '▸';
+  });
   /* 手機比較表「看全部 N 項比較 ›」：按一下展開／再按收起（不記狀態：每次進訂閱頁都是收起，手機準則 5）*/
   document.addEventListener('click', (e) => {
     const b = e.target && e.target.closest && e.target.closest('#v-pricing .prmorebtn'); if (!b) return;

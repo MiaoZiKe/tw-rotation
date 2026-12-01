@@ -115,6 +115,7 @@ import { installArticles } from './articles.js';
 import { installNewOrders } from './neworders.js';
 import { installAlertMail } from './alertmail.js';
 import { installMarginDash } from './margindash.js';
+import { installPlanBot } from './planbot.js';
 
 export default {
   async fetch(req, env) {
@@ -2809,6 +2810,7 @@ installPay(Hub, { rand, safeEq, tpeDay, subClean, EXPORT_TABLES });
 installNewOrders(Hub);   // 2026-11-26 每日新訂單檢查（neworders.js）
 installArticles(Hub, EXPORT_TABLES);   // 2026-10-16 精選文章點閱次數
 installMarginDash(Hub);   // 2026-11-06 全市場信用風險（官方儀表板）人工登錄：/v1/mdash/get 公開讀、/v1/admin/mdash/put|del 管理者寫（margindash.js）
+installPlanBot(Hub);   // 2026-12-02 方案範本機器路由 /v1/plans/bot（只改開關／每日次數／dq；訪客≤註冊≤Plus≤Pro 線上修正用，planbot.js）
 installAlertMail(Hub, { tpeDay });    // 2026-11-02 自設提醒 email 通知（alertmail.js；cron 18:40 比對 digest.json、寫進 pay.js 的寄信佇列）
 
 /* ============================================================================ 今日造訪人數 dayvis（2026-10-17）

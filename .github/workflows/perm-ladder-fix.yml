@@ -1,0 +1,42 @@
+name: 方案階梯檢查與修正
+
+# 2026-12-02 Andy：「#admin/perm 儲存與套用建議方案都檢查 訪客 ≤ 註冊 ≤ Plus ≤ Pro … 修正線上現有不合理值」。
+# 手動執行：apply=false 只列出線上範本哪裡倒掛；apply=true 依 site/features.js ladderFix 修正（只把較高方案往上拉，不減任何人）並重新檢查。
+# 走 Worker 機器路由 /v1/plans/bot（workers/account-api/planbot.js，只改開關／每日次數／全站每日額度），鑰匙同每日新訂單檢查（由 CLOUDFLARE_API_TOKEN 推導），Andy 不必設新金鑰。
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "true＝寫入修正；false＝只檢查"
+        default: "false"
+
+permissions:
+  contents: read
+
+jobs:
+  ladder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            site/features.js
+            scripts/perm_ladder_fix.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 檢查（或修正）線上範本
+        env:
+          API: ${{ secrets.ACCOUNT_API_URL || 'https://tw-account.kcq01010909.workers.dev' }}
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          APPLY_IN: ${{ github.event.inputs.apply }}
+        run: |
+          set -euo pipefail
+          KEY=$(printf 'tw-article-jobs|%s' "$CF_TOKEN" | sha256sum | cut -c1-48)
+          echo "::add-mask::$KEY"
+          export KEY
+          export APPLY=$([ "$APPLY_IN" = "true" ] && echo 1 || echo 0)
+          node scripts/perm_ladder_fix.mjs

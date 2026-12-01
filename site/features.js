@@ -608,5 +608,78 @@
     return n;
   }
 
-  window.TwFeatures = { list: LIST, cats: CATS, byId: function (id) { return BY[id] || null; }, defaults: defaults, defOf: defOf, limDefaults: limDefaults, inCat: inCat, grpKey: grpKey, addGroups: addGroups, bySub: bySub };
+  /* ★ 2026-12-02 Andy：「#pricing 方案功能比較表的分組與每列順序＝#admin/perm 觀看權限開放功能表的卡片順序與卡內順序，共用同一份排序來源」。
+     permOrder()＝開放功能表那幾張卡（族群觀測另一塊、排最後），admin.js 的 paintCats 與 pricing.js 的 compare 都只讀這一支。 */
+  function permOrder() {
+    return CATS.filter(function (c) { return c.id !== 'grp'; }).map(function (c) { return { cat: c, fs: inCat(c.id) }; }).filter(function (x) { return x.fs.length; });
+  }
+  /* ★ 2026-12-02 Andy：「訪客 ≤ 註冊 ≤ Plus ≤ Pro」防呆（開關與每日次數，不限視為最大，含全站每日額度 dq）。
+     階梯：guest → free → plus → pro（付費用 id plus／pro，沒有就找名稱叫 Plus／Pro 的）。
+     每格的「實際值」跟前台 perm.js 套用的一樣：開關沒寫用 defBy／def，每日次數沒寫用 limBy，再沒有＝不限（Infinity）；開關關＝0。
+     僅管理（adminOnly／ownerOnly）的不算方案權益、不檢查。 */
+  function ladder(plans) {
+    var ps = (plans || []).filter(Boolean);
+    var find = function (id, re) { return ps.filter(function (p) { return p.id === id; })[0] || ps.filter(function (p) { return re.test(String(p.name || '').trim()); })[0] || null; };
+    return [find('guest', /^訪客$/), find('free', /^註冊會員$/), find('plus', /^plus$/i), find('pro', /^pro$/i)].filter(Boolean);
+  }
+  function dqOf(p) { return p && Number.isInteger(p.dq) && p.dq >= 0 ? p.dq : Infinity; }
+  function effOf(p, f) {
+    var feats = (p && p.feats) || {}, lims = (p && p.lims) || {}, key = p ? p.id : '', v = feats[f.id];
+    if (f.kind === 'limit') { var n = Number.isInteger(v) ? v : v === false ? 0 : defOf(f, key); return { on: n > 0, n: f.opts && n >= f.max ? Infinity : n }; }
+    var sw = typeof v === 'boolean' ? v : defOf(f, key) !== false;
+    var l = lims[f.id], d = Number.isInteger(l) && l >= 0 ? l : f.limBy && Object.prototype.hasOwnProperty.call(f.limBy, key) ? f.limBy[key] : Infinity;
+    if (d >= 9999) d = Infinity;
+    /* 計次功能（METERED）還吃全站每日額度：實際每日最多＝min(單項上限, dq)；例 訪客單項沒寫、dq 15 → 實際 15，不是不限 */
+    var x = sw ? Math.min(d, f.metered ? dqOf(p) : Infinity) : 0;
+    return { on: x !== 0, sw: sw, n: x, own: d };
+  }
+  var ladName = function (p) { return p.id === 'guest' ? '訪客' : p.id === 'free' ? '註冊會員' : p.name || p.id; };
+  function effText(f, e) {
+    if (!f) return e.n === Infinity ? '不限' : '每日 ' + e.n + ' 次';
+    if (f.kind === 'limit') return e.n === Infinity ? '不限' : e.n === 0 ? '不能用' : e.n + ' ' + (f.unit || '');
+    return !e.sw ? '關' : e.n === Infinity ? '開・不限' : e.n === 0 ? '每日 0 次' : '每日 ' + e.n + ' 次' + (e.own === Infinity && f.metered ? '（共用全站額度）' : '');
+  }
+  /* 回傳違反清單：{ fid（'dq'＝全站每日額度）, name, what（'sw' 開關／'lim' 每日次數／'val' 上限值／'dq'）, lo, hi（範本物件）, loT, hiT, msg } */
+  function ladderCheck(plans) {
+    var L = ladder(plans), out = [];
+    for (var i = 0; i + 1 < L.length; i++) {
+      var lo = L[i], hi = L[i + 1];
+      var dqBad = dqOf(lo) > dqOf(hi);
+      if (dqBad) out.push({ fid: 'dq', name: '全站每日額度（研究瀏覽）', what: 'dq', lo: lo, hi: hi, loT: effText(null, { n: dqOf(lo) }), hiT: effText(null, { n: dqOf(hi) }) });
+      LIST.forEach(function (f) {
+        if (f.adminOnly || f.ownerOnly) return;
+        var a = effOf(lo, f), b = effOf(hi, f);
+        if (a.n <= b.n) return;
+        if (dqBad && f.metered && b.sw && b.own >= a.n) return;   // 只是全站額度倒過來連帶的，歸在那一格（修好 dq 就好），不重複列
+        out.push({ fid: f.id, name: f.name, what: f.kind === 'limit' ? 'val' : a.sw && !b.sw ? 'sw' : 'lim', lo: lo, hi: hi, loT: effText(f, a), hiT: effText(f, b) });
+      });
+    }
+    out.forEach(function (x) { x.msg = x.name + '：' + ladName(x.lo) + '「' + x.loT + '」比 ' + ladName(x.hi) + '「' + x.hiT + '」多'; });
+    return out;
+  }
+  /* 修正：把較高的方案拉到跟較低的一樣（不減任何人已經有的；例：註冊會員不限、Plus 每日 300 → Plus 改不限）。回傳 { plans（複本）, changes[] } */
+  function ladderFix(plans) {
+    var cp = (plans || []).map(function (p) { return Object.assign({}, p, { feats: Object.assign({}, p.feats || {}), lims: Object.assign({}, p.lims || {}) }); });
+    var changes = [];
+    for (var round = 0; round < 6; round++) {
+      var vs = ladderCheck(cp); if (!vs.length) break;
+      vs.forEach(function (x) {
+        var hi = x.hi, f = BY[x.fid];
+        if (x.what === 'dq') hi.dq = Number.isInteger(x.lo.dq) ? x.lo.dq : null;
+        else if (f.kind === 'limit') hi.feats[f.id] = effOf(x.lo, f).n === Infinity ? f.max : effOf(x.lo, f).n;
+        else {
+          /* 一律把較高的拉上來（不減任何人已有的；10-09 Andy 定過訪客不寫計次單項上限，所以不從訪客那邊往下修）*/
+          var a = effOf(x.lo, f);
+          if (!effOf(hi, f).sw) hi.feats[f.id] = true;
+          if (a.n === Infinity) { if (f.limBy && Object.prototype.hasOwnProperty.call(f.limBy, hi.id)) hi.lims[f.id] = 9999; else delete hi.lims[f.id]; }
+          else if (effOf(hi, f).n < a.n) hi.lims[f.id] = a.n;
+        }
+        changes.push(ladName(hi) + '・' + x.name + '：' + x.hiT + ' → ' + (x.what === 'dq' ? effText(null, { n: dqOf(hi) }) : effText(f, effOf(hi, f))) + '（跟 ' + ladName(x.lo) + ' 一樣）');
+      });
+    }
+    return { plans: cp, changes: changes };
+  }
+
+  window.TwFeatures = { list: LIST, cats: CATS, byId: function (id) { return BY[id] || null; }, defaults: defaults, defOf: defOf, limDefaults: limDefaults, inCat: inCat, grpKey: grpKey, addGroups: addGroups, bySub: bySub,
+    permOrder: permOrder, ladder: ladder, effOf: effOf, ladderCheck: ladderCheck, ladderFix: ladderFix, ladName: ladName };
 })();

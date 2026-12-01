@@ -449,6 +449,12 @@ html[data-theme="light"] #v-admin{--pgL:40%}
 #v-admin .pmrow{position:relative;border-radius:6px}
 #v-admin .pmrow.tuned{box-shadow:inset 3px 0 0 #4c9dff;background:color-mix(in srgb,#4c9dff 7%,transparent)}
 #v-admin .pmrow.dirty{box-shadow:inset 3px 0 0 #f5a524;background:color-mix(in srgb,#f5a524 16%,transparent)}
+/* ★ 2026-12-02 階梯防呆：違反「訪客 ≤ 註冊會員 ≤ Plus ≤ Pro」的列／全站額度小卡標紅（只用 outline＋底色，不加 padding，版面一像素不動）*/
+#v-admin .pmrow.lad{outline:2px solid var(--red,#dc2626);outline-offset:-2px;background:color-mix(in srgb,var(--red,#dc2626) 10%,transparent)}
+#v-admin .pmdq.lad{outline:2px solid var(--red,#dc2626);outline-offset:-2px}
+#v-admin .pmlad{margin:8px 0;padding:8px 12px;border:1px solid var(--red,#dc2626);border-radius:10px;background:color-mix(in srgb,var(--red,#dc2626) 8%,transparent);font-size:13px;color:var(--red,#dc2626);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+#v-admin .pmlad[hidden]{display:none}
+#v-admin .pmlad .pmladi{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;text-align:left}
 #v-admin .pmcards .pmrow,#v-admin .pmcats .pmrow{padding:6px 6px 6px 8px;gap:10px;grid-template-columns:44px minmax(0,1fr)}
 #v-admin .pmcats .pmrow.wl{grid-template-columns:44px minmax(0,1fr) 44px}
 #v-admin .pmcats .pmrow.wr{grid-template-columns:44px minmax(0,1fr) 44px}
@@ -2051,6 +2057,7 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
               <div class="pmtools" id="pmTools"><h3 class="pmttl">開放功能表<span class="qtip pmq" tabindex="0" role="note" aria-label="說明" title="${esc(LOCK_NOTE)}">?</span></h3><div id="pmDqCard" class="pmdq" hidden></div>
                 <div class="pmlegend"><span><i class="lg dirty"></i>改了還沒儲存</span><span><i class="lg tuned"></i>跟預設不同（已儲存）</span><span><i class="lg lim">∞</i>每日次數上限</span></div>
                 <span id="pmAllLim" class="pmallim"></span><span class="pmallsw" title="開放功能表全部開／關（不含族群觀測）"><span>全部</span><button type="button" id="pmAllSw" class="psw3" role="switch" aria-checked="false" aria-label="開放功能表全部開／關（不含族群觀測）"><span></span></button></span>${window.TW_PLAN_PRESETS ? '<button type="button" class="ptpreset" id="ptPreset" title="把訪客／註冊會員／Plus／Pro 四個範本一次設成建議方案（先列出會改什麼，確認後才寫入）">套用建議方案</button>' : ''}</div>
+              <div class="pmlad" id="pmLad" role="alert" hidden></div>
               <div class="pmcats pmcards" id="pmCats"></div>
               ${GRPSEC}</div>
             <div id="ptListBox" hidden></div>
@@ -2082,7 +2089,7 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
     wireHead(v);
     bindHover(v);
     v.querySelector('#pmSaveGo').onclick = saveDraft;
-    v.querySelector('#pmCancel').onclick = () => { PS.draft = null; paintTarget(); paintCats(); setStat('已取消，回到上次儲存的設定'); };
+    v.querySelector('#pmCancel').onclick = () => { PS.draft = null; PS.ladBlock = null; paintTarget(); paintCats(); setStat('已取消，回到上次儲存的設定'); };
     colsFromServer();   // 2026-11-10 會員表欄位順序從伺服器取（不等名單；回來時若不同再重畫）
     await loadFeatures();
     if (!FT()) { v.querySelector('#pmCats').innerHTML = '<div class="card"><p class="err">讀不到功能清單</p></div>'; return; }
@@ -2563,6 +2570,7 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
     if (!/^\d{1,6}$/.test(raw) || !Number.isInteger(price) || price > 999999) { setStat('價格要是 0～999999 的整數（新台幣，不含小數）', 'bad'); return; }
     if (PS.draft) { setStat('有未儲存的變更', 'bad'); return; }
     const dq = readDq(); if (dq === undefined) return;
+    if (ladGate(p.id, { dq })) return;
     setStat('儲存中…');
     const j = await PS.A.call('/v1/admin/plans/put', { id: p.id, name, feats: p.feats || {}, price, period, dq });
     if (j && j._s === 200) { PS.plans = j.plans; paintTabs(); paintAddPlan(); paintTarget(); paintCats(); setStat(`已儲存「${planLabel(planOf(p.id))}」（台北 ${tpeTime()}）`, 'ok'); }
@@ -2575,6 +2583,41 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
   /* ★ 2026-10-07 全站每日額度小卡（開放功能表標題列）：dq 原本只藏在 ⚙ 裡，Andy 看訪客頁每格都是 ∞ 以為訪客沒限制。
      小卡直接寫「每日共 N 次（所有計次功能共用）」，可就地改數字存檔（跟 ⚙ 同一個 dq 欄位、同一支 plans/put）。
      訪客頁多一行：訪客沒有帳號，次數記在哪裡（誠實講目前擋得住什麼）。 */
+  /* ★ 2026-12-02 Andy：「訪客 ≤ 註冊 ≤ Plus ≤ Pro」防呆（開關、每日次數、全站每日額度 dq；不限＝最大）。規則在 features.js ladderCheck（比較表、驗收、線上修正共用）。
+     ladPlans(id, patch)＝把某個範本換成「要存的樣子」後的全部範本；ladNew＝存了之後才會出現的違反（原本就有的不擋，免得兩處互卡存不了，但照樣標紅）。 */
+  function ladPlans(id, patch) { return (PS.plans || []).map((p) => (p.id === id ? Object.assign({}, p, patch) : p)); }
+  const ladKey = (x) => `${x.fid}|${x.lo.id}|${x.hi.id}`;
+  function ladNew(id, patch) {
+    const F = FT(); if (!F || !F.ladderCheck) return [];
+    const was = new Set(F.ladderCheck(PS.plans || []).map(ladKey));
+    return F.ladderCheck(ladPlans(id, patch)).filter((x) => !was.has(ladKey(x)) && (x.lo.id === id || x.hi.id === id));
+  }
+  /* 有違反就擋：狀態列寫第一筆＋共幾筆，標紅（PS.ladBlock 讓 paintCats 把那幾列／全站額度小卡畫紅），回 true＝擋下 */
+  function ladGate(id, patch) {
+    const bad = ladNew(id, patch);
+    PS.ladBlock = bad.length ? bad : null;
+    if (!bad.length) return false;
+    setStat(`擋下：違反「訪客 ≤ 註冊會員 ≤ Plus ≤ Pro」${bad.length} 處 —— ${bad[0].msg}${bad.length > 1 ? `（另 ${bad.length - 1} 處標紅）` : ''}`, 'bad');
+    paintCats();
+    return true;
+  }
+  /* 目前這個範本（含未存草稿）在階梯上跟上下鄰居衝突的格子：Map fid → [違反…] */
+  function ladMarks() {
+    const F = FT(); if (!F || !F.ladderCheck || PS.mode !== 'plan' || !planOf(PS.planSel)) return new Map();
+    const p = planOf(PS.planSel), d = PS.draft;
+    const list = F.ladderCheck(ladPlans(p.id, d ? { feats: d.feats || p.feats || {}, lims: d.lims || p.lims || {} } : {})).filter((x) => x.lo.id === p.id || x.hi.id === p.id);
+    (PS.ladBlock || []).filter((x) => x.lo.id === p.id || x.hi.id === p.id).forEach((x) => { if (!list.some((y) => ladKey(y) === ladKey(x))) list.push(x); });
+    const m = new Map(); list.forEach((x) => { if (!m.has(x.fid)) m.set(x.fid, []); m.get(x.fid).push(x); });
+    return m;
+  }
+  function paintLad(m) {
+    const v = PS.v, el = v && v.querySelector('#pmLad'); if (!el) return;
+    const all = [...m.values()].flat();
+    el.hidden = !all.length;
+    el.innerHTML = all.length ? `<b>不符合「訪客 ≤ 註冊會員 ≤ Plus ≤ Pro」${all.length} 處（標紅，儲存會被擋下）：</b>${all.map((x) => `<button type="button" class="pmladi" data-ladgo="${esc(x.fid)}">${esc(x.msg)}</button>`).join('')}` : '';
+    el.querySelectorAll('button[data-ladgo]').forEach((b) => { b.onclick = () => (b.dataset.ladgo === 'dq' ? (v.querySelector('#pmDqCard') || {}).scrollIntoView?.({ block: 'center' }) : goRow(b.dataset.ladgo)); });
+    const dqc = v.querySelector('#pmDqCard'); if (dqc) { dqc.classList.toggle('lad', m.has('dq')); if (m.has('dq')) dqc.title = m.get('dq').map((x) => x.msg).join('\n'); else dqc.removeAttribute('title'); }
+  }
   function paintDqCard() {
     const v = PS.v, box = v && v.querySelector('#pmDqCard'); if (!box) return;
     const p = PS.mode === 'plan' ? planOf(PS.planSel) : null;
@@ -2650,6 +2693,7 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
   /* 共用：確認框列出會改的項 → 確定才送 plans/put（feats＋lims 整份送；lims 一定要帶：沒帶的話 Worker 會維持原值，等於沒清）*/
   function quickAsk(p, title, lead, lines, feats, lims, done) {
     if (PS.draft) { setStat('有未儲存的變更，請先儲存或取消', 'bad'); return; }
+    if (ladGate(p.id, { feats, lims })) return;
     const D = window.TwSub && window.TwSub.dialog; if (!D) return;
     D(`<h3>${esc(title)}</h3><p>${esc(lead)}</p><ul class="pmqs-l" id="pmQsList">${lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       <div class="msg" id="pmQsMsg" role="status"></div><div class="row2"><button type="button" id="pmQsCancel" data-close>取消</button><button type="button" class="pri" id="pmQsGo">確定存檔</button></div>`, (d) => {
@@ -2686,6 +2730,7 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
     const raw = String((PS.v.querySelector('#pmDqIn') || {}).value || '').trim();
     if (raw !== '' && !/^\d{1,4}$/.test(raw)) { setStat('每日額度要是 0～9999 的整數（空白＝不限）', 'bad'); return; }
     const dq = raw === '' ? null : Number(raw);
+    if (ladGate(p.id, { dq })) return;
     setStat('儲存中…');
     const j = await PS.A.call('/v1/admin/plans/put', { id: p.id, name: p.name, feats: p.feats || {}, dq });
     if (j && j._s === 200) { PS.plans = j.plans; paintTabs(); paintTarget(); paintCats(); setStat(`已儲存「${p.name}」全站每日額度：${dq == null ? '不限' : dq + ' 次'}（台北 ${tpeTime()}）`, 'ok'); }
@@ -2773,15 +2818,24 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
     if (window.TwSub.css) window.TwSub.css('ppCss', `.subdlg .box.pp{width:min(640px,100%)}
 .ppblk{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13.5px}
 .ppblk>b{font-size:15px}.ppblk small{color:var(--ink-3);margin-left:6px}.ppblk .ppn{float:right;color:var(--amber);font-size:13px}
-.ppblk ul{margin:6px 0 0;padding-left:18px;color:var(--ink-2);line-height:1.6}.ppblk details{margin-top:4px}.ppblk summary{cursor:pointer;color:var(--ink-2)}`);
+.ppblk ul{margin:6px 0 0;padding-left:18px;color:var(--ink-2);line-height:1.6}.ppblk.pplad{border-color:var(--red,#dc2626);background:color-mix(in srgb,var(--red,#dc2626) 8%,transparent)}.ppblk.pplad b,.ppblk.pplad li{color:var(--red,#dc2626)}.ppblk details{margin-top:4px}.ppblk summary{cursor:pointer;color:var(--ink-2)}`);
     const drops = presetDrop(ms);
+    /* ★ 2026-12-02 防呆：套用後的四個範本也要符合「訪客 ≤ 註冊會員 ≤ Plus ≤ Pro」，不符合就列出來（紅字）、「確定套用」鎖住 */
+    const dropIds = new Set(drops.map((x) => x.p.id));
+    const asPlan = (m, base) => Object.assign({}, base || {}, { id: m.id, name: m.t.name, feats: m.t.feats || {}, lims: m.t.lims || {}, dq: Number.isInteger(m.t.dq) ? m.t.dq : null });
+    const after = (PS.plans || []).filter((p) => !dropIds.has(p.id)).map((p) => { const m = ms.find((x) => x.id === p.id); return m ? asPlan(m, p) : p; })
+      .concat(ms.filter((m) => !(PS.plans || []).some((p) => p.id === m.id)).map((m) => asPlan(m)));
+    const ladBad = FT() && FT().ladderCheck ? FT().ladderCheck(after) : [];
+    const ladHtml = ladBad.length ? `<div class="ppblk pplad" id="ppLad"><b>擋下：套用後不符合「訪客 ≤ 註冊會員 ≤ Plus ≤ Pro」${ladBad.length} 處</b><ul>${ladBad.map((x) => `<li>${esc(x.msg)}</li>`).join('')}</ul></div>` : '';
     const dropHtml = drops.map((d) => `<div class="ppblk" data-drop="${esc(d.p.id)}"><b>刪除「${esc(d.p.name)}」</b><span class="ppn">刪除範本</span>
       <ul>${d.who.length ? `<li>先把 ${d.who.length} 位會員移到 ${esc(d.toName)}：${d.who.map((r) => esc(r.email)).join('、')}</li>` : '<li>沒有會員被指定到這個範本，直接刪除</li>'}</ul></div>`).join('');
     const dlg = D(`<h3>套用建議方案</h3><p>會把下面四個範本的開關、每日次數、全站每日額度、自選上限、價格與介紹文字一次寫進伺服器。已經指定給會員的範本不會換人，只是內容變了。</p>
-      ${ms.map(block).join('')}${dropHtml}<div class="msg" id="ppMsg" role="status"></div>
+      ${ladHtml}${ms.map(block).join('')}${dropHtml}<div class="msg${ladBad.length ? ' bad' : ''}" id="ppMsg" role="status">${ladBad.length ? '建議方案本身有倒掛，請先修正 site/plan_presets.js 再套用' : ''}</div>
       <div class="row2"><button type="button" data-close>取消</button><button type="button" class="pri" id="ppGo">確定套用</button></div>`, (d) => {
       const bx = d.querySelector('.box'); if (bx) bx.classList.add('pp');
-      d.querySelector('#ppGo').onclick = () => presetApply(ms, d);
+      const go = d.querySelector('#ppGo');
+      if (ladBad.length) { go.disabled = true; go.title = '套用後違反「訪客 ≤ 註冊會員 ≤ Plus ≤ Pro」'; }
+      go.onclick = () => { if (!ladBad.length) presetApply(ms, d); };
     });
     return dlg;
   }
@@ -2989,7 +3043,8 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
     if (gbox) gbox.classList.toggle('off', !ready);
     /* 範本 126：卡片順序＝左側選單順序（FT().cats 的宣告順序），一般 grid 排列、欄數由 CSS 決定（1440 四、1024 三、800 兩、390 一）；不再重排、不再瀑布流 */
     /* 小圖示由 icons.js 依卡片標題自動配上（全站統一做法），這裡不另畫，免得出現兩顆 */
-    box.innerHTML = cats.filter((c) => c.id !== 'grp').map((c) => { const fs = FT().inCat(c.id);
+    /* ★ 2026-12-02：卡片與卡內順序改讀 FT().permOrder()（#pricing 比較表讀同一支，兩邊順序一定一樣）*/
+    box.innerHTML = FT().permOrder().map(({ cat: c, fs }) => {
       return `<div class="pmcat card" data-cat="${esc(c.id)}"><div class="pmcathd"><h3 title="${esc(c.name)}"><b>${esc(c.name)}</b><small>${cnt(fs)}</small></h3>${allBtns(c.id)}</div>
         <div class="pmbody">${catRows(fs, cur, base, saved, now, ready, false)}</div></div>`; }).join('');
     const gc = cats.find((c) => c.id === 'grp');
@@ -3004,6 +3059,9 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
           return `<div class="grpch" data-ch="${esc(ch)}">${fold(ck, chName(ch), by[ch], 'span')}${gLimBtn('ch:' + ch, chName(ch))}${triSw(`data-allsw="ch" data-ch="${esc(ch)}"`, by[ch], chName(ch))}</div>`
             + `<div class="grpbody" data-ch="${esc(ch)}"${co ? '' : ' hidden'}>${catRows(by[ch], cur, base, saved, now, ready, true)}</div>`; }).join('') + '</div></div></div>';
     })() : '';
+    { const lm = ladMarks();
+      v.querySelectorAll('.pmrow[data-f]').forEach((r) => { const xs = lm.get(r.dataset.f); r.classList.toggle('lad', !!xs); if (xs) r.setAttribute('data-lad', xs.map((x) => x.msg).join('\n')); else r.removeAttribute('data-lad'); });
+      paintLad(lm); }
     if (gbox) gbox.onchange = (e) => box.onchange(e);
     if (gbox) gbox.oninput = (e) => box.oninput(e);
     if (gbox) gbox.onclick = (e) => box.onclick(e);
@@ -3158,6 +3216,7 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
     if (me && String(me).toLowerCase() === email && window.TwPerm) window.TwPerm.refresh();
   }
   async function savePlan(id, name, feats, lims, label) {
+    if (ladGate(id, { feats, lims })) return;
     setStat('儲存中…');
     const j = await PS.A.call('/v1/admin/plans/put', { id, name, feats, lims });
     if (j && j._s === 200) {
