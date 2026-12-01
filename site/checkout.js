@@ -218,6 +218,10 @@ html.pay-renew #acctBtn.ame::after{content:'';position:absolute;top:2px;right:2p
       let pe = box.querySelector('#coPromo');
       if (pm && !pe) { pe = document.createElement('div'); pe.id = 'coPromo'; pe.style.cssText = 'margin:6px 0;padding:6px 10px;border-radius:8px;font-size:13px;color:var(--amber,#f5a524);border:1px solid currentColor'; $('#coAmt').parentNode.insertAdjacentElement('afterend', pe); }
       if (pe) { pe.hidden = !pm; pe.textContent = pm ? '🎁 ' + lbl + '；優惠價為單次付款，下一期續訂依當時價格。' : ''; }
+      /* 12-02 早鳥價鎖定：伺服器說這位會員沿用先前購買的價格（quote.locked）→ 寫出來讓他知道 */
+      let lk = box.querySelector('#coLocked');
+      if (q.locked && !lk) { lk = document.createElement('div'); lk.id = 'coLocked'; lk.style.cssText = 'margin:6px 0;padding:6px 10px;border-radius:8px;font-size:13px;color:var(--ink-2);border:1px solid var(--line,rgba(127,127,127,.3))'; $('#coAmt').parentNode.insertAdjacentElement('afterend', lk); }
+      if (lk) { lk.hidden = !q.locked; lk.textContent = q.locked ? `🔒 你是早鳥訂閱者，續訂維持你當初的價格 NT$ ${nt(q.locked.price)}（目前牌價 NT$ ${nt(q.locked.now)}）。` : ''; }
       $('#coAmt').innerHTML = `${pm ? `<s style="font-size:13px;color:var(--ink-2)">NT$ ${nt(q.list)}</s> ` : ''}NT$ ${nt(q.amount)}<small style="font-size:13px;font-weight:400;color:var(--ink-2)">／${st.per === 'year' ? '年' : '月'}</small>`;
       $('#coRecurT').textContent = st.per === 'year' ? '信用卡每年自動扣款（定期定額）' : '信用卡每月自動扣款（定期定額）';
       $('#coRecurS').textContent = `每${st.per === 'year' ? '年' : '月'}自動扣 NT$ ${nt(q.amount)}，可隨時在「我的訂單」取消自動續訂（已付的期間照常用到期滿）`;

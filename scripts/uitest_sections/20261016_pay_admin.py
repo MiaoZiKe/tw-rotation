@@ -132,7 +132,15 @@ def t_pay_admin_1016(b, base, code):
 
         # ① 七個分頁＋申請分頁
         ad.goto(base + "#admin/pay", wait_until="domcontentloaded")
-        ok(f"{T}：七個分頁（多了「操作紀錄」）", bool(wait_until(ad, "() => document.querySelectorAll('#payTabs [data-ptab]').length === 7 && /操作紀錄/.test(document.getElementById('payTabs').innerText)", 10000)))
+        ok(f"{T}：八個分頁（多了「操作紀錄」、12-02「優惠設定」）", bool(wait_until(ad, "() => document.querySelectorAll('#payTabs [data-ptab]').length === 8 && /操作紀錄/.test(document.getElementById('payTabs').innerText) && /優惠設定/.test(document.getElementById('payTabs').innerText)", 10000)))
+        # 12-02 Andy「體驗日期以及優惠期間日期都是可以調整的」：優惠設定分頁真的改得動（改 30 天 7 折 → 存 → 重畫後欄位是新值），再恢復預設
+        ad.click("[data-ptab=promo]")
+        ok(f"{T}：優惠設定分頁有三格（到期後天數／到期折扣／早鳥折扣）", bool(wait_until(ad, "() => !!document.querySelector('#payPromoFrm #ppDays') && !!document.getElementById('ppPct') && !!document.getElementById('ppEarly')", 8000)))
+        ad.fill("#ppDays", "30"); ad.fill("#ppPct", "30"); ad.fill("#ppEarly", "10")
+        ad.click("#ppSave"); ad.click("#pdGo")
+        ok(f"{T}：優惠設定存檔後重畫是新值（30 天、30%、10%）", bool(wait_until(ad, "() => { const d = document.getElementById('ppDays'); return d && d.value === '30' && document.getElementById('ppPct').value === '30' && document.getElementById('ppEarly').value === '10' && !!document.getElementById('ppReset'); }", 10000)))
+        ad.click("#ppReset")
+        ok(f"{T}：恢復預設後回到 14 天、20%", bool(wait_until(ad, "() => { const d = document.getElementById('ppDays'); return d && d.value === '14' && document.getElementById('ppPct').value === '20'; }", 10000)))
         ad.click("[data-ptab=reqs]")
         wait_until(ad, "() => !!document.getElementById('payReqs')", 4000)
         rq = ad.evaluate("""() => [...document.querySelectorAll('#payReqs tbody tr')].map(tr => ({ id: tr.dataset.rq, old: tr.classList.contains('old'), t: tr.innerText, rr: !!tr.querySelector('[data-rqr]'), hist: (tr.querySelector('[data-hist]') || {}).innerText || '' }))""")
@@ -221,7 +229,7 @@ def t_pay_admin_1016(b, base, code):
             ad.click(f"[data-ptab={tab}]")
             ad.wait_for_timeout(150)
             res800[tab] = ad.evaluate(OVL)
-        ok(f"{T}：800 寬七個分頁都沒有按鈕重疊、沒有整頁橫向捲軸", all(not x["bad"] and x["sw"] <= 1 for x in res800.values()), res800)
+        ok(f"{T}：800 寬八個分頁都沒有按鈕重疊、沒有整頁橫向捲軸", all(not x["bad"] and x["sw"] <= 1 for x in res800.values()), res800)
         ad.click("[data-ptab=reqs]")
         shot(ad, "admin_reqs_800.png", "#payAdm")
         ad.set_viewport_size({"width": 1440, "height": 900})

@@ -107,6 +107,7 @@ export function installPay(Hub, H) {
     if (!cols.has('reports')) this.q('ALTER TABLE orders ADD COLUMN reports TEXT');
     /* 2026-10-16 Andy：「需要多一個客戶填姓名的欄位，強制要求填寫」→ 匯款人姓名 */
     if (!cols.has('payer_name')) this.q('ALTER TABLE orders ADD COLUMN payer_name TEXT');
+    if (!cols.has('lock_price')) this.q('ALTER TABLE orders ADD COLUMN lock_price INTEGER');   // 12-02 早鳥價鎖定：下單當時的牌價（不含優惠），之後調漲時這位會員續訂沿用
     /* 2026-10-12 Andy：「使用者升級以及退款這類重大資訊都需要給他們通知」→ 個人帳務通知（站內鈴鐺）＋選用 email 佇列 */
     this.q('CREATE TABLE IF NOT EXISTS user_notices (id TEXT PRIMARY KEY, email TEXT, title TEXT, body TEXT, ref TEXT, created INTEGER, read_at INTEGER)');
     this.q('CREATE INDEX IF NOT EXISTS user_notices_em ON user_notices (email, created)');
@@ -313,8 +314,17 @@ export function installPay(Hub, H) {
       : period === 'year' ? (int(p.price_year) || (per === 'year' ? int(p.price) : null)) : null;
     if (!amt) return null;
     const pr = { plan: p.id, planName: p.name, period, amount: amt };
+    /* ★ 12-02 Andy：「後續會依功能調漲，但先買的後續就不會動」→ 這位會員最早一筆已開通訂單的牌價（lock_price）比現價低，就沿用那個價（同方案同週期）。
+       信用卡定期定額本來就照第一期金額續扣；這裡管單次／轉帳的續訂與重新購買。 */
+    if (ctx && ctx.uid) {
+      try {
+        const lk = this.q("SELECT lock_price FROM orders WHERE uid = ? AND plan = ? AND period = ? AND applied = 1 AND lock_price > 0 ORDER BY created ASC LIMIT 1", ctx.uid, p.id, period)[0];
+        if (lk && lk.lock_price < amt) { pr.locked = { price: lk.lock_price, now: amt }; pr.amount = lk.lock_price; }
+      } catch (e) { /* 舊資料庫沒有欄位：照現價 */ }
+    }
+    pr.base = pr.amount;   // 牌價（含鎖價、不含優惠）→ 寫進 orders.lock_price
     const who = ctx && (ctx.uid || ctx.email) ? this.payPromo(ctx) : null;
-    if (who) { pr.list = amt; pr.amount = Math.max(1, Math.round(amt * (100 - who.pct) / 100)); pr.promo = who; }
+    if (who) { pr.list = pr.base; pr.amount = Math.max(1, Math.round(pr.base * (100 - who.pct) / 100)); pr.promo = who; }
     return pr;
   };
   /* 這個會員現在能用哪種優惠（沒有回 null）。判斷全在伺服器，前端只顯示。 */
@@ -763,7 +773,7 @@ export function installPay(Hub, H) {
       if (recur) Object.assign(f, { PeriodAmount: String(pr.amount), PeriodType: period === 'year' ? 'Y' : 'M', Frequency: '1', ExecTimes: period === 'year' ? '9' : '99', PeriodReturnURL: api + '/v1/pay/ecpay/period' });
       else f.PaymentInfoURL = api + '/v1/pay/ecpay/notify';
       f.CheckMacValue = await ecpayMac(f, c.key, c.iv);
-      this.payEv(id, 'create', { recur, amount: pr.amount });
+      this.payEv(id, 'create', { recur, amount: pr.amount }); this.q('UPDATE orders SET lock_price = ? WHERE id = ?', pr.base, id);
       return this.json(req, { ok: true, id, amount: pr.amount, test: c.test, action: c.host + '/Cashier/AioCheckOut/V5', fields: f });
     },
     '/v1/pay/bank/create': async function (req, b) {
@@ -783,7 +793,7 @@ export function installPay(Hub, H) {
       const id = this.payNewId();
       this.q(`INSERT INTO orders (id, uid, email, plan, plan_name, period, amount, method, status, test, consent, created, updated)
         VALUES (?, ?, ?, ?, ?, ?, ?, 'bank', 'pending', 0, ?, ?, ?)`, id, v.user.uid, norm(v.user.email), pr.plan, pr.planName, period, pr.amount, consentOf(b), now, now);
-      this.payEv(id, 'create', { amount: pr.amount });
+      this.payEv(id, 'create', { amount: pr.amount }); this.q('UPDATE orders SET lock_price = ? WHERE id = ?', pr.base, id);
       return this.json(req, { ok: true, id, amount: pr.amount, deadline: now + PAY_BANK_DAYS * DAY, bank: { ...bank, days: PAY_BANK_DAYS } });
     },
     '/v1/pay/bank/report': async function (req, b) {

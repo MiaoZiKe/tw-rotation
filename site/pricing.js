@@ -240,6 +240,14 @@
     /* 額度卡／需開通卡（site/qcard.js）要寫「哪個方案有、升級哪一個」→ 方案清單到了就通知它們重畫 */
     window.dispatchEvent(new CustomEvent('tw:plans'));
   }
+  /* ★ 12-02 Andy：「目前開發階段 所以需額外備註原因，並標註早鳥價格，後續會依功能調漲，但先買的後續就不會動」
+     文案集中在這一處；不想再標早鳥價時 on 改 false。「先買不漲」由伺服器保證（pay.js payPrice 的 lock_price）。 */
+  const EARLY = {
+    on: true,
+    tag: '早鳥價',
+    title: '目前是開發階段的早鳥價',
+    body: '網站仍在開發中，功能持續增加，所以現在先用早鳥價開放訂閱。之後會依新功能逐步調整價格，但已經訂閱的會員，續訂維持當初購買的價格，不跟著調漲。',
+  };
   /* 「新會員優惠」文字：天數、折數都從伺服器設定來；還沒拿到就寫不含數字的版本 */
   function promoTxt() {
     const c = S.promoCfg || {}, zhe = (p) => (p > 0 ? `${(100 - p) / 10} 折` : '');
@@ -524,6 +532,7 @@
 #v-pricing .prfit p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;height:calc(1.65em * 4)}
 #v-pricing .prfit.nil{background:transparent}
 #v-pricing .prorig,.subdlg .prorig{height:24px;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}
+.prebtag{display:inline-block;margin-right:6px;padding:0 7px;border-radius:999px;font-size:11.5px;line-height:18px;font-weight:600;color:#fff;background:#d97706;vertical-align:1px}
 .prstrike{color:var(--ink-3);font-size:14px;text-decoration:line-through;text-decoration-thickness:1.5px}
 .prsale{display:inline-block;flex:none;padding:0 9px;border-radius:999px;font-size:12px;font-weight:800;color:var(--amber);background:color-mix(in srgb,var(--amber) 16%,transparent);border:1px solid color-mix(in srgb,var(--amber) 55%,transparent);line-height:20px}
 #v-pricing .prorig+.prprice{margin-top:4px}
@@ -570,6 +579,7 @@
         <button type="button" role="tab" data-per="year" class="${S.per === 'year' ? 'on' : ''}" aria-selected="${S.per === 'year'}">年繳${saveTxt ? `<span class="save" id="prSave">${esc(saveTxt)}</span>` : ''}</button></div></div>` : ''}
       <div class="prhero"><h1>依你的研究深度選方案</h1>
         <p>${cold() ? '目前為試營運期，進階功能開放免費體驗。' : fits.length >= 2 ? esc(fits.join('，') + '。') : '從資金流向、產業鏈到個股技術面，一個網站看完台股輪動。免費就能用大部分功能，付費方案開放更多分析與更高的每日瀏覽次數。'}</p></div>
+      ${!cold() && EARLY.on ? `<div class="prearly" id="prEarlyNote"><div><b>${esc(EARLY.title)}</b><span>${esc(EARLY.body)}</span></div></div>` : ''}
       ${!cold() ? `<div class="prearly" id="prPromo"><div><b>新會員優惠</b><span id="prPromoT">${esc(promoTxt())}</span></div></div>` : ''}
       ${cold() && earlyOn() ? `<div class="prearly" id="prEarly"><div><b>預約早鳥</b><span>付費方案開放時，預約過的人享<b>終身折扣</b>。現在不收費、不扣款，只先記下你的 Email。</span></div><button type="button" id="prEarlyGo">預約早鳥</button></div>` : ''}
       ${needF ? `<div class="prneed" id="prNeed" role="status">你剛剛點的 <b>「${esc(needF.name)}」</b>${needIds.length ? `在標成<b>「可解鎖」</b>的方案裡開放（或次數更多）` : '目前沒有方案開放更多，可以從右下角客服跟我們說'}<a href="#pricing" id="prNeedX">清除標示</a></div>` : ''}
@@ -595,7 +605,8 @@
       : pr.amount == null ? '<div class="prprice ask">價格待定</div>'
       : `<div class="prprice"><span class="cur">NT$</span> <b>${nt(pr.amount)}</b><small>${esc(pr.unit)}</small>${dayTag(pr)}</div>`;
     const note = pr.free ? '永久保留基礎功能・不需信用卡' : pr.note;
-    return `${origLine(pr)}${html}<div class="prnote" title="${esc(note)}">${esc(note)}</div>`;
+    const eb = !pr.free && pr.amount != null && EARLY.on ? `<span class="prebtag" title="${esc(EARLY.body)}">${esc(EARLY.tag)}</span>` : '';
+    return `${origLine(pr)}${html}<div class="prnote" title="${esc(note)}">${eb}${esc(note)}</div>`;
   }
   /* 10-07 Andy「原價錢被劃掉，旁邊標註減多少，再寫出新價格，像特賣會」：年繳時第一行＝原價（月價×12，刪除線）＋琥珀徽章「省 NT$ X・約 Y%」；
      其他情況這一行用 &nbsp; 佔位（三欄每一層才對齊）。 */

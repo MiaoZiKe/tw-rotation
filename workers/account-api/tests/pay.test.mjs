@@ -954,3 +954,17 @@ test('優惠設定可在管理區調整 12-02：期間天數、折數改了立�
   await pj(hub, '/v1/admin/pay/promo/put', { t: andy, reset: true });
   assert.equal((await quote()).amount, 299, '重設回預設 14 天＝原價');
 });
+
+test('早鳥價鎖定 12-02：先買的人之後調漲照原價續訂；新會員用新價；沒開通的單不鎖', async () => {
+  const { hub, db, bob } = await setup();
+  const quote = async () => (await pj(hub, '/v1/pay/quote', { t: bob, plan: 'plus', period: 'month' })).j;
+  const c = await ecCreate(hub, bob);
+  assert.equal(db.prepare('SELECT lock_price FROM orders WHERE id = ?').get(c.id).lock_price, 299, '下單記下牌價');
+  db.prepare("UPDATE plans SET price = 399 WHERE id = 'plus'").run();
+  assert.equal((await quote()).amount, 399, '還沒開通（沒付款）＝不鎖，照新價');
+  db.prepare('UPDATE orders SET applied = 1 WHERE id = ?').run(c.id);
+  const q = await quote();
+  assert.deepEqual([q.amount, q.locked.price, q.locked.now], [299, 299, 399], '付過款＝鎖在 299');
+  db.prepare("UPDATE plans SET price = 199 WHERE id = 'plus'").run();
+  assert.equal((await quote()).amount, 199, '降價時照較低的新價');
+});

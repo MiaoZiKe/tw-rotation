@@ -70990,8 +70990,8 @@ def t_pay_1011(b, base):
         r2 = call(ad, "/v1/admin/plans/put", {"id": "free", "name": "註冊會員", "feats": {"stock.ind": False}})
         ok(f"{T}：前置：Plus 定價（月 299／年 2990）、註冊會員關掉指標設定", r1.get("_s") == 200 and r2.get("_s") == 200, (r1.get("_s"), r2.get("_s"), r1.get("error")))
         ad.goto(base + "#admin/pay", wait_until="domcontentloaded")
-        ok(f"{T}：#admin/pay 打得開，七個分頁（銀行轉帳訂單／綠界訂單／取消退款申請／會員訂閱／退款紀錄／收款帳號設定／操作紀錄（10-16 新增））",
-           bool(wait_until(ad, "() => document.querySelectorAll('#payTabs [data-ptab]').length === 7", 10000)))
+        ok(f"{T}：#admin/pay 打得開，八個分頁（銀行轉帳訂單／綠界訂單／取消退款申請／會員訂閱／退款紀錄／收款帳號設定／優惠設定（12-02 新增）／操作紀錄）",
+           bool(wait_until(ad, "() => document.querySelectorAll('#payTabs [data-ptab]').length === 8", 10000)))
         side = ad.evaluate("() => [...document.querySelectorAll('.l4subtab[data-parent=admin]')].map(x => x.textContent.trim())")
         ok(f"{T}：桌機側欄管理區多一格「付款與訂單」而且是目前這格", "付款與訂單" in side and ad.evaluate("() => !!document.querySelector('.l4subtab[data-adm=pay].on')"), side)
         ad.click("[data-ptab=bank]")
@@ -71401,12 +71401,17 @@ def t_pay_1011(b, base):
         #   沒有定期定額、預設單次付款；勾同意後「前往綠界付款」可按
         prv.goto(base + "#pricing", wait_until="domcontentloaded")
         wait_until(prv, "() => !!(window.TwCheckout && window.TwAccount && TwAccount.user())", 12000)
+        # 12-02 Andy「目前開發階段 所以需額外備註原因，並標註早鳥價格」：訂閱頁有早鳥說明框（寫原因＋先買不漲）、付費卡價格下有「早鳥價」標籤
+        eb = wait_until(prv, "() => { const n = document.getElementById('prEarlyNote'); const tags = document.querySelectorAll('.prcard .prebtag').length; return n && tags ? { txt: n.innerText, tags } : null; }", 10000)
+        ok(f"{T}：早鳥價（12-02）：說明框寫開發階段＋已訂閱續訂不漲、付費方案卡有「早鳥價」標籤", bool(eb) and "開發" in eb["txt"] and "不跟著調漲" in eb["txt"] and eb["tags"] >= 1, eb)
         prv.evaluate("() => { delete window.TW_ECPAY_OPEN; delete window.TW_ECPAY_CREDIT; TwCheckout.open({ plan: 'plus', per: 'year' }); }")
         nc = wait_until(prv, "() => { const e = document.getElementById('coTabE'); return e ? { dis: e.disabled, txt: e.innerText, esel: e.getAttribute('aria-selected'), recur: document.querySelector('input[name=coKind][value=recur]').closest('label').getClientRects().length === 0, renew: document.getElementById('coRenewL').getClientRects().length === 0, once: document.querySelector('input[name=coKind][value=once]').checked, otxt: document.querySelector('input[name=coKind][value=once]').closest('label').innerText } : null; }", 10000)
-        ok(f"{T}：非信用卡收款開通：綠界分頁可按、寫 ATM／超商與「信用卡審核中」、預設就在綠界分頁、沒有定期定額、預設單次付款", bool(nc) and not nc["dis"] and "ATM" in nc["txt"] and "信用卡審核中" in nc["txt"] and nc["esel"] == "true" and nc["recur"] and nc["renew"] and nc["once"] and "信用卡" not in nc["otxt"], nc)
+        # 12-02：綠界信用卡 10-19 也審核通過 → ECPAY_CREDIT=true：正式站綠界分頁不再寫「信用卡審核中」，看得到信用卡定期定額選項，預設仍是單次付款
+        ok(f"{T}：綠界全開（12-02）：綠界分頁可按、不再寫「信用卡審核中」、預設就在綠界分頁、看得到信用卡定期定額、單次付款也寫信用卡", bool(nc) and not nc["dis"] and "審核中" not in nc["txt"] and nc["esel"] == "true" and not nc["recur"] and "信用卡" in nc["otxt"], nc)
+        if nc: prv.check("input[name=coKind][value=once]")   # 下面那條測「單次付款不用勾自動續扣」
         if nc:
             prv.check("#coAgree")
-            ok(f"{T}：非信用卡收款開通：勾同意後「前往綠界付款」可以按（不用勾自動續扣）", prv.evaluate("() => !document.getElementById('coGoE').disabled"))
+            ok(f"{T}：選單次付款＋勾同意後「前往綠界付款」可以按（不用勾自動續扣）", prv.evaluate("() => !document.getElementById('coGoE').disabled"))
             shot(prv, "co_ecpay_noncredit.png", "#subDlg .box")
     finally:
         for c in ctxs:
