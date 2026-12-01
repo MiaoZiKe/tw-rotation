@@ -58446,14 +58446,71 @@
     "margin@fresh2026-11-30:8101": true,
     "margin@fresh2026-11-30:1445": true,
     "margin@fresh2026-11-30:2726": true,
-    "margin@fresh2026-11-30:8107": true
+    "margin@fresh2026-11-30:8107": true,
+    "margin@fresh2026-11-30:4907": true,
+    "margin@fresh2026-11-30:8433": true,
+    "margin@fresh2026-11-30:1626": true,
+    "margin@fresh2026-11-30:3646": true,
+    "margin@fresh2026-11-30:4538": true,
+    "margin@fresh2026-11-30:8421": true,
+    "margin@fresh2026-11-30:4138": true,
+    "margin@fresh2026-11-30:5604": true,
+    "margin@fresh2026-11-30:8423": true,
+    "margin@fresh2026-11-30:1541": true,
+    "margin@fresh2026-11-30:1805": true,
+    "margin@fresh2026-11-30:4581": true,
+    "margin@fresh2026-11-30:8102": true,
+    "margin@fresh2026-11-30:5211": true,
+    "margin@fresh2026-11-30:8928": true,
+    "margin@fresh2026-11-30:8277": true,
+    "margin@fresh2026-11-30:5489": true,
+    "margin@fresh2026-11-30:2911": true,
+    "margin@fresh2026-11-30:6692": true,
+    "margin@fresh2026-11-30:1340": true,
+    "margin@fresh2026-11-30:3672": true,
+    "margin@fresh2026-11-30:1418": true,
+    "margin@fresh2026-11-30:5516": true,
+    "margin@fresh2026-11-30:4153": true,
+    "margin@fresh2026-11-30:4530": true,
+    "margin@fresh2026-11-30:4745": true,
+    "margin@fresh2026-11-30:6154": true,
+    "margin@fresh2026-11-30:6641": true,
+    "margin@fresh2026-11-30:6169": true,
+    "margin@fresh2026-11-30:9950": true,
+    "margin@fresh2026-11-30:8477": true,
+    "margin@fresh2026-11-30:6158": true,
+    "margin@fresh2026-11-30:5344": true,
+    "margin@fresh2026-11-30:8940": true,
+    "margin@fresh2026-11-30:1413": true,
+    "margin@fresh2026-11-30:8941": true,
+    "margin@fresh2026-11-30:7757": true,
+    "margin@fresh2026-11-30:4972": true,
+    "margin@fresh2026-11-30:3168": true,
+    "margin@fresh2026-11-30:6754": true,
+    "margin@fresh2026-11-30:7732": true,
+    "margin@fresh2026-11-30:2754": true,
+    "margin@fresh2026-11-30:2065": true,
+    "margin@fresh2026-11-30:4432": true,
+    "margin@fresh2026-11-30:3531": true,
+    "margin@fresh2026-11-30:3118": true,
+    "margin@fresh2026-11-30:3232": true,
+    "margin@fresh2026-11-30:3150": true,
+    "margin@fresh2026-11-30:2496": true,
+    "margin@fresh2026-11-30:1324": true,
+    "margin@fresh2026-11-30:3226": true,
+    "margin@fresh2026-11-30:6431": true,
+    "margin@fresh2026-11-30:4420": true,
+    "margin@fresh2026-11-30:8443": true,
+    "margin@fresh2026-11-30:5704": true,
+    "margin@fresh2026-11-30:3191": true,
+    "margin@fresh2026-11-30:5220": true
   },
-  "updated_at": "2026-12-01T06:24:33.100278+00:00",
+  "updated_at": "2026-12-01T07:13:43.935288+00:00",
   "complete": {
     "balance+financial+revenue": {
       "done": true,
-      "at": "2026-12-01T06:18:06.673687+00:00",
-      "codes": 500,
+      "at": "2026-12-01T07:09:27.471849+00:00",
+      "codes": 2357,
       "remaining": {
         "balance": 0,
         "financial": 0,
@@ -58467,7 +58524,7 @@
     },
     "plan:default": {
       "done": true,
-      "at": "2026-12-01T06:24:33.100243+00:00",
+      "at": "2026-12-01T07:13:43.935256+00:00",
       "month": "2026-12",
       "week": "w2026-49a",
       "steps": {
@@ -58499,33 +58556,33 @@
     },
     "dividend+divresult": {
       "done": true,
-      "at": "2026-12-01T06:18:12.161676+00:00",
-      "codes": 500,
+      "at": "2026-12-01T07:09:49.471778+00:00",
+      "codes": 2357,
       "remaining": {
         "dividend": 0,
         "divresult": 0
       },
       "no_data": {
-        "dividend": 0,
-        "divresult": 0
+        "dividend": 13,
+        "divresult": 22
       }
     },
     "holding+margin@2021-01-01": {
       "done": true,
-      "at": "2026-12-01T06:18:20.937250+00:00",
-      "codes": 500,
+      "at": "2026-12-01T07:10:28.507312+00:00",
+      "codes": 2357,
       "remaining": {
-        "holding": 500,
+        "holding": 2357,
         "margin": 0
       },
       "no_data": {
         "holding": 0,
-        "margin": 0
+        "margin": 11
       }
     },
     "price@2000-01-01": {
       "done": true,
-      "at": "2026-12-01T06:18:25.004576+00:00",
+      "at": "2026-12-01T07:10:32.350637+00:00",
       "codes": 445,
       "remaining": {
         "price": 0
@@ -58624,14 +58681,14 @@
       "codes": {
         "daytrade": 256,
         "sbl": 10,
-        "margin": 631,
+        "margin": 124,
         "inst": 125
       },
-      "at": "2026-12-01T06:24:33.055918+00:00"
+      "at": "2026-12-01T07:13:43.897627+00:00"
     },
     "inst@market": {
       "done": true,
-      "at": "2026-12-01T06:19:03.208177+00:00",
+      "at": "2026-12-01T07:11:43.451546+00:00",
       "codes": 1990,
       "remaining": {
         "inst": 0
@@ -58642,7 +58699,7 @@
     },
     "daytrade+sbl@2025-01-01@market": {
       "done": true,
-      "at": "2026-12-01T06:19:21.925937+00:00",
+      "at": "2026-12-01T07:12:02.101846+00:00",
       "codes": 1990,
       "remaining": {
         "daytrade": 0,
@@ -58655,7 +58712,7 @@
     },
     "dividend+divresult@2009-01-01@market": {
       "done": true,
-      "at": "2026-12-01T06:19:40.925425+00:00",
+      "at": "2026-12-01T07:12:20.745144+00:00",
       "codes": 1990,
       "remaining": {
         "dividend": 0,
@@ -58716,7 +58773,7 @@
         "marked_from_lake": 0
       },
       "stopped": null,
-      "at": "2026-12-01T06:18:00.573175+00:00"
+      "at": "2026-12-01T07:09:04.997250+00:00"
     },
     "dividend+divresult@m2026-10": {
       "done": true,
@@ -58821,7 +58878,7 @@
     },
     "price@2000-01-01@market": {
       "done": true,
-      "at": "2026-12-01T06:19:59.693710+00:00",
+      "at": "2026-12-01T07:12:39.363781+00:00",
       "codes": 1990,
       "remaining": {
         "price": 0
@@ -58845,7 +58902,7 @@
     },
     "price@2000-01-01@etf": {
       "done": true,
-      "at": "2026-12-01T06:20:12.546317+00:00",
+      "at": "2026-12-01T07:12:52.685199+00:00",
       "codes": 399,
       "remaining": {
         "price": 0
@@ -58869,7 +58926,7 @@
     },
     "dividend+divresult@etf2009@etf": {
       "done": true,
-      "at": "2026-12-01T06:20:03.985800+00:00",
+      "at": "2026-12-01T07:12:43.814121+00:00",
       "codes": 399,
       "remaining": {
         "dividend": 0,
@@ -58882,7 +58939,7 @@
     },
     "etfdiv@etfx2009@etf": {
       "done": true,
-      "at": "2026-12-01T06:20:08.264889+00:00",
+      "at": "2026-12-01T07:12:48.252619+00:00",
       "codes": 399,
       "remaining": {
         "etfdiv": 0
@@ -59521,8 +59578,8 @@
     },
     "inst@2012-01-01": {
       "done": true,
-      "at": "2026-12-01T06:18:30.558656+00:00",
-      "codes": 500,
+      "at": "2026-12-01T07:10:54.290663+00:00",
+      "codes": 2357,
       "remaining": {
         "inst": 0
       },
@@ -59532,17 +59589,17 @@
     },
     "balance+financial+revenue@2012-01-01": {
       "done": true,
-      "at": "2026-12-01T06:18:36.033333+00:00",
-      "codes": 500,
+      "at": "2026-12-01T07:11:16.252230+00:00",
+      "codes": 2357,
       "remaining": {
         "balance": 0,
         "financial": 0,
         "revenue": 0
       },
       "no_data": {
-        "balance": 0,
-        "financial": 0,
-        "revenue": 0
+        "balance": 5,
+        "financial": 5,
+        "revenue": 3
       }
     },
     "opt_pc": {
@@ -59559,7 +59616,7 @@
     },
     "inst@2012-01-01@pit": {
       "done": true,
-      "at": "2026-12-01T06:18:44.414229+00:00",
+      "at": "2026-12-01T07:11:24.811524+00:00",
       "codes": 789,
       "remaining": {
         "inst": 0
@@ -60765,7 +60822,7 @@
     },
     "etfdiv@w2026-49a@etf": {
       "done": true,
-      "at": "2026-12-01T06:20:25.022415+00:00",
+      "at": "2026-12-01T07:13:05.409777+00:00",
       "codes": 399,
       "remaining": {
         "etfdiv": 0
@@ -60776,10 +60833,10 @@
     },
     "margin@fresh2026-11-30": {
       "done": false,
-      "at": "2026-12-01T06:24:32.982522+00:00",
-      "codes": 631,
+      "at": "2026-12-01T07:13:43.825905+00:00",
+      "codes": 124,
       "remaining": {
-        "margin": 124
+        "margin": 67
       },
       "no_data": {
         "margin": 0
@@ -60787,7 +60844,7 @@
     },
     "inst@fresh2026-11-30": {
       "done": false,
-      "at": "2026-12-01T06:24:33.017131+00:00",
+      "at": "2026-12-01T07:13:43.859682+00:00",
       "codes": 125,
       "remaining": {
         "inst": 49
@@ -60798,7 +60855,7 @@
     },
     "daytrade@fresh2026-11-30": {
       "done": true,
-      "at": "2026-12-01T06:21:09.372102+00:00",
+      "at": "2026-12-01T07:13:40.000574+00:00",
       "codes": 256,
       "remaining": {
         "daytrade": 0
@@ -60809,7 +60866,7 @@
     },
     "sbl@fresh2026-11-30": {
       "done": true,
-      "at": "2026-12-01T06:21:09.406243+00:00",
+      "at": "2026-12-01T07:13:40.033832+00:00",
       "codes": 10,
       "remaining": {
         "sbl": 0
@@ -60820,7 +60877,7 @@
     },
     "dividend+divresult@m2026-12": {
       "done": true,
-      "at": "2026-12-01T06:20:16.456415+00:00",
+      "at": "2026-12-01T07:12:56.545671+00:00",
       "codes": 445,
       "remaining": {
         "dividend": 0,
@@ -60833,7 +60890,7 @@
     },
     "divresult@em2026-12@etf": {
       "done": true,
-      "at": "2026-12-01T06:20:20.735770+00:00",
+      "at": "2026-12-01T07:13:00.992401+00:00",
       "codes": 399,
       "remaining": {
         "divresult": 0
@@ -60845,7 +60902,7 @@
   },
   "finmind_health": {
     "ok": true,
-    "at": "2026-12-01T06:18:01.120857+00:00",
+    "at": "2026-12-01T07:09:05.469130+00:00",
     "probe": "TaiwanStockPrice/2330 since 2026-11-21",
     "detail": ""
   },
@@ -60864,6 +60921,6 @@
       "margin",
       "inst"
     ],
-    "at": "2026-12-01T06:24:33.051483+00:00"
+    "at": "2026-12-01T07:13:43.891613+00:00"
   }
 }
