@@ -13,7 +13,7 @@
    ============================================================================ */
 const DAY = 86400 * 1000;
 const WM_KEY = 'neworders_wm';
-const RESERVE_RE = /^\s*\[預約開放通知\]/;
+const RESERVE_RE = /^\s*\[預約(?:開放通知|早鳥)\]/;   // 2026-12-02：[預約早鳥]（11-30 上線）也是預約、不扣款，不能算真訂閱
 export function classifyRequest(r) {
   const t = r.type || 'subscribe';
   if (t === 'cancel' || t === 'refund') return t;

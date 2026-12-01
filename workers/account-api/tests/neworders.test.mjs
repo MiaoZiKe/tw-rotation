@@ -16,6 +16,7 @@ const addReq = (hub, id, type, note, created) => hub.q('INSERT INTO sub_requests
 
 test('分類：預約／真訂閱／取消／退款', () => {
   assert.equal(classifyRequest({ type: 'subscribe', note: '[預約開放通知] 冷啟動期預約' }), 'reserve');
+  assert.equal(classifyRequest({ type: 'subscribe', note: '[預約早鳥] 付費開放時享終身折扣，非訂閱申請、不扣款' }), 'reserve');
   assert.equal(classifyRequest({ note: '要發票' }), 'subscribe');
   assert.equal(classifyRequest({ type: 'cancel', note: '' }), 'cancel');
   assert.equal(classifyRequest({ type: 'refund', note: '[預約開放通知]' }), 'refund');
