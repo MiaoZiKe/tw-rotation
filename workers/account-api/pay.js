@@ -55,11 +55,14 @@ export const PAY_MAX_ECPAY_DAY = 10;
 const PAY_ECPAY_EXPIRE_DAYS = 3;         // 2026-10-11 Andy：綠界待付款超過 3 天沒付 → 排程標「已取消（未付款）」（之後綠界才通知付款成功照樣開通＋列異常）
 const PAY_SWEEP_DAYS = 3;                // 排程：3 天內還沒開通的綠界訂單逐筆查單
 const PAY_PERIOD_SYNC_MS = 6 * 3600 * 1000;   // 定期定額對帳：每筆最多 6 小時查一次
-/* ★ 2026-12-02 優惠價（Andy 下令；折扣數字「待 Andy 拍板」，全部集中在這一處，改這裡、推 main 即生效）：
+/* ★ 2026-12-02 優惠價（Andy 下令；12-02「體驗日期以及優惠期間日期都是可以調整的」）：
+   下面是預設值；Andy 在管理區「付款與訂單 → 優惠設定」改的值存在伺服器 kv 'pay_promo'，優先於預設（payPromoCfg）。
+   體驗天數本身在 #admin/grants「新會員體驗」設定（grant_defs welcome.days）。
    · trial：新會員體驗（welcome）到期後 trialDays 天內訂閱，享 trialPct 折（單次、不自動續扣）；超過就恢復原價。
    · early：曾按「預約早鳥」（sub_requests 備註開頭 [預約早鳥]）的會員，終身享 earlyPct 折（同樣不自動續扣，續訂用同價）。
    兩者不疊加，取折扣較多的一個。pct＝折扣百分比（20＝打 8 折）。 */
 export const PAY_PROMO = { trialPct: 20, trialDays: 14, earlyPct: 20 };
+const promoInt = (x, lo, hi) => { const n = Number(x); return Number.isInteger(n) && n >= lo && n <= hi ? n : null; };
 const PAY_RENEW_DAYS = 7;                // 轉帳會員：到期前 7 天與 1 天提醒
 export const PAY_STATUS = { pending: '待付款', review: '待確認', paid: '已入帳', active: '已開通', failed: '失敗', rejected: '已退回', expired: '已逾期', refunded: '已退款', cancelled: '已取消（未付款）', superseded: '已被取代' };
 const ID_RE = /^LG[0-9A-Z]{10,18}(P\d{1,3})?$/;
@@ -315,15 +318,21 @@ export function installPay(Hub, H) {
     return pr;
   };
   /* 這個會員現在能用哪種優惠（沒有回 null）。判斷全在伺服器，前端只顯示。 */
+  /* 目前生效的優惠設定：kv 'pay_promo'（管理區存）蓋過 PAY_PROMO 預設；每格各自驗證，壞值退回預設 */
+  Hub.prototype.payPromoCfg = function () {
+    let k = {}; try { k = JSON.parse(this.kv('pay_promo') || '{}') || {}; } catch (e) { k = {}; }
+    const pick = (f, hi) => { const n = promoInt(k[f], 0, hi); return n == null ? PAY_PROMO[f] : n; };
+    return { trialPct: pick('trialPct', 90), trialDays: pick('trialDays', 90), earlyPct: pick('earlyPct', 90), custom: !!Object.keys(k).length };
+  };
   Hub.prototype.payPromo = function (ctx) {
-    const now = this.now(), DAYMS = 86400000;
+    const now = this.now(), DAYMS = 86400000, P = this.payPromoCfg();
     let best = null;
     try {
       const w = ctx.uid ? this.q("SELECT MAX(g.end_) AS e FROM grants g LEFT JOIN grant_defs d ON d.id = g.gid WHERE g.uid = ? AND (d.kind = 'welcome' OR g.gid = 'welcome')", ctx.uid)[0] : null;
       const e = w && w.e;
-      if (e && e <= now && now < e + PAY_PROMO.trialDays * DAYMS && PAY_PROMO.trialPct > 0) best = { kind: 'trial', pct: PAY_PROMO.trialPct, until: e + PAY_PROMO.trialDays * DAYMS };
+      if (e && e <= now && now < e + P.trialDays * DAYMS && P.trialPct > 0) best = { kind: 'trial', pct: P.trialPct, until: e + P.trialDays * DAYMS };
       const r = ctx.uid ? this.q("SELECT 1 FROM sub_requests WHERE uid = ? AND note LIKE '[預約早鳥]%' LIMIT 1", ctx.uid) : [];
-      if (r.length && PAY_PROMO.earlyPct > 0 && (!best || PAY_PROMO.earlyPct > best.pct)) best = { kind: 'early', pct: PAY_PROMO.earlyPct, until: 0 };
+      if (r.length && P.earlyPct > 0 && (!best || P.earlyPct > best.pct)) best = { kind: 'early', pct: P.earlyPct, until: 0 };
     } catch (e) { return null; }
     return best;
   };
@@ -857,7 +866,7 @@ export function installPay(Hub, H) {
       const AUD = ['confirm', 'reject', 'ack', 'amount', 'note', 'reactivate', 'refund', 'purge', 'req_set', 'req_close', 'req_refunded', 'superseded', 'period_cancel_admin', 'bank_put'];
       const audit = this.q(`SELECT id, at, oid, kind, detail FROM pay_events WHERE kind IN (${AUD.map(() => '?').join(',')}) ORDER BY id DESC LIMIT 2000`, ...AUD)
         .map((e) => { let d = {}; try { d = JSON.parse(e.detail); } catch (x) { d = {}; } return { id: e.id, at: e.at, oid: e.oid, kind: e.kind, by: d.by || '', from: d.from || '', to: d.to || '', email: d.email || '', detail: d }; });
-      return this.json(req, { now, reqs, orders, refunds, subs, anomalies, expiring, events, audit, bank: this.payBank(), test: this.ecCfg().test, status: PAY_STATUS });
+      return this.json(req, { now, reqs, orders, refunds, subs, anomalies, expiring, events, audit, bank: this.payBank(), promo: this.payPromoCfg(), promoDefault: PAY_PROMO, test: this.ecCfg().test, status: PAY_STATUS });
     },
     '/v1/admin/pay/confirm': async function (req, b) {
       const v = await this.admin(req, b); if (!v) return this.json(req, { error: 'forbidden' }, 403);
@@ -1107,6 +1116,22 @@ export function installPay(Hub, H) {
       this.setKv('pay_bank', JSON.stringify(bank));
       this.payAudit('', 'bank_put', v.user.email, prevB ? '開放' : '關閉', '開放', { bank: bank.bank_name + '（' + bank.bank_code + '）', acct: '…' + bank.account.slice(-4) });
       return this.json(req, { ok: true, bank });
+    },
+    /* 12-02 優惠設定（體驗到期後幾天內、打幾折；預約早鳥折扣）。pct＝折扣百分比（20＝8 折），0＝不給 */
+    '/v1/admin/pay/promo/put': async function (req, b) {
+      const v = await this.admin(req, b); if (!v) return this.json(req, { error: 'forbidden' }, 403);
+      this.payInit();
+      const prev = this.payPromoCfg();
+      if (b.reset === true) { this.setKv('pay_promo', ''); }
+      else {
+        const c = { trialPct: promoInt(b.trialPct, 0, 90), trialDays: promoInt(b.trialDays, 0, 90), earlyPct: promoInt(b.earlyPct, 0, 90) };
+        if (Object.values(c).some((x) => x == null)) return this.json(req, { error: 'bad_input' }, 400);
+        this.setKv('pay_promo', JSON.stringify(c));
+      }
+      const cur = this.payPromoCfg();
+      const fmt = (x) => `到期後${x.trialDays}天內 ${x.trialPct}%／早鳥 ${x.earlyPct}%`;
+      this.payAudit('', 'promo_put', v.user.email, fmt(prev), fmt(cur), {});
+      return this.json(req, { ok: true, promo: cur });
     },
   });
 

@@ -2626,7 +2626,9 @@ Object.assign(Hub.prototype.subRoutes, {
     const defs = this.grantDefs().filter((d) => d.on);
     return this.json(req, { now,
       promo: defs.filter((d) => d.kind === 'promo' && d.t0 <= now && d.t1 > now).map(pub),
-      welcome: defs.filter((d) => d.kind === 'welcome' && (!d.t0 || d.t0 <= now) && (!d.t1 || d.t1 > now)).map(pub) });
+      welcome: defs.filter((d) => d.kind === 'welcome' && (!d.t0 || d.t0 <= now) && (!d.t1 || d.t1 > now)).map(pub),
+      /* 12-02：訂閱頁「新會員優惠」說明用（體驗到期後幾天內、幾折）；設定值，不含任何人的資料 */
+      payPromo: (() => { try { this.payInit(); const c = this.payPromoCfg(); return { trialDays: c.trialDays, trialPct: c.trialPct, earlyPct: c.earlyPct }; } catch (e) { return null; } })() });
   },
   '/v1/grants/me': async function (req, b) {
     const v = await this.auth(req, b);

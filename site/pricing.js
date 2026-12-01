@@ -229,6 +229,8 @@
     if (S.loading) return S.loading;
     S.loading = (async () => {
       if (isDemo()) { S.plans = tidy(DEMO.map(fromPreset)); S.src = 'demo'; return; }
+      /* 12-02「新會員優惠」說明：體驗天數＋到期後優惠期間由伺服器設定（#admin/grants、付款與訂單→優惠設定），不寫死 */
+      call('/v1/grants/public', {}).then((g) => { if (g && g._s === 200) { const w = (g.welcome || [])[0]; S.promoCfg = { days: w ? w.days : 0, ...(g.payPromo || {}) }; if (S.paintPromo) S.paintPromo(); } }).catch(() => {});
       let j = await call('/v1/plans/public', {});
       /* 公開端點還沒部署（舊版 Worker）→ 管理者還可以用 admin 的那支拿到 */
       if ((!j || j._s !== 200) && A() && A().user() && A().user().admin) j = await call('/v1/admin/plans/get', {});
@@ -238,6 +240,15 @@
     /* 額度卡／需開通卡（site/qcard.js）要寫「哪個方案有、升級哪一個」→ 方案清單到了就通知它們重畫 */
     window.dispatchEvent(new CustomEvent('tw:plans'));
   }
+  /* 「新會員優惠」文字：天數、折數都從伺服器設定來；還沒拿到就寫不含數字的版本 */
+  function promoTxt() {
+    const c = S.promoCfg || {}, zhe = (p) => (p > 0 ? `${(100 - p) / 10} 折` : '');
+    const a = c.days > 0 ? `新註冊會員先享 ${c.days} 天 Plus 研究功能體驗` : '新註冊會員先享 Plus 研究功能體驗';
+    const b = c.trialDays === 0 || c.trialPct === 0 ? '' : c.trialDays > 0 ? `；體驗到期後 ${c.trialDays} 天內訂閱享${zhe(c.trialPct) || '優惠價'}，超過恢復原價` : '；體驗到期後一段期間內訂閱享優惠價，超過恢復原價';
+    const e = c.earlyPct === 0 ? '' : '。曾預約早鳥的會員，結帳時自動套用終身折扣';
+    return a + b + e + '（金額以結帳頁為準）。';
+  }
+  S.paintPromo = () => { const el = document.getElementById('prPromoT'); if (el) el.textContent = promoTxt(); };
   const PER = { month: '月', year: '年', once: '一次' };
   const int = (v) => (Number.isInteger(v) && v > 0 ? v : v != null && isFinite(+v) && +v > 0 ? Math.round(+v) : null);
   /* 一個範本的價目：{ month, year, once }（整數 NT$ 或 null）。period=month → 月價＝price、年價＝price_year；
@@ -559,7 +570,7 @@
         <button type="button" role="tab" data-per="year" class="${S.per === 'year' ? 'on' : ''}" aria-selected="${S.per === 'year'}">年繳${saveTxt ? `<span class="save" id="prSave">${esc(saveTxt)}</span>` : ''}</button></div></div>` : ''}
       <div class="prhero"><h1>依你的研究深度選方案</h1>
         <p>${cold() ? '目前為試營運期，進階功能開放免費體驗。' : fits.length >= 2 ? esc(fits.join('，') + '。') : '從資金流向、產業鏈到個股技術面，一個網站看完台股輪動。免費就能用大部分功能，付費方案開放更多分析與更高的每日瀏覽次數。'}</p></div>
-      ${!cold() ? `<div class="prearly" id="prPromo"><div><b>新會員優惠</b><span>新註冊會員先享 14 天 Plus 體驗；體驗到期後 2 週內訂閱享優惠價，超過恢復原價。曾預約早鳥的會員，結帳時自動套用終身折扣（金額以結帳頁為準）。</span></div></div>` : ''}
+      ${!cold() ? `<div class="prearly" id="prPromo"><div><b>新會員優惠</b><span id="prPromoT">${esc(promoTxt())}</span></div></div>` : ''}
       ${cold() && earlyOn() ? `<div class="prearly" id="prEarly"><div><b>預約早鳥</b><span>付費方案開放時，預約過的人享<b>終身折扣</b>。現在不收費、不扣款，只先記下你的 Email。</span></div><button type="button" id="prEarlyGo">預約早鳥</button></div>` : ''}
       ${needF ? `<div class="prneed" id="prNeed" role="status">你剛剛點的 <b>「${esc(needF.name)}」</b>${needIds.length ? `在標成<b>「可解鎖」</b>的方案裡開放（或次數更多）` : '目前沒有方案開放更多，可以從右下角客服跟我們說'}<a href="#pricing" id="prNeedX">清除標示</a></div>` : ''}
       ${S.layout === 'merged' ? compare(plans, look, hot, needF, { me, needIds }) : `<div class="prcards" id="prCards" style="--n:${Math.min(4, Math.max(1, plans.length))}">${plans.map((p) => card(p, look.get(p.id), p === hot, me, needIds.includes(p.id))).join('')}</div>`}

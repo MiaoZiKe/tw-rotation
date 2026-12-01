@@ -212,7 +212,7 @@ html.pay-renew #acctBtn.ame::after{content:'';position:absolute;top:2px;right:2p
       const q = Q[st.per];
       box.querySelectorAll('#coPer button').forEach((b) => b.classList.toggle('on', b.dataset.per === st.per));
       /* 12-02 優惠價：金額與判斷都由伺服器（quote.promo）給；有優惠時不開自動續扣（單次付款），原價劃線＋說明 */
-      const pm = q.promo, lbl = pm ? (pm.kind === 'early' ? '預約早鳥終身優惠' : '新會員體驗到期後 2 週內優惠') + `（原價 NT$ ${nt(q.list)}，${(100 - pm.pct) / 10} 折）` : '';
+      const pm = q.promo, lbl = pm ? (pm.kind === 'early' ? '預約早鳥終身優惠' : '新會員體驗到期後優惠') + `（原價 NT$ ${nt(q.list)}，${(100 - pm.pct) / 10} 折）` : '';
       if (q.recurOk === false && st.kind === 'recur') st.kind = 'once';
       const ro = box.querySelector('input[name=coKind][value=recur]'); if (ro && ro.closest('label')) ro.closest('label').hidden = !ecCredit || q.recurOk === false;
       let pe = box.querySelector('#coPromo');

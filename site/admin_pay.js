@@ -149,7 +149,7 @@
     /* 一個 email 只算一件：以每個 email 最新的那筆申請為準 */
     const nReq = byEmail(d.reqs || [], (r) => r.created).filter((g) => g.latest.status === 'new').length;
     const nRev = byEmail(d.orders.filter((o) => o.method === 'bank' && o.status === 'review'), (o) => o.created).length;
-    const tabs = [['bankord', '銀行轉帳訂單'], ['orders', '綠界訂單'], ['reqs', '取消／退款申請' + (nReq ? `<span class="anom" style="margin-left:4px;padding:0 6px;background:#e5484d;color:#fff">${nReq}</span>` : '')], ['subs', '會員訂閱'], ['refunds', '退款紀錄'], ['bank', '收款帳號設定'], ['audit', '操作紀錄']];
+    const tabs = [['bankord', '銀行轉帳訂單'], ['orders', '綠界訂單'], ['reqs', '取消／退款申請' + (nReq ? `<span class="anom" style="margin-left:4px;padding:0 6px;background:#e5484d;color:#fff">${nReq}</span>` : '')], ['subs', '會員訂閱'], ['refunds', '退款紀錄'], ['bank', '收款帳號設定'], ['promo', '優惠設定'], ['audit', '操作紀錄']];
     v.innerHTML = `<div class="card pay" id="payAdm">
       <div class="hd"><h3>付款與訂單</h3>${d.test ? '<span class="tst" title="綠界正式金鑰還沒設：綠界付款走測試環境">綠界測試模式</span>' : ''}
         <span class="anom${nAn ? '' : ' zero'}" id="payAnom" title="已付款但沒開通、開通出錯、金額不符">異常 ${nAn}</span>
@@ -167,6 +167,7 @@
     else if (S.tab === 'subs') subsView(v, box);
     else if (S.tab === 'refunds') refundsView(v, box);
     else if (S.tab === 'audit') auditView(v, box);
+    else if (S.tab === 'promo') promoView(v, box);
     else bankView(v, box);
     if (S.jump) {
       /* 待確認／異常區排在最上面、按鈕也在那裡 → 先找到哪一列就捲到哪一列 */
@@ -562,7 +563,7 @@
 
   /* ---------------------------------------------------------------- ⑤ 操作紀錄（處理措施第 4 條：誰、何時、做了什麼、前後狀態）*/
   const AK = { confirm: '確認入帳', reject: '退回', ack: '異常標記已處理', amount: '改金額', note: '備註', reactivate: '補開通', refund: '退款', purge: '清除測試資料', req_set: '申請改狀態',
-    req_close: '申請結案', req_refunded: '申請已退款', superseded: '訂單被取代', period_cancel_admin: '終止自動扣款', bank_put: '收款帳號設定' };
+    req_close: '申請結案', req_refunded: '申請已退款', superseded: '訂單被取代', period_cancel_admin: '終止自動扣款', bank_put: '收款帳號設定', promo_put: '優惠設定' };
   const stw = (x) => ST[x] || ({ new: '待處理', done: '已處理' })[x] || x || '';
   function auditView(v, box) {
     const d = S.d, em = {}; d.orders.forEach((o) => { em[o.id] = o.email; });
@@ -576,6 +577,33 @@
       <tbody>${rows.slice(0, 500).map((a) => `<tr><td>${esc(ymdhm(a.at))}</td><td class="l">${esc(byWho(a.by) || '規則自動')}</td><td>${esc(AK[a.kind] || a.kind)}</td><td>${esc(a.oid || '')}</td><td class="l">${esc(a.mail)}</td>
         <td>${a.from || a.to ? `${esc(stw(a.from))} → ${esc(stw(a.to))}` : ''}</td><td class="l wrap" style="max-width:360px" title="${esc(det(a))}">${esc(det(a))}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">還沒有紀錄</td></tr>'}</tbody></table></div>`;
     const qi = box.querySelector('#paQ'); qi.oninput = () => { clearTimeout(qi._t); qi._t = setTimeout(() => { S.aq = qi.value; auditView(v, box); const n = box.querySelector('#paQ'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
+  }
+
+  /* ---------------------------------------------------------------- 優惠設定（12-02 Andy：「體驗日期以及優惠期間日期都是可以調整的」）
+     體驗天數在 #admin/grants「新會員體驗」；這裡設「體驗到期後幾天內、打幾折」與預約早鳥折扣。存在伺服器 kv，改了立即生效。 */
+  function promoView(v, box) {
+    const p = S.d.promo || {}, df = S.d.promoDefault || {};
+    const zhe = (pct) => (pct > 0 ? `${(100 - pct) / 10} 折` : '不打折');
+    box.innerHTML = `<p class="muted">新會員體驗<b>到期後</b>一段期間內訂閱享優惠價，超過恢復原價；預約過早鳥的會員終身享折扣。兩者不疊加，取折扣多的。優惠價為單次付款（不開信用卡自動扣款）。<br>
+      <b>體驗天數</b>在 <a href="#admin/grants">體驗活動 → 新會員體驗</a> 設定。這裡改了<b>立即生效</b>（結帳金額由伺服器算）。</p>
+      <div class="frm" id="payPromoFrm">
+        <label for="ppDays">體驗到期後幾天內</label><input id="ppDays" type="number" min="0" max="90" inputmode="numeric" value="${esc(p.trialDays ?? '')}"><span></span><small class="muted">0～90 天；0＝沒有到期優惠。預設 ${esc(df.trialDays ?? '')} 天</small>
+        <label for="ppPct">到期優惠折扣 %</label><input id="ppPct" type="number" min="0" max="90" inputmode="numeric" value="${esc(p.trialPct ?? '')}"><span></span><small class="muted" id="ppPctT">目前＝${zhe(p.trialPct)}（20＝8 折）</small>
+        <label for="ppEarly">預約早鳥折扣 %</label><input id="ppEarly" type="number" min="0" max="90" inputmode="numeric" value="${esc(p.earlyPct ?? '')}"><span></span><small class="muted" id="ppEarlyT">目前＝${zhe(p.earlyPct)}</small>
+        <span></span><div style="display:flex;gap:8px"><button type="button" class="pri" id="ppSave">儲存</button>${p.custom ? '<button type="button" id="ppReset">恢復預設</button>' : ''}</div></div>`;
+    const val = (id) => box.querySelector(id).value.trim();
+    box.querySelector('#ppSave').onclick = () => {
+      const body = { trialDays: +val('#ppDays'), trialPct: +val('#ppPct'), earlyPct: +val('#ppEarly') };
+      const dl = T().dialog(`<div class="payd"><h3>儲存優惠設定？</h3><div class="kv"><span>到期優惠期間</span><b>體驗到期後 ${esc(body.trialDays)} 天內</b><span>到期優惠</span><b>${esc(zhe(body.trialPct))}</b><span>預約早鳥</span><b>${esc(zhe(body.earlyPct))}</b></div>
+        <p>儲存後，結帳金額<b>立刻</b>照新設定計算。</p><div class="msg" role="status"></div><div class="row2"><button type="button" data-close>取消</button><button type="button" class="pri" id="pdGo">確定儲存</button></div></div>`);
+      dl.querySelector('#pdGo').onclick = async () => {
+        const r = await call('/v1/admin/pay/promo/put', body);
+        if (await done(v, r, '優惠設定已儲存')) { dl.hidden = true; return; }
+        const m = dl.querySelector('.msg'); m.className = 'msg bad'; m.textContent = r && r.error === 'bad_input' ? '格式不對：三格都要填 0～90 的整數' : '沒有存進去';
+      };
+    };
+    const rs = box.querySelector('#ppReset');
+    if (rs) rs.onclick = async () => { const r = await call('/v1/admin/pay/promo/put', { reset: true }); await done(v, r, '已恢復預設'); };
   }
 
   /* ---------------------------------------------------------------- ④ 收款帳號設定 */
