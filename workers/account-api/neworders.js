@@ -102,7 +102,7 @@ export function installNewOrders(Hub) {
         if (o) {   // 綠界測試模式的單也通知（標明測試），站主才看得到有人按結帳
           const nm = o.name || o.email;
           this.payNotifyOwner(`${nm} ${o.plan_name}（${perN(o.period)}） ${tpe(o.created).slice(0, 10)}${o.test ? '（綠界測試模式）' : ''}`,
-            `有會員按下結帳、建立了一筆綠界訂單（還沒付款；付款成功或失敗會再通知），可到管理區「付款與訂單 → 綠界訂單」查看。\n\n訂單編號：${o.id}\n方案：${o.plan_name}（${perN(o.period)}${o.recur ? '・自動續扣' : ''}）\n金額：NT$ ${o.amount}\n會員：${nm}\n會員 email：${o.email}\n建立時間：${tpe(o.created)}（台北）`,
+            `有會員按下結帳、建立了一筆綠界訂單（還沒付款；付款成功時會再寄一封通知，付款失敗不另外通知，請到「綠界訂單」看狀態），可到管理區「付款與訂單 → 綠界訂單」查看。\n\n訂單編號：${o.id}\n方案：${o.plan_name}（${perN(o.period)}${o.recur ? '・自動續扣' : ''}）\n金額：NT$ ${o.amount}\n會員：${nm}\n會員 email：${o.email}\n建立時間：${tpe(o.created)}（台北）`,
             'own-ecnew-' + id, '新訂單：');
         }
       } catch (e) { /* 通知失敗不影響結帳 */ }
