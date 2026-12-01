@@ -41,3 +41,4 @@
 - 第九版已推 main（144 篇，每群補 5 題薪資軌跡，附挑選分析），等 Andy 選新增題號。
 - 預覽一律用卡片排版（Andy 指定「之前那樣」）：`python3 docs/marketing/channels/tc/carousel_preview.py docs/marketing/channels/tc/carousel_7groups_plan_20261201.md 第九版 輸出.html`，再用 SendUserFile 傳。
 - 第十版題材庫定版（118 篇）＋每週發布安排提案（週四 Andy 手寫，其餘 6 天依星期分欄目），已推 main；等 Andy 點頭安排後，才依序查證→擬稿→法遵→art-director→核准→排程。
+- 題材庫已依星期分欄（`carousel_weekday_pool_20261201.md`，產生腳本 `carousel_weekday.py`），等 Andy 勾選各天題目。
