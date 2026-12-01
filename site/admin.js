@@ -1118,8 +1118,10 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
      #admin/traffic 流量觀測
      ========================================================================== */
   function renderTraffic(v, A) {
-    v.innerHTML = `${document.documentElement.classList.contains('l4') ? '' : head(v, A) + '</div>'}<div id="admBody"><div class="card" style="margin-top:14px"><p class="use">載入中…</p></div></div>`;
+    v.innerHTML = `${document.documentElement.classList.contains('l4') ? '' : head(v, A) + '</div>'}<div id="admBody"><div class="card" style="margin-top:14px"><p class="use">載入中…</p></div></div><div id="admArtHrHost" style="margin-top:14px"></div>`;
     wireHead(v);
+    /* 12-02 Andy：單篇文章「最近 24 小時逐時觀看」從文章頁移來這裡（articles.js mountHourly；放在 #admBody 外，30 秒重畫不會把展開的圖洗掉） */
+    if (window.TwArticles && window.TwArticles.mountHourly) window.TwArticles.mountHourly(v.querySelector('#admArtHrHost'));
     paint();
     clearInterval(S.timer);
     S.timer = setInterval(() => { if (tabOf() === 'traffic' && (location.hash || '').startsWith('#admin') && document.visibilityState !== 'hidden') paint(); else if (!(location.hash || '').startsWith('#admin')) clearInterval(S.timer); }, 30000);

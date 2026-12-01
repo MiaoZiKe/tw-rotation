@@ -53,6 +53,8 @@ def t_art_views_1126(b, base, code):
         elif path == "/v1/articles/get":
             out = {"ok": True, "post": {"id": body.get("id"), "cat": "know", "title": "驗收用文章", "date": "2026-10-20", "blocks": [{"t": "p", "text": "內文"}]}, "limit": None, "reads": []} if adm else {"error": "auth"}
             s = 200 if adm else 401
+        elif path == "/v1/admin/stats":   # 12-02：站主流量觀測頁（逐時圖搬到這裡）需要的最小回應
+            out = {"rows": [], "from": "2026-11-26", "to": "2026-11-26", "users": [], "online": 0}
         elif path == "/v1/articles/stats/hourly":
             st["hourly_calls"].append(adm)
             if not adm: out, s = {"error": "forbidden"}, 403
@@ -66,7 +68,7 @@ def t_art_views_1126(b, base, code):
         c.add_init_script(init)
         c.route("**/fonts.googleapis.com/**", lambda r: r.abort())
         c.route(_V6_API + "/**", handler)
-        pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(f"{w}:{e}"))
+        pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(f"{w}:{e} @ {(getattr(e, 'stack', '') or '')[:300]}"))
         return c, pg
 
     def open_(pg, hash_, sel):
@@ -104,14 +106,22 @@ def t_art_views_1126(b, base, code):
     ok(f"★ [{T}] 訪客單篇：有觀看次數、沒有逐時圖、沒有眼睛鈕、沒去要逐時資料", bool(p["vw"]) and "次觀看" in p["vw"] and not p["hr"] and p["eye"] == 0 and True not in st["hourly_calls"] and False not in st["hourly_calls"], [p, st["hourly_calls"]])
     c.close()
 
-    # ② 站主：逐時圖＋眼睛隱藏
+    # ② 站主：12-02 Andy「這是在觀測流量那邊統計，觀眾不用看到」→ 文章頁不再有逐時圖，移到 #admin/traffic 點排行展開
     ca, pa = ctx("admin@example.com")
     open_(pa, "#article/" + target, "#artPost")
-    wait_until(pa, "() => !!document.getElementById('artHourly')", 8000)
-    h = pa.evaluate("() => { const s = document.getElementById('artHourly'); return s ? { bars: s.querySelectorAll('rect.bar').length, tot: s.dataset.tot, avg: !!s.querySelector('.avg'), mx: (s.querySelector('.mx') || {}).textContent } : null }")
-    ok(f"★ [{T}] 站主單篇：24 小時逐時直條 24 根、共 60 次、有平均虛線、只標最高 9", bool(h) and h["bars"] == 24 and h["tot"] == "60" and h["avg"] and h["mx"] == "9", h)
-    pa.locator("#artHourly").scroll_into_view_if_needed()
-    pa.locator("#artPost").screenshot(path=f"{_V6_SHOT}/views_owner_hourly_1440.png")
+    pa.wait_for_timeout(1200)
+    n0 = len(st["hourly_calls"])
+    ok(f"★ [{T}] 站主單篇：文章頁不再有逐時圖、也不去要逐時資料", pa.evaluate("() => !document.querySelector('#artPost .arthr')") and n0 == 0, st["hourly_calls"])
+    pa.goto(base + "#admin/traffic", wait_until="domcontentloaded")
+    wait_until(pa, "() => !!document.querySelector('#admArtHr button[data-hrid]')", 15000)
+    top = pa.evaluate("() => { const v = window.TwArticles.state().views; return Object.keys(v).sort((a, b) => v[b] - v[a])[0] }")
+    ok(f"[{T}] 站主流量觀測：文章依觀看次數排行（第一名在最上面）", pa.evaluate("() => document.querySelector('#admArtHr button[data-hrid]').dataset.hrid") == top, top)
+    pa.click("#admArtHr button[data-hrid]")
+    wait_until(pa, "() => !!document.querySelector('#admArtHr .arthr')", 8000)
+    h = pa.evaluate("() => { const s = document.querySelector('#admArtHr .arthr'); return s ? { bars: s.querySelectorAll('rect.bar').length, tot: s.dataset.tot, avg: !!s.querySelector('.avg'), mx: (s.querySelector('.mx') || {}).textContent } : null }")
+    ok(f"★ [{T}] 站主流量觀測：點文章排行展開 24 小時逐時直條 24 根、共 60 次、有平均虛線、只標最高 9", bool(h) and h["bars"] == 24 and h["tot"] == "60" and h["avg"] and h["mx"] == "9", h)
+    pa.locator("#admArtHr").scroll_into_view_if_needed()
+    pa.locator("#admArtHr").screenshot(path=f"{_V6_SHOT}/views_owner_hourly_1440.png")
     open_(pa, "#articles", "#artList .artc")
     ok(f"[{T}] 站主清單：每張卡片都有眼睛鈕", pa.evaluate("() => document.querySelectorAll('#artList .artc').length === document.querySelectorAll('#artList .artc .artceye').length"))
     pa.click(f"#artList .artc[data-id='{target}'] .artceye"); pa.wait_for_timeout(600)

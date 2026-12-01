@@ -196,6 +196,11 @@
 #artPost.arthidd .artttl{opacity:.55;text-decoration:line-through}
 .artmeta .artceye{margin-left:0}
 /* 11-26 站主逐時觀看（C 款直條） */
+.arthrls{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.arthrls button{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.arthrls button .t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arthrls button em{font-style:normal;font-family:var(--mono);color:var(--ink-2);flex:none}
+.arthrls button[aria-expanded=true]{border-color:var(--cat-1,#22d3ee)}
 .arthr{margin:var(--sp-2) 0 var(--sp-3);border:1px solid var(--line);border-radius:var(--r,12px);background:var(--panel-2);padding:var(--sp-3)}
 .arthr h5{margin:0 0 6px;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2)}
 .arthr h5 small{margin-left:8px;font-weight:400;color:var(--ink-3);font-size:var(--fs-min)}
@@ -1094,17 +1099,38 @@
       if (i % 3 === 0) g += `<text x="${L + i * cw + cw / 2}" y="${H - B + 14}" class="ax" text-anchor="middle">${h0}時</text>`;
     });
     if (tot) { const ya = y(avg); g += `<line x1="${L}" x2="${W - 4}" y1="${ya}" y2="${ya}" class="avg"/>`; g += `<text x="${L + mi * cw + cw / 2}" y="${y(hs[mi]) - 4}" class="mx" text-anchor="middle">${hs[mi]}</text>`; }
-    return `<section class="arthr" id="artHourly" data-tot="${tot}"><h5>最近 24 小時逐時觀看<small>只有站主看得到・共 ${tot} 次・虛線＝每小時平均</small></h5>
+    return `<section class="arthr" data-tot="${tot}"><h5>最近 24 小時逐時觀看<small>共 ${tot} 次・虛線＝每小時平均</small></h5>
 <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="最近 24 小時逐時觀看次數"><defs><linearGradient id="artHrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cat-1,#22d3ee)"/><stop offset="1" stop-color="var(--cat-1,#22d3ee)" stop-opacity=".45"/></linearGradient></defs>${g}</svg></section>`;
   }
-  function paintHourly(id) {
-    if (!isAdminUser()) return;
-    acctCall('/v1/articles/stats/hourly', { id }).then((j) => {
-      if (!j || j._s !== 200 || !Array.isArray(j.hours) || j.hours.length !== 24 || S.cur !== id) return;
-      const post = $('#artPost'); if (!post) return;
-      const old = $('#artHourly', post); if (old) old.remove();
-      const meta = $('.artmeta', post); if (meta) meta.insertAdjacentHTML('afterend', hourlyHTML(j));
-    });
+  /* 12-02 Andy：「這是在觀測流量那邊統計，觀眾不用看到」→ 單篇逐時圖只在管理區流量觀測（admin.js renderTraffic 呼叫）。
+     清單依總觀看次數排行（前 30 篇），點一篇在原地展開該篇最近 24 小時逐時圖；資料只從站主權杖拿，非站主 Worker 回 403，畫面也不掛。 */
+  S.hrOpen = new Map();   // 已展開的篇：id → 逐時資料（管理頁每次重畫都照原樣畫回，不重抓、不收合）
+  function hrListHTML() {
+    const all = [...(S.idx ? S.idx.list : []), ...(S.futIdx || [])];
+    const tOf = new Map(all.map((a) => [a.id, a.title]));
+    const ids = Object.keys(S.views || {}).filter((k) => (S.views[k] || 0) > 0).sort((x, y) => S.views[y] - S.views[x]).slice(0, 30);
+    return `<section class="card arthrbox" id="admArtHr"><h3>單篇文章：最近 24 小時逐時觀看</h3><p class="use">依總觀看次數排行，點一篇展開該篇逐時圖（只有站主看得到；站主自己看不計）</p>`
+      + (ids.length ? `<ol class="arthrls">${ids.map((k) => { const j = S.hrOpen.get(k); return `<li><button type="button" data-hrid="${esc(k)}" aria-expanded="${!!j}"><span class="t">${esc(tOf.get(k) || k)}</span><em>${S.views[k].toLocaleString('zh-TW')} 次</em></button><div class="arthrw"${j ? '' : ' hidden'}>${j ? hourlyHTML(j) : ''}</div></li>`; }).join('')}</ol>` : '<p class="use">還沒有觀看紀錄。</p>') + '</section>';
+  }
+  function mountHourly(host) {
+    if (!host) return;
+    if (!isAdminUser()) { host.innerHTML = ''; return; }
+    css();
+    host.onclick = (ev) => {
+      const btn = ev.target.closest('button[data-hrid]'); if (!btn) return;
+      const id = btn.dataset.hrid, w = btn.nextElementSibling, open = w.hidden;
+      w.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+      if (!open) { S.hrOpen.delete(id); return; }
+      w.innerHTML = '<p class="use">載入中…</p>';
+      acctCall('/v1/articles/stats/hourly', { id }).then((j) => {
+        if (!j || j._s !== 200 || !Array.isArray(j.hours) || j.hours.length !== 24) { w.innerHTML = '<p class="use">讀不到逐時資料（需站主登入）。</p>'; return; }
+        S.hrOpen.set(id, j);
+        const cur = document.querySelector(`#admArtHr button[data-hrid="${CSS.escape(id)}"]`);
+        const ww = cur ? cur.nextElementSibling : w; ww.hidden = false; ww.innerHTML = hourlyHTML(j); if (cur) cur.setAttribute('aria-expanded', 'true');
+      });
+    };
+    if (S.idx && S.statsOk) host.innerHTML = hrListHTML();   // 有快取：同步畫，重畫不閃
+    Promise.all([loadIndex().catch(() => null), loadStats()]).then(() => { if (host.isConnected && isAdminUser() && !host.firstChild) host.innerHTML = hrListHTML(); });
   }
   /* 拿到數字之後只改畫面上的點閱格（不整頁重畫，免得清單捲動位置、輸入框焦點被打斷） */
   function paintViews() {
@@ -2721,7 +2747,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     hydrate(root, d);
     { const pp = $('#artPost', root); if (pp) pp.classList.toggle('arthidd', artHid(id)); }
     lockMedia(root);
-    paintHourly(id);
+    /* 12-02 Andy：「這是在觀測流量那邊統計，觀眾不用看到」→ 逐時圖從文章頁拿掉，移到 #admin/traffic（mountHourly） */
     adminCopyBtns(root);
     if (unl) unlAdd(unl.cat || 'tech', id, false);   // 用連結讀到的單篇，記在這台裝置（之後登入了仍看得到這篇）
     if (!unl) recordOpen(d.id, true);   // 隱藏分頁的文章不記點閱（不進統計、不進管理區報表）
@@ -3218,7 +3244,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     return loadIndex().then((idx) => (idx && Array.isArray(idx.list) ? idx.list : []).filter((a) => a && okId(a.id) && a.title)
       .map((a) => ({ id: a.id, title: String(a.title), cat: a.cat, catName: catT(a.cat), date: a.date || '' })));
   }
-  window.TwArticles = { show, catOf, state: () => S, renderAdmin, searchList, icon };
+  window.TwArticles = { show, catOf, state: () => S, renderAdmin, searchList, icon, mountHourly };
   /* 保險：這支排在 app.js 後面載入。若 app.js 第一次跑 route() 時這支還沒載好（直接開 #articles／#article/<id> 的網址），
      那一次就沒人畫 —— 開站後看一眼：頁面已經切到 #v-articles 但裡面是空的，就自己補畫一次。*/
   function boot() {
