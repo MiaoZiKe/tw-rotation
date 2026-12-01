@@ -130,6 +130,10 @@
        單篇用連結本來就能讀，這個鍵管的是「註冊會員從私訊連結解鎖後，看頻道全部文章」。訪客預設關（也沒有解鎖路徑）；體驗額度由 Andy 在「編輯：新會員體驗」設。 */
     Object.assign(box('art.ch.tech', 'articles', '科技透明圈全部文章（頻道清單）', ['#artCard[data-cat="tech"]'], '科技透明圈頻道的全部文章清單：註冊會員從 IG 私訊連結解鎖後可看（單篇連結不受這個鍵管）；每日次數＝每天進幾次'),
       { route: /^#articles\/tech/, qunit: '看' }),
+    /* 2026-12-01 Andy：「科技透明圈精選內容要多一個文章入口，和影片分開放」「文章需要按照類別分」→ tech 分頁的「文章」子入口（#articles/tech/text）。
+       新功能鍵（CLAUDE.md 11-02）：訪客關、註冊會員以上開；體驗額度不預設，由 Andy 在「編輯：新會員體驗」設。 */
+    Object.assign(box('art.ch.tech.text', 'articles', '科技透明圈：文章入口（依類別）', ['#artCard[data-cat="tech"][data-kind="text"]'], '科技透明圈頻道的「文章」子入口：純文字長文（私訊完整文章等），依七大主群分類篩選；每日次數＝每天進幾次'),
+      { route: /^#articles\/tech\/text/, qunit: '看' }),
     // ---- 資金流向
     /* ★ 2026-11-30 規劃（docs/site_plan/20261130_開放與收費規劃.md）：進階功能訪客每天 1 次、註冊會員每天 5 次（第 2 次起冷啟動卡叫訪客免費註冊）；範本 lims 有寫就以範本為準，Andy 在 #admin/perm 可改 */ 
     Object.assign(box('flow.rot', 'flow', '輪動時鐘＋族群資金排行', ['#flowRotCard'], '族群相對強弱四象限與成交值／法人排行（同一張卡）'), { limBy: { guest: 1, free: 5 } }),

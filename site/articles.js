@@ -161,6 +161,15 @@
 .arteye[hidden]{display:none}
 /* 11-26 上中下游分類鈕：單選膠囊；手機一列橫向拖 */
 .artstage{display:flex;flex-wrap:wrap;gap:6px;margin:var(--sp-2) 0}
+/* 12-01 科技透明圈「影片｜文章」切換（兩格等寬的分段鈕，選中用頻道金色；手機同樣一排兩格） */
+.artkind{display:inline-flex;width:max-content;max-width:100%;align-self:flex-start;gap:0;margin:var(--sp-2) 0 0;border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
+.artkind[hidden]{display:none}
+.artkind button{font:inherit;font-size:var(--fs-md,14px);height:34px;min-width:96px;padding:0 16px;border:0;background:var(--panel);color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.artkind button+button{border-left:1px solid var(--line-2)}
+.artkind button em{font-style:normal;font-size:var(--fs-sm);opacity:.75}
+.artkind button.on{background:color-mix(in srgb,#e3b341 18%,transparent);color:var(--ink-1,var(--ink));font-weight:700;box-shadow:inset 0 -2px 0 #e3b341}
+:root[data-theme="light"] .artkind button.on{background:color-mix(in srgb,#8a6100 12%,transparent);box-shadow:inset 0 -2px 0 #8a6100}
+@media (max-width:640px){.artkind{display:flex;width:100%}.artkind[hidden]{display:none}.artkind button{flex:1;min-width:0}}
 .artstage button{font:inherit;font-size:var(--fs-sm);height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink-2);cursor:pointer;white-space:nowrap;flex:none}
 .artstage button.on{border-color:var(--t4-accent-solid,var(--cyan));color:var(--t4-accent-solid,var(--cyan));font-weight:700;background:color-mix(in srgb,var(--t4-accent-solid,var(--cyan)) 12%,transparent)}
 @media (max-width:640px){.artstage{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none}.artstage::-webkit-scrollbar{display:none}}
@@ -1234,13 +1243,15 @@
   /* ------------------------------------------------------------------ 列表頁 */
   /* ★ 10-16 拿掉「最新一篇放大成 2×2 焦點卡」（Andy：「這邊的大小需要一致」）：所有卡片同一尺寸，見 .artlist／.artc 的 CSS */
   function ensureRange() { if (S.from == null || S.to == null) { const d = defRange(); S.from = d.from; S.to = d.to; } }
-  function resetFilters() { const d = defRange(); S.stage = 'all'; S.q = ''; S.from = d.from; S.to = d.to; S.grp = new Set(); if (S.ms) S.ms.set({ selected: [] }); }
-  function filtered(cat, ignoreCat, noGrp) {
+  function resetFilters() { const d = defRange(); S.stage = 'all'; S.tg = 'all'; S.q = ''; S.from = d.from; S.to = d.to; S.grp = new Set(); if (S.ms) S.ms.set({ selected: [] }); }
+  function filtered(cat, ignoreCat, noGrp, kind) {
     const q = S.q.trim().toLowerCase();
     const own = isAdminUser();
     let src = PRIV[cat] && !ignoreCat ? (canPriv(cat) && S.tech ? S.tech.list : []) : (S.idx ? S.idx.list : []);   // 隱藏分頁的清單另外來；「全部文章」永遠只看 index.json
     if (own) src = src.concat((PRIV[cat] && !ignoreCat ? S.futTech : S.futIdx) || []);   // 11-26 站主看得到還沒上架的
-    return src.filter((a) => (own || !artHid(a.id)) && (S.stage === 'all' || stageOf(a) === S.stage) && (ignoreCat || cat === 'all' || a.cat === cat)
+    const kd = cat === 'tech' && !ignoreCat ? (kind || S.kind) : '';   // 12-01 科技透明圈：影片／文章分開
+    return src.filter((a) => (own || !artHid(a.id)) && (!kd || (kd === 'text') === isText(a))
+      && (kd === 'text' ? (kind || S.tg === 'all' || tcgOf(a) === S.tg) : (S.stage === 'all' || stageOf(a) === S.stage)) && (ignoreCat || cat === 'all' || a.cat === cat)
       && (!q || String(a.title).toLowerCase().includes(q))
       && (a.fut || PRIV[cat] || ((!S.from || a.date >= S.from) && (!S.to || a.date <= S.to)))   // 頻道隱藏分頁只有站主看、篇數少，不套日期區間；未上架的（站主才有）不套
       && (noGrp || !S.grp.size || (a.groups || []).some((g) => S.grp.has(g.id))));
@@ -1281,10 +1292,33 @@
   const STAGE_TIP = { up: 'IC 設計／IP／EDA、材料（矽晶圓、光罩、光阻、化學品、氣體）、設備', mid: '晶圓製造與各製程步驟、晶圓代工、記憶體', down: '封裝、測試、先進封裝、載板', ai: '伺服器、散熱、電源、光通訊、網路', other: '待遇、產業總覽、無法歸類者' };
   const stageOf = (a) => { const v = a && a.chain_stage; return STAGES.some((x) => x[0] === v && v !== 'all') ? v : 'other'; };
   S.stage = 'all';
+  /* ★ 2026-12-01 科技透明圈「文章」入口（Andy：「精選內容要多一個文章入口，和影片分開放，把做過的文章都放那邊」「文章需要按照類別分」）：
+     tech 分頁上方多一排「影片｜文章」；影片＝原本 62 篇影片文章（照舊依上中下游分），文章＝索引帶 kind:"article" 的純文字長文（私訊完整文章等），
+     依輪播七大主群分類（索引欄位 tcg＝c1～c7，缺值＝其他），可單選篩選、清單也依主群分段收合。
+     網址：#articles/tech（影片）、#articles/tech/text（文章）。功能鍵 art.ch.tech.text（features.js）：訪客關。驗收：_uitest「科技透明圈文章入口」。 */
+  S.kind = 'video'; S.tg = 'all';
+  const TCG = [['all', '全部'], ['c1', '缺人與職缺冷熱'], ['c2', '入行門檻'], ['c3', '起薪與整體薪酬'], ['c4', '選科系與升學'], ['c5', '工作現場與留任'], ['c6', '求職流程'], ['c7', '長期出路與國際'], ['c0', '其他']];
+  const tcgOf = (a) => { const v = a && a.tcg; return TCG.some((x) => x[0] === v && v !== 'all') ? v : 'c0'; };
+  const isText = (a) => !!(a && a.kind === 'article');
+  const techKind = () => S.cat === 'tech';   // 只有科技透明圈分頁分影片／文章
+  function paintKind(root) {
+    const box = $('#artKind', root); if (!box) return;
+    box.hidden = !techKind(); if (box.hidden) return;
+    const n = (k) => filtered('tech', false, false, k).length;
+    box.innerHTML = [['video', '影片'], ['text', '文章']].map(([k, t]) => `<button type="button" role="tab" data-kind="${k}" class="${S.kind === k ? 'on' : ''}" aria-selected="${S.kind === k}">${esc(t)}<em>${S.tech ? n(k) : ''}</em></button>`).join('');
+    box.onclick = (ev) => { const b = ev.target.closest('button[data-kind]'); if (!b || b.dataset.kind === S.kind) return; const h = b.dataset.kind === 'text' ? '#articles/tech/text' : '#articles/tech'; if (location.hash !== h) location.hash = h; };
+  }
   const STG_KEY = 'tw.art.stgfold';
   const stgFold = () => { try { return JSON.parse(localStorage.getItem(STG_KEY) || '{}') || {}; } catch (e) { return {}; } };
   function paintStage(root) {
     const box = $('#artStage', root); if (!box) return;
+    if (techKind() && S.kind === 'text') {
+      box.setAttribute('aria-label', '文章類別');
+      box.innerHTML = TCG.map(([k, t]) => `<button type="button" data-tg="${k}" class="${S.tg === k ? 'on' : ''}" aria-pressed="${S.tg === k}">${esc(t)}</button>`).join('');
+      box.onclick = (ev) => { const b = ev.target.closest('button[data-tg]'); if (!b) return; S.tg = b.dataset.tg; paintStage(root); paintList(); };
+      return;
+    }
+    box.setAttribute('aria-label', '產業鏈分類');
     box.innerHTML = STAGES.map(([k, t]) => `<button type="button" data-stage="${k}" class="${S.stage === k ? 'on' : ''}" aria-pressed="${S.stage === k}"${STAGE_TIP[k] ? ` title="${esc(STAGE_TIP[k])}"` : ''}>${esc(t)}</button>`).join('');
     box.onclick = (ev) => { const b = ev.target.closest('button[data-stage]'); if (!b) return; S.stage = b.dataset.stage; paintStage(root); paintList(); };
   }
@@ -1301,6 +1335,7 @@
   <div class="nbbody">
     <div id="artPre"></div>
     <div id="artQuota" hidden></div>
+    <div class="artkind" id="artKind" role="tablist" aria-label="影片或文章" hidden></div>
     <div class="artstage" id="artStage" role="group" aria-label="產業鏈分類"></div>
     <div class="artflt">
       <input type="search" id="artQ" placeholder="搜尋標題關鍵字" aria-label="搜尋標題關鍵字" autocomplete="off">
@@ -1400,7 +1435,8 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     });
     paintHide(root);
     const isPre = !!NW[S.cat];
-    const card = $('#artCard', root); if (card) { card.classList.toggle('pre', isPre); card.dataset.cat = S.cat; }
+    const card = $('#artCard', root); if (card) { card.classList.toggle('pre', isPre); card.dataset.cat = S.cat; card.dataset.kind = techKind() ? S.kind : ''; }
+    paintKind(root); paintStage(root);
     const hb = $('.howbtn', card || root); if (hb) { hb.dataset.how = isPre ? NW[S.cat].how : 'artlist'; hb.dataset.ttl = isPre ? NW[S.cat].t + '怎麼看' : '精選文章怎麼看'; hb.setAttribute('aria-label', hb.dataset.ttl); }
     if (isPre) { paintPre(root); return; }
     const box = $('#artList', root), cnt = $('#artCount', root);
@@ -1426,7 +1462,8 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     const rest = list.filter((a) => !pend.includes(a));
     const secs = [];
     if (pend.length) secs.push({ k: 'pend', t: '未發布／已隱藏（只有站主看得到）', l: pend });
-    STAGES.slice(1).forEach(([k, t]) => { const l = rest.filter((a) => stageOf(a) === k); if (l.length) secs.push({ k, t, l }); });
+    if (techKind() && S.kind === 'text') TCG.slice(1).forEach(([k, t]) => { const l = rest.filter((a) => tcgOf(a) === k); if (l.length) secs.push({ k: 'tg-' + k, t, l }); });
+    else STAGES.slice(1).forEach(([k, t]) => { const l = rest.filter((a) => stageOf(a) === k); if (l.length) secs.push({ k, t, l }); });
     const fo = stgFold();
     box.classList.toggle('grouped', secs.length > 1);
     box.innerHTML = !list.length ? '' : secs.map((x) => {
@@ -1434,7 +1471,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
       return `<section class="artsec artstg s-${x.k}" data-stage="${x.k}"><button type="button" class="artsech" aria-expanded="${open}" data-stg="${x.k}"><span class="chev" aria-hidden="true">${open ? '▾' : '▸'}</span><span>${esc(x.t)}</span><em>${x.l.length} 篇</em></button><div class="artgrid"${open ? '' : ' hidden'}>${x.l.map((a) => cardHTML(a, acc)).join('')}</div></section>`;
     }).join('');
     $$('.artsech[data-stg]', box).forEach((h) => { h.onclick = () => { const k = h.dataset.stg, g = h.nextElementSibling, open = g.hidden; g.hidden = !open; h.setAttribute('aria-expanded', String(open)); $('.chev', h).textContent = open ? '▾' : '▸'; const m = stgFold(); m[k] = open ? 1 : 0; try { localStorage.setItem(STG_KEY, JSON.stringify(m)); } catch (e) { /* 私密視窗 */ } }; });
-    if (!list.length) box.innerHTML = `<div class="artempty k-${S.cat === 'all' ? 'all' : S.cat}" id="artEmpty">${icon(S.cat, 40)}<div>${dirty ? '這個條件下沒有符合的文章，換個關鍵字、族群或放寬日期試試。' : '近一個月這個分類還沒有文章。'}</div>`
+    if (!list.length) box.innerHTML = `<div class="artempty k-${S.cat === 'all' ? 'all' : S.cat}" id="artEmpty">${icon(S.cat, 40)}<div>${dirty ? '這個條件下沒有符合的文章，換個關鍵字、族群或放寬日期試試。' : (techKind() && S.kind === 'text' ? '這個類別還沒有文章。' : '近一個月這個分類還沒有文章。')}</div>`
         + `${dirty ? '<button type="button" class="btn small" data-clr>清除篩選</button>' : '<button type="button" class="btn small" data-wide>看全部日期</button>'}</div>`;
     const c2 = $('[data-clr]', box); if (c2) c2.onclick = () => { resetFilters(); paintList(); };
     const c3 = $('[data-wide]', box); if (c3) c3.onclick = () => { S.from = ''; S.to = ''; paintList(); };
@@ -2700,6 +2737,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
   /* ------------------------------------------------------------------ 進入點（app.js route() 呼叫） */
   function show(head, rest) {
     if (head === 'article') return showPost(rest && rest[0]);
+    S.kind = rest && rest[0] === 'tech' && rest[1] === 'text' ? 'text' : 'video';   // 12-01 科技透明圈「影片｜文章」：#articles/tech/text＝文章
     return showList(rest && rest[0]);
   }
 
