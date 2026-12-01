@@ -1609,3 +1609,27 @@ Andy 第九版挑選：「3-19 20 21 22／4-24 25／5-13／6-18 7-18」，其他
 | 週五 | 5-7 離職率：半導體、IC 設計、系統廠誰最高 | 5-6 調薪：近 5 年誰加最多 |
 | 週六 | 4-1 電機、電子、資工類畢業後做什麼 | 1-1 半導體到底缺哪種人 |
 | 週日 | 7-5 資深工程師的年薪天花板 | 7-17 工程師 30、40、50 歲的薪資曲線 |
+
+### 每週發布安排（重新評估，附數據出處，取代上方提案）
+
+Andy 要求「為什麼放這天要有依據、數據哪裡來」。重評用三種證據：A＝自家帳號 Tech_01010909 洞察數據（`docs/marketing/channels/tech/state/insights/posts_daily.csv`，IG 19 篇、Threads 17 篇，11-12～11-30）；B＝外部大樣本統計（搜尋摘要，未開原文）；C＝推論（沒有數據，明講）。
+
+自家數據（IG 各星期觀看中位數）：週三 22,142（2 篇）、週五 12,490（2）、週六 8,132（3）、週日 8,113（3）、週一 4,635（3）、週四 2,944（3）、週二 1,510（3）。限制：每天只有 2～3 篇、都是技術題不是待遇題、週三被單篇 4.1 萬觀看拉高、越晚發的篇累積時間越短；Threads 每篇觀看 7～47，太少不能比。
+
+| 星期 | 欄目 | 依據 | 等級 |
+|---|---|---|---|
+| 週一 | 求職攻略（談薪、跳槽加薪、面試） | 104 人力銀行：週一投履歷占一週約 19%（APP 17.9%），逐日遞減、週六最少約 7.4%，週一中午最高 | B 高中 |
+| 週二 | 差多少（薪資軌跡 A vs B） | Later：輪播最佳日週二；Metricool（約 2,400 萬篇）：IG 互動高點週二晚 8 點；Sprout：週二～四最強 | B 中；自家週二最低，C 待驗 |
+| 週三 | 薪資排行榜（公司公開數字） | 自家 IG 週三觀看中位數最高；Buffer（IG 960 萬篇、Threads 250 萬篇）週三第一；最強日放最會被轉傳的公司數字 | A 低（樣本 2）＋B 中 |
+| 週四 | Andy 手寫 | QSearch（台灣 Threads 2025 全年 3,600 萬則）：週四晚 8 點互動第一，整週週四領先 | B 中 |
+| 週五 | 職場真相（離職、調薪、加班） | 自家 IG 週五第二高（2 篇）；「週五下班前有共鳴」沒有數據 | A 低＋C |
+| 週六 | 學生與入行（選科系 ⇄ 缺人職缺） | 全球統計週末最弱；自家週六中等；學生週末有空看沒有數據（台灣學生分星期資料查不到） | C |
+| 週日 | 長期規劃（薪資曲線、天花板） | 全球週末最弱、QSearch 台灣 Threads 週日最低；自家週日中等 | B 中（不利）＋A 低 |
+
+發文時段：晚上 8～9 點（QSearch 台灣 Threads 前三名都是晚 8～9 點；Metricool IG 晚 8 點），避開影片 18:00。
+
+查不到的（查過 ≥3 組關鍵字）：台灣 IG 輪播分星期數據、職涯／教育類專屬星期數據、大學生分星期使用、「薪水」搜尋的星期週期。
+
+驗證計畫：上線 4 週後用同一支洞察數據檔，比各欄目的觀看、收藏、分享中位數；週末兩天若持續墊底，再和 Andy 討論互換欄目或調整時段。
+
+來源：104 https://blog.104.com.tw/104data-app-10-million/ ｜Later https://later.com/blog/best-time-to-post-on-instagram ｜Buffer https://buffer.com/resources/when-is-the-best-time-to-post-on-instagram ｜Buffer Threads https://buffer.com/resources/the-best-time-to-post-on-threads/ ｜Metricool https://metricool.com/best-time-to-post-instagram/ ｜Sprout https://sproutsocial.com/insights/best-times-to-post-on-instagram/ ｜數位時代引 QSearch https://www.bnext.com.tw/article/90152/threads-posting-timing-2026
