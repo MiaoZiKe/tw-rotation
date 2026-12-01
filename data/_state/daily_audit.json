@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-01T07:43:48+08:00",
+  "checked_at": "2026-12-01T12:16:21+08:00",
   "today": "2026-12-01",
   "expected_price_date": "2026-11-30",
   "is_trading_day": true,
   "summary": {
     "fail": 0,
-    "pending": 3,
-    "ok": 4,
+    "pending": 1,
+    "ok": 6,
     "skip": 0,
     "disabled": 1
   },
@@ -14,12 +14,13 @@
     {
       "id": "premarket",
       "name": "盤前消息（交易日 08:40 前）",
-      "status": "pending",
+      "status": "ok",
       "gates": {
         "run": {
           "ok": true,
-          "why": "social-live 今天有成功執行 2 次",
+          "why": "social-live 今天有成功執行 3 次",
           "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46544426780",
             "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46521580355",
             "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46512633315"
           ],
@@ -27,20 +28,20 @@
           "hard": false
         },
         "content": {
-          "ok": false,
-          "why": "盤前消息日期 2026-11-30、5 則",
+          "ok": true,
+          "why": "盤前消息日期 2026-12-01、5 則",
           "evidence": [
-            "2026-11-30"
+            "2026-12-01"
           ],
           "busy": false,
           "hard": false
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 f87804c，已包含最新資料；Cloudflare 主站 部署到 f87804c，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 accf574，已包含最新資料；Cloudflare 主站 部署到 accf574，已包含最新資料",
           "evidence": [
-            "f87804c4cd90accc307a068ac564d374667a209e",
-            "f87804c4cd90accc307a068ac564d374667a209e"
+            "accf574ebfadda78b4aedd4ce6f60195e9f6a06e",
+            "accf574ebfadda78b4aedd4ce6f60195e9f6a06e"
           ],
           "busy": false,
           "hard": false,
@@ -73,10 +74,10 @@
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 f87804c，已包含最新資料；Cloudflare 主站 部署到 f87804c，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 accf574，已包含最新資料；Cloudflare 主站 部署到 accf574，已包含最新資料",
           "evidence": [
-            "f87804c4cd90accc307a068ac564d374667a209e",
-            "f87804c4cd90accc307a068ac564d374667a209e"
+            "accf574ebfadda78b4aedd4ce6f60195e9f6a06e",
+            "accf574ebfadda78b4aedd4ce6f60195e9f6a06e"
           ],
           "busy": false,
           "hard": false,
@@ -182,10 +183,10 @@
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 f87804c，已包含最新資料；Cloudflare 主站 部署到 f87804c，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 accf574，已包含最新資料；Cloudflare 主站 部署到 accf574，已包含最新資料",
           "evidence": [
-            "f87804c4cd90accc307a068ac564d374667a209e",
-            "f87804c4cd90accc307a068ac564d374667a209e"
+            "accf574ebfadda78b4aedd4ce6f60195e9f6a06e",
+            "accf574ebfadda78b4aedd4ce6f60195e9f6a06e"
           ],
           "busy": false,
           "hard": false,
@@ -205,12 +206,16 @@
     {
       "id": "healing",
       "name": "頻道④談晴說礙（核准稿到時間就要發）",
-      "status": "pending",
+      "status": "ok",
       "gates": {
         "run": {
-          "ok": false,
-          "why": "healing_post 窗口內沒有成功的執行（找到 0 次）",
-          "evidence": [],
+          "ok": true,
+          "why": "healing_post 今天有成功執行 4 次",
+          "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46573242923",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46571342648",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46566128465"
+          ],
           "busy": false,
           "hard": false
         },
@@ -312,11 +317,11 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "pages.yml 今天有成功執行 27 次",
+          "why": "pages.yml 今天有成功執行 28 次",
           "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46545163136",
             "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46521560309",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46512608988",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46438004242"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46512608988"
           ],
           "busy": false,
           "hard": false
@@ -331,10 +336,10 @@
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 f87804c，已包含最新資料；Cloudflare 主站 部署到 f87804c，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 accf574，已包含最新資料；Cloudflare 主站 部署到 accf574，已包含最新資料",
           "evidence": [
-            "f87804c4cd90accc307a068ac564d374667a209e",
-            "f87804c4cd90accc307a068ac564d374667a209e"
+            "accf574ebfadda78b4aedd4ce6f60195e9f6a06e",
+            "accf574ebfadda78b4aedd4ce6f60195e9f6a06e"
           ],
           "busy": false,
           "hard": false,
