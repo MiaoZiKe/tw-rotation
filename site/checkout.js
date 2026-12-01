@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   const ECPAY_OPEN = true;    // 2026-10-19 綠界「非信用卡收款」審核通過（Andy：「綠界審核通過了 幫我開通」）→ 綠界分頁打開（ATM／超商）
-  const ECPAY_CREDIT = false; // 綠界「信用卡收款」還沒收到通過通知 → 先藏「信用卡定期定額」、單次付款只寫 ATM／超商；信用卡通過改 true
+  const ECPAY_CREDIT = true;  // 2026-10-19 15:23 綠界「信用卡收款」審核通過（通知信寄到商用信箱）→ 12-02 開放訂閱時一起打開信用卡（單次＋定期定額）；要再藏回改 false
   const T = () => window.TwSub;
   const A = () => window.TwAccount || null;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
