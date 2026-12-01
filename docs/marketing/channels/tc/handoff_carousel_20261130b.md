@@ -36,3 +36,7 @@
 - 偏好：缺人＝點名公司的新廠與研發據點；待遇＝單一公司故事、族群 vs 全體；留任＝公司公開數字排行系列（他說「這系列不錯」）；求職＝面試流程與談薪；出路＝中年職務、年薪天花板、財務。不要泛統計、制度福利、海外與特定轉職。
 - 待辦：Andy 收斂完 → 逐題查證（≥3 組關鍵字×3 類來源）→ 擬稿。仍不出圖、不排日期；四篇舊草稿 2099-12-31。
 - 推送注意：repo 很大，`git pull` 會下載好幾 GB；改用 `git fetch --filter=blob:none origin main` → `git rebase origin/main` → `git push origin HEAD:main`。
+
+## 12-01 第四棒
+- 第九版已推 main（144 篇，每群補 5 題薪資軌跡，附挑選分析），等 Andy 選新增題號。
+- 預覽一律用卡片排版（Andy 指定「之前那樣」）：`python3 docs/marketing/channels/tc/carousel_preview.py docs/marketing/channels/tc/carousel_7groups_plan_20261201.md 第九版 輸出.html`，再用 SendUserFile 傳。
