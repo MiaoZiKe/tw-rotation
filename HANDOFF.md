@@ -6143,3 +6143,10 @@ agent 改了 13 處，我合併後又補上漏掉的 2 處（`t_mlcc` 的回歸�
 - 禁止：整張圖慢慢放大、手繪圈、內文與留言放 1925、我／我們。
 ## 2026-11-15 文章內嵌自家影片＋下載（frontend-ui）
 - 新區塊 `{t:'mp4',src,poster?,title?,note?}`（site/articles.js），功能鍵 `art.video.dl`（訪客關、註冊會員以上開、不限次，features.js＋plan_presets.js）；頻道說明 docs/marketing/channels/video_in_articles.md；驗收段落 `文章影片下載1115`。頻道④兩篇已改用新區塊。mp4 單檔硬上限 25 MiB（Cloudflare Pages），頻道規定 ≤ 20 MiB。
+
+## 12-02 整站開放＋訂閱開放＋體驗到期優惠（Andy 04:20 下令）
+- site_mode.js：articlesOnly=false（桌機全開）、phoneArticlesOnly=true（手機只開文章，其他頁導回／蓋「請用電腦開完整版」）；手機版完成改 false。
+- coldstart_config.js：enabled=false（github.io 備援仍冷啟動）。付款＝銀行轉帳＋綠界 ATM／超商；信用卡仍待綠界審核（checkout.js ECPAY_CREDIT=false）。
+- 優惠價：workers/account-api/pay.js 最上方 PAY_PROMO（trialPct 20／trialDays 14／earlyPct 20，待 Andy 拍板；一處改）。伺服器算價（payPrice(…, ctx)），體驗到期 14 天內或曾預約早鳥者結帳自動折扣、單次付款不自動續扣。
+- 新會員體驗 14 天 Plus：後端 welcome 活動（種子 14 天、每天計次）已存在；是否開著要在 #admin/grants 確認。
+- 這批只驗：整站開放與訂閱1202、冷啟動（D2 為原版就有的失敗）、文章模式1126、文章看即時數據1130、次數與預約早鳥1130、結帳與付款1011、付款管理區1016、轉帳改版1016、桌機守門1008（已重寫基準）；node 235 過；pytest 只有 ligu／sources_v3 既有失敗。

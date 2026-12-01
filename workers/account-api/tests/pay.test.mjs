@@ -919,3 +919,21 @@ test('措施 5 通知：申請送出 → 管理者鈴鐺；申請被自動結案
   await pj(hub, '/v1/pay/bank/report', { t: bob, name: '鮑伯', id: c2.id, last5: '22222', date: '2026-10-11' });
   assert.ok(db.prepare("SELECT 1 FROM user_notices WHERE email = 'bob@example.com' AND title = '你的取消訂閱申請已結案'").get(), '被新訂單結案 → 會員收到結案通知');
 });
+
+test('優惠價 12-02：體驗到期 14 天內打折且不自動續扣、超過恢復原價；預約早鳥終身折扣；不疊加', async () => {
+  const { hub, db, bob } = await setup();
+  const uid = db.prepare("SELECT uid FROM users WHERE email = 'bob@example.com'").get().uid;
+  const quote = async () => (await pj(hub, '/v1/pay/quote', { t: bob, plan: 'plus', period: 'month' })).j;
+  assert.equal((await quote()).amount, 299, '沒體驗、沒預約＝原價');
+  hub.q("INSERT INTO grants (uid, gid, start, end_) VALUES (?, 'welcome', ?, ?)", uid, clock - 20 * DAY, clock - 3 * DAY);
+  let q = await quote();
+  assert.deepEqual([q.amount, q.list, q.promo.kind, q.recurOk], [239, 299, 'trial', false], '到期後 3 天＝8 折（239）、不開自動續扣');
+  const c = await ecCreate(hub, bob, { recur: true });
+  assert.equal(c.amount, 239);
+  assert.equal(c.fields.PeriodAmount, undefined, '優惠價單次，不送定期定額');
+  hub.q('UPDATE grants SET end_ = ? WHERE uid = ?', clock - 15 * DAY, uid);
+  assert.equal((await quote()).amount, 299, '到期超過 14 天恢復原價');
+  hub.q("INSERT INTO sub_requests (id, uid, email, contact, plan, period, note, created, status) VALUES ('r1', ?, 'bob@example.com', '', 'plus', 'month', '[預約早鳥] x', ?, 'new')", uid, clock);
+  q = await quote();
+  assert.deepEqual([q.amount, q.promo.kind], [239, 'early'], '預約過的終身折扣');
+});

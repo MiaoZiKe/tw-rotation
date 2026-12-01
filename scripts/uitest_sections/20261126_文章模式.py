@@ -47,7 +47,7 @@ def t_article_mode_1126(b, base, code):
 
     def ctx(email, w=1440, h=900):
         c = b.new_context(viewport={"width": w, "height": h})
-        init = "window.TW_SITE_MODE_OFF = 0;window.TW_ACCOUNT_OVERRIDE = " + _am_json.dumps({"api": _AM_API}) + ";try{localStorage.setItem('tw.tour','done');localStorage.setItem('tw.live.on','0');"
+        init = "window.TW_SITE_MODE_OFF = 0;window.TW_SITE_MODE_TEST = {articlesOnly:true};window.TW_ACCOUNT_OVERRIDE = " + _am_json.dumps({"api": _AM_API}) + ";try{localStorage.setItem('tw.tour','done');localStorage.setItem('tw.live.on','0');"
         init += ("localStorage.setItem('tw.acct.tok'," + _am_json.dumps("tok-" + email) + ");" if email else "localStorage.removeItem('tw.acct.tok');") + "}catch(e){}"
         c.add_init_script(init)
         c.route("**/fonts.googleapis.com/**", lambda r: r.abort())
@@ -85,8 +85,8 @@ def t_article_mode_1126(b, base, code):
         try: wait_until(pg, "() => document.querySelectorAll('#v-pricing .prgo').length >= 2", 6000)
         except Exception: pass
         btns = pg.evaluate("() => [...document.querySelectorAll('#v-pricing .prgo')].map(e => e.textContent.trim())")
-        want = "免費註冊" if not email else "預約通知"
-        ok(f"★ [{T}] {who}：#pricing 付費卡鈕是「{want}」（冷啟動、不開結帳；沒有「訂閱／付款」鈕）", any(want in t for t in btns) and not any(_am_re.search("付款|結帳|訂閱", t) for t in btns), btns)
+        want = "免費註冊" if not email else "升級"   # 12-02 訂閱已開放：會員的付費卡鈕是「升級 Plus／Pro」（走結帳）
+        ok(f"★ [{T}] {who}：#pricing 付費卡鈕是「{want}」（12-02 起訂閱開放）", any(want in t for t in btns), btns)
         ok(f"[{T}] {who}：#pricing 沒有結帳字樣", not pg.evaluate("() => /立即付款|前往結帳|立即訂閱|去付款/.test(document.getElementById('v-pricing').innerText)"))
         c.close()
 

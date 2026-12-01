@@ -35,7 +35,7 @@ def _cs_presets():
 def t_coldstart_1110(b, base, code):
     T = "冷啟動1110"
     errs: list = []
-    src = _CS_FILE.read_text(encoding="utf-8")
+    src = _CS_FILE.read_text(encoding="utf-8").replace("enabled: false,", "enabled: true,", 1)   # 12-02 正式站已開放訂閱（檔內 enabled:false）；這段測的是冷啟動功能本身，所以還原成 true 來測
     shots = os.environ.get("TW_COLD_SHOT")
     if shots:
         _cs_pl.Path(shots).mkdir(parents=True, exist_ok=True)
