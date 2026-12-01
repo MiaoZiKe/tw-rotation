@@ -22,7 +22,10 @@
    ============================================================================ */
 (function () {
   'use strict';
-  var S = { mode: 'dist', sel: new Set(), group: null, ctx: null, all: false };
+  var S = { mode: 'dist', sel: new Set(), group: null, ctx: null, all: false, wide: false };
+  /* 2026-12-02（Andy：「分佈、族群字卡並排」）：桌機寬（≥1100 且非手機 m4）兩種檢視左右並排同時顯示，切換鈕藏起來；窄螢幕與手機維持切換 */
+  function isWide() { return innerWidth >= 1100 && !document.documentElement.classList.contains('m4'); }
+  function tiles() { return S.mode === 'tiles' || S.wide; }
   var GAP = 6;
   var $ = function (s) { return document.querySelector(s); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -132,6 +135,17 @@
     }), W, innerWidth <= 640 ? 96 : 112, '檔');
   }
 
+  function layout() {
+    var w = isWide(); if (w === S.wide) return;
+    S.wide = w;
+    var card = $('#ovBreadthCard'); if (card) card.classList.toggle('adt-side', w);
+    var bw = $('#breadthWrap'), aw = $('#adtWrap');
+    if (bw) bw.hidden = w ? false : S.mode === 'tiles';
+    if (aw) aw.hidden = w ? false : S.mode !== 'tiles';
+    if (w) { var pn = $('#udPanel'); if (pn && S.mode === 'tiles') pn.hidden = true; }
+    fire('adt:view', { v: w ? 'dist' : S.mode });
+    if (tiles()) draw();
+  }
   function setMode(v) {
     if (v !== 'dist' && v !== 'tiles') return;
     S.mode = v;
@@ -151,13 +165,13 @@
   }
   function toggle(i) {
     if (S.sel.has(i)) S.sel.delete(i); else S.sel.add(i);
-    updClear(); fire('adt:sel'); if (S.mode === 'tiles') draw();
+    updClear(); fire('adt:sel'); if (tiles()) draw();
   }
-  function clear() { S.sel.clear(); updClear(); fire('adt:sel'); if (S.mode === 'tiles') draw(); }
+  function clear() { S.sel.clear(); updClear(); fire('adt:sel'); if (tiles()) draw(); }
   function reset() {
     var dirty = S.mode !== 'dist' || S.sel.size || S.group;
     S.group = null; S.sel.clear(); S.mode = 'dist';
-    if (dirty) { var bw = $('#breadthWrap'), aw = $('#adtWrap'); if (bw) bw.hidden = false; if (aw) aw.hidden = true;
+    if (dirty) { var bw = $('#breadthWrap'), aw = $('#adtWrap'); if (bw) bw.hidden = false; if (aw) aw.hidden = !S.wide;
       document.querySelectorAll('#udView button').forEach(function (b) { var on = b.dataset.v === 'dist'; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       updClear(); fire('adt:view', { v: 'dist' }); fire('adt:sel'); }
   }
@@ -174,13 +188,16 @@
   });
   window.addEventListener('hashchange', function () { if (location.hash && !/^#overview/.test(location.hash)) reset(); });
   if (window.ResizeObserver) {
-    var lastW = 0, ro = new ResizeObserver(function () { var g = $('#adtGrid'); if (!g) return; var w = g.clientWidth; if (w && Math.abs(w - lastW) >= 6 && S.mode === 'tiles') { lastW = w; draw(); } });
+    var lastW = 0, ro = new ResizeObserver(function () { var g = $('#adtGrid'); if (!g) return; var w = g.clientWidth; if (w && Math.abs(w - lastW) >= 6 && tiles()) { lastW = w; draw(); } });
     var arm = function () { var g = $('#adtGrid'); if (g) ro.observe(g); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm); else arm();
   }
 
+  window.addEventListener('resize', function () { layout(); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', layout); else layout();
+
   window.AdvDec = {
-    render: function (ctx) { S.ctx = ctx; updClear(); if (S.mode === 'tiles') draw(); },
+    render: function (ctx) { S.ctx = ctx; updClear(); if (tiles()) draw(); },
     toggle: toggle, has: function (i) { return S.sel.has(i); }, size: function () { return S.sel.size; },
     mode: function () { return S.mode; }, reset: reset, _state: S
   };
