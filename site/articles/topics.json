@@ -1,6 +1,112 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "topics": [
+  {
+   "id": "n_trust_yearend_1201",
+   "cat": "news",
+   "title": "投信年底大買：作帳行情到底在算什麼",
+   "why": "11 月外資賣超逾 1 兆元，投信反向大買（11-25 單日約 550 億元，各報月累計數字有出入、寫稿前對原始統計；工商時報 11-28、12-01）；12 月各報主打作帳行情，讀者會問作帳是什麼、為何偏偏年底、真的有用嗎。",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-01"
+  },
+  {
+   "id": "n_points_vs_pct_1201",
+   "cat": "news",
+   "title": "11 月大跌 4,092 點：跌點和跌幅差在哪",
+   "why": "加權指數 11 月單月跌 4,092 點被報導為史上最大單月跌點，11-30 又單日漲 1,811 點收 41,119 點（工商時報 12-01、中時 11-30）；指數墊高後點數嚇人，換算跌幅約 9%（寫稿前用本站資料湖核對），讀者會問這次到底多慘、怎麼跟以前比。",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-01",
+   "site_links": [
+    "#overview"
+   ]
+  },
+  {
+   "id": "n_us_bull_2027_1201",
+   "cat": "news",
+   "title": "2027 美股多頭還在嗎？獲利成長放緩在算什麼",
+   "why": "那斯達克 11 月一度進入修正、感恩節週標普又反彈，讀者想問多頭還在不在；外資機構預估 2027 年標普獲利成長約 18%、但漲勢集中少數股（二手轉述，寫稿前需找原始報告或第二來源，信心中等）。",
+   "score": 3,
+   "format_hint": "文章",
+   "added": "2026-12-01"
+  },
+  {
+   "id": "i_server_mainboard_1201",
+   "cat": "intro",
+   "title": "伺服器主機板鏈：PCB、BMC 到主機板廠怎麼分工",
+   "why": "AI 機櫃拆到最底就是主機板：板材、管理晶片 BMC、電源與連接器各由誰做、在哪一段組起來，站內 AI 伺服器組裝頁可直接接供應鏈圖。",
+   "score": 3,
+   "format_hint": "文章",
+   "added": "2026-12-01",
+   "site_links": [
+    "#industry/group/ai_server_odm",
+    "#industry/group/pcb_rigid"
+   ]
+  },
+  {
+   "id": "i_fiber_cabling_1201",
+   "cat": "intro",
+   "title": "光纖佈線鏈：預製棒、光纜到機房配線怎麼接",
+   "why": "光模組之外，機房裡成千上萬條光纖從預製棒、拉絲、成纜到配線架是另一條鏈；讀者常把光模組與光纖混在一起，用供應鏈圖拆開講。",
+   "score": 3,
+   "format_hint": "文章",
+   "added": "2026-12-01",
+   "site_links": [
+    "#industry/group/optical_module",
+    "#industry/group/wire_cable"
+   ]
+  },
+  {
+   "id": "i_ev_charging_1201",
+   "cat": "intro",
+   "title": "充電樁產業鏈：功率模組、樁體到充電營運怎麼分",
+   "why": "電動車談電池與馬達多，充電端較少人講：功率模組、充電槍與連接器、樁體組裝到營運商各管哪一段，接站內車用連接器與第三代半導體頁。",
+   "score": 3,
+   "format_hint": "文章",
+   "added": "2026-12-01",
+   "site_links": [
+    "#industry/group/connector_auto",
+    "#industry/group/wide_bandgap"
+   ]
+  },
+  {
+   "id": "k_immersion_cooling_1201",
+   "cat": "know",
+   "title": "浸沒式液冷是什麼？整台主機泡進液體怎麼散熱",
+   "why": "站內已有水冷板、CDU 主題，浸沒式是另一條路；用 3D 圖 liquid_cooling（#industry/group/liquid_cooling）對照冷板式，講單相與兩相差在哪。",
+   "score": 3,
+   "format_hint": "文章＋3D 圖",
+   "added": "2026-12-01",
+   "site_links": [
+    "#industry/group/liquid_cooling"
+   ]
+  },
+  {
+   "id": "k_optical_dsp_1201",
+   "cat": "know",
+   "title": "光模組 DSP 是什麼？訊號進光纖前誰在整理",
+   "why": "已寫過 LPO（拿掉 DSP），但 DSP 本身做什麼還沒講；用 3D 圖 switch_wireless（800G 光模組切開）標出 DSP 位置，講等化與重定時。",
+   "score": 3,
+   "format_hint": "文章＋3D 圖",
+   "added": "2026-12-01",
+   "site_links": [
+    "#industry/group/switch_wireless",
+    "#industry/group/optical_module"
+   ]
+  },
+  {
+   "id": "k_test_socket_1201",
+   "cat": "know",
+   "title": "測試座是什麼？封裝好的晶片怎麼上機測試",
+   "why": "探針卡管晶圓測試，封裝後的成品測試靠測試座與彈簧針；用 illus（style:2）重繪剖面，接站內 IC 測試服務頁。",
+   "score": 3,
+   "format_hint": "文章",
+   "added": "2026-12-01",
+   "site_links": [
+    "#industry/group/ic_test_service"
+   ]
+  },
   {
    "id": "n_fi_sell10_rebound",
    "cat": "news",
