@@ -1,6 +1,51 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "days": [
+  {
+   "date": "2026-12-01",
+   "items": [
+    {
+     "cat": "事件",
+     "title": "AI資料中心｜輝達攜四家業者在以色列部署逾20萬顆GPU分批上線至2030年",
+     "url": "https://news.cnyes.com/news/id/6676910",
+     "source": "鉅亨",
+     "time": "2026-12-01T14:30:16+08:00",
+     "desc": ""
+    },
+    {
+     "cat": "科技",
+     "title": "ChatGPT爆紅以來最大資金危機！傳OpenAI的200億美元融資遇阻 IPO推遲至明年上半年",
+     "url": "https://news.cnyes.com/news/id/6676859",
+     "source": "鉅亨",
+     "time": "2026-12-01T14:05:35+08:00",
+     "desc": "Anthropic上月完成逾1000億美元IPO後，OpenAI投資人憂心估值與融資能力，上市計畫也延至明年上半年；OpenAI將募資目標自300億美元、1.4…"
+    },
+    {
+     "cat": "科技",
+     "title": "北美 CSP 追加訂單驅動，3Q26 DRAM 產業營收季增 24.5%",
+     "url": "https://finance.technews.tw/2026/12/01/north-american-csp-additional-orders-drive-3q26-dram-industry-revenue-increase-24-5-qoq/",
+     "source": "科技新報",
+     "time": "2026-12-01T14:16:05+08:00",
+     "desc": "TrendForce 最新記憶體產業研究，2026 年第三季受一般型 DRAM 合約價格上漲帶動，DRAM 產"
+    },
+    {
+     "cat": "新聞",
+     "title": "委內瑞拉民眾轉用數位美元，每月加密貨幣交易逾 10 億美元",
+     "url": "https://finance.technews.tw/2026/12/01/venezuela-turns-to-digital-dollars-as-monthly-crypto-trades-top-1-bn/",
+     "source": "科技新報",
+     "time": "2026-12-01T14:40:40+08:00",
+     "desc": "委內瑞拉通膨率居高不下，從街頭攤販到銀髮族，越來越多民眾改用加密貨幣保值，每月數位美元交易額已突破 10 億美"
+    },
+    {
+     "cat": "總經",
+     "title": "金價收復盤中跌幅市場轉看美國就業數據能否推升明年升息預期",
+     "url": "https://news.cnyes.com/news/id/6676948",
+     "source": "鉅亨",
+     "time": "2026-12-01T15:31:39+08:00",
+     "desc": ""
+    }
+   ]
+  },
   {
    "date": "2026-11-30",
    "items": [
