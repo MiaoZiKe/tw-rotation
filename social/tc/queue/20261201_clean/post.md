@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-12-01T18:00+08:00
 weekday: 二
 platforms: ig, threads
@@ -9,6 +9,22 @@ video: tech-clean.mp4
 images: cover.jpg
 title: 科技透明圈影片：清洗，先進晶片為什麼要洗五十次以上（tech-clean）
 hook_type: 數字＋問句（承上一支）
+urls_ig: https://www.instagram.com/reel/DgZuiBKh3BJ/
+ids_ig: 18142971658769669
+verified_ig: VIDEO
+urls_threads: https://www.threads.com/@tech_01010909/post/DgZupSsp4p1
+ids_threads: 18122509982004177
+ids_threads_reply: 18135784096698942
+verified_threads: VIDEO
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/DgZuwUsFo5X
+ids_fb: 2234012750486415
+urls_fb: https://www.facebook.com/reel/2234012750486415/
+fb_posted_at: 2026-12-01T18:06+08:00
+fb_error: 
+done: ig, threads
+urls: https://www.instagram.com/reel/DgZuiBKh3BJ/ https://www.threads.com/@tech_01010909/post/DgZupSsp4p1 https://www.threads.com/@tech_01010909/post/DgZuwUsFo5X
+posted_at: 2026-12-01T18:06+08:00
+error: 
 ---
 # 頻道②「科技透明圈」：影片「清洗：先進晶片為什麼要洗五十次以上」
 
