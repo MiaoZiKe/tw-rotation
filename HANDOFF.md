@@ -7,6 +7,13 @@
 
 - 2026-11-16 頻道③ CaffAIne 第一支 Reels（AI 代理：看、做、檢查，ai-mp4 caffaine-agent-loop）：Andy 11-16 決定不發。佇列資料夾沒有推進 main、隱藏文章沒做、dm_config.json 沒動（留言私訊維持關閉）。⚠ 待清：影片已推到 `media/caffaine/20261116_agent_loop` 分支，但工作流 `clean` 只清佇列裡發過的資料夾、清不到它，這個 session 刪分支被代理擋（HTTP 403）；之後有權限的 session 執行 `git push origin --delete media/caffaine/20261116_agent_loop`（social-ops-lead）。
 
+## 2026-12-02 06:36 ⑤訂閱開通（main 2675e029，兩站 ✅）
+- 接續 02ad8b58（舊⑤已推的整站開放＋訂閱開放），增量：①綠界信用卡打開（checkout.js ECPAY_CREDIT=true；綠界 10-19 15:23 信用卡＋非信用卡兩項審核通過）②優惠期間／折數管理區可調（#admin/pay「優惠設定」，kv pay_promo；預設體驗到期後 14 天內 8 折、早鳥 8 折）③早鳥價（Andy：「目前開發階段 所以需額外備註原因，並標註早鳥價格，後續會依功能調漲，但先買的後續就不會動」）：訂閱頁說明框 #prEarlyNote＋付費卡「早鳥價」標籤（文案集中 pricing.js EARLY）；先買不漲＝orders.lock_price，同方案同週期續訂沿用最早一筆已開通的牌價（降價照新價）④訂閱頁「新會員優惠」文字改讀 /v1/grants/public 的 payPromo。
+- 綠界：已是正式環境（Andy 05:31 實測截圖 payment.ecpay.com.tw，付款頁有信用卡／ATM／超商）。10-12～10-19 那 4 筆失敗推斷為審核期間的 10300023，待 Andy 在 #admin/pay 看失敗原因欄確認。尚未有一筆真實付款成功 → 等 Andy 照實測步驟（ATM 取號、信用卡刷後 20:00 前退、定期定額）。
+- 價格：Andy 看到的 249／439 是年繳÷12，月價仍 299／549；改價在 #admin/perm 範本設定。
+- 這批只驗：account-api 241 全過；pytest 2347 過／3 紅（社群留言自動回覆、影片佇列，main 同紅、與本批無關）；_preview 過；_uitest 冷啟動1110、文章模式1126、文章看即時數據1130、次數與預約早鳥1130、結帳與付款1011、付款管理區1016、桌機守門1008（D2 main 同紅；結帳 1011 綠界表單 4 條時好時壞、main 同）。桌機基準只加 pricing 兩筆（#prEarlyNote）。
+- 容器 build_payload 會 OOM（60 分 K 530 萬列），本機驗收用 `bp._m60_lake = lambda: {}` 跳過再建。
+
 ## 2026-12-02 資安稽核維修（⑤子聊天室「資安稽核」；Andy：「目前網站的資安問題需要把關…伺服器上線是否有通知等」）
 - 已修（只改 Worker，不動版面、不碰金鑰）：登入權杖兌換綁網段；AI 辦公室站主身分改只認站主（加進來的管理者不算），身分快取 60 秒；付款金額不符／開通失敗／驗章失敗會主動通知站主（鈴鐺＋寄信佇列，寄出仍需 Resend 設定）；報價 Worker 拿掉公開的手動排程參數。
 - 驗收：account-api 全部 node 測試、ai-office-bridge 全部測試（新增 2 條回歸）、quote-proxy tape_check 通過；pytest 2328 過，`test_ligu_comments`、`test_ligu_video_queue` 失敗為既有問題（乾淨 main 也失敗，與本次無關）。前端未動，未跑 _preview／_uitest。
