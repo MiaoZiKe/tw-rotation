@@ -77,6 +77,8 @@
 | E3 | 出處總表 S1「核對狀態」 | 加：「中央社 2026-08-25（鍾榮峰，科技新報轉載 https://finance.technews.tw/2026/08/25/tsmc-employees-average-annual-salary-benefits-2025-nt4-33-million-85-global-employees-stock-purchase/ ）逐字一致（2026-12-02 台北讀）」；信心維持「中高」，狀態寫「兩家媒體逐字引述一致；報告書原檔未讀」，**不得寫「原文已讀」** | 帳要真實 |
 | E4（建議，不擋排程） | 頁 3 圖上 | 不用改；圖上不放出處（lessons #2、#16），出處在文案已足 | — |
 
+E1～E3 已套用（commit a77c4568，tc-channel-lead，2026-12-02 台北）；正文其他處、status、封面圖、ai_review.md 未動。
+
 **補強（不擋排程）**：有人能用一般瀏覽器開 https://esg.tsmc.com.tw/file/public/2025-TSMC-Sustainability-Report-c.pdf 時，搜「新進碩士」記下頁碼補進 S1，之後把狀態改成「原文已讀（第 N 頁）」。
 
 **本次查過的來源**
