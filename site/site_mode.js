@@ -49,6 +49,7 @@ if (window.TW_SITE_MODE_TEST) Object.assign(window.TW_SITE_MODE, window.TW_SITE_
     return true;
   }
   function isAdmin() {
+    if (window.TwOwnerPv && window.TwOwnerPv.on()) return false;   // 2026-12-02 站主身分預覽中＝照該身分（site/owner_preview.js）
     try {
       var A = window.TwAccount;
       if (A && A.user) { var u = A.user(); if (u) return !!u.admin; if (!hasTok()) return false; }
@@ -175,6 +176,7 @@ if (window.TW_SITE_MODE_TEST) Object.assign(window.TW_SITE_MODE, window.TW_SITE_
     bar.innerHTML = '<b>文章模式中</b><span>（一般人只看得到文章' + (pv ? '；你正在用一般人視角預覽' : '') + '）</span>' +
       '<button type="button" id="siteModePv" aria-pressed="' + (pv ? 'true' : 'false') + '">' + (pv ? '回到站主視角' : '以一般人視角預覽') + '</button>' +
       '<span style="opacity:.75">關閉文章模式：把 site/site_mode.js 的 articlesOnly 改成 false、推 main</span>';
+    if (window.TwOwnerPv) window.TwOwnerPv.slot(bar);   // 2026-12-02 多一顆「切換身分預覽」（site/owner_preview.js）
   }
 
   function boot() { css(); paint(); }

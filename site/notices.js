@@ -15,7 +15,7 @@
      跟 Worker 公告併成同一份清單（照置頂、日期排序），類型一律「功能更新」。
      · 這類 id 一律 f-YYYYMMDD-<slug>；已讀只存 localStorage（登入者也一樣）—— Worker 不認得這些 id，送過去會被拒收或白存。
      · 沒有 Worker 的環境（訪客、預覽站、會員功能沒設定）也要看得到：鈴鐺改成「有任何公告」就出現，不再綁 Worker。
-     · aud：all＝所有人、member＝登入者、paid＝付費方案（或管理者）；前端過濾，因為這份檔是公開的、本來就沒有祕密。
+     · aud：all＝所有人、member＝登入者、paid＝付費方案（或管理者）、admin＝只有站主／管理員；前端過濾，因為這份檔是公開的、本來就沒有祕密。
    ============================================================================ */
 (function () {
   'use strict';
@@ -40,6 +40,7 @@
     if (!logged()) return false;
     if (n.aud === 'member') return true;
     const u = A().user(); if (u && u.admin) return true;
+    if (n.aud === 'admin') return !!(u && u.owner);   // 2026-12-02：只給站主／管理員的功能公告（例：身分預覽）
     const st = window.TwPerm && window.TwPerm.state ? window.TwPerm.state() : null;
     return !!(st && st.plan && st.plan !== 'free');
   }

@@ -160,6 +160,7 @@ window.TW_PLAN_PRESETS = {
     "stock.bigsmall.live": false,
     "stock.news": false,
     "live.tick": false,
+    "owner.preview": false,
     "events": true,
     /* ★ 2026-10-16（Andy：「今日事件開放，修正，但限制次數 5 次 Total」）：訪客今日事件累計 5 次（不是每日）；一次＝打開抽屜一次。
        訪客範本原本的 lims.events 每日 3 次拿掉（兩個上限疊在一起，累計 5 次永遠用不到）；註冊會員依自己既有額度不變（events.total 999＝不限）。
@@ -328,6 +329,7 @@ window.TW_PLAN_PRESETS = {
     "stock.bigsmall.live": false,
     "stock.news": true,
     "live.tick": false,
+    "owner.preview": false,
     "events": true,
     "events.total": 999,
     "theme": true,
@@ -507,6 +509,7 @@ window.TW_PLAN_PRESETS = {
     "stock.bigsmall.live": false,
     "stock.news": true,
     "live.tick": false,
+    "owner.preview": false,
     "events": true,
     "events.total": 999,
     "theme": true,
@@ -655,6 +658,7 @@ window.TW_PLAN_PRESETS = {
     "stock.bigsmall.live": false,
     "stock.news": true,
     "live.tick": false,
+    "owner.preview": false,
     "events": true,
     "events.total": 999,
     "theme": true,

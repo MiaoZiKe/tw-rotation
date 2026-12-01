@@ -330,6 +330,9 @@
     /* 會員功能沒設定（線上目前的狀態：account_config.js 是空的）→ 不連任何地方，全部照預設（＝全開）*/
     if (!A || !A.on()) { ls.del(K_CACHE); set({ who: 'guest', feats: {} }, 'default'); return; }
     const seq = ++S.seq; S.reqKey = key;
+    /* ★ 2026-12-02 站主身分預覽（site/owner_preview.js）：預覽中改用該方案範本，不打 /v1/perm/me、不寫快取 */
+    const OPV = window.TwOwnerPv;
+    if (OPV && OPV.on && OPV.on()) { const d = await OPV.permData(); if (seq === S.seq) { S.key = key; set(d, 'opv'); } return; }
     const j = await A.call('/v1/perm/me', {});
     if (seq !== S.seq) return;                      // 期間又登入／登出過：以最新那次為準
     if (j && j._s === 200 && j.feats) {

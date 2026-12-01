@@ -334,6 +334,10 @@
        id 不改（改了＝所有範本存過的值歸零）。*/
     { id: 'live.tick', name: '盤中即時（僅站主或管理員）', cat: 'global', def: true, kind: 'bool', adminOnly: true, ownerOnly: true,
       desc: '盤中每 5 秒更新報價。2026-10-08 起只有站主與管理員看得到、也只有他們會打報價；訪客、免費、Plus、Pro、預覽版一律沒有 —— 這個開關對會員範本沒有作用', veil: [], mark: [], block: ['.livetg-b'] },
+    /* ★ 2026-12-02（Andy：「以一般人視角 我是可以切換 plus pro 並且為貼近USER 上方的使用次數我可以更改」）站主身分預覽＋次數模擬（site/owner_preview.js）。
+       只有站主／管理員看得到入口（頁首黃條「切換身分預覽」或左下 👁）；方案範本管不到 —— ownerOnly、四個方案都寫 false。*/
+    { id: 'owner.preview', name: '身分預覽＋次數模擬（僅站主或管理員）', cat: 'global', def: true, kind: 'bool', adminOnly: true, ownerOnly: true,
+      desc: '站主把自己這台瀏覽器切成訪客／註冊會員／Plus／Pro 看網站，並可改「今日已用次數」模擬用完；不寫入真實會員資料、不影響計數統計。對會員範本沒有作用', veil: [], mark: [], block: [] },
     { id: 'events', name: '今日事件中心', cat: 'global', def: true, kind: 'bool', desc: '新聞／法說／總經事件抽屜',
       veil: [['#side'], ['#ovEvents']], mark: [], block: ['#evToggle', '#mmEvents'] },
     /* ★ 2026-10-16 今日事件對訪客開放、累計 5 次（Andy：「今日事件開放，修正，但限制次數 5 次 Total」）。

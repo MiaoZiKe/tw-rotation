@@ -92,12 +92,15 @@
     const head = (h.replace(/^#/, '').split(/[/?]/)[0] || 'overview').replace(/[^0-9A-Za-z_-]/g, '').slice(0, 14) || 'p';
     return head + '.' + TAB;
   }
+  /* ★ 2026-12-02 站主身分預覽（site/owner_preview.js）：預覽中另存一份（tw.opv.quota），不碰真的計數、不送伺服器 */
+  const OPV = () => { const o = window.TwOwnerPv; return o && o.tier ? o.tier() : ''; };
+  const QK = () => (OPV() ? 'tw.opv.quota' : K);
   function load() {
-    let d = null; try { d = JSON.parse((T() && T().ls.get(K)) || 'null'); } catch (e) { d = null; }
+    let d = null; try { d = JSON.parse((T() && T().ls.get(QK())) || 'null'); } catch (e) { d = null; }
     if (!d || d.day !== tpeDay() || typeof d.k !== 'object') d = { day: tpeDay(), k: {} };
     return d;
   }
-  const save = (d) => { if (T()) T().ls.set(K, JSON.stringify(d)); };
+  const save = (d) => { if (T()) T().ls.set(QK(), JSON.stringify(d)); };
   const P = () => window.TwPerm || null;
   const F = () => window.TwFeatures || null;
   function limitOf(id) { const p = P(); return p && p.lim ? p.lim(id) : Infinity; }
@@ -141,7 +144,7 @@
 
   /* 伺服器同步：登入者每看一個新的就送一次；回來的 keys 併進本機 */
   async function hit(id, key) {
-    if (!loggedIn() || !T()) return;
+    if (!loggedIn() || !T() || OPV()) return;
     const j = await T().call('/v1/quota/hit', key ? { k: id, key } : { k: id });
     /* 伺服器說「這個單位超過上限、沒記」（account-api quota-v2：quota.all 與逐功能上限同一套規則）→ 本機也拿掉，下一輪就會蓋卡 */
     if (j && j._s === 200 && j.over && key) {
@@ -158,7 +161,7 @@
   function sync() {
     const A = window.TwAccount, u = A && A.on() && A.user();
     const who = u ? u.email : '';
-    if (!who || who === syncedFor) return;
+    if (!who || who === syncedFor || OPV()) return;
     syncedFor = who;
     const d = load();
     limited().slice(0, 30).forEach((f) => {
@@ -963,6 +966,7 @@ html.ovnl #ovRotPop .rp-ms a:hover{outline:none!important}`);
     return /^(guest|free|plus|pro)$/.test(t) ? t : '';
   }
   function totWho() {
+    const ov = OPV(); if (ov) return 'opv:' + ov;
     const dt = demoTier(); if (dt) return 'demo:' + dt;
     const A = window.TwAccount, u = A && A.on && A.on() && A.user && A.user();
     return u && u.email ? 'u:' + String(u.email).toLowerCase() : 'guest';
@@ -973,7 +977,7 @@ html.ovnl #ovRotPop .rp-ms a:hover{outline:none!important}`);
     const c = window.TW_ACCOUNT_OVERRIDE || window.TW_ACCOUNT; return !!(c && typeof c.api === 'string' && c.api);
   }
   /* 要問伺服器的情境：會員系統開著、不是預覽版示範、而且 TwAccount 真的在 */
-  const remote = () => !demoTier() && !window.TW_PREVIEW && sysOn() && !!(window.TwAccount && window.TwAccount.call);
+  const remote = () => !OPV() && !demoTier() && !window.TW_PREVIEW && sysOn() && !!(window.TwAccount && window.TwAccount.call);
   const toLim = (v, f) => (!Number.isInteger(v) || v >= f.max ? Infinity : Math.max(0, v));
   /* 同「同時選取上限」pick()，只差一點：連不到會員伺服器（src＝default）、或權限／功能模組沒載入 → 照訪客算，不是「不限」*/
   function pickClosed(id) {
@@ -987,6 +991,8 @@ html.ovnl #ovRotPop .rp-ms a:hover{outline:none!important}`);
   }
   function totLimit(id) {
     const dt = demoTier(), Ft = F();
+    if (OPV()) { const f = Ft && Ft.byId(id), p = P(); if (!f || !p) return Infinity; return toLim(p.value ? p.value(id) : f.def, f); }   // 站主預覽：照該方案範本
+
     if (dt) {
       const f = Ft && Ft.byId(id); if (!f) return Infinity;
       const pr = window.TW_PLAN_PRESETS, t = pr && (pr.tiers || []).find((x) => x.key === dt);
