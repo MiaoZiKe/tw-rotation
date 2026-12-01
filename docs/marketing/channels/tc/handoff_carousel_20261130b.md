@@ -43,3 +43,6 @@
 - 第十版題材庫定版（118 篇）＋每週發布安排提案（週四 Andy 手寫，其餘 6 天依星期分欄目），已推 main；等 Andy 點頭安排後，才依序查證→擬稿→法遵→art-director→核准→排程。
 - 題材庫已依星期分欄（`carousel_weekday_pool_20261201.md`，產生腳本 `carousel_weekday.py`），等 Andy 勾選各天題目。
 - 12-01 Andy 改指示：先做 2-3「大廠員工學歷與學校分布」一篇，分 IC 設計／晶圓代工／設備商／封測（IC 下游）／系統廠，附出處、看 2016～2025 貿易戰前後變化；封面交專人，公司名要配 LOGO（lessons #116）。三位研究員資料寫在 docs/marketing/channels/tc/data/edu_*.md。預覽分支 preview/tc-carousel（星期分欄）已推，deploy_wait 被 Andy 中斷未確認。
+- 12-01 晚：Andy 擴大公司名單——IC 設計（群聯、慧榮、聯發科、瑞昱、聯詠）／晶圓代工（台積電要分製程整合、製程、設備、智慧製造、研發等職務，他說這些缺多給海歸學生；聯電、世界先進）／新增記憶體（美光、華邦電、旺宏、南亞科）／設備商（ASML、TEL、KLA、Lam、應用材料）／封測（日月光、京元電、力成）／系統廠（華碩、廣達、緯穎、台達電、鴻海、英業達、智邦、和碩）。
+- 環境已開放 mops.twse.com.tw、mopsov.twse.com.tw、doc.twse.com.tw（Andy 核准）。資料專員從年報抓學歷表 → `data/edu_by_company.csv/.md`、腳本 `scripts/mops_edu.py`（未 commit，由接手者驗收後推）。前三位研究員的摘要檔 `data/edu_ic_design_foundry.md`、`edu_osat_system.md`、`edu_vendor_school.md`：多數只靠搜尋摘要；日月光 2024/2025 有原文核對。外商設備商與美光在台學歷無公開資料。
+- 待辦：資料齊 → 寫輪播稿（ig-threads-copy 技能）→ 封面交 art-director（公司名配 LOGO，lessons #116）→ 法遵 → Andy 看。仍不排日期。
