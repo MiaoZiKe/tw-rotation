@@ -47,3 +47,4 @@
 - 環境已開放 mops.twse.com.tw、mopsov.twse.com.tw、doc.twse.com.tw（Andy 核准）。資料專員從年報抓學歷表 → `data/edu_by_company.csv/.md`、腳本 `scripts/mops_edu.py`（未 commit，由接手者驗收後推）。前三位研究員的摘要檔 `data/edu_ic_design_foundry.md`、`edu_osat_system.md`、`edu_vendor_school.md`：多數只靠搜尋摘要；日月光 2024/2025 有原文核對。外商設備商與美光在台學歷無公開資料。
 - 待辦：資料齊 → 寫輪播稿（ig-threads-copy 技能）→ 封面交 art-director（公司名配 LOGO，lessons #116）→ 法遵 → Andy 看。仍不排日期。
 - 12-01 晚：Andy 另要兩篇文案（只先給文案＋出處）：4-17 碩士 vs 學士薪差 10 年 → `drafts/4-17_master_vs_bachelor.md`；4-22 念碩士晚 2 年值不值（可用 Dcard／PTT 網友分享，標非官方）→ `drafts/4-22_master_2yrs_worth.md`。查不到的可用本站 `site/tc/json/*.json` 統計與 Dcard／PTT 補；LOGO 素材見 `site/tc/logos.js`。
+- Andy：週二題材 4-17、4-21、4-22 先做（優先於學歷分布貼文）。4-21 → `drafts/4-21_emba_parttime_salary.md`（由寫 4-22 的專員接著做）。第四棒用量近 25 萬，三篇文案回來後由接手者驗收、交 Andy。
