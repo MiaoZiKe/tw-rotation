@@ -15,6 +15,8 @@ for l in L[st+1:en]:
         else:
             m=re.match(r'- (\d+-\d+) (.*)（(.*?)）$',l)
             if m: groups[-1][1].append(('t',)+m.groups())
+            elif l.startswith('|') and '---' not in l: groups[-1][1].append(('r',[c.strip() for c in l.strip('|').split('|')]))
+            elif l.strip() and not l.startswith('|'): groups[-1][1].append(('p',l))
 def tag(t):
     if t=='新增': return 'new','新增・未查證'
     if '選定' in t: return 'keep','留・上版選定'
@@ -32,7 +34,7 @@ h=[f'''<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="vie
 .wrap{{max-width:1180px;margin:auto;padding:20px 16px 40px}}h1{{font-size:22px;margin:0 0 4px}}.meta{{color:var(--sub);font-size:13px}}
 .legend{{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}}.pill{{display:inline-block;font-size:12px;line-height:1;padding:4px 8px;border-radius:999px;color:#fff;white-space:nowrap}}
 .keep{{background:var(--keep)}}.merge{{background:var(--merge)}}.new{{background:var(--new)}}
-.ana{{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--keep);border-radius:12px;padding:12px 16px;margin:12px 0 18px}}.ana h2{{font-size:16px;margin:0 0 6px}}.ana li{{margin:3px 0}}
+.ana{{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--keep);border-radius:12px;padding:12px 16px;margin:12px 0 18px}}.ana h2{{font-size:16px;margin:0 0 6px}}.ana li{{margin:3px 0}}.sch{{border-left-color:var(--new);overflow-x:auto}}.sch table{{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 10px}}.sch th,.sch td{{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}}.sch th{{background:#f9fafb;white-space:nowrap}}.sch td:first-child{{white-space:nowrap;font-weight:bold}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}}
 .card{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}}
 .card h3{{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;gap:8px}}.card h3 small{{white-space:nowrap;color:var(--sub);font-weight:normal;font-size:13px}}
@@ -45,6 +47,19 @@ h=[f'''<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="vie
 if intro: h.append('<p class="meta">'+E(''.join(intro))+'</p>')
 if ana: h.append('<div class="ana"><h2>為什麼這樣選（分析）</h2><ul>'+''.join(f'<li>{E(a)}</li>' for a in ana)+'</ul></div>')
 h.append('<div class="grid">')
+sched=[g for g in groups if not any(x[0]=='t' for x in g[1])]
+groups=[g for g in groups if g not in sched]
+for g,items in sched:
+    h.append(f'<div class="ana sch"><h2>{E(g)}</h2>');tb=False
+    for x in items:
+        if x[0]=='r':
+            if not tb: h.append('<table>'); tb=True; h.append('<tr>'+''.join(f'<th>{E(c)}</th>' for c in x[1])+'</tr>'); continue
+            h.append('<tr>'+''.join(f'<td>{E(c)}</td>' for c in x[1])+'</tr>')
+        else:
+            if tb: h.append('</table>'); tb=False
+            if x[0]=='p': h.append(f'<p>{E(x[1])}</p>')
+    if tb: h.append('</table>')
+    h.append('</div>')
 for g,items in groups:
     k=sum(1 for x in items if x[0]=='t')
     h.append(f'<div class="card"><h3>{E(g)}<small>{k} 篇</small></h3>')
