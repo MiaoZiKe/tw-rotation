@@ -1,0 +1,26 @@
+{
+ "W3-1_5-6_raise_5yr": {
+  "elements": 13,
+  "issues": []
+ },
+ "W3-2_3-10_median_double": {
+  "elements": 11,
+  "issues": []
+ },
+ "W3-3_3-22_median_vs_starting": {
+  "elements": 13,
+  "issues": []
+ },
+ "W12-1_6-14_jobhop_raise": {
+  "elements": 10,
+  "issues": []
+ },
+ "W12-2_6-18_hops_10yr": {
+  "elements": 8,
+  "issues": []
+ },
+ "W12-3_7-13_hop_vs_stay": {
+  "elements": 13,
+  "issues": []
+ }
+}
