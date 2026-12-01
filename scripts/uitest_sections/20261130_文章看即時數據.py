@@ -20,7 +20,7 @@ def t_art_live_1130(b, base, code):
     for W in (1440, 390):
         mob = W <= 640
         c = b.new_context(viewport={"width": W, "height": 844 if mob else 900}, **({"has_touch": True, "is_mobile": True} if mob else {}))
-        c.add_init_script("window.TW_SITE_MODE_OFF=0;try{localStorage.removeItem('tw.acct.tok');localStorage.setItem('tw.tour','done');localStorage.setItem('tw.live.on','0')}catch(e){}")
+        c.add_init_script("window.TW_SITE_MODE_OFF=0;window.TW_SITE_MODE_TEST={articlesOnly:true};try{localStorage.removeItem('tw.acct.tok');localStorage.setItem('tw.tour','done');localStorage.setItem('tw.live.on','0')}catch(e){}")
         c.route("**/fonts.googleapis.com/**", lambda r: r.abort())
         pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(f"{W}:{e}"))
         art = "#article/" + aid

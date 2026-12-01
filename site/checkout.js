@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   const ECPAY_OPEN = true;    // 2026-10-19 綠界「非信用卡收款」審核通過（Andy：「綠界審核通過了 幫我開通」）→ 綠界分頁打開（ATM／超商）
-  const ECPAY_CREDIT = false; // 綠界「信用卡收款」還沒收到通過通知 → 先藏「信用卡定期定額」、單次付款只寫 ATM／超商；信用卡通過改 true
+  const ECPAY_CREDIT = true;  // 2026-10-19 15:23 綠界「信用卡收款」審核通過（通知信寄到商用信箱）→ 12-02 開放訂閱時一起打開信用卡（單次＋定期定額）；要再藏回改 false
   const T = () => window.TwSub;
   const A = () => window.TwAccount || null;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -211,7 +211,14 @@ html.pay-renew #acctBtn.ame::after{content:'';position:absolute;top:2px;right:2p
     function sync() {
       const q = Q[st.per];
       box.querySelectorAll('#coPer button').forEach((b) => b.classList.toggle('on', b.dataset.per === st.per));
-      $('#coAmt').innerHTML = `NT$ ${nt(q.amount)}<small style="font-size:13px;font-weight:400;color:var(--ink-2)">／${st.per === 'year' ? '年' : '月'}</small>`;
+      /* 12-02 優惠價：金額與判斷都由伺服器（quote.promo）給；有優惠時不開自動續扣（單次付款），原價劃線＋說明 */
+      const pm = q.promo, lbl = pm ? (pm.kind === 'early' ? '預約早鳥終身優惠' : '新會員體驗到期後 2 週內優惠') + `（原價 NT$ ${nt(q.list)}，${(100 - pm.pct) / 10} 折）` : '';
+      if (q.recurOk === false && st.kind === 'recur') st.kind = 'once';
+      const ro = box.querySelector('input[name=coKind][value=recur]'); if (ro && ro.closest('label')) ro.closest('label').hidden = !ecCredit || q.recurOk === false;
+      let pe = box.querySelector('#coPromo');
+      if (pm && !pe) { pe = document.createElement('div'); pe.id = 'coPromo'; pe.style.cssText = 'margin:6px 0;padding:6px 10px;border-radius:8px;font-size:13px;color:var(--amber,#f5a524);border:1px solid currentColor'; $('#coAmt').parentNode.insertAdjacentElement('afterend', pe); }
+      if (pe) { pe.hidden = !pm; pe.textContent = pm ? '🎁 ' + lbl + '；優惠價為單次付款，下一期續訂依當時價格。' : ''; }
+      $('#coAmt').innerHTML = `${pm ? `<s style="font-size:13px;color:var(--ink-2)">NT$ ${nt(q.list)}</s> ` : ''}NT$ ${nt(q.amount)}<small style="font-size:13px;font-weight:400;color:var(--ink-2)">／${st.per === 'year' ? '年' : '月'}</small>`;
       $('#coRecurT').textContent = st.per === 'year' ? '信用卡每年自動扣款（定期定額）' : '信用卡每月自動扣款（定期定額）';
       $('#coRecurS').textContent = `每${st.per === 'year' ? '年' : '月'}自動扣 NT$ ${nt(q.amount)}，可隨時在「我的訂單」取消自動續訂（已付的期間照常用到期滿）`;
       $('#coRenewT').textContent = `我同意每${st.per === 'year' ? '年' : '月'}自動續扣 NT$ ${nt(q.amount)}，直到我自行取消。`;
