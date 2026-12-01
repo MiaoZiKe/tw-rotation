@@ -164,6 +164,14 @@
 /* 12-01 科技透明圈「影片｜文章」切換（兩格等寬的分段鈕，選中用頻道金色；手機同樣一排兩格） */
 .artkind{display:inline-flex;width:max-content;max-width:100%;align-self:flex-start;gap:0;margin:var(--sp-2) 0 0;border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
 .artkind[hidden]{display:none}
+/* 12-02 文章先拿掉：同一個位置改放科技透明圈 LOGO＋IG 連結 */
+.artkind.tcig{border:0;border-radius:0;overflow:visible;width:auto;max-width:100%}
+.artkind .tcigl{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 6px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);color:var(--ink-1,var(--ink));text-decoration:none;max-width:100%}
+.artkind .tcigl:hover{border-color:#e3b341}
+.artkind .tcigl .artlg{border-radius:50%;overflow:hidden}
+.artkind .tcigt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.artkind .tcigt b{font-size:var(--fs-md,14px)}
+.artkind .tcigt small{font-size:var(--fs-sm,12px);color:var(--ink-2)}
 .artkind button{font:inherit;font-size:var(--fs-md,14px);height:34px;min-width:96px;padding:0 16px;border:0;background:var(--panel);color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .artkind button+button{border-left:1px solid var(--line-2)}
 .artkind button em{font-style:normal;font-size:var(--fs-sm);opacity:.75}
@@ -1301,9 +1309,18 @@
   const tcgOf = (a) => { const v = a && a.tcg; return TCG.some((x) => x[0] === v && v !== 'all') ? v : 'c0'; };
   const isText = (a) => !!(a && a.kind === 'article');
   const techKind = () => S.cat === 'tech';   // 只有科技透明圈分頁分影片／文章
+  /* 12-02 Andy：「文章部分先拿掉」→ 常數開關：false＝只留影片清單，原本「影片｜文章」那排換成 LOGO＋IG 入口；
+     改 true 就整組切換與七大類別鈕原樣回來（資料、文章 JSON、功能鍵都沒刪）。#articles/tech/text 關著時導回 #articles/tech。 */
+  const TC_TEXT_ON = false;
+  const TC_IG = 'https://www.instagram.com/tech_01010909/';
   function paintKind(root) {
     const box = $('#artKind', root); if (!box) return;
     box.hidden = !techKind(); if (box.hidden) return;
+    if (!TC_TEXT_ON) {   // 12-02 切換鈕位置改放 LOGO＋IG（新分頁開，rel 擋 opener）
+      box.classList.add('tcig'); box.removeAttribute('role'); box.removeAttribute('aria-label');
+      box.innerHTML = `<a class="tcigl" href="${TC_IG}" target="_blank" rel="noopener noreferrer" aria-label="開啟科技透明圈 Instagram @tech_01010909（新分頁）">${icon('tech', 32)}<span class="tcigt"><b>科技透明圈 IG</b><small>@tech_01010909</small></span></a>`;
+      box.onclick = null; return;
+    }
     const n = (k) => filtered('tech', false, false, k).length;
     box.innerHTML = [['video', '影片'], ['text', '文章']].map(([k, t]) => `<button type="button" role="tab" data-kind="${k}" class="${S.kind === k ? 'on' : ''}" aria-selected="${S.kind === k}">${esc(t)}<em>${S.tech ? n(k) : ''}</em></button>`).join('');
     box.onclick = (ev) => { const b = ev.target.closest('button[data-kind]'); if (!b || b.dataset.kind === S.kind) return; const h = b.dataset.kind === 'text' ? '#articles/tech/text' : '#articles/tech'; if (location.hash !== h) location.hash = h; };
@@ -2737,7 +2754,8 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
   /* ------------------------------------------------------------------ 進入點（app.js route() 呼叫） */
   function show(head, rest) {
     if (head === 'article') return showPost(rest && rest[0]);
-    S.kind = rest && rest[0] === 'tech' && rest[1] === 'text' ? 'text' : 'video';   // 12-01 科技透明圈「影片｜文章」：#articles/tech/text＝文章
+    S.kind = TC_TEXT_ON && rest && rest[0] === 'tech' && rest[1] === 'text' ? 'text' : 'video';
+    if (!TC_TEXT_ON && rest && rest[0] === 'tech' && rest[1] === 'text') { try { history.replaceState(null, '', '#articles/tech'); } catch (e) { /* 略 */ } }   // 12-02 文章入口先關：舊連結導回影片   // 12-01 科技透明圈「影片｜文章」：#articles/tech/text＝文章
     return showList(rest && rest[0]);
   }
 
