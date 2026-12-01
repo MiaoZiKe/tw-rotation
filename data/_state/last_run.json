@@ -2,8 +2,8 @@
   "steps": {
     "tape.collect": {
       "ok": true,
-      "rows": 507756,
-      "seconds": 110.2
+      "rows": 507774,
+      "seconds": 126.9
     },
     "tape_5m": {
       "stored": 0
@@ -178,16 +178,16 @@
       "seconds": 0.2
     },
     "inst_daily": {
-      "stored": 237
+      "stored": 3
     },
     "institutional_codes": {
-      "requested": 258,
-      "returned": 237
+      "requested": 21,
+      "returned": 3
     },
     "finmind.institutional": {
       "ok": true,
-      "rows": 237,
-      "seconds": 52.7
+      "rows": 3,
+      "seconds": 4.3
     },
     "inst_flags": {
       "rebuild": true,
@@ -209,7 +209,7 @@
       "inst_daily": {
         "label": "個股三大法人",
         "latest": "2026-12-01",
-        "rows": 2220,
+        "rows": 2223,
         "median": 2228.5,
         "status": "ok",
         "reason": null
@@ -257,10 +257,10 @@
   "warn": [
     "margin_total"
   ],
-  "started_at": "2026-12-01T11:56:33.837268+00:00",
-  "finished_at": "2026-12-01T11:57:43.304762+00:00",
-  "duration_seconds": 69.5,
+  "started_at": "2026-12-01T12:54:01.450332+00:00",
+  "finished_at": "2026-12-01T12:54:17.801586+00:00",
+  "duration_seconds": 16.4,
   "trade_date": "2026-12-01",
   "complete": true,
-  "finmind_budget_left": 245
+  "finmind_budget_left": 482
 }
