@@ -174,6 +174,8 @@
       S.jump = null;
       if (tr) { tr.classList.add('hit'); tr.scrollIntoView({ block: 'center' }); }
     }
+    /* 2026-12-01 新單通知（site/neworders.js）：分頁「新 N」與列上「新」標記由它補上 */
+    try { window.dispatchEvent(new CustomEvent('tw:adminpay-paint', { detail: { tab: S.tab } })); } catch (e) { /* 略 */ }
   }
   const st = (v, m, bad) => { const e = v.querySelector('#paySt'); if (e) { e.textContent = m; e.className = 'st ' + (bad ? 'bad' : 'ok'); } };
 
@@ -235,7 +237,7 @@
     const bankCols = kind === 'ecpay' ? '' : `<td class="n"${xc}>${xa ? nt(xa) + (xa < o.amount ? ' ⚠' : '') : ''}</td>`;
     const bankCols2 = kind === 'ecpay' ? '' : `<td style="text-align:center;font-variant-numeric:tabular-nums">${esc(o.last5 || '')}</td><td>${esc(o.xferDate || '')}</td>`;
     const nameCol = kind === 'ecpay' ? '' : `<td class="l pname" title="${esc(o.payerName || '')}">${esc(o.payerName || '')}</td>`;
-    return `<tr class="prow${extra && extra.old ? ' old' : ''}" data-oid="${esc(o.id)}"><td>${esc(ymdhm(o.created))}</td><td class="l" title="${esc(o.email)}">${mailA(o.email, o)}${extra && extra.hist ? extra.hist : ''}</td>${nameCol}<td>${esc(o.planName)}</td><td>${o.period === 'year' ? '年繳' : '月繳'}</td>
+    return `<tr class="prow${extra && extra.old ? ' old' : ''}" data-oid="${esc(o.id)}" data-created="${+o.created || 0}"><td>${esc(ymdhm(o.created))}</td><td class="l" title="${esc(o.email)}">${mailA(o.email, o)}${extra && extra.hist ? extra.hist : ''}</td>${nameCol}<td>${esc(o.planName)}</td><td>${o.period === 'year' ? '年繳' : '月繳'}</td>
       <td class="n">${nt(o.amount)}</td>${bankCols}<td>${esc(methodName(o))}</td><td><span class="stp ${ST_CLS[o.status] || 'mute'}">${esc(stName(o))}</span></td>
       ${bankCols2}<td class="l" style="max-width:90px" title="${esc(o.adminNote)}">${esc(o.adminNote)}</td><td class="act">${acts.join('')}</td></tr>`
       + (S.open[o.id] ? `<tr class="det"><td colspan="${kind === 'ecpay' ? 9 : 13}">${detail(o)}</td></tr>` : '');

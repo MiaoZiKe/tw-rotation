@@ -258,6 +258,7 @@
     if (!n || n.kind !== 'pay') return '';
     const t = String(n.title || ''), b = String(n.body || '');
     if (/^新申請：/.test(t)) return '#admin/pay/reqs';
+    if (/^新(?:訂閱申請|預約)：/.test(t)) return '#admin/feedback';   // 2026-12-01 新單通知（後端 neworders.js）
     if (!/^新訂單：/.test(t)) return '';
     const m = /訂單編號：\s*([A-Za-z0-9_-]+)/.exec(b), oid = m ? '/' + encodeURIComponent(m[1]) : '';
     return /綠界/.test(b) && !/銀行轉帳/.test(b) ? '#admin/pay/orders' + oid : '#admin/pay/bankord' + oid;
@@ -269,12 +270,12 @@
     const m = /\]\((#[a-z][\w\/-]*)\)|(?:^|[^\w&\/#"=])(#[a-z][\w\/-]*)/i.exec(String(n && n.body || ''));
     return m ? (m[1] || m[2]) : '';
   }
-  const goHTML = (n) => { const l = payLink(n); return l ? `<a class="ntgo" href="${esc(l)}" data-go="${esc(n.id)}">${/reqs$/.test(l) ? '前往取消／退款申請' : '前往付款與訂單處理'} →</a>` : ''; };
+  const goHTML = (n) => { const l = payLink(n); return l ? `<a class="ntgo" href="${esc(l)}" data-go="${esc(n.id)}">${/reqs$/.test(l) ? '前往取消／退款申請' : /feedback$/.test(l) ? '前往訂閱申請' : '前往付款與訂單處理'} →</a>` : ''; };
   function itemHTML(n) {
     const u = !isRead(n);
     return `<button type="button" class="ntitem${u ? ' unread' : ''}${S.expand === n.id ? ' ex' : ''}" data-id="${esc(n.id)}" aria-expanded="${S.expand === n.id}"${noticeRoute(n) ? ` data-route="${esc(noticeRoute(n))}"` : ''}>
       <span class="r1">${u ? '<i class="u" aria-label="未讀"></i>' : ''}<span class="ntkind k-${esc(n.kind)}">${esc(KINDS[n.kind] || n.kind)}</span>${n.pinned ? '<span class="ntpin">置頂</span>' : ''}<span>${dstr(n.start)}</span></span>
-      <span class="ttl">${esc(n.title)}</span><span class="bd">${rich(n.body)}</span>${payLink(n) ? `<span class="ntgo">${/reqs$/.test(payLink(n)) ? '前往取消／退款申請' : '前往付款與訂單處理'} →</span>` : ''}</button>`;
+      <span class="ttl">${esc(n.title)}</span><span class="bd">${rich(n.body)}</span>${payLink(n) ? `<span class="ntgo">${/reqs$/.test(payLink(n)) ? '前往取消／退款申請' : /feedback$/.test(payLink(n)) ? '前往訂閱申請' : '前往付款與訂單處理'} →</span>` : ''}</button>`;
   }
   function paintDrop() {
     const d = document.getElementById('ntDrop'); if (!d || d.hidden) return;

@@ -43,6 +43,84 @@ export function installNewOrders(Hub) {
     out.actionable = out.subscribe + out.cancel + out.refund + out.orders;
     return out;
   };
+  /* ============================================================ 新單即時通知＋未讀（2026-12-01）
+     Andy：「有訪客點擊後有處裡除了需要 mail 通知我 這邊也要顯示，並且 我開啟網頁會跳訊息給我通知」
+     · 訂閱申請／預約開放通知／預約早鳥送出、綠界訂單建立 → 當下 payNotifyOwner（寄信給站主＋每位管理者鈴鐺，ref 冪等）
+     · POST /v1/admin/neworders/unread → 這位管理者「上次看過」之後的新單數（分 subreq 訂閱申請含預約／ecpay 綠界／bank 銀行轉帳）
+     · POST /v1/admin/neworders/seen { cat } → 這位管理者看過該分類（水位＝現在）
+     水位存 kv「nseen|<email>|<cat>」，每位管理者各自算；從沒看過＝近 7 天。 */
+  const CATS = ['subreq', 'ecpay', 'bank'];
+  const seenKey = (em, c) => 'nseen|' + String(em || '').toLowerCase() + '|' + c;
+  Hub.prototype.ndSeen = function (em, now) {
+    const o = {};
+    for (const c of CATS) { const v = Number(this.kv(seenKey(em, c))) || 0; o[c] = Math.max(v, now - 7 * DAY); }
+    return o;
+  };
+  Hub.prototype.ndUnread = function (em, now) {
+    this.billInit();
+    const seen = this.ndSeen(em, now);
+    const out = { now, seen, subreq: 0, reserve: 0, ecpay: 0, bank: 0 };
+    for (const r of this.q("SELECT note, type FROM sub_requests WHERE created > ? AND COALESCE(type, 'subscribe') = 'subscribe'", seen.subreq)) {
+      out.subreq++; if (classifyRequest(r) === 'reserve') out.reserve++;
+    }
+    try {
+      this.payInit();
+      out.ecpay = this.q("SELECT COUNT(*) AS c FROM orders WHERE method = 'ecpay' AND parent IS NULL AND created > ?", seen.ecpay)[0].c;
+      out.bank = this.q("SELECT COUNT(*) AS c FROM orders WHERE method = 'bank' AND parent IS NULL AND created > ?", seen.bank)[0].c;
+    } catch (e) { /* 金流表還沒建 */ }
+    out.total = out.subreq + out.ecpay + out.bank;
+    return out;
+  };
+  const RQ_NAME = { reserve: '預約', subscribe: '訂閱申請' };
+  const perN = (p) => (p === 'year' ? '年繳' : '月繳');
+  const origSubReq = Hub.prototype.subRoutes['/v1/subscribe/request'];
+  const origEcCreate = Hub.prototype.subRoutes['/v1/pay/ecpay/create'];
+  Object.assign(Hub.prototype.subRoutes, {
+    '/v1/subscribe/request': async function (req, b) {
+      const res = await origSubReq.call(this, req, b);
+      if (res.status !== 200) return res;
+      try {
+        const id = (await res.clone().json()).id || '';
+        const r = this.q('SELECT s.*, u.name FROM sub_requests s LEFT JOIN users u ON u.uid = s.uid WHERE s.id = ?', id)[0];
+        if (r) {
+          const k = classifyRequest(r), nm = r.name || r.email, pl = (this.plan(r.plan) || {}).name || r.plan;
+          const kind = k === 'reserve' ? (/早鳥/.test(r.note || '') ? '預約早鳥' : '預約開放通知') : '訂閱申請';
+          this.payNotifyOwner(`${nm} ${kind} ${pl}（${perN(r.period)}） ${tpe(r.created).slice(0, 10)}`,
+            `有訪客送出了${kind}${k === 'reserve' ? '（預約，不扣款）' : ''}，請到管理區「意見反饋與訂閱申請」查看：#admin/feedback\n\n會員：${nm}\n會員 email：${r.email}\n聯絡 email：${r.contact}\n方案：${pl}（${perN(r.period)}）\n留言：${r.note || '（沒有留言）'}\n送出時間：${tpe(r.created)}（台北）`,
+            'own-sub-' + id, '新' + RQ_NAME[k] + '：');
+          try { await this.payMailFlush(); } catch (e) { /* 略 */ }
+        }
+      } catch (e) { /* 通知失敗不影響申請本身 */ }
+      return res;
+    },
+    '/v1/pay/ecpay/create': async function (req, b) {
+      const res = await origEcCreate.call(this, req, b);
+      if (res.status !== 200) return res;
+      try {
+        const id = (await res.clone().json()).id || '';
+        const o = this.q('SELECT o.*, u.name FROM orders o LEFT JOIN users u ON u.uid = o.uid WHERE o.id = ?', id)[0];
+        if (o) {   // 綠界測試模式的單也通知（標明測試），站主才看得到有人按結帳
+          const nm = o.name || o.email;
+          this.payNotifyOwner(`${nm} ${o.plan_name}（${perN(o.period)}） ${tpe(o.created).slice(0, 10)}${o.test ? '（綠界測試模式）' : ''}`,
+            `有會員按下結帳、建立了一筆綠界訂單（還沒付款；付款成功或失敗會再通知），可到管理區「付款與訂單 → 綠界訂單」查看。\n\n訂單編號：${o.id}\n方案：${o.plan_name}（${perN(o.period)}${o.recur ? '・自動續扣' : ''}）\n金額：NT$ ${o.amount}\n會員：${nm}\n會員 email：${o.email}\n建立時間：${tpe(o.created)}（台北）`,
+            'own-ecnew-' + id, '新訂單：');
+        }
+      } catch (e) { /* 通知失敗不影響結帳 */ }
+      return res;
+    },
+    '/v1/admin/neworders/unread': async function (req, b) {
+      const v = await this.admin(req, b); if (!v) return this.json(req, { error: 'forbidden' }, 403);
+      return this.json(req, this.ndUnread(v.user.email, this.now()));
+    },
+    '/v1/admin/neworders/seen': async function (req, b) {
+      const v = await this.admin(req, b); if (!v) return this.json(req, { error: 'forbidden' }, 403);
+      const cats = (Array.isArray(b.cats) ? b.cats : [b.cat]).filter((c) => CATS.includes(c));
+      if (!cats.length) return this.json(req, { error: 'bad_cat' }, 400);
+      const now = this.now();
+      for (const c of cats) this.setKv(seenKey(v.user.email, c), now);
+      return this.json(req, this.ndUnread(v.user.email, now));
+    },
+  });
   const origFetch = Hub.prototype.fetch;
   Hub.prototype.fetch = async function (req) {
     if (req.method !== 'POST' || new URL(req.url).pathname !== '/v1/orders/daily/bot') return origFetch.call(this, req);

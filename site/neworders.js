@@ -1,0 +1,126 @@
+/* ============================================================================
+   新單通知（2026-12-01，站主專用）—— 開站跳「有 N 筆新單未讀」＋付款與訂單／訂閱申請的未讀標記
+   ----------------------------------------------------------------------------
+   Andy：「有訪客點擊後有處裡除了需要 mail 通知我 這邊也要顯示，並且 我開啟網頁會跳訊息給我通知」
+     · 寄信＋鈴鐺：後端 workers/account-api/neworders.js 在訂閱申請／預約／綠界建單當下呼叫 payNotifyOwner（這支不管）。
+     · 這支：管理者登入開站 → /v1/admin/neworders/unread → 有新單就在右上彈一張卡「有 N 筆新單未讀」，
+       每一類一列，點了跳到對應分頁（訂閱申請／預約 → #admin/feedback；綠界 → #admin/pay/orders；銀行轉帳 → #admin/pay/bankord）。
+     · 付款與訂單分頁標「新 N」、列上標「新」；側欄「付款與訂單」「意見反饋」掛紅點。
+     · 看過＝打開那個分頁：送 /v1/admin/neworders/seen，未讀數歸零；這次瀏覽「新」標記照舊留著（用打開前的水位畫）。
+   功能鍵 adm.neworders（features.js，adminOnly，比照 chan.page）。管理者功能不發 features.json 公告。
+   ============================================================================ */
+(function () {
+  'use strict';
+  const T = () => window.TwSub;
+  if (!T()) return;
+  const { esc, css, call } = T();
+  const A = () => window.TwAccount;
+  const isAdmin = () => { const a = A(); const u = a && a.on() ? a.user() : null; return !!(u && u.admin); };
+  const CATS = {
+    subreq: { name: '訂閱申請／預約', go: '#admin/feedback' },
+    ecpay: { name: '綠界訂單', go: '#admin/pay/orders' },
+    bank: { name: '銀行轉帳訂單', go: '#admin/pay/bankord' },
+  };
+  const TAB_CAT = { orders: 'ecpay', bankord: 'bank' };
+  const S = { u: null, view: {}, popped: false, busy: false };
+  css('nwCss', `
+.nwpop{position:fixed;z-index:1400;top:64px;right:16px;width:min(340px,calc(100vw - 32px));background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-left:4px solid #e5484d;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);padding:12px 14px}
+.nwpop .h{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.nwpop .h b{font-size:15px}
+.nwpop .h .x{margin-left:auto;background:none;border:0;color:var(--ink);font-size:18px;cursor:pointer;line-height:1;padding:4px}
+.nwpop .r{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;margin:4px 0;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;font:inherit;text-align:left}
+.nwpop .r:hover{background:color-mix(in srgb,#e5484d 10%,transparent)}
+.nwpop .r em{font-style:normal;margin-left:auto;font-weight:700;color:#e5484d}
+.nwpop .r small{opacity:.75}
+.nwpop .ft{margin-top:6px;font-size:12px;opacity:.75}
+.nwbadge{display:inline-block;margin-left:4px;padding:0 6px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;line-height:17px;vertical-align:middle}
+tr.nwrow td:first-child{box-shadow:inset 3px 0 0 #e5484d}
+.nwnew{display:inline-block;margin-right:4px;padding:0 5px;border-radius:4px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;line-height:16px}
+.nwdot{display:inline-block;min-width:16px;height:16px;margin-left:6px;padding:0 4px;border-radius:8px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;line-height:16px;text-align:center}
+@media (max-width:640px){.nwpop{top:auto;bottom:84px;right:12px;width:calc(100vw - 24px)}}
+`);
+  function rows(u) {
+    return Object.keys(CATS).filter((k) => u[k] > 0).map((k) => [k, u[k], k === 'subreq' && u.reserve ? `其中預約 ${u.reserve} 筆（不扣款）` : '']);
+  }
+  function popup() {
+    const u = S.u; if (!u || !u.total || S.popped) return;
+    S.popped = true;
+    let d = document.getElementById('nwPop'); if (d) d.remove();
+    d = document.createElement('div'); d.id = 'nwPop'; d.className = 'nwpop'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-label', '新單通知');
+    d.innerHTML = `<div class="h"><b>🔔 有 ${u.total} 筆新單未讀</b><button type="button" class="x" id="nwPopX" aria-label="稍後再看">×</button></div>
+      ${rows(u).map(([k, n, sub]) => `<button type="button" class="r" data-nwgo="${k}"><span>${esc(CATS[k].name)}${sub ? `<br><small>${esc(sub)}</small>` : ''}</span><em>${n} 筆 →</em></button>`).join('')}
+      <div class="ft">點一列跳到那個分頁；看過就不再提醒。信件與鈴鐺也各有一則。</div>`;
+    document.body.appendChild(d);
+    d.querySelector('#nwPopX').onclick = () => d.remove();
+    d.querySelectorAll('[data-nwgo]').forEach((b) => { b.onclick = () => { d.remove(); location.hash = CATS[b.dataset.nwgo].go; }; });
+  }
+  function dot(id, n) {
+    const t = document.getElementById(id); if (!t) return;
+    let s = t.querySelector('.nwdot');
+    if (!n) { if (s) s.remove(); return; }
+    if (!s) { s = document.createElement('span'); s.className = 'nwdot'; t.appendChild(s); }
+    s.textContent = n > 99 ? '99+' : String(n); s.title = n + ' 筆新單未讀';
+  }
+  function paintSide() {
+    const u = S.u || {};
+    dot('admTabPay', (u.ecpay || 0) + (u.bank || 0));
+    const t = document.getElementById('admTabFeedback');
+    if (t) { let s = t.querySelector('.nwdot.sr'); if (!u.subreq) { if (s) s.remove(); } else { if (!s) { s = document.createElement('span'); s.className = 'nwdot sr'; t.appendChild(s); } s.textContent = '新單 ' + u.subreq; s.title = u.subreq + ' 筆新訂閱申請／預約未讀'; } }
+  }
+  async function refresh() {
+    if (!isAdmin() || S.busy) return;
+    S.busy = true;
+    try {
+      const j = await call('/v1/admin/neworders/unread', {});
+      if (j && j._s === 200) { S.u = j; paintSide(); popup(); decoPay(); decoSub(); }
+    } finally { S.busy = false; }
+  }
+  async function seen(cat) {
+    if (!S.u || !(S.u[cat] > 0)) return;
+    if (S.view[cat] == null) S.view[cat] = S.u.seen[cat];   // 這次瀏覽用打開前的水位畫「新」
+    const j = await call('/v1/admin/neworders/seen', { cat });
+    if (j && j._s === 200) { S.u = j; paintSide(); decoPay(); }
+  }
+  const wm = (cat) => (S.view[cat] != null ? S.view[cat] : S.u && S.u.seen ? S.u.seen[cat] : Infinity);
+  function markRows(root, sel, cat) {
+    const w = wm(cat);
+    root.querySelectorAll(sel).forEach((tr) => {
+      const isNew = +tr.dataset.created > w;
+      tr.classList.toggle('nwrow', isNew);
+      const td = tr.querySelector('td'); if (!td) return;
+      const m = td.querySelector('.nwnew');
+      if (isNew && !m) td.insertAdjacentHTML('afterbegin', '<span class="nwnew" title="上次看過之後新進">新</span>');
+      if (!isNew && m) m.remove();
+    });
+  }
+  function decoPay() {
+    const box = document.getElementById('payAdm'); if (!box || !S.u) return;
+    for (const [tab, cat] of Object.entries(TAB_CAT)) {
+      const b = box.querySelector(`[data-ptab="${tab}"]`); if (!b) continue;
+      let s = b.querySelector('.nwbadge'); const n = S.u[cat] || 0;
+      if (!n) { if (s) s.remove(); } else { if (!s) { s = document.createElement('span'); s.className = 'nwbadge'; b.appendChild(s); } s.textContent = '新 ' + n; }
+    }
+    const on = box.querySelector('[data-ptab].on'), cat = on && TAB_CAT[on.dataset.ptab];
+    if (!cat) return;
+    const pv = document.getElementById('payView');
+    if (pv) {
+      markRows(pv, 'tr.prow[data-oid][data-created]', cat);
+      if (!pv._nwObs) { pv._nwObs = new MutationObserver(() => { const c = TAB_CAT[(box.querySelector('[data-ptab].on') || {}).dataset?.ptab]; if (c) { pv._nwObs.disconnect(); markRows(pv, 'tr.prow[data-oid][data-created]', c); pv._nwObs.observe(pv, { childList: true, subtree: true }); } }); pv._nwObs.observe(pv, { childList: true, subtree: true }); }
+    }
+    seen(cat);
+  }
+  function decoSub() {
+    const tb = document.getElementById('rqTable'); if (!tb || !S.u) return;
+    markRows(tb, 'tr[data-type="subscribe"][data-created]', 'subreq');
+    seen('subreq');
+  }
+  window.addEventListener('tw:adminpay-paint', decoPay);
+  window.addEventListener('hashchange', () => setTimeout(paintSide, 50));   // 側欄重畫後補回紅點
+  window.addEventListener('tw:subadm-paint', () => setTimeout(decoSub, 0));
+  window.addEventListener('tw:account', () => { if (isAdmin()) refresh(); else { S.u = null; const d = document.getElementById('nwPop'); if (d) d.remove(); } });
+  /* 開著頁面也會進新單：每 5 分鐘再查一次（新增了才再彈） */
+  setInterval(() => { if (!isAdmin() || document.hidden) return; const before = S.u ? S.u.total : 0; refresh().then(() => { if (S.u && S.u.total > before) { S.popped = false; popup(); } }); }, 5 * 60 * 1000);
+  const boot = () => { if (isAdmin()) refresh(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  window.TwNewOrders = { refresh, state: () => S };
+})();
