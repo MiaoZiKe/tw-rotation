@@ -90,6 +90,15 @@ test('R6 登入：中文名字不會變亂碼（id_token 是 UTF-8）', async ()
   assert.equal(j.user.name, '王小明');
 });
 
+test('12-02 資安：登入代碼綁開始登入的網段；別的網段來換一律 404，同網段照常', async () => {
+  const { hub } = makeHub(env());
+  const ipReq = (path, ip, body) => hub.fetch(new Request(API + path, body ? { method: 'POST', headers: { Origin: ORIGIN, 'content-type': 'text/plain', 'CF-Connecting-IP': ip }, body: JSON.stringify(body) } : { headers: { 'CF-Connecting-IP': ip } }));
+  const n = rand();
+  assert.equal((await ipReq(`/auth/start?n=${n}&mode=popup&ret=${encodeURIComponent(ORIGIN + '/')}`, '203.0.113.7')).status, 302);
+  assert.equal((await ipReq('/auth/redeem', '198.51.100.9', { n })).status, 404, '攻擊者從別的網段輪詢要被拒');
+  assert.deepEqual(await (await ipReq('/auth/redeem', '203.0.113.200', { n })).json(), { pending: true }, '同一個 /24 照常');
+});
+
 test('R6 登入：redeem 只能換一次；沒完成前回 pending', async () => {
   const { hub } = makeHub(env());
   const n = rand();

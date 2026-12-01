@@ -7,6 +7,11 @@
 
 - 2026-11-16 頻道③ CaffAIne 第一支 Reels（AI 代理：看、做、檢查，ai-mp4 caffaine-agent-loop）：Andy 11-16 決定不發。佇列資料夾沒有推進 main、隱藏文章沒做、dm_config.json 沒動（留言私訊維持關閉）。⚠ 待清：影片已推到 `media/caffaine/20261116_agent_loop` 分支，但工作流 `clean` 只清佇列裡發過的資料夾、清不到它，這個 session 刪分支被代理擋（HTTP 403）；之後有權限的 session 執行 `git push origin --delete media/caffaine/20261116_agent_loop`（social-ops-lead）。
 
+## 2026-12-02 資安稽核維修（⑤子聊天室「資安稽核」；Andy：「目前網站的資安問題需要把關…伺服器上線是否有通知等」）
+- 已修（只改 Worker，不動版面、不碰金鑰）：登入權杖兌換綁網段；AI 辦公室站主身分改只認站主（加進來的管理者不算），身分快取 60 秒；付款金額不符／開通失敗／驗章失敗會主動通知站主（鈴鐺＋寄信佇列，寄出仍需 Resend 設定）；報價 Worker 拿掉公開的手動排程參數。
+- 驗收：account-api 全部 node 測試、ai-office-bridge 全部測試（新增 2 條回歸）、quote-proxy tape_check 通過；pytest 2328 過，`test_ligu_comments`、`test_ligu_video_queue` 失敗為既有問題（乾淨 main 也失敗，與本次無關）。前端未動，未跑 _preview／_uitest。
+- 完整稽核報告（含未修項目與 Andy 操作步驟）**不放 public repo**（含未修漏洞細節），交主控私下保存；未修高風險：會員訂單無自動備份、部署失敗／會員 Worker 掛掉無通知、站主帳號名外露於 workers.dev 子網域。
+
 ## 2026-12-02 新單通知（⑤子聊天室；Andy：「有訪客點擊後有處裡除了需要 mail 通知我 這邊也要顯示，並且 我開啟網頁會跳訊息給我通知」）
 - 已推 main：寄信＋鈴鐺＋站主開站彈窗＋付款與訂單／訂閱申請未讀標記。細節與驗收段見 docs/site_plan/20261130_⑤網站交接.md 文末。這批只驗了：新單通知1201、結帳與付款1011、客服與反饋1007、桌機守門1008。
 

@@ -155,6 +155,8 @@ export class Hub {
        ② ev2：細項事件（頁面＋元件＋細項）。跟 usage 一樣只有「每天的次數」，沒有誰。
        ③ visits：會員近 30 天造訪次數（uid＋台北日期＋次數）。只記登入者，跟 users 同一個保存期限、刪帳號一起刪。
        用 PRAGMA table_info 判斷欄位在不在：ALTER TABLE ADD COLUMN 重跑會報錯，Durable Object 每次冷啟動都會進這裡。*/
+    // 12-02 資安：登入代碼綁開始登入時的網段，防止別人拿自己產生的代碼搶先換走權杖
+    if (!this.q('PRAGMA table_info(logins)').some((c) => c.name === 'iph')) this.q('ALTER TABLE logins ADD COLUMN iph TEXT');
     if (!this.q('PRAGMA table_info(perm)').some((c) => c.name === 'expires')) this.q('ALTER TABLE perm ADD COLUMN expires INTEGER');
     /* 2026-10-05（admin-v2b）：付費範本要能調價、之後綁金流 → plans 加 price（整數 NT$）與 period（month／year／once）。
        舊資料庫沒有這兩欄就補上（同上，用 PRAGMA 判斷，重跑不報錯）；舊列 price＝0、period＝month。
@@ -192,6 +194,13 @@ export class Hub {
   publicOnline() { return this.kv('public_online') !== '0'; }
 
   /* ---------------------------------------------------------------- 權杖（R5）*/
+  /** 12-02 資安：連線來源網段（IPv4 /24、IPv6 /48）的雜湊；本機測試沒有 CF-Connecting-IP 時回空字串＝不檢查。 */
+  async ipNetH(req) {
+    const ip = String(req.headers.get('CF-Connecting-IP') || '');
+    if (!ip) return '';
+    const net = ip.includes(':') ? ip.split(':').slice(0, 3).join(':') : ip.split('.').slice(0, 3).join('.');
+    return await this.hmac('ipn:' + net);
+  }
   async hmac(msg) {
     const key = await crypto.subtle.importKey('raw', enc.encode(this.kv('hmac')), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
     return b64u(await crypto.subtle.sign('HMAC', key, enc.encode(msg)));
@@ -291,7 +300,7 @@ export class Hub {
     this.cleanup();
     if (this.q('SELECT 1 FROM logins WHERE n = ?', n).length) return this.page('登入失敗', '<h2>這個登入連結已經用過</h2><p>請回到網站重新按「登入」。</p>', 400);
     const state = rand(24), verifier = rand(48), nonce = rand(16);
-    this.q('INSERT INTO logins (n, state, verifier, nonce, mode, ret, exp) VALUES (?, ?, ?, ?, ?, ?, ?)', n, state, verifier, nonce, mode, ret.href, this.now() + LOGIN_TTL_MS);
+    this.q('INSERT INTO logins (n, state, verifier, nonce, mode, ret, exp, iph) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', n, state, verifier, nonce, mode, ret.href, this.now() + LOGIN_TTL_MS, await this.ipNetH(req));
     const cb = new URL('/auth/callback', url.origin).href;
     const g = new URL(this.env.GOOGLE_AUTH_URL || GOOGLE_AUTH);
     g.search = new URLSearchParams({
@@ -369,6 +378,7 @@ export class Hub {
     if (!/^[A-Za-z0-9_-]{22,64}$/.test(n)) return this.json(req, { error: 'bad_n' }, 400);
     const row = this.q('SELECT * FROM logins WHERE n = ?', n)[0];
     if (!row || row.exp < this.now()) return this.json(req, { error: 'expired' }, 404);
+    if (row.iph && row.iph !== (await this.ipNetH(req))) return this.json(req, { error: 'expired' }, 404);   // 12-02 資安：換權杖要同網段
     if (!row.tok) return this.json(req, { pending: true });
     this.q('DELETE FROM logins WHERE n = ?', n);          // 只能換一次
     const v = await this.verify(row.tok);

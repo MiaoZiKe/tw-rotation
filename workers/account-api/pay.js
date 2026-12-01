@@ -396,6 +396,7 @@ export function installPay(Hub, H) {
       return { ok: true, order: this.payOrder(o.id) };
     } catch (e) {
       this.paySet(o.id, { act_err: String(e && e.message || e).slice(0, 200) });
+      /* 12-02 資安：付款異常主動通知站主（站內鈴鐺＋寄信佇列） */ this.payNotifyOwner(`付款已收、開通失敗 ${o.id}`, '綠界會重送通知；請到管理區「付款與訂單」確認是否已開通。', 'actf-' + o.id, '異常：');
       return { ok: false, error: 'activate_failed' };
     }
   };
@@ -414,6 +415,7 @@ export function installPay(Hub, H) {
     if (amt !== o.amount) {
       set.status = 'paid'; set.anomaly = `金額不符：綠界 ${info.amount}、訂單 ${o.amount}`;
       this.paySet(o.id, set); this.payEv(o.id, 'amount_mismatch', info);
+      /* 12-02 資安：付款異常主動通知站主（站內鈴鐺＋寄信佇列） */ this.payNotifyOwner(`付款金額不符 ${o.id}`, `綠界 ${info.amount}／訂單 ${o.amount}。請到管理區「付款與訂單」處理。`, 'amt-' + o.id, '異常：');
       return { ok: false, error: 'amount_mismatch' };
     }
     set.status = 'paid';
@@ -471,7 +473,7 @@ export function installPay(Hub, H) {
     /* 稽核 H8：這個定期定額之後會員又買了別的（升級／改年繳）→ 這期不開通（不准蓋回舊方案），列異常、排程會去終止 */
     const sup = this.paySuperseding(p);
     if (sup && !c.applied) { this.paySet(cid, { anomaly: `舊的定期定額照扣：會員已改買 ${sup.plan_name}（訂單 ${sup.id}），這期沒有開通，請退款並確認已終止自動扣款` }); return { ok: false, error: 'superseded' }; }
-    if ((parseInt(info.amount, 10) || p.amount) !== p.amount) { this.paySet(cid, { anomaly: `金額不符：綠界 ${info.amount}、訂單 ${p.amount}` }); return { ok: false, error: 'amount_mismatch' }; }
+    if ((parseInt(info.amount, 10) || p.amount) !== p.amount) { this.paySet(cid, { anomaly: `金額不符：綠界 ${info.amount}、訂單 ${p.amount}` }); this.payNotifyOwner(`定期定額金額不符 ${cid}`, `綠界 ${info.amount}／訂單 ${p.amount}。請到管理區「付款與訂單」處理。`, 'amt-' + cid, '異常：'); return { ok: false, error: 'amount_mismatch' }; }
     return c.applied ? { ok: true, dup: true } : this.payActivate(cid, src);
   };
   /* 這個定期定額母單之後，同一會員有沒有「別張單」開通（不是自己的子單）→ 有就代表舊的自動扣款該停了 */
@@ -1116,7 +1118,7 @@ export function installPay(Hub, H) {
   Hub.prototype.payNotify = async function (req) {
     this.payInit();
     const f = await formOf(req);
-    if (!f || !(await this.ecVerify(f))) { this.payEv(f && f.MerchantTradeNo, 'notify_badmac', f ? JSON.stringify(f).slice(0, 300) : ''); return txt('0|CheckMacValue Error', 400); }
+    if (!f || !(await this.ecVerify(f))) { this.payEv(f && f.MerchantTradeNo, 'notify_badmac', f ? JSON.stringify(f).slice(0, 300) : ''); this.payNotifyOwner('收到驗章失敗的綠界通知', '可能是偽造的付款通知，已拒絕、未開通。若持續出現請告知 Claude 檢查。', 'badmac-' + Math.floor(this.now() / 3600e3), '異常：'); return txt('0|CheckMacValue Error', 400); }
     const o = this.payOrder(f.MerchantTradeNo);
     this.payEv(f.MerchantTradeNo, 'notify', { RtnCode: f.RtnCode, TradeAmt: f.TradeAmt, PaymentType: f.PaymentType, SimulatePaid: f.SimulatePaid });
     if (!o) return txt('0|Order Not Found', 404);
@@ -1138,7 +1140,7 @@ export function installPay(Hub, H) {
   Hub.prototype.payPeriodNotify = async function (req) {
     this.payInit();
     const f = await formOf(req);
-    if (!f || !(await this.ecVerify(f))) { this.payEv(f && f.MerchantTradeNo, 'period_badmac', ''); return txt('0|CheckMacValue Error', 400); }
+    if (!f || !(await this.ecVerify(f))) { this.payEv(f && f.MerchantTradeNo, 'period_badmac', ''); this.payNotifyOwner('收到驗章失敗的綠界通知', '可能是偽造的付款通知，已拒絕、未開通。若持續出現請告知 Claude 檢查。', 'badmac-' + Math.floor(this.now() / 3600e3), '異常：'); return txt('0|CheckMacValue Error', 400); }
     const p = this.payOrder(f.MerchantTradeNo);
     this.payEv(f.MerchantTradeNo, 'period_notify', { RtnCode: f.RtnCode, Amount: f.Amount, TotalSuccessTimes: f.TotalSuccessTimes });
     if (!p || !p.recur) return txt('0|Order Not Found', 404);

@@ -153,7 +153,20 @@ test('讀取：擁有者用網站登入權杖也能看；一般會員不行', as
   assert.equal((await get(h, '/v1/office/main/state', { 'X-AIO-Session': MEMBER, Origin: SITE })).status, 401);
   const n = h.acc.calls.length;
   await get(h, '/v1/office/main/state', { 'X-AIO-Session': OWNER, Origin: SITE });
-  assert.equal(h.acc.calls.length, n, '擁有者身分快取 10 分鐘，不每次都去問會員 Worker');
+  assert.equal(h.acc.calls.length, n, '擁有者身分快取 60 秒，不每次都去問會員 Worker');
+});
+
+test('12-02 資安：加進來的管理者（不是站主）不能讀寫站主辦公室、不能領接入碼；快取 60 秒後重新確認', async () => {
+  const h = await setup({ noCode: true });
+  const ADMIN = 'admin-token-0123456789abcdef';
+  assert.notEqual((await get(h, '/v1/office/main/state', { 'X-AIO-Session': ADMIN, Origin: SITE })).status, 200);
+  assert.equal((await post(h, '/v1/claim', { t: ADMIN }, { Origin: SITE })).status, 403);
+  assert.notEqual((await post(h, '/v1/office/main/inbox', { text: 'x' }, { 'X-AIO-Session': ADMIN, Origin: SITE })).status, 200);
+  await get(h, '/v1/office/main/state', { 'X-AIO-Session': OWNER, Origin: SITE });
+  const n = h.acc.calls.length;
+  h.tick(61_000);
+  await get(h, '/v1/office/main/state', { 'X-AIO-Session': OWNER, Origin: SITE });
+  assert.equal(h.acc.calls.length, n + 1, '超過 60 秒要重新問會員 Worker');
 });
 
 test('CORS：只開放自家網站；預檢請求回允許的標頭；別的網站 403', async () => {

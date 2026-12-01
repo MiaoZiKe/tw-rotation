@@ -1155,7 +1155,7 @@ async function tapeSnapshot(env, nowMs) {
 async function tapeRead(env, url, origin) {
   if (!env || !env.TAPE) return json({ error: 'tape not enabled' }, 404, origin);
   // ?diag=1：最近一次排程的結果（Cron 有沒有被叫、做了什麼、丟了什麼例外）；?run=1：現在手動跑一輪（同一格會去重，安全）
-  if (url.searchParams.get('run') === '1') return json({ ran: await tapeRun(env, Date.now()) }, 200, origin);
+  // 12-02 資安：拿掉公開的 ?run=1（任何人可觸發外抓＋寫 KV，會灌爆免費額度）；排程照常由 Cron 跑
   if (url.searchParams.get('diag') === '1') return json({ diag: await env.TAPE.get('diag', 'json'), latest: await env.TAPE.get('latest') }, 200, origin);
   let date = (url.searchParams.get('date') || '').replace(/-/g, '');
   if (date && !/^\d{8}$/.test(date)) return json({ error: 'bad date' }, 400, origin);

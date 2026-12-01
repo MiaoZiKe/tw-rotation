@@ -19,8 +19,9 @@ export function makeHub(env = {}, opts = {}) {
   return { hub, db, env, fetch: (req) => worker.fetch(req, env) };
 }
 
-/** 假的會員 Worker：/v1/me 依權杖回答是不是管理者 */
-export function fakeAccount(map = { 'owner-token-0123456789abcdef': true, 'member-token-0123456789abcdef': false }) {
+/** 假的會員 Worker：/v1/me 依權杖回答身分。true＝站主（admin＋owner）；'admin'＝加進來的管理者（admin 但不是 owner）；false＝一般會員。
+ *  真的 /v1/me 也會回 owner 欄位（account-api pubUser）。 */
+export function fakeAccount(map = { 'owner-token-0123456789abcdef': true, 'admin-token-0123456789abcdef': 'admin', 'member-token-0123456789abcdef': false }) {
   const calls = [];
   return {
     calls,
@@ -28,7 +29,7 @@ export function fakeAccount(map = { 'owner-token-0123456789abcdef': true, 'membe
       calls.push({ url, init });
       const b = JSON.parse(init.body || '{}');
       if (!(b.t in map)) return new Response('{"error":"auth"}', { status: 401 });
-      return new Response(JSON.stringify({ user: { name: 'x', email: b.t + '@example.com', admin: map[b.t] } }), { status: 200 });
+      return new Response(JSON.stringify({ user: { name: 'x', email: b.t + '@example.com', admin: !!map[b.t], owner: map[b.t] === true } }), { status: 200 });
     },
   };
 }

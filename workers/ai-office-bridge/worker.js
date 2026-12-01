@@ -348,12 +348,12 @@ export class Hub {
       else if (this.env.ACCOUNT_API_URL) r = await fetch(String(this.env.ACCOUNT_API_URL).replace(/\/+$/, '') + '/v1/me', init);
       if (r && r.ok) {
         const j = await r.json(), u = j && j.user;
-        if (u && typeof u.email === 'string' && u.email) w = { valid: true, admin: !!u.admin, key: 'u_' + (await sha256(u.email.toLowerCase())).slice(0, 24) };
-        else if (u && u.admin) w = { valid: true, admin: true, key: 'u_admin' };
+        if (u && typeof u.email === 'string' && u.email) w = { valid: true, admin: u.owner === true, key: 'u_' + (await sha256(u.email.toLowerCase())).slice(0, 24) };
+        else if (u && u.owner === true) w = { valid: true, admin: true, key: 'u_admin' };
       }
     } catch (e) { w = none; }
     if (this.sess.size > 200) this.sess.clear();
-    this.sess.set(k, { w, exp: now + (w.valid ? 600e3 : 60e3) });
+    this.sess.set(k, { w, exp: now + 60e3 });   // 12-02 資安：快取縮到 60 秒，移除管理者後很快失效
     return w;
   }
   async isOwner(tok) { const w = await this.whoAmI(tok); return w.valid && w.admin; }
