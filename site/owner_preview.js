@@ -141,7 +141,8 @@
     var F = window.TwFeatures, o = {}; if (!F || !Array.isArray(F.list)) return o;
     try {
       F.list.forEach(function (f) {
-        (f.veil || []).some(function (v) { var s = Array.isArray(v) ? v[0] : v; var e = s && document.querySelector(s); if (e && e.getClientRects().length) { o[f.id] = 1; return true; } return false; });
+        if (f.route && f.route.test && !f.route.test(location.hash || '')) return;
+        (f.veil || []).some(function (v) { var s = Array.isArray(v) ? v[0] : v, w = Array.isArray(v) ? v[1] : null; if (w && !document.querySelector(w)) return false; var e = s && document.querySelector(s); if (e && e.getClientRects().length) { o[f.id] = 1; return true; } return false; });
       });
     } catch (e) { /* 略 */ }
     return o;
@@ -164,7 +165,7 @@
     document.head.appendChild(s);
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  var sel = '';
+  var sel = '', manual = false;   // manual＝站主自己挑過功能；換頁就回到「目前畫面上的功能優先」
   function bar() {
     var t = tier(), b = document.getElementById('opvBar');
     if (!t) { if (b) b.remove(); return; }
@@ -174,7 +175,7 @@
       b.addEventListener('click', onClick); b.addEventListener('change', onChange);
     }
     var list = limitedList();
-    if (!list.some(function (x) { return x.id === sel; })) sel = list.length ? list[0].id : '';
+    if (!manual || !list.some(function (x) { return x.id === sel; })) sel = list.length ? list[0].id : '';
     var cur = list.filter(function (x) { return x.id === sel; })[0];
     var used = cur ? usedOf(cur.id) : 0;
     var h = '<b>👁 身分預覽中</b><span class="opvg" role="group" aria-label="切換身分">' +
@@ -225,12 +226,15 @@
     else if (a === 'left1') setUsed(cur.id, Math.max(0, cur.lim - 1));
     else if (a === 'out') setUsed(cur.id, cur.lim);
   }
-  function onChange(ev) { if (ev.target && ev.target.id === 'opvFeat') { sel = ev.target.value; paint(); } }
+  function onChange(ev) { if (ev.target && ev.target.id === 'opvFeat') { sel = ev.target.value; manual = true; paint(); } }
 
   window.TwOwnerPv = { tier: tier, on: function () { return !!tier(); }, permData: permData, slot: slot, start: start, exit: exit, setUsed: setUsed, usedOf: usedOf, list: limitedList, qkey: QK, paint: paint };
 
   var raf = 0; function later() { if (!raf) raf = setTimeout(function () { raf = 0; paint(); }, 300); }
-  ['tw:perm', 'tw:account', 'tw:plans', 'tw:total', 'hashchange'].forEach(function (e) { window.addEventListener(e, later); });
+  ['tw:perm', 'tw:account', 'tw:plans', 'tw:total'].forEach(function (e) { window.addEventListener(e, later); });
+  window.addEventListener('hashchange', function () { manual = false; later(); });
+  /* 頁內切分頁（個股「法人」「資券」…）不換網址：點完重看一次目前畫面上的功能 */
+  document.addEventListener('click', function (ev) { if (tier() && !(ev.target.closest && ev.target.closest('#opvBar'))) { manual = false; later(); } }, true);
   /* 真身分確認不是站主（例如權杖過期）而 tw.opv 還在 → 清掉，免得下一個登入的人被預覽 */
   window.addEventListener('tw:account', function () { var u = realUser(); if (rawTier() && u && !priv(u)) { lsDel(K); clearUsed(); } });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();

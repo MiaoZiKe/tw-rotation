@@ -15,7 +15,7 @@ import re as _op_re
 
 _OP_API = "https://acct1202op.example.test"
 _OP_SHOT = _op_os.environ.get("TW_SHOT_DIR", "/tmp/claude-0/-home-user/c3ba0720-6383-5d22-ab8c-29446139bb83/scratchpad/shots")
-_OP_WRITE = _op_re.compile(r"/v1/(quota/hit|total/use|grants/hit|articles/view|track|.*put$|pay/|subscribe/|feedback|survey|notices/(seen|read))")
+_OP_WRITE = _op_re.compile(r"/v1/(quota/hit|total/use|grants/hit|articles/view|track|.*put$|pay/(order|ecpay|bank)|subscribe/|feedback|survey|notices/(seen|read))")
 
 
 def t_owner_preview_1202(b, base, code):
@@ -106,8 +106,12 @@ def t_owner_preview_1202(b, base, code):
     a = inst(pg, "2330")
     ok(f"[{T}] 訪客預覽：2330「法人」第 1 次看得到（上限 1）", a["shown"] and not a["card"] and a["lim"] == "1" and a["who"] == "guest", a)
     a = inst(pg, "2317")
-    ok(f"★ [{T}] 訪客預覽：換 2317「法人」第 2 次 → 出現「免費註冊」額度卡", "免費註冊" in a["card"], a)
+    # 卡上的鈕跟真的訪客一樣：冷啟動開著＝「免費註冊」，已開放訂閱＝「升級」（驗收伺服器預設把冷啟動關掉）
+    ok(f"★ [{T}] 訪客預覽：換 2317「法人」第 2 次 → 蓋上額度卡（今日已用完 1/1）", "已用完 1/1" in a["card"] and ("免費註冊" in a["card"] or "升級" in a["card"]), a)
     pg.screenshot(path=f"{_OP_SHOT}/opv_1440_guest_card.png")
+    pg.evaluate("() => { const e = document.querySelector('[data-qlk]') || document.getElementById('stockTab'); if (e) e.scrollIntoView({ block: 'center' }); }"); pg.wait_for_timeout(400)
+    pg.screenshot(path=f"{_OP_SHOT}/opv_1440_guest_card_card.png")
+    pg.evaluate("window.scrollTo(0, 0)")
 
     # ③ 切 Plus → 不限
     pg.click('#opvBar button[data-opv-t="plus"]'); pg.wait_for_load_state("domcontentloaded"); agree(pg)
@@ -132,6 +136,9 @@ def t_owner_preview_1202(b, base, code):
     ok(f"★ [{T}] 預覽列按「用完」→ 不重新整理、立刻蓋上「今日已用完」卡（反灰）", "已用完" in a2["card"] or "用完" in a2["card"], [a2, used])
     ok(f"[{T}] 已用次數欄顯示 5／5", used == 5 and "5" in (pg.evaluate("document.getElementById('opvUsed').value") or ""), used)
     pg.screenshot(path=f"{_OP_SHOT}/opv_1440_free_out.png")
+    pg.evaluate("() => { const e = document.querySelector('[data-qlk]') || document.getElementById('stockTab'); if (e) e.scrollIntoView({ block: 'center' }); }"); pg.wait_for_timeout(400)
+    pg.screenshot(path=f"{_OP_SHOT}/opv_1440_free_out_card.png")
+    pg.evaluate("window.scrollTo(0, 0)")
     pg.click('#opvBar button[data-opv-a="reset"]'); pg.wait_for_timeout(1200)
     ok(f"[{T}] 按「重設」→ 模擬次數歸零", pg.evaluate("() => window.TwOwnerPv.usedOf('stock.inst')") <= 1)
 

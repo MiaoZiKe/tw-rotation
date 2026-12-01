@@ -34,7 +34,8 @@
     set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* 略 */ } },
     del(k) { try { sessionStorage.removeItem(k); } catch (e) { /* 略 */ } } };
   const rnd = (n) => { const a = crypto.getRandomValues(new Uint8Array(n)); return btoa(String.fromCharCode(...a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
-  const noTrack = () => navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+  const noTrack = () => navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true
+    || !!(window.TwOwnerPv && window.TwOwnerPv.on());   // 2026-12-02 站主身分預覽中（site/owner_preview.js）：不送使用統計、不進線上名單
 
   const S = { api: null, on: false, tok: ls.get(K_TOK), user: null, online: null, poll: 0, beatT: 0, q: {}, q2: {}, lastPv: '', sid: null };
   try { S.user = JSON.parse(ls.get(K_USER) || 'null'); } catch (e) { S.user = null; }
