@@ -42,3 +42,4 @@
 - 預覽一律用卡片排版（Andy 指定「之前那樣」）：`python3 docs/marketing/channels/tc/carousel_preview.py docs/marketing/channels/tc/carousel_7groups_plan_20261201.md 第九版 輸出.html`，再用 SendUserFile 傳。
 - 第十版題材庫定版（118 篇）＋每週發布安排提案（週四 Andy 手寫，其餘 6 天依星期分欄目），已推 main；等 Andy 點頭安排後，才依序查證→擬稿→法遵→art-director→核准→排程。
 - 題材庫已依星期分欄（`carousel_weekday_pool_20261201.md`，產生腳本 `carousel_weekday.py`），等 Andy 勾選各天題目。
+- 12-01 Andy 改指示：先做 2-3「大廠員工學歷與學校分布」一篇，分 IC 設計／晶圓代工／設備商／封測（IC 下游）／系統廠，附出處、看 2016～2025 貿易戰前後變化；封面交專人，公司名要配 LOGO（lessons #116）。三位研究員資料寫在 docs/marketing/channels/tc/data/edu_*.md。預覽分支 preview/tc-carousel（星期分欄）已推，deploy_wait 被 Andy 中斷未確認。
