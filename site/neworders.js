@@ -52,7 +52,12 @@ tr.nwrow td:first-child{box-shadow:inset 3px 0 0 #e5484d}
       <div class="ft">點一列跳到那個分頁；看過就不再提醒。信件與鈴鐺也各有一則。</div>`;
     document.body.appendChild(d);
     d.querySelector('#nwPopX').onclick = () => d.remove();
-    d.querySelectorAll('[data-nwgo]').forEach((b) => { b.onclick = () => { d.remove(); location.hash = CATS[b.dataset.nwgo].go; }; });
+    d.querySelectorAll('[data-nwgo]').forEach((b) => { b.onclick = () => {
+      d.remove();
+      /* 新進的綠界／轉帳單多半還沒付款，付款與訂單預設把「未完成付款」收起來 → 從這裡進去一律打開，新單才看得到 */
+      if (b.dataset.nwgo !== 'subreq') { try { const st = window.TwAdminPay && window.TwAdminPay.state(); if (st && st.f) st.f.all = true; } catch (e) { /* 略 */ } }
+      location.hash = CATS[b.dataset.nwgo].go;
+    }; });
   }
   function dot(id, n) {
     const t = document.getElementById(id); if (!t) return;

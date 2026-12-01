@@ -7,6 +7,9 @@
 
 - 2026-11-16 頻道③ CaffAIne 第一支 Reels（AI 代理：看、做、檢查，ai-mp4 caffaine-agent-loop）：Andy 11-16 決定不發。佇列資料夾沒有推進 main、隱藏文章沒做、dm_config.json 沒動（留言私訊維持關閉）。⚠ 待清：影片已推到 `media/caffaine/20261116_agent_loop` 分支，但工作流 `clean` 只清佇列裡發過的資料夾、清不到它，這個 session 刪分支被代理擋（HTTP 403）；之後有權限的 session 執行 `git push origin --delete media/caffaine/20261116_agent_loop`（social-ops-lead）。
 
+## 2026-12-02 新單通知（⑤子聊天室；Andy：「有訪客點擊後有處裡除了需要 mail 通知我 這邊也要顯示，並且 我開啟網頁會跳訊息給我通知」）
+- 已推 main：寄信＋鈴鐺＋站主開站彈窗＋付款與訂單／訂閱申請未讀標記。細節與驗收段見 docs/site_plan/20261130_⑤網站交接.md 文末。這批只驗了：新單通知1201、結帳與付款1011、客服與反饋1007、桌機守門1008。
+
 ## 2026-11-25 管理區會員概況改真實人數（維修；Andy：「訪客人數有變多但會員人數固定 是否有沒更新到?」；最後更新 11-25 台北）
 - 根因：流量觀測甜甜圈的「註冊會員」是 `ev:session_login` 開站次數 × 名單比例估算，不是人數；`perm/list` 的 users 另有 LIMIT 1000 靜默截斷（v3Members 是 2000）。
 - Worker：新增 `/v1/admin/members/count`（total／new7／new30）；`perm/list` 改一頁 2000＋offset 分頁、回 total／more（測試 `tests/member_count.test.mjs`，已加進 deploy-account-worker.yml）。

@@ -111,7 +111,7 @@ def t_neworders_1201(b, base, code):
         pd.click("#nwPop [data-nwgo=ecpay]")
         on = wait_until(pd, "() => { const b = document.querySelector('#payTabs [data-ptab=orders].on'); return b ? 1 : 0; }", 10000)
         hit = wait_until(pd, f"() => {{ const tr = [...document.querySelectorAll('tr.prow[data-oid]')].find(t => t.dataset.oid === {_no_json.dumps(oid)}); return tr && tr.querySelector('.nwnew') ? 1 : 0; }}", 8000)
-        ok(f"★ [{T}] 點彈窗「綠界訂單」→ 付款與訂單的綠界訂單分頁、那筆訂單標「新」", bool(on) and bool(hit), {"side": side, "hash": pd.evaluate("() => location.hash")})
+        ok(f"★ [{T}] 點彈窗「綠界訂單」→ 付款與訂單的綠界訂單分頁、那筆訂單標「新」", bool(on) and bool(hit), {"side": side, "on": on, "dbg": pd.evaluate("() => ({ tab: (document.querySelector('#payTabs [data-ptab].on') || {}).dataset, rows: [...document.querySelectorAll('tr.prow')].map(t => [t.dataset.oid, t.dataset.created, !!t.querySelector('.nwnew')]).slice(0, 5), st: TwNewOrders.state(), txt: (document.getElementById('payView') || {}).innerText?.slice(0, 300) })")})
         pd.wait_for_timeout(800)
         u = call(pd, "/v1/admin/neworders/unread", {})
         ok(f"{T}：看過綠界訂單 → 綠界未讀歸零、訂閱申請仍 1", u.get("ecpay") == 0 and u.get("subreq") == 1, u)
