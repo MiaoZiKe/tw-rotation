@@ -1,93 +1,94 @@
 {
- "_說明": "規範備份到 Google 雲端硬碟（Andy 11-26）。每日 23:23 排程：照 docs/SYSTEM_PLAYBOOK.md 各區把檔案串成一份 .md（與 ai-mp4 三個分支的 CLAUDE.md、docs/**/*.md、.github/workflows/*.yml），內容 sha256 有變才用 update_file 更新對應 id。",
- "folder": "1rIT3-MXx8HdD0f7QKsejSISs6zs6SidL",
- "files": {
-  "00_總索引_SYSTEM_PLAYBOOK.md": {
-   "id": "1-Qz4Xux1GuIYOtt4G15XNIggepG87xsb",
-   "sha256": "4c960f1d862172852b6a40f38dd2c7c615ca5facce6e96d324f25250c3c8b78d"
+  "_說明": "規範備份到 Google 雲端硬碟（Andy 11-26）。每日 23:23 排程：照 docs/SYSTEM_PLAYBOOK.md 各區把檔案串成一份 .md（與 ai-mp4 三個分支的 CLAUDE.md、docs/**/*.md、.github/workflows/*.yml），內容 sha256 有變才用 update_file 更新對應 id。",
+  "folder": "1rIT3-MXx8HdD0f7QKsejSISs6zs6SidL",
+  "files": {
+    "00_總索引_SYSTEM_PLAYBOOK.md": {
+      "id": "1-Qz4Xux1GuIYOtt4G15XNIggepG87xsb",
+      "sha256": "4c960f1d862172852b6a40f38dd2c7c615ca5facce6e96d324f25250c3c8b78d"
+    },
+    "A_入口與總規則.md": {
+      "id": "17dATLrw19g_4151n1ZXFy-u98jftL5O5",
+      "sha256": "fd5ae44f7aa65ca30f182430d7a55a160353af78394f1ad59208d13ccfb936b5"
+    },
+    "B_網站系統與資料管線.md": {
+      "id": "1zaqreDmonhy2EjOncykzQqLJ5OdfkPIk",
+      "sha256": "14577af106366cc01134bc955085c18ce003803440e45c0a347a644462b0e35a"
+    },
+    "C_前端與 UI 規範.md": {
+      "id": "1Jrd9G7Myj8GpU47wUiKfkqLLD8BGnYPI",
+      "sha256": "4187b8890cac65131ba3674c9fd92937c9278dbe3d553ffbd28b1678b84d89f4"
+    },
+    "D_專家 Agent 與技能.md": {
+      "id": "1SfIkk-PUzF5A0_o3TTEnCbfnaVpY2sGM",
+      "sha256": "da21cd474f9fdb2c6940e99584803822db83a4d65f0d54fd051576e02eac78f6"
+    },
+    "E_社群發文.md": {
+      "id": "1VVSsG6rRrxbs4E5IC8bjjX4fKi79zuUA",
+      "sha256": "ca8b9c393d5bff2bbac2077b4d9d433eb7b724bd92c7ad9c9316c5e700b00063"
+    },
+    "F-1_頻道①哩股哩股.md": {
+      "id": "1821uLjlJFC34fy9KWUuZLZdMA8C3QYJb",
+      "sha256": "e41eef30ef2de5db0e779a6475d12a9810dd489c8f8edd87468e80089e52ac40"
+    },
+    "F-2_頻道②科技透明圈.md": {
+      "id": "1-Z2ugtkF-yf0FlqL0n4Iivl1Z-zvPSoo",
+      "sha256": "c80e5283776242a1811fbc2f6846ebccd2ff2af15c59b667a933e0bccaebe31c"
+    },
+    "F-3_頻道③CaffAIne.md": {
+      "id": "1wyaIMfdOyu-FlHs1cJzTYWQoBnF9yuRz",
+      "sha256": "8580ab7add6c7c49bb2d7b0db4e6cbc2c2f3960ab5c92e9b8ac2ee84318f4860"
+    },
+    "F-4_頻道④談晴說礙.md": {
+      "id": "13ZTY4fnb-oSAx0mNxE-oew35k_9p8tYm",
+      "sha256": "48ae17ca1496e1e052ff045c0d21e84552ee13924d09ef838af3dd7628abbe2c"
+    },
+    "G_影片製作.md": {
+      "id": "1ZBtBGyqRLTw_VNd95KAGcXrVJjPRhdHk",
+      "sha256": "f523e62d5ae6e4d73ce4d750027cf50a78e222efc8468bbd9a0b8b242fa3f146"
+    },
+    "H_組織與對話管理.md": {
+      "id": "1ZZgStoblQ6HA9EuSgrODqpT7cP0co8St",
+      "sha256": "40c095148929b64d0ae9ee8af5a8b04dd8fcc1bfa0f6e60c020e3294a16b1ba3"
+    },
+    "I_影片製作_ai-mp4_CaffAIne分支.md": {
+      "id": "1z8toiRhL05sgLRRgpVRBR5qv6ejR5qCJ",
+      "branch": "claude/caffaine-ai",
+      "sha256": "ee2b7b8eb98a57c52c1b733c715e01cf32041dab68c9ac084146e3624bfd6510"
+    },
+    "I_影片製作_ai-mp4_科技透明圈分支.md": {
+      "id": "1MJNL1zp4iq_0VOphjgQ0yIvLZ-mETkeS",
+      "branch": "claude/nifty-goodall-syke8a-1548",
+      "sha256": "79be4124ff4e4035380fac235552a55e5af59578a669a9cdb10b5709eee949e1"
+    },
+    "I_影片製作_ai-mp4_main.md": {
+      "id": "1xfjrum08hGgGWVygiFRz2yVP6FnVEjZg",
+      "branch": "main",
+      "sha256": "061f9eab01c4d018cf4fc2e19c0e2feb87504b5f04494f076600315f1eb00ddc"
+    }
   },
-  "A_入口與總規則.md": {
-   "id": "17dATLrw19g_4151n1ZXFy-u98jftL5O5",
-   "sha256": "fd5ae44f7aa65ca30f182430d7a55a160353af78394f1ad59208d13ccfb936b5"
-  },
-  "B_網站系統與資料管線.md": {
-   "id": "1zaqreDmonhy2EjOncykzQqLJ5OdfkPIk",
-   "sha256": "14577af106366cc01134bc955085c18ce003803440e45c0a347a644462b0e35a"
-  },
-  "C_前端與 UI 規範.md": {
-   "id": "1Jrd9G7Myj8GpU47wUiKfkqLLD8BGnYPI",
-   "sha256": "4187b8890cac65131ba3674c9fd92937c9278dbe3d553ffbd28b1678b84d89f4"
-  },
-  "D_專家 Agent 與技能.md": {
-   "id": "1SfIkk-PUzF5A0_o3TTEnCbfnaVpY2sGM",
-   "sha256": "da21cd474f9fdb2c6940e99584803822db83a4d65f0d54fd051576e02eac78f6"
-  },
-  "E_社群發文.md": {
-   "id": "1VVSsG6rRrxbs4E5IC8bjjX4fKi79zuUA",
-   "sha256": "ca8b9c393d5bff2bbac2077b4d9d433eb7b724bd92c7ad9c9316c5e700b00063"
-  },
-  "F-1_頻道①哩股哩股.md": {
-   "id": "1821uLjlJFC34fy9KWUuZLZdMA8C3QYJb",
-   "sha256": "e41eef30ef2de5db0e779a6475d12a9810dd489c8f8edd87468e80089e52ac40"
-  },
-  "F-2_頻道②科技透明圈.md": {
-   "id": "1YI0QAJ4rkvXIZNskPr3GFHUDrKbSWsQ6",
-   "sha256": "12cf73f6df6efb418742c771c475759f7f18031eb418bffde328d84d988983ee"
-  },
-  "F-3_頻道③CaffAIne.md": {
-   "id": "1wyaIMfdOyu-FlHs1cJzTYWQoBnF9yuRz",
-   "sha256": "8580ab7add6c7c49bb2d7b0db4e6cbc2c2f3960ab5c92e9b8ac2ee84318f4860"
-  },
-  "F-4_頻道④談晴說礙.md": {
-   "id": "13ZTY4fnb-oSAx0mNxE-oew35k_9p8tYm",
-   "sha256": "48ae17ca1496e1e052ff045c0d21e84552ee13924d09ef838af3dd7628abbe2c"
-  },
-  "G_影片製作.md": {
-   "id": "1ZBtBGyqRLTw_VNd95KAGcXrVJjPRhdHk",
-   "sha256": "f523e62d5ae6e4d73ce4d750027cf50a78e222efc8468bbd9a0b8b242fa3f146"
-  },
-  "H_組織與對話管理.md": {
-   "id": "1ZZgStoblQ6HA9EuSgrODqpT7cP0co8St",
-   "sha256": "40c095148929b64d0ae9ee8af5a8b04dd8fcc1bfa0f6e60c020e3294a16b1ba3"
-  },
-  "I_影片製作_ai-mp4_CaffAIne分支.md": {
-   "id": "1z8toiRhL05sgLRRgpVRBR5qv6ejR5qCJ",
-   "branch": "claude/caffaine-ai",
-   "sha256": "ee2b7b8eb98a57c52c1b733c715e01cf32041dab68c9ac084146e3624bfd6510"
-  },
-  "I_影片製作_ai-mp4_科技透明圈分支.md": {
-   "id": "1MJNL1zp4iq_0VOphjgQ0yIvLZ-mETkeS",
-   "branch": "claude/nifty-goodall-syke8a-1548",
-   "sha256": "79be4124ff4e4035380fac235552a55e5af59578a669a9cdb10b5709eee949e1"
-  },
-  "I_影片製作_ai-mp4_main.md": {
-   "id": "1xfjrum08hGgGWVygiFRz2yVP6FnVEjZg",
-   "branch": "main",
-   "sha256": "061f9eab01c4d018cf4fc2e19c0e2feb87504b5f04494f076600315f1eb00ddc"
+  "old_folder": "1Na3jf4ZXqMzrB4l9rgsgc0RxmPFXfCTb",
+  "_更新方式": "Drive 連接器不能改檔案內容：有變的檔先 create_file 上傳新版，再把舊版 update_file 移進 old_folder 並在檔名加「_至MMDD」。",
+  "pending_move_old": {
+    "18dMo1vE3ymMwuTuXR0h0A_r1fz8b8c1b": "00_總索引_SYSTEM_PLAYBOOK_至1127.md",
+    "1W68VyKb03D5GeCEYBMEmicx5idx5o6zz": "A_入口與總規則_至1127.md",
+    "1Gr-6HXn3eApdAOExo9mQlKawAsw3onbq": "D_專家 Agent 與技能_至1127.md",
+    "1BmhXUyra1ktFwSZngvV-trD3qKUWG-sl": "E_社群發文_至1127.md",
+    "1lO1c17NZv2ChD1QwHcjP2IWHqZ9bAdQy": "F-2_頻道②科技透明圈_至1127.md",
+    "1Qwfbl2PShAv1DNqqOI1NzYXDF12qLHkp": "F-4_頻道④談晴說礙_至1127.md",
+    "1kLJaiW6WlCKSIsUdiZUB0vvoaVSRJqwP": "H_組織與對話管理_至1127.md",
+    "19PzQvRuCHG8R7CgjY-ufGbPxCwKRTDNB": "I_影片製作_ai-mp4_CaffAIne分支_至1127.md",
+    "1Z26Qnfpwd3gGaiQ2oAwQ7CY79n-FgcKB": "I_影片製作_ai-mp4_科技透明圈分支_至1127.md",
+    "1WwFNSW_WvGNkDr1wJDf7P0XiU1Ar7OcM": "B_網站系統與資料管線_至1128.md",
+    "18j5tRUdRLllx5ucop5CtaDLrYjVWnlA7": "F-2_頻道②科技透明圈_至1128.md",
+    "1vWK_oZ1n6MZQj7RpCS-Iw99AOpeBUMKT": "H_組織與對話管理_至1128.md",
+    "1f9YTMTy9H2ESIzGnPD0ZoB4FueJR3boW": "I_影片製作_ai-mp4_科技透明圈分支_至1128.md",
+    "1Avg-XSa3zDSmrfY9Z3Mzx8oFYqj60Nnn": "F-2_頻道②科技透明圈_至1129.md",
+    "1Yu76Uyi1mwIGkHd6u9nQJ9oDtei86nuS": "H_組織與對話管理_至1129.md",
+    "1GH2xjL4EA_mRlleWyVGY9P7h8ojcKHZk": "I_影片製作_ai-mp4_科技透明圈分支_至1129.md",
+    "1SGpW28TToQSHt0qlOJMgDP3Qd62q05c9": "A_入口與總規則_至1130.md",
+    "1QtTIiQUOV4_7DL226Kb9JHm20MdCWsOW": "E_社群發文_至1130.md",
+    "1-tAotUFxE8J1-oIoBINEqUSS4lvzbHBl": "F-2_頻道②科技透明圈_至1130.md",
+    "1axAXlwKySFE5rOZb757ChkzekWAG__Du": "H_組織與對話管理_至1130.md",
+    "1YI0QAJ4rkvXIZNskPr3GFHUDrKbSWsQ6": "F-2_頻道②科技透明圈_至1201.md"
   }
- },
- "old_folder": "1Na3jf4ZXqMzrB4l9rgsgc0RxmPFXfCTb",
- "_更新方式": "Drive 連接器不能改檔案內容：有變的檔先 create_file 上傳新版，再把舊版 update_file 移進 old_folder 並在檔名加「_至MMDD」。",
- "pending_move_old": {
-  "18dMo1vE3ymMwuTuXR0h0A_r1fz8b8c1b": "00_總索引_SYSTEM_PLAYBOOK_至1127.md",
-  "1W68VyKb03D5GeCEYBMEmicx5idx5o6zz": "A_入口與總規則_至1127.md",
-  "1Gr-6HXn3eApdAOExo9mQlKawAsw3onbq": "D_專家 Agent 與技能_至1127.md",
-  "1BmhXUyra1ktFwSZngvV-trD3qKUWG-sl": "E_社群發文_至1127.md",
-  "1lO1c17NZv2ChD1QwHcjP2IWHqZ9bAdQy": "F-2_頻道②科技透明圈_至1127.md",
-  "1Qwfbl2PShAv1DNqqOI1NzYXDF12qLHkp": "F-4_頻道④談晴說礙_至1127.md",
-  "1kLJaiW6WlCKSIsUdiZUB0vvoaVSRJqwP": "H_組織與對話管理_至1127.md",
-  "19PzQvRuCHG8R7CgjY-ufGbPxCwKRTDNB": "I_影片製作_ai-mp4_CaffAIne分支_至1127.md",
-  "1Z26Qnfpwd3gGaiQ2oAwQ7CY79n-FgcKB": "I_影片製作_ai-mp4_科技透明圈分支_至1127.md",
-  "1WwFNSW_WvGNkDr1wJDf7P0XiU1Ar7OcM": "B_網站系統與資料管線_至1128.md",
-  "18j5tRUdRLllx5ucop5CtaDLrYjVWnlA7": "F-2_頻道②科技透明圈_至1128.md",
-  "1vWK_oZ1n6MZQj7RpCS-Iw99AOpeBUMKT": "H_組織與對話管理_至1128.md",
-  "1f9YTMTy9H2ESIzGnPD0ZoB4FueJR3boW": "I_影片製作_ai-mp4_科技透明圈分支_至1128.md",
-  "1Avg-XSa3zDSmrfY9Z3Mzx8oFYqj60Nnn": "F-2_頻道②科技透明圈_至1129.md",
-  "1Yu76Uyi1mwIGkHd6u9nQJ9oDtei86nuS": "H_組織與對話管理_至1129.md",
-  "1GH2xjL4EA_mRlleWyVGY9P7h8ojcKHZk": "I_影片製作_ai-mp4_科技透明圈分支_至1129.md",
-  "1SGpW28TToQSHt0qlOJMgDP3Qd62q05c9": "A_入口與總規則_至1130.md",
-  "1QtTIiQUOV4_7DL226Kb9JHm20MdCWsOW": "E_社群發文_至1130.md",
-  "1-tAotUFxE8J1-oIoBINEqUSS4lvzbHBl": "F-2_頻道②科技透明圈_至1130.md",
-  "1axAXlwKySFE5rOZb757ChkzekWAG__Du": "H_組織與對話管理_至1130.md"
- }
 }
