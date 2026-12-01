@@ -48,3 +48,4 @@
 - 待辦：資料齊 → 寫輪播稿（ig-threads-copy 技能）→ 封面交 art-director（公司名配 LOGO，lessons #116）→ 法遵 → Andy 看。仍不排日期。
 - 12-01 晚：Andy 另要兩篇文案（只先給文案＋出處）：4-17 碩士 vs 學士薪差 10 年 → `drafts/4-17_master_vs_bachelor.md`；4-22 念碩士晚 2 年值不值（可用 Dcard／PTT 網友分享，標非官方）→ `drafts/4-22_master_2yrs_worth.md`。查不到的可用本站 `site/tc/json/*.json` 統計與 Dcard／PTT 補；LOGO 素材見 `site/tc/logos.js`。
 - Andy：週二題材 4-17、4-21、4-22 先做（優先於學歷分布貼文）。4-21 → `drafts/4-21_emba_parttime_salary.md`（由寫 4-22 的專員接著做）。第四棒用量近 25 萬，三篇文案回來後由接手者驗收、交 Andy。
+- 4-17／4-22／4-21 文案初稿已推 main 並傳 Andy。待辦：4-17 原表核對（專員進行中，已開放 mol／moe／stat／ptt）；4-22、4-21 的 PTT 原文核對；兩篇需法遵；Threads 留言關鍵字「碩士回本」「在職專班」需登記 social/tc/dm_config.json；4-22 第 5 頁與 4-17 若同用 104 數字要刪一頁。
