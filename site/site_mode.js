@@ -19,13 +19,15 @@
    ⚠ 這只是畫面層的收斂，不是資料保護：JSON、API 本來就是公開讀取／各有權限閘，沒有改變。
    ============================================================================ */
 window.TW_SITE_MODE = {
-  articlesOnly: true,   // ★ 要恢復完整網站就改 false
+  articlesOnly: false,  // ★ 12-02 Andy 下令整站開放給訪客（桌機全開）；要全站退回文章模式就改 true
+  phoneArticlesOnly: true, // ★ 手機版還沒做完：手機只開文章，其他頁導回文章／蓋「請用電腦開完整版」；手機版完成後改 false
 };
+if (window.TW_SITE_MODE_TEST) Object.assign(window.TW_SITE_MODE, window.TW_SITE_MODE_TEST);   // 驗收腳本專用：強制某種模式來測（一般瀏覽器沒有這個變數）
 
 (function () {
   'use strict';
   var C = window.TW_SITE_MODE || {};
-  if (window.TW_SITE_MODE_OFF) C.articlesOnly = false;   // 驗收腳本專用（_uitest／_preview 在頁面腳本之前設好），一般瀏覽器不會有這個變數
+  if (window.TW_SITE_MODE_OFF) { C.articlesOnly = false; C.phoneArticlesOnly = false; }   // 驗收腳本專用（_uitest／_preview 在頁面腳本之前設好），一般瀏覽器不會有這個變數
   var root = document.documentElement;
   var PV_KEY = 'tw.artonly.pv';
   /* 放行的路由第一段（其餘一律導去 #articles） */
@@ -58,7 +60,8 @@ window.TW_SITE_MODE = {
   function hasTok() { return !!lsGet('tw.acct.tok'); }
   function preview() { return ssGet(PV_KEY) === '1'; }
   /* 這個人現在看到的是「只有文章」嗎 */
-  function active() { return !!C.articlesOnly && !pending() && (!isAdmin() || preview()); }
+  function restrict() { return !!C.articlesOnly || (!!C.phoneArticlesOnly && isPhone()); }
+  function active() { return restrict() && !pending() && (!isAdmin() || preview()); }
 
   function headOf() { return decodeURIComponent((location.hash || '').replace(/^#\/?/, '').split('/')[0].split('?')[0] || ''); }
   function guard() {
@@ -72,7 +75,7 @@ window.TW_SITE_MODE = {
   function paint() {
     var on = active();
     root.classList.toggle('artonly', on);
-    root.classList.toggle('artonly-adm', !!C.articlesOnly && isAdmin() && !on);
+    root.classList.toggle('artonly-adm', restrict() && isAdmin() && !on);
     banner();
     if (on) guard();
     liveUI();
@@ -154,7 +157,7 @@ window.TW_SITE_MODE = {
 
   /* ---------------- 站主小標＋預覽鈕 ---------------- */
   function banner() {
-    var adm = !!C.articlesOnly && isAdmin();
+    var adm = restrict() && isAdmin();
     var bar = document.getElementById('siteModeBar');
     if (!adm) { if (bar) bar.remove(); return; }
     var pv = preview();
@@ -176,11 +179,11 @@ window.TW_SITE_MODE = {
 
   function boot() { css(); paint(); }
   /* 先在最早的時間點決定一次（還沒畫任何東西）：沒登入記號的訪客一進站就直接落在 #articles，不會先閃一下總覽 */
-  if (C.articlesOnly && !hasTok() && !preview()) { root.classList.add('artonly'); guard(); }
+  if (restrict() && !hasTok() && !preview()) { root.classList.add('artonly'); guard(); }
   window.addEventListener('hashchange', function () { guard(); liveUI(); });
-  window.addEventListener('resize', function () { liveUI(); });
+  window.addEventListener('resize', function () { paint(); });
   ['tw:account', 'tw:account-config'].forEach(function (ev) { window.addEventListener(ev, function () { try { var A = window.TwAccount; if (A && A.user && A.user()) settled = true; } catch (e) { /* 等 3 秒保底 */ } paint(); }); });
-  window.TwSiteMode = { active: active, paint: paint, allow: ALLOW.slice(), live: LIVE.slice(), articlesOnly: function () { return !!C.articlesOnly; } };
+  window.TwSiteMode = { active: active, paint: paint, allow: ALLOW.slice(), live: LIVE.slice(), articlesOnly: function () { return restrict(); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   /* 登入快取還沒被確認前，持有權杖的人可能是站主：3 秒後若仍不是站主就補一次守門 */
   if (hasTok()) setTimeout(function () { settled = true; paint(); }, 3000);

@@ -559,6 +559,7 @@
         <button type="button" role="tab" data-per="year" class="${S.per === 'year' ? 'on' : ''}" aria-selected="${S.per === 'year'}">年繳${saveTxt ? `<span class="save" id="prSave">${esc(saveTxt)}</span>` : ''}</button></div></div>` : ''}
       <div class="prhero"><h1>依你的研究深度選方案</h1>
         <p>${cold() ? '目前為試營運期，進階功能開放免費體驗。' : fits.length >= 2 ? esc(fits.join('，') + '。') : '從資金流向、產業鏈到個股技術面，一個網站看完台股輪動。免費就能用大部分功能，付費方案開放更多分析與更高的每日瀏覽次數。'}</p></div>
+      ${!cold() ? `<div class="prearly" id="prPromo"><div><b>新會員優惠</b><span>新註冊會員先享 14 天 Plus 體驗；體驗到期後 2 週內訂閱享優惠價，超過恢復原價。曾預約早鳥的會員，結帳時自動套用終身折扣（金額以結帳頁為準）。</span></div></div>` : ''}
       ${cold() && earlyOn() ? `<div class="prearly" id="prEarly"><div><b>預約早鳥</b><span>付費方案開放時，預約過的人享<b>終身折扣</b>。現在不收費、不扣款，只先記下你的 Email。</span></div><button type="button" id="prEarlyGo">預約早鳥</button></div>` : ''}
       ${needF ? `<div class="prneed" id="prNeed" role="status">你剛剛點的 <b>「${esc(needF.name)}」</b>${needIds.length ? `在標成<b>「可解鎖」</b>的方案裡開放（或次數更多）` : '目前沒有方案開放更多，可以從右下角客服跟我們說'}<a href="#pricing" id="prNeedX">清除標示</a></div>` : ''}
       ${S.layout === 'merged' ? compare(plans, look, hot, needF, { me, needIds }) : `<div class="prcards" id="prCards" style="--n:${Math.min(4, Math.max(1, plans.length))}">${plans.map((p) => card(p, look.get(p.id), p === hot, me, needIds.includes(p.id))).join('')}</div>`}

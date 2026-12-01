@@ -55,6 +55,11 @@ export const PAY_MAX_ECPAY_DAY = 10;
 const PAY_ECPAY_EXPIRE_DAYS = 3;         // 2026-10-11 Andy：綠界待付款超過 3 天沒付 → 排程標「已取消（未付款）」（之後綠界才通知付款成功照樣開通＋列異常）
 const PAY_SWEEP_DAYS = 3;                // 排程：3 天內還沒開通的綠界訂單逐筆查單
 const PAY_PERIOD_SYNC_MS = 6 * 3600 * 1000;   // 定期定額對帳：每筆最多 6 小時查一次
+/* ★ 2026-12-02 優惠價（Andy 下令；折扣數字「待 Andy 拍板」，全部集中在這一處，改這裡、推 main 即生效）：
+   · trial：新會員體驗（welcome）到期後 trialDays 天內訂閱，享 trialPct 折（單次、不自動續扣）；超過就恢復原價。
+   · early：曾按「預約早鳥」（sub_requests 備註開頭 [預約早鳥]）的會員，終身享 earlyPct 折（同樣不自動續扣，續訂用同價）。
+   兩者不疊加，取折扣較多的一個。pct＝折扣百分比（20＝打 8 折）。 */
+export const PAY_PROMO = { trialPct: 20, trialDays: 14, earlyPct: 20 };
 const PAY_RENEW_DAYS = 7;                // 轉帳會員：到期前 7 天與 1 天提醒
 export const PAY_STATUS = { pending: '待付款', review: '待確認', paid: '已入帳', active: '已開通', failed: '失敗', rejected: '已退回', expired: '已逾期', refunded: '已退款', cancelled: '已取消（未付款）', superseded: '已被取代' };
 const ID_RE = /^LG[0-9A-Z]{10,18}(P\d{1,3})?$/;
@@ -295,7 +300,7 @@ export function installPay(Hub, H) {
   };
 
   /* ---------------------------------------------------------------- 價格（只信伺服器 plans）*/
-  Hub.prototype.payPrice = function (planId, period) {
+  Hub.prototype.payPrice = function (planId, period, ctx) {
     if (!/^[a-z0-9_-]{1,20}$/.test(String(planId || '')) || planId === 'guest' || planId === 'free') return null;
     const p = this.plan(planId);
     if (!p || p.builtin) return null;
@@ -303,7 +308,24 @@ export function installPay(Hub, H) {
     const per = p.period || 'month';
     const amt = period === 'month' ? (per === 'month' ? int(p.price) : null)
       : period === 'year' ? (int(p.price_year) || (per === 'year' ? int(p.price) : null)) : null;
-    return amt ? { plan: p.id, planName: p.name, period, amount: amt } : null;
+    if (!amt) return null;
+    const pr = { plan: p.id, planName: p.name, period, amount: amt };
+    const who = ctx && (ctx.uid || ctx.email) ? this.payPromo(ctx) : null;
+    if (who) { pr.list = amt; pr.amount = Math.max(1, Math.round(amt * (100 - who.pct) / 100)); pr.promo = who; }
+    return pr;
+  };
+  /* 這個會員現在能用哪種優惠（沒有回 null）。判斷全在伺服器，前端只顯示。 */
+  Hub.prototype.payPromo = function (ctx) {
+    const now = this.now(), DAYMS = 86400000;
+    let best = null;
+    try {
+      const w = ctx.uid ? this.q("SELECT MAX(g.end_) AS e FROM grants g LEFT JOIN grant_defs d ON d.id = g.gid WHERE g.uid = ? AND (d.kind = 'welcome' OR g.gid = 'welcome')", ctx.uid)[0] : null;
+      const e = w && w.e;
+      if (e && e <= now && now < e + PAY_PROMO.trialDays * DAYMS && PAY_PROMO.trialPct > 0) best = { kind: 'trial', pct: PAY_PROMO.trialPct, until: e + PAY_PROMO.trialDays * DAYMS };
+      const r = ctx.uid ? this.q("SELECT 1 FROM sub_requests WHERE uid = ? AND note LIKE '[預約早鳥]%' LIMIT 1", ctx.uid) : [];
+      if (r.length && PAY_PROMO.earlyPct > 0 && (!best || PAY_PROMO.earlyPct > best.pct)) best = { kind: 'early', pct: PAY_PROMO.earlyPct, until: 0 };
+    } catch (e) { return null; }
+    return best;
   };
   Hub.prototype.payBank = function () {
     let b = null; try { b = JSON.parse(this.kv('pay_bank') || 'null'); } catch (e) { b = null; }
@@ -567,7 +589,7 @@ export function installPay(Hub, H) {
     if (plan !== 'free' && e.expires && e.expires > now && e.expires - now <= PAY_RENEW_DAYS * DAY && !active) {
       const last = rows.find((o) => o.applied && o.plan === plan);
       const per = last ? last.period : 'month';
-      const pr = this.payPrice(plan, per);
+      const pr = this.payPrice(plan, per, v.user);
       const days = Math.max(0, Math.ceil((e.expires - now) / DAY));
       renew = { plan, planName: e.planName, period: per, amount: pr ? pr.amount : null, expires: e.expires, days, stage: days <= 1 ? 1 : 7, method: last ? last.method : '' };
     }
@@ -695,24 +717,24 @@ export function installPay(Hub, H) {
     '/v1/pay/quote': async function (req, b) {
       const v = await this.auth(req, b); if (!v) return this.json(req, { error: 'auth' }, 401);
       this.payInit();
-      const pr = this.payPrice(String(b.plan || ''), b.period === 'year' ? 'year' : 'month');
+      const pr = this.payPrice(String(b.plan || ''), b.period === 'year' ? 'year' : 'month', v.user);
       if (!pr) return this.json(req, { error: 'no_price' }, 400);
       const bank = this.payBank();
       const chk = this.payChangeCheck(norm(v.user.email), pr.plan, pr.period);
-      return this.json(req, { ...pr, blocked: chk.ok ? '' : chk.reason, blockedMsg: chk.ok ? '' : chk.msg, test: this.ecCfg().test, bank: bank ? { ...bank, days: PAY_BANK_DAYS } : null, recurOk: true });
+      return this.json(req, { ...pr, blocked: chk.ok ? '' : chk.reason, blockedMsg: chk.ok ? '' : chk.msg, test: this.ecCfg().test, bank: bank ? { ...bank, days: PAY_BANK_DAYS } : null, recurOk: !pr.promo });
     },
     '/v1/pay/ecpay/create': async function (req, b) {
       const v = await this.auth(req, b); if (!v) return this.json(req, { error: 'auth' }, 401);
       this.payInit();
       const period = b.period === 'year' ? 'year' : b.period === 'month' ? 'month' : null;
-      const pr = period && this.payPrice(String(b.plan || ''), period);
+      const pr = period && this.payPrice(String(b.plan || ''), period, v.user);
       if (!pr) return this.json(req, { error: 'no_price' }, 400);
       const chkE = this.payChangeCheck(norm(v.user.email), pr.plan, period);
       if (!chkE.ok) return this.json(req, { error: 'blocked', reason: chkE.reason, msg: chkE.msg }, 409);
       if (newCount(this, v.user.uid, 'ecpay') >= PAY_MAX_ECPAY_DAY) return this.json(req, { error: 'too_many' }, 429);
       const back = backOk(this, b.back);
       if (!back) return this.json(req, { error: 'bad_back' }, 400);
-      const recur = b.recur === true;
+      const recur = b.recur === true && !pr.promo;   // 優惠價單次有效：定期定額每期同額會變成終身折扣，所以有優惠時不開自動續扣
       const c = this.ecCfg(), id = this.payNewId(), now = this.now();
       /* 同一個會員重新點結帳：舊的未付款綠界單作廢，不讓它一直累積（綠界的 MerchantTradeNo 送出過就不能重用，所以是建新單）。
          已經取號（ATM 帳號／超商代碼）的留著，等 3 天排程；作廢的單如果之後綠界才通知付款成功，照樣開通＋列異常。 */
@@ -738,7 +760,7 @@ export function installPay(Hub, H) {
       this.payInit();
       const bank = this.payBank(); if (!bank) return this.json(req, { error: 'bank_off' }, 409);
       const period = b.period === 'year' ? 'year' : b.period === 'month' ? 'month' : null;
-      const pr = period && this.payPrice(String(b.plan || ''), period);
+      const pr = period && this.payPrice(String(b.plan || ''), period, v.user);
       if (!pr) return this.json(req, { error: 'no_price' }, 400);
       const chkB = this.payChangeCheck(norm(v.user.email), pr.plan, period);
       if (!chkB.ok) return this.json(req, { error: 'blocked', reason: chkB.reason, msg: chkB.msg }, 409);
