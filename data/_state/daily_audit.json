@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-02T20:03:00+08:00",
-  "today": "2026-12-02",
+  "checked_at": "2026-12-03T06:09:52+08:00",
+  "today": "2026-12-03",
   "expected_price_date": "2026-12-02",
   "is_trading_day": true,
   "summary": {
-    "fail": 1,
-    "pending": 3,
-    "ok": 3,
+    "fail": 0,
+    "pending": 5,
+    "ok": 2,
     "skip": 0,
     "disabled": 1
   },
@@ -17,18 +17,14 @@
       "status": "pending",
       "gates": {
         "run": {
-          "ok": true,
-          "why": "social-live 今天有成功執行 15 次",
-          "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46875546902",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46871928261",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46866926226"
-          ],
+          "ok": false,
+          "why": "social-live 正在執行中（還沒跑完）",
+          "evidence": [],
           "busy": false,
           "hard": false
         },
         "content": {
-          "ok": true,
+          "ok": false,
           "why": "盤前消息日期 2026-12-02、5 則",
           "evidence": [
             "2026-12-02"
@@ -44,7 +40,7 @@
           "hard": false
         }
       },
-      "deadline": "2026-12-02T08:40:00+08:00",
+      "deadline": "2026-12-03T08:40:00+08:00",
       "remedy": null
     },
     {
@@ -53,18 +49,14 @@
       "status": "pending",
       "gates": {
         "run": {
-          "ok": true,
-          "why": "daily.yml 今天有成功執行 3 次",
-          "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46849384565",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46839821639",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46831347165"
-          ],
+          "ok": false,
+          "why": "daily.yml 窗口內沒有成功的執行（找到 0 次）",
+          "evidence": [],
           "busy": false,
           "hard": false
         },
         "content": {
-          "ok": true,
+          "ok": false,
           "why": "盤後消息日期 2026-12-02、5 則",
           "evidence": [
             "2026-12-02"
@@ -80,22 +72,22 @@
           "hard": false
         }
       },
-      "deadline": "2026-12-02T21:40:00+08:00",
+      "deadline": "2026-12-03T21:40:00+08:00",
       "remedy": null
     },
     {
       "id": "data",
       "name": "每日資料更新（價量／法人／融資券／ETF）",
-      "status": "fail",
+      "status": "pending",
       "gates": {
         "run": {
-          "ok": false,
-          "why": "daily.yml price／full 輪失敗（失敗步驟：Run actions/deploy-pages@v4），之後沒有成功的一輪",
+          "ok": true,
+          "why": "daily.yml 今天有成功的 price／full 輪 2 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46863255168"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46928413972"
           ],
           "busy": false,
-          "hard": true,
+          "hard": false,
           "deadline": "2026-12-02 16:15:00+08:00"
         },
         "price": {
@@ -115,8 +107,8 @@
           "deadline": "2026-12-02 17:15:00+08:00"
         },
         "margin": {
-          "ok": false,
-          "why": "融資券 2026-12-01（應有 2026-12-02）",
+          "ok": true,
+          "why": "融資券 2026-12-02（應有 2026-12-02）",
           "evidence": [],
           "busy": false,
           "hard": false,
@@ -171,7 +163,7 @@
         },
         "etf_screen": {
           "ok": false,
-          "why": "主站讀不到 ETF 檔（HTTP Error 403: Forbidden）；備援：ETF 頁 2026-12-02／成分股 2026-12-01（應有 2026-12-02）",
+          "why": "主站讀不到 ETF 檔（HTTP Error 403: Forbidden）；備援：ETF 頁 2026-12-02／成分股 2026-12-02（應有 2026-12-02）",
           "evidence": [],
           "busy": false,
           "hard": false,
@@ -186,14 +178,7 @@
         }
       },
       "deadline": "2026-12-02T18:40:00+08:00",
-      "remedy": {
-        "action": "dispatch",
-        "workflow": "daily.yml",
-        "inputs": {
-          "phase": "full"
-        }
-      },
-      "remedy_note": "本輪不派：daily.yml 已有 1 個排隊／執行中的 run，不疊上去"
+      "remedy": null
     },
     {
       "id": "close_post",
@@ -205,16 +190,12 @@
     {
       "id": "healing",
       "name": "頻道④談晴說礙（核准稿到時間就要發）",
-      "status": "ok",
+      "status": "pending",
       "gates": {
         "run": {
-          "ok": true,
-          "why": "healing_post 今天有成功執行 8 次",
-          "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46876265039",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46874634066",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46869671575"
-          ],
+          "ok": false,
+          "why": "healing_post 窗口內沒有成功的執行（找到 0 次）",
+          "evidence": [],
           "busy": false,
           "hard": false
         },
@@ -238,7 +219,7 @@
           "hard": false
         }
       },
-      "deadline": "2026-12-02T21:40:00+08:00",
+      "deadline": "2026-12-03T21:40:00+08:00",
       "remedy": null
     },
     {
@@ -316,17 +297,17 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "pages.yml 今天有成功執行 33 次",
+          "why": "pages.yml 今天有成功執行 31 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46856348735",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46849761253",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46846482524"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46961537862",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46955883682",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46951524138"
           ],
           "busy": false,
           "hard": false
         },
         "content": {
-          "ok": false,
+          "ok": true,
           "why": "價量／法人／融資券／來源健康（同每日資料關卡）",
           "evidence": [],
           "busy": false,
