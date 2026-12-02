@@ -231,9 +231,12 @@
       if (isDemo()) { S.plans = tidy(DEMO.map(fromPreset)); S.src = 'demo'; return; }
       /* 12-02「新會員優惠」說明：體驗天數＋到期後優惠期間由伺服器設定（#admin/grants、付款與訂單→優惠設定），不寫死 */
       call('/v1/grants/public', {}).then((g) => { if (g && g._s === 200) { const w = (g.welcome || [])[0]; S.promoCfg = { days: w ? w.days : 0, ...(g.payPromo || {}) }; if (S.paintPromo) S.paintPromo(); } }).catch(() => {});
+      /* 12-02 Andy「我這邊有隱藏的 就不能顯示在上面」：#articles 站主隱藏的分頁名單（跟 articles.js 同一支），比較表過濾用 */
+      const hp = call('/v1/articles/tabs', {}).then((t) => { const Ft = F(); if (t && t._s === 200 && Array.isArray(t.hidden) && Ft && Ft.setOwnerHid) Ft.setOwnerHid(t.hidden); }).catch(() => {});
       let j = await call('/v1/plans/public', {});
       /* 公開端點還沒部署（舊版 Worker）→ 管理者還可以用 admin 的那支拿到 */
       if ((!j || j._s !== 200) && A() && A().user() && A().user().admin) j = await call('/v1/admin/plans/get', {});
+      await hp;
       if (j && j._s === 200 && Array.isArray(j.plans) && j.plans.length) { S.plans = tidy(j.plans); S.src = 'server'; } else { S.plans = tidy(FALLBACK.slice()); S.src = 'fallback'; }
     })();
     try { await S.loading; } finally { S.loading = null; }
@@ -307,7 +310,7 @@
     return undefined;
   }
   /* 功能清單（方案權益用）：族群觀測另算；adminOnly（盤中即時、1／5／15 分 K，DECISIONS #326）只有管理者帳號有，不算方案權益 */
-  const boolFs = () => { const Ft = F(); return Ft ? Ft.list.filter((f) => f.kind === 'bool' && f.cat !== 'grp' && !f.adminOnly) : []; };
+  const boolFs = () => { const Ft = F(); return Ft ? Ft.list.filter((f) => f.kind === 'bool' && f.cat !== 'grp' && !f.adminOnly && !(Ft.hiddenByOwner && Ft.hiddenByOwner(f))) : []; };
   /* 自選清單：preset 的 watch{tabs,size}（tabs null＝不限頁）優先；後端範本只有 watch.tabs（features.js 的 limit 開關），有 watch.size 就一起寫 */
   function watchCell(p) {
     const Ft = F(), wt = Ft && Ft.byId('watch.tabs');
@@ -696,7 +699,7 @@
        權限頁有的功能都要出現：有差異的列在表裡、全部一樣的進「其他基礎功能」；四個方案都沒開（站主設不開放）的不顯示。 */
     const order = Ft.permOrder ? Ft.permOrder() : Ft.cats.filter((c) => c.id !== 'grp').map((c) => ({ cat: c, fs: Ft.inCat(c.id) }));
     order.forEach(({ cat: c, fs: all }) => {
-      const fs = all.filter((f) => !f.adminOnly && !f.ownerOnly && f.id !== 'watch.size' && (f.kind === 'bool' || f.kind === 'limit'));   // 每頁檔數併進「自選分頁數」那一格（watchCell）；僅管理的不是方案權益
+      const fs = all.filter((f) => !f.adminOnly && !f.ownerOnly && !(Ft.hiddenByOwner && Ft.hiddenByOwner(f)) && f.id !== 'watch.size' && (f.kind === 'bool' || f.kind === 'limit'));   // 每頁檔數併進「自選分頁數」那一格（watchCell）；僅管理的不是方案權益
       /* 同一列有方案寫「每日 N 次」時，不限的那格寫「不限」而不是 ✓（不然看起來像「有」但不知道幾次）*/
       const diff = fs.map((f) => { const cs = plans.map((p) => cell(p, f)); return [f, cs.some((x) => /^每日/.test(x.t)) ? cs.map((x) => (x.c === 'y' ? { c: 'y', t: '不限' } : x)) : cs]; }).filter(([f, cs]) => { if (new Set(cs.map((x) => x.t)).size > 1) return true; if (cs.every((x) => x.c === 'n')) return false; addSame(c.name, f.name); return false; });   // 2026-11-07：四個方案都沒開（暫不開放，例 stock.bigsmall）不算進「全部方案皆可用」
       if (!diff.length) return;

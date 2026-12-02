@@ -57,6 +57,8 @@ def _lp_ctx(b, st, W, admin):
             out = {"plans": st["plans"]}
         elif path == "/v1/admin/perm/list":
             out = {"rows": [], "users": [], "now": 0}
+        elif path == "/v1/articles/tabs":
+            out = {"hidden": ["all", "news", "intro", "know"]}  # 站主用眼睛關掉的分頁；科技透明圈沒有 showtech＝預設隱藏
         elif path == "/v1/admin/members":
             out = {"members": []}
         elif path == "/v1/admin/grants/defs/list":
@@ -111,7 +113,7 @@ def t_ladder_1202(b, base, code):
       /* 權限頁上每一個方案權益都要出現（表內一列或展開清單裡），四個方案都沒開的（art.live）不出現 */
       const inTable = new Set([...document.querySelectorAll('#prTable tr[data-f]')].map((t) => t.dataset.f));
       const shown = new Set([...inTable].map((k) => (F.byId(k) || {}).name).concat(names));
-      const miss = F.list.filter((f) => f.cat !== 'grp' && !f.adminOnly && !f.ownerOnly && f.id !== 'watch.size' && f.id !== 'art.live' && !shown.has(f.name)).map((f) => f.id);
+      const miss = F.list.filter((f) => f.cat !== 'grp' && !f.adminOnly && !f.ownerOnly && f.id !== 'watch.size' && f.id !== 'art.live' && !F.hiddenByOwner(f) && !(window.TwPricing.state().plans || []).every((p) => !F.effOf(p, f).on) && !shown.has(f.name)).map((f) => f.id);
       return { sorted: ids.every((k, j) => j === 0 || pos.get(ids[j - 1]) < pos.get(k)), n: ids.length, catsOk: JSON.stringify(cats) === JSON.stringify(catOrd), cats,
         dl: cell('art.video.dl'), draw: cell('stock.draw'), live: !!document.querySelector('#prTable tr[data-f="art.live"]') || names.includes((F.byId('art.live') || {}).name),
         n0, hidden0, nNames: names.length, open: list && !list.hidden, gOk: JSON.stringify(groups) === JSON.stringify(gOrd), groups, miss };
@@ -121,6 +123,14 @@ def t_ladder_1202(b, base, code):
        r["dl"] == ["—", "✓", "✓"] and r["draw"] == ["—", "—", "✓"] and not r["live"], r)
     ok(f"★ [{T}] 「其他基礎功能（N 項）」預設收起、點開列出 N 個名稱、依權限順序分組", r["hidden0"] is True and r["open"] and r["n0"] == r["nNames"] and r["n0"] > 0 and r["gOk"], r)
     ok(f"[{T}] 權限頁的方案權益一項都沒漏（表內或展開清單）", not r["miss"], r["miss"][:10])
+    hid = pg.evaluate("""() => {
+      const ids = ['art.cat.news', 'art.cat.intro', 'art.cat.know', 'art.ch.tech', 'art.ch.tech.text'];
+      const F = window.TwFeatures, names = ids.map((i) => F.byId(i) && F.byId(i).name);
+      const rows = ids.filter((i) => document.querySelector(`#prTable tr[data-f="${i}"]`));
+      const base = [...document.querySelectorAll('#prBaseList i')].map((x) => x.textContent).filter((t) => names.includes(t));
+      return { rows, base, flagged: ids.filter((i) => F.hiddenByOwner(F.byId(i))) };
+    }""")
+    ok(f"★ [{T}] 站主在精選文章隱藏的分頁（快訊／產業鏈／知識／科技透明圈）比較表與「其他基礎功能」都不列", not hid["rows"] and not hid["base"] and len(hid["flagged"]) == 5, hid)
     pg.evaluate("() => document.getElementById('prCmp').scrollIntoView({ block: 'start' })")
     pg.wait_for_timeout(300)
     pg.screenshot(path=f"{_LP_SHOT}/ladder_pricing_1440.png")
@@ -138,6 +148,9 @@ def t_ladder_1202(b, base, code):
       const cards = [...document.querySelectorAll('#pmCats .pmcat')].map((c) => c.dataset.cat), rows = [...document.querySelectorAll('#pmCats .pmrow[data-f]')].map((x) => x.dataset.f);
       return { cardsOk: JSON.stringify(cards) === JSON.stringify(ord.map((x) => x.cat.id)), rowsOk: JSON.stringify(rows) === JSON.stringify(ord.flatMap((x) => x.fs.map((f) => f.id))), cards }; }""")
     ok(f"[{T}] #admin/perm 卡片與卡內順序讀 TwFeatures.permOrder", r["cardsOk"] and r["rowsOk"], r)
+    wait_until(pg, "() => !!document.querySelector('#pmCats [data-qhid=\"art.cat.news\"]')", 6000)
+    hq = pg.evaluate("() => [...document.querySelectorAll('#pmCats [data-qhid]')].map((x) => x.dataset.qhid)")
+    ok(f"★ [{T}] #admin/perm 開放功能表同步標「已隱藏」（快訊／產業鏈／知識／科技透明圈）", set(["art.cat.news", "art.cat.intro", "art.cat.know", "art.ch.tech"]) <= set(hq), hq)
     # 切到「註冊會員」→ 把 3D 剖析圖每日次數改成 50（> Plus 10）→ 儲存 → 擋下、標紅、沒有送 plans/put
     pg.evaluate("() => { const b = document.querySelector('#ptTier button[data-tier=\"free\"]'); if (b) b.click(); }")
     wait_until(pg, "() => !!document.querySelector('#pmCats .pmrow[data-f=\"ind.3d\"] [data-limb]')", 6000)
@@ -158,8 +171,14 @@ def t_ladder_1202(b, base, code):
     pg.fill('#pmCats .pmlimpop input.pmlim', "3")
     pg.click('#pmCats .pmlimpop button[data-limok]')
     pg.click("#pmSaveGo")
-    ok(f"[{T}] 改回每日 3（≤ Plus）→ 儲存成功、送出 plans/put", bool(wait_until(pg, f"() => true", 800)) and len(st["puts"]) == n_put + 1 and not pg.evaluate("() => !!document.querySelector('#pmCats .pmrow.lad')"),
-       st["puts"][-1:] if st["puts"] else None)
+    for _ in range(40):
+        if len(st["puts"]) > n_put:
+            break
+        pg.wait_for_timeout(100)
+    # 假範本訪客沒寫單項次數（＝不限）→ 其他列本來就倒掛、照實標紅；這裡只看剛改的 3D 那列不再標紅
+    lad_gone = bool(wait_until(pg, "() => !document.querySelector('#pmCats .pmrow.lad[data-f=\"ind.3d\"]') && ![...document.querySelectorAll('#pmCats .pmrow.lad')].some((x) => /3D/.test(x.textContent))", 4000))
+    ok(f"[{T}] 改回每日 3（≤ Plus）→ 儲存成功、送出 plans/put", len(st["puts"]) == n_put + 1 and lad_gone,
+       [st["puts"][-1:] if st["puts"] else None, pg.evaluate("() => [...document.querySelectorAll('#pmCats .pmrow.lad')].map((x) => x.dataset.f || x.textContent.slice(0, 30))")])
     # 全站每日額度：註冊會員改成 20（Plus 不限 → 沒違反），訪客 15 ≤ 20 → 通過；Plus 改成 10（< 註冊會員 20？註冊會員現在 20）→ 擋
     r = pg.evaluate("""() => { const F = window.TwFeatures; const P = window.TW_PLAN_PRESETS;
       const plans = P.tiers.map((t) => ({ id: t.key, name: t.name, feats: t.feats, lims: t.lims || {}, dq: t.dq }));

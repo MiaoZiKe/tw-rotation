@@ -123,17 +123,17 @@
     { id: 'art.live', name: '文章底部「看即時數據」入口', cat: 'articles', def: true, kind: 'bool', desc: '每篇文章底部兩顆入口（資金流向排行、族群熱度）＋預約早鳥連結；關掉：整段不顯示', veil: [], mark: [], block: [] },
     /* ★ 2026-11-30（docs/site_plan/20261130_開放與收費規劃.md）：定價頁「預約早鳥」列（冷啟動期才出現；付款維持預約制、不扣款）。四個方案都開、不計次。 */
     { id: 'promo.early', name: '預約早鳥入口', cat: 'global', def: true, kind: 'bool', desc: '訂閱方案頁上方「預約早鳥」一列（付費開放時享終身折扣）；關掉：那一列不出現', veil: [], mark: [], block: [] },
-    Object.assign(box('art.cat.news', 'articles', '比比快訊（單篇）', ['#artPost[data-cat="news"]'], '「比比快訊」類別的文章內文（關掉：只有這一類的單篇蓋需開通卡，其他類別照常）'), { route: /^#article\//, qunit: '篇' }),
-    Object.assign(box('art.cat.intro', 'articles', '比比產業鏈（單篇）', ['#artPost[data-cat="intro"]'], '「比比產業鏈」類別的文章內文（關掉：只有這一類的單篇蓋需開通卡，其他類別照常）'), { route: /^#article\//, qunit: '篇' }),
-    Object.assign(box('art.cat.know', 'articles', '比比知識（單篇）', ['#artPost[data-cat="know"]'], '「比比知識」類別的文章內文（關掉：只有這一類的單篇蓋需開通卡，其他類別照常）'), { route: /^#article\//, qunit: '篇' }),
+    Object.assign(box('art.cat.news', 'articles', '比比快訊（單篇）', ['#artPost[data-cat="news"]'], '「比比快訊」類別的文章內文（關掉：只有這一類的單篇蓋需開通卡，其他類別照常）'), { route: /^#article\//, qunit: '篇', hideKey: 'news' }),
+    Object.assign(box('art.cat.intro', 'articles', '比比產業鏈（單篇）', ['#artPost[data-cat="intro"]'], '「比比產業鏈」類別的文章內文（關掉：只有這一類的單篇蓋需開通卡，其他類別照常）'), { route: /^#article\//, qunit: '篇', hideKey: 'intro' }),
+    Object.assign(box('art.cat.know', 'articles', '比比知識（單篇）', ['#artPost[data-cat="know"]'], '「比比知識」類別的文章內文（關掉：只有這一類的單篇蓋需開通卡，其他類別照常）'), { route: /^#article\//, qunit: '篇', hideKey: 'know' }),
     /* 2026-11-16 頻道解鎖（Andy：「有註冊且有追蹤頻道則可以看該頻道的所有文章」）：科技透明圈的「全部文章」清單頁。
        單篇用連結本來就能讀，這個鍵管的是「註冊會員從私訊連結解鎖後，看頻道全部文章」。訪客預設關（也沒有解鎖路徑）；體驗額度由 Andy 在「編輯：新會員體驗」設。 */
     Object.assign(box('art.ch.tech', 'articles', '科技透明圈全部文章（頻道清單）', ['#artCard[data-cat="tech"]'], '科技透明圈頻道的全部文章清單：註冊會員從 IG 私訊連結解鎖後可看（單篇連結不受這個鍵管）；每日次數＝每天進幾次'),
-      { route: /^#articles\/tech/, qunit: '看' }),
+      { route: /^#articles\/tech/, qunit: '看', hideKey: 'tech' }),
     /* 2026-12-01 Andy：「科技透明圈精選內容要多一個文章入口，和影片分開放」「文章需要按照類別分」→ tech 分頁的「文章」子入口（#articles/tech/text）。
        新功能鍵（CLAUDE.md 11-02）：訪客關、註冊會員以上開；體驗額度不預設，由 Andy 在「編輯：新會員體驗」設。 */
     Object.assign(box('art.ch.tech.text', 'articles', '科技透明圈：文章入口（依類別）', ['#artCard[data-cat="tech"][data-kind="text"]'], '科技透明圈頻道的「文章」子入口：純文字長文（私訊完整文章等），依七大主群分類篩選；每日次數＝每天進幾次'),
-      { route: /^#articles\/tech\/text/, qunit: '看' }),
+      { route: /^#articles\/tech\/text/, qunit: '看', hideKey: 'tech' }),
     // ---- 資金流向
     /* ★ 2026-11-30 規劃（docs/site_plan/20261130_開放與收費規劃.md）：進階功能訪客每天 1 次、註冊會員每天 5 次（第 2 次起冷啟動卡叫訪客免費註冊）；範本 lims 有寫就以範本為準，Andy 在 #admin/perm 可改 */ 
     Object.assign(box('flow.rot', 'flow', '輪動時鐘＋族群資金排行', ['#flowRotCard'], '族群相對強弱四象限與成交值／法人排行（同一張卡）'), { limBy: { guest: 1, free: 5 } }),
@@ -687,6 +687,27 @@
     return { plans: cp, changes: changes };
   }
 
+  /* ★ 2026-12-02 Andy：「我這邊有隱藏的 就不能顯示在上面」—— #articles 站主用眼睛關掉的分頁（伺服器 /v1/articles/tabs），
+     對應的功能鍵（hideKey＝文章分頁 key）在 #pricing 比較表、「其他基礎功能」不列，#admin/perm 標「已隱藏」。
+     名單來源跟 articles.js 同一份：先用上次存的 tw.art.hid（第一眼），setOwnerHid() 拿到伺服器結果再蓋掉。
+     頻道分頁（PRIV：tech 等）預設隱藏，伺服器名單裡有 'show'+key 才算公開（跟 articles.js withPriv 同口徑）。 */
+  var PRIV_TABS = ['tech', 'ligu', 'caffaine', 'healing'];
+  var OWN_HID = null;
+  function ownerHid() {
+    if (OWN_HID) return OWN_HID;
+    var a = [];
+    try { a = JSON.parse(localStorage.getItem(window.TW_PREVIEW ? 'tw.art.hid.pv' : 'tw.art.hid') || '[]'); } catch (e) { a = []; }
+    return setOwnerHid(Array.isArray(a) ? a : [], true);
+  }
+  function setOwnerHid(arr, cacheOnly) {
+    var h = {};
+    (arr || []).forEach(function (k) { if (typeof k === 'string') h[k] = 1; });
+    PRIV_TABS.forEach(function (k) { if (h['show' + k]) delete h[k]; else h[k] = 1; });
+    OWN_HID = h;
+    if (!cacheOnly) try { window.dispatchEvent(new CustomEvent('tw:ownerhid')); } catch (e) { /* 舊瀏覽器 */ }
+    return h;
+  }
+  function hiddenByOwner(f) { return !!(f && f.hideKey && ownerHid()[f.hideKey]); }
   window.TwFeatures = { list: LIST, cats: CATS, byId: function (id) { return BY[id] || null; }, defaults: defaults, defOf: defOf, limDefaults: limDefaults, inCat: inCat, grpKey: grpKey, addGroups: addGroups, bySub: bySub,
-    permOrder: permOrder, ladder: ladder, effOf: effOf, ladderCheck: ladderCheck, ladderFix: ladderFix, ladName: ladName };
+    permOrder: permOrder, ladder: ladder, effOf: effOf, ladderCheck: ladderCheck, ladderFix: ladderFix, ladName: ladName, hiddenByOwner: hiddenByOwner, setOwnerHid: setOwnerHid };
 })();

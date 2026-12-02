@@ -706,6 +706,7 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
 /* 2026-10-10：「單一功能」「不開放」標在分類卡那一列名稱右邊（從小卡搬下來，Andy：「納入下方對應選項內，並標註這屬單一功能」）*/
 #v-admin #pmCats .pmrow .pmtx small.pmtg{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}
 #v-admin #pmCats .pmrow .pmtx small.pmtg .pmds{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#v-admin .pmone.pmhid{color:var(--ink-2);background:transparent;border-style:dashed;border-color:var(--ink-3)}
 #v-admin .pmone{flex:none;display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;color:var(--amber,#f5b942);background:color-mix(in srgb,var(--amber,#f5b942) 14%,transparent);border:1px solid color-mix(in srgb,var(--amber,#f5b942) 45%,transparent)}
 #v-admin .pmoffx{flex:none;display:inline-flex;align-items:center;height:20px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;border:1px solid color-mix(in srgb,#ff6b7a 55%,transparent);background:color-mix(in srgb,#ff6b7a 12%,transparent);overflow:hidden}
 #v-admin .pmoffx .pmoffl{padding:0 7px;color:#ff6b7a}
@@ -2095,6 +2096,8 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
     colsFromServer();   // 2026-11-10 會員表欄位順序從伺服器取（不等名單；回來時若不同再重畫）
     await loadFeatures();
     if (!FT()) { v.querySelector('#pmCats').innerHTML = '<div class="card"><p class="err">讀不到功能清單</p></div>'; return; }
+    /* 12-02 Andy「我這邊有隱藏的 就不能顯示在上面」：#articles 眼睛關掉的分頁名單 → 對應功能列標「已隱藏」（features.js hiddenByOwner）*/
+    A.call('/v1/articles/tabs', {}).then((t) => { if (t && t._s === 200 && Array.isArray(t.hidden) && FT().setOwnerHid) { FT().setOwnerHid(t.hidden); if (tabOf() === tab) paintCats(); } }).catch(() => {});
     const [pl, li, mm, gd, iv] = await Promise.all([A.call('/v1/admin/plans/get', {}), permListAll(A), A.call('/v1/admin/members', {}), A.call('/v1/admin/grants/defs/list', {}), A.call('/v1/admin/invite/stats', {}).catch(() => null)]);
     setInv(iv);
     if (tabOf() !== tab) return;
@@ -2969,13 +2972,14 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
     return { act, off };
   }
   function rowTags(T, f) {
-    if (!T) return '';
+    const hidT = FT().hiddenByOwner && FT().hiddenByOwner(f) ? `<span class="pmone pmhid" data-qhid="${esc(f.id)}" title="站主在精選文章把這個分頁隱藏了：方案比較表不列，一般觀眾看不到入口">已隱藏</span>` : '';
+    if (!T) return hidT;
     const unitT = { tab: '切分頁', filter: '篩選', drill: '下鑽', obj: '看' };
     let o = '';
     if (T.act.has(f.id) || f.act) o += `<span class="pmone" data-qact="${esc(f.id)}" title="單一功能：不吃全站每日額度，這一項自己算次數${f.act ? '（' + (unitT[f.act] || '次') + '）' : ''}">單一功能${T.act.has(f.id) ? ' ' + T.act.get(f.id) + '/日' : ''}</span>`;
     const x = T.off.get(f.id);
     if (x) o += `<span class="pmoffx" data-qoff="${esc(f.id)}"><span class="pmoffl" title="${x.sw ? '開關關閉' : '每日 0 次'}">不開放</span><button type="button" class="pmqx-open" data-qopen="${esc(f.id)}" aria-label="打開 ${esc(f.name)}">打開</button></span>`;
-    return o;
+    return hidT + o;
   }
   function catRows(fs, cur, base, saved, now, ready, compact) {
     const TG = compact ? null : rowTagsOf();
