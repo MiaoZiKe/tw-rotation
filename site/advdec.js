@@ -108,16 +108,22 @@
     var W = grid.clientWidth || 560;
     var date = ctx.date ? String(ctx.date).slice(5).replace('-', '/') + ' 盤後' : '盤後';
     var gs = groupsOf();
+    /* 2026-12-02 Andy「我點擊漲停，右邊字卡會顯示漲停的，其餘反灰」：並排時有篩選，不符合的族群留在原位反灰（不可點），不直接拿掉 */
+    if (S.wide && S.sel.size && !S.group) {
+      var keep = new Set(gs.map(function (g) { return g.name; })), sv = S.sel; S.sel = new Set();
+      var all = groupsOf(); S.sel = sv;
+      all.forEach(function (g) { if (!keep.has(g.name)) { g.dim = true; gs.push(g); } });
+    }
     var cur = S.group ? gs.filter(function (g) { return g.name === S.group; })[0] : null;
     if (S.group && !cur) { S.group = null; wrap.dataset.group = ''; }
     if (!cur) {
-      var m = gs.reduce(function (a, g) { return a + g.n; }, 0);
-      subLine('<span>' + gs.length + ' 個族群・' + (S.sel.size ? '符合 ' : '共 ') + m + ' 檔</span><span class="m">' + esc(date) + '</span>', LEG);
+      var on = gs.filter(function (g) { return !g.dim; }), m = on.reduce(function (a, g) { return a + g.n; }, 0);
+      subLine('<span>' + on.length + ' 個族群・' + (S.sel.size ? '符合 ' : '共 ') + m + ' 檔</span><span class="m">' + esc(date) + '</span>', LEG);
       if (!gs.length) { grid.innerHTML = '<div class="adt-empty">' + esc(ctx.mktName) + '沒有符合這些級距的股票</div>'; return; }
       var minW = innerWidth <= 640 ? 96 : 112;
       grid.innerHTML = layRows(gs.map(function (g) {
         var t = tint(g.avg);
-        return '<button type="button" class="adt-g" data-g="' + esc(g.name) + '" data-n="' + g.n + '" data-avg="' + (Math.round(g.avg * 10000) / 10000) + '" data-lu="' + g.lu + '" data-ld="' + g.ld + '" style="--tb:' + t.bg + ';--tf:' + t.fg + '" title="' + esc(g.name + '：平均 ' + pct(g.avg) + '，' + g.n + ' 檔' + (S.sel.size ? '（符合級距；族群共 ' + g.total + ' 檔）' : '') + (g.lu ? '，漲停 ' + g.lu : '') + (g.ld ? '，跌停 ' + g.ld : '')) + '">'
+        return '<button type="button" class="adt-g' + (g.dim ? ' dim" disabled aria-disabled="true' : '') + '" data-g="' + esc(g.name) + '" data-n="' + g.n + '" data-avg="' + (Math.round(g.avg * 10000) / 10000) + '" data-lu="' + g.lu + '" data-ld="' + g.ld + '" style="--tb:' + t.bg + ';--tf:' + t.fg + '" title="' + esc(g.name + '：平均 ' + pct(g.avg) + '，' + g.n + ' 檔' + (S.sel.size ? '（符合級距；族群共 ' + g.total + ' 檔）' : '') + (g.lu ? '，漲停 ' + g.lu : '') + (g.ld ? '，跌停 ' + g.ld : '')) + '">'
           + '<span class="nm">' + esc(g.name) + '</span><span class="ln"><b class="pc">' + pct(g.avg) + '</b>'
           + (g.lu ? '<b class="lim">漲停' + g.lu + '</b>' : '') + (g.ld ? '<b class="lim">跌停' + g.ld + '</b>' : '') + '</span></button>';
       }), W, minW, '個族群');
