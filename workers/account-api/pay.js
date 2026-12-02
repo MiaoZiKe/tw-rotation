@@ -60,8 +60,11 @@ const PAY_PERIOD_SYNC_MS = 6 * 3600 * 1000;   // 定期定額對帳：每筆最�
    體驗天數本身在 #admin/grants「新會員體驗」設定（grant_defs welcome.days）。
    · trial：新會員體驗（welcome）到期後 trialDays 天內訂閱，享 trialPct 折（單次、不自動續扣）；超過就恢復原價。
    · early：曾按「預約早鳥」（sub_requests 備註開頭 [預約早鳥]）的會員，終身享 earlyPct 折（同樣不自動續扣，續訂用同價）。
-   兩者不疊加，取折扣較多的一個。pct＝折扣百分比（20＝打 8 折）。 */
-export const PAY_PROMO = { trialPct: 20, trialDays: 14, earlyPct: 20 };
+   兩者不疊加，取折扣較多的一個。pct＝折扣百分比（20＝打 8 折）。
+   ★ 12-02 Andy：「折扣照用／改成8折且改體驗後7天內」→ 兩種都 8 折、不疊加；到期優惠期間 14 天 → 體驗結束後 7 天內。
+     線上若已有管理區存值（kv 'pay_promo'），payInit 會一次性改回這組預設（PAY_PROMO_REV，寫 pay_events 'promo_migrate' 稽核）。 */
+export const PAY_PROMO = { trialPct: 20, trialDays: 7, earlyPct: 20 };
+const PAY_PROMO_REV = '20261202-7d';
 const promoInt = (x, lo, hi) => { const n = Number(x); return Number.isInteger(n) && n >= lo && n <= hi ? n : null; };
 const PAY_RENEW_DAYS = 7;                // 轉帳會員：到期前 7 天與 1 天提醒
 export const PAY_STATUS = { pending: '待付款', review: '待確認', paid: '已入帳', active: '已開通', failed: '失敗', rejected: '已退回', expired: '已逾期', refunded: '已退款', cancelled: '已取消（未付款）', superseded: '已被取代' };
@@ -117,6 +120,12 @@ export function installPay(Hub, H) {
     const rqCols = new Set(this.q('PRAGMA table_info(sub_requests)').map((c) => c.name));
     for (const [c, t] of [['close_reason', 'TEXT'], ['closed_at', 'INTEGER'], ['closed_by', 'TEXT'], ['pinned', 'INTEGER']]) if (!rqCols.has(c)) this.q(`ALTER TABLE sub_requests ADD COLUMN ${c} ${t}`);
     if (!this.q('PRAGMA table_info(refunds)').some((c) => c.name === 'req')) this.q('ALTER TABLE refunds ADD COLUMN req TEXT');
+    /* 12-02 優惠改版：舊存值（例如 14 天）一次性換成 Andy 新拍板的預設；之後管理區再改照常生效（版本號只跑一次） */
+    if (this.kv('pay_promo_rev') !== PAY_PROMO_REV) {
+      const old = this.kv('pay_promo') || '';
+      if (old) { this.setKv('pay_promo', ''); this.payEv('', 'promo_migrate', { by: 'system', from: old.slice(0, 200), to: JSON.stringify(PAY_PROMO) }); }
+      this.setKv('pay_promo_rev', PAY_PROMO_REV);
+    }
     this._payOk = true;
   };
   Hub.prototype.payEv = function (oid, kind, detail) {

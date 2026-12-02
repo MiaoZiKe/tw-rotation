@@ -256,7 +256,8 @@
     const c = S.promoCfg || {}, zhe = (p) => (p > 0 ? `${(100 - p) / 10} 折` : '');
     const a = c.days > 0 ? `新註冊會員先享 ${c.days} 天 Plus 研究功能體驗` : '新註冊會員先享 Plus 研究功能體驗';
     const b = c.trialDays === 0 || c.trialPct === 0 ? '' : c.trialDays > 0 ? `；體驗到期後 ${c.trialDays} 天內訂閱享${zhe(c.trialPct) || '優惠價'}，超過恢復原價` : '；體驗到期後一段期間內訂閱享優惠價，超過恢復原價';
-    const e = c.earlyPct === 0 ? '' : '。曾預約早鳥的會員，結帳時自動套用終身折扣';
+    /* 12-02 Andy「折扣照用／改成8折且改體驗後7天內」：早鳥也寫出折數；兩種不疊加 */
+    const e = c.earlyPct === 0 ? '' : `。曾預約早鳥的會員，結帳時自動套用終身${zhe(c.earlyPct) || '折扣'}${b ? '（兩種優惠不疊加）' : ''}`;
     return a + b + e + '（金額以結帳頁為準）。';
   }
   S.paintPromo = () => { const el = document.getElementById('prPromoT'); if (el) el.textContent = promoTxt(); };

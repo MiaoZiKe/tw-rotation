@@ -920,7 +920,7 @@ test('措施 5 通知：申請送出 → 管理者鈴鐺；申請被自動結案
   assert.ok(db.prepare("SELECT 1 FROM user_notices WHERE email = 'bob@example.com' AND title = '你的取消訂閱申請已結案'").get(), '被新訂單結案 → 會員收到結案通知');
 });
 
-test('優惠價 12-02：體驗到期 14 天內打折且不自動續扣、超過恢復原價；預約早鳥終身折扣；不疊加', async () => {
+test('優惠價 12-02（Andy 改體驗結束後 7 天內、8 折）：體驗到期 7 天內打折且不自動續扣、超過恢復原價；預約早鳥終身折扣；不疊加', async () => {
   const { hub, db, bob } = await setup();
   const uid = db.prepare("SELECT uid FROM users WHERE email = 'bob@example.com'").get().uid;
   const quote = async () => (await pj(hub, '/v1/pay/quote', { t: bob, plan: 'plus', period: 'month' })).j;
@@ -931,11 +931,27 @@ test('優惠價 12-02：體驗到期 14 天內打折且不自動續扣、超過�
   const c = await ecCreate(hub, bob, { recur: true });
   assert.equal(c.amount, 239);
   assert.equal(c.fields.PeriodAmount, undefined, '優惠價單次，不送定期定額');
-  hub.q('UPDATE grants SET end_ = ? WHERE uid = ?', clock - 15 * DAY, uid);
-  assert.equal((await quote()).amount, 299, '到期超過 14 天恢復原價');
+  hub.q('UPDATE grants SET end_ = ? WHERE uid = ?', clock - 6 * DAY, uid);
+  assert.equal((await quote()).amount, 239, '到期後 6 天仍在 7 天內＝8 折');
+  hub.q('UPDATE grants SET end_ = ? WHERE uid = ?', clock - 8 * DAY, uid);
+  assert.equal((await quote()).amount, 299, '到期超過 7 天恢復原價');
   hub.q("INSERT INTO sub_requests (id, uid, email, contact, plan, period, note, created, status) VALUES ('r1', ?, 'bob@example.com', '', 'plus', 'month', '[預約早鳥] x', ?, 'new')", uid, clock);
   q = await quote();
   assert.deepEqual([q.amount, q.promo.kind], [239, 'early'], '預約過的終身折扣');
+  hub.q('UPDATE grants SET end_ = ? WHERE uid = ?', clock - 2 * DAY, uid);
+  q = await quote();
+  assert.deepEqual([q.amount, q.promo.pct], [239, 20], '兩種都符合也只打一次 8 折（不疊加）');
+});
+
+test('優惠 12-02 一次性遷移：線上舊存值（14 天）換成新預設 7 天、寫稽核；之後管理區再改照常生效', async () => {
+  const { hub, db, andy } = await setup();
+  hub.setKv('pay_promo', JSON.stringify({ trialPct: 20, trialDays: 14, earlyPct: 20 })); hub.setKv('pay_promo_rev', '');
+  hub._payOk = false; hub.payInit();
+  assert.deepEqual(hub.payPromoCfg(), { trialPct: 20, trialDays: 7, earlyPct: 20, custom: false });
+  assert.ok(db.prepare("SELECT 1 FROM pay_events WHERE kind = 'promo_migrate'").get(), '遷移留稽核');
+  await pj(hub, '/v1/admin/pay/promo/put', { t: andy, trialPct: 30, trialDays: 10, earlyPct: 20 });
+  hub._payOk = false; hub.payInit();
+  assert.equal(hub.payPromoCfg().trialDays, 10, '遷移只跑一次，不會蓋掉之後的設定');
 });
 
 test('優惠設定可在管理區調整 12-02：期間天數、折數改了立即生效；壞值擋下；重設回預設；非管理者不能改', async () => {
@@ -943,7 +959,7 @@ test('優惠設定可在管理區調整 12-02：期間天數、折數改了立�
   const uid = db.prepare("SELECT uid FROM users WHERE email = 'bob@example.com'").get().uid;
   const quote = async () => (await pj(hub, '/v1/pay/quote', { t: bob, plan: 'plus', period: 'month' })).j;
   hub.q("INSERT INTO grants (uid, gid, start, end_) VALUES (?, 'welcome', ?, ?)", uid, clock - 40 * DAY, clock - 20 * DAY);
-  assert.equal((await quote()).amount, 299, '預設 14 天：到期 20 天＝原價');
+  assert.equal((await quote()).amount, 299, '預設 7 天：到期 20 天＝原價');
   assert.equal((await pj(hub, '/v1/admin/pay/promo/put', { t: bob, trialPct: 30, trialDays: 30, earlyPct: 10 })).s, 403, '會員不能改');
   assert.equal((await pj(hub, '/v1/admin/pay/promo/put', { t: andy, trialPct: 95, trialDays: 30, earlyPct: 10 })).s, 400, '折扣超過 90% 擋下');
   const r = await pj(hub, '/v1/admin/pay/promo/put', { t: andy, trialPct: 30, trialDays: 30, earlyPct: 10 });
@@ -952,7 +968,7 @@ test('優惠設定可在管理區調整 12-02：期間天數、折數改了立�
   assert.deepEqual([q.amount, q.promo.kind], [209, 'trial'], '改成 30 天 7 折：到期 20 天＝209');
   assert.equal((await pj(hub, '/v1/grants/public', {})).j.payPromo.trialDays, 30, '公開端點給訂閱頁顯示天數');
   await pj(hub, '/v1/admin/pay/promo/put', { t: andy, reset: true });
-  assert.equal((await quote()).amount, 299, '重設回預設 14 天＝原價');
+  assert.equal((await quote()).amount, 299, '重設回預設 7 天＝原價');
 });
 
 test('早鳥價鎖定 12-02：先買的人之後調漲照原價續訂；新會員用新價；沒開通的單不鎖', async () => {
