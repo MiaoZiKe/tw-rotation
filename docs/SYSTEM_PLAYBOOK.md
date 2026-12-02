@@ -4,7 +4,7 @@
 > 本索引只涵蓋 repo `MiaoZiKe/tw-rotation` 分支 `main`。ai-mp4（私有）見第 I 區與文末缺口。日期＝該檔最後一次 commit（git log -1 --format=%cs）。
 
 
-## A. 入口與總規則（新對話第一批要讀）（13 份）
+## A. 入口與總規則（新對話第一批要讀）（15 份）
 
 | 路徑（tw-rotation／main） | 管什麼 | 最後更新 |
 |---|---|---|
@@ -21,6 +21,8 @@
 | `docs/BACKUP_RUNBOOK.md` | Andy 說「備份」時照做的流程 | 2026-11-23 |
 | `docs/preview.md` | preview/<名稱> 預覽分支做法與網址 | 2026-11-23 |
 | `docs/launch_standard.md` | 上架標準與上架前清單（Andy 說「上架」要逐條提醒） | 2026-11-23 |
+| `docs/rules/CLAUDE_full_20261130.md` | CLAUDE.md 瘦身前完整版（CLAUDE.md 內「（§X）」細節都在這搜 X） | 2026-11-30 |
+| `docs/rules/CLAUDE_slim_check_20261130.md` | CLAUDE.md 瘦身對照清單（每條★規則對應新檔位置） | 2026-11-30 |
 
 ## B. 網站系統與資料管線（51 份）
 
