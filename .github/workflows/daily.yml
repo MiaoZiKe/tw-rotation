@@ -337,6 +337,10 @@ jobs:
         if: steps.fetch.outputs.inst_new != 'false' && steps.fetch.outputs.rebuild != 'false'
         continue-on-error: true
         run: python scripts/preview_inject.py
+      # 2026-12-02 隱藏文章防直取：可被站主隱藏的文章清單與全文不上網站（含 preview/*），前端改向會員 Worker /v1/articles/file 要
+      - name: 拿掉可被隱藏的文章檔（改由會員 Worker 依隱藏名單給）
+        if: steps.fetch.outputs.inst_new != 'false' && steps.fetch.outputs.rebuild != 'false'
+        run: python scripts/strip_hidden_articles.py site
       - name: 上傳網站
         if: steps.fetch.outputs.inst_new != 'false' && steps.fetch.outputs.rebuild != 'false'
         uses: actions/upload-pages-artifact@v3

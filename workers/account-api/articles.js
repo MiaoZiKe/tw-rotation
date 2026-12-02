@@ -619,6 +619,8 @@ export function installArticles(Hub, EXPORT_TABLES) {
       const row = this.q('SELECT json FROM article_body WHERE id = ?', id)[0];
       if (!row) return this.json(req, { error: 'not_found' }, 404);          // 沒有這篇不扣額度
       let post; try { post = JSON.parse(row.json); } catch (e) { return this.json(req, { error: 'server' }, 500); }
+      /* 12-02 隱藏文章防直取：站主用眼睛關掉的分類（articles_hidden_tabs），非站主一律當作沒有這篇（付費會員也一樣、不扣額度） */
+      if (!this.isAdmin(v.user) && post.cat && hiddenTabs(this).includes(String(post.cat))) return this.json(req, { error: 'not_found' }, 404);
       if (lim === Infinity) return this.json(req, { ok: true, post, limit: null, reads: [] });
       /* 管理區仍可對某方案整個關掉精選文章或某類別（features.js art.read、art.cat.<類別>）：伺服器也照關，不是只有畫面 */
       const feats = this.effective(String(v.user.email || '').toLowerCase()).feats;
@@ -631,6 +633,81 @@ export function installArticles(Hub, EXPORT_TABLES) {
       return this.json(req, { ok: true, post, limit: lim, reads: reads() });
     },
   });
+  /* ============================================================================ 2026-12-02 隱藏文章防直取
+     問題：站主用眼睛隱藏的分類／頻道，清單與全文原本是公開靜態檔（articles/index.json、articles/<頻道>/…），直接打網址就拿得到。
+     做法：部署時把「可被隱藏」的文章檔全部從網站產物拿掉（scripts/strip_hidden_articles.py），改走這條路由：
+       POST /v1/articles/file {path, t?, tc?} → {ok, data} ｜ 404 {error:'not_found'}（隱藏、或沒有這個檔，一律同一個回應，不透露存在與否）
+       path：index｜premarket｜postmarket｜posts/<id>｜<頻道>/index｜<頻道>/<id>（不含 .json）
+     規則（伺服器當下的隱藏名單說了算，站主切換即時生效）：
+       · 站主（帶 t 且是管理者）：全部給（清單不過濾，畫面自己畫成變淡＋刪除線）。
+       · 一般三類清單 index：非站主拿掉「分類被隱藏」與「單篇被隱藏」的項目；全部被隱藏＝空清單。
+       · posts/<id>：那篇的分類被隱藏、或單篇被隱藏 → 404。
+       · 頻道（tech、ligu…）：預設隱藏，名單裡有 show<頻道> 才公開；未公開時只有站主，
+         或帶 IG 私訊憑證 tc（比對 articles/unlock.json 的 sha256）：單篇＝任何人、清單＝已登入會員（跟前端原本的解鎖規則一樣）。
+       · 資料來源：repo 的 site/articles/（raw.githubusercontent.com，邊緣快取 60 秒）。repo 是公開的 —— 這條路由擋的是「網站」這個入口，
+         repo 原始碼那條要把全文移出 repo 才擋得掉（已列後續）。
+     ============================================================================ */
+  const SRC_BASE = 'https://raw.githubusercontent.com/MiaoZiKe/tw-rotation/main/site/articles/';
+  const FP_RE = /^(?:([a-z]{2,20})\/)?([A-Za-z0-9._-]{4,80})$/;
+  const TOP_FILES = new Set(['index', 'premarket', 'postmarket']);
+  const srcJson = async (hub, p) => {
+    const base = String(hub.env.ARTICLES_SRC || SRC_BASE);
+    try {
+      const r = await fetch(base + p + '.json', { cf: { cacheTtl: 60, cacheEverything: true }, signal: AbortSignal.timeout(8000) });
+      if (r.status === 404) return null;   // 沒有這個檔
+      if (!r.ok) return undefined;         // 來源暫時讀不到（不是「沒有」）
+      const j = await r.json();
+      return j && typeof j === 'object' && !Array.isArray(j) ? j : null;
+    } catch (e) { return undefined; }
+  };
+  const sha256Hex = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map((x) => x.toString(16).padStart(2, '0')).join('');
+  const tcOk = async (hub, k, tc) => {
+    if (!/^[\w-]{4,40}$/.test(String(tc || ''))) return false;
+    const u = await srcJson(hub, 'unlock');
+    const hs = u && u[k] && Array.isArray(u[k].sha256) ? u[k].sha256 : [];
+    return hs.length > 0 && hs.includes(await sha256Hex(String(tc)));
+  };
+  Object.assign(Hub.prototype.subRoutes, {
+    '/v1/articles/file': async function (req, b) {
+      const path = String((b && b.path) || '');
+      const m = FP_RE.exec(path);
+      if (!m) return this.json(req, { error: 'bad_path' }, 400);
+      const dir = m[1] || '', name = m[2];
+      if (!dir ? !TOP_FILES.has(name) : (name !== 'index' && !ID_RE.test(name))) return this.json(req, { error: 'bad_path' }, 400);
+      const NONE = () => this.json(req, { error: 'not_found' }, 404);
+      const GOT = (j) => (j === undefined ? this.json(req, { error: 'src' }, 503) : NONE());   // 來源讀不到回 503（前端會退回靜態檔；正式站靜態檔已拿掉，退回也拿不到）
+      const tabs = new Set(hiddenTabs(this)), hidIds = new Set(hiddenIds(this));
+      const adm = await isAdm(this, b);
+      const keep = (a) => !!a && typeof a === 'object' && !hidIds.has(a.id);
+      if (!dir) {
+        if (name !== 'index' && tabs.has(name) && !adm) return NONE();
+        const j = await srcJson(this, name); if (!j) return GOT(j);
+        if (name === 'index' && !adm) j.articles = (Array.isArray(j.articles) ? j.articles : []).filter((a) => keep(a) && typeof a.cat === 'string' && !tabs.has(a.cat));
+        return this.json(req, { ok: true, data: j });
+      }
+      if (dir === 'posts') {
+        if (!adm && hidIds.has(name)) return NONE();
+        const j = await srcJson(this, 'posts/' + name); if (!j) return GOT(j);
+        if (!adm) {
+          let cat = typeof j.cat === 'string' ? j.cat : '';
+          if (!cat) { const ix = await srcJson(this, 'index'); const e = ix && Array.isArray(ix.articles) ? ix.articles.find((a) => a && a.id === name) : null; cat = e && typeof e.cat === 'string' ? e.cat : ''; }
+          if (!cat || tabs.has(cat)) return NONE();
+        }
+        return this.json(req, { ok: true, data: j });
+      }
+      if (name !== 'index' && !adm && hidIds.has(name)) return NONE();
+      let ok = adm || tabs.has('show' + dir);
+      if (!ok && b && b.tc && (await tcOk(this, dir, b.tc))) {
+        if (name !== 'index') ok = true;
+        else { let v = null; try { v = b.t ? await this.verify(b.t) : null; } catch (e) { v = null; } ok = !!v; }
+      }
+      if (!ok) return NONE();
+      const j = await srcJson(this, dir + '/' + name); if (!j) return GOT(j);
+      if (name === 'index' && !adm) j.articles = (Array.isArray(j.articles) ? j.articles : []).filter(keep);
+      return this.json(req, { ok: true, data: j });
+    },
+  });
+
   /* 機器路由寫入全文：{op:'put_body', id, json:{…整篇文章…}}；json 必須有 title 與 blocks[]，json.id 若有必須等於 id */
   Hub.prototype.artPutBody = function (req, b) {
     const id = String(b.id || '');

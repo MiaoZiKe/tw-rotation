@@ -7,6 +7,11 @@
 
 - 2026-11-16 頻道③ CaffAIne 第一支 Reels（AI 代理：看、做、檢查，ai-mp4 caffaine-agent-loop）：Andy 11-16 決定不發。佇列資料夾沒有推進 main、隱藏文章沒做、dm_config.json 沒動（留言私訊維持關閉）。⚠ 待清：影片已推到 `media/caffaine/20261116_agent_loop` 分支，但工作流 `clean` 只清佇列裡發過的資料夾、清不到它，這個 session 刪分支被代理擋（HTTP 403）；之後有權限的 session 執行 `git push origin --delete media/caffaine/20261116_agent_loop`（social-ops-lead）。
 
+## 2026-12-02 隱藏文章防直取（子聊天室；問題：#articles 眼睛隱藏的分類／頻道，清單與全文是公開靜態檔，直接打網址、F12 拿得到）
+- 做法：部署時 `scripts/strip_hidden_articles.py site` 把可被隱藏的文章檔全部拿掉（articles/index.json、premarket/postmarket.json、posts/*、各頻道資料夾 *.json；留 unlock.json、topics.json、LOGO），pages.yml／daily.yml 上傳前都跑；前端 `artFile()` 改向會員 Worker `POST /v1/articles/file {path,t?,tc?}` 要，伺服器依當下隱藏名單＋站主身分決定（站主全拿；非站主：分類隱藏／單篇隱藏一律 404；頻道要 show<key> 或 IG 私訊憑證 tc）。來源＝raw.githubusercontent.com main（邊緣快取 60 秒）。`/v1/articles/get` 也加擋隱藏分類（付費會員原本拿得到）。
+- 驗收：Worker `tests/hidden_articles.test.mjs`（未登入／一般會員取不到、站主取得到、開眼即時生效）已加進 deploy-account-worker.yml；pytest `tests/test_strip_hidden_articles.py`。_uitest 只驗了 精選文章分頁1016、精選文章分級1016（0 問題）、哩股哩股文章1115／單篇公開1020／防白嫖後端1016（與改動前失敗項完全相同，舊段落與內容不同步，非本次造成）、桌機守門1008（本容器 networkidle 逾時，改動前同樣逾時）。
+- ⚠️ 未解：repo 是公開的，GitHub 原始碼仍讀得到這些 JSON；根治要把全文移出 repo（牽動談晴說礙／CaffAIne／哩股自動發文管線），待主控排。次要：/v1/articles/stats、/v1/articles/hidden 仍公開文章 id（無內文）。
+
 ## 2026-12-02 信用交易頁資料補齊（⑤子聊天室；Andy：「#market/credit 信用交易 這邊為何資訊這麼少」）
 - **根因①（上市＋上櫃維持率整張空白）**：不是排程沒跑——`margin_total_otc` 每天都有寫（11-06 起 18 天），但櫃買 OpenAPI 只有個股融資「張數」、沒有整體「融資金額」，FinMind 整體融資表只含上市 → 上櫃分母 `margin_money` 永遠 NaN，上櫃與合計兩段一直停在「資料累積中」。
 - **修法**：`pipeline/compute/mktfut.py` 新增 `otc_money_est()`：個股融資借款成本追蹤（買進張數×收盤×六成累加、減少依均價扣），同法套上市後用官方 MarginPurchaseMoney 近 20 日中位數校準。對照櫃買 2025-11 公布值（時報轉載）誤差 0.1～1%（11-26 官方 1047.34 億／估 1049.4）。有官方金額的日子用官方；列上標 `money_est`，前端顯示「上櫃分母估算」。從資料湖現有 `margin_daily`（2021 起）直接回補：上櫃／合計 1,300 天，2021-07-27 起。資料湖沒有改寫。

@@ -890,6 +890,22 @@
 
   /* ------------------------------------------------------------------ 資料 */
   const fetchJson = (url) => fetch(url, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
+  /* 2026-12-02 隱藏文章防直取：可被隱藏的文章檔（一般清單、舊全文、消息、頻道清單與全文）部署時已從網站拿掉
+     （scripts/strip_hidden_articles.py），一律改向會員 Worker /v1/articles/file 要：伺服器依當下的隱藏名單＋站主身分決定給不給，
+     所以 F12、直接打網址都拿不到隱藏的內容；站主帶權杖照拿。p＝不含 .json 的路徑（index、posts/<id>、tech/index…）。
+     沒設會員 API（本機、驗收）或舊版 Worker 沒這條路由 → 退回讀靜態檔（正式站那些檔已不存在，退回也只會 404）。 */
+  const artFile = (p) => {
+    const A = window.TwAccount, cfg = window.TW_ACCOUNT_OVERRIDE || window.TW_ACCOUNT;
+    const stat = () => fetchJson('articles/' + p.split('/').map(encodeURIComponent).join('/') + '.json');
+    if (!(cfg && cfg.api) || !A || typeof A.call !== 'function') return stat();
+    const ready = A.on && A.on() ? Promise.resolve() : new Promise((res) => { const t = setTimeout(res, 3000); window.addEventListener('tw:account-config', () => { clearTimeout(t); res(); }, { once: true }); });
+    const tc = (unlRead()[p.split('/')[0]] || {}).tc;
+    return ready.then(() => A.call('/v1/articles/file', Object.assign({ path: p }, typeof tc === 'string' && tc ? { tc } : {}))).then((j) => {
+      if (j && j.ok && j.data && typeof j.data === 'object') return j.data;
+      if (j && j._s === 404 && j.error === 'not_found') throw new Error('404');   // 隱藏或沒有這個檔：不退回靜態檔
+      return stat();
+    });
+  };
 
   /* ===== 2026-11-16 頻道解鎖（Andy：「沒註冊只能看那篇；有註冊且有追蹤頻道可以看該頻道所有文章」）=====
      網站查不到 IG 追蹤狀態，所以用「IG 私訊連結」當憑證：私訊只在 tc_ig_dm.py 確認追蹤後才發，連結帶 ?tc=<頻道碼>
@@ -901,9 +917,10 @@
   const UNL_KEY = 'tw.chunl';
   const unlRead = () => { try { const o = JSON.parse(localStorage.getItem(UNL_KEY) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
   const unlWrite = (o) => { try { localStorage.setItem(UNL_KEY, JSON.stringify(o)); } catch (e) { /* 私密視窗：只在這次有效 */ } };
-  const unlAdd = (k, id, ch) => {
+  const unlAdd = (k, id, ch, tc) => {
     const o = unlRead(), e = o[k] || { ch: 0, arts: [] };
     if (ch) e.ch = 1;
+    if (tc) e.tc = tc;   // 12-02 憑證本身也記著：頻道隱藏時伺服器要憑證才給清單／全文（/v1/articles/file）
     if (id && okId(id) && !e.arts.includes(id)) e.arts = e.arts.concat(id).slice(-200);
     e.ts = Date.now(); o[k] = e; unlWrite(o);
   };
@@ -930,7 +947,7 @@
       const h = await sha256Hex(tc);
       Object.keys(PRIV).forEach((k) => {
         const hs = j && j[k] && Array.isArray(j[k].sha256) ? j[k].sha256 : [];
-        if (hs.includes(h)) { const m = (location.hash || '').match(/^#article\/([^/?]+)/); unlAdd(k, m ? decodeURIComponent(m[1]) : '', true); }
+        if (hs.includes(h)) { const m = (location.hash || '').match(/^#article\/([^/?]+)/); unlAdd(k, m ? decodeURIComponent(m[1]) : '', true, tc); }
       });
       window.dispatchEvent(new Event('tw:chunl'));
     } catch (e) { /* 讀不到就維持原狀：只能看連結那一篇 */ }
@@ -941,7 +958,7 @@
   function loadIndex() {
     if (S.idx) return Promise.resolve(S.idx);
     if (!S.idxP) {
-      S.idxP = fetchJson('articles/index.json').then((j) => {
+      S.idxP = artFile('index').then((j) => {
         const list = (j && Array.isArray(j.articles) ? j.articles : [])
           .filter((a) => a && okId(a.id) && CATS[a.cat] && okDate(a.date) && (!a.status || a.status === 'published'))
           .map((a) => Object.assign({}, a, { groups: cleanGroups(a.groups) }));
@@ -985,14 +1002,14 @@
     if (!okId(id)) return Promise.resolve(null);
     if (isRemote(S.idx && S.idx.list.find((a) => a.id === id))) return remoteGet(id).then((r) => (r.kind === 'ok' ? r.d : null));   // 管理者用：伺服器照樣驗身分
     if (S.posts[id]) return S.posts[id];
-    S.posts[id] = fetchJson('articles/posts/' + encodeURIComponent(id) + '.json').catch(() => { delete S.posts[id]; return null; });
+    S.posts[id] = artFile('posts/' + id).catch(() => { delete S.posts[id]; return null; });
     return S.posts[id];
   }
   /* 科技透明圈（隱藏分頁）：清單只有站主打開分頁時才讀；單篇用直接連結時，showPost 直接讀 articles/tech/<id>.json（不經清單）。
      欄位照一般文章（見 docs/tech_articles.md）；cat 一律當 tech，open:true＝不走額度。讀不到＝當作沒有。 */
   function loadTech() {   // 2026-11-15：所有 PRIV 頻道（tech、ligu…）的清單一起讀、併成一份，每篇帶自己的 cat；filtered() 依 cat 分開
     if (S.tech) return Promise.resolve(S.tech);
-    if (!S.techP) S.techP = Promise.all(Object.keys(PRIV).map((k) => fetchJson(PRIV[k].file).then((j) => ({ k, j })).catch(() => ({ k, j: null })))).then((rs) => {
+    if (!S.techP) S.techP = Promise.all(Object.keys(PRIV).map((k) => artFile(k + '/index').then((j) => ({ k, j })).catch(() => ({ k, j: null })))).then((rs) => {
       const list = [];
       const fut = [];
       rs.forEach(({ k, j }) => (j && Array.isArray(j.articles) ? j.articles : []).filter((a) => a && okId(a.id) && okDate(a.date))   // 未來日期（排程中、還沒發）不進清單（只給站主看，S.futTech）；直接連結照樣讀得到
@@ -1009,7 +1026,7 @@
     if (!S.unl[id]) {
       const ks = Object.keys(PRIV), hit = ks.find((k) => new RegExp('^\\d{4}-\\d{2}-\\d{2}-' + k + '-').test(id));
       const order = hit ? [hit].concat(ks.filter((k) => k !== hit)) : ks;
-      const tryK = (i) => (i >= order.length ? Promise.resolve(null) : fetchJson(PRIV[order[i]].dir + encodeURIComponent(id) + '.json')
+      const tryK = (i) => (i >= order.length ? Promise.resolve(null) : artFile(order[i] + '/' + id)
         .then((d) => (d && d.title && Array.isArray(d.blocks) ? Object.assign({}, d, { id, cat: order[i] }) : tryK(i + 1))).catch(() => tryK(i + 1)));
       S.unl[id] = tryK(0).then((d) => { if (!d) delete S.unl[id]; return d; });
     }
@@ -1533,7 +1550,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     const st = S.nw[key] || (S.nw[key] = { data: null, p: null, n: 0, open: null });
     if (st.data) return Promise.resolve(st.data);
     if (!st.p) {
-      st.p = fetchJson(NW[key].file).then((j) => {
+      st.p = artFile(key).then((j) => {
         const days = (j && Array.isArray(j.days) ? j.days : []).filter((d) => d && okDate(d.date) && Array.isArray(d.items))
           .map((d) => ({ date: d.date, items: d.items.filter((i) => i && i.title && PM_CATS.includes(i.cat)).slice(0, 8)
             .map((i) => ({ cat: i.cat, title: String(i.title).slice(0, 160), url: okUrl(i.url) ? i.url : '', source: String(i.source || '').slice(0, 20), time: String(i.time || ''), desc: String(i.desc || '').slice(0, 90) })) }))
@@ -3270,6 +3287,16 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
   });
   // 管理者身分是非同步回來的（登入、/v1/me）：回來時若正停在這一頁就重畫一次
   window.addEventListener('tw:account', () => { if (location.hash === '#admin/articles') { const v = document.getElementById('v-subadm'); if (v) renderAdmin(v); } });
+  /* 12-02 隱藏文章防直取：清單／全文由伺服器依身分給，身分（登入、登出、換成站主）一換就丟掉快取，下次畫面重讀，
+     不然站主剛登入看到的會是訪客版（隱藏的都不在），或登出後還留著站主版 */
+  let artWho = '';
+  window.addEventListener('tw:account', () => {
+    const who = (() => { try { const u = window.TwAccount && TwAccount.user && TwAccount.user(); return u ? (isAdminUser() ? 'a:' : 'm:') + (u.email || u.name || '') : ''; } catch (e) { return ''; } })();
+    if (who === artWho) return;
+    artWho = who;
+    Object.assign(S, { idx: null, idxP: null, tech: null, techP: null, unl: {}, posts: {}, nw: {} });
+    if (/^#articles?\b/.test(location.hash || '')) { try { window.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) { /* 下一次切頁自然會重畫 */ } }
+  });
 
   /* 2026-10-16：左上搜尋框（app.js initSearch）也搜得到文章標題 —— 給它一份已上架清單（id、標題、類別名、日期），順序＝最新在前 */
   function searchList() {
