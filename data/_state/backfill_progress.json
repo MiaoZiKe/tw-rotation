@@ -53495,7 +53495,7 @@
     "daytrade@fresh2026-12-02:3567": true,
     "daytrade@fresh2026-12-02:6219": true
   },
-  "updated_at": "2026-12-02T08:28:19.603820+00:00",
+  "updated_at": "2026-12-02T09:14:16.565786+00:00",
   "complete": {
     "balance+financial+revenue": {
       "done": true,
@@ -53763,7 +53763,7 @@
         "marked_from_lake": 0
       },
       "stopped": null,
-      "at": "2026-12-02T08:18:37.875535+00:00"
+      "at": "2026-12-02T09:14:16.077905+00:00"
     },
     "dividend+divresult@m2026-10": {
       "done": true,
@@ -55979,10 +55979,10 @@
     }
   },
   "finmind_health": {
-    "ok": true,
-    "at": "2026-12-02T08:18:38.424431+00:00",
+    "ok": false,
+    "at": "2026-12-02T09:14:16.565710+00:00",
     "probe": "TaiwanStockPrice/2330 since 2026-11-22",
-    "detail": ""
+    "detail": "HTTP 402：Requests reach the upper limit. https://finmindtrade.com/"
   },
   "unavailable": {
     "holding": {
