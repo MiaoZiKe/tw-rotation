@@ -155,3 +155,27 @@ test('限流：同一身分每小時最多 6 次，過一小時恢復', async ()
   clock += 3601 * 1000;
   assert.equal((await bexp(hub)).status, 200);
 });
+
+/* 2026-12-02 資安稽核：admin_log／user_notices／member_notices／mail_out／susp／alerts 補進備份，匯出再匯入要逐列一致、且不含權杖或金鑰欄位 */
+test('補表：六張表有進匯出、匯入空資料庫後逐列一致、欄位不含權杖或金鑰', async () => {
+  const { hub } = await seeded();
+  hub.admInit(); hub.suspInit(); hub.alertInit(); hub.mnInit(); hub.payInit();
+  hub.q("INSERT INTO admin_log (ts, act, email, by) VALUES (?, 'add', 'c@example.com', 'andy@example.com')", clock);
+  hub.q("INSERT INTO susp (uid, ts, act, reason, by) VALUES ('u-bob', ?, 'suspend', '測試', 'andy@example.com')", clock);
+  hub.q("INSERT INTO alerts (uid, data, rev, updated) VALUES ('u-bob', ?, 3, ?)", JSON.stringify([{ id: 'r1', code: '2330' }]), clock);
+  hub.q("INSERT INTO member_notices (id, uid, kind, title, body, created, seen) VALUES ('mn1', 'u-bob', 'expire', '到期提醒', '內容', ?, 0)", clock);
+  hub.q("INSERT OR IGNORE INTO user_notices (id, email, title, body, ref, created) VALUES ('un-test-1', 'bob@example.com', '帳務通知', '內容', 'ref-1', ?)", clock);
+  hub.q("INSERT OR IGNORE INTO mail_out (id, email, subject, body, created, status) VALUES ('m-test-1', 'bob@example.com', '主旨', '內文', ?, 'sent')", clock);
+  const raw = await (await bexp(hub)).text();
+  const t1 = tablesOf(raw);
+  const SECRET_COL = /tok|token|key|secret|pass|hmac|sig/i;
+  for (const k of ['admin_log', 'user_notices', 'member_notices', 'mail_out', 'susp', 'alerts']) {
+    assert.ok(t1[k] && t1[k].rows.length >= 1, k + ' 要有進匯出');
+    assert.ok(!t1[k].cols.some((c) => SECRET_COL.test(c)), k + ' 不可含權杖或金鑰欄位');
+  }
+  const { hub: fresh } = makeHub(env());
+  const ir = await bimp(fresh, raw);
+  assert.equal(ir.status, 200, JSON.stringify(await ir.clone().json()));
+  const t2 = tablesOf(await (await bexp(fresh)).text());
+  for (const k of ['admin_log', 'user_notices', 'member_notices', 'mail_out', 'susp', 'alerts']) assert.deepEqual(t2[k], t1[k], k + ' 表不一致');
+});

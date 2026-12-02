@@ -1,0 +1,88 @@
+name: 部署失敗通知
+
+# 2026-12-02 資安稽核：部署、盯站、盤後管線紅燈時沒人知道，要等 Andy 自己點進 Actions 才發現。
+# 下面這幾條工作流在 main 上一跑完就由這裡判斷：
+#   · 失敗（failure／timed_out）→ 開一則 issue（已經開著就留言更新），標 alert；Andy 的 GitHub 通知會寄信。
+#   · 同一條下次成功 → 在那則 issue 留言「已恢復」並關閉。
+#   · 取消（cancelled）、略過（skipped）不算失敗，什麼都不做（daily／worker-watch 會互相取代排隊中的 run）。
+# ★ repo 是 public：issue 只放工作流名稱、run 連結、時間，不放 log 內容（log 可能夾帶網址或回應內容）。
+# ★ workflows: 填的是各檔 `name:` 的實際值，改了那邊的名稱這裡要跟著改，不然就不會觸發。
+# 寫法參考 daily_audit.yml 的「紅了開、綠了關」。
+
+on:
+  workflow_run:
+    workflows:
+      - "部署網站"                              # pages.yml
+      - "部署 Worker（會員登入與使用統計）"       # deploy-account-worker.yml
+      - "部署 Worker（AI Office 收件端）"         # deploy-ai-office-bridge.yml
+      - "部署 Worker（即時報價代理）"             # deploy-worker.yml
+      - "部署 Worker（付費資料閘道 data-gw）"     # deploy-data-gw.yml
+      - "部署 Worker（準時派工 gh-cron）"         # deploy-gh-cron.yml
+      - "部署 Worker（頻道② IG 私訊 tc-dm）"      # deploy-tc-dm.yml
+      - "部署台指期代理（Deno Deploy）"           # deploy-deno.yml
+      - "盯即時報價代理（Worker）"                # worker-watch.yml（12-02 起也盯會員 Worker 與主站）
+      - "每日盤後管線"                            # daily.yml
+      - "會員資料每日加密備份"                    # members-backup.yml（12-02 新增；設齊金鑰後真的失敗才會紅）
+    types: [completed]
+    branches: [main]
+
+permissions:
+  issues: write
+  actions: read
+
+# 同一條工作流的通知排隊做，避免兩個 run 同時查不到 issue 而各開一則
+concurrency:
+  group: notify-failure-${{ github.event.workflow_run.workflow_id }}
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: ${{ contains(fromJSON('["failure","timed_out","success"]'), github.event.workflow_run.conclusion) }}
+    steps:
+      - name: 紅了開／更新 issue，綠了關
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          WF_NAME: ${{ github.event.workflow_run.name }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          RUN_EVENT: ${{ github.event.workflow_run.event }}
+          RUN_AT: ${{ github.event.workflow_run.updated_at }}
+        run: |
+          set -euo pipefail
+          TITLE="⚠️ 自動警報：${WF_NAME} 失敗"
+          WHEN=$(TZ=Asia/Taipei date -d "$RUN_AT" '+%Y-%m-%d %H:%M' 2>/dev/null || TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')
+          OPEN=$(gh issue list -R "$REPO" --state open --label alert --limit 100 --json number,title \
+                 --jq '.[] | select(.title == env.TITLE) | .number' 2>/dev/null | head -1 || true)
+          case "$CONCLUSION" in
+            failure|timed_out)
+              gh label create alert -R "$REPO" --color B60205 --description "自動警報（部署或監控紅燈）" 2>/dev/null || true
+              [ "$CONCLUSION" = "timed_out" ] && WHAT="逾時" || WHAT="失敗"
+              BODY="「${WF_NAME}」在 main 上${WHAT}。
+
+          | 項目 | 內容 |
+          |---|---|
+          | 時間（台北） | ${WHEN} |
+          | 觸發方式 | ${RUN_EVENT} |
+          | 這次執行 | ${RUN_URL} |
+
+          log 請點上面的連結看（repo 是公開的，這裡不貼 log）。同一條工作流下次成功會自動留言並關閉這則。"
+              if [ -n "$OPEN" ]; then
+                gh issue comment "$OPEN" -R "$REPO" --body "$BODY"
+                echo "已在 #$OPEN 留言"
+              else
+                gh issue create -R "$REPO" --title "$TITLE" --label alert --body "$BODY"
+              fi
+              ;;
+            success)
+              if [ -n "$OPEN" ]; then
+                gh issue comment "$OPEN" -R "$REPO" --body "已恢復：${WHEN}（台北）這次執行成功 ${RUN_URL}"
+                gh issue close "$OPEN" -R "$REPO"
+                echo "已關閉 #$OPEN"
+              else
+                echo "成功，沒有開著的警報"
+              fi
+              ;;
+          esac

@@ -88,3 +88,41 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
           exit "$bad"
+
+      # 2026-12-02 資安稽核：會員 Worker 與主站以前沒人盯，壞了要等使用者回報。
+      #   壞了就讓這個 job 紅燈，「部署失敗通知」（notify-failure.yml）會接手開 issue，綠了自動關。
+      #   上一步紅了這步也要跑（if: always()），兩邊才都看得到。
+      - name: 會員 Worker 與主站
+        if: always()
+        env:
+          ACCOUNT_API_URL: ${{ secrets.ACCOUNT_API_URL }}
+        run: |
+          bad=0
+          {
+            echo "### 會員 Worker 與主站"
+            echo ""
+            echo "| 項目 | HTTP |"
+            echo "|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$ACCOUNT_API_URL" ]; then
+            echo "::notice::待 Andy 設定：ACCOUNT_API_URL（會員 Worker 網址），沒設先跳過會員 Worker 檢查"
+            echo "| ⏭️ 會員 Worker /health | 沒設 ACCOUNT_API_URL，跳過 |" >> "$GITHUB_STEP_SUMMARY"
+          else
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "${ACCOUNT_API_URL%/}/health" || echo 000)
+            if [ "$code" = "200" ]; then
+              echo "| ✅ 會員 Worker /health | $code |" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::error::會員 Worker /health 回 HTTP $code（會員登入、方案、付款都會受影響；先看「部署 Worker（會員登入與使用統計）」）"
+              echo "| ❌ **會員 Worker /health** | **$code** |" >> "$GITHUB_STEP_SUMMARY"
+              bad=1
+            fi
+          fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 "https://liguligu-puipui.com/" || echo 000)
+          if [ "$code" = "200" ]; then
+            echo "| ✅ 主站 liguligu-puipui.com | $code |" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::主站回 HTTP $code（先看「部署網站」工作流與網域設定）"
+            echo "| ❌ **主站 liguligu-puipui.com** | **$code** |" >> "$GITHUB_STEP_SUMMARY"
+            bad=1
+          fi
+          exit "$bad"

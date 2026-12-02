@@ -28,7 +28,7 @@ export function installNewOrders(Hub) {
     const floor = now - 7 * DAY;
     if (!wm) wm = now - DAY;
     if (wm < floor) wm = floor;
-    const out = { since: wm, upto: now, sinceTpe: tpe(wm), uptoTpe: tpe(now), subscribe: 0, reserve: 0, cancel: 0, refund: 0, orders: 0, items: [] };
+    const out = { since: wm, upto: now, sinceTpe: tpe(wm), uptoTpe: tpe(now), subscribe: 0, reserve: 0, cancel: 0, refund: 0, orders: 0, anomalies: 0, items: [] };
     for (const r of this.q('SELECT id, plan, period, note, created, status, type FROM sub_requests WHERE created > ? AND created <= ? ORDER BY created', wm, now)) {
       const k = classifyRequest(r); out[k]++;
       out.items.push({ kind: k, plan: r.plan, period: r.period, at: tpe(r.created) });
@@ -39,6 +39,8 @@ export function installNewOrders(Hub) {
         out.orders++;
         out.items.push({ kind: 'order', plan: o.plan, period: o.period, amount: o.amount, method: o.method, status: o.status, at: tpe(o.created) });
       }
+      /* 2026-12-02：issue 只寫筆數不寫明細（public repo）→ 另回「近 24 小時有異常標記的訂單數」（含續扣子單、不含測試單；只回數量） */
+      out.anomalies = this.q("SELECT COUNT(*) AS c FROM orders WHERE anomaly IS NOT NULL AND anomaly <> '' AND COALESCE(updated, created) > ? AND COALESCE(test, 0) = 0", now - DAY)[0].c;
     } catch (e) { /* 金流表還沒建＝沒有訂單 */ }
     out.actionable = out.subscribe + out.cancel + out.refund + out.orders;
     return out;

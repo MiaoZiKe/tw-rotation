@@ -3617,3 +3617,15 @@ Hub.prototype.cleanup = function () {
   } catch (e) { /* 略 */ }
 };
 /* ============================================================================ 會員通知區塊結束 */
+
+/* ============================================================================ 備份補表（2026-12-02 資安稽核）
+   稽核發現匯出清單漏了六張表：admin_log（管理者異動紀錄）、user_notices（會員帳務通知）、member_notices（會員到期／方案通知）、
+   mail_out（寄信佇列）、susp（停權紀錄）、alerts（會員自設提醒）。資料庫壞掉時這些都會不見，補進匯出與匯入清單（兩邊共用 EXPORT_TABLES）。
+   · 六張表的欄位都不含登入權杖或金鑰（逐欄看過 CREATE TABLE），可以直接進備份。
+   · 有些是「第一次用到才建」，匯出與匯入前先建好，空資料庫匯入時才不會被當成 bad_table 拒收。
+   ★ 同前面幾個區塊：只在檔尾新增、包一層 prototype，既有函式一行不動。
+   ============================================================================ */
+for (const t of ['admin_log', 'user_notices', 'member_notices', 'mail_out', 'susp', 'alerts']) if (!EXPORT_TABLES.includes(t)) EXPORT_TABLES.push(t);
+const bk1202OrigExpInit = Hub.prototype.expInit;
+Hub.prototype.expInit = function () { bk1202OrigExpInit.call(this); this.admInit(); this.suspInit(); this.alertInit(); this.mnInit(); this.payInit(); };
+/* ============================================================================ 備份補表區塊結束 */

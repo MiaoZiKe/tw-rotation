@@ -1,0 +1,141 @@
+name: 會員資料每日加密備份
+
+# 2026-12-02 資安稽核：會員帳號、方案、訂單只存在會員 Worker 的資料庫，雲端沒有每日副本（筆電排程沒開機就沒備份）。
+# 每天台北 03:17：叫 /v1/admin/export（Authorization: Bearer BACKUP_TOKEN，同 tools/laptop/backup.ps1）
+#   → 用 age 公鑰加密 → 刪掉明文 → 上傳 Cloudflare R2「tw-member-backup/members-YYYYMMDD.json.age」→ 下載回來比對雜湊。
+# ★ 解密私鑰只在 Andy 的密碼管理器，repo、Secrets、runner 都沒有；這裡只拿得到公鑰，所以 runner 上只能加密、不能解密。
+# ★ repo 是 public、Actions 紀錄也是公開的：
+#   · 不准上傳成 Actions artifact、不准 echo／cat 匯出內容，連筆數都不印。
+#   · 明文只放在 runner 暫存資料夾（權限 700），步驟結束（含失敗）一律刪掉。
+# ★ 金鑰沒設齊 → 只寫「待 Andy 設定：…」並成功結束（不紅燈）。設齊之後真的失敗才紅燈，交給 notify 類工作流與 Andy 的通知信。
+# 還原步驟：docs/BACKUP_RUNBOOK.md。
+
+on:
+  schedule:
+    - cron: "17 19 * * *"     # UTC 19:17＝台北隔天 03:17
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: members-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 檢查金鑰是否設齊
+        id: chk
+        env:
+          BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN }}
+          ACCOUNT_API_URL: ${{ secrets.ACCOUNT_API_URL }}
+          BACKUP_AGE_PUBKEY: ${{ secrets.BACKUP_AGE_PUBKEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=""
+          for n in BACKUP_TOKEN ACCOUNT_API_URL BACKUP_AGE_PUBKEY CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            [ -n "${!n}" ] || missing="$missing $n"
+          done
+          if [ -n "$missing" ]; then
+            echo "::notice::待 Andy 設定：${missing# }（GitHub → Settings → Secrets and variables → Actions）；這次先跳過備份"
+            {
+              echo "### 會員資料每日加密備份"
+              echo ""
+              echo "⏭️ 跳過：待 Andy 設定 Secret：\`${missing# }\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 安裝 age
+        if: steps.chk.outputs.ready == 'true'
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq age >/dev/null
+          age --version
+
+      - name: 匯出 → 加密 → 刪明文 → 上傳 R2 → 驗證
+        if: steps.chk.outputs.ready == 'true'
+        env:
+          BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN }}
+          ACCOUNT_API_URL: ${{ secrets.ACCOUNT_API_URL }}
+          BACKUP_AGE_PUBKEY: ${{ secrets.BACKUP_AGE_PUBKEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BUCKET: tw-member-backup
+        run: |
+          set -euo pipefail
+          umask 077
+          W="$RUNNER_TEMP/mb"
+          rm -rf "$W"; mkdir -m 700 "$W"; cd "$W"
+          # 不論成功失敗，結束時一律刪掉整個暫存資料夾（明文、密文、下載回來的檢查檔）
+          trap 'shred -u "$W"/* 2>/dev/null || true; rm -rf "$W"' EXIT
+
+          PUB=$(printf '%s' "$BACKUP_AGE_PUBKEY" | tr -d '[:space:]')
+          if ! printf '%s' "$PUB" | grep -Eq '^age1[02-9ac-hj-np-z]{58}$'; then
+            echo "::error::BACKUP_AGE_PUBKEY 格式不對（應該是 age1 開頭的公鑰，不是 AGE-SECRET-KEY 私鑰）"
+            exit 1
+          fi
+
+          DAY=$(TZ=Asia/Taipei date +%Y%m%d)
+          KEY_NAME="members-${DAY}.json.age"
+
+          # 1. 匯出（明文只寫到暫存檔，不印內容）
+          code=$(curl -s -o plain.json -w '%{http_code}' --max-time 120 -X POST \
+                 "${ACCOUNT_API_URL%/}/v1/admin/export" -H "Authorization: Bearer ${BACKUP_TOKEN}" || echo 000)
+          if [ "$code" != "200" ]; then
+            echo "::error::匯出失敗 HTTP $code（403＝BACKUP_TOKEN 跟 Worker 裡的不一致；429＝一小時內叫太多次；000＝網址不通）"
+            exit 1
+          fi
+
+          # 2. 驗證匯出格式與 sha256（只印結果，不印內容與筆數）
+          python3 -I - plain.json <<'PY'
+          import hashlib, json, re, sys
+          raw = open(sys.argv[1], encoding='utf-8').read()
+          i = raw.rfind(',"sha256":"')
+          m = re.fullmatch(r',"sha256":"([0-9a-f]{64})","sig":"([0-9a-f]*)"\}\s*', raw[i:]) if i >= 0 else None
+          if not m:
+              sys.exit('匯出格式不對（找不到 sha256／sig 尾巴）')
+          content = raw[:i] + '}'
+          if hashlib.sha256(content.encode('utf-8')).hexdigest() != m.group(1):
+              sys.exit('匯出 sha256 對不上（傳輸中被截斷？）')
+          d = json.loads(content)
+          if d.get('v') != 1 or 'users' not in d.get('tables', {}):
+              sys.exit('匯出內容缺 users 表')
+          if not m.group(2):
+              sys.exit('匯出沒有簽章（Worker 沒設 BACKUP_TOKEN／EXPORT_SIGN_KEY），還原時會被拒收')
+          print('匯出格式與 sha256 驗證通過')
+          PY
+
+          # 3. 用公鑰加密，馬上刪明文
+          age -r "$PUB" -o "$KEY_NAME" plain.json
+          shred -u plain.json
+          [ ! -e plain.json ] || { echo "::error::明文刪除失敗"; exit 1; }
+          head -c 21 "$KEY_NAME" | grep -q '^age-encryption.org/v1' || { echo "::error::加密檔開頭不對"; exit 1; }
+          SHA=$(sha256sum "$KEY_NAME" | cut -d' ' -f1)
+
+          # 4. 上傳 R2（桶不存在就先建）
+          if ! npx --yes wrangler@3 r2 bucket list 2>/dev/null | grep -Eq "name:[[:space:]]+${BUCKET}\$"; then
+            npx --yes wrangler@3 r2 bucket create "$BUCKET" >/dev/null 2>&1 || true
+          fi
+          npx --yes wrangler@3 r2 object put "${BUCKET}/${KEY_NAME}" --file "$KEY_NAME" \
+              --content-type application/octet-stream --remote >/dev/null
+
+          # 5. 下載回來比對雜湊，確認真的有上去
+          npx --yes wrangler@3 r2 object get "${BUCKET}/${KEY_NAME}" --file check.age --remote >/dev/null
+          GOT=$(sha256sum check.age | cut -d' ' -f1)
+          if [ "$GOT" != "$SHA" ]; then
+            echo "::error::R2 上的檔案跟本機加密檔雜湊不同"
+            exit 1
+          fi
+          echo "已上傳並驗證：${BUCKET}/${KEY_NAME}"
+          {
+            echo "### 會員資料每日加密備份"
+            echo ""
+            echo "✅ 已上傳並下載比對一致：\`${BUCKET}/${KEY_NAME}\`（age 加密；解密私鑰只在 Andy 的密碼管理器）"
+          } >> "$GITHUB_STEP_SUMMARY"

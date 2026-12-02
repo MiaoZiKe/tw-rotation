@@ -7,6 +7,13 @@
 
 - 2026-11-16 頻道③ CaffAIne 第一支 Reels（AI 代理：看、做、檢查，ai-mp4 caffaine-agent-loop）：Andy 11-16 決定不發。佇列資料夾沒有推進 main、隱藏文章沒做、dm_config.json 沒動（留言私訊維持關閉）。⚠ 待清：影片已推到 `media/caffaine/20261116_agent_loop` 分支，但工作流 `clean` 只清佇列裡發過的資料夾、清不到它，這個 session 刪分支被代理擋（HTTP 403）；之後有權限的 session 執行 `git push origin --delete media/caffaine/20261116_agent_loop`（social-ops-lead）。
 
+## 2026-12-02 資安稽核工程補強（部署失敗通知、會員資料雲端加密備份）
+- 新增 `notify-failure.yml`：部署類、盯站、每日盤後管線、會員備份在 main 失敗（不含取消）→ 開／更新 `alert` issue（只附連結與台北時間，不附 log），同一條下次成功 → 留言「已恢復」並關閉。
+- `worker-watch.yml` 加會員 Worker `/health`（secret `ACCOUNT_API_URL`，沒設跳過）與主站 200 檢查。
+- `daily-orders-check.yml` 的 issue 改成只寫筆數（含金流異常筆數），明細到管理區；Worker `/v1/orders/daily/bot` 多回 `anomalies`。
+- 新增 `members-backup.yml`：每天台北 03:17 匯出→age 公鑰加密→R2 `tw-member-backup`→下載比對；金鑰沒設齊只寫「待 Andy 設定」不紅燈。匯出／匯入清單補 6 張表。步驟見 `docs/BACKUP_RUNBOOK.md` 第 1、2 節。
+- 待 Andy：設 `BACKUP_AGE_PUBKEY`（age 公鑰，私鑰放密碼管理器）、確認 `BACKUP_TOKEN`／`ACCOUNT_API_URL` 已設在 GitHub Secrets、Cloudflare 權杖要有 R2 權限。
+
 ## 2026-12-02 06:36 ⑤訂閱開通（main 2675e029，兩站 ✅）
 - 接續 02ad8b58（舊⑤已推的整站開放＋訂閱開放），增量：①綠界信用卡打開（checkout.js ECPAY_CREDIT=true；綠界 10-19 15:23 信用卡＋非信用卡兩項審核通過）②優惠期間／折數管理區可調（#admin/pay「優惠設定」，kv pay_promo；預設體驗到期後 14 天內 8 折、早鳥 8 折）③早鳥價（Andy：「目前開發階段 所以需額外備註原因，並標註早鳥價格，後續會依功能調漲，但先買的後續就不會動」）：訂閱頁說明框 #prEarlyNote＋付費卡「早鳥價」標籤（文案集中 pricing.js EARLY）；先買不漲＝orders.lock_price，同方案同週期續訂沿用最早一筆已開通的牌價（降價照新價）④訂閱頁「新會員優惠」文字改讀 /v1/grants/public 的 payPromo。
 - 綠界：已是正式環境（Andy 05:31 實測截圖 payment.ecpay.com.tw，付款頁有信用卡／ATM／超商）。10-12～10-19 那 4 筆失敗推斷為審核期間的 10300023，待 Andy 在 #admin/pay 看失敗原因欄確認。尚未有一筆真實付款成功 → 等 Andy 照實測步驟（ATM 取號、信用卡刷後 20:00 前退、定期定額）。

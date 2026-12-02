@@ -66,3 +66,20 @@ test('金流訂單：算首單、不算測試單', async () => {
   assert.equal(r.j.orders, 1); assert.equal(r.j.actionable, 1);
   assert.equal(r.j.items.find((x) => x.kind === 'order').amount, 399);
 });
+
+test('金流異常筆數：近 24 小時有 anomaly 的才算、不算測試單、只回數量', async () => {
+  const { hub } = mk();
+  hub.payInit();
+  const ins = (id, test, anomaly, at) => hub.q("INSERT INTO orders (id, uid, email, plan, plan_name, period, amount, method, status, test, anomaly, created, updated) VALUES (?, 'u', 'x@secret.example', 'pro', 'Pro', 'month', 399, 'ecpay', 'paid', ?, ?, ?, ?)", id, test, anomaly, at, at);
+  ins('n1', 0, '金額不符：綠界 1、訂單 399', clock - 3600e3);
+  ins('n2', 0, null, clock - 3600e3);
+  ins('n3', 1, '測試模式付款', clock - 3600e3);
+  ins('n4', 0, '舊的異常', clock - 3 * 86400e3);
+  ins('n5', 0, '', clock - 600e3);
+  const r = await call(hub, { op: 'check' });
+  assert.equal(r.s, 200);
+  assert.equal(r.j.anomalies, 1);
+  assert.ok(!JSON.stringify(r.j).includes('secret.example'), '不可回 email');
+  const { hub: h2 } = mk();
+  assert.equal((await call(h2, { op: 'check' })).j.anomalies, 0, '金流表還沒建＝0');
+});

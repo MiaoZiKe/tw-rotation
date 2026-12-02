@@ -11,6 +11,7 @@
 | 程式與文件 | GitHub repo `MiaoZiKe/tw-rotation` | `backup.ps1` 每天 `git fetch` 全部分支與標籤，另存當天快照 | `D:\tw-backup\repo.git` |
 | 資料湖 `data/`（Parquet、`_state/`） | 同一個 repo（Actions 每天 commit） | 跟著 repo 一起，含完整歷史 | 同上 |
 | 會員資料（帳號、方案、到期日、自選、權限、使用統計、意見回饋、公告） | Cloudflare Durable Object（`workers/account-api`） | `backup.ps1` 用 `BACKUP_TOKEN` 叫 `POST /v1/admin/export`，回應附 `sha256` 與 `sig` | `D:\tw-backup\members\members-YYYYMMDD.json` |
+| 會員資料（雲端每日加密備份，2026-12-02 起） | 同上 | **雲端每日加密備份**：`.github/workflows/members-backup.yml` 每天台北 03:17 用 `BACKUP_TOKEN` 叫 `POST /v1/admin/export` → 用 `BACKUP_AGE_PUBKEY`（age 公鑰）加密 → 刪明文 → 上傳 Cloudflare R2 桶 `tw-member-backup` → 下載回來比對雜湊。**私鑰只在 Andy 密碼管理器**，repo、Secrets、runner 都沒有；不上傳 Actions artifact、不印內容。金鑰沒設齊時只寫「待 Andy 設定」並成功結束 | R2 `tw-member-backup/members-YYYYMMDD.json.age` |
 | GitHub Secrets | repo Settings → Secrets | **不備份值**。只記名稱（下表）；**值由 Andy 自己保管**（密碼管理器或紙本），Claude 永遠不碰、不寫進任何檔案 | — |
 
 GitHub Secrets 名稱清單（從 `.github/workflows/*.yml` 的 `secrets.*` 取，2026-10-06）：
@@ -25,6 +26,7 @@ GitHub Secrets 名稱清單（從 `.github/workflows/*.yml` 的 `secrets.*` 取�
 | `CLOUDFLARE_ACCOUNT_ID`、`CLOUDFLARE_API_TOKEN` | 部署 Worker | Cloudflare 後台 → 我的設定檔 → API 權杖 |
 | `DENO_DEPLOY_TOKEN` | 報價備援部署 | Deno Deploy 後台 |
 | `BACKUP_TOKEN` | 筆電叫 `/v1/admin/export`；也是匯出檔的簽章金鑰 | **要跟舊備份檔同一個值**才驗得過簽章 —— 請 Andy 一定要另外保存 |
+| `BACKUP_AGE_PUBKEY` | 雲端每日加密備份（`members-backup.yml`）用的 age **公鑰**（`age1…` 開頭）。**不是秘密但需要設定**；對應的私鑰（`AGE-SECRET-KEY-…`）只放 Andy 的密碼管理器，絕不放進 Secrets 或 repo | 私鑰還在：用 `age-keygen -y 私鑰檔` 重算公鑰填回。私鑰掉了：舊的雲端備份全部解不開，要重新產生一對、換掉公鑰 |
 
 Worker 端另有用 `wrangler secret put` 設的（例如 `NEWEBPAY_HASH_KEY`），同樣只記名稱、值由 Andy 保管。
 新增任何 Secret 時，把名稱補進上表。
@@ -38,6 +40,11 @@ Worker 端另有用 `wrangler secret put` 設的（例如 `NEWEBPAY_HASH_KEY`）
   - A：Google Drive 桌面版同步 `D:\tw-backup`（免費 15 GB）。
   - B：Cloudflare R2（免費每月 10 GB）＋ rclone，`backup.ps1` 偵測到 `%LOCALAPPDATA%\tw-ops\rclone.exe` 就自動 `rclone sync`。
   - **目前選了哪一個：尚未選。** Andy 選了之後把這一行改掉。
+
+- **第三份：雲端每日加密備份（2026-12-02 起，只備會員資料）** `members-backup.yml` → Cloudflare R2 桶 `tw-member-backup`，檔名 `members-YYYYMMDD.json.age`，age 加密，**私鑰只在 Andy 密碼管理器**。
+  - 需要的 Secret：`BACKUP_TOKEN`、`ACCOUNT_API_URL`、`BACKUP_AGE_PUBKEY`、`CLOUDFLARE_API_TOKEN`（要有 R2 讀寫權限）、`CLOUDFLARE_ACCOUNT_ID`；任一沒設 → 摘要寫「待 Andy 設定」、不紅燈。
+  - 解密（Andy 在自己電腦）：`age -d -i 私鑰檔 -o members.json members-YYYYMMDD.json.age`，之後照第 5 節還原。
+  - 失敗會被「部署失敗通知」（`notify-failure.yml`）開 `alert` issue，成功後自動關。
 
 ## 3. Claude 可以做的步驟
 
