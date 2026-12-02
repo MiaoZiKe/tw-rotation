@@ -573,7 +573,7 @@ html:not(.m4) .m4deldlg .msg{min-height:1.4em;font-size:13px;color:#ff6b7a;margi
     const bar = window.TwAcctBar ? window.TwAcctBar() : null; if (!bar) return;
     injectCSS();
     let on = document.getElementById('acctOnline');
-    if (!on) { on = document.createElement('button'); on.type = 'button'; on.id = 'acctOnline'; on.className = 'aonline'; on.hidden = true; bar.appendChild(on); on.onclick = (e) => { if (S.user && S.user.admin) { e.stopPropagation(); openOnline(on); } }; }
+    if (!on) { on = document.createElement('button'); on.type = 'button'; on.id = 'acctOnline'; on.className = 'aonline'; on.hidden = true; bar.appendChild(on); on.onclick = (e) => { if (ownerView()) { e.stopPropagation(); openOnline(on); } }; }
     let b = document.getElementById('acctBtn');
     if (!S.on) { if (b) b.remove(); on.hidden = true; const r = document.getElementById('mmAcct'); if (r) r.remove(); return; }
     if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'acctBtn'; b.className = 'abtn'; bar.appendChild(b); b.onclick = onBtn; }
@@ -602,6 +602,9 @@ html:not(.m4) .m4deldlg .msg{min-height:1.4em;font-size:13px;color:#ff6b7a;margi
     else window.TwMoreRow('mmAcct', '⇥', '用 Google 帳號登入' + n, () => openDlg('notice'));
   }
 
+  /* 12-03 Andy：「一般人能看到人數，點擊無法看到其他資訊」→ 只有站主本人（且不在身分預覽中）點徽章才展開名單；
+     身分預覽只包住 TwAccount.user()，這裡的 S.user 仍是站主，所以要另外看 TwOwnerPv.on()。名單資料 /v1/admin/online 伺服器本來就只給站主。 */
+  const ownerView = () => !!(S.user && S.user.admin) && !(window.TwOwnerPv && window.TwOwnerPv.on && window.TwOwnerPv.on());
   function paintOnline() {
     const on = document.getElementById('acctOnline'); if (!on) return;
     if (!S.on) { on.hidden = true; return; }
@@ -650,7 +653,7 @@ html:not(.m4) .m4deldlg .msg{min-height:1.4em;font-size:13px;color:#ff6b7a;margi
     on.hidden = false; 
     on.innerHTML = `<i></i>${_sCache}<span> 人在線</span>`;
     on.title = `目前約 ${_sCache} 人正在看這個網站`;
-    on.style.cursor = S.user && S.user.admin ? 'pointer' : 'default';
+    on.style.cursor = ownerView() ? 'pointer' : 'default';
   }
 
   // 確保畫面每秒更新
