@@ -46,7 +46,7 @@
     return fakes[t] || (fakes[t] = { email: 'opv-' + t + '@preview.local', name: '預覽：' + NAME[t], owner: false, admin: false, opv: t });
   };
   /* 預覽中只放行「讀」的 API；寫入、扣次、統計一律不送 */
-  var READ = /^\/v1\/(me|plans\/public|perm\/me|articles\/(get|tabs|hidden|stats(\/[a-z]+)?)|grants\/(public|me)|notices(\/mine)?|nav\/(order|hidden)|lists\/get|mdash\/get|data\/.*|billing\/me|invite\/me|wish\/mine|pay\/my|session)$/;
+  var READ = /^\/v1\/(me|plans\/public|perm\/me|articles\/(get|file|tabs|hidden|stats(\/[a-z]+)?)|grants\/(public|me)|notices(\/mine)?|nav\/(order|hidden)|lists\/get|mdash\/get|data\/.*|billing\/me|invite\/me|wish\/mine|pay\/my|session)$/;
   if (realCall) A.call = function (path, body, hd) {
     if (tier() && !READ.test(String(path || ''))) return Promise.resolve({ _s: 200, ok: true, opv: 1 });
     return realCall(path, body, hd);
