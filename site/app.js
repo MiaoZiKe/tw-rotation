@@ -3415,16 +3415,18 @@
            點方塊時細節在下面、點「其他題材」時細節的上緣早就捲過頭了，兩種都要帶回去；
            已經看得到就不動，免得畫面無緣無故跳一下。
          70 ＝ 頂欄 58 ＋ 一點呼吸空間（scrollIntoView 會讓標題壓在釘住的頂欄底下）。
-         手機不在這裡捲：那邊是分段導覽，`prefer` 已經把題材那一段翻出來了（點擊處理自己會捲）。*/
-      if (wantTheme && !mIsM()) {
+         2026-12-03 起手機也捲（已無分段導覽）。*/
+      if (wantTheme) {
         const toTheme = (force) => {
-          /* ★ 2026-10-07（Andy：「不會跳到下方 2D 圖」）：電腦版「題材」子分頁的熱力圖＋剖析圖已經一起塞進一個畫面（fitThemeView），
-             選題材**不再捲**；從別頁帶進來也只把題材熱力卡對齊頂端（剖析圖就在它正下方），不捲到剖析圖。*/
-          if (l4on && !force) return;
-          const e = document.getElementById(tid && !l4on ? 'themeDetail' : 'themeMapCard'); if (!e) return;
+          /* ★ 2026-12-03 合併成單頁後（上產業、下題材）：不再有子分頁，所以不能再「l4 就不捲」——
+             帶 id（點方塊、點「其他題材」）→ 把細節捲到畫面上半部；沒帶 id（從別頁進來）→ 把題材熱力卡對齊頂端。
+             手機也要捲（以前當分段導覽排除，新版已沒有分段列）：頂欄是釘住的，量它的底邊再多留 12px。 */
+          const e = document.getElementById(tid ? 'themeDetail' : 'themeMapCard'); if (!e) return;
+          const tb = document.querySelector('.topbar');
+          const off = Math.max(70, tb ? Math.round(tb.getBoundingClientRect().bottom) + 12 : 0);
           const top = e.getBoundingClientRect().top;
-          if (force || (tid && (top < 58 || top > window.innerHeight * 0.5))) {
-            window.scrollTo({ top: Math.max(0, top + window.scrollY - 70) });
+          if (force || (tid && (top < off - 12 || top > window.innerHeight * 0.5))) {
+            window.scrollTo({ top: Math.max(0, top + window.scrollY - off) });
           }
         };
         setTimeout(() => toTheme(pageChanged), 80);

@@ -32534,15 +32534,18 @@ def t_m4_theme_flow_1009(b, base):
         pg.on("pageerror", lambda e: errs.append(str(e)))
         J = pg.evaluate
         try:
-            # (a) 頂部分頁
+            # (a) 2026-12-03 改前→改後：產業＋題材合併成單頁（c12df9f4），頂欄分段列「產業｜題材」已移除。
+            #   舊斷言（兩格、等寬、題材細節仍亮題材）改驗新設計：沒有分段列、單頁上產業下題材、題材網址自動捲到題材卡。
             pg.goto(base + "#heatmap/theme"); pg.wait_for_timeout(3500)
-            tb = J("""() => [...document.querySelectorAll('#m4Title .m4subtabs button')].filter(b => b.getClientRects().length)
-                .map(b => ({ t: b.textContent.trim(), w: Math.round(b.getBoundingClientRect().width), on: b.classList.contains('on') }))""")
-            names = [x["t"] for x in tb]
-            ok(f"【{T}】{W}：熱力圖頁頂分頁只有「產業｜題材」兩格（{names}）", names == ["產業", "題材"], tb)
-            ok(f"【{T}】{W}：沒有「題材細節」那一格", "題材細節" not in names, names)
-            ok(f"【{T}】{W}：兩格等寬（{[x['w'] for x in tb]}）且填滿左右（合計 ≥ {W - 40}）",
-               len(tb) == 2 and abs(tb[0]["w"] - tb[1]["w"]) <= 2 and sum(x["w"] for x in tb) >= W - 40, tb)
+            tb = J("""() => [...document.querySelectorAll('#m4Title .m4subtabs button')].filter(b => b.getClientRects().length).map(b => b.textContent.trim())""")
+            ok(f"【{T}】{W}：熱力圖頁頂不再有「產業｜題材」分段列（{tb}）", not tb, tb)
+            lay = J("""() => { const t = document.getElementById('themeMapCard'), i = document.getElementById('indTree'), bar = document.querySelector('.topbar');
+                return { ind: !!i && i.getClientRects().length > 0, thm: !!t && t.getClientRects().length > 0,
+                         below: !!t && !!i && t.getBoundingClientRect().top + scrollY > i.getBoundingClientRect().top + scrollY,
+                         top: t ? Math.round(t.getBoundingClientRect().top) : null, bar: bar ? Math.round(bar.getBoundingClientRect().bottom) : 0, sy: Math.round(scrollY) }; }""")
+            ok(f"【{T}】{W}：單頁上產業、下題材（兩張都在、題材在下方）（{lay}）", lay["ind"] and lay["thm"] and lay["below"], lay)
+            ok(f"【{T}】{W}：#heatmap/theme 自動捲到題材卡（卡的上緣在頂欄下方、畫面上半部）（top={lay['top']} 頂欄底={lay['bar']}）",
+               lay["sy"] > 200 and lay["bar"] - 2 <= lay["top"] <= H * 0.5, lay)
             # 點題材熱力圖方塊（挑一塊有剖析圖、而且跟現在畫的不同的）→ 進題材細節
             J("document.getElementById('themeMap').scrollIntoView({block:'center'})"); pg.wait_for_timeout(700)
             cur = J("() => { const s = document.querySelector('#themeDiagram svg.dg3'); return s ? s.dataset.tid : null; }")
@@ -32551,10 +32554,10 @@ def t_m4_theme_flow_1009(b, base):
                 k = tiles[0]["key"]
                 pg.touchscreen.tap(tiles[0]["cx"], tiles[0]["cy"]); pg.wait_for_timeout(2500)
                 h1 = J("location.hash"); i1 = J(INFO)
-                on1 = J("() => [...document.querySelectorAll('#m4Title .m4subtabs button.on')].map(b => b.textContent.trim())")
+                dt = J("() => Math.round(document.getElementById('themeDetail').getBoundingClientRect().top)")
                 ok(f"【{T}】{W}：點方塊「{tiles[0]['name']}」→ 進題材細節（網址 {h1}、剖析圖 {i1 and i1['tid']}）",
                    h1 == "#heatmap/theme/" + k and i1 and i1["tid"] == k, (h1, i1))
-                ok(f"【{T}】{W}：在題材細節頁，頂部仍亮「題材」那一格（{on1}）", on1 == ["題材"], on1)
+                ok(f"【{T}】{W}：點方塊後題材細節捲到畫面上半部（top={dt}）", 0 <= dt <= H * 0.5, dt)
                 pg.go_back(); pg.wait_for_timeout(2000)
                 ok(f"【{T}】{W}：按上一頁回到題材熱力圖（{J('location.hash')}）",
                    J("location.hash") == "#heatmap/theme" and J("() => !!document.querySelector('#themeMap canvas') && document.querySelector('#themeMap').getClientRects().length > 0"),
@@ -49893,9 +49896,12 @@ def t_heatmap_v2(pg, base):
         #   為什麼舊的過時：8ad4c044「版面 V2」把電腦版熱力圖拆成 `#heatmap/industry`／`#heatmap/theme` 兩個子分頁，`#heatmap` 一律 replace 成 `#heatmap/industry`，題材那張（#themeMapCard／#themeDetail）在產業子分頁是 display:none、whenNear 不畫，
         #   舊斷言量到的是一張沒畫過的圖。網站沒壞，題材熱力圖照驗，只是到它自己的子分頁去驗。
         pg.evaluate("() => { location.hash = '#heatmap/theme'; }"); pg.wait_for_timeout(2600)
-        ok(f"[{th} #themeMap] 題材子分頁 #heatmap/theme 露出題材熱力圖、產業那張藏起來（版面 V2）",
+        # 2026-12-03 改前→改後：產業與題材合併成單頁（c12df9f4），不再有子分頁、產業那張不再藏起來。
+        #   舊斷言「題材露出、產業藏起來」已不是設計；改驗「兩張都在畫面上、題材在產業下方」。
+        ok(f"[{th} #themeMap] #heatmap/theme 是單頁：產業與題材兩張都在、題材在產業下方（合併版）",
            pg.evaluate("() => { const t = document.getElementById('themeMap'), i = document.getElementById('indTree');"
-                       " return !!t && t.getClientRects().length > 0 && !!i && i.getClientRects().length === 0; }"))
+                       " return !!t && t.getClientRects().length > 0 && !!i && i.getClientRects().length > 0"
+                       " && t.getBoundingClientRect().top + scrollY > i.getBoundingClientRect().top + scrollY; }"))
         pg.evaluate("document.getElementById('themeMap').scrollIntoView({block:'center'})"); pg.wait_for_timeout(700)
         r = pg.evaluate(HM_READ, "themeMap")
         _hm_check(f"{th} 題材 #themeMap", r, "heat")
@@ -67845,6 +67851,9 @@ def _hp_desktop(b, base, T, tag, who, plan, allow, errs, **kw):
     # ⑤ 熱力圖題材頁：點題材＝同一頁開剖析圖（不是跳頁），每種身分都照開、游標照常是手指
     pg.evaluate("() => { location.hash = '#heatmap/theme'; }")
     wait_until(pg, "() => !!document.querySelector('#themeMap canvas')", 15000); pg.wait_for_timeout(800)
+    # 2026-12-03 單頁合併：帶 #heatmap/theme 進來會自動捲到題材卡（約 0.9 秒補捲一次），等捲動停穩再掃格點，不然座標會在掃描途中跑掉
+    pg.evaluate("() => new Promise(r => { let last = -1, n = 0; const t = setInterval(() => { const y = scrollY; n = (y === last) ? n + 1 : 0; last = y; if (n >= 4) { clearInterval(t); r(); } }, 150); setTimeout(() => { clearInterval(t); r(); }, 4000); })")
+    pg.evaluate("document.getElementById('themeMap').scrollIntoView({block:'center'})"); pg.wait_for_timeout(400)
     f = _hp_find(pg, "#themeMap", "id")
     if f:
         x, y, d = f
