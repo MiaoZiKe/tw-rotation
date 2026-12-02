@@ -286,6 +286,19 @@
   :root.l4 .layout{min-height:100vh}
 }
 
+/* ★ 2026-12-03 頁尾後面不留空白（Andy「頁尾後面有多餘空白」；僅 ≥641 電腦版，手機 main 底部 72px 留給客服鈕不動）
+   根因：① main 底部 padding 40px，而 #siteFoot 是 main 最後一個子元素 → 頁尾下面永遠多 40px；
+        ② 內容比視窗短時 .layout{min-height:100vh}（頁首還在它前面）把頁尾停在半空、下面空一截。
+   做法：body 縱向 flex、至少一個視窗高；#layout → main 一路 flex:1 撐滿剩餘高度；#siteFoot margin-top:auto 貼底。
+   頁首（sticky #l4Head／跳轉列）是 body 的子元素，所以不會多出可捲動高度。 */
+@media (min-width:641px){
+  :root.l4 body{display:flex;flex-direction:column;min-height:100vh}
+  :root.l4 body>.layout{flex:1 0 auto;min-height:0;display:flex;flex-direction:column}
+  :root.l4 body>.layout>main{flex:1 0 auto;display:flex;flex-direction:column;row-gap:32px;padding-bottom:0}   /* row-gap 32＝原本 #siteFoot 的 margin-top:32px（auto 會蓋掉它） */
+  :root.l4 body>.layout>main>#siteFoot{margin-top:auto}
+}
+
+
 /* =============================== 3. 頁首＋「本頁功能」跳轉列（≥641px；手機版在第 5 段） ===============================
    layout4.js 產生兩塊，放在 <main> 外面、#layout 前面（body 的直接子元素 —— sticky 才黏得住整頁；
    它們跟導覽一樣是「導覽」不是內容）。
