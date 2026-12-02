@@ -215,7 +215,7 @@
 
   window.AdvDec = {
     render: function (ctx) { S.ctx = ctx; updClear(); if (tiles()) draw(); },
-    toggle: toggle, has: function (i) { return S.sel.has(i); }, size: function () { return S.sel.size; },
+    toggle: toggle, clear: clear, has: function (i) { return S.sel.has(i); }, size: function () { return S.sel.size; },
     mode: function () { return S.mode; }, wide: function () { return S.wide; }, selOk: selOk, selUse: selUse, reset: reset, _state: S
   };
 })();

@@ -6179,3 +6179,4 @@ agent 改了 13 處，我合併後又補上漏掉的 2 處（`t_mlcc` 的回歸�
 - 次數核對：`features.js` limBy 與 `plan_presets.js` 範本註冊會員都是 10（原註解寫 5 已過期，只改註解，設定沒動）；舊段「漲跌家數字卡1106」斷言改 10、切換流程改在 1000 寬驗。
 - 新驗收段 `scripts/uitest_sections/20261202_漲跌家數左右連動.py`（站主／Plus／註冊／訪客 × 1440、1280）。這批只驗了：總覽、總覽摘要卡列、桌機守門1008、漲跌家數字卡1106、漲跌家數左右連動1202。
 - pytest 既有失敗（main 上本來就紅，與本批無關）：test_ligu_comments 2 條、test_ligu_video_queue 1 條、test_sources_v3 缺套件 5 個 error。
+- 同日追加（Andy）：①長條圖點空白背景＝清除篩選＋關清單（「清除篩選」鈕保留；app.js zr 點擊，不可 zr.off('click') 全拿，會連 ECharts 長條點擊一起拿掉）②桌機並排點長條不再開下方 #udPanel（窄螢幕、摘要卡 UDJ.want 照舊）③ov.advdec.tiles 的 desc（權限管理頁、方案比較共用）與 plan_presets.js 註解改並排後計次口徑，次數沒動；公告 f-20261202-advdec-link。舊「總覽」段點直條斷言改成桌機驗不開清單、窄寬照舊。這批再驗：總覽、總覽摘要卡列、新-大盤三張圖、漲跌家數字卡1106、桌機守門1008、漲跌家數左右連動1202。

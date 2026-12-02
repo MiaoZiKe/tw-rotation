@@ -9944,10 +9944,23 @@
       if (window.AdvDec && AdvDec.wide && AdvDec.wide()) {
         if (!AdvDec.selOk() || !AdvDec.selUse()) return;    // 跟右邊級距鈕同一口徑：每點一下算一次（加或減都算），用完加減都擋；「清除篩選」不算不擋
         AdvDec.toggle(i);
-        if (!ovLinkOk()) { if (UDJ.mark) UDJ.mark(); return; }
+        // 2026-12-02 Andy「下方拿掉」：並排時點長條只篩選，不再開下方個股清單（窄螢幕／手機照舊開；摘要卡 UDJ.want 不動）
+        if (box && !box.hidden) { box.hidden = true; UDJ.sel = null; }
+        if (UDJ.mark) UDJ.mark(); return;
       }
       show({ bin: i });
     });
+    /* 2026-12-02 Andy「應該是在長條圖那邊多一個點擊背景後恢復預設」：點長條圖空白（沒點到長條）＝清除篩選＋關下方清單，左右一起回預設。
+       「清除篩選（N）」鈕保留；右邊字卡區與卡內其他空白處不加。清除不扣次。 */
+    // 注意：不能 zr.off('click') 全部拿掉 —— ECharts 自己的長條點擊也掛在 zr 上；只換掉自己上一次掛的那一個
+    if (c) { const zr = c.getZr(); if (zr._udBg) zr.off('click', zr._udBg);
+      zr._udBg = (e) => {
+        if (e.target) return;
+        if (window.AdvDec && AdvDec.size()) AdvDec.clear();
+        if (box && !box.hidden) { box.hidden = true; UDJ.sel = null; }
+        if (UDJ.mark) UDJ.mark();
+      };
+      zr.on('click', zr._udBg); }
     // 重畫時清單正開著（切市場、換主題）→ 同一段原地換成新市場的股票（不是關掉，也不是留著舊市場的名單）
     if (box && !box.hidden && UDJ.sel) show(UDJ.sel);
     // 摘要卡點「上漲／平盤／下跌」時圖還沒畫好 → 現在畫好了，打開那一側

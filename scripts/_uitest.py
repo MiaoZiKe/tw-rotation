@@ -1490,10 +1490,15 @@ def t_overview(pg, base):
             return {x: r.left + p[0], y: r.top + p[1]}; }""", i_big)
         pg.mouse.click(bb["x"], bb["y"]); pg.wait_for_timeout(700)
         pn = pg.evaluate("() => { const b = document.getElementById('udPanel'); return { open: !b.hidden, bin: b.dataset.bin, n: b.querySelectorAll('a').length, txt: (b.querySelector('.m')||{}).textContent || '' }; }")
-        ok("★ 點直條 → 卡片裡原地列出那一級的股票", pn["open"] and pn["bin"] == str(i_big) and pn["n"] >= 1, pn)
-        ok("列出來的家數跟直條一樣", str(ud["vals"][i_big]) in pn["txt"], (ud["vals"][i_big], pn["txt"]))
-        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
-        ok("漲跌名單按 Esc 收得起來", pg.evaluate("() => document.getElementById('udPanel').hidden"))
+        # 2026-12-02 Andy「下方拿掉」：桌機並排（≥1100）點直條只篩選右邊族群字卡、不開下方清單；窄螢幕照舊原地列股票
+        if pg.evaluate("() => !!(window.AdvDec && AdvDec.wide && AdvDec.wide())"):
+            ok("★ 桌機並排：點直條不開下方清單、改成篩選右邊族群字卡（這一級被選起來）", (not pn["open"]) and pg.evaluate(f"() => AdvDec.has({i_big})"), pn)
+            pg.evaluate("() => AdvDec.clear()"); pg.wait_for_timeout(300)
+        else:
+            ok("★ 點直條 → 卡片裡原地列出那一級的股票", pn["open"] and pn["bin"] == str(i_big) and pn["n"] >= 1, pn)
+            ok("列出來的家數跟直條一樣", str(ud["vals"][i_big]) in pn["txt"], (ud["vals"][i_big], pn["txt"]))
+            pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+            ok("漲跌名單按 Esc 收得起來", pg.evaluate("() => document.getElementById('udPanel').hidden"))
     # --- 審查 R1：總覽小輪盤點族群要有反應（原地列成分股）
     scroll_to(pg, "rotClockMini")
     rp = pg.evaluate("""() => { const e = document.getElementById('rotClockMini'), c = echarts.getInstanceByDom(e); if (!c) return null;

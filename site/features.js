@@ -86,7 +86,7 @@
     { id: 'ov.advdec.tiles', name: '總覽漲跌家數：族群字卡', cat: 'overview', def: true, kind: 'bool', limBy: { guest: 3, free: 10 }, qper: 'each', qunit: '點擊', qspent: true,
       qbtn: '今日 {n} 次已用完・Plus 以上可增加', route: /^(#overview([/?]|$)|#?$)/,
       qblock: ['#udView button[data-v="tiles"]:not(.on)', '#adtGrid .adt-g', '#adtBins button'], qcount: ['#udView button[data-v="tiles"]:not(.on)', '#adtGrid .adt-g', '#adtBins button'],
-      qnoteAfter: '#udView, #udMkt', desc: '總覽漲跌家數卡切成「族群字卡」：全部族群的字卡矩陣（-10%～+10% 深綠到深紅）、點族群看個股字卡、依級距篩選；切進去、點族群、點級距各算一次',
+      qnoteAfter: '#udView, #udMkt', desc: '總覽漲跌家數卡「族群字卡」：全部族群的字卡矩陣（-10%～+10% 深綠到深紅）、點族群看個股字卡、依級距篩選。桌機分布與字卡並排：點族群字卡、點右邊級距鈕、點左邊長條帶動篩選，每點一次算一次（同一份次數）；清除篩選、點長條圖空白恢復不算。用完左右兩邊一起鎖。窄螢幕切進「族群字卡」也算一次',
       veil: [], mark: [], block: [] },
     /* ★ 2026-11-06（Andy：「另外需要新增恐慌指數再右上」）：摘要卡列最右邊的「恐慌指數」卡（site/fearcard.js）。
        卡片（主數字、走勢線、狀態）人人看得到；計次的是「點開的完整圖」#ovFearFull —— 只有打開時它才在畫面上，所以 veil 只蓋它：
