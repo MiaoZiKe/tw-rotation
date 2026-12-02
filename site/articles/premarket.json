@@ -1,6 +1,51 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "days": [
+  {
+   "date": "2026-12-02",
+   "items": [
+    {
+     "cat": "科技",
+     "title": "AI破解銀行、金融業RSA-2048加密演算法？專家：目前非針對RSA",
+     "url": "https://news.cnyes.com/news/id/6676409",
+     "source": "鉅亨",
+     "time": "2026-12-01T12:30:54+08:00",
+     "desc": "社群盛傳AI破解RSA-2048引發市場恐慌，但UCL教授稱相關研究並非針對RSA，傳聞可能與格密碼學有關；Anthropic稱Claude發現部分先進加密標準…"
+    },
+    {
+     "cat": "科技",
+     "title": "北美 CSP 追加訂單驅動，3Q26 DRAM 產業營收季增 24.5%",
+     "url": "https://finance.technews.tw/2026/12/01/north-american-csp-additional-orders-drive-3q26-dram-industry-revenue-increase-24-5-qoq/",
+     "source": "科技新報",
+     "time": "2026-12-01T14:16:05+08:00",
+     "desc": "TrendForce 最新記憶體產業研究，2026 年第三季受一般型 DRAM 合約價格上漲帶動，DRAM 產"
+    },
+    {
+     "cat": "新聞",
+     "title": "麗升併日商 Restar 維特克 8 成股權！進補 50.3MW 拚 2027 年全台前十大",
+     "url": "https://finance.technews.tw/2026/12/01/restar/",
+     "source": "科技新報",
+     "time": "2026-12-01T16:34:11+08:00",
+     "desc": "麗升能源今日召開董事會決議通過向日本上市公司 Restar Corporation 取得其在台投資的維特克能源"
+    },
+    {
+     "cat": "事件",
+     "title": "AI資料中心｜輝達攜四家業者在以色列部署逾20萬顆GPU分批上線至2030年",
+     "url": "https://news.cnyes.com/news/id/6676910",
+     "source": "鉅亨",
+     "time": "2026-12-01T14:30:16+08:00",
+     "desc": ""
+    },
+    {
+     "cat": "總經",
+     "title": "歐元區製造業PMI升至53.0、創四年半新高德國工廠近三年半首度增聘",
+     "url": "https://news.cnyes.com/news/id/6677360",
+     "source": "鉅亨",
+     "time": "2026-12-01T20:01:06+08:00",
+     "desc": ""
+    }
+   ]
+  },
   {
    "date": "2026-12-01",
    "items": [
