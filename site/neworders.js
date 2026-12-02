@@ -26,7 +26,7 @@
   };
   const TAB_CAT = { orders: 'ecpay', bankord: 'bank', reqs: 'creq' };
   const sub = (k, u) => (k === 'subreq' && u.reserve ? `其中預約 ${u.reserve} 筆（不扣款）` : k === 'creq' && (u.cancel || u.refund) ? `取消 ${u.cancel || 0}／退款 ${u.refund || 0}` : k === 'review' ? '待你核對入帳' : '');
-  const S = { u: null, view: {}, popped: false, busy: false };
+  const S = { u: null, view: {}, viewKeys: {}, popped: false, busy: false };
   css('nwCss', `
 .nwpop{position:fixed;z-index:1400;top:64px;right:16px;width:min(340px,calc(100vw - 32px));background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-left:4px solid #e5484d;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);padding:12px 14px}
 .nwpop .h{display:flex;align-items:center;gap:8px;margin:0 0 8px}
@@ -102,7 +102,7 @@ tr.nwrow td:first-child{box-shadow:inset 3px 0 0 #e5484d}
   function paintSide() {
     paintBtn();
     const u = S.u || {};
-    dot('admTabPay', (u.ecpay || 0) + (u.bank || 0) + (u.creq || 0) + (u.review || 0));
+    dot('admTabPay', u.pay != null ? u.pay : (u.ecpay || 0) + (u.bank || 0) + (u.creq || 0) + (u.review || 0));   // 12-02 去重：後端 pay 已把「新進＋待核款」同一張轉帳單算一次
     const t = document.getElementById('admTabFeedback');
     if (t) { let s = t.querySelector('.nwdot.sr'); if (!u.subreq) { if (s) s.remove(); } else { if (!s) { s = document.createElement('span'); s.className = 'nwdot sr'; t.appendChild(s); } s.textContent = '新單 ' + u.subreq; s.title = u.subreq + ' 筆新訂閱申請／預約未讀'; } }
   }
@@ -117,14 +117,17 @@ tr.nwrow td:first-child{box-shadow:inset 3px 0 0 #e5484d}
   async function seen(cat) {
     if (!S.u || !(S.u[cat] > 0) || (CATS[cat] && CATS[cat].todo)) return;
     if (S.view[cat] == null) S.view[cat] = S.u.seen[cat];   // 這次瀏覽用打開前的水位畫「新」
+    if (S.viewKeys[cat] == null && Array.isArray(S.u[cat + 'Keys'])) S.viewKeys[cat] = new Set(S.u[cat + 'Keys']);   // 同上，未讀組的鍵
     const j = await call('/v1/admin/neworders/seen', { cat });
     if (j && j._s === 200) { S.u = j; paintSide(); decoPay(); }
   }
   const wm = (cat) => (S.view[cat] != null ? S.view[cat] : S.u && S.u.seen ? S.u.seen[cat] : Infinity);
+  /* 12-02 未讀去重：後端回未讀組的鍵（subreqKeys，同人同類型同方案週期＝一組），列上有 data-rqk 就照鍵標「新」，跟未讀數一致 */
+  const keysOf = (cat) => (S.viewKeys[cat] != null ? S.viewKeys[cat] : S.u && Array.isArray(S.u[cat + 'Keys']) ? new Set(S.u[cat + 'Keys']) : null);
   function markRows(root, sel, cat) {
-    const w = wm(cat);
+    const w = wm(cat), ks = keysOf(cat);
     root.querySelectorAll(sel).forEach((tr) => {
-      const isNew = +tr.dataset.created > w;
+      const isNew = ks && tr.dataset.rqk != null ? ks.has(tr.dataset.rqk) : +tr.dataset.created > w;
       tr.classList.toggle('nwrow', isNew);
       const td = tr.querySelector('td'); if (!td) return;
       const m = td.querySelector('.nwnew');

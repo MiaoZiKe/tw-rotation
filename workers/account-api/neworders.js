@@ -80,23 +80,43 @@ export function installNewOrders(Hub) {
     for (const c of CATS) { const v = Number(this.kv(seenKey(em, c))) || 0; o[c] = Math.max(v, now - 7 * DAY); }
     return o;
   };
+  /* 12-02 未讀去重：同一人、同類型（訂閱／預約開放通知／預約早鳥／取消／退款）、同方案與週期＝同一組（跟 site/support.js rqKey 同鍵），
+     未讀數算「組」不算「筆」；這組在水位之前已有一筆還沒處理（status new）的＝站主已看過同一件事，重按不再算新單。
+     回 subreqKeys／creqKeys（未讀組的鍵）給前端標「新」用；轉帳單同時「新進」又「待核款」只算一次（pay＝付款與訂單紅點）。 */
+  const RQ_PRE = /^\s*\[(預約開放通知|預約早鳥)\]/;
+  const rqKey = (r) => [String(r.email || r.contact || r.uid || '').trim().toLowerCase(), r.type || 'subscribe', (RQ_PRE.exec(r.note || '') || [])[1] || '', r.plan || '', r.period === 'year' ? 'year' : 'month'].join('|');
+  Hub.prototype.ndGroups = function (rows, since, looked) {   // looked＝這位管理者真的看過的水位（沒看過＝0，不壓）
+    const fresh = new Map(), seenK = new Set();
+    for (const r of rows) {
+      if (this.rqIsTest(r)) continue;
+      const k = rqKey(r);
+      if ((Number(r.created) || 0) > since) { if (!fresh.has(k)) fresh.set(k, r); }
+      else if (r.status === 'new' && (Number(r.created) || 0) <= looked) seenK.add(k);
+    }
+    for (const k of seenK) fresh.delete(k);
+    return fresh;
+  };
   Hub.prototype.ndUnread = function (em, now) {
     this.billInit();
     const seen = this.ndSeen(em, now);
-    const out = { now, seen, subreq: 0, reserve: 0, ecpay: 0, bank: 0, creq: 0, cancel: 0, refund: 0, review: 0 };
+    const out = { now, seen, subreq: 0, reserve: 0, ecpay: 0, bank: 0, creq: 0, cancel: 0, refund: 0, review: 0, subreqKeys: [], creqKeys: [] };
     this.rqInit();
-    for (const r of this.q("SELECT email, note, type, test FROM sub_requests WHERE created > ? AND COALESCE(type, 'subscribe') = 'subscribe'", seen.subreq)) {
-      if (this.rqIsTest(r)) continue;   // 12-02：測試申請不算未讀
-      out.subreq++; if (classifyRequest(r) === 'reserve') out.reserve++;
+    const looked = (c) => Number(this.kv(seenKey(em, c))) || 0;
+    const sq = (types, since) => this.q(`SELECT email, contact, uid, note, type, test, plan, period, status, created FROM sub_requests WHERE COALESCE(type, 'subscribe') IN (${types.map(() => '?').join(',')}) AND (created > ? OR status = 'new') ORDER BY created DESC`, ...types, since);
+    for (const [k, r] of this.ndGroups(sq(['subscribe'], seen.subreq), seen.subreq, looked('subreq'))) {
+      out.subreq++; out.subreqKeys.push(k); if (classifyRequest(r) === 'reserve') out.reserve++;
     }
+    for (const [k, r] of this.ndGroups(sq(['cancel', 'refund'], seen.creq), seen.creq, looked('creq'))) { out.creq++; out.creqKeys.push(k); out[r.type]++; }
+    let bankRev = 0;
     try {
       this.payInit();
       out.ecpay = this.q("SELECT COUNT(*) AS c FROM orders WHERE method = 'ecpay' AND parent IS NULL AND created > ?", seen.ecpay)[0].c;
       out.bank = this.q("SELECT COUNT(*) AS c FROM orders WHERE method = 'bank' AND parent IS NULL AND created > ?", seen.bank)[0].c;
       out.review = this.q("SELECT COUNT(*) AS c FROM orders WHERE method = 'bank' AND parent IS NULL AND status = 'review' AND COALESCE(test, 0) = 0")[0].c;
+      bankRev = this.q("SELECT COUNT(*) AS c FROM orders WHERE method = 'bank' AND parent IS NULL AND status = 'review' AND COALESCE(test, 0) = 0 AND created > ?", seen.bank)[0].c;
     } catch (e) { /* 金流表還沒建 */ }
-    for (const r of this.q("SELECT type FROM sub_requests WHERE created > ? AND type IN ('cancel', 'refund')", seen.creq)) { out.creq++; out[r.type]++; }
-    out.total = out.subreq + out.ecpay + out.bank + out.creq + out.review;
+    out.pay = out.ecpay + out.bank + out.creq + out.review - bankRev;   // 同一張轉帳單「新進」＋「待核款」只算一次
+    out.total = out.subreq + out.pay;
     return out;
   };
   const RQ_NAME = { reserve: '預約', subscribe: '訂閱申請' };
