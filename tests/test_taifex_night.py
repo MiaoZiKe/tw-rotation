@@ -52,8 +52,16 @@ def test_近月代號是從報價清單撈出來的_不是寫死的():
     """
     fx = json.loads(FIXTURE.read_text(encoding="utf-8"))
     by = {r["id"]: r for r in fx["results"]}
-    assert ps.pick_symbol(by["taifex_quotelist_day"], "-F") == "TXFJ6-F"
-    assert ps.pick_symbol(by["taifex_quotelist_night"], "-M") == "TXFJ6-M"
+    # 2026-12-03：fixture 會被「端點探測」重寫（換月後近月就不是 TXFJ6），所以期望值改從同一份 fixture 算，不寫死月份
+    def want(r, suf):
+        ql = [q for q in ((r.get("sample") or {}).get("RtData") or {}).get("QuoteList", [])
+              if str(q.get("SymbolID", "")).endswith(suf)]
+        ql.sort(key=lambda q: -(float(q.get("CTotalVolume") or 0)))
+        return ql[0]["SymbolID"]
+    for rid, suf in (("taifex_quotelist_day", "-F"), ("taifex_quotelist_night", "-M")):
+        got = ps.pick_symbol(by[rid], suf)
+        assert got == want(by[rid], suf)
+        assert got.startswith("TXF") and got.endswith(suf)
 
 
 def test_撈不到代號時要沿用預設值而且要記下來(monkeypatch):

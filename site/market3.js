@@ -218,7 +218,7 @@
     /* 「這兩份資料各自是什麼時候拿到的」。用途只有一個：`nightSeries()` 要決定
        官方分時的最後一根（＝還沒收的那一分鐘）該不該被更新的報價改寫。
        只有「報價比分時新」才准改 —— 不然會把線往回拉，那比慢一分鐘更糟。*/
-    futChartAt: 0, nightQuoteAt: 0,
+    futChartAt: 0, nightQuoteAt: 0, futChartVia: '',   // futChartVia：live＝即時那條／kv＝伺服器 Cron 快照（2026-12-03）
     /* ---- 夜盤 SSE 推送（Andy 2026-09-23：「夜盤要即時推送」）
        欄位的意義跟 live.js 那一組一模一樣，刻意用同一套命名，
        兩邊出問題時要查的東西才會長得一樣。 */
@@ -321,7 +321,32 @@
       || (state.futChart && state.futChart.symbol) || futSymbol();
     if (!sym) { state.futChartErr = state.futChartErr || 'NOSYMBOL'; return; }
     try { applyFutChart(await fetchFutChart(sym)); rememberSym(sym); }
-    catch (e) { state.futChartErr = String(e.message || e); }
+    catch (e) {
+      state.futChartErr = String(e.message || e);
+      /* ★ 2026-12-03（Andy 00:57：夜盤圖只有一兩個點）：即時那條拿不到時，改讀伺服器 Cron 每 2 分鐘存的整段分時
+         （Worker 的 /futnight，見 worker.js「夜盤分時快照」）。不依賴使用者開著頁面，所以一開頁就是一整晚的線。*/
+      try { const k = await fetchFutNightKept(); if (k) { applyFutChart(k); state.futChartVia = 'kv'; if (k.at) state.futChartAt = k.at; } }
+      catch (e2) { /* 伺服器快照也沒有：維持原本的錯誤說明，畫面退回本頁收集的點 */ }
+    }
+  }
+
+  /** 讀 Worker 的 /futnight（Cron 存的夜盤整段分時，期交所原始 JSON，跟 /futchart 同一個形狀）。
+   *  拿到的那一份要「是這一盤的」才用：有這一輪的報價就比日期與合約；沒有就只收 6 小時內存的（擋掉昨晚那一份）。*/
+  const KEPT_MAX_AGE_MS = 6 * 3600 * 1000;
+  async function fetchFutNightKept() {
+    const base = proxy();
+    if (!base) return null;
+    const r = await fetch(base + '/futnight?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return null;
+    const at = +(r.headers.get('x-tw-at') || 0);
+    const out = parseFutChart(await r.json());
+    if (!out.points.length) return null;
+    const q = (state.futNight && state.futNight.inSession) ? state.futNight : null;
+    if (q && q.date && out.date && q.date !== out.date) return null;
+    if (q && q.symbol && out.symbol && q.symbol !== out.symbol) return null;
+    if (!q && at && Date.now() - at > KEPT_MAX_AGE_MS) return null;
+    out.at = at;
+    return out;
   }
 
   /* ---- 收下一筆夜盤報價／一份夜盤分時序列 ---------------------------------------
@@ -336,6 +361,7 @@
     if (q && q.symbol) rememberSym(q.symbol);
   }
   function applyFutChart(fc) {
+    state.futChartVia = 'live';
     state.futChart = fc;
     state.futChartErr = '';
     state.futChartAt = Date.now();
@@ -2076,8 +2102,9 @@
     }
     const box = had || document.createElement('div');
     box.className = 'm3-night';
-    box.innerHTML = `<div class="m3-q"><b>夜盤分時尚未取得</b></div>
-      <div class="note">這條線是本頁每分鐘收的成交價，滿 2 筆才連成線。${nightWhy()}</div>`;
+    /* 2026-12-03：標題改成「資料收集中」（Andy：沒資料的時段要標出來，不畫長空白）；下一句保留原因。*/
+    box.innerHTML = `<div class="m3-q"><b>資料收集中</b></div>
+      <div class="note">夜盤分時尚未取得，這條線是本頁每分鐘收的成交價，滿 2 筆才連成線。${nightWhy()}</div>`;
     if (!had) el.appendChild(box);
   }
 
@@ -2372,7 +2399,31 @@
     const span = Math.max.apply(null, vals.map(v => Math.abs(v - (d.prev || v))).concat([(d.prev || 1) * 0.001]));
     const lo = (d.prev || vals[0]) - span * 1.08, hi = (d.prev || vals[0]) + span * 1.08;
     const vmax = Math.max.apply(null, vol.filter(v => v != null).concat([1]));
-    return { s0, s1, cats, price, vol, col, lo, hi, vmax };
+    return { s0, s1, cats, price, vol, col, lo, hi, vmax, gaps: nightGaps(d, price) };
+  }
+
+  /* ★ 2026-12-03（Andy 00:57：夜盤 16:00～04:00 只有一兩個點，其餘一大片空白）：
+     夜盤只要中間有一段沒資料（開盤到第一個點、或兩點之間）≥ GAP_MIN 分鐘，就在那段標「資料收集中」，
+     不讓讀者以為那段行情是平的或沒成交。最後一點之後是「還沒走到」，跟加權、櫃買同一個習慣留白不標。
+     只標夜盤：日盤三張的時間軸與空白規則一個字都沒動。*/
+  const GAP_MIN = 10;
+  function nightGaps(d, price) {
+    if (!d || !d.night) return [];
+    let last = -1; for (let i = price.length - 1; i >= 0; i--) if (price[i] != null) { last = i; break; }
+    if (last < 0) return [];
+    const out = []; let run = -1;
+    for (let i = 0; i <= last; i++) {
+      if (price[i] == null) { if (run < 0) run = i; }
+      else if (run >= 0) { if (i - run >= GAP_MIN) out.push([run, i - 1]); run = -1; }
+    }
+    return out;
+  }
+  /** 「資料收集中」那幾段的 markArea（走勢圖 series[0] 用）。沒有缺口就回空的，ECharts 會整個不畫。*/
+  function gapArea(L) {
+    const A = window.App || {}; const CH = A.CH || {};
+    return { silent: true, itemStyle: { color: 'rgba(148,163,184,.10)' },
+      label: { show: true, position: 'inside', color: CH.ink3 || '#8b95a7', fontSize: 11, formatter: '資料收集中' },
+      data: (L.gaps || []).map(g => [{ xAxis: L.cats[g[0]] }, { xAxis: L.cats[g[1]] }]) };
   }
 
   /** 走勢圖那顆呼吸燈要標在哪一點。畫完（或補完）都要重算一次。 */
@@ -2471,7 +2522,7 @@
     inst.setOption({
       yAxis: [{ min: L.lo, max: L.hi }, { max: L.vmax, interval: L.vmax || 1 }],
       series: [
-        { data: L.price, lineStyle: { color: L.col },
+        { data: L.price, lineStyle: { color: L.col }, markArea: gapArea(L),
           areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
             { offset: 0, color: hexa(L.col, .30) }, { offset: 1, color: hexa(L.col, 0) }]) } },
         { data: L.vol },
@@ -2558,7 +2609,7 @@
       series: [
         // sparse：資料湖 15 分 K 退回來的點每 15 分鐘才一個，不連起來就只剩一顆顆看不見的點
         { type: 'line', data: price, showSymbol: false, connectNulls: !!d.sparse, xAxisIndex: 0, yAxisIndex: 0,
-          lineStyle: { color: col, width: 1.6 },
+          lineStyle: { color: col, width: 1.6 }, markArea: gapArea(L),
           areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
             { offset: 0, color: hexa(col, .30) }, { offset: 1, color: hexa(col, 0) }]) },
           markLine: { silent: true, symbol: 'none', label: { show: true, position: 'insideEndTop', color: A.CH.ink3, fontSize: 10, formatter: (d.prevLabel || '昨收') + ' ' + f.n(d.prev, dp) },
@@ -3055,6 +3106,7 @@
     },
     mergeLake, cleanBars,                        // 驗收用：1H／4H 湖資料接今天分時、畫之前的清洗（2026-09-25）
     get nightPoints() { return state.nightPts.slice(); },  // 驗收用：真的收到幾個夜盤點
+    get futChartVia() { return state.futChartVia; },        // 驗收用：夜盤分時從哪來（live／kv，2026-12-03）
     get histSpan() { return spanOf('TSE'); },             // 驗收用：日線到底有幾根、從哪天起
     get lastAt() { return state.at; },
     /** 台股當日累積成交值（元）。盤中即時、真實值不是估算 —— 見上面 `amt` 的註解。

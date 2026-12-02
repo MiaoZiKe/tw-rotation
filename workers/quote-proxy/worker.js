@@ -253,8 +253,18 @@ export default {
 
   /* ★ 2026-10-29 當日時間軸的伺服器端快照（DECISIONS #372）：Cron Trigger 盤中每 5 分鐘叫一次，
      見下面「當日快照（tape）」那一大段。沒綁 KV（env.TAPE）就整個不做事，不影響其他端點。 */
+  /* ★ 2026-12-03 夜盤分時的伺服器端快照（Andy 12-03 00:57：夜盤圖只有一兩個點）：
+     同一條 Cron（每分鐘、UTC 1-5 與 7-20 點、週一到五）分兩份工作，Cron 數量維持一條（帳號上限 5 條）：
+       · 當日快照（tape）：UTC 01:00–05:55 每 5 分鐘一次 —— 跟以前「每 5 分鐘、UTC 1-5 點」完全同一組時間點；
+       · 夜盤分時（night）：UTC 07:00–20:58 每 2 分鐘一次（台北 15:00–翌日 04:58）。
+     KV 免費額度每天 1000 次寫入：tape 約 200 次、night 最多 420 次，合計遠低於上限（所以夜盤不做每分鐘）。*/
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(tapeRun(env, event && event.scheduledTime ? event.scheduledTime : Date.now()));
+    const ms = event && event.scheduledTime ? event.scheduledTime : Date.now();
+    const d = new Date(ms), uh = d.getUTCHours(), um = d.getUTCMinutes();
+    const jobs = [];
+    if (uh >= 1 && uh <= 5 && um % 5 === 0) jobs.push(tapeRun(env, ms));
+    if (uh >= 7 && uh <= 20 && um % 2 === 0) jobs.push(nightRun(env, ms));
+    ctx.waitUntil(Promise.all(jobs));
   },
 };
 
@@ -390,12 +400,13 @@ const handle = async (request, env, ctx) => {
          ⚠ `futSession` 從 2026-09-23 起**不再只是給人看的** —— `/futstream`
          用它決定要不要開迴圈，改它會真的改到行為。*/
       return json({ ok: true, service: 'tw-rotation quote-proxy', upstream: 'mis.twse.com.tw',
-                    features: ['quote', 'chart', 'y', 'fut', 'futchart', 'stream', 'futstream', 'tape'],
+                    features: ['quote', 'chart', 'y', 'fut', 'futchart', 'stream', 'futstream', 'tape', 'futnight'],
                     session: sessionNow(), futSession: futSessionNow() }, 200, origin);
     }
     if (url.pathname !== '/quote' && url.pathname !== '/chart' && url.pathname !== '/y'
         && url.pathname !== '/fut' && url.pathname !== '/futchart'
-        && url.pathname !== '/stream' && url.pathname !== '/futstream' && url.pathname !== '/tape') {
+        && url.pathname !== '/stream' && url.pathname !== '/futstream' && url.pathname !== '/tape'
+        && url.pathname !== '/futnight') {
       return json({ error: 'not found' }, 404, origin);
     }
     if (origin && !ALLOW_ORIGINS.includes(origin)) {
@@ -405,6 +416,9 @@ const handle = async (request, env, ctx) => {
 
     // ---- /tape：今天（或最近一個交易日）盤中每 5 分鐘的族群成分股快照（NDJSON），給前端「今日時間軸」重播
     if (url.pathname === '/tape') return tapeRead(env, url, origin);
+
+    // ---- /futnight：Cron 每 2 分鐘存下的夜盤整段分時（期交所 getChartData1M 原始 JSON），不依賴使用者開著頁面
+    if (url.pathname === '/futnight') return nightRead(env, url, origin);
 
     // ---- /stream：SSE 推送即時報價（取代「瀏覽器每分鐘輪詢」）
     if (url.pathname === '/stream') {
@@ -467,6 +481,12 @@ const handle = async (request, env, ctx) => {
       if (viaDeno) return new Response(viaDeno, { status: 200,
         headers: { 'Content-Type': 'application/json; charset=utf-8', 'X-TW-Via': 'deno',
                    'Cache-Control': `public, max-age=${CACHE_CHART}`, ...cors(origin) } });
+      /* ★ 2026-12-03：Deno 拿不到時，先給 Cron 存下的那一份（同一支合約、15 分鐘內），
+         直連期交所那條路從 #281 起幾乎都是 520，排在最後當保險。*/
+      const kept = await nightKept(env, sym, 15 * 60 * 1000);
+      if (kept) return new Response(kept.body, { status: 200,
+        headers: { 'Content-Type': 'application/json; charset=utf-8', 'X-TW-Via': 'kv',
+                   'X-TW-At': String(kept.at), 'Cache-Control': `public, max-age=${CACHE_CHART}`, ...cors(origin) } });
       const upstream = futChartRequest(sym);
       const t0 = Date.now();
       try {
@@ -1166,3 +1186,106 @@ async function tapeRead(env, url, origin) {
     { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'public, max-age=20' }, cors(origin)) });
 }
 
+/* ================================================================ 夜盤分時快照（2026-12-03）
+ * Andy 12-03 00:57：「台指期（夜盤）」圖 16:00～04:00 只有 1～2 個點，圖下寫「本頁每分鐘收集的成交價（非完整分時）」。
+ * 根因：整段分時（期交所 getChartData1M）只在瀏覽器裡問 —— 正式網域直連 Deno 被 CORS 擋、轉打頁握手逾時、
+ * Worker 直連期交所 520（#281），任何一段在使用者那邊失敗，畫面就只剩「頁面開著時自己收的點」。
+ * 做法：伺服器端 Cron 每 2 分鐘經 Deno 問一次整段分時（getChartData1M 一次就回 15:00 起的每一分鐘），
+ * 存進 KV（key＝fut:night，值＝期交所原始 JSON，metadata 帶時間與合約）；前端讀 GET /futnight。
+ * ⚠ 來源只有期交所公開行情（mis.taifex.com.tw，經 Deno 代理），不新增任何來源。
+ * ⚠ 失敗不寫 KV（保留上一份好的），只在錯誤原因改變時寫一次 diag，避免吃光每天 1000 次寫入額度。*/
+const NIGHT_KEY = 'fut:night';
+const NIGHT_TTL = 3 * 24 * 3600;
+
+/** 夜盤時段（台北 15:00～翌日 05:05；週一～五晚上開、週二～六凌晨收）。多留 5 分鐘讓 05:00 那一根落地。 */
+function nightOpenAt(nowMs) {
+  const tp = tpeParts(nowMs);
+  if (tp.mins >= 15 * 60 && tp.dow >= 1 && tp.dow <= 5) return true;
+  if (tp.mins <= 5 * 60 + 5 && tp.dow >= 2 && tp.dow <= 6) return true;
+  return false;
+}
+
+/** 近月夜盤合約代號的推算（跟 site/market3.js 的 futSymbol() 同一套：第三個星期三結算，當天起換下一個月）。 */
+function nightSymbolGuess(nowMs) {
+  const t = new Date(nowMs + 8 * 3600 * 1000);
+  if (t.getUTCHours() < 6) t.setTime(t.getTime() - 12 * 3600 * 1000);   // 凌晨屬於前一晚開始的那一盤
+  let y = t.getUTCFullYear(), m0 = t.getUTCMonth();
+  const first = new Date(Date.UTC(y, m0, 1)).getUTCDay();               // 日=0
+  const wed3 = 1 + ((3 - first + 7) % 7) + 14;
+  if (t.getUTCDate() >= wed3) { m0 += 1; if (m0 > 11) { m0 = 0; y += 1; } }
+  return 'TXF' + 'ABCDEFGHIJKL'.charAt(m0) + String(y % 10) + '-M';
+}
+
+/** 期交所報價清單原始 JSON → 夜盤成交量最大的那一支（就是前端 parseFutQuote 挑的那支）。 */
+function nightSymbolFromQuote(txt) {
+  try {
+    const list = ((JSON.parse(txt).RtData || {}).QuoteList || [])
+      .filter(q => q && FUT_SYMBOL.test(String(q.SymbolID || '')) && /-M$/.test(q.SymbolID));
+    list.sort((a, b) => (parseFloat(b.CTotalVolume) || 0) - (parseFloat(a.CTotalVolume) || 0));
+    return list.length ? String(list[0].SymbolID) : '';
+  } catch (e) { return ''; }
+}
+
+async function nightRun(env, nowMs) {
+  let result;
+  try { result = await nightSnapshot(env, nowMs); } catch (e) { result = 'error:' + String((e && e.message) || e).slice(0, 200); }
+  if (env && env.TAPE && !/^ok:|^skip:(session|no-kv)/.test(result)) {
+    try {
+      const prev = await env.TAPE.get('fut:night:diag', 'json');
+      if (!prev || prev.result !== result) await env.TAPE.put('fut:night:diag', JSON.stringify({ at: new Date(nowMs).toISOString(), result }), { expirationTtl: NIGHT_TTL });
+    } catch (e) { /* 忽略 */ }
+  }
+  return result;
+}
+
+/** 一輪夜盤快照。回傳字串給測試看（'ok:TXFL6-M:823'、'skip:...'、'fail:...'）。 */
+async function nightSnapshot(env, nowMs) {
+  if (!env || !env.TAPE) return 'skip:no-kv';
+  if (!nightOpenAt(nowMs)) return 'skip:session';
+  const sym = nightSymbolFromQuote(await futViaDeno('/fut?session=night') || '') || nightSymbolGuess(nowMs);
+  let txt = await futViaDeno('/futchart?symbol=' + sym);
+  if (!txt) {
+    // Deno 不通才直連期交所（#281 起大多 520；通了就賺到）
+    try { const r = await fetch(futChartRequest(sym)); if (r.status === 200) txt = await r.text(); } catch (e) { txt = null; }
+  }
+  if (!txt) return 'fail:upstream';
+  let j;
+  try { j = JSON.parse(txt); } catch (e) { return 'fail:not-json'; }
+  if (String(j.RtCode || '0') !== '0') return 'fail:rtcode-' + j.RtCode;
+  const rt = j.RtData || {};
+  const n = (rt.Ticks || []).length;
+  if (!n) return 'skip:no-ticks';
+  await env.TAPE.put(NIGHT_KEY, txt, { expirationTtl: NIGHT_TTL,
+    metadata: { at: nowMs, symbol: String(rt.SymbolID || sym), date: String((rt.Quote || {}).CDate || ''), n } });
+  return 'ok:' + sym + ':' + n;
+}
+
+/** KV 裡那一份（合約要對得上、而且夠新）；沒有就回 null。 */
+async function nightKept(env, sym, maxAgeMs) {
+  if (!env || !env.TAPE || !/-M$/.test(sym)) return null;
+  try {
+    const g = await env.TAPE.getWithMetadata(NIGHT_KEY);
+    const md = (g && g.metadata) || {};
+    if (!g || !g.value || md.symbol !== sym || !(Date.now() - (+md.at || 0) <= maxAgeMs)) return null;
+    return { body: g.value, at: +md.at || 0 };
+  } catch (e) { return null; }
+}
+
+/** GET /futnight：回 KV 裡最近一份夜盤分時（期交所原始 JSON，跟 /futchart 同一個形狀）；沒有就 404。
+ *  ?diag=1：最近一次失敗原因（成功的那幾輪不寫 diag，省寫入額度）。 */
+async function nightRead(env, url, origin) {
+  if (!env || !env.TAPE) return json({ error: 'futnight not enabled' }, 404, origin);
+  if (url.searchParams.get('diag') === '1') {
+    let md = null;
+    try { md = (await env.TAPE.getWithMetadata(NIGHT_KEY)).metadata || null; } catch (e) { md = null; }
+    return json({ diag: await env.TAPE.get('fut:night:diag', 'json'), latest: md }, 200, origin);
+  }
+  let g = null;
+  try { g = await env.TAPE.getWithMetadata(NIGHT_KEY); } catch (e) { g = null; }
+  if (!g || !g.value) return json({ error: 'no night snapshot' }, 404, origin);
+  const md = g.metadata || {};
+  return new Response(g.value, { status: 200, headers: Object.assign(
+    { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=30',
+      'x-tw-at': String(md.at || ''), 'x-tw-symbol': String(md.symbol || ''),
+      'Access-Control-Expose-Headers': 'x-tw-at, x-tw-symbol' }, cors(origin)) });
+}

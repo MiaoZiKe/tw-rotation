@@ -9,8 +9,11 @@ workers_dev = true
 # ★ 2026-10-29 當日時間軸快照（DECISIONS #372）：盤中每 5 分鐘叫 scheduled()，把族群成分股的成交價／累積量存進 KV（env.TAPE）。
 # UTC 01:00–05:55 ＝ 台北 09:00–13:55（週一到五）；程式內再卡 09:00–13:35，並用 mis 回的日期擋休市日。
 # 免費方案整個帳號最多 5 個 Cron：account-api 2 個、gh-cron 1 個、這裡 1 個＝4 個。
+# ★ 2026-12-03 夜盤分時快照：同一條 Cron 改成每分鐘、UTC 1-5 與 7-20 點，worker.js 的 scheduled() 依分鐘分派：
+#   tape 只在 UTC 1-5 點、分鐘為 5 的倍數時跑（與以前 */5 1-5 同一組時間點）；夜盤只在 UTC 7-20 點、偶數分鐘跑（台北 15:00–翌日 04:58）。
+#   Cron 條數不變（仍是 1 條），帳號總數維持 4 條。
 [triggers]
-crons = ["*/5 1-5 * * 1-5"]
+crons = ["* 1-5,7-20 * * 1-5"]
 
 # KV 命名空間 id 由 .github/workflows/deploy-worker.yml 的「準備 KV」步驟在部署時填入（用 Cloudflare API 找或建 tw-tape）。
 # 填不進去（金鑰沒有 KV 權限）時，那一步會把這一段整個拿掉，Worker 照常部署，只是沒有伺服器端快照（前端退回頁面自己累積）。
