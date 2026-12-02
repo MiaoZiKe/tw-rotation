@@ -54,9 +54,13 @@ jobs:
 
       - name: 安裝 age
         if: steps.chk.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          sudo apt-get update -qq >/dev/null
-          sudo apt-get install -y -qq age >/dev/null
+          # 12-02：Andy 的 age 產生抗量子公鑰（age1pq1 開頭），apt 版太舊不支援 → 改裝官方最新版
+          gh release download --repo FiloSottile/age --pattern '*linux-amd64.tar.gz' -D "$RUNNER_TEMP/agedl" --clobber
+          tar -xzf "$RUNNER_TEMP"/agedl/*.tar.gz -C "$RUNNER_TEMP/agedl" && sudo install "$RUNNER_TEMP/agedl/age/age" /usr/local/bin/age
+          age --version
           age --version
 
       - name: 匯出 → 加密 → 刪明文 → 上傳 R2 → 驗證
@@ -82,8 +86,8 @@ jobs:
             exit 1
           fi
           # 容許貼成「Public key: age1…」或前後多了字：只取 age1 那段
-          PUB=$(printf '%s' "$RAW" | grep -Eo 'age1[02-9ac-hj-np-z]{58}' | head -1 || true)
-          if ! printf '%s' "$PUB" | grep -Eq '^age1[02-9ac-hj-np-z]{58}$'; then
+          PUB=$(printf '%s' "$RAW" | grep -Eo 'age1(pq1)?[02-9ac-hj-np-z]{58,}' | head -1 || true)
+          if ! printf '%s' "$PUB" | grep -Eq '^age1(pq1)?[02-9ac-hj-np-z]{58,}$'; then
             echo "::error::BACKUP_AGE_PUBKEY 格式不對（應該是 age1 開頭的公鑰，不是 AGE-SECRET-KEY 私鑰）"
             exit 1
           fi
