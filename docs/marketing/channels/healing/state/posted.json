@@ -537,5 +537,22 @@
     "link": "https://www.threads.com/@talk_01010909/post/DgZIXKXAM2h"
    }
   }
+ },
+ "20261202_bonusgap": {
+  "ig": {
+   "id": "17982741140917679",
+   "link": "https://www.instagram.com/p/DgbtEhDmiQn/",
+   "at": "2026-12-02T12:32:05+08:00"
+  },
+  "at": "2026-12-02T12:32:05+08:00",
+  "threads": {
+   "id": "18131820674070306",
+   "link": "https://www.threads.com/@talk_01010909/post/DgbtKEUDQ8Z",
+   "at": "2026-12-02T12:32:05+08:00",
+   "reply": {
+    "id": "17922612003465165",
+    "link": "https://www.threads.com/@talk_01010909/post/DgbtLmeDbIQ"
+   }
+  }
  }
 }
