@@ -165,13 +165,12 @@
 .artkind{display:inline-flex;width:max-content;max-width:100%;align-self:flex-start;gap:0;margin:var(--sp-2) 0 0;border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
 .artkind[hidden]{display:none}
 /* 12-02 文章先拿掉：同一個位置改放科技透明圈 LOGO＋IG 連結 */
-.artkind.tcig{border:0;border-radius:0;overflow:visible;width:auto;max-width:100%}
-.artkind .tcigl{display:inline-flex;align-items:center;gap:12px;min-height:48px;box-sizing:border-box;padding:6px 22px 6px 8px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);color:var(--ink-1,var(--ink));text-decoration:none;max-width:100%}
-.artkind .tcigl:hover{border-color:#e3b341}
-.artkind .tcigl .artlg{border-radius:50%;overflow:hidden}
-.artkind .tcigt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
-.artkind .tcigt b{font-size:var(--fs-md,14px)}
-.artkind .tcigt small{font-size:var(--fs-sm,12px);color:var(--ink-2)}
+.artstage .tcigl{display:inline-flex;align-items:center;gap:6px;height:30px;box-sizing:border-box;margin-left:auto;padding:0 12px 0 5px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);color:var(--ink-1,var(--ink));text-decoration:none;white-space:nowrap;flex:none;font-size:var(--fs-sm)}
+.artstage .tcigl:hover{border-color:#e3b341}
+.artstage .tcigl .artlg{border-radius:50%;overflow:hidden}
+.artstage .tcigt{display:inline-flex;align-items:baseline;gap:5px}
+.artstage .tcigt b{font-weight:700}
+.artstage .tcigt small{font-size:inherit;color:var(--ink-2)}
 .artkind button{font:inherit;font-size:var(--fs-md,14px);height:34px;min-width:96px;padding:0 16px;border:0;background:var(--panel);color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .artkind button+button{border-left:1px solid var(--line-2)}
 .artkind button em{font-style:normal;font-size:var(--fs-sm);opacity:.75}
@@ -556,8 +555,6 @@
 .artlive .alk b{font-size:var(--fs-md,15px);font-weight:600}
 .artlive .alk small{font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .artlive .alk em{font-style:normal;color:var(--ink-2);font-size:18px}
-.artlive .alea{display:inline-block;margin-top:var(--sp-3);font-size:var(--fs-sm,13px);color:var(--amber,#f5a524);text-decoration:none}
-.artlive .alea:hover{text-decoration:underline}
 @media (max-width:640px){.artlive .alg{grid-template-columns:1fr}}
 .artend a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 18px;border:1px solid var(--k,var(--cyan));border-radius:999px;color:var(--k,var(--cyan));text-decoration:none;font-size:var(--fs-sm);font-weight:600}
 .artend a:hover{background:color-mix(in srgb,var(--k,var(--cyan)) 12%,transparent)}
@@ -1344,11 +1341,7 @@
   function paintKind(root) {
     const box = $('#artKind', root); if (!box) return;
     box.hidden = !techKind(); if (box.hidden) return;
-    if (!TC_TEXT_ON) {   // 12-02 切換鈕位置改放 LOGO＋IG（新分頁開，rel 擋 opener）
-      box.classList.add('tcig'); box.removeAttribute('role'); box.removeAttribute('aria-label');
-      box.innerHTML = `<a class="tcigl" href="${TC_IG}" target="_blank" rel="noopener noreferrer" aria-label="開啟科技透明圈 Instagram @tech_01010909（新分頁）">${icon('tech', 32)}<span class="tcigt"><b>科技透明圈 IG</b><small>@tech_01010909</small></span></a>`;
-      box.onclick = null; return;
-    }
+    if (!TC_TEXT_ON) { box.hidden = true; box.innerHTML = ''; box.onclick = null; return; }   // 12-02 Andy「放這邊太浪費空間」→ IG 入口縮成小膠囊、併到 #artStage 分類鈕列最右（paintStage）
     const n = (k) => filtered('tech', false, false, k).length;
     box.innerHTML = [['video', '影片'], ['text', '文章']].map(([k, t]) => `<button type="button" role="tab" data-kind="${k}" class="${S.kind === k ? 'on' : ''}" aria-selected="${S.kind === k}">${esc(t)}<em>${S.tech ? n(k) : ''}</em></button>`).join('');
     box.onclick = (ev) => { const b = ev.target.closest('button[data-kind]'); if (!b || b.dataset.kind === S.kind) return; const h = b.dataset.kind === 'text' ? '#articles/tech/text' : '#articles/tech'; if (location.hash !== h) location.hash = h; };
@@ -1364,7 +1357,8 @@
       return;
     }
     box.setAttribute('aria-label', '產業鏈分類');
-    box.innerHTML = STAGES.map(([k, t]) => `<button type="button" data-stage="${k}" class="${S.stage === k ? 'on' : ''}" aria-pressed="${S.stage === k}"${STAGE_TIP[k] ? ` title="${esc(STAGE_TIP[k])}"` : ''}>${esc(t)}</button>`).join('');
+    box.innerHTML = STAGES.map(([k, t]) => `<button type="button" data-stage="${k}" class="${S.stage === k ? 'on' : ''}" aria-pressed="${S.stage === k}"${STAGE_TIP[k] ? ` title="${esc(STAGE_TIP[k])}"` : ''}>${esc(t)}</button>`).join('')
+      + (techKind() && !TC_TEXT_ON ? `<a class="tcigl" href="${TC_IG}" target="_blank" rel="noopener noreferrer" aria-label="開啟科技透明圈 Instagram @tech_01010909（新分頁）">${icon('tech', 20)}<span class="tcigt"><b>IG</b><small>@tech_01010909</small></span></a>` : '');
     box.onclick = (ev) => { const b = ev.target.closest('button[data-stage]'); if (!b) return; S.stage = b.dataset.stage; paintStage(root); paintList(); };
   }
   function skeletonList(root) {
@@ -2625,8 +2619,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
   function liveHTML() {
     try { const P = window.TwPerm; if (P && P.can && P.can('art.live') === false) return ''; } catch (e) { /* 權限還沒載入：照常顯示 */ }
     return `<section class="artlive" id="artLive" aria-label="看即時數據"><div class="alh"><b>看即時數據</b><span>文章裡的族群，現在盤面怎麼走</span></div>`
-      + `<div class="alg">${LIVE_LINKS.map((x) => `<a class="alk" href="${x.h}" data-live="${x.h}"><i aria-hidden="true">${x.ic}</i><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><em aria-hidden="true">›</em></a>`).join('')}</div>`
-      + `<a class="alea" href="#pricing/early" id="artEarly">預約早鳥：付費開放時享終身折扣（現在不收費）</a></section>`;
+      + `<div class="alg">${LIVE_LINKS.map((x) => `<a class="alk" href="${x.h}" data-live="${x.h}"><i aria-hidden="true">${x.ic}</i><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><em aria-hidden="true">›</em></a>`).join('')}</div></section>`;
   }
   document.addEventListener('click', (ev) => {
     const a = ev.target.closest && ev.target.closest('#artLive a.alk');

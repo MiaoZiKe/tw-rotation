@@ -31,7 +31,8 @@ def t_art_live_1130(b, base, code):
         got = wait_until(pg, "() => document.querySelectorAll('#artLive a.alk').length", 20000)
         labels = pg.evaluate("() => [...document.querySelectorAll('#artLive a.alk b')].map(e => e.textContent.trim())")
         ok(f"★ [{T}（{W}）] 文章底部有「看即時數據」兩顆入口：資金流向排行、族群熱度", got and labels == ["資金流向排行", "族群熱度"], labels)
-        ok(f"[{T}（{W}）] 入口下方有「預約早鳥」連結（→ #pricing/early）", pg.evaluate("() => (document.querySelector('#artEarly')||{}).getAttribute && document.querySelector('#artEarly').getAttribute('href') === '#pricing/early'"))
+        # 12-02 Andy：「預約早鳥：付費開放時享終身折扣」「這不用特別說」→ 文章底部不再出現
+        ok(f"[{T}（{W}）] 文章底部不再有「預約早鳥」那行", pg.evaluate("() => !document.querySelector('#artEarly') && !(document.getElementById('artLive')||{textContent:''}).textContent.includes('預約早鳥')"))
         pg.evaluate("() => document.getElementById('artLive').scrollIntoView({block:'center'})"); pg.wait_for_timeout(400)
         pg.screenshot(path=f"{_LV_SHOT}/artlive_{W}_entry.png")
         for i, (h, sel) in enumerate((("#flow/rotation", "#flowRotCard"), ("#heatmap/industry", "#v-heatmap"))):
