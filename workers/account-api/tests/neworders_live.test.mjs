@@ -103,3 +103,18 @@ test('從沒看過：只算近 7 天', async () => {
   const u = await pj(hub, '/v1/admin/neworders/unread', { t: andy });
   assert.equal(u.j.subreq, 1);
 });
+
+test('12-02 P0⑤：取消／退款申請算進未讀（creq，看過歸零）；轉帳待核款 review 獨立計數（處理掉才歸零）', async () => {
+  const { hub, db, andy } = await setup();
+  hub.payInit();
+  const now = hub.now();
+  for (const [id, type] of [['c1', 'cancel'], ['r1', 'refund']]) hub.q("INSERT INTO sub_requests (id, uid, email, contact, plan, period, note, created, status, type) VALUES (?, 'u', 'x@y.z', 'x@y.z', 'plus', 'month', '', ?, 'new', ?)", id, now, type);
+  hub.q("INSERT INTO orders (id, uid, email, plan, plan_name, period, amount, method, status, created) VALUES ('LGREV0000001', 'u', 'x@y.z', 'plus', 'Plus', 'month', 299, 'bank', 'review', ?)", now - 9 * 86400000);
+  let u = (await pj(hub, '/v1/admin/neworders/unread', { t: andy })).j;
+  assert.deepEqual([u.creq, u.cancel, u.refund, u.review, u.subreq], [2, 1, 1, 1, 0]);
+  assert.equal(u.total, 3);
+  u = (await pj(hub, '/v1/admin/neworders/seen', { t: andy, cat: 'creq' })).j;
+  assert.deepEqual([u.creq, u.review, u.total], [0, 1, 1], '看過申請歸零；待核款還在');
+  db.prepare("UPDATE orders SET status = 'paid' WHERE id = 'LGREV0000001'").run();
+  assert.equal((await pj(hub, '/v1/admin/neworders/unread', { t: andy })).j.total, 0);
+});

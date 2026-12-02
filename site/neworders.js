@@ -20,8 +20,12 @@
     subreq: { name: '訂閱申請／預約', go: '#admin/feedback' },
     ecpay: { name: '綠界訂單', go: '#admin/pay/orders' },
     bank: { name: '銀行轉帳訂單', go: '#admin/pay/bankord' },
+    /* 12-02 付費統整 P0⑤：取消／退款申請另算未讀；轉帳待核款是待辦數（處理掉才歸零，打開分頁不會清） */
+    creq: { name: '取消／退款申請', go: '#admin/pay/reqs' },
+    review: { name: '轉帳待核款', go: '#admin/pay/bankord', todo: true },
   };
-  const TAB_CAT = { orders: 'ecpay', bankord: 'bank' };
+  const TAB_CAT = { orders: 'ecpay', bankord: 'bank', reqs: 'creq' };
+  const sub = (k, u) => (k === 'subreq' && u.reserve ? `其中預約 ${u.reserve} 筆（不扣款）` : k === 'creq' && (u.cancel || u.refund) ? `取消 ${u.cancel || 0}／退款 ${u.refund || 0}` : k === 'review' ? '待你核對入帳' : '');
   const S = { u: null, view: {}, popped: false, busy: false };
   css('nwCss', `
 .nwpop{position:fixed;z-index:1400;top:64px;right:16px;width:min(340px,calc(100vw - 32px));background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-left:4px solid #e5484d;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);padding:12px 14px}
@@ -43,14 +47,14 @@ tr.nwrow td:first-child{box-shadow:inset 3px 0 0 #e5484d}
 @media (max-width:640px){.nwpop{top:auto;bottom:84px;right:12px;width:calc(100vw - 24px)}}
 `);
   function rows(u) {
-    return Object.keys(CATS).filter((k) => u[k] > 0).map((k) => [k, u[k], k === 'subreq' && u.reserve ? `其中預約 ${u.reserve} 筆（不扣款）` : '']);
+    return Object.keys(CATS).filter((k) => u[k] > 0).map((k) => [k, u[k], sub(k, u)]);
   }
   /* manual＝點頂欄「新單」圖示打開的下拉：三列都列（0 筆也列），貼在圖示下方 */
   function popup(manual) {
     const u = S.u || (manual ? { total: 0 } : null); if (!u || (!manual && (!u.total || S.popped))) return;
     if (!manual) S.popped = true;
     let d = document.getElementById('nwPop'); if (d) d.remove();
-    const rs = manual ? Object.keys(CATS).map((k) => [k, u[k] || 0, k === 'subreq' && u.reserve ? `其中預約 ${u.reserve} 筆（不扣款）` : '']) : rows(u);
+    const rs = manual ? Object.keys(CATS).map((k) => [k, u[k] || 0, sub(k, u)]) : rows(u);
     d = document.createElement('div'); d.id = 'nwPop'; d.className = 'nwpop' + (manual ? ' drop' : ''); d.setAttribute('role', manual ? 'dialog' : 'alertdialog'); d.setAttribute('aria-label', '新單通知');
     d.innerHTML = `<div class="h"><b>${u.total ? `🛍️ 有 ${u.total} 筆新單未讀` : '🛍️ 目前沒有新單'}</b><button type="button" class="x" id="nwPopX" aria-label="${manual ? '關閉' : '稍後再看'}">×</button></div>
       ${rs.map(([k, n, sub]) => `<button type="button" class="r${n ? '' : ' z'}" data-nwgo="${k}"><span>${esc(CATS[k].name)}${sub ? `<br><small>${esc(sub)}</small>` : ''}</span><em>${n} 筆 →</em></button>`).join('')}
@@ -98,7 +102,7 @@ tr.nwrow td:first-child{box-shadow:inset 3px 0 0 #e5484d}
   function paintSide() {
     paintBtn();
     const u = S.u || {};
-    dot('admTabPay', (u.ecpay || 0) + (u.bank || 0));
+    dot('admTabPay', (u.ecpay || 0) + (u.bank || 0) + (u.creq || 0) + (u.review || 0));
     const t = document.getElementById('admTabFeedback');
     if (t) { let s = t.querySelector('.nwdot.sr'); if (!u.subreq) { if (s) s.remove(); } else { if (!s) { s = document.createElement('span'); s.className = 'nwdot sr'; t.appendChild(s); } s.textContent = '新單 ' + u.subreq; s.title = u.subreq + ' 筆新訂閱申請／預約未讀'; } }
   }
@@ -111,7 +115,7 @@ tr.nwrow td:first-child{box-shadow:inset 3px 0 0 #e5484d}
     } finally { S.busy = false; }
   }
   async function seen(cat) {
-    if (!S.u || !(S.u[cat] > 0)) return;
+    if (!S.u || !(S.u[cat] > 0) || (CATS[cat] && CATS[cat].todo)) return;
     if (S.view[cat] == null) S.view[cat] = S.u.seen[cat];   // 這次瀏覽用打開前的水位畫「新」
     const j = await call('/v1/admin/neworders/seen', { cat });
     if (j && j._s === 200) { S.u = j; paintSide(); decoPay(); }

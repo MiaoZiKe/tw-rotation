@@ -25,10 +25,16 @@ export function installNewOrders(Hub) {
   Hub.prototype.ndCheck = function (now) {
     this.billInit();
     let wm = Number(this.kv(WM_KEY)) || 0;
-    const floor = now - 7 * DAY;
+    /* 12-02 付費統整 P0⑤：超過 7 天沒 ack 不再靜默截掉（以前 floor＝7 天，中間的申請會漏報）→ 照實從水位補報（最多回溯 60 天）＋站主告警 */
+    const floor = now - 60 * DAY;
     if (!wm) wm = now - DAY;
+    const stale = wm < now - 7 * DAY;
     if (wm < floor) wm = floor;
-    const out = { since: wm, upto: now, sinceTpe: tpe(wm), uptoTpe: tpe(now), subscribe: 0, reserve: 0, cancel: 0, refund: 0, orders: 0, anomalies: 0, items: [] };
+    const out = { since: wm, upto: now, sinceTpe: tpe(wm), uptoTpe: tpe(now), subscribe: 0, reserve: 0, cancel: 0, refund: 0, orders: 0, anomalies: 0, items: [], stale, staleDays: stale ? Math.floor((now - wm) / DAY) : 0 };
+    if (stale) {
+      this.payInit();
+      this.payNotifyOwner(`每日新訂單檢查已 ${out.staleDays} 天沒有確認送達`, `每日新訂單檢查（daily-orders-check 工作流程）超過 7 天沒有回報確認，可能排程失敗或 issue 開不出來。\n這次照實補報 ${tpe(wm)} 起的全部新單，不會漏；請告知 Claude 檢查工作流程。`, 'ndstale-' + tpe(now).slice(0, 10), '異常：');
+    }
     for (const r of this.q('SELECT id, plan, period, note, created, status, type FROM sub_requests WHERE created > ? AND created <= ? ORDER BY created', wm, now)) {
       const k = classifyRequest(r); out[k]++;
       out.items.push({ kind: k, plan: r.plan, period: r.period, at: tpe(r.created) });
@@ -51,7 +57,8 @@ export function installNewOrders(Hub) {
      · POST /v1/admin/neworders/unread → 這位管理者「上次看過」之後的新單數（分 subreq 訂閱申請含預約／ecpay 綠界／bank 銀行轉帳）
      · POST /v1/admin/neworders/seen { cat } → 這位管理者看過該分類（水位＝現在）
      水位存 kv「nseen|<email>|<cat>」，每位管理者各自算；從沒看過＝近 7 天。 */
-  const CATS = ['subreq', 'ecpay', 'bank'];
+  /* 12-02 付費統整 P0⑤：creq＝取消／退款申請（跟訂閱申請分開算未讀）；另回 review＝目前「待核款」的轉帳單數（待辦數，處理掉才會歸零，不看水位） */
+  const CATS = ['subreq', 'ecpay', 'bank', 'creq'];
   const seenKey = (em, c) => 'nseen|' + String(em || '').toLowerCase() + '|' + c;
   Hub.prototype.ndSeen = function (em, now) {
     const o = {};
@@ -61,7 +68,7 @@ export function installNewOrders(Hub) {
   Hub.prototype.ndUnread = function (em, now) {
     this.billInit();
     const seen = this.ndSeen(em, now);
-    const out = { now, seen, subreq: 0, reserve: 0, ecpay: 0, bank: 0 };
+    const out = { now, seen, subreq: 0, reserve: 0, ecpay: 0, bank: 0, creq: 0, cancel: 0, refund: 0, review: 0 };
     for (const r of this.q("SELECT note, type FROM sub_requests WHERE created > ? AND COALESCE(type, 'subscribe') = 'subscribe'", seen.subreq)) {
       out.subreq++; if (classifyRequest(r) === 'reserve') out.reserve++;
     }
@@ -69,8 +76,10 @@ export function installNewOrders(Hub) {
       this.payInit();
       out.ecpay = this.q("SELECT COUNT(*) AS c FROM orders WHERE method = 'ecpay' AND parent IS NULL AND created > ?", seen.ecpay)[0].c;
       out.bank = this.q("SELECT COUNT(*) AS c FROM orders WHERE method = 'bank' AND parent IS NULL AND created > ?", seen.bank)[0].c;
+      out.review = this.q("SELECT COUNT(*) AS c FROM orders WHERE method = 'bank' AND parent IS NULL AND status = 'review' AND COALESCE(test, 0) = 0")[0].c;
     } catch (e) { /* 金流表還沒建 */ }
-    out.total = out.subreq + out.ecpay + out.bank;
+    for (const r of this.q("SELECT type FROM sub_requests WHERE created > ? AND type IN ('cancel', 'refund')", seen.creq)) { out.creq++; out[r.type]++; }
+    out.total = out.subreq + out.ecpay + out.bank + out.creq + out.review;
     return out;
   };
   const RQ_NAME = { reserve: '預約', subscribe: '訂閱申請' };

@@ -83,3 +83,15 @@ test('金流異常筆數：近 24 小時有 anomaly 的才算、不算測試單�
   const { hub: h2 } = mk();
   assert.equal((await call(h2, { op: 'check' })).j.anomalies, 0, '金流表還沒建＝0');
 });
+
+test('12-02 P0⑤：超過 7 天沒 ack 不再靜默截掉 → 照實補報＋站主告警（每天一次）', async () => {
+  const { hub, db } = mk();
+  hub.billInit();
+  hub.setKv('neworders_wm', clock - 10 * 86400000);
+  addReq(hub, 'old9', 'subscribe', '要發票', clock - 9 * 86400000);
+  const r = (await call(hub, { op: 'check' })).j;
+  assert.equal(r.subscribe, 1, '9 天前的申請仍補報');
+  assert.deepEqual([r.stale, r.staleDays], [true, 10]);
+  await call(hub, { op: 'check' });
+  assert.equal(db.prepare("SELECT COUNT(*) AS c FROM user_notices WHERE email = 'andy@example.com' AND title LIKE '異常：每日新訂單檢查已%'").get().c, 1);
+});
