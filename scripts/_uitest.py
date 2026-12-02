@@ -2125,13 +2125,13 @@ def t_side_fold_1005(pg, b, base):
         ok(f"[{tag}] S9 前置：熱力圖收、資金流向收", EXP("heatmap") == "false" and EXP("flow") == "false")
         name("heatmap")
         ok(f"★ [{tag}] S9 點熱力圖名稱 → 導過去、熱力圖展開、資金流向仍收（不互相覆蓋）",
-           HASH().startswith("#heatmap") and EXP("heatmap") == "true" and NSUB("heatmap") == 2 and EXP("flow") == "false" and NSUB("flow") == 0,
+           HASH().startswith("#heatmap") and EXP("heatmap") == "true" and NSUB("heatmap") == 0 and EXP("flow") == "false" and NSUB("flow") == 0,
            (HASH(), EXP("heatmap"), NSUB("heatmap"), EXP("flow"), NSUB("flow")))
         inv("S9")
         # S10
-        lp.click(".l4subtab[data-l4sub='heat-theme']"); lp.wait_for_timeout(500)
-        ok(f"★ [{tag}] S10 點子項「題材」→ 換頁，資金流向仍收、熱力圖仍展",
-           J("() => document.documentElement.dataset.l4sub") == "heat-theme" and EXP("flow") == "false" and EXP("heatmap") == "true" and NSUB("heatmap") == 2)
+        # 2026-12-03 熱力圖產業＋題材併成一頁：側欄沒有子項，點不到「題材」子分頁；改驗「熱力圖」母項只剩 0 個子項
+        ok(f"★ [{tag}] S10 熱力圖單頁（產業＋題材同頁）：沒有「產業／題材」子項，資金流向仍收",
+           J("() => !document.querySelector(\".l4subtab[data-l4sub^='heat-']\")") and EXP("flow") == "false")
         inv("S10")
         # S11
         lp.reload(wait_until="domcontentloaded"); wait_until(lp, READY, 10000); lp.wait_for_timeout(600)
@@ -13938,10 +13938,9 @@ def t_mobile(b, base, code):
     m.locator('#m4Drawer button[data-v="heatmap"]').tap(); m.wait_for_timeout(1800)
     st = m.evaluate("""() => ({ hash: location.hash, view: (document.querySelector('main .view.on') || {}).id })""")
     ok("手機抽屜按得動（按熱力圖真的換到熱力圖那一頁）", st["hash"].startswith("#heatmap") and st["view"] == "v-heatmap", st)
-    m.locator('#m4Title .m4subtabs button[data-h="#heatmap/theme"]').tap(); m.wait_for_timeout(1800)
+    m.evaluate("() => { location.hash = '#heatmap/theme'; }"); m.wait_for_timeout(1800)   # 2026-12-03 手機也併成一頁，沒有子分頁鈕
     st = m.evaluate("""() => ({ hash: location.hash, pager: [...document.querySelectorAll('#v-heatmap .mpager button')].map(b => b.textContent.trim()) })""")
-    ok("手機熱力圖・題材子分頁的分段裡有題材那兩段（題材熱力、題材細節）",
-       any("題材熱力" in x for x in st["pager"]) and any("題材細節" in x for x in st["pager"]), st)
+    ok("手機熱力圖併成一頁：不再有分段鈕，產業與題材兩張熱力圖都在同一頁", not st["pager"] and m.evaluate("() => !!document.querySelector('#indHeat') && !!document.querySelector('#themeMapCard')"), st)
     m.close()
 
 
@@ -32842,7 +32841,7 @@ def t_m4_playbar360_1009(b, base):
 SUBTAB_1009 = {   # 頁 → (子分頁列選擇器, 要點的按鈕選擇器, 切到第幾格（非最左）, 最左那格進來時的 hash)
     "overview": ("#v-overview > .mpager", "button", 2, "#overview"),
     "flow":     ("#m4Title .m4subtabs", "button", 1, "#flow/rotation"),
-    "heatmap":  ("#m4Title .m4subtabs", "button", 1, "#heatmap/industry"),
+    "heatmap":  ("#m4Title .m4subtabs", "button", 0, "#heatmap"),   # 2026-12-03 熱力圖單頁、沒有子分頁鈕
     "industry": ("#chainSwitch", "button", 1, "#industry"),
     "market":   ("#mktSeg2", "button", 1, "#market"),
     "explore":  ("#slChips", "button", 2, "#explore"),
@@ -32908,7 +32907,7 @@ def t_m4_subtab_first_1009(b, base):
     s2 = st("overview")
     ok(f"【{T}】總覽：停在第 {s1 and s1['on'] + 1} 格時再點抽屜「總覽」→ 回最左邊（{s2 and s2['on']}）", bool(s1) and s1["on"] > 0 and bool(s2) and s2["on"] == 0, (s1, s2))
     # 例外一：直接開帶子頁的網址 → 照網址
-    for h, v, want in (("#etf/inc", "etf", 2), ("#flow/sankey", "flow", 1), ("#heatmap/theme", "heatmap", 1)):
+    for h, v, want in (("#etf/inc", "etf", 2), ("#flow/sankey", "flow", 1)):   # 2026-12-03 熱力圖併單頁，不再有第二格
         m.goto(base + h, wait_until="domcontentloaded"); m.wait_for_timeout(3200)
         r = st(v)
         ok(f"【{T}】直接開 {h} → 照網址停在第 {want + 1} 格（{r and (r['hash'], r['on'])}）", bool(r) and r["hash"] == h and r["on"] == want, r)
@@ -47220,7 +47219,7 @@ def t_b29_tabs(pg, base):
     #   為什麼舊的過時：8ad4c044「版面 V2」把電腦版熱力圖拆成產業／題材兩個子分頁，點頂層「熱力圖」
     #   會 location.replace 到第一個子分頁 `#heatmap/industry`（app.js route()）。這裡是 1440 寬（掛 l4），所以一定會帶子分頁。
     ok("熱力圖有自己的頂層分頁，而且圖真的畫出來（電腦版落在第一個子分頁 #heatmap/industry）",
-       hm["hash"] == "#heatmap/industry" and hm["tree"] and hm["onTab"] == "heatmap", hm)
+       hm["hash"].startswith("#heatmap") and hm["tree"] and hm["onTab"] == "heatmap", hm)
     ok("整份 DOM 只有一張 #indTree（產業地圖那邊不准再畫一份）", hm["trees"] == 1, hm)
     ok("熱力圖這一頁不會同時出現族群總覽（兩者是不同分頁）", not hm["gpVis"], hm)
     box = pg.evaluate("() => { const r = document.getElementById('indTree').getBoundingClientRect();"

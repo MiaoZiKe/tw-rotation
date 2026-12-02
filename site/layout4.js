@@ -81,10 +81,7 @@
       { k: 'flow-sankey', h: '#flow/sankey', t: '資金分流樹', s: '分流', ic: 'split' },
       { k: 'flow-inst', h: '#flow/inst', t: '族群×法人＋集中度', s: '法人', ic: 'landmark' },
     ],
-    heatmap: [
-      { k: 'heat-industry', h: '#heatmap/industry', t: '產業', s: '產業', ic: 'treemap' },
-      { k: 'heat-theme', h: '#heatmap/theme', t: '題材', s: '題材', ic: 'flame' },
-    ],
+    /* ★ 2026-12-03（Andy：「產業和題材分頁放一起，題材接底下」）：熱力圖不再有側欄子項，一頁捲動看完（上＝產業、下＝題材）。 */
     // v9（Andy：「子分頁是在側邊」）：ETF 三個子項，跟資金流向／熱力圖同一套（頁首自動變「ETF 配息行事曆」）
     etf: [
       { k: 'etf-cal', h: '#etf/cal', t: '配息行事曆', s: '行事曆', ic: 'calendar' },

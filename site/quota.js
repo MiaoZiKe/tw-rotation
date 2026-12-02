@@ -334,7 +334,8 @@
   const PAGE_OF = {
     'flow.sankey.drill': /^#flow\/sankey/, 'flow.sankey': /^#flow\/sankey/, 'flow.inst.filter': /^#flow\/inst/, 'flow.inst': /^#flow\/inst/, 'flow.conc': /^#flow\/inst/,
     'flow.rot': /^#flow(\/rotation)?([/?]|$)/, 'etf.calendar': /^#etf\/cal/, 'etf.calendar.tab': /^#etf\/cal/, 'etf.cashflow': /^#etf\/inc/,
-    'heat.detail': /^#heatmap\/theme/, 'heat.theme': /^#heatmap\/theme/, 'heat.market': /^#heatmap(\/industry)?([/?]|$)/,
+    'heat.detail': /^#heatmap\/theme/, 'heat.theme': /^#heatmap/, 'heat.market': /^#heatmap/,   // 2026-12-03 產業＋題材同一頁，兩個鍵都算在 #heatmap 這頁
+   
     /* 2026-10-11（DECISIONS #354）註冊會員開＋限次的新項目：跳轉主要發生在總覽、ETF 試算兩項在 #etf/inc、今日關注只在那個子分頁 */
     'heat.link': /^#(overview)?([/?]|$)|^#heatmap/, 'mkt.cand': /^#market\/cand/, 'etf.inc.params': /^#etf\/inc/, 'etf.inc.comp': /^#etf\/inc/,
   };
@@ -694,7 +695,7 @@
     }
     return null;
   }
-  const pageOf = (h) => String(h || '#overview').split('?')[0].split('/').slice(0, 2).join('/');
+  const pageOf = (h) => { const p = String(h || '#overview').split('?')[0].split('/').slice(0, 2).join('/'); return /^#heatmap(\/|$)/.test(p) ? '#heatmap' : p; };   // 2026-12-03 熱力圖產業／題材同一頁：點題材方塊進 #heatmap/theme/<id> 不算跳頁
   document.addEventListener('click', (e) => { if (hmHost(e.target)) { HM.t = Date.now(); HM.from = location.hash || '#overview'; } }, true);
   document.addEventListener('mousemove', (e) => {
     const el = hmHost(e.target); if (!el) return;

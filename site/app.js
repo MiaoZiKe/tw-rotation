@@ -2734,8 +2734,8 @@
        併成一組之後只剩一段 → 下面 found.length < 2 就不出分段列。桌機不走這裡（上一行 mIsM() 已擋）。 */
     if (document.documentElement.classList.contains('m4') && key === 'heatmap') {
       const by = (n) => (groups.find(g => g.n === n) || { sel: [] }).sel;
-      groups = groups.filter(g => g.n !== '題材熱力' && g.n !== '題材細節')
-        .concat([{ s: (groups.find(g => g.n === '題材熱力') || {}).s || 0, n: '題材', sel: [...by('題材熱力'), ...by('題材細節')] }]);
+      /* 2026-12-03：產業＋題材併成同一頁（上產業、下題材），手機一段到底、不出分段列 */
+      groups = [{ s: 0, n: '熱力圖', sel: [...by('產業熱力'), ...by('題材熱力'), ...by('題材細節')] }];
     }
     // 每一段實際抓得到的元素（抓不到的略過：例如簡版個股頁沒有 #aiCard）
     /* ★ 2026-10-08 手機 v2（html.m4）：
@@ -3304,8 +3304,9 @@
       if (!FLOW_SUBS.includes(rest[0])) { location.replace('#flow/' + FLOW_SUBS[0]); return; }
       l4sub = 'flow-' + rest[0];
     } else if (l4on && head === 'heatmap') {
-      if (rest[0] !== 'theme' && rest[0] !== 'industry') { location.replace('#heatmap/industry'); return; }
-      l4sub = 'heat-' + rest[0];
+      /* ★ 2026-12-03（Andy：「產業和題材分頁放一起，題材接底下」）：熱力圖是一頁（上＝產業、下＝題材），不再有子分頁。
+         #heatmap、#heatmap/industry、#heatmap/theme[/<id>] 都留著不壞：同一頁，theme 的捲到題材區塊（見下面 toTheme）。 */
+      l4sub = '';
     } else if (l4on && head === 'etf') {
       // v9：ETF 子項在側欄（配息行事曆／ETF 總覽／現金流試算）
       /* ★ 2026-10-10（Andy 答「好」：子分頁預設最左邊）：沒帶子項＝側欄最上面那格「配息行事曆」（以前是 ETF 總覽），跟資金流向、熱力圖、
@@ -3394,7 +3395,7 @@
       const tid = wantTheme ? (rest[1] || '') : '';
       /* 2026-10-03 電腦版子分頁：只畫看得到的那一半（產業＝全市場 treemap、題材＝題材熱力＋細節），另一半等切過去才畫。
          手機（沒有子分頁）照舊兩半都畫。 */
-      const wantInd = !l4on || !wantTheme, wantThm = !l4on || wantTheme;
+      const wantInd = true, wantThm = true;   // 2026-12-03 產業＋題材同一頁，兩半都畫
       if (wantInd && (pageChanged || !rendered.heatmap)) { rendered.heatmap = true; if (await needLazy('ind', '#v-heatmap')) await window.Industry.routeHeat(); }
       if (wantThm && !rendered.themes) { rendered.themes = true; await renderThemes(tid); }
       else if (wantThm && D.themes && D.themes.themes) renderThemeDetail(D.themes, tid);
@@ -3427,6 +3428,7 @@
           }
         };
         setTimeout(() => toTheme(pageChanged), 80);
+        if (pageChanged) setTimeout(() => toTheme(true), 900);   // 2026-12-03 上面多了產業熱力圖，題材卡位置要等它畫完才準，補捲一次
         /* 2026-10-03 電腦版「題材」子分頁：上面不再有全市場熱力圖撐高度，80ms 那一刻剖析圖還沒長出來、頁面不夠長捲不到位 ——
            剖析圖畫好之後（約半秒）再看一次，還不在畫面上半部才補捲（已經到位就不動，不會無故跳一下）。 */
         setTimeout(fitThemeView, 600);   // 剖析圖約半秒才長好（themes3d.js 量完再畫一次），長好再對一次高度
@@ -14599,7 +14601,8 @@
     if (mIsM()) { if (map.dataset.fitH) { map.style.minHeight = '460px'; delete map.dataset.fitH; } return; }
     const wrap = $('#themeMapWrap'); if (wrap && wrap.classList.contains('zoomed')) return;
     const vh = window.innerHeight, sy = window.scrollY;
-    const mapTop = map.getBoundingClientRect().top + sy;
+    /* 2026-12-03 題材接在產業熱力圖下面：以「題材卡捲到頂欄下」為基準算可用高度，不是頁面頂端 */
+    const tcard = $('#themeMapCard'), mapTop = tcard ? (map.getBoundingClientRect().top - tcard.getBoundingClientRect().top + 70) : map.getBoundingClientRect().top + sy;
     const cap = Math.round(Math.max(180, vh * 0.35));
     const det = $('#themeDetail'), dgw = det && $('#themeDiagram', det), svg = dgw && dgw.querySelector('svg');
     let H = cap, k = 1;

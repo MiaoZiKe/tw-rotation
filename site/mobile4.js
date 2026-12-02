@@ -581,13 +581,7 @@
       { k: 'flow-inst', h: '#flow/inst', t: '族群×法人', m: /^#flow\/inst\/?$/, ctl: '#v-flow>.mpager', seg: '法人' },
       { k: 'flow-conc', h: '#flow/inst/conc', t: '集中度', m: /^#flow\/inst\/conc/, ctl: '#v-flow>.mpager', seg: '集中度' },
     ],
-    heatmap: [
-      { k: 'heat-industry', h: '#heatmap/industry', t: '產業', m: /^#heatmap(\/industry)?\/?$/ },
-      /* ★ 2026-10-09（帳本 80，Andy 22:0x：「圖四 不該多題材細節」）：拿掉第三格「題材細節」，剩「產業｜題材」兩格等寬。
-         題材細節（#heatmap/theme/<id>）改由點題材熱力圖方塊進入（app.js 原本的下鑽），那時上方仍亮「題材」這一格。
-         手機題材頁的第二層「題材熱力｜題材細節」分段早已併成一段（app.js miaPager），沒有第二層鈕可按，所以這格不帶 ctl。 */
-      { k: 'heat-theme', h: '#heatmap/theme', t: '題材', m: /^#heatmap\/theme(\/|$)/ },
-    ],
+    /* 2026-12-03 熱力圖產業＋題材併成一頁，手機不再有「產業｜題材」兩格。 */
     etf: [
       { k: 'etf-cal', h: '#etf/cal', t: '配息行事曆', m: /^#etf\/cal/ },
       { k: 'etf-list', h: '#etf/list', t: 'ETF 總覽', m: /^#etf(\/list)?\/?$/ },
