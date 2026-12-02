@@ -32,6 +32,10 @@ on:
         description: "強制重算前端 JSON（不吃快取）"
         type: boolean
         default: false
+      data_update:
+        description: "資料更新派的（daily.yml 用）：JSON 要完全命中快取才沿用"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -83,9 +87,24 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # 2026-12-02 部署加速：工作樹 5.2GB（docs 1.7G、social 2.4G）部署全用不到，checkout 約 5～7 分鐘。
+      # 改 sparse（cone 模式，根目錄檔案如 requirements.txt 照抓）＋ blob:none，只抓下面五個目錄的檔案內容。
+      # 盤點（grep 本工作流與 build_payload／next_wave／split_paid／preview_inject／strip_hidden_articles／
+      #   minify_site／stamp_assets／cf_verify／cf_preview_pack）：只讀 site/ pipeline/ data/ scripts/ workers/。
+      #   唯一讀 docs/ 的是 delivery_log（docs/delivery_log.md，檔案不在就回空），產出的 delivery.json 部署前就刪掉，不影響。
+      #   preview_inject 用 git archive 抽 preview/* 的 site/，partial clone 下會一次批次補抓缺的檔案（容器實測可用）。
+      # ★ 以後部署步驟要讀新目錄，記得加進 sparse-checkout，不然會讀不到。
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
+          filter: blob:none
+          sparse-checkout-cone-mode: true
+          sparse-checkout: |
+            site
+            pipeline
+            data
+            scripts
+            workers
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -110,6 +129,7 @@ jobs:
           echo "pipe=${{ hashFiles('pipeline/**', '!pipeline/**/*.md', 'requirements.txt') }}" >> "$GITHUB_OUTPUT"
           echo "data=${{ hashFiles('data/**') }}" >> "$GITHUB_OUTPUT"
           echo "today=$(TZ=Asia/Taipei date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          echo "now=$(date +%s)" >> "$GITHUB_OUTPUT"
 
       - name: 前端 JSON 快取（還原）
         id: payload-cache
@@ -131,15 +151,29 @@ jobs:
           MATCHED: ${{ steps.payload-cache.outputs.cache-matched-key }}
           EVENT: ${{ github.event_name }}
           TODAY: ${{ steps.pkey.outputs.today }}
+          DATA_UPDATE: ${{ github.event.inputs.data_update }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # 2026-12-02：workflow_dispatch 也可同日沿用（preview 轉呼叫、刪預覽、文章／影片同步、手動）。
+          #   ★ 例外：daily.yml 部署完派的那輪（data_update=true）是「主站（Cloudflare）拿新資料」的唯一路徑
+          #     （daily 只部署備援站），一律要完全命中才沿用。
+          #   ★ 加一道新鮮度檢查（push／delete 也適用）：最近一次成功的 daily.yml 結束時間晚於快取 JSON 的產出時間
+          #     → 資料湖有新資料還沒進主站 → 重算。防「daily 派的那輪還在排隊，就被同群組新進來的 run 擠掉」造成主站停在舊資料。
           REBUILD=true; WHY="沒有可用的快取"
           if [ "$FORCE" = "true" ]; then WHY="手動要求強制重算"
           elif [ "$HIT" = "true" ]; then REBUILD=false; WHY="完全命中（pipeline／套件／資料湖都沒變）"
-          elif [ -n "$MATCHED" ] && { [ "$EVENT" = "push" ] || [ "$EVENT" = "delete" ]; }; then
-            BUILT=$(head -n1 .payload_meta 2>/dev/null || true)
-            if [ "$BUILT" = "$TODAY" ]; then REBUILD=false; WHY="同日沿用（程式碼推送、pipeline 沒變，JSON 是台北 $BUILT 算的）"
-            else WHY="有同版 pipeline 的快取但不是今天算的（${BUILT:-無日期}），重算"; fi
-          elif [ -n "$MATCHED" ]; then WHY="有同版 pipeline 的快取，但事件是 $EVENT（資料更新類），要完全命中才沿用，重算"
+          elif [ -n "$MATCHED" ] && [ "$DATA_UPDATE" = "true" ]; then WHY="資料更新派的（daily.yml），要完全命中才沿用，重算"
+          elif [ -n "$MATCHED" ] && { [ "$EVENT" = "push" ] || [ "$EVENT" = "delete" ] || [ "$EVENT" = "workflow_dispatch" ]; }; then
+            BUILT=$(sed -n 1p .payload_meta 2>/dev/null || true)
+            BUILT_TS=$(sed -n 2p .payload_meta 2>/dev/null || true)
+            LAST=$(gh api "repos/${{ github.repository }}/actions/workflows/daily.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].updated_at // ""' 2>/dev/null || echo "?")
+            LAST_TS=$( [ -n "$LAST" ] && [ "$LAST" != "?" ] && date -d "$LAST" +%s 2>/dev/null || echo "" )
+            if [ "$BUILT" != "$TODAY" ]; then WHY="有同版 pipeline 的快取但不是今天算的（${BUILT:-無日期}），重算"
+            elif [ -z "$BUILT_TS" ]; then WHY="快取沒記產出時間（舊格式），無法確認新鮮度，重算"
+            elif [ "$LAST" = "?" ]; then WHY="查不到 daily.yml 最近一輪，無法確認新鮮度，重算"
+            elif [ -n "$LAST_TS" ] && [ "$LAST_TS" -gt "$BUILT_TS" ]; then WHY="daily.yml 在快取產出後又跑完一輪（$LAST），資料可能更新，重算"
+            else REBUILD=false; WHY="同日沿用（$EVENT、pipeline 沒變，JSON 是台北 $BUILT 算的，之後 daily.yml 沒有新一輪）"; fi
+          elif [ -n "$MATCHED" ]; then WHY="有同版 pipeline 的快取，但事件是 $EVENT，要完全命中才沿用，重算"
           fi
           echo "rebuild=$REBUILD" >> "$GITHUB_OUTPUT"
           echo "JSON 快取判定：rebuild=$REBUILD／$WHY" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -169,10 +203,10 @@ jobs:
           fi
 
       # 重算完才存（原本 actions/cache 在 job 結尾自動存，現在拆開：沿用的不重存）。
-      # .payload_meta 第一行 = 台北算出這份 JSON 的日期，給「同日沿用」判斷。
+      # .payload_meta 第一行 = 台北算出這份 JSON 的日期（同日沿用），第二行 = 產出時的 epoch 秒（新鮮度檢查比 daily.yml）。
       - name: 前端 JSON 快取（儲存）
         if: ${{ steps.decide.outputs.rebuild == 'true' }}
-        run: echo "${{ steps.pkey.outputs.today }}" > .payload_meta
+        run: printf '%s\n%s\n' "${{ steps.pkey.outputs.today }}" "${{ steps.pkey.outputs.now }}" > .payload_meta
       - name: 前端 JSON 快取（上傳）
         if: ${{ steps.decide.outputs.rebuild == 'true' }}
         continue-on-error: true

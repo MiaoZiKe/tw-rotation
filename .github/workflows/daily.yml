@@ -398,4 +398,4 @@ jobs:
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --repo "${{ github.repository }}" --ref main || echo "::warning::叫 pages.yml 失敗，主站可能停在舊版"
+        run: gh workflow run pages.yml --repo "${{ github.repository }}" --ref main -f data_update=true || echo "::warning::叫 pages.yml 失敗，主站可能停在舊版"
