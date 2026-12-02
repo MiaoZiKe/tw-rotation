@@ -1,6 +1,118 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "topics": [
+  {
+   "id": "n_tw_1000_to_red_1202",
+   "cat": "news",
+   "title": "台股盤中漲千點收跌 288 點：開高走低賣壓從哪來",
+   "why": "12-02 加權指數早盤漲逾千點、一度站回 42,000 點，終場收 41,252.01 點、跌 288.03 點（-0.69%），成交 9,919 億元，台積電逆勢收漲 30 元（中央社、聯合報、ETtoday 12-02）；讀者會問「開那麼高為什麼收黑」、權值股撐盤為何擋不住。",
+   "score": 5,
+   "format_hint": "文章",
+   "added": "2026-12-02",
+   "site_links": [
+    "#overview",
+    "#flow"
+   ]
+  },
+  {
+   "id": "n_sox_dec_open_471_1202",
+   "cat": "news",
+   "title": "費半一天漲 4.71%：12 月開局晶片股為何反攻",
+   "why": "12-01 費半漲 4.71% 收 9,883.19 點，AMD 漲 8.4%、美光漲 5.96%、博通漲 5.41%，那斯達克漲 1.31%（優分析、VOCO 12-02）；11 月大跌後讀者會問這是反轉還是反彈、隔天台股為何沒跟上。",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-02",
+   "site_links": [
+    "#overview",
+    "#industry/semiconductor"
+   ]
+  },
+  {
+   "id": "n_cn_legged_robot_export_1202",
+   "cat": "news",
+   "title": "中國管制腿式機器人出口：一體化關節為何也被列入",
+   "why": "中國商務部、海關總署 11-30 公告 2026 年第 63 號，12-29 起管制部分腿式機器人整機、一體化關節與相關軟體（新華網 11-30、IT之家 11-30）；讀者會問管什麼、為何連關節零件都管、供應鏈會怎麼轉單。",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-02",
+   "site_links": [
+    "#heatmap/theme/robotics",
+    "#industry/group/factory_automation"
+   ]
+  },
+  {
+   "id": "i_bank_chain_1202",
+   "cat": "intro",
+   "title": "銀行業鏈：存放款、手續費到財管各賺哪一段",
+   "why": "站內已有金融業總覽、壽險與證券鏈，銀行本身還沒拆；11 月底外資大賣銀行股（11-30 快訊），讀者會問銀行到底靠哪幾段賺錢。供應鏈圖用 flow 區塊畫存款→放款→手續費／財管，不排誰受惠。",
+   "score": 3,
+   "format_hint": "文章",
+   "added": "2026-12-02",
+   "site_links": [
+    "#industry/group/bank"
+   ]
+  },
+  {
+   "id": "i_circuit_protect_1202",
+   "cat": "intro",
+   "title": "電路保護元件鏈：保險絲、TVS 到突波吸收器",
+   "why": "站內被動元件鏈講電容電感電阻，保護元件這段還沒寫；AI 機櫃 48V／800V 供電讓過流過壓保護更吃重。可接站內 3D 圖 resistor_protect（#industry/group/resistor_protect）四顆剖開，flow 區塊畫材料→元件→電源模組。",
+   "score": 3,
+   "format_hint": "文章",
+   "added": "2026-12-02",
+   "site_links": [
+    "#industry/group/resistor_protect"
+   ]
+  },
+  {
+   "id": "i_cxl_memory_1202",
+   "cat": "intro",
+   "title": "CXL 記憶體擴充鏈：控制晶片、模組到伺服器",
+   "why": "既有 CPU 與 CXL 題講運算分工，這題只拆記憶體擴充這條線：CXL 控制晶片、擴充模組、伺服器主機板怎麼接；站內有 CXL 族群頁（#industry/group/cxl）可放供應鏈圖。",
+   "score": 3,
+   "format_hint": "文章",
+   "added": "2026-12-02",
+   "site_links": [
+    "#industry/group/cxl",
+    "#industry/group/memory_module"
+   ]
+  },
+  {
+   "id": "k_spindle_1202",
+   "cat": "know",
+   "title": "主軸是什麼？CNC 工具機每分鐘上萬轉怎麼撐",
+   "why": "用 3D 圖 machine_tool（#industry/group/machine_tool）立式加工機拆開看主軸頭走 Z 軸、軸承與刀把；既有工具機題講整機，這題只拆主軸這顆心臟。",
+   "score": 3,
+   "format_hint": "文章＋3D 圖",
+   "added": "2026-12-02",
+   "site_links": [
+    "#industry/group/machine_tool"
+   ]
+  },
+  {
+   "id": "k_ssd_dram_cache_1202",
+   "cat": "know",
+   "title": "SSD 的 DRAM 快取是什麼？便宜款為何拿掉它",
+   "why": "用 3D 圖 ssd（#industry/semiconductor/dg/memory_module）主控旁那顆 DRAM：放 FTL 對照表；DRAM-less 款改借主記憶體（HMB），重負載較慢。既有 SSD 題講整片，這題只拆快取。",
+   "score": 3,
+   "format_hint": "文章＋3D 圖",
+   "added": "2026-12-02",
+   "site_links": [
+    "#industry/semiconductor/dg/memory_module"
+   ]
+  },
+  {
+   "id": "k_switch_asic_1202",
+   "cat": "know",
+   "title": "交換晶片是什麼？封包怎麼被分到 64 個埠",
+   "why": "用 3D 圖 switch_wireless（#industry/group/switch_wireless）板中央那顆交換晶片與旁邊多相供電、前面板光模組籠架；講 51.2T 晶片配 64 個 800G 埠怎麼轉送，既有 800G 交換器題講整台，這題只拆晶片。",
+   "score": 3,
+   "format_hint": "文章＋3D 圖",
+   "added": "2026-12-02",
+   "site_links": [
+    "#industry/group/switch_wireless"
+   ]
+  },
   {
    "id": "n_trust_yearend_1201",
    "cat": "news",
