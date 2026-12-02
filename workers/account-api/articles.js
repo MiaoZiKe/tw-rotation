@@ -610,6 +610,8 @@ export function installArticles(Hub, EXPORT_TABLES) {
         const r0 = this.q('SELECT json FROM article_body WHERE id = ?', id)[0];
         if (!r0) return this.json(req, { error: 'not_found' }, 404);
         let p0; try { p0 = JSON.parse(r0.json); } catch (e) { return this.json(req, { error: 'server' }, 500); }
+        /* 12-02 隱藏分類的文章：暫時公開也不給，只有站主讀得到 */
+        if (p0 && p0.cat && hiddenTabs(this).includes(String(p0.cat)) && !(await isAdm(this, b))) return this.json(req, { error: 'not_found' }, 404);
         return this.json(req, { ok: true, post: p0, open: true });
       }
       const v = b.t ? await this.verify(b.t) : null;
@@ -642,11 +644,14 @@ export function installArticles(Hub, EXPORT_TABLES) {
        · 站主（帶 t 且是管理者）：全部給（清單不過濾，畫面自己畫成變淡＋刪除線）。
        · 一般三類清單 index：非站主拿掉「分類被隱藏」與「單篇被隱藏」的項目；全部被隱藏＝空清單。
        · posts/<id>：那篇的分類被隱藏、或單篇被隱藏 → 404。
-       · 頻道（tech、ligu…）：預設隱藏，名單裡有 show<頻道> 才公開；未公開時只有站主，
-         或帶 IG 私訊憑證 tc（比對 articles/unlock.json 的 sha256）：單篇＝任何人、清單＝已登入會員（跟前端原本的解鎖規則一樣）。
+       · 頻道（只收 PRIV_KEYS；★要跟 site/articles.js 的 PRIV 表同步，hidden_articles.test.mjs 會比對）：
+           清單＝預設隱藏，名單裡有 show<頻道> 才公開；未公開時只有站主，或帶 IG 私訊憑證 tc（比對 articles/unlock.json 的 sha256）＋已登入會員。
+           單篇＝直接連結任何人都可讀（12-02 補：IG／Threads 公開貼文與私訊都附 #article/<id>、不帶憑證，ligu 已有公開貼文連過去），
+           只有站主用單篇隱藏（/v1/articles/hidden）的不給。
        · 資料來源：repo 的 site/articles/（raw.githubusercontent.com，邊緣快取 60 秒）。repo 是公開的 —— 這條路由擋的是「網站」這個入口，
          repo 原始碼那條要把全文移出 repo 才擋得掉（已列後續）。
      ============================================================================ */
+  const PRIV_KEYS = ['tech', 'ligu', 'caffaine', 'healing'];
   const SRC_BASE = 'https://raw.githubusercontent.com/MiaoZiKe/tw-rotation/main/site/articles/';
   const FP_RE = /^(?:([a-z]{2,20})\/)?([A-Za-z0-9._-]{4,80})$/;
   const TOP_FILES = new Set(['index', 'premarket', 'postmarket']);
@@ -695,8 +700,9 @@ export function installArticles(Hub, EXPORT_TABLES) {
         }
         return this.json(req, { ok: true, data: j });
       }
+      if (!PRIV_KEYS.includes(dir)) return this.json(req, { error: 'bad_path' }, 400);
       if (name !== 'index' && !adm && hidIds.has(name)) return NONE();
-      let ok = adm || tabs.has('show' + dir);
+      let ok = adm || tabs.has('show' + dir) || name !== 'index';   // 單篇直接連結：任何人（單篇隱藏上一行已擋）
       if (!ok && b && b.tc && (await tcOk(this, dir, b.tc))) {
         if (name !== 'index') ok = true;
         else { let v = null; try { v = b.t ? await this.verify(b.t) : null; } catch (e) { v = null; } ok = !!v; }

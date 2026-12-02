@@ -87,7 +87,7 @@ test('隱藏頻道：預設隱藏，show 標記才公開；IG 私訊憑證單篇
   await pj(hub, '/v1/articles/tabs/put', { t: andy, hidden: ['showtech'] });
   for (const t of [undefined, bob]) {
     assert.equal((await pj(hub, '/v1/articles/file', { t, path: 'ligu/index' })).s, 404, '哩股清單拿不到');
-    assert.equal((await pj(hub, '/v1/articles/file', { t, path: 'ligu/2026-11-16-ligu-a' })).s, 404, '哩股全文拿不到');
+    assert.equal((await pj(hub, '/v1/articles/file', { t, path: 'ligu/2026-11-16-ligu-a' })).s, 200, '12-02 補：頻道單篇直接連結任何人可讀（IG／Threads 貼文連結不帶憑證）');
     assert.equal((await pj(hub, '/v1/articles/file', { t, path: 'tech/2026-11-20-tech-a' })).s, 200, '科技透明圈公開中');
   }
   assert.equal(ids(await pj(hub, '/v1/articles/file', { t: andy, path: 'ligu/index' })).length, 2, '站主看得到');
@@ -111,4 +111,26 @@ test('全文 API：隱藏分類對非站主（含不限額方案的人以外）�
   assert.equal(r.s, 404); assert.equal(r.j.post, undefined);
   assert.equal((await pj(hub, '/v1/articles/get', { id: '2026-12-01-news-a' })).s, 401);
   assert.equal((await pj(hub, '/v1/articles/get', { t: andy, id: '2026-12-01-news-a' })).j.post.title, '快訊甲');
+});
+
+test('12-02 補：頻道單篇被站主單篇隱藏 → 非站主 404、站主照拿；頻道白名單外的資料夾 400；暫時公開那條也擋隱藏分類', async () => {
+  const { hub } = makeHub(env);
+  const andy = await login(hub, 'andy@example.com'), bob = await login(hub, 'bob@example.com');
+  assert.equal((await pj(hub, '/v1/articles/hidden/put', { t: andy, id: '2026-11-16-ligu-a', hide: true })).s, 200);
+  for (const t of [undefined, bob]) {
+    const r = await pj(hub, '/v1/articles/file', { t, tc: TC, path: 'ligu/2026-11-16-ligu-a' });
+    assert.equal(r.s, 404); assert.equal(r.j.data, undefined);
+  }
+  assert.equal((await pj(hub, '/v1/articles/file', { t: andy, path: 'ligu/2026-11-16-ligu-a' })).s, 200);
+  for (const path of ['logos/index', 'news/2026-12-01-news-a', 'premarket/index']) assert.equal((await pj(hub, '/v1/articles/file', { path })).s, 400, path);
+});
+
+test('Worker 的 PRIV_KEYS 與 site/articles.js 的 PRIV 表一致（加頻道兩邊都要加）', async () => {
+  const { readFileSync } = await import('node:fs');
+  const w = readFileSync(new URL('../articles.js', import.meta.url), 'utf8');
+  const s = readFileSync(new URL('../../../site/articles.js', import.meta.url), 'utf8');
+  const wk = JSON.parse(w.match(/const PRIV_KEYS = (\[[^\]]*\])/)[1].replace(/'/g, '"'));
+  const blk = s.match(/const PRIV = \{([\s\S]*?)\n {2}\};/)[1];
+  const sk = [...blk.matchAll(/^\s{4}([a-z]{2,20}): \{/gm)].map((m) => m[1]);
+  assert.deepEqual(wk.slice().sort(), sk.slice().sort());
 });
