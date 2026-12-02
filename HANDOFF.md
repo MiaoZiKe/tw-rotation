@@ -7,6 +7,9 @@
 
 - 2026-11-16 頻道③ CaffAIne 第一支 Reels（AI 代理：看、做、檢查，ai-mp4 caffaine-agent-loop）：Andy 11-16 決定不發。佇列資料夾沒有推進 main、隱藏文章沒做、dm_config.json 沒動（留言私訊維持關閉）。⚠ 待清：影片已推到 `media/caffaine/20261116_agent_loop` 分支，但工作流 `clean` 只清佇列裡發過的資料夾、清不到它，這個 session 刪分支被代理擋（HTTP 403）；之後有權限的 session 執行 `git push origin --delete media/caffaine/20261116_agent_loop`（social-ops-lead）。
 
+## 2026-12-02 備援站瘦身（效率規劃師）
+- 備援站（GitHub Pages）不含 preview/：含預覽的部署包 5.1GB（預覽 3.1GB）、artifact 4.13GB，超過 Pages 上限 1GB，f50626d79／454d068ba 兩輪各空等 65 分鐘。pages.yml 現在只給 upload-pages-artifact 一份去掉 preview/ 的 pages_site（超過 900MB 再去 media 的 mp4）；主站 Cloudflare、預覽專案仍用原 site/。deploy-pages 逾時 20 分→5 分，重試保留一次。預覽只在 liguligu-puipui.com/preview/<名稱>/。
+
 ## 2026-12-02 隱藏文章防直取（子聊天室；問題：#articles 眼睛隱藏的分類／頻道，清單與全文是公開靜態檔，直接打網址、F12 拿得到）
 - 做法：部署時 `scripts/strip_hidden_articles.py site` 把可被隱藏的文章檔全部拿掉（articles/index.json、premarket/postmarket.json、posts/*、各頻道資料夾 *.json；留 unlock.json、topics.json、LOGO），pages.yml／daily.yml 上傳前都跑；前端 `artFile()` 改向會員 Worker `POST /v1/articles/file {path,t?,tc?}` 要，伺服器依當下隱藏名單＋站主身分決定（站主全拿；非站主：分類隱藏／單篇隱藏一律 404；頻道要 show<key> 或 IG 私訊憑證 tc）。來源＝raw.githubusercontent.com main（邊緣快取 60 秒）。`/v1/articles/get` 也加擋隱藏分類（付費會員原本拿得到）。
 - 驗收：Worker `tests/hidden_articles.test.mjs`（未登入／一般會員取不到、站主取得到、開眼即時生效）已加進 deploy-account-worker.yml；pytest `tests/test_strip_hidden_articles.py`。_uitest 只驗了 精選文章分頁1016、精選文章分級1016（0 問題）、哩股哩股文章1115／單篇公開1020／防白嫖後端1016（與改動前失敗項完全相同，舊段落與內容不同步，非本次造成）、桌機守門1008（本容器 networkidle 逾時，改動前同樣逾時）。

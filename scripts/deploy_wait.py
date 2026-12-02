@@ -122,7 +122,7 @@ def main():
     else:
         subprocess.run(["git", "fetch", "-q", "origin", "main"], capture_output=True)
     url = ("https://miaozike.github.io/tw-rotation/" if a.branch == "main"
-           else f"https://miaozike.github.io/tw-rotation/preview/{a.branch.split('/', 1)[1].replace('/', '-')}/")
+           else f"https://liguligu-puipui.com/preview/{a.branch.split('/', 1)[1].replace('/', '-')}/")  # 備援站不含 preview/（2026-12-02）
     pname = None if a.branch == "main" else a.branch.split("/", 1)[1].replace("/", "-")
     print(f"等 {a.branch} {sha[:8]}（推送時間 台北 {tpe(pushed)}）真正部署到 Pages …", flush=True)
 

@@ -291,17 +291,34 @@ jobs:
           npm i -g esbuild@0.28.2
           python scripts/minify_site.py site
           if find site -name '*.map' | grep -q .; then echo "::error::部署產物裡還有 source map"; exit 1; fi
+      # 2026-12-02 備援站（GitHub Pages）瘦身：artifact 超過 GitHub Pages 上限 1GB 會卡在 syncing_files，
+      # f50626d79／454d068ba 兩輪各空等 65 分鐘（實測：site 5.1GB、其中 preview/ 3.1GB、artifact 4.13GB）。
+      # 預覽網址規範是 liguligu-puipui.com/preview/<名稱>/（Cloudflare 預覽專案），備援站不需要 preview/，
+      # 所以只給 GitHub Pages 一份去掉 preview/ 的副本（pages_site，用硬連結複製，不佔額外空間）。
+      # 副本壓縮後仍 > 900MB 時再去掉 media/**/*.mp4（文章影片，備援站該處不能播，其餘照常）。
+      # 主站 Cloudflare 與預覽仍然讀原本的 site/，完全不受影響。
+      - name: 備援站部署包（去掉 preview/，超過 1GB 再去掉影片）
+        run: |
+          rm -rf pages_site && cp -al site pages_site && rm -rf pages_site/preview
+          EST=$(tar -C pages_site -cf - . | gzip -3 | wc -c)
+          echo "備援站部署包：原始 $(du -sh pages_site | cut -f1)／壓縮估計 $((EST/1048576))MB（上限 1024MB；site 含預覽時 $(du -sh site | cut -f1)）" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$EST" -gt 943718400 ]; then
+            find pages_site/media -name '*.mp4' -delete 2>/dev/null || true
+            EST=$(tar -C pages_site -cf - . | gzip -3 | wc -c)
+            echo "備援站去掉 mp4 後：原始 $(du -sh pages_site | cut -f1)／壓縮估計 $((EST/1048576))MB" | tee -a "$GITHUB_STEP_SUMMARY"
+            if [ "$EST" -gt 1020000000 ]; then echo "::error::備援站部署包去掉預覽與影片後仍超過 1GB，請查 site/ 下的大目錄"; exit 1; fi
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: pages_site
       # 2026-11-09：GitHub Pages 同步檔案（syncing_files）兩度 10 分鐘逾時，後面的 Cloudflare 主站部署跟著被跳過，
-      # 主站停在舊資料。改成：GitHub Pages 失敗不擋主站（continue-on-error），等候拉長到 20 分鐘；
+      # 主站停在舊資料。改成：GitHub Pages 失敗不擋主站（continue-on-error），等候原為 20 分鐘（2026-12-02 起縮為 5 分鐘：artifact 已瘦身，正常 1 分鐘內完成，卡住就快點放棄）；
       # 兩邊都跑完後最後一步再依 GitHub Pages 結果決定這一輪紅不紅（deploy_wait 仍看得到失敗）。
       - id: deployment
         uses: actions/deploy-pages@v4
         continue-on-error: true
         with:
-          timeout: 1200000
+          timeout: 300000
 
       # 2026-10-06 雙部署（DECISIONS #339，說明見 docs/hosting_cost_plan.md）：
       # 同一份產出（site/）也部署到 Cloudflare Pages（https://tw-rotation.pages.dev/）。
@@ -427,7 +444,7 @@ jobs:
         uses: actions/deploy-pages@v4
         continue-on-error: true
         with:
-          timeout: 1200000
+          timeout: 300000
 
       - name: GitHub Pages（備援站）部署失敗就讓這一輪標紅
         if: ${{ !cancelled() && steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome != 'success' }}

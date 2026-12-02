@@ -4,6 +4,8 @@ Andy 2026-10-03：「直接開分支給我一版可操作的，以後都這樣�
 
 **要給 Andy 看的半成品，一律推 `preview/<名稱>`，附上預覽網址，不推 main。**
 
+> **2026-12-02：備援站（miaozike.github.io/tw-rotation）不含 preview/**。預覽只在 `https://liguligu-puipui.com/preview/<名稱>/`。原因：含預覽的部署包 5.1GB，超過 GitHub Pages 1GB 上限，備援站連兩輪部署失敗；pages.yml 現在只給 GitHub Pages 一份去掉 preview/ 的副本。
+
 ## 怎麼開一份預覽
 
 ```bash
