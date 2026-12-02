@@ -144,7 +144,7 @@ def t_neworders_1201(b, base, code):
         pd.evaluate("() => { const d = document.getElementById('nwPop'); if (d) d.remove(); }")
         pd.click("#nwBtn")
         dd = pd.evaluate("() => { const d = document.querySelector('#nwPop.drop'); return d ? { n: d.querySelectorAll('[data-nwgo]').length, t: d.innerText } : null; }")
-        ok(f"★ [{T}（1440）] 點「新單」圖示 → 下拉三列（訂閱申請／綠界／銀行轉帳）", bool(dd) and dd["n"] == 3 and "訂閱申請／預約" in dd["t"] and "3 筆" in dd["t"], dd)
+        ok(f"★ [{T}（1440）] 點「新單」圖示 → 下拉五列（訂閱申請／綠界／銀行轉帳／取消退款申請／轉帳待核款，12-02 付費統整 P0⑤）", bool(dd) and dd["n"] == 5 and "訂閱申請／預約" in dd["t"] and "3 筆" in dd["t"] and "取消／退款申請" in dd["t"] and "轉帳待核款" in dd["t"], dd)
         pd.screenshot(path=f"{_NO_SHOT}/nwbtn_1440.png")
         pd.click("#nwPop [data-nwgo=subreq]")
         got = wait_until(pd, "() => document.querySelectorAll('#rqTable tbody tr[data-id]').length ? 1 : 0", 10000)

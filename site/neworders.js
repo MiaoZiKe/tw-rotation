@@ -58,7 +58,7 @@ tr.nwrow td:first-child{box-shadow:inset 3px 0 0 #e5484d}
     d = document.createElement('div'); d.id = 'nwPop'; d.className = 'nwpop' + (manual ? ' drop' : ''); d.setAttribute('role', manual ? 'dialog' : 'alertdialog'); d.setAttribute('aria-label', '新單通知');
     d.innerHTML = `<div class="h"><b>${u.total ? `🛍️ 有 ${u.total} 筆新單未讀` : '🛍️ 目前沒有新單'}</b><button type="button" class="x" id="nwPopX" aria-label="${manual ? '關閉' : '稍後再看'}">×</button></div>
       ${rs.map(([k, n, sub]) => `<button type="button" class="r${n ? '' : ' z'}" data-nwgo="${k}"><span>${esc(CATS[k].name)}${sub ? `<br><small>${esc(sub)}</small>` : ''}</span><em>${n} 筆 →</em></button>`).join('')}
-      <div class="ft">${manual ? '站主專用：只算訂單與訂閱申請，跟鈴鐺的一般公告分開。點一列跳到那個分頁。' : '點一列跳到那個分頁；看過就不再提醒。信件與鈴鐺也各有一則。'}</div>`;
+      <div class="ft">${manual ? '站主專用：只算訂單、訂閱與取消／退款申請，跟鈴鐺的一般公告分開。點一列跳到那個分頁。' : '點一列跳到那個分頁；看過就不再提醒。信件與鈴鐺也各有一則。'}</div>`;
     document.body.appendChild(d);
     const ib = document.getElementById('nwBtn');
     if (manual && ib && ib.getClientRects().length && innerWidth > 640) { const r = ib.getBoundingClientRect(); d.style.top = Math.round(r.bottom + 8) + 'px'; d.style.right = Math.max(8, Math.round(innerWidth - r.right)) + 'px'; }
