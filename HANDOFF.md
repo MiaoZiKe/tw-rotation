@@ -6206,3 +6206,5 @@ agent 改了 13 處，我合併後又補上漏掉的 2 處（`t_mlcc` 的回歸�
 - ② 精選文章子分頁＝`TwArticles.tabs()`（跟精選文章頁同一份 TAB_KEYS），account.js subOf 也改讀它。
 - ③「其他」根因：us.pv／us.uv（開頁次數）與 us.fe（功能點擊）記在各頁頁面鍵底下，對不到名稱。改成開頁次數不算功能、us.fe 用事件名；仍對不到就顯示原始代號。
 - 驗收：`流量觀測修繕1202` 0 問題。容器缺 pyarrow，pytest 117 個讀 Parquet 測項失敗（環境，非本批）、`_preview.py` 與 `桌機守門1008` 本機無資料跑不了，待有資料的 session 補跑。
+
+- 12-02 23:59 部署加速（cefd633d3）：pages.yml checkout 改 sparse＋blob:none（只抓 site pipeline data scripts workers，部署步驟要讀新目錄須加進清單）→ checkout 4.5 分→1.6～1.9 分；workflow_dispatch 也可同日沿用 JSON，但 daily.yml 派的（-f data_update=true）照舊要完全命中，另加「快取產出後 daily.yml 又跑完一輪就重算」新鮮度檢查。實測兩輪（push、手動派）皆 12～13 分、兩站 ✅；這兩輪都是完全命中，dispatch 的同日沿用分支尚待自然觸發時看 Step Summary 判定行。只改工作流程，未跑 pytest／_uitest。
