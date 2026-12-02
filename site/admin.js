@@ -50,6 +50,8 @@
     if (US_FE_NM[c]) return US_FE_NM[c];
     if (c.startsWith('sub.')) { const t = artTabNm(c.slice(4)); if (t) return '子頁：' + t; }
     if (c.startsWith('share.')) return '分享圖卡';
+    /* ★ 12-02 權限同步：功能鍵（例 flow.filter、etf.cmp）的名稱一律讀 features.js（單一來源），新增／改名功能時觀測平台自動跟著換 */
+    try { const f = window.TwFeatures && window.TwFeatures.byId(c); if (f && f.name) return f.name; } catch (e) { /* 功能清單沒載入 → 照下一行 */ }
     return c;   // 12-02 Andy：真的對不到的代號直接顯示原始代號（不再一律「其他」，才知道要補哪個名稱）
   };
   const US_FE_NM = { 'share.card': '分享圖卡', 'theme.pick': '選題材', 'events.total': '今日事件總數', 'flow.chain': '資金流向：切產業鏈', 'flow.period': '資金流向：切期間', 'mkt.seg': '市場明細：切分段', 'sk.tab': '個股分頁', 'art.live': '文章即時', stock_tab: '切個股分頁', k_period: '切 K 線週期' };

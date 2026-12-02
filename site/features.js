@@ -114,8 +114,10 @@
       { route: /^#articles([/?]|$)/, qunit: '看' }),
     /* 2026-11-15 Andy：各頻道影片放進文章並可下載。下載算新功能 → 功能鍵 art.video.dl（CLAUDE.md 11-02）：訪客關（鈕換成「登入後可下載」）、註冊會員以上開、不設次數；
        影片播放本身不受限。只擋畫面（mp4 是公開靜態檔）。次數若 Andy 要設再加 limBy。 */
-    { id: 'art.video.dl', name: '文章影片：下載影片', cat: 'articles', def: true, defBy: { guest: false }, kind: 'bool',
-      desc: '精選文章內嵌影片下方的「下載影片」鈕（關掉：鈕換成「登入後可下載」，影片仍可直接播放）', veil: [], mark: [], block: [] },
+    /* ★ 2026-12-02 權限同步盤點：11-23 Andy「下載影片只有站主可用」後 articles.js dlOk() 只認站主／管理員、不讀這個鍵，
+       方案比較表卻還列成會員權益 → 改 adminOnly＋ownerOnly（比照 stock.bigsmall.live）：#pricing 不列、#admin/perm 標管理者專用。鍵不改名。 */
+    { id: 'art.video.dl', name: '文章影片：下載影片（僅站主或管理員）', cat: 'articles', def: true, defBy: { guest: false }, kind: 'bool', adminOnly: true, ownerOnly: true,
+      desc: '精選文章內嵌影片下方的「下載影片」鈕：2026-11-23 起只有站主與管理員看得到，一般會員與訪客一律不顯示（影片照常播放）；不是方案權益', veil: [], mark: [], block: [] },
     Object.assign(box('art.read', 'articles', '閱讀文章（單篇）', ['#artPost'], '點進去讀一篇文章（內文、圖表、相關台股）；每日次數＝每天能讀幾篇，同一篇同一天重看不重算'),
       { route: /^#article\//, qunit: '篇' }),
     /* ★ 2026-11-30 階段 A（docs/site_plan/20261130_開放與收費規劃.md）：文章底部「看即時數據」入口（連資金流向排行、族群熱度）。
