@@ -887,7 +887,9 @@ export function installPay(Hub, H) {
       const AUD = ['confirm', 'reject', 'ack', 'amount', 'note', 'reactivate', 'refund', 'purge', 'req_set', 'req_close', 'req_refunded', 'superseded', 'period_cancel_admin', 'bank_put'];
       const audit = this.q(`SELECT id, at, oid, kind, detail FROM pay_events WHERE kind IN (${AUD.map(() => '?').join(',')}) ORDER BY id DESC LIMIT 2000`, ...AUD)
         .map((e) => { let d = {}; try { d = JSON.parse(e.detail); } catch (x) { d = {}; } return { id: e.id, at: e.at, oid: e.oid, kind: e.kind, by: d.by || '', from: d.from || '', to: d.to || '', email: d.email || '', detail: d }; });
-      return this.json(req, { now, reqs, orders, refunds, subs, anomalies, expiring, events, audit, bank: this.payBank(), promo: this.payPromoCfg(), promoDefault: PAY_PROMO, test: this.ecCfg().test, status: PAY_STATUS });
+      /* 12-02 付費統整 B：站主通知信收件人來源（env＝Worker 另設了 NOTIFY_EMAIL；default＝用 payNotifyOwner 的程式預設）。只回來源不回信箱 */
+      const notifySrc = this.env.NOTIFY_EMAIL ? 'env' : 'default';
+      return this.json(req, { now, reqs, orders, refunds, subs, anomalies, expiring, events, audit, bank: this.payBank(), promo: this.payPromoCfg(), promoDefault: PAY_PROMO, test: this.ecCfg().test, status: PAY_STATUS, notifySrc });
     },
     '/v1/admin/pay/confirm': async function (req, b) {
       const v = await this.admin(req, b); if (!v) return this.json(req, { error: 'forbidden' }, 403);

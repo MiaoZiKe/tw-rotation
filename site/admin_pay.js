@@ -155,7 +155,7 @@
         <span class="anom${nAn ? '' : ' zero'}" id="payAnom" title="已付款但沒開通、開通出錯、金額不符">異常 ${nAn}</span>
         ${nRev ? `<span class="anom" style="background:var(--amber);color:#04121a" id="payRevCnt">待確認轉帳 ${nRev}</span>` : ''}
         ${nReq ? `<span class="anom" style="background:#e5484d;color:#fff;cursor:pointer" id="payReqCnt" title="會員按了取消訂閱或申請退款，還沒處理">待處理申請 ${nReq}</span>` : ''}
-        <span class="sp"></span><button type="button" id="payReload">重新整理</button></div>
+        <span class="sp"></span>${d.notifySrc ? `<small class="muted" id="payNotifySrc" title="站主通知信（新單、付款、異常）的收件人設定來源">站主通知信：${d.notifySrc === 'env' ? 'Worker 另設的 NOTIFY_EMAIL' : '程式預設信箱'}</small>` : ''}<button type="button" id="payReload">重新整理</button></div>
       <div class="nbsw" id="payTabs" role="tablist" aria-label="付款與訂單分頁">${tabs.map(([k, n]) => `<button type="button" role="tab" data-ptab="${k}" class="${S.tab === k ? 'on' : ''}" aria-selected="${S.tab === k}">${n}</button>`).join('')}</div>
       <div id="payView"></div><div class="st" id="paySt" role="status"></div></div>`;
     v.querySelector('#payReload').onclick = () => render(v);
