@@ -37,20 +37,27 @@
 tr.nwrow td:first-child{box-shadow:inset 3px 0 0 #e5484d}
 .nwnew{display:inline-block;margin-right:4px;padding:0 5px;border-radius:4px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;line-height:16px}
 .nwdot{display:inline-block;min-width:16px;height:16px;margin-left:6px;padding:0 4px;border-radius:8px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;line-height:16px;text-align:center}
+.nwpop.drop{border-left-width:1px;border-top:4px solid #e5484d}
+.nwpop .r.z{opacity:.6}
+.nwbtn .dot{background:#e5484d}
 @media (max-width:640px){.nwpop{top:auto;bottom:84px;right:12px;width:calc(100vw - 24px)}}
 `);
   function rows(u) {
     return Object.keys(CATS).filter((k) => u[k] > 0).map((k) => [k, u[k], k === 'subreq' && u.reserve ? `其中預約 ${u.reserve} 筆（不扣款）` : '']);
   }
-  function popup() {
-    const u = S.u; if (!u || !u.total || S.popped) return;
-    S.popped = true;
+  /* manual＝點頂欄「新單」圖示打開的下拉：三列都列（0 筆也列），貼在圖示下方 */
+  function popup(manual) {
+    const u = S.u || (manual ? { total: 0 } : null); if (!u || (!manual && (!u.total || S.popped))) return;
+    if (!manual) S.popped = true;
     let d = document.getElementById('nwPop'); if (d) d.remove();
-    d = document.createElement('div'); d.id = 'nwPop'; d.className = 'nwpop'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-label', '新單通知');
-    d.innerHTML = `<div class="h"><b>🔔 有 ${u.total} 筆新單未讀</b><button type="button" class="x" id="nwPopX" aria-label="稍後再看">×</button></div>
-      ${rows(u).map(([k, n, sub]) => `<button type="button" class="r" data-nwgo="${k}"><span>${esc(CATS[k].name)}${sub ? `<br><small>${esc(sub)}</small>` : ''}</span><em>${n} 筆 →</em></button>`).join('')}
-      <div class="ft">點一列跳到那個分頁；看過就不再提醒。信件與鈴鐺也各有一則。</div>`;
+    const rs = manual ? Object.keys(CATS).map((k) => [k, u[k] || 0, k === 'subreq' && u.reserve ? `其中預約 ${u.reserve} 筆（不扣款）` : '']) : rows(u);
+    d = document.createElement('div'); d.id = 'nwPop'; d.className = 'nwpop' + (manual ? ' drop' : ''); d.setAttribute('role', manual ? 'dialog' : 'alertdialog'); d.setAttribute('aria-label', '新單通知');
+    d.innerHTML = `<div class="h"><b>${u.total ? `🛍️ 有 ${u.total} 筆新單未讀` : '🛍️ 目前沒有新單'}</b><button type="button" class="x" id="nwPopX" aria-label="${manual ? '關閉' : '稍後再看'}">×</button></div>
+      ${rs.map(([k, n, sub]) => `<button type="button" class="r${n ? '' : ' z'}" data-nwgo="${k}"><span>${esc(CATS[k].name)}${sub ? `<br><small>${esc(sub)}</small>` : ''}</span><em>${n} 筆 →</em></button>`).join('')}
+      <div class="ft">${manual ? '站主專用：只算訂單與訂閱申請，跟鈴鐺的一般公告分開。點一列跳到那個分頁。' : '點一列跳到那個分頁；看過就不再提醒。信件與鈴鐺也各有一則。'}</div>`;
     document.body.appendChild(d);
+    const ib = document.getElementById('nwBtn');
+    if (manual && ib && ib.getClientRects().length && innerWidth > 640) { const r = ib.getBoundingClientRect(); d.style.top = Math.round(r.bottom + 8) + 'px'; d.style.right = Math.max(8, Math.round(innerWidth - r.right)) + 'px'; }
     d.querySelector('#nwPopX').onclick = () => d.remove();
     d.querySelectorAll('[data-nwgo]').forEach((b) => { b.onclick = () => {
       d.remove();
@@ -66,7 +73,30 @@ tr.nwrow td:first-child{box-shadow:inset 3px 0 0 #e5484d}
     if (!s) { s = document.createElement('span'); s.className = 'nwdot'; t.appendChild(s); }
     s.textContent = n > 99 ? '99+' : String(n); s.title = n + ' 筆新單未讀';
   }
+  /* 2026-12-02 Andy：「通知需要再給站主其他小圖示」—— 頂欄鈴鐺左邊另放一顆站主專用「新單」圖示（樣式沿用鈴鐺 .ntbell），
+     紅點＝新單未讀總數，點開＝三列下拉；非管理者沒有這顆。手機頂欄位置在 mobile4.js TOOLS 清單（#nwBtn 在 #ntBell 前）。 */
+  const BAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>';
+  function paintBtn() {
+    let b = document.getElementById('nwBtn');
+    if (!isAdmin()) { if (b) b.remove(); return; }
+    const bell = document.getElementById('ntBell');
+    if (!b) {
+      b = document.createElement('button'); b.type = 'button'; b.id = 'nwBtn'; b.className = 'ntbell nwbtn'; b.setAttribute('aria-haspopup', 'dialog');
+      b.innerHTML = BAG + '<span class="dot" id="nwBtnDot" hidden></span>';
+      b.onclick = (e) => { e.stopPropagation(); const d = document.getElementById('nwPop'); if (d && d.classList.contains('drop')) { d.remove(); return; } popup(true); };
+    }
+    if (bell && bell.parentNode) {
+      const p = bell.parentNode, inBar = p.classList && p.classList.contains('acctbar');
+      if (inBar) { if (bell.nextSibling !== b) p.insertBefore(b, bell.nextSibling); }      // acctbar：鈴鐺要當第一個（notices.js place），放它右邊
+      else if (bell.previousSibling !== b) p.insertBefore(b, bell);
+    } else if (!b.isConnected) return;
+    const n = (S.u && S.u.total) || 0, dt = b.querySelector('.dot');
+    dt.hidden = !n; dt.textContent = n > 99 ? '99+' : String(n);
+    b.setAttribute('aria-label', n ? `新單：${n} 筆未讀` : '新單（站主專用）'); b.title = b.getAttribute('aria-label');
+  }
+  document.addEventListener('click', (e) => { const d = document.getElementById('nwPop'); if (d && d.classList.contains('drop') && !e.target.closest('#nwPop') && !e.target.closest('#nwBtn')) d.remove(); });
   function paintSide() {
+    paintBtn();
     const u = S.u || {};
     dot('admTabPay', (u.ecpay || 0) + (u.bank || 0));
     const t = document.getElementById('admTabFeedback');
@@ -120,12 +150,13 @@ tr.nwrow td:first-child{box-shadow:inset 3px 0 0 #e5484d}
     seen('subreq');
   }
   window.addEventListener('tw:adminpay-paint', decoPay);
-  window.addEventListener('hashchange', () => setTimeout(paintSide, 50));   // 側欄重畫後補回紅點
+  window.addEventListener('hashchange', () => setTimeout(paintSide, 80));
+  let rzT = 0; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(paintBtn, 300); });   // 側欄重畫後補回紅點
   window.addEventListener('tw:subadm-paint', () => setTimeout(decoSub, 0));
-  window.addEventListener('tw:account', () => { if (isAdmin()) refresh(); else { S.u = null; const d = document.getElementById('nwPop'); if (d) d.remove(); } });
+  window.addEventListener('tw:account', () => { if (isAdmin()) refresh(); else { S.u = null; const d = document.getElementById('nwPop'); if (d) d.remove(); } paintBtn(); });
   /* 開著頁面也會進新單：每 5 分鐘再查一次（新增了才再彈） */
   setInterval(() => { if (!isAdmin() || document.hidden) return; const before = S.u ? S.u.total : 0; refresh().then(() => { if (S.u && S.u.total > before) { S.popped = false; popup(); } }); }, 5 * 60 * 1000);
-  const boot = () => { if (isAdmin()) refresh(); };
+  const boot = () => { if (isAdmin()) { paintBtn(); refresh(); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.TwNewOrders = { refresh, state: () => S };
 })();

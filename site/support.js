@@ -143,6 +143,10 @@
 #v-subadm .fbflt{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 #v-subadm .fbflt h3{margin:0;flex:1;min-width:200px}
 #v-subadm .fbflt select{height:30px;background:var(--panel);color:var(--ink);border:1px solid var(--line-2);border-radius:7px;padding:0 6px}
+#v-subadm .rqdd{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+#v-subadm button.rqn{margin-left:4px;padding:0 6px;height:20px;border-radius:9px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;cursor:pointer}
+#v-subadm tr.rqsub td{opacity:.7;font-size:.94em}
+#v-subadm tr.rqsub td:first-child{padding-left:18px}
 #v-subadm tr.unread td:first-child{box-shadow:inset 3px 0 0 var(--rise)}
 #v-subadm .fbact{white-space:nowrap}#v-subadm .fbact button + button{margin-left:6px}
 #v-subadm button.fbdel{color:var(--rise)}
@@ -572,6 +576,10 @@ html.fab-off .supfab{display:none!important}`);
   /* 2026-10-09（帳本 48）訂閱申請多了「取消訂閱」「申請退款」兩種（Worker sub_requests.type）：申請列表可篩選類型 */
   const RQT = { subscribe: '訂閱', cancel: '取消訂閱', refund: '申請退款' };
   let RQF = '';
+  /* 2026-12-02 Andy：「重複的幫我篩選」—— 同一人同類型連按好幾次會留好幾筆：預設「合併重複」，
+     以 email＋類型（預約開放通知／預約早鳥分開）＋方案＋週期為一組，只列最新一筆，標「×N 筆」可點展開其餘；
+     表頭未處理、今日新增也算合併後件數；「標為已開通／已處理」作用在整組。 */
+  let RQD = true; const RQX = {};
   const RG = { v: '30', from: '', to: '' };
   let unread = 0, last = null;
   function rangeNow() {
@@ -661,11 +669,17 @@ html.fab-off .supfab{display:none!important}`);
     const handled = byDay.filter((x) => x.status !== 'new').length, unreadR = byDay.length - handled;
     const sm = {}; byDay.forEach((r) => { if (r.sub) { const k = r.cat + '/' + r.sub; sm[k] = (sm[k] || 0) + 1; } });
     const topSub = Object.entries(sm).sort((a, b) => b[1] - a[1])[0];
-    const rNew = rq.filter((x) => x.status === 'new').length;
-    const rqv = rq.filter((x) => !RQF || (x.type || 'subscribe') === RQF);
+    const rqPre = (x) => { const m = /^\s*\[(預約開放通知|預約早鳥)\]/.exec(x.note || ''); return m ? m[1] : ''; };
+    const rqKey = (x) => [String(x.email || x.contact || x.name || x.uid || '').trim().toLowerCase(), x.type || 'subscribe', rqPre(x), x.plan || '', x.period === 'year' ? 'year' : 'month'].join('|');
+    const rqG = {}, rqGs = [];
+    rq.slice().sort((a, b) => (+b.created || 0) - (+a.created || 0)).forEach((x) => { const k = rqKey(x); if (!rqG[k]) { rqG[k] = []; rqGs.push(rqG[k]); } rqG[k].push(x); });
+    const rqU = RQD ? rqGs.map((g) => Object.assign({}, g[0], { _g: g, status: g.some((x) => x.status === 'new') ? 'new' : g[0].status })) : rq.map((x) => Object.assign({}, x, { _g: [x] }));
+    const rqDup = rq.length - rqGs.length;
+    const rNew = rqU.filter((x) => x.status === 'new').length;
+    const rqv = rqU.filter((x) => !RQF || (x.type || 'subscribe') === RQF);
     /* 2026-11-26 Andy：「確認每天是否有新訂單」→ 表頭顯示今天（台北）新增幾筆，並分出「預約開放通知」（冷啟動、不扣款）與真訂閱／取消／退款 */
     const rqKind = (x) => { const t = x.type || 'subscribe'; return t !== 'subscribe' ? t : /^\s*\[預約(?:開放通知|早鳥)\]/.test(x.note || '') ? 'reserve' : 'subscribe'; };
-    const rqToday = rq.filter((x) => dayOf(x.created) === todayTpe()), rqTc = {};
+    const rqToday = rqU.filter((x) => dayOf(x.created) === todayTpe()), rqTc = {};
     rqToday.forEach((x) => { const k = rqKind(x); rqTc[k] = (rqTc[k] || 0) + 1; });
     const rqTodayTxt = rqToday.length ? `今日新增 ${rqToday.length} 筆（${[['subscribe', '真訂閱'], ['reserve', '預約（開放通知／早鳥）・不扣款'], ['cancel', '取消'], ['refund', '退款']].filter(([k]) => rqTc[k]).map(([k, n]) => `${n} ${rqTc[k]}`).join('、')}）` : '今日新增 0 筆';
     const rqDone = (r) => ((r.type || 'subscribe') === 'subscribe' ? ['已開通', '標為已開通'] : ['已處理', '標為已處理']);
@@ -705,11 +719,13 @@ html.fab-off .supfab{display:none!important}`);
           <td class="fbact"><button type="button" class="fbdel" data-del="${esc(r.id)}">刪除</button></td></tr>`
           : `<td><span class="st ${r.status === 'new' ? 'new' : ''}">${r.status === 'new' ? '未讀' : '已處理'}</span></td>
           <td class="fbact"><button type="button" data-kind="feedback" data-id="${esc(r.id)}" data-st="${r.status === 'new' ? 'handled' : 'new'}">${r.status === 'new' ? '標為已處理' : '改回未讀'}</button><button type="button" class="fbdel" data-del="${esc(r.id)}">刪除</button></td></tr>`}`; }).join('')}</tbody></table>` : `<p class="muted" id="fbEmpty">${inR.length ? '沒有符合篩選的反饋。' : '這段期間還沒有反饋。'}</p>`}</div>
-      <div class="card"><div class="fbflt"><h3>訂閱申請（${rq.length} 筆，未處理 ${rNew}）</h3><b id="rqToday" class="st ${rqToday.length ? 'new' : ''}">${rqTodayTxt}</b><label>類型 ${sel('rqFType', RQF, [['', '全部'], ['subscribe', '訂閱'], ['cancel', '取消訂閱'], ['refund', '申請退款']])}</label></div><p class="muted">金流尚未串接：訂閱＝確認付款後到「會員管理」替他設定方案與到期日，再標成「已開通」；取消訂閱＝到期日留在本期結束、次期不再續；申請退款＝退款完成後把方案改回註冊會員，再標成「已處理」。</p>
-        ${rqv.length ? `<table id="rqTable"><thead><tr><th>時間（台北）</th><th>類型</th><th>會員</th><th>方案</th><th>週期</th><th>聯絡 email</th><th>備註</th><th>狀態</th><th></th></tr></thead><tbody>${rqv.map((r) => `<tr data-id="${esc(r.id)}" data-type="${esc(r.type || 'subscribe')}" data-created="${+r.created || 0}">
-          <td>${dstr(r.created)}</td><td>${rqKind(r) === 'reserve' ? '預約（不扣款）' : esc(RQT[r.type || 'subscribe'] || r.type)}</td><td>${esc(r.name || '')}<br><small class="muted">${esc(r.email || '')}</small></td><td>${esc(r.plan)}</td><td>${r.period === 'year' ? '年繳' : '月繳'}</td><td>${esc(r.contact)}</td><td>${esc(r.note || '')}</td>
-          <td><span class="st ${r.status === 'new' ? 'new' : ''}">${r.status === 'new' ? '待處理' : rqDone(r)[0]}</span></td>
-          <td><button type="button" data-kind="request" data-id="${esc(r.id)}" data-st="${r.status === 'new' ? 'done' : 'new'}">${r.status === 'new' ? rqDone(r)[1] : '改回待處理'}</button></td></tr>`).join('')}</tbody></table>` : `<p class="muted" id="rqEmpty">${rq.length ? '沒有符合這個類型的申請。' : '還沒有人申請。'}</p>`}</div>`;
+      <div class="card"><div class="fbflt"><h3>訂閱申請（${RQD ? `${rqU.length} 組・原始 ${rq.length} 筆` : `${rq.length} 筆`}，未處理 ${rNew}）</h3><b id="rqToday" class="st ${rqToday.length ? 'new' : ''}">${rqTodayTxt}</b><label>類型 ${sel('rqFType', RQF, [['', '全部'], ['subscribe', '訂閱'], ['cancel', '取消訂閱'], ['refund', '申請退款']])}</label><label class="rqdd" title="同一人、同類型、同方案與週期只列最新一筆"><input type="checkbox" id="rqDedup" ${RQD ? 'checked' : ''}> 合併重複${rqDup ? `（併掉 ${rqDup} 筆）` : ''}</label></div><p class="muted">金流尚未串接：訂閱＝確認付款後到「會員管理」替他設定方案與到期日，再標成「已開通」；取消訂閱＝到期日留在本期結束、次期不再續；申請退款＝退款完成後把方案改回註冊會員，再標成「已處理」。</p>
+        ${rqv.length ? `<table id="rqTable"><thead><tr><th>時間（台北）</th><th>類型</th><th>會員</th><th>方案</th><th>週期</th><th>聯絡 email</th><th>備註</th><th>狀態</th><th></th></tr></thead><tbody>${rqv.map((r) => { const g = r._g, k = rqKey(r), n = g.length, open = !!RQX[k];
+          const row = (x, sub) => `<tr ${sub ? `class="rqsub" data-grp="${esc(k)}"` : `data-id="${esc(x.id)}" data-type="${esc(x.type || 'subscribe')}" data-created="${+x.created || 0}" data-n="${n}"`}${sub && !open ? ' hidden' : ''}>
+          <td>${dstr(x.created)}${!sub && n > 1 ? ` <button type="button" class="rqn" data-grp="${esc(k)}" aria-expanded="${open}" title="同一人同類型共 ${n} 筆，點開看其餘">×${n} 筆</button>` : ''}</td><td>${rqKind(x) === 'reserve' ? '預約（不扣款）' : esc(RQT[x.type || 'subscribe'] || x.type)}</td><td>${esc(x.name || '')}<br><small class="muted">${esc(x.email || '')}</small></td><td>${esc(x.plan)}</td><td>${x.period === 'year' ? '年繳' : '月繳'}</td><td>${esc(x.contact)}</td><td>${esc(x.note || '')}</td>
+          <td><span class="st ${x.status === 'new' ? 'new' : ''}">${x.status === 'new' ? '待處理' : rqDone(x)[0]}</span></td>
+          <td>${sub ? '' : `<button type="button" data-kind="request" data-id="${esc(x.id)}" data-ids="${esc(g.map((y) => y.id).join(','))}" data-st="${x.status === 'new' ? 'done' : 'new'}">${x.status === 'new' ? rqDone(x)[1] + (n > 1 ? `（${n} 筆）` : '') : '改回待處理'}</button>`}</td></tr>`;
+          return row(r, false) + g.slice(1).map((x) => row(x, true)).join(''); }).join('')}</tbody></table>` : `<p class="muted" id="rqEmpty">${rq.length ? '沒有符合這個類型的申請。' : '還沒有人申請。'}</p>`}</div>`;
     const re = () => paintAdmin(el);
     /* 2026-12-01 新單通知（site/neworders.js）：訂閱申請列的「新」標記由它補上 */
     try { window.dispatchEvent(new CustomEvent('tw:subadm-paint')); } catch (e) { /* 略 */ }
@@ -736,6 +752,8 @@ html.fab-off .supfab{display:none!important}`);
       };
     });
     el.querySelector('#rqFType').onchange = (e) => { RQF = e.target.value; re(); };
+    el.querySelector('#rqDedup').onchange = (e) => { RQD = e.target.checked; re(); };
+    el.querySelectorAll('button.rqn').forEach((b) => { b.onclick = () => { const k = b.dataset.grp, on = !RQX[k]; RQX[k] = on; b.setAttribute('aria-expanded', String(on)); el.querySelectorAll('tr.rqsub').forEach((tr) => { if (tr.dataset.grp === k) tr.hidden = !on; }); }; });
     el.querySelectorAll('.fbchip button').forEach((b) => { b.onclick = () => { const k = b.parentElement.dataset.clr; if (k === 'cat') { FL.cat = ''; FL.sub = ''; } else FL[k] = ''; re(); }; });
     const pickCat = (k) => { if (FL.cat === k && !FL.sub) FL.cat = ''; else FL.cat = k; FL.sub = ''; re(); };
     el.querySelectorAll('#fbDonut .fbseg, .fblgd li').forEach((s) => { s.onclick = () => pickCat(s.dataset.cat); });
@@ -751,7 +769,8 @@ html.fab-off .supfab{display:none!important}`);
     el.querySelectorAll('button[data-kind]').forEach((b) => {
       b.onclick = async () => {
         b.disabled = true;
-        const r = await call('/v1/admin/feedback/set', { kind: b.dataset.kind, id: b.dataset.id, status: b.dataset.st });
+        const ids = b.dataset.ids ? b.dataset.ids.split(',').filter(Boolean) : [b.dataset.id];
+        let r = null; for (const id of ids) { r = await call('/v1/admin/feedback/set', { kind: b.dataset.kind, id, status: b.dataset.st }); if (!r || r._s !== 200) break; }
         if (r && r._s === 200) renderFeedbackAdmin(el); else { b.disabled = false; toast('更新失敗'); }
       };
     });

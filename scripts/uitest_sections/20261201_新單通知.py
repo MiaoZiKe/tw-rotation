@@ -73,6 +73,8 @@ def t_neworders_1201(b, base, code):
         atok = ad.evaluate("() => TwAccount.tok()")
         wait_until(ad, "() => !!(window.TwNewOrders && TwNewOrders.state().u)", 6000)
         ok(f"{T}：還沒有新單 → 不彈窗", ad.evaluate("() => !document.getElementById('nwPop')"))
+        nb0 = ad.evaluate("() => { const b = document.getElementById('nwBtn'), d = document.getElementById('nwBtnDot'); return b ? { vis: b.getClientRects().length > 0, dot: d ? d.hidden : null, nextBell: (b.nextElementSibling || {}).id } : null; }")
+        ok(f"{T}（12-02）：站主頂欄有「新單」圖示、在鈴鐺左邊、0 筆不顯示紅點", bool(nb0) and nb0["vis"] and nb0["dot"] is True and nb0["nextBell"] == "ntBell", nb0)
 
         # ② bob（訪客會員）送訂閱申請＋按綠界結帳建單
         cb = new_ctx(); pb = cb.new_page(); pb.on("pageerror", lambda e: errs.append("bob:" + str(e)))
@@ -84,6 +86,7 @@ def t_neworders_1201(b, base, code):
         ok(f"{T}：bob 送出訂閱申請、建立綠界訂單", r1.get("_s") == 200 and r2.get("_s") == 200, (r1, {k: r2.get(k) for k in ("_s", "error")}))
         oid = r2.get("id", "")
         pb.wait_for_timeout(800)
+        ok(f"{T}（12-02）：非管理者沒有「新單」圖示", pb.evaluate("() => !document.getElementById('nwBtn')"))
         ok(f"{T}：非管理者不彈窗、打未讀端點被擋", pb.evaluate("() => !document.getElementById('nwPop')") and call(pb, "/v1/admin/neworders/unread", {}).get("_s") == 403)
 
         # ③ 手機 390：andy 開站 → 彈窗（只截圖、按 × 關掉，不算看過）
@@ -128,6 +131,31 @@ def t_neworders_1201(b, base, code):
         wait_until(pd, "() => !!(window.TwNewOrders && TwNewOrders.state().u)", 8000)
         pd.wait_for_timeout(500)
         ok(f"{T}：都看過了再開站 → 不再彈窗", pd.evaluate("() => !document.getElementById('nwPop')"))
+        # ⑧ 12-02 Andy「重複的幫我篩選」＋「站主其他小圖示」：bob 同類型再送 3 筆 → 頂欄新單圖示紅點 3、點開三列、點列跳分頁；
+        #    訂閱申請表合併成 1 列「×3 筆」，展開看到其餘 2 列；關掉合併 → 回到逐筆
+        for i in range(3):
+            rr = call(pb, "/v1/subscribe/request", {"plan": "plus", "period": "month", "note": f"重複第 {i + 1} 次"})
+            ok(f"{T}（12-02）：bob 同類型第 {i + 1} 筆送出", rr.get("_s") == 200, rr)
+        pd.goto(base + "#overview", wait_until="domcontentloaded"); pd.reload(wait_until="domcontentloaded")
+        dot3 = wait_until(pd, "() => { const d = document.getElementById('nwBtnDot'); return d && !d.hidden && d.textContent === '3' ? 1 : 0; }", 12000)
+        ok(f"★ [{T}（1440）] 頂欄「新單」圖示紅點＝3", bool(dot3), pd.evaluate("() => { const b = document.getElementById('nwBtn'); return b ? b.outerHTML.slice(0, 200) : null; }"))
+        pd.evaluate("() => { const d = document.getElementById('nwPop'); if (d) d.remove(); }")
+        pd.click("#nwBtn")
+        dd = pd.evaluate("() => { const d = document.querySelector('#nwPop.drop'); return d ? { n: d.querySelectorAll('[data-nwgo]').length, t: d.innerText } : null; }")
+        ok(f"★ [{T}（1440）] 點「新單」圖示 → 下拉三列（訂閱申請／綠界／銀行轉帳）", bool(dd) and dd["n"] == 3 and "訂閱申請／預約" in dd["t"] and "3 筆" in dd["t"], dd)
+        pd.screenshot(path=f"{_NO_SHOT}/nwbtn_1440.png")
+        pd.click("#nwPop [data-nwgo=subreq]")
+        got = wait_until(pd, "() => document.querySelectorAll('#rqTable tbody tr[data-id]').length ? 1 : 0", 10000)
+        st = pd.evaluate("() => { const rs = [...document.querySelectorAll('#rqTable tbody tr[data-id]')]; const g = rs.find(r => r.dataset.n === '3'); return { h: location.hash, rows: rs.length, sub: document.querySelectorAll('#rqTable tr.rqsub').length, subVis: [...document.querySelectorAll('#rqTable tr.rqsub')].filter(t => !t.hidden).length, g: g ? g.innerText : null, h3: (document.querySelector('#rqTable')?.closest('.card')?.querySelector('h3') || {}).innerText }; }")
+        ok(f"★ [{T}] 點下拉「訂閱申請／預約」→ 訂閱申請表：同人同類型 3 筆合併成 1 列「×3 筆」（共 2 列）", bool(got) and st["h"] == "#admin/feedback" and st["rows"] == 2 and st["sub"] == 2 and st["subVis"] == 0 and st["g"] and "×3 筆" in st["g"], st)
+        pd.click("#rqTable button.rqn")
+        vis = pd.evaluate("() => [...document.querySelectorAll('#rqTable tr.rqsub')].filter(t => !t.hidden).length")
+        ok(f"[{T}] 點「×3 筆」展開其餘 2 筆", vis == 2, vis)
+        pd.screenshot(path=f"{_NO_SHOT}/rqdedup_1440.png")
+        pd.click("#rqDedup")
+        n4 = wait_until(pd, "() => document.querySelectorAll('#rqTable tbody tr[data-id]').length === 4 ? 1 : 0", 5000)
+        ok(f"[{T}] 關掉「合併重複」→ 逐筆 4 列", bool(n4))
+        pd.click("#rqDedup")
         ok(f"[{T}] 沒有 JS 錯誤", not errs, errs[:3])
     finally:
         for c in ctxs:

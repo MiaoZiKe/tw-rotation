@@ -253,7 +253,7 @@
      搜尋收進抽屜最上面的「搜尋」；「⋯」選單拿掉（裡面的今日事件、自選都在抽屜）。 */
   /* 2026-10-19：加 #ntBell（通知鈴）—— 以前鈴鐺只放 .acctbar，手機頂欄把 .acctbar 藏掉，手機上根本看不到通知；
      notices.js 的 place() 在手機直接放進 #m4Tools 的這個位置（搜尋右邊、明暗左邊），兩邊順序一致才不會互相搬來搬去。 */
-  const TOOLS = ['#m4Search', '#ntBell', '#themeBtn', '#t4Btn', '#twPageTourBtn', '#acctOnline', '#acctBtn', '#m4Login'];   // 2026-10-09 Andy：「把明暗功能分出來」→ #themeBtn 在頂欄看得到（調色盤左邊，同網頁版）
+  const TOOLS = ['#m4Search', '#nwBtn', '#ntBell', '#themeBtn', '#t4Btn', '#twPageTourBtn', '#acctOnline', '#acctBtn', '#m4Login'];   // 2026-10-09 Andy：「把明暗功能分出來」→ #themeBtn 在頂欄看得到（調色盤左邊，同網頁版）
   let tools = null; const home = new Map();
   function acctOn() { const A = window.TwAccount; return !!(A && A.on && A.on()); }
   function buildTools(bar) {

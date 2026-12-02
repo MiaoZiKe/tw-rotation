@@ -1,0 +1,8 @@
+/* 12-02 站主專用「新單」圖示（site/neworders.js #nwBtn）搬進手機頂欄（mobile4.js TOOLS 清單，在鈴鐺左邊）：
+   尺寸比照鈴鐺；只有站主看得到，多這顆時頂欄每顆收窄一點，免得把頂欄撐出畫面。只在 ≤640 生效。 */
+@media (max-width:640px){
+  :root.m4 .m4tools #nwBtn{width:40px;height:40px;border-radius:10px;background:var(--panel)}
+  :root.m4 .m4tools #nwBtn svg{width:19px;height:19px}
+  :root.m4 .m4tools #nwBtn .dot{top:-4px;right:-4px}
+  :root.m4 .m4tools:has(>#nwBtn) :is(.m4srch,#nwBtn,#ntBell,#themeBtn,#t4Btn,#twPageTourBtn){width:34px!important;min-width:34px!important}
+}
