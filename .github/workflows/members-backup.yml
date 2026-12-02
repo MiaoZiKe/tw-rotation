@@ -76,7 +76,13 @@ jobs:
           # 不論成功失敗，結束時一律刪掉整個暫存資料夾（明文、密文、下載回來的檢查檔）
           trap 'shred -u "$W"/* 2>/dev/null || true; rm -rf "$W"' EXIT
 
-          PUB=$(printf '%s' "$BACKUP_AGE_PUBKEY" | tr -d '[:space:]')
+          RAW=$(printf '%s' "$BACKUP_AGE_PUBKEY" | tr -d '[:space:]')
+          if printf '%s' "$RAW" | grep -q 'AGE-SECRET-KEY'; then
+            echo "::error::BACKUP_AGE_PUBKEY 裡放的是私鑰（AGE-SECRET-KEY 開頭），請改成 age1 開頭的公鑰，並把私鑰只留在密碼管理器"
+            exit 1
+          fi
+          # 容許貼成「Public key: age1…」或前後多了字：只取 age1 那段
+          PUB=$(printf '%s' "$RAW" | grep -Eo 'age1[02-9ac-hj-np-z]{58}' | head -1 || true)
           if ! printf '%s' "$PUB" | grep -Eq '^age1[02-9ac-hj-np-z]{58}$'; then
             echo "::error::BACKUP_AGE_PUBKEY 格式不對（應該是 age1 開頭的公鑰，不是 AGE-SECRET-KEY 私鑰）"
             exit 1
