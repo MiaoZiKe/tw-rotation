@@ -53,8 +53,9 @@
 #udBody{display:contents}
 @media (min-width:1100px){
   html:not(.m4) #ovBreadthCard.adt-side #udBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-  html:not(.m4) #ovBreadthCard.adt-side #breadthWrap{grid-column:1;grid-row:1;min-width:0;position:sticky;top:72px}   /* 字卡整列展開很長，左邊分布圖黏著不留大片空白 */
-  html:not(.m4) #ovBreadthCard.adt-side #adtWrap{grid-column:2;grid-row:1;min-width:0}
+  html:not(.m4) #ovBreadthCard.adt-side #breadthWrap{grid-column:1;grid-row:1;min-width:0}
+  html:not(.m4) #ovBreadthCard.adt-side #adtWrap{grid-column:2;grid-row:1;min-width:0;height:min(460px,60vh);min-height:340px}   /* Andy 12-02：長度跟分布圖相稱，超出就在字卡區加拉 Bar */
+  html:not(.m4) #ovBreadthCard.adt-side #adtGrid{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}
   html:not(.m4) #ovBreadthCard.adt-side #udPanel{grid-column:1 / -1;grid-row:2}
   html:not(.m4) #ovBreadthCard.adt-side #udView{display:none}
 }
