@@ -115,12 +115,12 @@ def t_ladder_1202(b, base, code):
       const shown = new Set([...inTable].map((k) => (F.byId(k) || {}).name).concat(names));
       const miss = F.list.filter((f) => f.cat !== 'grp' && !f.adminOnly && !f.ownerOnly && f.id !== 'watch.size' && f.id !== 'art.live' && !F.hiddenByOwner(f) && !(window.TwPricing.state().plans || []).every((p) => !F.effOf(p, f).on) && !shown.has(f.name)).map((f) => f.id);
       return { sorted: ids.every((k, j) => j === 0 || pos.get(ids[j - 1]) < pos.get(k)), n: ids.length, catsOk: JSON.stringify(cats) === JSON.stringify(catOrd), cats,
-        dl: cell('art.video.dl'), draw: cell('stock.draw'), live: !!document.querySelector('#prTable tr[data-f="art.live"]') || names.includes((F.byId('art.live') || {}).name),
+        dl: !!document.querySelector('#prTable tr[data-f="art.video.dl"]') || names.includes((F.byId('art.video.dl') || {}).name), draw: cell('stock.draw'), live: !!document.querySelector('#prTable tr[data-f="art.live"]') || names.includes((F.byId('art.live') || {}).name),
         n0, hidden0, nNames: names.length, open: list && !list.hidden, gOk: JSON.stringify(groups) === JSON.stringify(gOrd), groups, miss };
     }""")
     ok(f"★ [{T}] 比較表的列順序與分組順序＝#admin/perm 開放功能表（TwFeatures.permOrder）", r["sorted"] and r["catsOk"] and r["n"] > 0, r)
-    ok(f"★ [{T}] 比較表跟伺服器範本同步：下載影片 註冊會員 —、Plus ✓；畫線工具只有 Pro ✓；站主全關的「看即時數據」不出現",
-       r["dl"] == ["—", "✓", "✓"] and r["draw"] == ["—", "—", "✓"] and not r["live"], r)
+    ok(f"★ [{T}] 比較表跟伺服器範本同步：下載影片（12-02 起僅站主，非方案權益）不出現；畫線工具只有 Pro ✓；站主全關的「看即時數據」不出現",
+       r["dl"] is False and r["draw"] == ["—", "—", "✓"] and not r["live"], r)
     ok(f"★ [{T}] 「其他基礎功能（N 項）」預設收起、點開列出 N 個名稱、依權限順序分組", r["hidden0"] is True and r["open"] and r["n0"] == r["nNames"] and r["n0"] > 0 and r["gOk"], r)
     ok(f"[{T}] 權限頁的方案權益一項都沒漏（表內或展開清單）", not r["miss"], r["miss"][:10])
     hid = pg.evaluate("""() => {
