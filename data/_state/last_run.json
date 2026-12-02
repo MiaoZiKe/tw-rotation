@@ -2,13 +2,12 @@
   "steps": {
     "twse.price_daily": {
       "ok": true,
-      "rows": 1344,
-      "seconds": 1.1,
-      "stale": true
+      "rows": 1343,
+      "seconds": 1.8
     },
     "official_refresh": {
-      "status": "stale",
-      "official_date": "2026-12-01",
+      "status": "ready",
+      "official_date": "2026-12-02",
       "provisional_date": "2026-12-02"
     },
     "price_daily": {
@@ -16,8 +15,8 @@
     },
     "twse.market": {
       "ok": true,
-      "rows": 1,
-      "seconds": 0.1
+      "rows": 2,
+      "seconds": 0.2
     },
     "market_daily": {
       "stored": 0
@@ -25,7 +24,7 @@
     "tpex.price_daily": {
       "ok": true,
       "rows": 1016,
-      "seconds": 9.6
+      "seconds": 9.9
     },
     "tape.collect": {
       "ok": true,
@@ -39,17 +38,18 @@
       "seconds": 1.2
     },
     "index_intraday": {
-      "stored": 835
+      "stored": 0
     },
     "taifex.futures_minute": {
       "ok": true,
-      "rows": 835,
-      "seconds": 3.5
+      "rows": 0,
+      "seconds": 0.1,
+      "skipped": "窗內候選日都處理過或今天的檔還沒出"
     },
     "news.collect": {
       "ok": true,
       "rows": 134,
-      "seconds": 2.4
+      "seconds": 2.8
     },
     "news": {
       "stored": 6
@@ -65,31 +65,31 @@
     "mops.material_news": {
       "ok": true,
       "rows": 84,
-      "seconds": 0.6
+      "seconds": 0.8
     },
     "material_news": {
-      "stored": 84
+      "stored": 0
     },
     "macro.intl": {
       "ok": true,
       "rows": 4517,
-      "seconds": 1.8
+      "seconds": 2.5
     },
     "intl_daily": {
       "stored": 0
     },
     "macro.fred": {
       "ok": true,
-      "rows": 15704,
-      "seconds": 4.6
+      "rows": 15706,
+      "seconds": 2.4
     },
     "macro": {
-      "stored": 1
+      "stored": 2
     },
     "macro.fred_calendar": {
       "ok": true,
       "rows": 20,
-      "seconds": 0.7
+      "seconds": 0.8
     },
     "macro_calendar": {
       "stored": 0
@@ -155,15 +155,9 @@
       "2026-12-02"
     ]
   },
-  "taifex_minute_days": {
-    "FUT_N": [
-      "2026-12-02",
-      "2026-12-03"
-    ]
-  },
-  "started_at": "2026-12-02T21:25:06.663399+00:00",
-  "finished_at": "2026-12-02T21:54:04.354418+00:00",
-  "duration_seconds": 1737.7,
+  "started_at": "2026-12-02T22:50:19.474592+00:00",
+  "finished_at": "2026-12-02T23:14:39.683919+00:00",
+  "duration_seconds": 1460.2,
   "trade_date": null,
   "complete": true,
   "freshness": {
@@ -363,7 +357,7 @@
     },
     {
       "table": "news",
-      "rows": 16076,
+      "rows": 16082,
       "latest": "2026-12-03"
     },
     {
@@ -378,7 +372,7 @@
     },
     {
       "table": "macro",
-      "rows": 15704,
+      "rows": 15706,
       "latest": "2026-12-02"
     },
     {
