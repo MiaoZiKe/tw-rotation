@@ -1,0 +1,5 @@
+/* 2026-12-02 Andy 附圖（400 寬手機版）「手機版後還是這樣 請修正」：頂端列的工具鈕（鈴鐺、主題、次數、頭像）全擠在左邊、右側空一大塊。
+   改成工具群組靠右（margin-left:auto），漢堡＋LOGO 留左；圖示多到放不下時 auto 自動歸 0，不影響原本的排法。只限 ≤640 的 m4，桌機不動。 */
+@media (max-width:640px){
+  :root.m4 header.topbar>#m4Tools{margin-left:auto}
+}
