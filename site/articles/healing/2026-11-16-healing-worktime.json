@@ -55,7 +55,21 @@
   },
   {
    "t": "p",
-   "text": "排程於台北時間 2026-12-02 20:27 發布到 Instagram 與 Threads；發出後補上公開網址。"
+   "text": "已於台北時間 2026-12-02 20:32 發布到 Instagram 與 Threads。"
+  },
+  {
+   "t": "links",
+   "title": "公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/Dgcj-OTx-0p/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@talk_01010909/post/DgckFYPgBX2"
+    }
+   ]
   }
  ],
  "sources": [
@@ -103,8 +117,8 @@
  "confidence": "中高：2025 總工時、1,999.2、2,030.4、24.6%、41.5／42.9 小時為官方統計與媒體摘要一致；2014 年 2,135 只有單一轉述，影片改說「十年前多了大約一百小時」不放數字；日本 24.8% 只有勞動部說明這一個源頭，畫面標「勞動部引用」；詳見 sources.md",
  "status": "published",
  "social": {
-  "ig": null,
-  "threads": null,
+  "ig": "https://www.instagram.com/reel/Dgcj-OTx-0p/",
+  "threads": "https://www.threads.com/@talk_01010909/post/DgckFYPgBX2",
   "queue": "20261116v_worktime",
   "format": "video",
   "video": "https://liguligu-puipui.com/media/healing/20261116v_worktime/video.mp4"
