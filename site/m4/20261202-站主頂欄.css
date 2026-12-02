@@ -1,0 +1,17 @@
+/* 2026-12-02 站主（管理員）登入時，手機頂欄最右邊的「錄影隱藏名稱」眼睛鈕＋帳號鈕被推出畫面（390 寬實測帳號鈕右緣 457、360 寬更多），按不到。
+   站主比一般會員多三顆：新訂單（#nwBtn）、錄影眼睛（#recEye）、線上人數可點開名單（#acctOnline）。
+   做法（照手機五條「只留重點」，只在頂欄有 #recEye＝站主時生效，一般會員、訪客不動）：
+   ① 眼睛鈕收起來：同一個開關已在帳號選單「錄影模式（隱藏名稱）」，快捷鍵 Alt+H 照用；
+   ② LOGO 只留圖示、不放「LIGULIGU」字樣（10-08「上方留LOGO就好」）；
+   ③ ≤380（360 寬小手機）圖示鈕 34→32、帳號鈕 40→36，間距 2。
+   只限 ≤640 的 html.m4，桌機沒有 .m4tools，一個字都不影響。 */
+@media (max-width:640px){
+  :root.m4 header.topbar:has(#m4Tools>#recEye) #recEye{display:none!important}
+  :root.m4 header.topbar:has(#m4Tools>#recEye) .brand>div:not(.logo){display:none!important}
+  :root.m4 header.topbar:has(#m4Tools>#recEye) .brand{margin-right:6px}
+  :root.m4 header.topbar:has(#m4Tools>#recEye) #m4Tools{gap:2px;min-width:0}
+}
+@media (max-width:380px){
+  :root.m4 header.topbar:has(#m4Tools>#recEye) #m4Tools>:is(.m4srch,#nwBtn,#ntBell,#themeBtn,#t4Btn,#twPageTourBtn){width:32px!important;min-width:32px!important}
+  :root.m4 header.topbar:has(#m4Tools>#recEye) #m4Tools>#acctBtn{min-width:36px!important;padding:0 4px!important}
+}
