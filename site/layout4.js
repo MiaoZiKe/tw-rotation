@@ -386,6 +386,17 @@
       b.classList.toggle('here', shut && !!G && G.views.includes(curView));
       b.title = (shut ? '展開「' : '收起「') + b.dataset.t + '」';
     });
+    // 12-02：依 GROUPS（含站主拖曳後的成員）替每一格標記 .l4-gcl，CSS 只認這個 class；
+    // 收合的是整組的大項＋它們所有子項（含頻道規劃、管理區子項），不再靠 CSS 逐項列舉而漏格。
+    $$('.l4-gcl', tabs).forEach((x) => x.classList.remove('l4-gcl'));
+    GROUPS.forEach((G) => {
+      if (!f.g.includes(G.g)) return;
+      G.views.forEach((v) => {
+        const el = v === 'admin' ? $('#l4Perm', tabs) : $(`.tab[data-view="${v}"]`, tabs);
+        if (el) el.classList.add('l4-gcl');
+        $$(`.l4subtab[data-parent="${v}"]`, tabs).forEach((x) => x.classList.add('l4-gcl'));
+      });
+    });
     $$('.l4car', tabs).forEach((c) => {
       const shut = f.s.includes(c.dataset.p);
       c.setAttribute('aria-expanded', shut ? 'false' : 'true');
@@ -457,6 +468,10 @@
     }
     root.classList.add('l4g');
     applyFold();
+    if (!tabs._l4foldObs) {   // 管理區／頻道規劃子項晚一步才長出來，長出來要立刻吃到群組的收合狀態
+      tabs._l4foldObs = true; let t = 0;
+      new MutationObserver(() => { clearTimeout(t); t = setTimeout(applyFold, 40); }).observe(tabs, { childList: true });
+    }
   }
 
   /* ---------------- 側欄子分頁（資金流向三格、熱力圖兩格） ----------------

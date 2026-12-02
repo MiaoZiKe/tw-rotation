@@ -530,7 +530,10 @@
   /* 收起：群組裡除了「目前所在頁」以外的格子都藏（目前那格照樣看得到） */
   /* 2026-10-06（Andy：「收合後應該只會出現母分頁」）：拿掉 :not(.on)，收起就整組全藏、只剩群組標題（目前頁由標題的點提示）。
      根因修正：財經日曆加進今日市場時這裡漏列（它從來不會被收），ETF 改到族群與個股。 */
-  :root.l4.l4g:not(.l4-mini) .tabs[data-cg~="today"]>:is(.tab[data-view="overview"],.tab[data-view="earnings"],.tab[data-view="articles"],.tab[data-view="tc"]),
+  /* 12-02：群組收合另由 layout4.js 的 applyFold 依 GROUPS 給每一格（含頻道規劃六個子項、管理區子項）加 .l4-gcl；
+     舊的逐項清單漏了 channels 的子項、又把 tc 錯放在「今日市場」，以致「專案」收合看起來沒反應。清單保留當保險，以 class 為準。 */
+  :root.l4.l4g:not(.l4-mini) .tabs .l4-gcl,
+  :root.l4.l4g:not(.l4-mini) .tabs[data-cg~="today"]>:is(.tab[data-view="overview"],.tab[data-view="earnings"],.tab[data-view="articles"]),
   :root.l4.l4g:not(.l4-mini) .tabs[data-cg~="today"]>.l4subtab[data-parent="articles"],
   :root.l4.l4g:not(.l4-mini) .tabs[data-cs~="articles"]>.l4subtab[data-parent="articles"],
   :root.l4.l4g:not(.l4-mini) .tabs[data-cg~="money"]>:is(.tab[data-view="flow"],.tab[data-view="heatmap"],.tab[data-view="flowcheck"]),
