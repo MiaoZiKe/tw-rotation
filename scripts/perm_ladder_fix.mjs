@@ -31,8 +31,19 @@ const bad = F.ladderCheck(plans);
 log(`\n### 現況違反 ${bad.length} 處`);
 bad.forEach((x) => log(`- ${x.msg}`));
 if (bad.length && APPLY) {
-  const fx = F.ladderFix(plans);
-  log(`\n### 修正（只往上拉）${fx.changes.length} 項`);
+  /* 12-02：訪客「沒明寫次數＝不限」而註冊會員有明寫每日 N 次（Andy 在權限頁設的）→ 不把註冊會員拉成不限（會推翻他明寫的值），
+     改成把訪客那格補成跟註冊會員一樣（只補訪客沒寫的格，訪客已明寫的不動）。其餘照 ladderFix 往上拉。 */
+  const pre = plans.map((p) => ({ ...p, feats: { ...(p.feats || {}) }, lims: { ...(p.lims || {}) } }));
+  const capped = [];
+  F.ladderCheck(pre).forEach((x) => {
+    const f = F.byId(x.fid); if (!f || x.what === 'dq' || f.kind !== 'bool' || x.lo.id !== 'guest' || x.hi.id !== 'free') return;
+    const g = pre.find((p) => p.id === 'guest'), fr = pre.find((p) => p.id === 'free'), n = F.effOf(fr, f).n;
+    if (Number.isInteger(g.lims[f.id]) || !F.effOf(fr, f).sw || !(n > 0 && n !== Infinity)) return;
+    g.lims[f.id] = n; capped.push(`訪客・${f.name}：開・不限 → 每日 ${n} 次（跟 註冊會員 一樣）`);
+  });
+  const fx = F.ladderFix(pre);
+  fx.changes = capped.concat(fx.changes);
+  log(`\n### 修正（訪客沒寫的補成跟註冊會員一樣；其他只往上拉）${fx.changes.length} 項`);
   fx.changes.forEach((c) => log(`- ${c}`));
   const same = (a, b) => JSON.stringify(a || {}) === JSON.stringify(b || {});
   for (const p of fx.plans) {
