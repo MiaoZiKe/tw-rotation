@@ -7,6 +7,12 @@
 
 - 2026-11-16 頻道③ CaffAIne 第一支 Reels（AI 代理：看、做、檢查，ai-mp4 caffaine-agent-loop）：Andy 11-16 決定不發。佇列資料夾沒有推進 main、隱藏文章沒做、dm_config.json 沒動（留言私訊維持關閉）。⚠ 待清：影片已推到 `media/caffaine/20261116_agent_loop` 分支，但工作流 `clean` 只清佇列裡發過的資料夾、清不到它，這個 session 刪分支被代理擋（HTTP 403）；之後有權限的 session 執行 `git push origin --delete media/caffaine/20261116_agent_loop`（social-ops-lead）。
 
+## 2026-12-02 信用交易頁資料補齊（⑤子聊天室；Andy：「#market/credit 信用交易 這邊為何資訊這麼少」）
+- **根因①（上市＋上櫃維持率整張空白）**：不是排程沒跑——`margin_total_otc` 每天都有寫（11-06 起 18 天），但櫃買 OpenAPI 只有個股融資「張數」、沒有整體「融資金額」，FinMind 整體融資表只含上市 → 上櫃分母 `margin_money` 永遠 NaN，上櫃與合計兩段一直停在「資料累積中」。
+- **修法**：`pipeline/compute/mktfut.py` 新增 `otc_money_est()`：個股融資借款成本追蹤（買進張數×收盤×六成累加、減少依均價扣），同法套上市後用官方 MarginPurchaseMoney 近 20 日中位數校準。對照櫃買 2025-11 公布值（時報轉載）誤差 0.1～1%（11-26 官方 1047.34 億／估 1049.4）。有官方金額的日子用官方；列上標 `money_est`，前端顯示「上櫃分母估算」。從資料湖現有 `margin_daily`（2021 起）直接回補：上櫃／合計 1,300 天，2021-07-27 起。資料湖沒有改寫。
+- **②官方儀表板**：五個官方數字（整戶維持率、追繳／處分戶數與金額）沒有合法自動來源：儀表板背後是 www.twse.com.tw／tpex-api（條款禁抓），OpenAPI／data.gov.tw／FinMind 免費版都沒有；FinMind `TaiwanStockMarginMaintenance` 在清單上但是贊助會員限定（付費需 Andy 決定）。改成：卡上加「每日自動」列（合計維持率估算最新值＋五日變化＋「為何官方數字要人工登錄」說明），人工登錄改標「補充用」；`open_watch.py` 每週續查官方有沒有開放。
+- 這批只驗了：pytest `test_margin_otc*`（含新 `test_margin_otc_est.py`）、`_uitest` 信用合計1202（新）／信用上櫃1106／信用風險登錄1106／大盤融資維持率1020／桌機守門1008。
+
 ## 2026-12-02 資安稽核工程補強（部署失敗通知、會員資料雲端加密備份）
 - 新增 `notify-failure.yml`：部署類、盯站、每日盤後管線、會員備份在 main 失敗（不含取消）→ 開／更新 `alert` issue（只附連結與台北時間，不附 log），同一條下次成功 → 留言「已恢復」並關閉。
 - `worker-watch.yml` 加會員 Worker `/health`（secret `ACCOUNT_API_URL`，沒設跳過）與主站 200 檢查。

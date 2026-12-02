@@ -28,7 +28,7 @@
       <b>上市／上櫃／合計</b>：分段開關切換。上市＝上市個股融資餘額 × 當日收盤價加總 ÷ 上市整體融資金額；上櫃＝同一個算法換成上櫃個股與上櫃整體融資金額（櫃買中心開放資料），右軸改看櫃買指數；合計＝兩邊市值相加 ÷ 兩邊融資金額相加（不是兩個比率平均），只收兩邊都有資料的日子。上櫃整體融資金額的開放資料只給最新一天，所以上櫃與合計從開始收集那天起逐日累積，沒有更早的歷史。<br><br>
       <b>和證交所公布的維持率一樣嗎？</b> 不一樣，這裡一律是<b>估算</b>。官方公布的是「整戶擔保維持率」（例如 2026/11/05 官方 159.77%），這裡的數字通常比官方高，差異來自兩處：① <b>不是整戶</b>：官方把每一戶的融資、融券部位合在一起算，這裡只能用全市場的融資股票現值 ÷ 融資借款；② <b>沒有融券保證金</b>：整戶維持率的分子、分母都含融券的擔保品與保證金，公開資料沒有逐戶的數字，這裡完全沒算進去。所以只能看趨勢方向，不能拿來對官方數字。<br><br>
       <b>追繳是看整戶，不看單一個股</b>：證交所 2026 年 8 月重申，追繳與處分依投資人的<b>整戶</b>擔保維持率判斷，「不存在單一個股維持率低於 130% 即追繳」；坊間推估的個股維持率因為不知道每一戶的全部部位，不能當成會不會被追繳的依據。這裡也因此不提供「維持率低於 130% 的個股檔數」這類數字。<br><br>
-      <b>部分估算</b>：維持率旁若標「部分估算」，代表當日部分個股資料尚未到齊，以前一日餘額補算。<br><br><b>限制</b>：融資成本與市值有時間差；個股排行只含上市；當日資料不足八成檔數的日子不收。融資增加標紅、減少標綠（台股慣例）。<br><br><b>個股排行</b>：分段開關切「融資／融券」。融資增減排行＝當日融資餘額增減（千張）；融券增減排行＝當日融券餘額增減（千張），融券增加代表放空的人變多（同樣增加標紅、減少標綠）。兩個排行是同一個資料日，範圍是上市個股。想看個股層級請到<a href="#stock">個股頁</a>看融資融券。資料來源：證交所公開資料。`,
+      <b>部分估算</b>：維持率旁若標「部分估算」，代表當日部分個股資料尚未到齊，以前一日餘額補算。<br><br><b>上櫃與合計怎麼算</b>：櫃買中心開放資料只有上櫃個股融資張數、沒有整體融資金額，所以上櫃的分母（融資借款）由本站估算：每檔依當日融資買進張數×收盤價×融資成數六成累加、賣出與償還依均價扣除，再用上市「官方融資金額 ÷ 同法估算值」的近 20 日中位數校準。對照櫃買中心 2025 年 11 月公布的上櫃融資餘額，誤差約 0.1～1%。合計＝上市＋上櫃市值加總 ÷ 融資金額加總（不是兩個比率平均）。<br><br><b>限制</b>：融資成本與市值有時間差；個股排行只含上市；當日資料不足八成檔數的日子不收。融資增加標紅、減少標綠（台股慣例）。<br><br><b>個股排行</b>：分段開關切「融資／融券」。融資增減排行＝當日融資餘額增減（千張）；融券增減排行＝當日融券餘額增減（千張），融券增加代表放空的人變多（同樣增加標紅、減少標綠）。兩個排行是同一個資料日，範圍是上市個股。想看個股層級請到<a href="#stock">個股頁</a>看融資融券。資料來源：證交所公開資料。`,
   };
 
   function howBtn(kind) {
@@ -153,7 +153,7 @@
     const rOld = rIdx >= 0 && rIdx < all.length - 1;
     const dr = dlt(rLast.ratio, rPrev.ratio), dY = dlt(last.margin_yi, prev.margin_yi);
     const dayStale = !!(META && META.data_date && last.d && last.d < META.data_date);
-    const hero = `<div class="mf-top"><div class="mf-big">${mkSeg}<span class="mf-l">${mkl}融資維持率（估算）${rOld ? ` <small class="mf-rd" title="${md(last.d).replace('-', '/')} 的${mkl}個股融資還沒到齊，維持率先顯示最近一個算得出來的日子">${md(rLast.d).replace('-', '/')}</small>` : ''}</span><b class="mf-bn ${cls(dr)}">${rLast.ratio == null ? '—' : num(rLast.ratio, 2) + '%'}${rLast.partial ? ' <small class="mf-part" title="當日部分個股資料尚未到齊，以前一日餘額補算">部分估算</small>' : ''}</b>
+    const hero = `<div class="mf-top"><div class="mf-big">${mkSeg}<span class="mf-l">${mkl}融資維持率（估算）${rOld ? ` <small class="mf-rd" title="${md(last.d).replace('-', '/')} 的${mkl}個股融資還沒到齊，維持率先顯示最近一個算得出來的日子">${md(rLast.d).replace('-', '/')}</small>` : ''}</span><b class="mf-bn ${cls(dr)}">${rLast.ratio == null ? '—' : num(rLast.ratio, 2) + '%'}${rLast.partial ? ' <small class="mf-part" title="當日部分個股資料尚未到齊，以前一日餘額補算">部分估算</small>' : ''}${rLast.money_est ? ' <small class="mf-part" id="mfEst" title="櫃買中心開放資料沒有上櫃整體融資金額，上櫃分母用個股融資買進成本逐日累算、再以上市官方融資金額校準（對照 2025-11 櫃買公布值誤差約 1%）">上櫃分母估算</small>' : ''}</b>
         <span class="${cls(dr)}">較前日 ${dr == null ? '—' : sg(dr, 2) + ' pp'}</span></div>`;
     const tiles = `<div class="mf-tiles">` + tile('融資餘額（億元）', num(last.margin_yi, 1), '', '')
       + tile('較前日（億元）', sg(dY, 1), '', cls(dY))
@@ -256,7 +256,7 @@
     if (kind !== 'credit') on('mfDays', 'days');
   }
   function render(kind, body) { DRAW[kind](body); wire(kind, body);
-    if (kind === 'credit' && st.tab !== 'rank' && window.TwMarginDash) window.TwMarginDash.mount(body, { meta: META, chart: H && H.chart });   // 2026-11-06 全市場信用風險（官方儀表板）人工登錄，site/margindash.js
+    if (kind === 'credit' && st.tab !== 'rank' && window.TwMarginDash) window.TwMarginDash.mount(body, { meta: META, chart: H && H.chart, auto: (m.mkts || {}).all || [] });   // 2026-11-06 全市場信用風險（官方儀表板）人工登錄，site/margindash.js
   }
 
   async function draw(kind, body, title, helpers) {

@@ -159,7 +159,8 @@
     box.innerHTML = `<div class="mf-bar md-bar"><h4 class="md-ttl">全市場信用風險（官方儀表板）</h4><button class="howbtn pop" data-how="mdash" data-ttl="全市場信用風險" type="button" aria-label="全市場信用風險怎麼看">?</button><div class="howtxt" id="how-mdash" hidden><div class="howbody">${HOW}</div></div>
         <span class="md-last${stale ? ' stale' : ''}" id="mdLast" title="${stale ? '最近交易日 ' + md(ltd) + ' 還沒登錄' : '已登錄到最近交易日'}">最新登錄：${last ? md(last) : '—'}</span>
         <div class="mf-ctl"><span class="md-ok" id="mdOk" role="status">${esc(st.msg)}</span>${own ? `<button type="button" class="btn small primary" id="mdAdd" aria-expanded="${st.open}">${st.open ? '收起登錄' : '＋ 登錄數字'}</button>` : ''}<div class="seg tiny" id="mdDays" role="group" aria-label="期間">${dayBtns}</div></div></div>
-      <div class="muted md-sub">來源：<a href="${URL0}" target="_blank" rel="noopener" id="mdSrc">證交所臺股儀表板</a>（人工登錄）</div>
+      <div class="muted md-sub">來源：<a href="${URL0}" target="_blank" rel="noopener" id="mdSrc">證交所臺股儀表板</a>（人工登錄，補充用）</div>
+      ${autoLine()}
       ${own ? form(rows) : ''}
       ${tiles(rows)}
       <div class="md-split"><div class="md-cbox"><div id="mdChart" class="chart md-chart"></div></div>
@@ -281,6 +282,18 @@
     });
   }
 
+  /* 2026-12-02 Andy「為何資訊這麼少」：官方五個數字沒有可自動抓的合法來源（儀表板背後是 www.twse.com.tw／tpex-api 網頁介面，條款禁抓；
+     OpenAPI、data.gov.tw、FinMind 免費版都沒有；FinMind 的 TaiwanStockMarginMaintenance 是贊助會員限定）→ 每天自動補位：
+     本站「上市＋上櫃融資維持率（估算）」最新值與五日變化，人工登錄只當官方數字的補充；pipeline/open_watch.py 每週查官方有沒有開放。 */
+  function autoLine() {
+    const a = (ctx.auto || []).filter((r) => r.ratio != null);
+    if (!a.length) return '';
+    const L = a[a.length - 1], P = a.length > 5 ? a[a.length - 6] : null;
+    const ch = P ? L.ratio - P.ratio : null;
+    const chs = ch == null ? '' : `，近五個交易日 <b class="${ch > 0 ? 'up' : ch < 0 ? 'down' : ''}">${ch > 0 ? '+' : ''}${ch.toFixed(2)} 個百分點</b>`;
+    return `<div class="md-auto" id="mdAuto">每日自動：上市＋上櫃融資維持率（估算）<b>${L.ratio.toFixed(2)}%</b>（${md(L.d)}）${chs}<span class="md-why" title="官方整戶維持率、追繳與處分數字只公布在證交所儀表板網頁，條款不允許自動擷取；開放資料（證交所／櫃買 OpenAPI、政府資料開放平台、FinMind 免費版）都沒有這幾項，FinMind 贊助版才有。每週自動檢查官方是否開放，一開放就改接。">為何官方數字要人工登錄？</span></div>`;
+  }
+
   /** marketfut.js 每次重畫信用交易「大盤」分頁後呼叫：在融資維持率卡下方接上這一塊 */
   async function mount(body, opt) {
     ctx = opt || {};
@@ -314,6 +327,8 @@
 .md-f.bad input{border-color:var(--rise)}.md-fnote{grid-column:span 2}
 .md-fbar{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}.md-msg{font-size:12.5px;color:var(--ink-2,#9aa7c0)}.md-msg.bad{color:var(--rise)}
 .md-warn{margin-top:6px;font-size:12px;color:#F59E0B}
+.md-auto{font-size:13px;margin:-2px 0 10px;padding:6px 10px;border-radius:8px;border:1px solid var(--line,rgba(142,160,196,.35));display:flex;gap:6px 10px;flex-wrap:wrap;align-items:baseline}
+.md-auto .up{color:var(--rise)}.md-auto .down{color:var(--fall)}.md-why{margin-left:auto;font-size:12px;color:var(--ink-3,#8ea0c4);text-decoration:underline dotted;cursor:help}
 @media (max-width:900px) and (min-width:641px){.md-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.md-split{grid-template-columns:minmax(0,1fr)}.md-fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.md-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.md-tiles .md-tile:first-child{grid-column:span 2}
   .md-split{grid-template-columns:minmax(0,1fr)}.md-chart{height:220px}.md-fg{grid-template-columns:repeat(2,minmax(0,1fr))}.md-f input{height:40px;font-size:16px}
