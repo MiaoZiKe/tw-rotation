@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-02T16:18:34+08:00",
+  "checked_at": "2026-12-02T20:03:00+08:00",
   "today": "2026-12-02",
   "expected_price_date": "2026-12-02",
   "is_trading_day": true,
   "summary": {
-    "fail": 0,
-    "pending": 4,
+    "fail": 1,
+    "pending": 3,
     "ok": 3,
     "skip": 0,
     "disabled": 1
@@ -18,11 +18,11 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "social-live 今天有成功執行 7 次",
+          "why": "social-live 今天有成功執行 15 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46832373605",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46832356173",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46824272746"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46875546902",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46871928261",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46866926226"
           ],
           "busy": false,
           "hard": false
@@ -54,8 +54,10 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "daily.yml 今天有成功執行 1 次",
+          "why": "daily.yml 今天有成功執行 3 次",
           "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46849384565",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46839821639",
             "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46831347165"
           ],
           "busy": false,
@@ -84,14 +86,16 @@
     {
       "id": "data",
       "name": "每日資料更新（價量／法人／融資券／ETF）",
-      "status": "pending",
+      "status": "fail",
       "gates": {
         "run": {
           "ok": false,
-          "why": "daily.yml 今天還沒有成功的 price／full 輪",
-          "evidence": [],
+          "why": "daily.yml price／full 輪失敗（失敗步驟：Run actions/deploy-pages@v4），之後沒有成功的一輪",
+          "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46863255168"
+          ],
           "busy": false,
-          "hard": false,
+          "hard": true,
           "deadline": "2026-12-02 16:15:00+08:00"
         },
         "price": {
@@ -103,8 +107,8 @@
           "deadline": "2026-12-02 16:15:00+08:00"
         },
         "inst": {
-          "ok": false,
-          "why": "三大法人 2026-12-01（應有 2026-12-02）",
+          "ok": true,
+          "why": "三大法人 2026-12-02（應有 2026-12-02）",
           "evidence": [],
           "busy": false,
           "hard": false,
@@ -131,15 +135,15 @@
         },
         "screen": {
           "ok": false,
-          "why": "主站讀不到（HTTP Error 403: Forbidden）；備援：總覽 2026-12-01／法人 2026-12-01／三大法人頁 2026-12-01（應有 2026-12-02）",
+          "why": "主站讀不到（HTTP Error 403: Forbidden）；備援：總覽 2026-12-02／法人 2026-12-02／三大法人頁 2026-12-02（應有 2026-12-02）",
           "evidence": [],
           "busy": false,
           "hard": false,
           "deadline": "2026-12-02 18:40:00+08:00"
         },
         "etf_hold": {
-          "ok": false,
-          "why": "ETF 成分股湖內最新 2026-12-01（應有 2026-12-02）、來源連續失敗 0 天（紅線 2 天）、來源最後成功紀錄 2026-11-30",
+          "ok": true,
+          "why": "ETF 成分股湖內最新 2026-12-02（應有 2026-12-02）、來源連續失敗 0 天（紅線 2 天）、來源最後成功紀錄 2026-12-01",
           "evidence": [
             "source_health.json"
           ],
@@ -148,8 +152,8 @@
           "deadline": "2026-12-02 21:40:00+08:00"
         },
         "etf_notice": {
-          "ok": false,
-          "why": "ETF 除權息預告來源最後成功 2026-11-30、連續失敗 0 天（應有 2026-12-02，最後成功容忍到 2026-12-01）",
+          "ok": true,
+          "why": "ETF 除權息預告來源最後成功 2026-12-01、連續失敗 0 天（應有 2026-12-02，最後成功容忍到 2026-12-01）",
           "evidence": [
             "source_health.json"
           ],
@@ -167,7 +171,7 @@
         },
         "etf_screen": {
           "ok": false,
-          "why": "主站讀不到 ETF 檔（HTTP Error 403: Forbidden）；備援：ETF 頁 2026-12-01／成分股 2026-12-01（應有 2026-12-02）",
+          "why": "主站讀不到 ETF 檔（HTTP Error 403: Forbidden）；備援：ETF 頁 2026-12-02／成分股 2026-12-01（應有 2026-12-02）",
           "evidence": [],
           "busy": false,
           "hard": false,
@@ -182,7 +186,14 @@
         }
       },
       "deadline": "2026-12-02T18:40:00+08:00",
-      "remedy": null
+      "remedy": {
+        "action": "dispatch",
+        "workflow": "daily.yml",
+        "inputs": {
+          "phase": "full"
+        }
+      },
+      "remedy_note": "本輪不派：daily.yml 已有 1 個排隊／執行中的 run，不疊上去"
     },
     {
       "id": "close_post",
@@ -198,11 +209,11 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "healing_post 今天有成功執行 4 次",
+          "why": "healing_post 今天有成功執行 8 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46813603286",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46811816496",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46810010770"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46876265039",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46874634066",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46869671575"
           ],
           "busy": false,
           "hard": false
@@ -305,11 +316,11 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "pages.yml 今天有成功執行 41 次",
+          "why": "pages.yml 今天有成功執行 33 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46833603109",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46829584831",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46828391093"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46856348735",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46849761253",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46846482524"
           ],
           "busy": false,
           "hard": false
@@ -351,6 +362,11 @@
           "run_conclusion": null
         }
       ]
+    },
+    "data": {
+      "date": "2026-12-02",
+      "count": 0,
+      "attempts": []
     }
   }
 }
