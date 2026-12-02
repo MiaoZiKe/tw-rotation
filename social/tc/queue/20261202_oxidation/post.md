@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-12-02T18:00+08:00
 weekday: 三
 platforms: ig, threads
@@ -9,6 +9,22 @@ video: tech-oxidation.mp4
 images: cover.jpg
 title: 科技透明圈影片：氧化與熱處理，破千度只要千分之一秒（tech-oxidation v2）
 hook_type: 數字＋問句（承上一支）
+urls_ig: https://www.instagram.com/reel/DgcTPl2hiBm/
+ids_ig: 17999364975054733
+verified_ig: VIDEO
+urls_threads: https://www.threads.com/@tech_01010909/post/DgcTWNchz5l
+ids_threads: 18184208272431137
+ids_threads_reply: 18000523245020115
+verified_threads: VIDEO
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/DgcTf8UFR7q
+ids_fb: 2923143934726049
+urls_fb: https://www.facebook.com/reel/2923143934726049/
+fb_posted_at: 2026-12-02T18:06+08:00
+fb_error: 
+done: ig, threads
+urls: https://www.instagram.com/reel/DgcTPl2hiBm/ https://www.threads.com/@tech_01010909/post/DgcTWNchz5l https://www.threads.com/@tech_01010909/post/DgcTf8UFR7q
+posted_at: 2026-12-02T18:06+08:00
+error: 
 ---
 # 頻道②「科技透明圈」：影片「氧化與熱處理：破千度只要千分之一秒」
 

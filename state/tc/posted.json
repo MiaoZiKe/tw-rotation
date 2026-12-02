@@ -273,6 +273,20 @@
       "fb": "https://www.facebook.com/reel/2234012750486415/",
       "ids_fb": "2234012750486415",
       "last_posted_at": "2026-12-01T18:06:50+08:00"
+    },
+    {
+      "id": "20261202_oxidation",
+      "first_posted_at": "2026-12-02T18:06:02+08:00",
+      "ig": "https://www.instagram.com/reel/DgcTPl2hiBm/",
+      "threads": "https://www.threads.com/@tech_01010909/post/DgcTWNchz5l",
+      "threads_reply": "https://www.threads.com/@tech_01010909/post/DgcTf8UFR7q",
+      "verified_ig": "VIDEO",
+      "verified_threads": "VIDEO",
+      "ids_ig": "17999364975054733",
+      "ids_threads": "18184208272431137",
+      "fb": "https://www.facebook.com/reel/2923143934726049/",
+      "ids_fb": "2923143934726049",
+      "last_posted_at": "2026-12-02T18:06:02+08:00"
     }
   ]
 }
