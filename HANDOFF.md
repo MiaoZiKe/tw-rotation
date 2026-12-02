@@ -6172,3 +6172,10 @@ agent 改了 13 處，我合併後又補上漏掉的 2 處（`t_mlcc` 的回歸�
 - 優惠價：workers/account-api/pay.js 最上方 PAY_PROMO（trialPct 20／trialDays 14／earlyPct 20，待 Andy 拍板；一處改）。伺服器算價（payPrice(…, ctx)），體驗到期 14 天內或曾預約早鳥者結帳自動折扣、單次付款不自動續扣。
 - 新會員體驗 14 天 Plus：後端 welcome 活動（種子 14 天、每天計次）已存在；是否開著要在 #admin/grants 確認。
 - 這批只驗：整站開放與訂閱1202、冷啟動（D2 為原版就有的失敗）、文章模式1126、文章看即時數據1130、次數與預約早鳥1130、結帳與付款1011、付款管理區1016、轉帳改版1016、桌機守門1008（已重寫基準）；node 235 過；pytest 只有 ligu／sources_v3 既有失敗。
+
+## 2026-12-02 總覽漲跌家數：左右兩圖互動與權限一致（Andy 退件「為何沒同步兩邊圖表，圖表間的互動不一致，並且需安排使用者測試驗證」）
+- 原因：左邊長條點擊吃 `heat.link`（訪客／註冊沒有）、右邊級距鈕吃 `ov.advdec.tiles`（有次數），兩套權限各管一邊。
+- 修法：並排（桌機 ≥1100）時「級距篩選」兩邊都只看 `ov.advdec.tiles`、同一份每日次數（`site/advdec.js` selOk／selUse，`site/app.js` 長條點擊）；用完或沒權限兩邊都不動，長條游標改回箭頭，鎖定小字只有 `#udMkt` 後一行。窄寬切換模式點長條只開清單（heat.link），不加減篩選、不扣字卡次數。
+- 次數核對：`features.js` limBy 與 `plan_presets.js` 範本註冊會員都是 10（原註解寫 5 已過期，只改註解，設定沒動）；舊段「漲跌家數字卡1106」斷言改 10、切換流程改在 1000 寬驗。
+- 新驗收段 `scripts/uitest_sections/20261202_漲跌家數左右連動.py`（站主／Plus／註冊／訪客 × 1440、1280）。這批只驗了：總覽、總覽摘要卡列、桌機守門1008、漲跌家數字卡1106、漲跌家數左右連動1202。
+- pytest 既有失敗（main 上本來就紅，與本批無關）：test_ligu_comments 2 條、test_ligu_video_queue 1 條、test_sources_v3 缺套件 5 個 error。

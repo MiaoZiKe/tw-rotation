@@ -9814,6 +9814,7 @@
   const UDJ = { sel: null, want: null, last: null, open: null, mark: null };
   /* 2026-11-06 族群字卡（advdec.js）通知：切檢視、篩選變了 → 直方圖亮暗重畫；切回分布時圖原本藏著，補一次 resize */
   document.addEventListener('adt:sel', () => { if (UDJ.mark) UDJ.mark(); });
+  window.addEventListener('tw:quse', (e) => { if (e.detail && e.detail.id === 'ov.advdec.tiles' && UDJ.mark) UDJ.mark(); });   // 2026-12-02：次數剛用完 → 長條游標改回箭頭
   document.addEventListener('adt:view', (e) => {
     if (e.detail && e.detail.v === 'tiles') { const b = $('#udPanel'); if (b) b.hidden = true; UDJ.sel = null; }
     if (UDJ.mark) UDJ.mark();
@@ -9901,6 +9902,8 @@
       if (!s) return true;
       if (s.side) return s.lv != null ? i === s.lv : UD_SIDE[s.side].bins.includes(i);
       return i === s.bin; };
+    // 2026-12-02：並排時點長條＝級距篩選（ov.advdec.tiles），手指游標跟著它的權限／次數；窄螢幕照舊看 heat.link
+    const barCur = () => (window.AdvDec && AdvDec.wide && AdvDec.wide() ? AdvDec.selOk() : ovLinkOk()) ? 'pointer' : 'default';
     const barData = () => cnt.map((v, i) => ({ value: v, itemStyle: { color: col(i), opacity: lit(i) ? 1 : .28, borderRadius: [3, 3, 0, 0] } }));
     /* 窄（手機 390：繪圖區約 300px 放 11 個刻度）時「<-5」「-5~-3」「-3~-1」會黏成一串讀不出來（2026-10-06 截圖量到）→ 刻度斜 45°。
        卡片藏在別的分段裡（寬 0）時用視窗寬判斷；切回來 ResizeObserver 只 resize 不重設，所以這個判斷在畫的當下做一次就好。*/
@@ -9915,13 +9918,13 @@
         axisLabel: { color: CH.ink2, fontSize: 12, interval: 0, rotate: narrow ? 45 : 0 }, axisTick: { show: false } },
       // 縱軸不寫「家數」：直條頂端本來就標了家數，軸名在 1280～1920 都會戳出容器上緣 2px（_preview 抓到的）
       yAxis: { ...axisStyle, axisLabel: { color: CH.ink3, fontSize: 12 } },
-      series: [{ type: 'bar', barWidth: '50%', cursor: ovLinkOk() ? 'pointer' : 'default',   // 2026-10-10：不能展開清單的身分游標不變手指   // 10-09 Andy「下方調整長條圖適當寬度」：每格 50%（上限 48px，見 softenOption #348）
+      series: [{ type: 'bar', barWidth: '50%', cursor: barCur(),   // 2026-10-10：不能展開清單的身分游標不變手指   // 10-09 Andy「下方調整長條圖適當寬度」：每格 50%（上限 48px，見 softenOption #348）
         data: barData(),
         label: { show: true, position: 'top', color: CH.ink2, fontSize: 12, formatter: (q) => (q.value ? String(q.value) : '') } }],
     }, { notMerge: true });
     const rowsOf = (i) => bins[i].slice().sort((a, b) => (b.turnover || 0) - (a.turnover || 0));
     // 直條亮暗跟著清單走：每次都拿「現在掛在 #breadth 上的那一個實例」（換主題會整個重建，舊的 c 已經 dispose）
-    UDJ.mark = () => { const ci = echarts.getInstanceByDom(el); if (ci) ci.setOption({ series: [{ data: barData() }] }); };
+    UDJ.mark = () => { const ci = echarts.getInstanceByDom(el); if (ci) ci.setOption({ series: [{ data: barData(), cursor: barCur() }] }); };
     // 點外面／Esc 關；按市場分段鈕不算「點外面」—— 清單要留著、原地換成新市場的那一段
     const arm = () => dismissable(box, () => { box.hidden = true; UDJ.sel = null; if (UDJ.mark) UDJ.mark(); }, { ignore: ['#udMkt'] });
     const show = (sel) => {
@@ -9935,7 +9938,14 @@
     UDJ.open = show;
     if (c) c.off('click').on('click', (p) => {
       const i = p.dataIndex; if (!box || i == null) return;
-      if (window.AdvDec && ovLinkOk()) AdvDec.toggle(i);   // 2026-11-06：點長條同時加減級距篩選（跟「族群字卡」同一組）
+      /* 2026-12-02 Andy「為何沒同步兩邊圖表，圖表間的互動不一致」：並排時點長條＝右邊字卡篩選，權限與次數跟右邊級距鈕同一份（ov.advdec.tiles，見 advdec.js selOk）。
+         沒權限／今日用完：兩邊都不動（右邊級距鈕 quota.js 也擋著），不開清單，小字只有 #udMkt 後那一行。
+         窄螢幕（切換模式）字卡看不到，點長條維持原本：只開清單（heat.link），不加減篩選、不扣字卡次數。 */
+      if (window.AdvDec && AdvDec.wide && AdvDec.wide()) {
+        if (!AdvDec.selOk() || !AdvDec.selUse()) return;    // 跟右邊級距鈕同一口徑：每點一下算一次（加或減都算），用完加減都擋；「清除篩選」不算不擋
+        AdvDec.toggle(i);
+        if (!ovLinkOk()) { if (UDJ.mark) UDJ.mark(); return; }
+      }
       show({ bin: i });
     });
     // 重畫時清單正開著（切市場、換主題）→ 同一段原地換成新市場的股票（不是關掉，也不是留著舊市場的名單）

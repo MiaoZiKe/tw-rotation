@@ -4,8 +4,10 @@
 #   字卡顏色 -10~+10% 深綠~深紅，目的是更直觀看到 哪些市場跌停 狀況，以及可以依照級距篩選」
 # 真的操作：切到「族群字卡」→ 矩陣每一列都填滿 → 顏色紅漲綠跌 → 級距鈕多選（家數對直方圖）→ 點族群出個股字卡 → 返回 → 點個股進個股頁
 #   → 上市／上櫃一起作用 → 點直方圖長條也加減同一組篩選 → 手機 390 不橫捲；
-#   功能鍵 ov.advdec.tiles：註冊會員用到第 5 次、第 6 次被鎖（反灰＋一行字）、訪客 3 次、體驗額度按「繼續看」、站主不受限。
+#   功能鍵 ov.advdec.tiles：註冊會員用到第 10 次、第 11 次被鎖（反灰＋一行字）、訪客 3 次、體驗額度按「繼續看」、站主不受限。
 import json as _t1106_json
+# 2026-12-02 修：桌機（≥1100）分布與族群字卡改左右並排、切換鈕藏起來（Andy「分佈、族群字卡並排」），所以切換流程改在窄寬 1000 驗；並排本身與四種身分的左右連動在「漲跌家數左右連動1202」段驗。
+#   註冊會員上限：features.js limBy 與 plan_presets.js 範本都是 10（只有兩處註解還寫 5，是註解過期），斷言改成 10，不動設定。
 import pathlib as _t1106_pl
 
 _T1106_KEY = "ov.advdec.tiles"
@@ -63,14 +65,14 @@ def t_advdec_tiles_1106(b, base, code):
           lims: ['guest', 'free', 'plus', 'pro'].map(t => tier(t).lims[k] == null ? null : tier(t).lims[k]), feats: ['guest', 'free', 'plus', 'pro'].map(t => tier(t).feats[k]),
           inEditor: ed.includes(k) }; }""")
     ok(f"{T} 功能鍵 ov.advdec.tiles 登記了（bool、總覽、每點一次算一次、有計次與擋點選擇器）", d["reg"] == ["bool", "overview", True, True, "each", True, True, True], d["reg"])
-    ok(f"{T} 註冊會員範本沒寫時：每日 5 次、開關是開的", d["free"] == 5 and d["can"] is True, (d["free"], d["can"]))
-    ok(f"{T} plan_presets.js：訪客 3／註冊會員 5／Plus 50／Pro 不限（不寫）、四個方案都開", d["lims"] == [3, 5, 50, None] and d["feats"] == [True] * 4, d)
+    ok(f"{T} 註冊會員範本沒寫時：每日 10 次、開關是開的", d["free"] == 10 and d["can"] is True, (d["free"], d["can"]))
+    ok(f"{T} plan_presets.js：訪客 3／註冊會員 10／Plus 50／Pro 不限（不寫）、四個方案都開", d["lims"] == [3, 10, 50, None] and d["feats"] == [True] * 4, d)
     ok(f"{T} 「編輯：新會員體驗」清單列得到這個鍵（不在法遵禁止清單，額度由 Andy 自己設）", d["inEditor"] is True)
     pg.evaluate("() => { try { localStorage.removeItem('tw.udMkt'); } catch (e) {} }")
     c.close()
 
     # ---------------------------------------------------------------- 1. 站主（不受限）：整條操作流程
-    c, sent, st = _sub_ctx(b, "admin", owner=True, plan="free")
+    c, sent, st = _sub_ctx(b, "admin", owner=True, plan="free", width=1000)
     c.add_init_script("try { localStorage.setItem('tw.theme', 'dark'); localStorage.setItem('tw.live.on', '0'); localStorage.removeItem('tw.udMkt'); } catch (e) {}")
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     go(pg)
@@ -158,7 +160,8 @@ def t_advdec_tiles_1106(b, base, code):
     i_pick = 7
     pg.mouse.click(bb["x"], bb["y"]); pg.wait_for_timeout(700)
     pr = pg.evaluate("() => ({ size: AdvDec.size(), has: AdvDec.has(7), clr: document.getElementById('adtClear').textContent })")
-    ok(f"{T} 點直方圖長條（1~3）→ 加進同一組篩選（變 3 級）、右上「清除篩選（3）」", pr["size"] == 3 and pr["has"] and "（3）" in pr["clr"], pr)
+    # 2026-12-02 改：窄寬（切換模式）字卡看不到，點長條只開清單、不加減篩選、不扣字卡次數；並排時的連動在「漲跌家數左右連動1202」段驗
+    ok(f"{T} 窄寬（1000，切換模式）點直方圖長條（1~3）→ 不加減字卡篩選（還是 2 級、「清除篩選（2）」）", pr["size"] == 2 and not pr["has"] and "（2）" in pr["clr"], pr)
     pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
     pg.click('#adtClear'); pg.wait_for_timeout(500)
     cz = pg.evaluate("() => ({ size: AdvDec.size(), hidden: document.getElementById('adtClear').hidden, op: echarts.getInstanceByDom(document.getElementById('breadth')).getOption().series[0].data.map(x => x.itemStyle.opacity) })")
@@ -257,27 +260,27 @@ def t_advdec_tiles_1106(b, base, code):
         for i in range(n - 1):
             pg.click(f'#adtBins button[data-b="{[0, 1, 2, 3][i % 4]}"]'); pg.wait_for_timeout(250)
 
-    c = _p12_ctx(b, plan="free", seed={_T1106_KEY: 3})
+    c = _p12_ctx(b, plan="free", seed={_T1106_KEY: 8}, width=1000)
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     go(pg)
     spend(pg, 2)   # 3（種子）＋切進字卡＋點 1 個級距 ＝ 5
-    ok(f"{T} 註冊會員第 5 次（種子 3 ＋ 切進字卡、點級距）照常、計數 5、沒有彈出層", used(pg) == 5 and not pop(pg), used(pg))
+    ok(f"{T} 註冊會員第 10 次（種子 8 ＋ 切進字卡、點級距）照常、計數 10、沒有彈出層", used(pg) == 10 and not pop(pg), used(pg))
     before = pg.evaluate("() => AdvDec.size()")
     pg.click('#adtBins button[data-b="6"]', force=True); pg.wait_for_timeout(400)
     qn = pg.evaluate(P12_QN, ["#adtBins button", _T1106_KEY])
-    ok(f"{T} 註冊會員第 6 次：點級距沒反應（篩選不變）、計數還是 5、沒有彈出層、鈕反灰＋一行「{_T1106_NOTE.replace('{n}', '5')}」（≥12px）",
-       pg.evaluate("() => AdvDec.size()") == before and used(pg) == 5 and not pop(pg) and qn["q"] and qn["op"] < 0.6 and qn["note"] == _T1106_NOTE.replace("{n}", "5") and qn["fs"] >= 12, (qn, used(pg)))
+    ok(f"{T} 註冊會員第 11 次：點級距沒反應（篩選不變）、計數還是 10、沒有彈出層、鈕反灰＋一行「{_T1106_NOTE.replace('{n}', '10')}」（≥12px）",
+       pg.evaluate("() => AdvDec.size()") == before and used(pg) == 10 and not pop(pg) and qn["q"] and qn["op"] < 0.6 and qn["note"] == _T1106_NOTE.replace("{n}", "10") and qn["fs"] >= 12, (qn, used(pg)))
     pg.click('#adtGrid .adt-g', force=True); pg.wait_for_timeout(300)
-    ok(f"{T} 註冊會員用完：點族群也沒反應（還在族群字卡、沒有返回鈕）", pg.evaluate("() => !document.getElementById('adtBack') && document.querySelectorAll('#adtGrid .adt-g').length > 5"))
+    ok(f"{T} 註冊會員用完：點族群也沒反應（還在族群字卡、沒有返回鈕）", pg.evaluate("() => !document.getElementById('adtBack') && AdvDec._state.group == null && document.querySelectorAll('#adtGrid .adt-g').length > 0"))
     shot(pg, "free_spent.png")
     # 已經在字卡裡：切回分布、再切進字卡 → 用完擋住（不再放行）
     pg.click('#udView button[data-v="dist"]'); pg.wait_for_timeout(400)
     ok(f"{T} 用完之後仍可切回「分布」（不擋退路）", pg.evaluate("() => [...document.querySelectorAll('#udView button.on')].map(x => x.dataset.v)") == ["dist"])
     pg.click('#udView button[data-v="tiles"]', force=True); pg.wait_for_timeout(400)
-    ok(f"{T} 用完之後再按「族群字卡」進不去（還是分布）", pg.evaluate("() => [...document.querySelectorAll('#udView button.on')].map(x => x.dataset.v)") == ["dist"] and used(pg) == 5)
+    ok(f"{T} 用完之後再按「族群字卡」進不去（還是分布）", pg.evaluate("() => [...document.querySelectorAll('#udView button.on')].map(x => x.dataset.v)") == ["dist"] and used(pg) == 10)
     c.close()
 
-    c = _p12_ctx(b, plan="guest", seed={_T1106_KEY: 3})
+    c = _p12_ctx(b, plan="guest", seed={_T1106_KEY: 3}, width=1000)
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     go(pg)
     pg.click('#udView button[data-v="tiles"]', force=True); pg.wait_for_timeout(400)
@@ -315,10 +318,10 @@ def t_advdec_tiles_1106(b, base, code):
             out = {"plans": []}
         route.fulfill(status=200, body=_t1106_json.dumps(out), headers={"access-control-allow-origin": "*", "content-type": "application/json"})
 
-    c = b.new_context(viewport={"width": 1440, "height": 900})
+    c = b.new_context(viewport={"width": 1000, "height": 900})
     c.add_init_script("window.TW_ACCOUNT_OVERRIDE = " + _t1106_json.dumps({"api": API}) + ";"
                       "try{localStorage.setItem('tw.tour','done');localStorage.setItem('tw.tourDone','1');localStorage.setItem('tw.acct.tok','tok-test');localStorage.setItem('tw.live.on','0');"
-                      "const day = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10); localStorage.setItem('tw.quota', JSON.stringify({ day, k: { '" + key + "': Array.from({length: 5}, (_, i) => 'seed' + i) } }));}catch(e){}")
+                      "const day = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10); localStorage.setItem('tw.quota', JSON.stringify({ day, k: { '" + key + "': Array.from({length: 10}, (_, i) => 'seed' + i) } }));}catch(e){}")
     c.route("**/fonts.googleapis.com/**", lambda r: r.abort())
     c.route("**/notices/features.json*", lambda r: r.fulfill(status=200, content_type="application/json", body="[]"))
     c.route(API + "/**", handle)
@@ -332,7 +335,7 @@ def t_advdec_tiles_1106(b, base, code):
     pg.wait_for_timeout(500)
     pg.evaluate("() => document.querySelector('#udView button[data-v=\"tiles\"]').click()"); pg.wait_for_timeout(1200)   # 體驗額度的鎖在「點了」才彈卡：用 DOM click，不受版面位移影響
     st0 = pg.evaluate("() => ({ mode: [...document.querySelectorAll('#udView button.on')].map(x => x.dataset.v), left: TwGrants.left('" + key + "'), modal: !!document.querySelector('.qcard, .qmodal') })")
-    ok(f"{T} 體驗中的註冊會員用完 5 次後按「族群字卡」：被擋下（還在分布）、體驗還剩 3 次", st0["mode"] == ["dist"] and st0["left"] == 3, st0)
+    ok(f"{T} 體驗中的註冊會員用完 10 次後按「族群字卡」：被擋下（還在分布）、體驗還剩 3 次", st0["mode"] == ["dist"] and st0["left"] == 3, st0)
     btn = pg.locator(".qc-try")
     if btn.count():
         with pg.expect_response(lambda r: "/v1/grants/hit" in r.url, timeout=6000) as ri:

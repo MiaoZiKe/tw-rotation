@@ -40,6 +40,17 @@
     var p = Math.round(Math.min(1, Math.abs(v) / 10) * 100);
     return { bg: 'color-mix(in srgb, var(' + (v > 0 ? '--adt-up' : '--adt-dn') + ') ' + p + '%, var(--adt-n))', fg: p >= 70 ? '#fff' : 'var(--ink)' };
   }
+  /* 2026-12-02 Andy 退件「為何沒同步兩邊圖表，圖表間的互動不一致」：左邊長條點擊（原本吃 heat.link）與右邊級距鈕（吃 ov.advdec.tiles）各管一邊。
+     改成「級距篩選」這一件事兩邊都只看 ov.advdec.tiles 的權限與同一份每日次數：能用＝左點長條、右點級距都會篩、兩邊亮暗一起變；
+     沒權限或今日用完＝兩邊都不動，鎖定小字只有 quota.js 寫在 #udMkt 後面那一行。點右邊級距的計次與擋下仍由 quota.js 捕獲點擊（qcount／qblock）；
+     左邊是 ECharts 畫布、捕獲不到，所以由 app.js 點長條時呼叫 AdvDec.selUse() 扣同一份。 */
+  var KEY = 'ov.advdec.tiles';
+  function selOk() {
+    var q = window.TwQuota, p = window.TwPerm;
+    if (p && p.can && !p.can(KEY)) return false;
+    return !(q && q.out && q.out(KEY));
+  }
+  function selUse() { var q = window.TwQuota; return !q || !q.use ? true : q.use(KEY) !== false; }
   function ovOk() { return !window.TwQuota || !window.TwQuota.heatLinkOk || window.TwQuota.heatLinkOk(); }
 
   /* ---- 欄數：寬度 W、最小字卡寬 minW → 在 [0.6×最多欄, 最多欄] 之間挑最後一列最滿的（同分取欄數多的） ---- */
@@ -205,6 +216,6 @@
   window.AdvDec = {
     render: function (ctx) { S.ctx = ctx; updClear(); if (tiles()) draw(); },
     toggle: toggle, has: function (i) { return S.sel.has(i); }, size: function () { return S.sel.size; },
-    mode: function () { return S.mode; }, reset: reset, _state: S
+    mode: function () { return S.mode; }, wide: function () { return S.wide; }, selOk: selOk, selUse: selUse, reset: reset, _state: S
   };
 })();
