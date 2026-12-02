@@ -1,26 +1,28 @@
 {
- "at": "2026-12-02T12:32:05+08:00",
+ "at": "2026-12-02T20:32:06+08:00",
  "mode": "live",
- "item": "20261202_bonusgap",
+ "item": "20261116v_worktime",
  "posted": {
   "ig": {
-   "id": "17982741140917679",
-   "link": "https://www.instagram.com/p/DgbtEhDmiQn/",
-   "at": "2026-12-02T12:32:05+08:00"
+   "id": "18079125725740943",
+   "link": "https://www.instagram.com/reel/Dgcj-OTx-0p/",
+   "at": "2026-12-02T20:32:06+08:00",
+   "format": "video",
+   "video_via": "site"
   },
   "threads": {
-   "id": "18131820674070306",
-   "link": "https://www.threads.com/@talk_01010909/post/DgbtKEUDQ8Z",
-   "at": "2026-12-02T12:32:05+08:00",
+   "id": "18058016234811232",
+   "link": "https://www.threads.com/@talk_01010909/post/DgckFYPgBX2",
+   "at": "2026-12-02T20:32:06+08:00",
+   "format": "video",
+   "video_via": "site",
    "reply": {
-    "id": "17922612003465165",
-    "link": "https://www.threads.com/@talk_01010909/post/DgbtLmeDbIQ"
+    "id": "18427548823154298",
+    "link": "https://www.threads.com/@talk_01010909/post/DgckMQnlmk3"
    }
   }
  },
  "errors": {},
- "notes": [
-  "20261116v_worktime：還沒到 2026-12-02T20:27:00+08:00"
- ],
- "summary": "20261202_bonusgap：已發 ig https://www.instagram.com/p/DgbtEhDmiQn/；threads https://www.threads.com/@talk_01010909/post/DgbtKEUDQ8Z"
+ "notes": [],
+ "summary": "20261116v_worktime：已發 ig https://www.instagram.com/reel/Dgcj-OTx-0p/；threads https://www.threads.com/@talk_01010909/post/DgckFYPgBX2"
 }
