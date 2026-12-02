@@ -995,7 +995,7 @@ def test_IG專屬關鍵字只觸發該篇_並送該篇內容(monkeypatch, tmp_pa
     monkeypatch.setattr(tc, "api", api)
     rc, res = dm.run(dict(ENV), NOW, False, config_path=p, state_path=tmp_path / "s.json", posted_path=_posted2(tmp_path))
     first = [s for s in api.sent if s[0] == {"comment_id": "c-m1"}]
-    assert len(first) == 1 and URL_2NM in first[0][1]
+    assert len(first) == 1 and "https://liguligu-puipui.com/?utm_source=ig&utm_medium=dm#article/tc-2nm" in first[0][1]   # 12-02 私訊連結補 utm
     assert not any(s[0] == {"comment_id": "c-m2"} for s in api.sent)            # 廣達那篇留 2奈米：不觸發
 
 
