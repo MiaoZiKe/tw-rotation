@@ -60,3 +60,4 @@
   html:not(.m4) #ovBreadthCard.adt-side #udPanel{grid-column:1 / -1;grid-row:2}
   html:not(.m4) #ovBreadthCard.adt-side #udView{display:none}
 }
+.adt-g.dim{opacity:.28;filter:grayscale(1);cursor:default;pointer-events:none}   /* 並排篩選時不符合的族群反灰 */
