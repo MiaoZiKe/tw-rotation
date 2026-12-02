@@ -71,16 +71,17 @@ def t_tc_text_1201(b, base, code):
             wait_until(pg, "() => document.querySelectorAll('#artList .artc').length > 0", 15000)
             # 12-02 Andy：「文章部分先拿掉」「放科技透明圈 LOGO＋IG」→ 切換鈕位置改成 IG 入口（TC_TEXT_ON=false）
             # 12-02 Andy「放這邊太浪費空間」→ 入口縮成小膠囊、併進 #artStage 分類鈕列（不再獨佔一列，#artKind 隱藏）
-            ig = pg.evaluate("""() => { const b = document.querySelector('#artKind'); const st = document.querySelector('#artStage'); const a = st && st.querySelector('a.tcigl');
+            ig = pg.evaluate("""() => { const b = document.querySelector('#artKind'); const st = document.querySelector('#artStage'); const sa = st && st.querySelector('a.tcigl'); const ha = document.querySelector('#artIgH'); const vis = (e) => !!e && !e.hidden && e.offsetHeight > 0;
+              const a = vis(sa) ? sa : (vis(ha) ? ha : null); const inHead = a === ha; const both = vis(sa) && vis(ha); const h3 = document.querySelector('#artCard>.row h3');
               if (!a) return null; const r = a.getBoundingClientRect(); const s0 = st.querySelector('button[data-stage]').getBoundingClientRect();
               return {al: a.getAttribute('aria-label') || '', href: a.href, tgt: a.target, rel: a.rel, logo: !!a.querySelector('.artlg, svg, img'), txt: a.textContent, btn: b ? b.querySelectorAll('button[data-kind]').length : 0, kindHidden: !b || b.hidden || b.offsetHeight === 0,
-                      h: r.height, right: r.right, tops: [r.top, r.bottom, s0.top, s0.bottom], pw: document.documentElement.scrollWidth, sameRow: Math.abs((r.top + r.bottom) / 2 - (s0.top + s0.bottom) / 2) < 4, last: st.lastElementChild === a, stR: st.getBoundingClientRect().right} }""")
+                      h: r.height, right: r.right, tops: [r.top, r.bottom, s0.top, s0.bottom], pw: document.documentElement.scrollWidth, sameRow: Math.abs((r.top + r.bottom) / 2 - (s0.top + s0.bottom) / 2) < 4, last: inHead ? !both : st.lastElementChild === a, inHead: inHead, headRow: inHead && h3 ? Math.abs(a.getBoundingClientRect().top - h3.getBoundingClientRect().top) < 24 : null, stR: st.getBoundingClientRect().right} }""")
             ok(f"[{T}] {w} 科技透明圈分頁顯示 LOGO＋IG 入口（新分頁開 tech_01010909、沒有「影片｜文章」鈕）",
                bool(ig) and ig["href"] == "https://www.instagram.com/tech_01010909/" and ig["tgt"] == "_blank" and "noopener" in ig["rel"]
                and ig["logo"] and "tech_01010909" in (ig["txt"] + ig["al"]) and ig["btn"] == 0 and ig["h"] >= 28 and ig["kindHidden"] and ig["last"] and ig["pw"] <= w + 1 and (w <= 640 or ig["right"] <= w + 1), str(ig))
-            ok(f"[{T}] {w} IG 入口與分類鈕同一列（不獨佔一列）", bool(ig) and ig["sameRow"], str(ig))
+            ok(f"[{T}] {w} IG 入口不獨佔一列（桌機：與分類鈕同一列；手機：在「精選文章」標題右邊）", bool(ig) and ((w > 640 and ig["sameRow"] and not ig["inHead"]) or (w <= 640 and ig["inHead"] and ig["headRow"])), str(ig))
             # 12-02 Andy「手機版太不明顯」：不用橫滑，一開就在畫面內看得到
-            ok(f"[{T}] {w} IG 入口不用滑就在畫面內", bool(ig) and ig["right"] <= min(w, ig["stR"]) + 1, str(ig))
+            ok(f"[{T}] {w} IG 入口不用滑就在畫面內", bool(ig) and ig["right"] <= w + 1 and (ig["inHead"] or ig["right"] <= ig["stR"] + 1), str(ig))
             if shot: pg.screenshot(path=f"{shot}/tc_ig_{w}.png")
             # 舊的文章網址導回影片清單
             open_(pg, "#articles/tech/text")

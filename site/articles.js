@@ -165,6 +165,7 @@
 .artkind{display:inline-flex;width:max-content;max-width:100%;align-self:flex-start;gap:0;margin:var(--sp-2) 0 0;border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
 .artkind[hidden]{display:none}
 /* 12-02 文章先拿掉：同一個位置改放科技透明圈 LOGO＋IG 連結 */
+.artcard>.row>.tcigh{display:none}
 .artstage .tcigl{display:inline-flex;align-items:center;gap:6px;height:30px;box-sizing:border-box;margin-left:auto;padding:0 12px 0 5px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);color:var(--ink-1,var(--ink));text-decoration:none;white-space:nowrap;flex:none;font-size:var(--fs-sm)}
 .artstage .tcigl:hover{border-color:#e3b341}
 .artstage .tcigl .artlg{border-radius:50%;overflow:hidden}
@@ -1339,6 +1340,8 @@
   const TC_TEXT_ON = false;
   const TC_IG = 'https://www.instagram.com/tech_01010909/';
   function paintKind(root) {
+    const igh = $('#artIgH', root);   // 12-02 Andy「手機板太不明顯」附圖指定：手機版 IG 入口放「精選文章」標題右邊空白處（樣式在 m4/20261202-tc-ig.css，桌機不顯示）
+    if (igh) { igh.hidden = !(techKind() && !TC_TEXT_ON); if (!igh.hidden && !igh.firstChild) igh.innerHTML = `${icon('tech', 22)}<b>IG</b><small>@tech_01010909</small>`; }
     const box = $('#artKind', root); if (!box) return;
     box.hidden = !techKind(); if (box.hidden) return;
     if (!TC_TEXT_ON) { box.hidden = true; box.innerHTML = ''; box.onclick = null; return; }   // 12-02 Andy「放這邊太浪費空間」→ IG 入口縮成小膠囊、併到 #artStage 分類鈕列最右（paintStage）
@@ -1364,7 +1367,7 @@
   function skeletonList(root) {
     root.innerHTML = `
 <div class="card artcard" id="artCard">
-  <div class="row spread"><h3>精選文章 <small id="artUpd"></small> <button class="howbtn pop" data-how="artlist" data-ttl="精選文章怎麼看" type="button" aria-label="精選文章怎麼看">?</button></h3></div>
+  <div class="row spread"><h3>精選文章 <small id="artUpd"></small> <button class="howbtn pop" data-how="artlist" data-ttl="精選文章怎麼看" type="button" aria-label="精選文章怎麼看">?</button></h3><a class="tcigh" id="artIgH" href="https://www.instagram.com/tech_01010909/" target="_blank" rel="noopener noreferrer" aria-label="開啟科技透明圈 Instagram @tech_01010909（新分頁）" hidden></a></div>
   <div class="howtxt" id="how-artlist" hidden>${HOW_ART}</div>
   <div class="howtxt" id="how-artpre" hidden>${HOW_PRE}</div>
   <div class="howtxt" id="how-artpost" hidden>${HOW_POST}</div>
