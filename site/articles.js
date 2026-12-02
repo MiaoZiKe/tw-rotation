@@ -2629,6 +2629,26 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     if (!a) return;
     try { sessionStorage.setItem('tw.artlive.from', location.hash || '#articles'); } catch (e) { /* 私密視窗：回到文章改回清單 */ }
   }, true);
+  /* ★ 2026-12-02 Andy：「精選文章 科技頻道內的連結 若是非會員 點擊後不會有效果，我剛剛點擊後會跳到主頁」「點擊文章股票 跳躍功能 也需要設定權限 看即時數據 綁一起」。
+     文章裡會跳到站內工具頁的連結（相關公司卡片 #stock/代號、站內相關頁面、文中提到的股票、圖解的代號／產業鏈）共用 art.live 的每日次數：
+     訪客 0＝點了完全沒反應（不換網址，所以不會被文章模式導回首頁）、註冊會員每日 10 次、Plus／Pro 照方案（目前不限）；每點一次算一次。
+     放行：文章／訂閱／公告等文章模式本來就開的頁、底部「看即時數據」兩顆入口、外部連結（http 開頭，新分頁）。
+     用捕獲階段攔在最前面：.scode／[data-chain] 自己的 onclick 與瀏覽器預設跳轉都還沒發生。 */
+  const LINK_FREE = ['articles', 'article', 'pricing', 'notices', 'support', 'terms', 'privacy', 'privacy-promo', 'disclaimer', 'refund', 'data-deletion', 'leave'];
+  document.addEventListener('click', (ev) => {
+    const t = ev.target && ev.target.closest ? ev.target : null;
+    if (!t || !t.closest('.artpage')) return;
+    const a = t.closest('a[href^="#"], .scode[data-code], [data-chain]');
+    if (!a || a.closest('#artLive')) return;
+    let head = '';
+    if (a.tagName === 'A') {
+      head = decodeURIComponent((a.getAttribute('href') || '').replace(/^#\/?/, '').split('/')[0].split('?')[0] || '');
+      if (!/^[a-z][\w-]*$/i.test(head) || LINK_FREE.indexOf(head) >= 0) return;
+    }
+    let pass = true;
+    try { const Q = window.TwQuota; if (Q && Q.use) pass = Q.use('art.live', a); } catch (e) { pass = true; /* 額度模組壞掉：不擋 */ }
+    if (!pass) { ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); }
+  }, true);
   function postHTML(d, meta, acc) {
     acc = acc || access();
     const qnote = meta && meta.unl ? '' : isOpenArt(meta) ? (acc.mode === 'full' ? '' : `<span class="artqt free" title="這篇暫時開放給所有人閱讀，不佔 Plus 全文額度">${CHK_IC}限時公開・不佔額度</span>`)

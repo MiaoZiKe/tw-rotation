@@ -120,7 +120,11 @@
       { route: /^#article\//, qunit: '篇' }),
     /* ★ 2026-11-30 階段 A（docs/site_plan/20261130_開放與收費規劃.md）：文章底部「看即時數據」入口（連資金流向排行、族群熱度）。
        四個方案都開、不計次＝導流入口；被連過去的頁照各自的功能鍵計次（flow.rot、heat.market）。關掉＝文章底部那一段不出現。 */
-    { id: 'art.live', name: '文章底部「看即時數據」入口', cat: 'articles', def: true, kind: 'bool', desc: '每篇文章底部兩顆入口（資金流向排行、族群熱度）＋預約早鳥連結；關掉：整段不顯示', veil: [], mark: [], block: [] },
+    /* ★ 2026-12-02 Andy 10:33「點擊文章股票 跳躍功能 也需要設定權限 看即時數據 綁一起」「訪客都點擊無反應 註冊後 可以10次」：
+       文章裡「相關公司」卡片（#stock/代號）與其他站內連結的點擊共用這一個鍵的每日次數（每點一次算一次，articles.js 呼叫 TwQuota.use）；訪客 0＝點了不跳頁、沒反應，註冊會員 10，Plus／Pro 不限。
+       文章底部兩顆「看即時數據」入口本身仍不計次（被連過去的頁照各自的功能鍵計次）。 */
+    { id: 'art.live', name: '文章底部「看即時數據」＋相關公司跳個股', cat: 'articles', def: true, kind: 'bool', limBy: { guest: 0, free: 10 }, qper: 'each', qunit: '點擊', qspent: true,
+      desc: '每篇文章底部兩顆入口（資金流向排行、族群熱度）整段顯示；文章內「相關公司」卡片等站內連結點了跳頁，每點一次算一次（訪客 0＝點了沒反應；關掉：底部整段不顯示、卡片也不跳）', veil: [], mark: [], block: [] },
     /* ★ 2026-11-30（docs/site_plan/20261130_開放與收費規劃.md）：定價頁「預約早鳥」列（冷啟動期才出現；付款維持預約制、不扣款）。四個方案都開、不計次。 */
     { id: 'promo.early', name: '預約早鳥入口', cat: 'global', def: true, kind: 'bool', desc: '訂閱方案頁上方「預約早鳥」一列（付費開放時享終身折扣）；關掉：那一列不出現', veil: [], mark: [], block: [] },
     Object.assign(box('art.cat.news', 'articles', '比比快訊（單篇）', ['#artPost[data-cat="news"]'], '「比比快訊」類別的文章內文（關掉：只有這一類的單篇蓋需開通卡，其他類別照常）'), { route: /^#article\//, qunit: '篇', hideKey: 'news' }),

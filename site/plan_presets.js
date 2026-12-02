@@ -202,6 +202,7 @@ window.TW_PLAN_PRESETS = {
     "etf.ret.period": false
    },
    "lims": {
+    "art.live": 0,
     "stock.mtf": 1,
     "stock.holders": 1,
     "stock.inst": 1,
@@ -368,6 +369,7 @@ window.TW_PLAN_PRESETS = {
     "etf.ret.period": false
    },
    "lims": {
+    "art.live": 10,
     "stock.holders": 5,
     "stock.inst": 5,
     "flow.rot": 5,
