@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-02T15:03:44+08:00",
+  "checked_at": "2026-12-02T16:18:34+08:00",
   "today": "2026-12-02",
-  "expected_price_date": "2026-12-01",
+  "expected_price_date": "2026-12-02",
   "is_trading_day": true,
   "summary": {
     "fail": 0,
@@ -18,11 +18,11 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "social-live 今天有成功執行 5 次",
+          "why": "social-live 今天有成功執行 7 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46824272746",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46817039030",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46778066935"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46832373605",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46832356173",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46824272746"
           ],
           "busy": false,
           "hard": false
@@ -53,17 +53,19 @@
       "status": "pending",
       "gates": {
         "run": {
-          "ok": false,
-          "why": "daily.yml 窗口內沒有成功的執行（找到 0 次）",
-          "evidence": [],
+          "ok": true,
+          "why": "daily.yml 今天有成功執行 1 次",
+          "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46831347165"
+          ],
           "busy": false,
           "hard": false
         },
         "content": {
-          "ok": false,
-          "why": "盤後消息日期 2026-12-01、5 則",
+          "ok": true,
+          "why": "盤後消息日期 2026-12-02、5 則",
           "evidence": [
-            "2026-12-01"
+            "2026-12-02"
           ],
           "busy": false,
           "hard": false
@@ -85,38 +87,36 @@
       "status": "pending",
       "gates": {
         "run": {
-          "ok": true,
-          "why": "daily.yml 今天有成功的 price／full 輪 6 次",
-          "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46813617744"
-          ],
+          "ok": false,
+          "why": "daily.yml 今天還沒有成功的 price／full 輪",
+          "evidence": [],
           "busy": false,
           "hard": false,
-          "deadline": "2026-12-01 16:15:00+08:00"
+          "deadline": "2026-12-02 16:15:00+08:00"
         },
         "price": {
           "ok": true,
-          "why": "價量 2026-12-01（應有 2026-12-01）",
+          "why": "價量 2026-12-02（應有 2026-12-02）",
           "evidence": [],
           "busy": false,
           "hard": false,
-          "deadline": "2026-12-01 16:15:00+08:00"
+          "deadline": "2026-12-02 16:15:00+08:00"
         },
         "inst": {
-          "ok": true,
-          "why": "三大法人 2026-12-01（應有 2026-12-01）",
+          "ok": false,
+          "why": "三大法人 2026-12-01（應有 2026-12-02）",
           "evidence": [],
           "busy": false,
           "hard": false,
-          "deadline": "2026-12-01 17:15:00+08:00"
+          "deadline": "2026-12-02 17:15:00+08:00"
         },
         "margin": {
-          "ok": true,
-          "why": "融資券 2026-12-01（應有 2026-12-01）",
+          "ok": false,
+          "why": "融資券 2026-12-01（應有 2026-12-02）",
           "evidence": [],
           "busy": false,
           "hard": false,
-          "deadline": "2026-12-01 18:40:00+08:00"
+          "deadline": "2026-12-02 18:40:00+08:00"
         },
         "health": {
           "ok": true,
@@ -127,35 +127,35 @@
           ],
           "busy": false,
           "hard": false,
-          "deadline": "2026-12-01 18:40:00+08:00"
+          "deadline": "2026-12-02 18:40:00+08:00"
         },
         "screen": {
           "ok": false,
-          "why": "主站讀不到（HTTP Error 403: Forbidden）；備援：總覽 2026-12-01／法人 2026-12-01／三大法人頁 2026-12-01（應有 2026-12-01）",
+          "why": "主站讀不到（HTTP Error 403: Forbidden）；備援：總覽 2026-12-01／法人 2026-12-01／三大法人頁 2026-12-01（應有 2026-12-02）",
           "evidence": [],
           "busy": false,
           "hard": false,
-          "deadline": "2026-12-01 18:40:00+08:00"
+          "deadline": "2026-12-02 18:40:00+08:00"
         },
         "etf_hold": {
-          "ok": true,
-          "why": "ETF 成分股湖內最新 2026-12-01（應有 2026-12-01）、來源連續失敗 0 天（紅線 2 天）、來源最後成功紀錄 2026-11-30",
+          "ok": false,
+          "why": "ETF 成分股湖內最新 2026-12-01（應有 2026-12-02）、來源連續失敗 0 天（紅線 2 天）、來源最後成功紀錄 2026-11-30",
           "evidence": [
             "source_health.json"
           ],
           "busy": false,
           "hard": false,
-          "deadline": "2026-12-01 21:40:00+08:00"
+          "deadline": "2026-12-02 21:40:00+08:00"
         },
         "etf_notice": {
-          "ok": true,
-          "why": "ETF 除權息預告來源最後成功 2026-11-30、連續失敗 0 天（應有 2026-12-01，最後成功容忍到 2026-11-30）",
+          "ok": false,
+          "why": "ETF 除權息預告來源最後成功 2026-11-30、連續失敗 0 天（應有 2026-12-02，最後成功容忍到 2026-12-01）",
           "evidence": [
             "source_health.json"
           ],
           "busy": false,
           "hard": false,
-          "deadline": "2026-12-01 21:40:00+08:00"
+          "deadline": "2026-12-02 21:40:00+08:00"
         },
         "etf_month": {
           "ok": true,
@@ -163,15 +163,15 @@
           "evidence": [],
           "busy": false,
           "hard": false,
-          "deadline": "2026-12-01 21:40:00+08:00"
+          "deadline": "2026-12-02 21:40:00+08:00"
         },
         "etf_screen": {
           "ok": false,
-          "why": "主站讀不到 ETF 檔（HTTP Error 403: Forbidden）；備援：ETF 頁 2026-12-01／成分股 2026-12-01（應有 2026-12-01）",
+          "why": "主站讀不到 ETF 檔（HTTP Error 403: Forbidden）；備援：ETF 頁 2026-12-01／成分股 2026-12-01（應有 2026-12-02）",
           "evidence": [],
           "busy": false,
           "hard": false,
-          "deadline": "2026-12-01 21:40:00+08:00"
+          "deadline": "2026-12-02 21:40:00+08:00"
         },
         "publish": {
           "ok": false,
@@ -181,7 +181,7 @@
           "hard": false
         }
       },
-      "deadline": "2026-12-01T18:40:00+08:00",
+      "deadline": "2026-12-02T18:40:00+08:00",
       "remedy": null
     },
     {
@@ -305,22 +305,22 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "pages.yml 今天有成功執行 39 次",
+          "why": "pages.yml 今天有成功執行 41 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46827201148",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46824220657",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46817027077"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46833603109",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46829584831",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/46828391093"
           ],
           "busy": false,
           "hard": false
         },
         "content": {
-          "ok": true,
+          "ok": false,
           "why": "價量／法人／融資券／來源健康（同每日資料關卡）",
           "evidence": [],
           "busy": false,
           "hard": false,
-          "deadline": "2026-12-01 18:40:00+08:00"
+          "deadline": "2026-12-02 18:40:00+08:00"
         },
         "publish": {
           "ok": false,
