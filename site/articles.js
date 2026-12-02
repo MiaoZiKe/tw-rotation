@@ -242,6 +242,7 @@
 .artlist,.artgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-auto-rows:var(--art-card-h,236px);gap:var(--gap-card,12px);align-items:stretch;align-content:start}
 /* 10-17 Andy：「這邊不同類型需要線條隔開」→ 全部文章依類型分段，段與段之間一條分隔線＋類型名稱 */
 .artlist.grouped{display:block}
+.artgrid[hidden]{display:none}   /* 12-03 修收合：.artgrid 是 display:grid，會蓋掉 hidden 屬性，標頭收起了卡片卻還在 */
 .artsec+.artsec{margin-top:18px;padding-top:14px;border-top:2px solid var(--line-2)}
 .artsech{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:700;color:var(--ink)}
 .artsech em{font-style:normal;font-weight:400;font-size:12.5px;color:var(--ink-2)}
@@ -1530,7 +1531,8 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
        卡片從框底溢出、蓋到頁尾（科技透明圈文章 3 篇全在「未發布」、或篩到只剩一個上中下游時都會發生）。有清單就一律 grouped。 */
     box.classList.toggle('grouped', secs.length > 0);
     box.innerHTML = !list.length ? '' : secs.map((x) => {
-      const open = secs.length === 1 || !!fo[x.k];
+      /* 12-03：「未發布／已隱藏」一律預設收起（就算只剩這一組），展開過才記住 */
+      const open = x.k === 'pend' ? !!fo.pend : (secs.length === 1 || !!fo[x.k]);
       return `<section class="artsec artstg s-${x.k}" data-stage="${x.k}"><button type="button" class="artsech" aria-expanded="${open}" data-stg="${x.k}"><span class="chev" aria-hidden="true">${open ? '▾' : '▸'}</span><span>${esc(x.t)}</span><em>${x.l.length} 篇</em></button><div class="artgrid"${open ? '' : ' hidden'}>${x.l.map((a) => cardHTML(a, acc)).join('')}</div></section>`;
     }).join('');
     $$('.artsech[data-stg]', box).forEach((h) => { h.onclick = () => { const k = h.dataset.stg, g = h.nextElementSibling, open = g.hidden; g.hidden = !open; h.setAttribute('aria-expanded', String(open)); $('.chev', h).textContent = open ? '▾' : '▸'; const m = stgFold(); m[k] = open ? 1 : 0; try { localStorage.setItem(STG_KEY, JSON.stringify(m)); } catch (e) { /* 私密視窗 */ } }; });
