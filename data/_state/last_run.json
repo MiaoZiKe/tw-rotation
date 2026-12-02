@@ -71,7 +71,22 @@
         {
           "url": "https://openapi.twse.com.tw/v1/fund/MI_QFIIS_sort_20",
           "http": 200,
-          "head": "æè¡,è­å¸ä»£è,è­å¸åç¨±,ç¼è¡è¡æ¸,å¤è³åé¸è³å°å¯æè³è¡æ¸,å¨é«å¤è³åé¸è³ææè¡æ¸,å¨é«å¤è³åé¸è³å°å¯æè³æ¯ç,å¨é«å¤è³åé¸è³æè¡æ¯ç,æ³ä»¤æè³"
+          "head": "[ {\"Rank\":\"1\",\"Code\":\"2923\",\"Name\":\"鼎固-KY\",\"ShareNumber\":\"1740296982\",\"AvailableShare\":\"7405419\",\"SharesHeld\":\"1732891563\",\"AvailableInvestPer\":\"0.42\",\"SharesHeldPer\":\"99.57\",\"Upperlimit\":\"100.00\"}, {"
+        },
+        {
+          "url": "https://openapi.twse.com.tw/v1/fund/MI_QFIIS_sort_20",
+          "cols": [
+            "Rank",
+            "Code",
+            "Name",
+            "ShareNumber",
+            "AvailableShare",
+            "SharesHeld",
+            "AvailableInvestPer",
+            "SharesHeldPer",
+            "Upperlimit"
+          ],
+          "n": 20
         },
         {
           "market": "上市",
@@ -161,16 +176,16 @@
       "seconds": 0.3
     },
     "inst_daily": {
-      "stored": 135
+      "stored": 380
     },
     "institutional_codes": {
-      "requested": 455,
-      "returned": 135
+      "requested": 382,
+      "returned": 380
     },
     "finmind.institutional": {
       "ok": true,
-      "rows": 135,
-      "seconds": 30.6
+      "rows": 380,
+      "seconds": 71.4
     },
     "inst_flags": {
       "rebuild": true,
@@ -192,7 +207,7 @@
       "inst_daily": {
         "label": "個股三大法人",
         "latest": "2026-12-02",
-        "rows": 1038,
+        "rows": 1418,
         "median": 2228.5,
         "status": "pending",
         "reason": "thin"
@@ -234,10 +249,10 @@
     "warn_labels": []
   },
   "warn": [],
-  "started_at": "2026-12-02T09:21:39.067396+00:00",
-  "finished_at": "2026-12-02T09:22:24.898643+00:00",
-  "duration_seconds": 45.8,
+  "started_at": "2026-12-02T10:01:48.160081+00:00",
+  "finished_at": "2026-12-02T10:03:49.944523+00:00",
+  "duration_seconds": 121.8,
   "trade_date": "2026-12-02",
   "complete": true,
-  "finmind_budget_left": 0
+  "finmind_budget_left": 120
 }
