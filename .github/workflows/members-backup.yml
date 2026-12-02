@@ -130,14 +130,14 @@ jobs:
           SHA=$(sha256sum "$KEY_NAME" | cut -d' ' -f1)
 
           # 4. 上傳 R2（桶不存在就先建）
-          if ! npx --yes wrangler@3 r2 bucket list 2>/dev/null | grep -Eq "name:[[:space:]]+${BUCKET}\$"; then
-            npx --yes wrangler@3 r2 bucket create "$BUCKET" >/dev/null 2>&1 || true
+          if ! npx --yes wrangler@4 r2 bucket list 2>/dev/null | grep -Eq "name:[[:space:]]+${BUCKET}\$"; then
+            npx --yes wrangler@4 r2 bucket create "$BUCKET" >/dev/null 2>&1 || true
           fi
-          npx --yes wrangler@3 r2 object put "${BUCKET}/${KEY_NAME}" --file "$KEY_NAME" \
+          npx --yes wrangler@4 r2 object put "${BUCKET}/${KEY_NAME}" --file "$KEY_NAME" \
               --content-type application/octet-stream --remote >/dev/null
 
           # 5. 下載回來比對雜湊，確認真的有上去
-          npx --yes wrangler@3 r2 object get "${BUCKET}/${KEY_NAME}" --file check.age --remote >/dev/null
+          npx --yes wrangler@4 r2 object get "${BUCKET}/${KEY_NAME}" --file check.age --remote >/dev/null
           GOT=$(sha256sum check.age | cut -d' ' -f1)
           if [ "$GOT" != "$SHA" ]; then
             echo "::error::R2 上的檔案跟本機加密檔雜湊不同"
