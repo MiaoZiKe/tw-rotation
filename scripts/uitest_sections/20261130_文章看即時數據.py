@@ -95,7 +95,7 @@ def _sk_ctx(b, W, member):
         route.fulfill(status=200, body=_lv_json.dumps(out), headers=dict(_SK_CORS, **{"content-type": "application/json"}))
 
     c = b.new_context(viewport={"width": W, "height": 844 if mob else 900}, **({"has_touch": True, "is_mobile": True} if mob else {}))
-    c.add_init_script("window.TW_ACCOUNT_OVERRIDE = " + _lv_json.dumps({"api": _SK_API}) + ";window.TW_SITE_MODE_OFF=" + ("1" if (member and not mob) else "0") + ";window.TW_SITE_MODE_TEST={articlesOnly:true};"
+    c.add_init_script("window.TW_ACCOUNT_OVERRIDE = " + _lv_json.dumps({"api": _SK_API}) + ";window.TW_SITE_MODE_OFF=" + ("1" if (member and not mob) else "0") + ";window.TW_SITE_MODE_TEST={articlesOnly:" + ("false" if member else "true") + "};"
                       "try{localStorage.setItem('tw.tour','done');localStorage.setItem('tw.live.on','0');"
                       + ("localStorage.setItem('tw.acct.tok','tok-test')" if member else "localStorage.removeItem('tw.acct.tok')") + "}catch(e){}")
     c.route("**/fonts.googleapis.com/**", lambda r: r.abort())
@@ -130,8 +130,21 @@ def t_art_stk_1202(b, base, code):
                     h = pg.evaluate("location.hash")
                     ok(f"★ [{T}（{W}・{who}）] 點相關公司卡第 {i + 1} 下：網址不變（沒跳個股頁、沒被導回首頁）", h == art, h)
                 pg.screenshot(path=f"{_LV_SHOT}/artstk_{W}_guest.png")
-                # 綁同一個功能鍵：訪客 0 次＝底部「看即時數據」整段也不顯示（features.js art.live、perm.js can()）
-                ok(f"[{T}（{W}・{who}）] 訪客 art.live＝0：文章底部「看即時數據」不顯示", pg.evaluate("() => !document.getElementById('artLive')"))
+                # 12-02 Andy 拍板：訪客照常看得到底部「看即時數據」，點入口／相關公司都出「註冊後可試用此功能」小提示、網址不變
+                ok(f"★ [{T}（{W}・{who}）] 訪客看得到文章底部「看即時數據」兩顆入口", pg.evaluate("() => document.querySelectorAll('#artLive a.alk').length") == 2)
+                pg.evaluate("() => { const g = document.getElementById('artGate'); if (g) g.remove(); }")
+                pg.click(".artpage .artstk a[href^='#stock/']", timeout=3000); pg.wait_for_timeout(300)
+                gt = pg.evaluate("() => { const g = document.getElementById('artGate'); return g ? [g.innerText, !!g.querySelector('.gb'), g.getBoundingClientRect().bottom <= innerHeight] : null; }")
+                ok(f"★ [{T}（{W}・{who}）] 點相關公司卡：出「註冊後可試用此功能」提示（含註冊鈕、在畫面內）、網址不變", bool(gt) and "註冊後可試用此功能" in gt[0] and gt[1] and gt[2] and pg.evaluate("location.hash") == art, [gt, pg.evaluate("location.hash")])
+                pg.screenshot(path=f"{_LV_SHOT}/artstk_{W}_toast.png")
+                pg.wait_for_timeout(3300)
+                ok(f"[{T}（{W}・{who}）] 提示 3 秒後自己消失", pg.evaluate("() => !document.getElementById('artGate')"))
+                pg.evaluate("() => document.getElementById('artLive').scrollIntoView({block:'center'})")
+                for hh in ("#flow/rotation", "#heatmap/industry"):
+                    pg.click(f"#artLive a.alk[data-live='{hh}']", timeout=3000); pg.wait_for_timeout(300)
+                    ok(f"★ [{T}（{W}・{who}）] 點看即時數據 {hh}：出提示、網址不變", pg.evaluate("() => !!document.getElementById('artGate')") and pg.evaluate("location.hash") == art, pg.evaluate("location.hash"))
+                    pg.click("#artGate", timeout=2000) if pg.evaluate("() => !!document.getElementById('artGate')") else None
+                ok(f"[{T}（{W}・{who}）] 點提示可關掉", pg.evaluate("() => !document.getElementById('artGate')"))
             else:
                 ok(f"[{T}（{W}・{who}）] 註冊會員：文章底部「看即時數據」照常顯示", pg.evaluate("() => !!document.querySelector('#artLive a.alk')"))
                 done = 0
@@ -140,16 +153,14 @@ def t_art_stk_1202(b, base, code):
                     wait_until(pg, "() => document.querySelectorAll('.artpage .artstk a[href^=\"#stock/\"]').length", 15000)
                     wait_until(pg, "() => window.TwPerm && window.TwPerm.state().src === 'server'", 8000)
                     pg.click(".artpage .artstk a[href^='#stock/']", timeout=3000); pg.wait_for_timeout(500)
-                    # 桌機（站台全開）：真的跳到個股頁；手機 390 目前文章模式會把個股頁導回文章清單（site_mode.js），改驗額度真的扣一次
-                    if mob:
-                        if pg.evaluate("() => window.TwQuota.left('art.live')") == 10 - (i + 1): done += 1
-                    elif pg.evaluate("location.hash").startswith("#stock/"): done += 1
-                ok(f"★ [{T}（{W}・{who}）] 前 10 次點相關公司卡都放行（{'額度逐次扣一' if mob else '跳到 #stock/'}）", done == 10, done)
+                    # 12-02 手機也開放個股頁（site_mode.js）：桌機、手機都真的跳到 #stock/，且額度逐次扣一
+                    if pg.evaluate("location.hash").startswith("#stock/") and pg.evaluate("() => window.TwQuota.left('art.live')") == 10 - (i + 1): done += 1
+                ok(f"★ [{T}（{W}・{who}）] 前 10 次點相關公司卡都跳到 #stock/ 且額度逐次扣一", done == 10, done)
                 pg.goto(base + art, wait_until="domcontentloaded")
                 wait_until(pg, "() => document.querySelectorAll('.artpage .artstk a[href^=\"#stock/\"]').length", 15000)
                 wait_until(pg, "() => window.TwPerm && window.TwPerm.state().src === 'server'", 8000)
                 pg.click(".artpage .artstk a[href^='#stock/']", timeout=3000); pg.wait_for_timeout(900)
-                ok(f"★ [{T}（{W}・{who}）] 第 11 次被擋：網址不變、沒跳頁", pg.evaluate("location.hash") == art, pg.evaluate("location.hash"))
+                ok(f"★ [{T}（{W}・{who}）] 第 11 次被擋：網址不變、沒跳頁、出「今日次數已用完」", pg.evaluate("location.hash") == art and "今日次數已用完" in pg.evaluate("() => (document.getElementById('artGate')||{innerText:''}).innerText"), pg.evaluate("location.hash"))
                 pg.screenshot(path=f"{_LV_SHOT}/artstk_{W}_member11.png")
             c.close()
     ok(f"[{T}] 沒有 JS 錯誤", not errs, errs[:3])

@@ -556,6 +556,8 @@
 .artlive .alk b{font-size:var(--fs-md,15px);font-weight:600}
 .artlive .alk small{font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .artlive .alk em{font-style:normal;color:var(--ink-2);font-size:18px}
+.artgate{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:10px 14px;border-radius:10px;background:var(--panel,#222);color:var(--ink,#fff);border:1px solid var(--line,rgba(127,127,127,.4));box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:14px;cursor:pointer}
+.artgate .gb{min-height:32px;padding:0 14px;border-radius:8px;border:0;background:var(--cyan,#2aa);color:#fff;font-size:14px;cursor:pointer}
 @media (max-width:640px){.artlive .alg{grid-template-columns:1fr}}
 .artend a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 18px;border:1px solid var(--k,var(--cyan));border-radius:999px;color:var(--k,var(--cyan));text-decoration:none;font-size:var(--fs-sm);font-weight:600}
 .artend a:hover{background:color-mix(in srgb,var(--k,var(--cyan)) 12%,transparent)}
@@ -2620,34 +2622,48 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     { h: '#heatmap/industry', t: '族群熱度', s: '全市場冷熱一眼看完', ic: '▦' },
   ];
   function liveHTML() {
-    try { const P = window.TwPerm; if (P && P.can && P.can('art.live') === false) return ''; } catch (e) { /* 權限還沒載入：照常顯示 */ }
+    /* 12-02：訪客 art.live 次數＝0 也要顯示（點了出「註冊後可試用此功能」小提示）；只有範本把開關本身關掉才整段隱藏 */
+    try { const P = window.TwPerm; if (P && P.state && (P.state().feats || {})['art.live'] === false && !(P.owner && P.owner())) return ''; } catch (e) { /* 權限還沒載入：照常顯示 */ }
     return `<section class="artlive" id="artLive" aria-label="看即時數據"><div class="alh"><b>看即時數據</b><span>文章裡的族群，現在盤面怎麼走</span></div>`
       + `<div class="alg">${LIVE_LINKS.map((x) => `<a class="alk" href="${x.h}" data-live="${x.h}"><i aria-hidden="true">${x.ic}</i><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><em aria-hidden="true">›</em></a>`).join('')}</div></section>`;
   }
-  document.addEventListener('click', (ev) => {
-    const a = ev.target.closest && ev.target.closest('#artLive a.alk');
-    if (!a) return;
-    try { sessionStorage.setItem('tw.artlive.from', location.hash || '#articles'); } catch (e) { /* 私密視窗：回到文章改回清單 */ }
-  }, true);
   /* ★ 2026-12-02 Andy：「精選文章 科技頻道內的連結 若是非會員 點擊後不會有效果，我剛剛點擊後會跳到主頁」「點擊文章股票 跳躍功能 也需要設定權限 看即時數據 綁一起」。
      文章裡會跳到站內工具頁的連結（相關公司卡片 #stock/代號、站內相關頁面、文中提到的股票、圖解的代號／產業鏈）共用 art.live 的每日次數：
      訪客 0＝點了完全沒反應（不換網址，所以不會被文章模式導回首頁）、註冊會員每日 10 次、Plus／Pro 照方案（目前不限）；每點一次算一次。
      放行：文章／訂閱／公告等文章模式本來就開的頁、底部「看即時數據」兩顆入口、外部連結（http 開頭，新分頁）。
      用捕獲階段攔在最前面：.scode／[data-chain] 自己的 onclick 與瀏覽器預設跳轉都還沒發生。 */
   const LINK_FREE = ['articles', 'article', 'pricing', 'notices', 'support', 'terms', 'privacy', 'privacy-promo', 'disclaimer', 'refund', 'data-deletion', 'leave'];
+  /* 小提示框：3 秒自動消失、點一下也可關掉；訪客（次數 0）附「註冊」鈕，沿用站內既有的 TwAccount.login()。 */
+  function gateToast(guest) {
+    let n = document.getElementById('artGate');
+    if (n) n.remove();
+    n = document.createElement('div'); n.id = 'artGate'; n.className = 'artgate'; n.setAttribute('role', 'status');
+    n.innerHTML = `<span>${guest ? '註冊後可試用此功能' : '今日次數已用完'}</span>${guest ? '<button type="button" class="gb">註冊</button>' : ''}`;
+    document.body.appendChild(n);
+    const off = () => { clearTimeout(n._t); n.remove(); };
+    n.onclick = (e) => { if (e.target.closest && e.target.closest('.gb')) { try { window.TwAccount && TwAccount.login && TwAccount.login(); } catch (er) { /* 帳號功能沒開 */ } } off(); };
+    n._t = setTimeout(off, 3000);
+  }
   document.addEventListener('click', (ev) => {
     const t = ev.target && ev.target.closest ? ev.target : null;
     if (!t || !t.closest('.artpage')) return;
     const a = t.closest('a[href^="#"], .scode[data-code], [data-chain]');
-    if (!a || a.closest('#artLive')) return;
+    if (!a) return;
+    const live = !!a.closest('#artLive');
     let head = '';
     if (a.tagName === 'A') {
       head = decodeURIComponent((a.getAttribute('href') || '').replace(/^#\/?/, '').split('/')[0].split('?')[0] || '');
       if (!/^[a-z][\w-]*$/i.test(head) || LINK_FREE.indexOf(head) >= 0) return;
     }
-    let pass = true;
-    try { const Q = window.TwQuota; if (Q && Q.use) pass = Q.use('art.live', a); } catch (e) { pass = true; /* 額度模組壞掉：不擋 */ }
-    if (!pass) { ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); }
+    let pass = true, zero = false;
+    try {
+      const Q = window.TwQuota, P = window.TwPerm;
+      zero = !!(P && P.lim && P.lim('art.live') === 0);
+      if (live) pass = !zero;   // 底部入口不計次；只有訪客（0 次）擋
+      else if (Q && Q.use) pass = Q.use('art.live', a);
+    } catch (e) { pass = true; /* 額度模組壞掉：不擋 */ }
+    if (!pass) { ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); gateToast(zero); return; }
+    if (live) { try { sessionStorage.setItem('tw.artlive.from', location.hash || '#articles'); } catch (e) { /* 私密視窗 */ } }
   }, true);
   function postHTML(d, meta, acc) {
     acc = acc || access();

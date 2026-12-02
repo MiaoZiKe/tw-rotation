@@ -69,6 +69,9 @@ if (window.TW_SITE_MODE_TEST) Object.assign(window.TW_SITE_MODE, window.TW_SITE_
     if (!active()) return false;
     var h = headOf();
     if (h && (ALLOW.indexOf(h) >= 0 || LIVE.indexOf(h) >= 0)) return false;
+    /* ★ 2026-12-02 Andy 拍板「手機也開放個股頁」：只在「手機限定文章模式」（桌機本來就全開）放行 #stock/<代號>，其他工具頁照舊導回；
+       文章裡的相關公司卡片點下去才進得了個股頁（點擊權限與次數由 articles.js 的 art.live 管）。 */
+    if (h === 'stock' && !C.articlesOnly && /^#\/?stock\/[\w.-]{1,12}/.test(location.hash || '')) return false;
     location.replace('#articles');
     return true;
   }
