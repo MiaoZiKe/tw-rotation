@@ -144,6 +144,11 @@
 #v-subadm .fbflt h3{margin:0;flex:1;min-width:200px}
 #v-subadm .fbflt select{height:30px;background:var(--panel);color:var(--ink);border:1px solid var(--line-2);border-radius:7px;padding:0 6px}
 #v-subadm .rqdd{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+#v-subadm .rqmail{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 10px}
+#v-subadm .rqmail label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+#v-subadm td.rqact button{margin:2px 4px 2px 0}
+#v-subadm .st.rqtest{background:var(--panel);border:1px dashed var(--line-2);color:var(--muted)}
+#v-subadm .rqopen{font-weight:600;color:var(--accent,var(--ink))}
 #v-subadm button.rqn{margin-left:4px;padding:0 6px;height:20px;border-radius:9px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;cursor:pointer}
 #v-subadm tr.rqsub td{opacity:.7;font-size:.94em}
 #v-subadm tr.rqsub td:first-child{padding-left:18px}
@@ -675,14 +680,20 @@ html.fab-off .supfab{display:none!important}`);
     rq.slice().sort((a, b) => (+b.created || 0) - (+a.created || 0)).forEach((x) => { const k = rqKey(x); if (!rqG[k]) { rqG[k] = []; rqGs.push(rqG[k]); } rqG[k].push(x); });
     const rqU = RQD ? rqGs.map((g) => Object.assign({}, g[0], { _g: g, status: g.some((x) => x.status === 'new') ? 'new' : g[0].status })) : rq.map((x) => Object.assign({}, x, { _g: [x] }));
     const rqDup = rq.length - rqGs.length;
-    const rNew = rqU.filter((x) => x.status === 'new').length;
+    /* 12-02 訂閱申請處理：測試申請（管理者按「標為測試」，或申請人就是管理者帳號）不算未處理；預約處理完是「已通知」不是「已開通」 */
+    const gTest = (x) => (x._g || [x]).every((y) => y.test);
+    const rNew = rqU.filter((x) => x.status === 'new' && !gTest(x)).length;
+    const rqCanMail = (x) => rqKind(x) === 'reserve' && x.status === 'new' && !gTest(x);
     const rqv = rqU.filter((x) => !RQF || (x.type || 'subscribe') === RQF);
     /* 2026-11-26 Andy：「確認每天是否有新訂單」→ 表頭顯示今天（台北）新增幾筆，並分出「預約開放通知」（冷啟動、不扣款）與真訂閱／取消／退款 */
     const rqKind = (x) => { const t = x.type || 'subscribe'; return t !== 'subscribe' ? t : /^\s*\[預約(?:開放通知|早鳥)\]/.test(x.note || '') ? 'reserve' : 'subscribe'; };
-    const rqToday = rqU.filter((x) => dayOf(x.created) === todayTpe()), rqTc = {};
+    const rqToday = rqU.filter((x) => dayOf(x.created) === todayTpe() && !gTest(x)), rqTc = {};   // 12-02：測試申請不算今日新增
     rqToday.forEach((x) => { const k = rqKind(x); rqTc[k] = (rqTc[k] || 0) + 1; });
     const rqTodayTxt = rqToday.length ? `今日新增 ${rqToday.length} 筆（${[['subscribe', '真訂閱'], ['reserve', '預約（開放通知／早鳥）・不扣款'], ['cancel', '取消'], ['refund', '退款']].filter(([k]) => rqTc[k]).map(([k, n]) => `${n} ${rqTc[k]}`).join('、')}）` : '今日新增 0 筆';
-    const rqDone = (r) => ((r.type || 'subscribe') === 'subscribe' ? ['已開通', '標為已開通'] : ['已處理', '標為已處理']);
+    const rqDone = (r) => (rqKind(r) === 'reserve' ? ['已通知', '標為已通知', 'notified'] : (r.type || 'subscribe') === 'subscribe' ? ['已開通', '標為已開通', 'done'] : ['已處理', '標為已處理', 'done']);
+    const rqStN = (x) => (x.status === 'new' ? '待處理' : x.status === 'notified' ? '已通知' : rqDone(x)[0]);
+    const rqNote = (n) => esc(n || '') + (/冷啟動期預約/.test(n || '') ? '<b class="rqopen">（已開放訂閱）</b>' : '');
+    const nMail = new Set(rqU.filter(rqCanMail).map((x) => String(x.email || '').toLowerCase())).size;   // 位＝人數（同一人預約開放通知＋早鳥只寄一封）
     const sel = (id, cur, opts) => `<select id="${id}">${opts.map(([k, n]) => `<option value="${k}"${k === cur ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
     const subList = FL.cat ? ((TREE.find((x) => x[0] === FL.cat) || [])[2] || []) : [];
     const stName = (s) => (FL.kind === 'wish' ? WSTN[s] || s : s === 'new' ? '未讀' : s === 'handled' ? '已處理' : WSTN[s] || s);
@@ -719,12 +730,15 @@ html.fab-off .supfab{display:none!important}`);
           <td class="fbact"><button type="button" class="fbdel" data-del="${esc(r.id)}">刪除</button></td></tr>`
           : `<td><span class="st ${r.status === 'new' ? 'new' : ''}">${r.status === 'new' ? '未讀' : '已處理'}</span></td>
           <td class="fbact"><button type="button" data-kind="feedback" data-id="${esc(r.id)}" data-st="${r.status === 'new' ? 'handled' : 'new'}">${r.status === 'new' ? '標為已處理' : '改回未讀'}</button><button type="button" class="fbdel" data-del="${esc(r.id)}">刪除</button></td></tr>`}`; }).join('')}</tbody></table>` : `<p class="muted" id="fbEmpty">${inR.length ? '沒有符合篩選的反饋。' : '這段期間還沒有反饋。'}</p>`}</div>
-      <div class="card"><div class="fbflt"><h3>訂閱申請（${RQD ? `${rqU.length} 組・原始 ${rq.length} 筆` : `${rq.length} 筆`}，未處理 ${rNew}）</h3><b id="rqToday" class="st ${rqToday.length ? 'new' : ''}">${rqTodayTxt}</b><label>類型 ${sel('rqFType', RQF, [['', '全部'], ['subscribe', '訂閱'], ['cancel', '取消訂閱'], ['refund', '申請退款']])}</label><label class="rqdd" title="同一人、同類型、同方案與週期只列最新一筆"><input type="checkbox" id="rqDedup" ${RQD ? 'checked' : ''}> 合併重複${rqDup ? `（併掉 ${rqDup} 筆）` : ''}</label></div><p class="muted">金流尚未串接：訂閱＝確認付款後到「會員管理」替他設定方案與到期日，再標成「已開通」；取消訂閱＝到期日留在本期結束、次期不再續；申請退款＝退款完成後把方案改回註冊會員，再標成「已處理」。</p>
-        ${rqv.length ? `<table id="rqTable"><thead><tr><th>時間（台北）</th><th>類型</th><th>會員</th><th>方案</th><th>週期</th><th>聯絡 email</th><th>備註</th><th>狀態</th><th></th></tr></thead><tbody>${rqv.map((r) => { const g = r._g, k = rqKey(r), n = g.length, open = !!RQX[k];
-          const row = (x, sub) => `<tr ${sub ? `class="rqsub" data-grp="${esc(k)}"` : `data-id="${esc(x.id)}" data-type="${esc(x.type || 'subscribe')}" data-created="${+x.created || 0}" data-n="${n}"`}${sub && !open ? ' hidden' : ''}>
-          <td>${dstr(x.created)}${!sub && n > 1 ? ` <button type="button" class="rqn" data-grp="${esc(k)}" aria-expanded="${open}" title="同一人同類型共 ${n} 筆，點開看其餘">×${n} 筆</button>` : ''}</td><td>${rqKind(x) === 'reserve' ? '預約（不扣款）' : esc(RQT[x.type || 'subscribe'] || x.type)}</td><td>${esc(x.name || '')}<br><small class="muted">${esc(x.email || '')}</small></td><td>${esc(x.plan)}</td><td>${x.period === 'year' ? '年繳' : '月繳'}</td><td>${esc(x.contact)}</td><td>${esc(x.note || '')}</td>
-          <td><span class="st ${x.status === 'new' ? 'new' : ''}">${x.status === 'new' ? '待處理' : rqDone(x)[0]}</span></td>
-          <td>${sub ? '' : `<button type="button" data-kind="request" data-id="${esc(x.id)}" data-ids="${esc(g.map((y) => y.id).join(','))}" data-st="${x.status === 'new' ? 'done' : 'new'}">${x.status === 'new' ? rqDone(x)[1] + (n > 1 ? `（${n} 筆）` : '') : '改回待處理'}</button>`}</td></tr>`;
+      <div class="card"><div class="fbflt"><h3>訂閱申請（${RQD ? `${rqU.length} 組・原始 ${rq.length} 筆` : `${rq.length} 筆`}，未處理 ${rNew}）</h3><b id="rqToday" class="st ${rqToday.length ? 'new' : ''}">${rqTodayTxt}</b><label>類型 ${sel('rqFType', RQF, [['', '全部'], ['subscribe', '訂閱'], ['cancel', '取消訂閱'], ['refund', '申請退款']])}</label><label class="rqdd" title="同一人、同類型、同方案與週期只列最新一筆"><input type="checkbox" id="rqDedup" ${RQD ? 'checked' : ''}> 合併重複${rqDup ? `（併掉 ${rqDup} 筆）` : ''}</label></div><p class="muted" id="rqHowto">現況：綠界金流已正式上線，信用卡／ATM／超商付款成功會<b>自動開通</b>；銀行轉帳由「<a href="#admin/pay">付款與訂單</a>」核款後開通。這裡的「訂閱申請」只是意向紀錄，不代表已付款——付款後請到「付款與訂單」看訂單狀態，不必再到會員管理手動開通。預約（開放通知／早鳥）＝可按「寄開放通知」通知對方已開放訂閱，寄出後自動標「已通知」；取消訂閱＝到期日留在本期結束、次期不再續；申請退款＝到「付款與訂單」退款後標「已處理」。管理者帳號送出的申請自動算測試，其他測試申請請按「標為測試」，測試的不算未處理、不進新單通知。</p>
+        <div class="rqmail" id="rqMailBar"><label><input type="checkbox" id="rqMailAll" ${nMail ? '' : 'disabled'}> 全選未通知的預約（${nMail} 位）</label><button type="button" id="rqMailSend" disabled>寄開放通知給已勾選</button><small class="muted">只在你按下並確認後寄出；同一人寄過就不會再寄。</small></div>
+        ${rqv.length ? `<table id="rqTable"><thead><tr><th></th><th>時間（台北）</th><th>類型</th><th>會員</th><th>方案</th><th>週期</th><th>聯絡 email</th><th>備註</th><th>狀態</th><th></th></tr></thead><tbody>${rqv.map((r) => { const g = r._g, k = rqKey(r), n = g.length, open = !!RQX[k];
+          const tst = gTest(r), ids = esc(g.map((y) => y.id).join(','));
+          const row = (x, sub) => `<tr ${sub ? `class="rqsub" data-grp="${esc(k)}"` : `data-id="${esc(x.id)}" data-type="${esc(x.type || 'subscribe')}" data-kind2="${rqKind(x)}" data-created="${+x.created || 0}" data-n="${n}"${tst ? ' data-test="1"' : ''}`}${sub && !open ? ' hidden' : ''}>
+          <td>${!sub && rqCanMail(r) ? `<input type="checkbox" class="rqpick" data-ids="${ids}" data-em="${esc(String(r.email || '').toLowerCase())}" aria-label="勾選寄開放通知">` : ''}</td>
+          <td>${dstr(x.created)}${!sub && n > 1 ? ` <button type="button" class="rqn" data-grp="${esc(k)}" aria-expanded="${open}" title="同一人同類型共 ${n} 筆，點開看其餘">×${n} 筆</button>` : ''}</td><td>${rqKind(x) === 'reserve' ? '預約（不扣款）' : esc(RQT[x.type || 'subscribe'] || x.type)}${x.test ? `<br><span class="st rqtest" title="${x.testAuto ? '申請人是管理者帳號，自動算測試' : '管理者標為測試'}">測試${x.testAuto ? '（管理者帳號）' : ''}</span>` : ''}</td><td>${esc(x.name || '')}<br><small class="muted">${esc(x.email || '')}</small></td><td>${esc(x.plan)}</td><td>${x.period === 'year' ? '年繳' : '月繳'}</td><td>${esc(x.contact)}</td><td>${rqNote(x.note)}</td>
+          <td><span class="st ${x.status === 'new' && !x.test ? 'new' : ''}">${rqStN(x)}</span></td>
+          <td class="rqact">${sub ? '' : `${rqCanMail(r) ? `<button type="button" class="rqmail1" data-ids="${ids}" data-em="${esc(String(r.email || '').toLowerCase())}">寄開放通知</button>` : ''}<button type="button" data-kind="request" data-id="${esc(x.id)}" data-ids="${ids}" data-st="${x.status === 'new' ? rqDone(x)[2] : 'new'}">${x.status === 'new' ? rqDone(x)[1] + (n > 1 ? `（${n} 筆）` : '') : '改回待處理'}</button>${g.some((y) => y.testAuto) ? '' : `<button type="button" class="rqtestb" data-ids="${ids}" data-on="${tst ? '0' : '1'}">${tst ? '取消測試' : '標為測試'}</button>`}`}</td></tr>`;
           return row(r, false) + g.slice(1).map((x) => row(x, true)).join(''); }).join('')}</tbody></table>` : `<p class="muted" id="rqEmpty">${rq.length ? '沒有符合這個類型的申請。' : '還沒有人申請。'}</p>`}</div>`;
     const re = () => paintAdmin(el);
     /* 2026-12-01 新單通知（site/neworders.js）：訂閱申請列的「新」標記由它補上 */
@@ -770,7 +784,30 @@ html.fab-off .supfab{display:none!important}`);
       b.onclick = async () => {
         b.disabled = true;
         const ids = b.dataset.ids ? b.dataset.ids.split(',').filter(Boolean) : [b.dataset.id];
-        let r = null; for (const id of ids) { r = await call('/v1/admin/feedback/set', { kind: b.dataset.kind, id, status: b.dataset.st }); if (!r || r._s !== 200) break; }
+        let r = null; for (const id of ids) { r = await call('/v1/admin/feedback/set', { kind: b.dataset.kind, id, status: b.dataset.st }); if (r && r._s === 409 && ids.length > 1) { r._s = 200; continue; } if (!r || r._s !== 200) break; }
+        if (r && r._s === 200) renderFeedbackAdmin(el); else { b.disabled = false; toast('更新失敗'); }
+      };
+    });
+    /* 12-02 寄開放通知：只在管理者親手按、confirm 寫明寄給誰之後才呼叫；後端同一人只寄一次（重按不重寄），寄完自動標已通知 */
+    const mailSend = async (picks, btn) => {
+      const ems = [...new Set(picks.map((p) => p.dataset.em).filter(Boolean))], ids = picks.flatMap((p) => p.dataset.ids.split(',')).filter(Boolean);
+      if (!ems.length) return;
+      if (!window.confirm(`將寄「已開放訂閱」通知給 ${ems.length} 位：\n${ems.join('\n')}\n\n信內附訂閱頁網址；按過早鳥的人會寫「早鳥 8 折已自動套用」。寄出後自動標為已通知，同一人不會重複寄。確定寄出？`)) return;
+      if (btn) btn.disabled = true;
+      const r = await call('/v1/admin/reserve/notify', { ids });
+      if (r && r._s === 200) { toast(`已寄出 ${(r.sent || []).length} 位${(r.skipped || []).length ? `，${r.skipped.length} 位之前寄過（不重寄）` : ''}`); renderFeedbackAdmin(el); }
+      else { if (btn) btn.disabled = false; toast('寄送失敗（' + (r ? r._s : '連不到') + '）'); }
+    };
+    const pickAll = el.querySelector('#rqMailAll'), pickSend = el.querySelector('#rqMailSend');
+    const pickSync = () => { const n = new Set([...el.querySelectorAll('input.rqpick:checked')].map((c) => c.dataset.em)).size; if (pickSend) { pickSend.disabled = !n; pickSend.textContent = n ? `寄開放通知給已勾選（${n} 位）` : '寄開放通知給已勾選'; } };
+    el.querySelectorAll('input.rqpick').forEach((c) => { c.onchange = pickSync; });
+    if (pickAll) pickAll.onchange = () => { el.querySelectorAll('input.rqpick').forEach((c) => { c.checked = pickAll.checked; }); pickSync(); };
+    if (pickSend) pickSend.onclick = () => mailSend([...el.querySelectorAll('input.rqpick:checked')], pickSend);
+    el.querySelectorAll('button.rqmail1').forEach((b) => { b.onclick = () => mailSend([b], b); });
+    el.querySelectorAll('button.rqtestb').forEach((b) => {
+      b.onclick = async () => {
+        b.disabled = true;
+        const r = await call('/v1/admin/feedback/test', { ids: b.dataset.ids.split(',').filter(Boolean), test: b.dataset.on === '1' });
         if (r && r._s === 200) renderFeedbackAdmin(el); else { b.disabled = false; toast('更新失敗'); }
       };
     });

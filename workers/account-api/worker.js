@@ -904,7 +904,7 @@ Hub.prototype.subRoutes = {
     if (!(await this.admin(req, b))) return this.json(req, { error: 'forbidden' }, 403);
     const id = String(b.id || '');
     const isReq = b.kind === 'request';
-    const st = isReq ? (['new', 'done'].includes(b.status) ? b.status : null) : (['new', 'handled', 'eval', 'done', 'no'].includes(b.status) ? b.status : null);   // eval／done／no＝願望清單的評估中／已做／不做
+    const st = isReq ? (['new', 'done', 'notified'].includes(b.status) ? b.status : null) : (['new', 'handled', 'eval', 'done', 'no'].includes(b.status) ? b.status : null);   // eval／done／no＝願望清單的評估中／已做／不做
     if (!st) return this.json(req, { error: 'bad_status' }, 400);
     this.q(isReq ? 'UPDATE sub_requests SET status = ? WHERE id = ?' : 'UPDATE feedback SET status = ? WHERE id = ?', st, id);
     return this.json(req, { ok: true });

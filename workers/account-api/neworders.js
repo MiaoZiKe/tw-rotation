@@ -22,6 +22,19 @@ export function classifyRequest(r) {
 export function installNewOrders(Hub) {
   const eq = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
   const tpe = (ms) => new Date(ms + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
+  /* ============================================================ 12-02 訂閱申請處理（Andy 20:56「處理」）
+     · sub_requests 多兩欄：test（管理者按「標為測試」＝1）、notified_at（寄過「已開放訂閱」通知的時間）
+     · 測試申請＝test=1，或申請人 email 在 ADMIN_EMAILS（管理者自己按的一律當測試，不必在公開程式碼寫任何 email）
+       → 不算未處理、不進新單通知（ndUnread／ndCheck／送出當下的站主信都排除）
+     · 預約（classifyRequest==='reserve'）的處理狀態是 notified（已通知），不是 done（已開通） */
+  Hub.prototype.rqInit = function () {
+    this.billInit();
+    if (this._rqOk) return;
+    const cols = new Set(this.q('PRAGMA table_info(sub_requests)').map((c) => c.name));
+    for (const [c, t] of [['test', 'INTEGER'], ['notified_at', 'INTEGER'], ['close_reason', 'TEXT'], ['closed_at', 'INTEGER'], ['closed_by', 'TEXT']]) if (!cols.has(c)) this.q(`ALTER TABLE sub_requests ADD COLUMN ${c} ${t}`);
+    this._rqOk = true;
+  };
+  Hub.prototype.rqIsTest = function (r) { return !!(r && (Number(r.test) === 1 || this.admins().includes(String(r.email || '').toLowerCase()))); };
   Hub.prototype.ndCheck = function (now) {
     this.billInit();
     let wm = Number(this.kv(WM_KEY)) || 0;
@@ -35,7 +48,9 @@ export function installNewOrders(Hub) {
       this.payInit();
       this.payNotifyOwner(`每日新訂單檢查已 ${out.staleDays} 天沒有確認送達`, `每日新訂單檢查（daily-orders-check 工作流程）超過 7 天沒有回報確認，可能排程失敗或 issue 開不出來。\n這次照實補報 ${tpe(wm)} 起的全部新單，不會漏；請告知 Claude 檢查工作流程。`, 'ndstale-' + tpe(now).slice(0, 10), '異常：');
     }
-    for (const r of this.q('SELECT id, plan, period, note, created, status, type FROM sub_requests WHERE created > ? AND created <= ? ORDER BY created', wm, now)) {
+    this.rqInit();
+    for (const r of this.q('SELECT id, email, plan, period, note, created, status, type, test FROM sub_requests WHERE created > ? AND created <= ? ORDER BY created', wm, now)) {
+      if (this.rqIsTest(r)) continue;   // 12-02：測試申請不報
       const k = classifyRequest(r); out[k]++;
       out.items.push({ kind: k, plan: r.plan, period: r.period, at: tpe(r.created) });
     }
@@ -69,7 +84,9 @@ export function installNewOrders(Hub) {
     this.billInit();
     const seen = this.ndSeen(em, now);
     const out = { now, seen, subreq: 0, reserve: 0, ecpay: 0, bank: 0, creq: 0, cancel: 0, refund: 0, review: 0 };
-    for (const r of this.q("SELECT note, type FROM sub_requests WHERE created > ? AND COALESCE(type, 'subscribe') = 'subscribe'", seen.subreq)) {
+    this.rqInit();
+    for (const r of this.q("SELECT email, note, type, test FROM sub_requests WHERE created > ? AND COALESCE(type, 'subscribe') = 'subscribe'", seen.subreq)) {
+      if (this.rqIsTest(r)) continue;   // 12-02：測試申請不算未讀
       out.subreq++; if (classifyRequest(r) === 'reserve') out.reserve++;
     }
     try {
@@ -93,7 +110,7 @@ export function installNewOrders(Hub) {
       try {
         const id = (await res.clone().json()).id || '';
         const r = this.q('SELECT s.*, u.name FROM sub_requests s LEFT JOIN users u ON u.uid = s.uid WHERE s.id = ?', id)[0];
-        if (r) {
+        if (r && !this.rqIsTest(r)) {   // 12-02：管理者自己按的（測試）不寄新單通知
           const k = classifyRequest(r), nm = r.name || r.email, pl = (this.plan(r.plan) || {}).name || r.plan;
           const kind = k === 'reserve' ? (/早鳥/.test(r.note || '') ? '預約早鳥' : '預約開放通知') : '訂閱申請';
           this.payNotifyOwner(`${nm} ${kind} ${pl}（${perN(r.period)}） ${tpe(r.created).slice(0, 10)}`,
@@ -119,6 +136,69 @@ export function installNewOrders(Hub) {
       } catch (e) { /* 通知失敗不影響結帳 */ }
       return res;
     },
+    /* 12-02 標為測試／取消測試：{ ids:[...], test:true|false }（整組一起；寫 pay_events req_test 稽核） */
+    '/v1/admin/feedback/test': async function (req, b) {
+      const v = await this.admin(req, b); if (!v) return this.json(req, { error: 'forbidden' }, 403);
+      this.rqInit(); this.payInit();
+      const ids = (Array.isArray(b.ids) ? b.ids : [b.id]).map(String).filter(Boolean).slice(0, 200);
+      if (!ids.length) return this.json(req, { error: 'bad_ids' }, 400);
+      const on = b.test ? 1 : 0, by = String(v.user.email || '').toLowerCase();
+      let n = 0;
+      for (const id of ids) {
+        const r = this.q('SELECT id, email, type, test FROM sub_requests WHERE id = ?', id)[0]; if (!r) continue;
+        if ((Number(r.test) || 0) === on) continue;
+        this.q('UPDATE sub_requests SET test = ? WHERE id = ?', on, id); n++;
+        this.payAudit('', 'req_test', by, on ? '' : 'test', on ? 'test' : '', { req: id, type: r.type || 'subscribe', email: r.email });
+      }
+      return this.json(req, { ok: true, changed: n });
+    },
+    /* 12-02 一鍵寄「已開放訂閱」給預約者：{ ids:[...] }（只能管理者在頁面上親手按；沒有任何排程或自動呼叫）
+       · 只收預約（reserve）；同一位 email 只寄一次（user_notices ref 'rsvopen|<req id>' 冪等：重按不重寄）
+       · 早鳥 8 折只有真的按過 [預約早鳥] 的人才寫（payPromo 判定），只按「預約開放通知」的人信裡不寫折扣，避免寫錯
+       · 寄出（進 mail_out 佇列，有 Resend 就立刻送）後自動把該人的預約標成 notified，寫 pay_events req_notify 稽核 */
+    '/v1/admin/reserve/notify': async function (req, b) {
+      const v = await this.admin(req, b); if (!v) return this.json(req, { error: 'forbidden' }, 403);
+      this.rqInit(); this.payInit();
+      const ids = (Array.isArray(b.ids) ? b.ids : []).map(String).filter(Boolean).slice(0, 500);
+      if (!ids.length) return this.json(req, { error: 'bad_ids' }, 400);
+      const by = String(v.user.email || '').toLowerCase(), now = this.now();
+      const byEm = new Map(), bad = [];
+      for (const id of ids) {
+        const r = this.q('SELECT * FROM sub_requests WHERE id = ?', id)[0];
+        if (!r || classifyRequest(r) !== 'reserve' || !r.email) { bad.push(id); continue; }
+        const em = String(r.email).toLowerCase();
+        if (!byEm.has(em)) byEm.set(em, []);
+        byEm.get(em).push(r);
+      }
+      const sent = [], skipped = [];
+      const P = this.payPromoCfg(), zhe = (pct) => { const z = (100 - pct) / 10; return (Number.isInteger(z) ? String(z) : z.toFixed(1)) + ' 折'; };
+      for (const [em, rows] of byEm) {
+        rows.sort((x, y) => (x.created || 0) - (y.created || 0) || String(x.id).localeCompare(String(y.id)));
+        const refs = rows.map((r) => 'rsvopen|' + r.id);
+        const done = this.q(`SELECT 1 FROM user_notices WHERE email = ? AND ref LIKE 'rsvopen|%' LIMIT 1`, em).length
+          || this.q(`SELECT 1 FROM user_notices WHERE ref IN (${refs.map(() => '?').join(',')}) LIMIT 1`, ...refs).length;
+        if (done) skipped.push(em);
+        else {
+          const early = rows.some((r) => /早鳥/.test(String(r.note || '').slice(0, 12))), uid = (rows.find((r) => r.uid) || {}).uid;
+          let pr = null; try { pr = this.payPromo({ uid }); } catch (e) { pr = null; }
+          const hasEarly = early && pr && pr.kind === 'early';
+          const pl = [...new Set(rows.map((r) => (this.plan(r.plan) || {}).name || r.plan).filter(Boolean))].join('、');
+          const title = hasEarly ? `已開放訂閱：早鳥 ${zhe(pr.pct)}已自動套用` : '已開放訂閱';
+          const body = `你先前在哩股哩股預約了${early ? '早鳥優惠' : '開放通知'}${pl ? `（方案：${pl}）` : ''}，現在已經正式開放訂閱。\n`
+            + (hasEarly ? `你的早鳥 ${zhe(pr.pct)}已自動套用在這個帳號，用預約時的同一個帳號登入、到訂閱頁結帳時會直接顯示折扣後價格（不必輸入任何代碼）。\n` : '用預約時的同一個帳號登入，就能到訂閱頁選方案結帳。\n')
+            + '\n訂閱頁：https://liguligu-puipui.com/#pricing\n\n付款成功會自動開通，不需要另外等候人工處理。';
+          this.payTell(em, title, body, refs[0]);
+          sent.push(em);
+        }
+        for (const r of rows) {
+          if (r.status === 'new') this.q("UPDATE sub_requests SET status = 'notified', notified_at = ?, close_reason = ?, closed_at = ?, closed_by = ? WHERE id = ?", now, '已寄開放訂閱通知', now, by, r.id);
+          else if (!r.notified_at) this.q('UPDATE sub_requests SET notified_at = ? WHERE id = ?', now, r.id);
+        }
+        this.payAudit('', 'req_notify', by, '', done ? 'skip_already_sent' : 'sent', { email: em, reqs: rows.map((r) => r.id).join(',') });
+      }
+      if (sent.length) { try { await this.payMailFlush(); } catch (e) { /* 佇列排程會補送 */ } }
+      return this.json(req, { ok: true, sent, skipped, bad });
+    },
     '/v1/admin/neworders/unread': async function (req, b) {
       const v = await this.admin(req, b); if (!v) return this.json(req, { error: 'forbidden' }, 403);
       return this.json(req, this.ndUnread(v.user.email, this.now()));
@@ -132,6 +212,21 @@ export function installNewOrders(Hub) {
       return this.json(req, this.ndUnread(v.user.email, now));
     },
   });
+  /* 12-02：管理區申請列表帶上 test（含管理者自動判定 testAuto）、notified_at、處理人與時間、kind（reserve／subscribe／cancel／refund） */
+  const origFbList = Hub.prototype.subRoutes['/v1/admin/feedback/list'];
+  Hub.prototype.subRoutes['/v1/admin/feedback/list'] = async function (req, b) {
+    const res = await origFbList.call(this, req, b);
+    if (res.status !== 200) return res;
+    const j = await res.json();
+    try {
+      this.rqInit();
+      const m = {}; this.q('SELECT id, email, note, type, test, notified_at, closed_at, closed_by FROM sub_requests').forEach((r) => { m[r.id] = r; });
+      const adm = new Set(this.admins());
+      j.requests = (j.requests || []).map((r) => { const x = m[r.id] || {}; const auto = adm.has(String(x.email || r.email || '').toLowerCase());
+        return { ...r, kind: classifyRequest({ ...r, ...x }), test: Number(x.test) === 1 || auto, testAuto: auto && Number(x.test) !== 1, notifiedAt: x.notified_at || 0, closedAt: x.closed_at || 0, closedBy: x.closed_by || '' }; });
+    } catch (e) { /* 欄位補不上就照舊回 */ }
+    return this.json(req, j);
+  };
   const origFetch = Hub.prototype.fetch;
   Hub.prototype.fetch = async function (req) {
     if (req.method !== 'POST' || new URL(req.url).pathname !== '/v1/orders/daily/bot') return origFetch.call(this, req);

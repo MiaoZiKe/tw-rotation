@@ -24,6 +24,7 @@
 
 /* 綠界官方公開的測試資料（不是金鑰）：developers.ecpay.com.tw「測試環境／Test Information」頁（?p=2856、/49114/、/22867/）列的
    「模擬銀行 3D 驗證」特店 3002607；同一組也是官方「檢查碼機制」附錄範例用的 HashKey／HashIV。官方註明不可用在正式環境。 */
+import { classifyRequest } from './neworders.js';   // 12-02 訂閱申請處理：預約才可標「已通知」
 export const ECPAY_STAGE = { id: '3002607', key: 'pwFHCqoQZGmho4w6', iv: 'EkRm7iFT261dpevs' };
 const ECPAY_STAGE_HOST = 'https://payment-stage.ecpay.com.tw';
 const ECPAY_PROD_HOST = 'https://payment.ecpay.com.tw';
@@ -933,7 +934,7 @@ export function installPay(Hub, H) {
       const reqs = this.q("SELECT s.id, s.type, s.email, s.plan, s.note, s.created, s.status, s.close_reason AS closeReason, s.closed_at AS closedAt, s.closed_by AS closedBy, s.pinned, u.name FROM sub_requests s LEFT JOIN users u ON u.uid = s.uid WHERE s.type IN ('cancel', 'refund') ORDER BY s.created DESC LIMIT 500")
         .map((r) => ({ ...r, oid: r.type === 'refund' ? this.payRefundTarget(r.email) : '' }));
       /* 稽核（第 4 條）：管理者與規則自動做的每個動作（誰、何時、做了什麼、前後狀態）*/
-      const AUD = ['confirm', 'reject', 'ack', 'amount', 'note', 'reactivate', 'refund', 'purge', 'req_set', 'req_close', 'req_refunded', 'superseded', 'period_cancel_admin', 'bank_put', 'promo_put', 'promo_migrate', 'perm_put', 'perm_reset', 'plan_del_downgrade'];   // 12-02 P0⑥：手動改方案／重設／刪範本降級也列
+      const AUD = ['confirm', 'reject', 'ack', 'amount', 'note', 'reactivate', 'refund', 'purge', 'req_set', 'req_close', 'req_refunded', 'superseded', 'period_cancel_admin', 'bank_put', 'promo_put', 'promo_migrate', 'perm_put', 'perm_reset', 'plan_del_downgrade', 'req_notify', 'req_test'];   // 12-02 P0⑥：手動改方案／重設／刪範本降級也列
       const audit = this.q(`SELECT id, at, oid, kind, detail FROM pay_events WHERE kind IN (${AUD.map(() => '?').join(',')}) ORDER BY id DESC LIMIT 2000`, ...AUD)
         .map((e) => { let d = {}; try { d = JSON.parse(e.detail); } catch (x) { d = {}; } return { id: e.id, at: e.at, oid: e.oid, kind: e.kind, by: d.by || '', from: d.from || '', to: d.to || '', email: d.email || '', detail: d }; });
       /* 12-02 付費統整 B：站主通知信收件人來源（env＝Worker 另設了 NOTIFY_EMAIL；default＝用 payNotifyOwner 的程式預設）。只回來源不回信箱 */
@@ -1332,15 +1333,18 @@ export function installPay(Hub, H) {
       this.payInit();
       const id = String(b.id || ''), row = this.q('SELECT * FROM sub_requests WHERE id = ?', id)[0];
       if (!row) return this.json(req, { error: 'not_found' }, 404);
+      /* 12-02 訂閱申請處理：「已通知」只給預約（[預約開放通知]／[預約早鳥]），真訂閱、取消、退款不能標 */
+      if (b.status === 'notified' && classifyRequest(row) !== 'reserve') return this.json(req, { error: 'not_reserve', msg: '只有預約（開放通知／早鳥）才能標「已通知」' }, 400);
       if (row.status === b.status) return this.json(req, { error: 'same_status', status: row.status, closedBy: row.closed_by || '', closedAt: row.closed_at || 0, closeReason: row.close_reason || '',
-        msg: b.status === 'done' ? `這筆已經處理過了（${row.close_reason || '已處理'}${row.closed_by ? '・' + row.closed_by : ''}${row.closed_at ? '・' + tpeStr(row.closed_at) : ''}）` : '這筆本來就是待處理' }, 409);
+        msg: b.status !== 'new' ? `這筆已經${b.status === 'notified' ? '通知' : '處理'}過了（${row.close_reason || '已處理'}${row.closed_by ? '・' + row.closed_by : ''}${row.closed_at ? '・' + tpeStr(row.closed_at) : ''}）` : '這筆本來就是待處理' }, 409);
       const res = await payOrigFbSet.call(this, req, b);
       if (res.status !== 200) return res;
       const by = norm(v.user.email), now = this.now();
       if (b.status === 'done') {
         this.q('UPDATE sub_requests SET close_reason = ?, closed_at = ?, closed_by = ? WHERE id = ?', '管理者標記已處理', now, by, id);
         if (['cancel', 'refund'].includes(row.type)) this.payTell(row.email, `你的${RQN[row.type]}申請已處理`, `你在 ${tpeStr(row.created || now)} 送出的${RQN[row.type]}申請，管理者已經處理完成。有任何問題請從右下角「客服」聯絡我們。`, 'rqd-' + id + '-' + now);
-      } else this.q('UPDATE sub_requests SET close_reason = NULL, closed_at = NULL, closed_by = NULL, pinned = ? WHERE id = ?', now, id);
+      } else if (b.status === 'notified') this.q('UPDATE sub_requests SET close_reason = ?, closed_at = ?, closed_by = ? WHERE id = ?', '管理者標記已通知', now, by, id);
+      else this.q('UPDATE sub_requests SET close_reason = NULL, closed_at = NULL, closed_by = NULL, pinned = ? WHERE id = ?', now, id);
       this.payAudit('', 'req_set', by, row.status, b.status, { req: id, type: row.type, email: row.email });
       return res;
     },

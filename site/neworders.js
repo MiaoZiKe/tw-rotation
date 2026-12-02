@@ -150,7 +150,7 @@ tr.nwrow td:first-child{box-shadow:inset 3px 0 0 #e5484d}
   }
   function decoSub() {
     const tb = document.getElementById('rqTable'); if (!tb || !S.u) return;
-    markRows(tb, 'tr[data-type="subscribe"][data-created]', 'subreq');
+    markRows(tb, 'tr[data-type="subscribe"][data-created]:not([data-test])', 'subreq');   // 12-02：測試申請不標「新」
     seen('subreq');
   }
   window.addEventListener('tw:adminpay-paint', decoPay);
