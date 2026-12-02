@@ -566,7 +566,7 @@
 
   /* ---------------------------------------------------------------- ⑤ 操作紀錄（處理措施第 4 條：誰、何時、做了什麼、前後狀態）*/
   const AK = { confirm: '確認入帳', reject: '退回', ack: '異常標記已處理', amount: '改金額', note: '備註', reactivate: '補開通', refund: '退款', purge: '清除測試資料', req_set: '申請改狀態',
-    req_close: '申請結案', req_refunded: '申請已退款', superseded: '訂單被取代', period_cancel_admin: '終止自動扣款', bank_put: '收款帳號設定', promo_put: '優惠設定' };
+    req_close: '申請結案', req_refunded: '申請已退款', superseded: '訂單被取代', period_cancel_admin: '終止自動扣款', bank_put: '收款帳號設定', promo_put: '優惠設定', promo_migrate: '優惠改版（系統）', perm_put: '手動改方案／到期日', perm_reset: '手動重設方案', plan_del_downgrade: '刪範本降級' };
   const stw = (x) => ST[x] || ({ new: '待處理', done: '已處理' })[x] || x || '';
   function auditView(v, box) {
     const d = S.d, em = {}; d.orders.forEach((o) => { em[o.id] = o.email; });

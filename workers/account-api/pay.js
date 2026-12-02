@@ -933,7 +933,7 @@ export function installPay(Hub, H) {
       const reqs = this.q("SELECT s.id, s.type, s.email, s.plan, s.note, s.created, s.status, s.close_reason AS closeReason, s.closed_at AS closedAt, s.closed_by AS closedBy, s.pinned, u.name FROM sub_requests s LEFT JOIN users u ON u.uid = s.uid WHERE s.type IN ('cancel', 'refund') ORDER BY s.created DESC LIMIT 500")
         .map((r) => ({ ...r, oid: r.type === 'refund' ? this.payRefundTarget(r.email) : '' }));
       /* 稽核（第 4 條）：管理者與規則自動做的每個動作（誰、何時、做了什麼、前後狀態）*/
-      const AUD = ['confirm', 'reject', 'ack', 'amount', 'note', 'reactivate', 'refund', 'purge', 'req_set', 'req_close', 'req_refunded', 'superseded', 'period_cancel_admin', 'bank_put'];
+      const AUD = ['confirm', 'reject', 'ack', 'amount', 'note', 'reactivate', 'refund', 'purge', 'req_set', 'req_close', 'req_refunded', 'superseded', 'period_cancel_admin', 'bank_put', 'promo_put', 'promo_migrate', 'perm_put', 'perm_reset', 'plan_del_downgrade'];   // 12-02 P0⑥：手動改方案／重設／刪範本降級也列
       const audit = this.q(`SELECT id, at, oid, kind, detail FROM pay_events WHERE kind IN (${AUD.map(() => '?').join(',')}) ORDER BY id DESC LIMIT 2000`, ...AUD)
         .map((e) => { let d = {}; try { d = JSON.parse(e.detail); } catch (x) { d = {}; } return { id: e.id, at: e.at, oid: e.oid, kind: e.kind, by: d.by || '', from: d.from || '', to: d.to || '', email: d.email || '', detail: d }; });
       /* 12-02 付費統整 B：站主通知信收件人來源（env＝Worker 另設了 NOTIFY_EMAIL；default＝用 payNotifyOwner 的程式預設）。只回來源不回信箱 */

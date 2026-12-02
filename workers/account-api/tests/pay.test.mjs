@@ -1044,3 +1044,19 @@ test('P0④：寄信失敗累積到門檻 → 管理頁 mail.warn ＋站主鈴�
   await hub.paySweep(); await hub.paySweep();
   assert.equal(ownerN(db, '異常：寄信異常%'), 1);
 });
+test('P0⑥：管理者改方案／到期日、重設、刪範本降級 → pay_events 稽核（by、前值、後值），管理區操作紀錄看得到', async () => {
+  const { hub, db, andy } = await setup();
+  const exp = Date.parse('2027-01-01T00:00:00Z');
+  assert.equal((await pj(hub, '/v1/admin/perm/put', { t: andy, email: 'carol@example.com', plan: 'plus', over: {}, expires: exp })).s, 200);
+  await pj(hub, '/v1/admin/perm/put', { t: andy, email: 'carol@example.com', reset: true });
+  await pj(hub, '/v1/admin/perm/put', { t: andy, email: 'dan@example.com', plan: 'pro', over: {}, expires: clock - DAY });
+  db.prepare("INSERT INTO plans (id, name, feats, builtin, updated, price, period) VALUES ('tmp', 'Tmp', '{}', 0, 0, 0, 'month')").run();
+  db.prepare("INSERT INTO perm (email, plan, over, updated, expires) VALUES ('eve@example.com', 'tmp', '{}', 0, ?)").run(clock - DAY);
+  assert.equal((await pj(hub, '/v1/admin/plans/put', { t: andy, id: 'tmp', del: true })).s, 200);
+  const ev = db.prepare("SELECT kind, detail FROM pay_events WHERE kind IN ('perm_put', 'perm_reset', 'plan_del_downgrade') ORDER BY id").all().map((e) => ({ kind: e.kind, ...JSON.parse(e.detail) }));
+  assert.deepEqual(ev.map((e) => [e.kind, e.email, e.by]), [['perm_put', 'carol@example.com', 'andy@example.com'], ['perm_reset', 'carol@example.com', 'andy@example.com'], ['perm_put', 'dan@example.com', 'andy@example.com'], ['plan_del_downgrade', 'eve@example.com', 'andy@example.com']]);
+  assert.equal(ev[0].from, '（沒有設定）'); assert.match(ev[0].to, /^plus｜到期 2027-01-01/);
+  assert.match(ev[1].from, /^plus/); assert.match(ev[3].to, /^free（刪除方案範本 tmp）/);
+  const l = (await pj(hub, '/v1/admin/pay/list', { t: andy })).j;
+  assert.ok(l.audit.some((a) => a.kind === 'perm_put' && a.email === 'carol@example.com'), '操作紀錄分頁列出');
+});

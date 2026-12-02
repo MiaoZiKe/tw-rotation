@@ -596,11 +596,21 @@ export class Hub {
     const known = this.q('SELECT name, seen FROM users WHERE lower(email) = ?', email)[0] || null;
     return this.json(req, { email, ...this.effective(email), known: known ? { name: known.name, seen: known.seen } : null });
   }
+  /* 12-02 付費統整 P0⑥：管理者改方案／到期日／重設、刪範本批次降級 → 一律寫 pay_events（by、前值、後值），只增不刪 */
+  permAudit(kind, by, email, row, after) {
+    try {
+      this.payInit();
+      const fmt = (r) => (r ? `${r.plan}｜${r.expires ? '到期 ' + tpeDay(r.expires) : '不到期'}｜微調 ${Object.keys(JSON.parse(r.over || '{}')).length} 項` : '（沒有設定）');
+      this.payAudit('', kind, by, fmt(row), typeof after === 'string' ? after : fmt(after), { email });
+    } catch (e) { /* 稽核失敗不擋管理動作 */ }
+  }
   async adminPermPut(req, b) {
-    if (!(await this.admin(req, b))) return this.json(req, { error: 'forbidden' }, 403);
+    const adm = await this.admin(req, b);
+    if (!adm) return this.json(req, { error: 'forbidden' }, 403);
     const email = this.cleanEmail(b.email);
     if (!email) return this.json(req, { error: 'bad_email' }, 400);
-    if (b.reset === true) { this.q('DELETE FROM perm WHERE email = ?', email); return this.json(req, { email, ...this.effective(email) }); }
+    const before = this.q('SELECT plan, over, expires FROM perm WHERE email = ?', email)[0] || null;
+    if (b.reset === true) { this.q('DELETE FROM perm WHERE email = ?', email); this.permAudit('perm_reset', adm.user.email, email, before, '重設（回到預設方案）'); return this.json(req, { email, ...this.effective(email) }); }
     const plan = String(b.plan || 'free');
     /* 「訪客」方案只給沒登入的人；會員不能被指定成訪客（那是另一個語意，混用會讓「訪客預設」改一下就波及會員）*/
     if (!PLAN_RE.test(plan) || plan === 'guest' || !this.plan(plan)) return this.json(req, { error: 'bad_plan' }, 400);
@@ -618,6 +628,7 @@ export class Hub {
     if (!cur && this.q('SELECT COUNT(*) AS c FROM perm')[0].c >= MAX_PERM_ROWS) return this.json(req, { error: 'too_many' }, 400);
     this.q('INSERT INTO perm (email, plan, over, updated, expires) VALUES (?, ?, ?, ?, ?) ON CONFLICT(email) DO UPDATE SET plan = excluded.plan, over = excluded.over, updated = excluded.updated, expires = excluded.expires',
       email, plan, JSON.stringify(over), this.now(), expires || null);
+    this.permAudit('perm_put', adm.user.email, email, before, this.q('SELECT plan, over, expires FROM perm WHERE email = ?', email)[0]);
     return this.json(req, { email, ...this.effective(email) });
   }
   async adminPermList(req, b) {
@@ -650,7 +661,8 @@ export class Hub {
     return this.json(req, { plans });
   }
   async adminPlansPut(req, b) {
-    if (!(await this.admin(req, b))) return this.json(req, { error: 'forbidden' }, 403);
+    const adm = await this.admin(req, b);
+    if (!adm) return this.json(req, { error: 'forbidden' }, 403);
     const id = String(b.id || '');
     if (!PLAN_RE.test(id)) return this.json(req, { error: 'bad_plan' }, 400);
     const cur = this.plan(id);
@@ -658,6 +670,7 @@ export class Hub {
       if (!cur) return this.json(req, { error: 'not_found' }, 404);
       if (cur.builtin) return this.json(req, { error: 'builtin' }, 400);
       /* 用這個方案的人退回「免費會員」（保留各自的個別微調），不是連人一起刪 */
+      for (const r of this.q('SELECT email, plan, over, expires FROM perm WHERE plan = ?', id)) this.permAudit('plan_del_downgrade', adm.user.email, r.email, r, `free（刪除方案範本 ${id}）`);
       this.q('UPDATE perm SET plan = ?, updated = ? WHERE plan = ?', 'free', this.now(), id);
       this.q('DELETE FROM plans WHERE id = ?', id);
       return await this.adminPlansGet(req, b);
