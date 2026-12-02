@@ -157,7 +157,7 @@
   /* 沒帶來源的首次進站也算（來源 direct）：否則直接進站的人註冊時有「註冊」卻沒有「進站」，註冊率會超過 100%。
      這台已有第一次來源的老訪客直接回來，不再算 direct（他的進站已記在原來源）；DNT／GPC 由 funnel() 擋掉。 */
   function landTrack(cur) {
-    if (!cur) { if (srcGet()) return; cur = { s: 'direct' }; }
+    if (!cur) { if (srcGet()) return; const ia = inAppSrc(); cur = { s: ia || 'direct' }; if (ia && !noTrack()) ls.set(K_SRC, JSON.stringify({ s: ia, m: 'inapp' })); }   // 12-02：IG／Threads 內建瀏覽器沒帶參數也算 IG（並記成第一次來源）
     const last = +ls.get(K_LAND) || 0;
     if (Date.now() - last < 30 * 60 * 1000) return;
     ls.set(K_LAND, String(Date.now()));
@@ -215,6 +215,14 @@
     if (/(^|\.)(bing\.com|yahoo\.com|duckduckgo\.com|search\.yahoo\.com\.tw|tw\.search\.yahoo\.com)$/.test(h)) return 'search';
     return 'other';
   }
+  /* 12-02 Andy：IG 私訊連結點進來落在「直接進站」—— IG／Threads App 內建瀏覽器多半不帶 referrer，改看使用者代理：
+     Threads 內建瀏覽器的 UA 帶 Barcelona（Threads 的內部代號）、IG 帶 Instagram；兩者都歸「instagram」（Andy 指定：IG／Threads 內建瀏覽器一律算 IG）。
+     只在網址沒帶來源、referrer 也是空的（direct）時才用；測試可用 window.__twUA 覆寫 UA。 */
+  function inAppSrc() {
+    const ua = String(window.__twUA || navigator.userAgent || '');
+    return /Instagram|Barcelona/i.test(ua) ? 'instagram' : '';
+  }
+  const refSrc = () => { const r = refCat(); return r === 'direct' ? (inAppSrc() || r) : r; };
   /* 網址帶來源（utm_source、?u=、?src=card）時，用它當來源（貼文連結比 referrer 準；IG 等 App 內開啟常沒有 referrer）；統一成 threads／instagram… */
   function usSrcName(cur) {
     if (!cur || !cur.s) return '';
@@ -235,14 +243,14 @@
   function usageSession(cur) {
     if (!S.on || noTrack() || ss.get('tw.us.s')) return;
     ss.set('tw.us.s', '1');
-    const dv = devOf(), src = usSrcName(cur) || refCat();
+    const dv = devOf(), src = usSrcName(cur) || refSrc();
     t2('us.ses.' + dv, '', 'other');
     if (usFirst('site.' + dv)) t2('us.uvs.' + dv, '', 'other');
     t2('us.ref.' + dv, src, 'other');
     /* 細項只有 24 字：活動名去掉結尾日期（_yyyymmdd），同一個時段的貼文才合得起來（threads/intraday），不用管哪一天發的 */
     if (cur && cur.s) t2('us.utm.' + dv, usSrcName(cur) + '/' + String(cur.c || cur.m || '').replace(/_\d{8}$/, ''), 'other');
   }
-  window.TwUsage = { dev: devOf, refCat, srcName: usSrcName };
+  window.TwUsage = { dev: devOf, refCat, refSrc, inApp: inAppSrc, srcName: usSrcName };
   function pv() {
     const v = viewOf(location.hash); if (!v) return;
     const key = v === 'stock' ? location.hash.split('/').slice(0, 2).join('/') : v;   // 換一檔股票算一次、同一頁內部切換不重算
@@ -336,7 +344,8 @@
     if (head === 'industry') return ['industry', !rest ? 'chains' : rest === 'group' ? 'group' : 'chain'];
     if (head === 'market') return ['market', /^[a-z0-9]{1,16}$/.test(rest) ? rest : 'updown'];
     /* 2026-10-16 精選文章：列表的類別（all／news／intro／know）與「單篇」（post）—— 每一篇各自被讀幾次另外記細項 read（articles.js recordOpen） */
-    if (head === 'articles') return ['articles', ['news', 'intro', 'know'].includes(rest) ? rest : 'all'];
+    /* 12-02：子分頁鍵跟精選文章頁的分頁清單同一來源（TwArticles.tabs：盤前、盤後、各頻道…），新增分頁不必再改這裡 */
+    if (head === 'articles') { const ks = (window.TwArticles && window.TwArticles.tabs ? window.TwArticles.tabs().map((x) => x[0]) : ['all', 'news', 'intro', 'know']); return ['articles', ks.includes(rest) ? rest : 'all']; }
     if (head === 'article') return ['articles', 'post'];
     return null;
   }

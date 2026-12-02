@@ -96,7 +96,7 @@ def ts(s) -> datetime | None:
 
 def content_of(d: dict, post: str, pending=None, key: str = "") -> str:
     c = d.get("contents") or {}
-    return K.with_unlock(K.text_for(c, post, c.get("default", ""), pending, key), os.environ.get("TC_UNLOCK_CODE", ""))
+    return K.with_utm(K.with_unlock(K.text_for(c, post, c.get("default", ""), pending, key), os.environ.get("TC_UNLOCK_CODE", "")))   # 12-02 連結帶 utm_source=ig&utm_medium=dm
 
 
 def public_text(cfg: dict, post: str, cid: str = "") -> str:

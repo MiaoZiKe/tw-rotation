@@ -6180,3 +6180,9 @@ agent 改了 13 處，我合併後又補上漏掉的 2 處（`t_mlcc` 的回歸�
 - 新驗收段 `scripts/uitest_sections/20261202_漲跌家數左右連動.py`（站主／Plus／註冊／訪客 × 1440、1280）。這批只驗了：總覽、總覽摘要卡列、桌機守門1008、漲跌家數字卡1106、漲跌家數左右連動1202。
 - pytest 既有失敗（main 上本來就紅，與本批無關）：test_ligu_comments 2 條、test_ligu_video_queue 1 條、test_sources_v3 缺套件 5 個 error。
 - 同日追加（Andy）：①長條圖點空白背景＝清除篩選＋關清單（「清除篩選」鈕保留；app.js zr 點擊，不可 zr.off('click') 全拿，會連 ECharts 長條點擊一起拿掉）②桌機並排點長條不再開下方 #udPanel（窄螢幕、摘要卡 UDJ.want 照舊）③ov.advdec.tiles 的 desc（權限管理頁、方案比較共用）與 plan_presets.js 註解改並排後計次口徑，次數沒動；公告 f-20261202-advdec-link。舊「總覽」段點直條斷言改成桌機驗不開清單、窄寬照舊。這批再驗：總覽、總覽摘要卡列、新-大盤三張圖、漲跌家數字卡1106、桌機守門1008、漲跌家數左右連動1202。
+
+## 12-02 管理區流量觀測修繕（⑤子聊天室）
+- ① IG 來源：`site/account.js` IG／Threads 內建瀏覽器（UA 帶 Instagram／Barcelona）沒 referrer 也歸 instagram；私訊連結送出端一律補 `utm_source=ig&utm_medium=dm`（`scripts/tc_dm_keys.with_utm`，tc_ig_dm／ligu_comments 用；Worker tc-dm 同規則）。Meta Business Suite 後台的「自動私訊規則」文字不在 repo，裡面的網址要 Andy 手動加參數。舊「直接進站」紀錄沒有 UA，無法回補，Instagram 從 12-02 起才準（漏斗「?」已註明）。漏斗依平台把 instagram／ig／igs／ig_text_post_permalink 合併成一列，點列名展開。
+- ② 精選文章子分頁＝`TwArticles.tabs()`（跟精選文章頁同一份 TAB_KEYS），account.js subOf 也改讀它。
+- ③「其他」根因：us.pv／us.uv（開頁次數）與 us.fe（功能點擊）記在各頁頁面鍵底下，對不到名稱。改成開頁次數不算功能、us.fe 用事件名；仍對不到就顯示原始代號。
+- 驗收：`流量觀測修繕1202` 0 問題。容器缺 pyarrow，pytest 117 個讀 Parquet 測項失敗（環境，非本批）、`_preview.py` 與 `桌機守門1008` 本機無資料跑不了，待有資料的 session 補跑。

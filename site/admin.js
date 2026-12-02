@@ -35,7 +35,7 @@
     holders: '大戶／散戶', news: '公告／新聞', rev: '營收', fin: '財務', div: '除權息', big: '大戶', basic: '基本資料', tag: '指標', ai: 'AI' };
   /* 2026-11-07 Andy：會員名單「最常用的功能 Top3」與「功能使用排行」不准出現內部代號（fn.land、sub.sankey…）。
      伺服器記的元件碼有四種前綴：fn./fx.（行銷漏斗，名稱取自 EV_NAME）、sub.（各頁子頁，account.js subOf 產生）、tab./kp.（個股分頁／K 線週期），
-     其餘走 COMP_NAME。全部對不到才顯示「其他」，原代碼只放在滑過提示（compCode）。 */
+     其餘走 COMP_NAME。全部對不到才顯示「其他」，原代碼只放在滑過提示（compCode）。12-02 起改成：對不到就直接顯示原始代號。 */
   const SUB_NAME = { rotation: '輪動時鐘', sankey: '資金分流樹', inst: '三大法人／族群×法人', industry: '產業熱力圖', theme: '題材熱力圖', chains: '產業鏈總覽', chain: '單一產業鏈', group: '族群頁',
     updown: '漲跌家數', ma: '站上均線', cand: '今日關注', credit: '信用交易', fut: '期貨籌碼', pick: '選股', margin: '資券', streak: '連續買賣超', top5: '前五大', retail: '散戶多空比', futoi: '期貨未平倉',
     all: '全部文章', news: '新聞文章', intro: '入門文章', know: '知識文章', post: '單篇文章' };
@@ -47,9 +47,14 @@
     if (c.startsWith('sub.') && SUB_NAME[c.slice(4)]) return '子頁：' + SUB_NAME[c.slice(4)];
     if ((c.startsWith('fn.') || c.startsWith('fx.')) && EV_NAME[c.slice(3)]) return EV_NAME[c.slice(3)] + (c[1] === 'n' ? '（來源）' : '（功能）');
     if (EV_NAME[c]) return EV_NAME[c];
-    return /^[a-z][a-z0-9_.]*$/i.test(c) ? '其他' : c;   // 真的對不到的代號：不顯示英文，滑過看原碼
+    if (US_FE_NM[c]) return US_FE_NM[c];
+    if (c.startsWith('sub.')) { const t = artTabNm(c.slice(4)); if (t) return '子頁：' + t; }
+    if (c.startsWith('share.')) return '分享圖卡';
+    return c;   // 12-02 Andy：真的對不到的代號直接顯示原始代號（不再一律「其他」，才知道要補哪個名稱）
   };
-  const compCode = (c) => (compName(c) === '其他' ? `（代號 ${c}）` : '');
+  const US_FE_NM = { 'share.card': '分享圖卡', 'theme.pick': '選題材', 'events.total': '今日事件總數', 'flow.chain': '資金流向：切產業鏈', 'flow.period': '資金流向：切期間', 'mkt.seg': '市場明細：切分段', 'sk.tab': '個股分頁', 'art.live': '文章即時', stock_tab: '切個股分頁', k_period: '切 K 線週期' };
+  const artTabNm = (k) => { try { const t = window.TwArticles && window.TwArticles.tabs ? window.TwArticles.tabs().find((x) => x[0] === k) : null; return t ? t[1] : ''; } catch (e) { return ''; } };
+  const compCode = (c) => (compName(c) === c && /^[a-z][a-z0-9_.]*$/i.test(c) ? '（尚未對照名稱的原始代號）' : '');
   const S = { days: 30, period: '30', since: '', until: '', tab: 'all', sub: 'all', timer: 0, v: null, A: null, page: 'flow', st: null, on: null };
   const TABS = [['admins', '管理權限', 'admTabAdmins'], ['perm', '會員權限', 'admTabPerm'], ['traffic', '流量觀測', 'admTabTraffic']];   // 10-07 15:45：管理權限在會員權限上方   // 2026-10-05：會員管理拿掉（新增會員、逐人微調併進會員權限的會員名單）
   const tabOf = () => { const m = /^#admin\/(perm|members|traffic|admins)\b/.exec(location.hash || ''); return m ? (m[1] === 'members' ? 'perm' : m[1]) : 'traffic'; };
@@ -288,6 +293,7 @@ html[data-theme="light"] #v-admin{--pgL:40%}
 #v-admin .funt thead th{position:sticky;top:0;background:var(--card);color:var(--muted);font-weight:600;z-index:1}
 #v-admin .funt th:first-child,#v-admin .funt tbody th{text-align:left;font-weight:600}
 #v-admin .funt tr.funtot td,#v-admin .funt tr.funtot th{background:var(--panel2,rgba(127,127,127,.08))}
+#v-admin .funt tr.funsub.hid{display:none!important}#v-admin .funt tr.funsub th{font-weight:400;color:var(--muted)}#v-admin .funt .funx{all:unset;cursor:pointer;font-weight:600}#v-admin .funt .funx small{margin-left:4px;color:var(--muted);font-weight:400}#v-admin .funt .funx:focus-visible{outline:2px solid var(--accent,#4c8dff);outline-offset:2px}
 @media (max-width:640px){#v-admin .funt thead{display:none}#v-admin .funt,#v-admin .funt tbody,#v-admin .funt tr{display:block}#v-admin .funt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;padding:8px 0;border-bottom:1px solid var(--line)}#v-admin .funt th,#v-admin .funt td{display:block;border:0;padding:0;text-align:left;font-size:12px}#v-admin .funt tbody th{grid-column:1/-1;font-size:13px}#v-admin .funt td::before{content:attr(data-l);display:block;color:var(--muted);font-size:11px}}
 @media (max-width:1100px){#v-admin .admgrid.trpair,#v-admin .admgrid.trtop{grid-template-columns:minmax(0,1fr)}#v-admin .admgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#v-admin .admgrid>.s2{grid-column:span 2}}
 @media (max-width:820px){#v-admin .trkpi .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}#v-admin .trctl{border-left:0;padding-left:0}#v-admin .admgrid{grid-template-columns:minmax(0,1fr)}#v-admin .admgrid>.s2{grid-column:auto}}
@@ -953,7 +959,7 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
     if (!list.length) return '<div class="empty">沒有資料</div>';
     const max = Math.max(...list.map((x) => x[1]), 1), o = opt || {};
     const nm = (k) => typeof names === 'function' ? names(k) : (names[k] || k);
-    return `<div class="bars" data-chart="bars"${o.id ? ` id="${o.id}"` : ''}>` + list.map(([k, n], r) => { const t = tp(`<b>${esc(nm(k))}</b>${nm(k) === '其他' ? esc(compCode(k)) : ''}<br>${nf(n)} 次${total ? `・占 ${(n / total * 100).toFixed(1)}%` : ''}`);
+    return `<div class="bars" data-chart="bars"${o.id ? ` id="${o.id}"` : ''}>` + list.map(([k, n], r) => { const t = tp(`<b>${esc(nm(k))}</b>${nm === compName ? esc(compCode(k)) : ''}<br>${nf(n)} 次${total ? `・占 ${(n / total * 100).toFixed(1)}%` : ''}`);
       const lk = o.lk ? ` data-lk="${esc(k)}"` : '';   // 10-19 多圖連動：跟同一個 .trpair 的圓餅用同一個 key
       return (o.click ? `<button type="button" class="bl" data-row="${r}"${t}${lk} data-k="${esc(k)}">${esc(nm(k))}</button>` : `<span class="bl" data-row="${r}"${t}${lk}>${esc(nm(k))}</span>`)
       + `<span class="bt" data-row="${r}"${t}${lk}><i style="width:${(n / max * 100).toFixed(1)}%"></i></span>`
@@ -990,7 +996,7 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
     const base30 = sum30(W.slice(-30));
     function sum30(a) { return a.reduce((x, y) => x + y, 0); }
     const SUBS = { flow: [['rotation', 0.58], ['sankey', 0.26], ['inst', 0.16]], heatmap: [['industry', 0.63], ['theme', 0.37]], industry: [['chains', 0.34], ['chain', 0.41], ['group', 0.25]], market: [['updown', 0.37], ['inst', 0.27], ['ma', 0.21], ['pick', 0.15]],
-      articles: [['all', 0.34], ['news', 0.14], ['intro', 0.12], ['know', 0.08], ['post', 0.32]] };
+      articles: [['all', 0.3], ['news', 0.14], ['intro', 0.12], ['know', 0.08], ['premarket', 0.05], ['tech', 0.03], ['post', 0.28]] };
     const STK = [['2330', 3100], ['2317', 1650], ['2454', 1240], ['3711', 960], ['2382', 820], ['3037', 700], ['2603', 560], ['2308', 470], ['6669', 390], ['3661', 330], ['2881', 250], ['2412', 210]];
     const E2 = [
       ['flow', 'play', 'rotBack', 1480], ['flow', 'quad', '領先', 990], ['flow', 'quad', '改善', 760], ['flow', 'quad', '轉弱', 410], ['flow', 'quad', '落後', 300],
@@ -1087,7 +1093,7 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
     const W = Object.create(A);
     W.__demo = true;
     W.call = async (path, body) => {
-      if (path === '/v1/admin/stats') { const nr = !!window.__demoNoRange; return ok(DEMO.stats((body || {}).days, (body || {}).live, nr ? undefined : (body || {}).from, nr ? undefined : (body || {}).to)); }      // __demoNoRange：測試用，模擬還沒更新的 Worker（不認得 from／to）
+      if (path === '/v1/admin/stats') { const nr = !!window.__demoNoRange, r0 = DEMO.stats((body || {}).days, (body || {}).live, nr ? undefined : (body || {}).from, nr ? undefined : (body || {}).to); if (Array.isArray(window.__demoE2Extra)) r0.e2 = (r0.e2 || []).concat(window.__demoE2Extra); return ok(r0); }      // __demoE2Extra：測試用，追加細項事件（12-02 漏斗 IG 合併、us.* 代號）      // __demoNoRange：測試用，模擬還沒更新的 Worker（不認得 from／to）
       if (path === '/v1/admin/online') return ok(DEMO.online);
       if (path === '/v1/admin/members') return ok({ members: DEMO.members });
       if (path === '/v1/admin/members/stats') return ok(DEMO.mstatsFor(body || {}));
@@ -1159,11 +1165,29 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
     { k: 'users', n: '使用者', sp: 'users', subs: [] },
   ];
     const PAGE_BY = Object.fromEntries(PAGES.map((p) => [p.k, p]));
+  /* 12-02 Andy：精選文章子分頁＝精選文章頁的分頁清單（TwArticles.tabs，同一來源）＋單篇；清單拿不到（articles.js 沒載）才用上面寫死的備援 */
+  function syncArtSubs() {
+    const A = window.TwArticles, p = PAGE_BY.articles;
+    if (!p || !A || typeof A.tabs !== 'function') return;
+    let t = []; try { t = A.tabs() || []; } catch (e) { return; }
+    if (!t.length) return;
+    p.subs = t.map(([k, n]) => ({ k, n, cs: [] })).concat([{ k: 'post', n: '單篇文章', cs: ['read'] }]);
+  }
   /* 這些元件的「細項」是值得單獨排行的對象（族群／個股／類別…）；其餘元件只統計次數 */
   const DETK = { filter_group: '族群', rank_bar: '族群', clock_group: '族群', heat_tile: '族群', filter_chain: '產業鏈', view: '個股', 'etf.cat': 'ETF 類別', 'explore.topic': '選股題目', 'support.faq': '常見問題', 'support.tab': '客服項目', ind: '技術指標', 'draw.tool': '畫線工具', events_drawer: '來源頁面', 'theme.pick': '題材', read: '文章' };
   const kindOf = (comp) => DETK[comp] || (/^tab\./.test(comp) ? '個股' : '');
+  /* 12-02 Andy：「各功能被用了幾次」大量顯示「其他」—— 根因：手機／電腦統計（account.js usagePv／usageFe）把 us.pv.<m|d>、us.uv.<m|d>（開頁次數）
+     與 us.fe.<m|d>（功能點擊，細項＝事件名）記在各頁頁面鍵底下，這些代號對不到名稱全變「其他」。
+     開頁次數不是功能 → 不算進功能；us.fe 改用細項的事件名當功能（k_period、stock_tab…，跟 EV_NAME 對照）。 */
+  const usNorm = (r) => {
+    const c = String(r.comp || '');
+    if (/^us\.(pv|uv|ses|uvs|ref|utm)\./.test(c)) return null;
+    if (/^us\.fe\./.test(c)) return r.detail ? { ...r, comp: String(r.detail), detail: '' } : null;
+    return r;
+  };
   const compIn = (comp, cs) => cs.some((c) => (c.endsWith('*') ? comp.startsWith(c.slice(0, -1)) : comp === c));
   function classify(r) {
+    r = usNorm(r); if (!r) return null;
     let pg = null, det = r.detail || '';
     if (r.comp === 'events_drawer') { pg = 'events'; det = VIEW_NAME[r.page] || r.page; }
     else if (r.page === 'other') { const m = /^(etf|explore|support|events)\./.exec(r.comp); pg = m ? m[1] : null; }      // 舊資料（切換前記在 other＋前綴）
@@ -1220,6 +1244,7 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
     S.stk = { featRows: views.slice(0, 10).map((r) => { const u = (useBy[r.detail] || []).sort((a, b) => b.n - a.n); return { code: r.detail, views: r.n, top: u.slice(0, 3) }; }),
       scat: views.slice(0, 30).map((r) => ({ code: r.detail, x: r.n, y: ((useBy[r.detail] || []).reduce((s, x) => s + x.n, 0)) / Math.max(1, r.n) })) };
     // 依 PAGES 歸類：S.data[頁] = { pv, rows:[{comp,det,n,sub}], opens:{子頁:次數} }
+    syncArtSubs();
     const data = {};
     PAGES.filter((p) => !p.sp).forEach((p) => { data[p.k] = { pv: pvT[p.k] || 0, rows: [], opens: {} }; });
     e2.forEach((r) => {
@@ -1279,17 +1304,31 @@ html[data-theme="light"] #v-admin{--pm-blue:#1f4fd8;--pm-blue-2:#163fb4}
     /* 分母為 0 或舊資料不一致（註冊 > 進站，舊版直接進站不記進站）時顯示「—」，不顯示超過 100% */
     const rate = (a, b) => (b > 0 && a <= b ? (a / b * 100).toFixed(1) + '%' : '—');
     const line = (name, o, cls) => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row" data-l="${byFn ? '功能' : '來源'}">${esc(name)}</th>${FN_STEPS.map(([k, n]) => `<td data-l="${n}">${nf(o[k] || 0)}</td>`).join('')}<td data-l="註冊率">${rate(o.signup || 0, o.land || 0)}</td></tr>`;
-    const srcs = Object.keys(by).sort((a, b) => (by[b].land || 0) - (by[a].land || 0) || (by[b].signup || 0) - (by[a].signup || 0));
-    const any = sum(Object.values(tot)) > 0;
-    const tip = '每一列是一個管道（貼文網址的 utm_source 或 ?u= 的平台）；右上角切到「依功能」，每一列改成貼文推廣的功能（?u= 第二段，例如 3D 剖析圖、ETF 配息行事曆；沒帶功能碼的算「無功能碼」），兩種分法的加總都等於全站合計。進站＝帶來源網址進站；註冊＝新會員第一次登入；體驗＝註冊後拿到新會員體驗；看價格＝開訂閱方案頁；點結帳＝點付費方案的訂閱鈕；付費＝第一次付款開通。註冊率＝註冊 ÷ 進站。只記彙總次數、不追蹤個人，開「請勿追蹤」的人不會被算到；同一人換裝置來源會斷。上方「全站合計」含沒帶來源的瀏覽。怎麼用：哪個管道進站多但註冊率低，就改那個管道的落地內容；樣本小於 30 先不下結論。';
+    /* 12-02 Andy：Instagram／ig／ig_text_post_permalink…分成好幾列 → 依平台時合併成一列「Instagram」，點列名展開細項（各原始來源碼） */
+    const igOf = (k) => (!byFn && /^(ig|instagram|igs)([_.-]|$)/i.test(k) ? 'instagram' : k);
+    const grp = {}, kids = {};
+    Object.keys(by).forEach((k) => { const g = igOf(k); const o = grp[g] = grp[g] || {}; FN_STEPS.forEach(([s]) => { o[s] = (o[s] || 0) + (by[k][s] || 0); }); if (g !== k || g === 'instagram') (kids[g] = kids[g] || []).push(k); });
+    const srcs = Object.keys(grp).sort((a, b) => (grp[b].land || 0) - (grp[a].land || 0) || (grp[b].signup || 0) - (grp[a].signup || 0));
+    const subNm = (k) => ({ instagram: 'instagram（網址 utm 或 App 內建瀏覽器）', ig: 'ig（貼文短碼／私訊 utm）', igs: 'igs（限時動態）', instagram_story: 'instagram_story（限時動態）', ig_text_post_permalink: 'ig_text_post_permalink（IG 文字貼文連結）' })[k] || k;
+    const rowOf = (k) => {
+      const ks = kids[k] || [];
+      if (k !== 'instagram' || ks.length < 2) return line(byFn ? (FN_FUNC[k] || k) : (FN_SRC[k] || k), grp[k]);
+      const open = S.funIg ? ' open' : '';
+      return line('Instagram', grp[k], 'funig' + open).replace('<th scope="row" data-l="來源">Instagram</th>', `<th scope="row" data-l="來源"><button type="button" class="funx" id="trFunIg" aria-expanded="${!!S.funIg}">${S.funIg ? '▾' : '▸'} Instagram<small>（${ks.length} 種來源碼）</small></button></th>`)
+        + ks.sort((a, b) => (by[b].land || 0) - (by[a].land || 0)).map((c) => line('　└ ' + subNm(c), by[c], 'funsub' + (S.funIg ? '' : ' hid'))).join('');
+    };
+    const any = sum(Object.values(tot)) > 0 || Object.keys(by).length > 0;   // 12-02：有分來源紀錄就畫（全站合計還沒進來時也看得到各來源）
+    const tip = '每一列是一個管道（貼文網址的 utm_source 或 ?u= 的平台）；右上角切到「依功能」，每一列改成貼文推廣的功能（?u= 第二段，例如 3D 剖析圖、ETF 配息行事曆；沒帶功能碼的算「無功能碼」），兩種分法的加總都等於全站合計。進站＝帶來源網址進站；註冊＝新會員第一次登入；體驗＝註冊後拿到新會員體驗；看價格＝開訂閱方案頁；點結帳＝點付費方案的訂閱鈕；付費＝第一次付款開通。註冊率＝註冊 ÷ 進站。只記彙總次數、不追蹤個人，開「請勿追蹤」的人不會被算到；同一人換裝置來源會斷。上方「全站合計」含沒帶來源的瀏覽。怎麼用：哪個管道進站多但註冊率低，就改那個管道的落地內容；樣本小於 30 先不下結論。Instagram 一列合併了 instagram／ig／igs／ig_text_post_permalink 等來源碼，點列名展開。12-02 起：IG／Threads App 內建瀏覽器沒帶參數也算 Instagram、私訊連結帶 utm_source=ig；之前已記成「直接進站」的舊紀錄只有次數、沒有使用者代理，無法回補，所以 Instagram 從 2026-12-02 起才準。';
     return `<div class="card trfun" id="trFunnel"><div class="seg tiny grtog" id="trFunBy" role="tablist" aria-label="漏斗分組">${[['src', '依平台'], ['fn', '依功能']].map(([k, n]) => `<button type="button" role="tab" data-by="${k}" class="${(byFn ? 'fn' : 'src') === k ? 'on' : ''}" aria-selected="${(byFn ? 'fn' : 'src') === k}">${n}</button>`).join('')}</div><h3>各${byFn ? '功能' : '來源'}的漏斗<span class="qtip" tabindex="0" role="note" aria-label="說明" title="${esc(tip)}">?</span></h3>
-      ${any ? `<div class="cb"><div class="funw"><table class="funt"><thead><tr><th scope="col">${byFn ? '功能' : '來源'}</th>${FN_STEPS.map(([, n]) => `<th scope="col">${n}</th>`).join('')}<th scope="col">註冊率</th></tr></thead><tbody>${line('全站合計', tot, 'funtot')}${srcs.map((k) => line(byFn ? (FN_FUNC[k] || k) : (FN_SRC[k] || k), by[k])).join('')}</tbody></table></div></div>` : '<div class="empty">尚無來源紀錄</div>'}</div>`;
+      ${any ? `<div class="cb"><div class="funw"><table class="funt"><thead><tr><th scope="col">${byFn ? '功能' : '來源'}</th>${FN_STEPS.map(([, n]) => `<th scope="col">${n}</th>`).join('')}<th scope="col">註冊率</th></tr></thead><tbody>${line('全站合計', tot, 'funtot')}${srcs.map(rowOf).join('')}</tbody></table></div></div>` : '<div class="empty">尚無來源紀錄</div>'}</div>`;
   }
   /* 漏斗卡「依平台／依功能」切換：只重畫這張卡，不重抓資料 */
   function wireFunnel(v) {
     const c = v.querySelector('#trFunnel'); if (!c) return;
     const bar = c.querySelector('#trFunBy');
     if (bar) bar.onclick = (e) => { const b = e.target.closest('button[data-by]'); if (!b) return; S.funBy = b.dataset.by; c.outerHTML = funnelHtml(); wireFunnel(v); };
+    const ig = c.querySelector('#trFunIg');
+    if (ig) ig.onclick = () => { S.funIg = !S.funIg; c.outerHTML = funnelHtml(); wireFunnel(v); };
   }
   /* ===== 手機與電腦（2026-11-09，Andy：「多一個統計：手機 & 電腦點進去功能」；資料定義見 account.js「手機／電腦使用統計」與 docs/account_analytics.md）=====
      讀 e2 的 us.<種類>.<m|d>；期間跟著上方的期間選單（即時＝今天、近 7 天、近 30 天…），不另做一組期間鈕。

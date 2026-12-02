@@ -67,8 +67,10 @@ export const contentOf = (d, post, pending) => {
   let v = post && post !== "default" ? pickOf(d.contents, post) : null;
   if (Array.isArray(v)) v = v[0] || null;   // 清單輪流只在 Python 輪詢版做（Worker 未部署；部署前再補 sha256 輪流）
   const held = (pending || []).some((x) => x === post || x === slugOf(post));
-  return (v && !String(v).includes("待填") && !held) ? v : (((d.contents || {}).default) || "");
+  return withUtm((v && !String(v).includes("待填") && !held) ? v : (((d.contents || {}).default) || ""));
 };
+// 12-02 私訊連結補 utm_source=ig&utm_medium=dm（規則同 scripts/tc_dm_keys.with_utm）：管理區流量才不會算成「直接進站」
+export const withUtm = (t) => String(t || "").replace(/https:\/\/liguligu-puipui\.com\/(\?[^#\s]*)?/g, (m, q) => (q && q.includes("utm_source=")) ? m : "https://liguligu-puipui.com/" + (q ? q + "&" : "?") + "utm_source=ig&utm_medium=dm");
 export const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+/g, "");
 export const hasKw = (t, kws) => (kws || []).some((k) => norm(k) && norm(t).includes(norm(k)));
 const today = (now) => new Date(now + 8 * 3600e3).toISOString().slice(0, 10); // 台北日期

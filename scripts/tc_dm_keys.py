@@ -99,7 +99,22 @@ def with_unlock(text: str, code: str) -> str:
     import re
     if not code or not re.fullmatch(r"[\w-]{4,40}", code):
         return text
-    return re.sub(r"https://liguligu-puipui\.com/(?!\?tc=)", "https://liguligu-puipui.com/?tc=" + code, text)
+    return re.sub(r"https://liguligu-puipui\.com/(?!\?tc=)(\?)?", lambda m: "https://liguligu-puipui.com/?tc=" + code + ("&" if m.group(1) else ""), text)
+
+
+UTM_DM = "utm_source=ig&utm_medium=dm"
+_SITE_URL = re.compile(r"https://liguligu-puipui\.com/(\?[^#\s]*)?")
+
+
+def with_utm(text: str) -> str:
+    """私訊專用（2026-12-02 Andy：IG 私訊連結點進來落在「直接進站」）：網站連結補上 utm_source=ig&utm_medium=dm，
+    管理區流量觀測才算得到 IG。已帶 utm_source 的不重複加；跟 with_unlock 的 ?tc= 可共存（先 with_unlock 再 with_utm 或反過來都對）。"""
+    def f(m):
+        q = m.group(1) or ""
+        if "utm_source=" in q:
+            return m.group(0)
+        return "https://liguligu-puipui.com/" + (q + "&" if q else "?") + UTM_DM
+    return _SITE_URL.sub(f, text or "")
 
 
 # ---- 2026-11-23 公開回覆改成一句話、不放網址（Andy：「幫我先把留言回覆改成"已經將XXX完整內容私訊您囉!~"」

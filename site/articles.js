@@ -3276,7 +3276,9 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     return loadIndex().then((idx) => (idx && Array.isArray(idx.list) ? idx.list : []).filter((a) => a && okId(a.id) && a.title)
       .map((a) => ({ id: a.id, title: String(a.title), cat: a.cat, catName: catT(a.cat), date: a.date || '' })));
   }
-  window.TwArticles = { show, catOf, state: () => S, renderAdmin, searchList, icon, mountHourly };
+  /* 12-02 Andy：管理區「分頁統計→精選文章」子分頁跟這裡的分頁清單同一來源（不再寫死）：[[鍵, 名稱], …]，順序＝分頁由左到右 */
+  const tabList = () => TAB_KEYS.map((k) => [k, k === 'all' ? ALL_T : catT(k)]);
+  window.TwArticles = { show, catOf, state: () => S, renderAdmin, searchList, icon, mountHourly, tabs: tabList };
   /* 保險：這支排在 app.js 後面載入。若 app.js 第一次跑 route() 時這支還沒載好（直接開 #articles／#article/<id> 的網址），
      那一次就沒人畫 —— 開站後看一眼：頁面已經切到 #v-articles 但裡面是空的，就自己補畫一次。*/
   function boot() {

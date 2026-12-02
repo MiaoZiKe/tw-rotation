@@ -26,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ig_login_dm as DM  # noqa: E402
 import social_publish as SP  # noqa: E402
+import tc_dm_keys as K  # noqa: E402  12-02 私訊連結補 utm
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "social" / "ig" / "dm_config.json"
@@ -253,7 +254,7 @@ def run(env: dict | None = None, dry_run: bool = False, now: datetime | None = N
             fol = None if dry_run else follows(who, token)      # 空跑不多打 API；只記錄、不擋
             info: dict = {}
             r = DM.handle_comment(token, uid, cid, str(c.get("timestamp") or ""),
-                                  dm_text=cfg["dm_template"].format(url=url, topic=post["topic"]),
+                                  dm_text=K.with_utm(cfg["dm_template"].format(url=url, topic=post["topic"])),
                                   ack_text=cfg["ack_text"].format(topic=post["topic"]),
                                   fallback_text=cfg["fallback_template"].format(url=url, topic=post["topic"]), enabled=True, dry_run=dry_run,
                                   info=info)
