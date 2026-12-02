@@ -1,0 +1,35 @@
+name: 權限與觀測平台同步檢查
+
+# 2026-12-02 Andy：「需要有個機制當有新增或隱藏或是刪除 會員權限 觀測平台 這類的資訊都會同步更新」
+# 單一來源＝site/features.js；這支掃全站功能鍵、方案值、隱藏對照、觀測平台名稱，對不上就紅燈（細節見 scripts/perm_sync_check.py）。
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/*.js"
+      - "scripts/perm_sync_check.py"
+      - "tests/test_perm_sync.py"
+      - ".github/workflows/perm-sync-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: perm-sync-check-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 同步檢查
+        run: |
+          python3 scripts/perm_sync_check.py | tee /tmp/perm_sync.txt
+          { echo '### 權限與觀測平台同步檢查'; echo '```'; cat /tmp/perm_sync.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/perm_sync_check.py > /dev/null
