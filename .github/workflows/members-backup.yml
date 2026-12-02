@@ -129,23 +129,34 @@ jobs:
           head -c 21 "$KEY_NAME" | grep -q '^age-encryption.org/v1' || { echo "::error::加密檔開頭不對"; exit 1; }
           SHA=$(sha256sum "$KEY_NAME" | cut -d' ' -f1)
 
-          # 4. 上傳 R2（桶不存在就先建）
-          if ! npx --yes wrangler@4 r2 bucket list 2>/dev/null | grep -Eq "name:[[:space:]]+${BUCKET}\$"; then
-            npx --yes wrangler@4 r2 bucket create "$BUCKET" >/dev/null 2>&1 || true
+          # 4. 先試 R2；權杖沒有 R2 權限（403）就改存 Workers KV（保留 30 天）
+          W4="npx --yes wrangler@4"
+          WHERE=""
+          if $W4 r2 object put "${BUCKET}/${KEY_NAME}" --file "$KEY_NAME" --content-type application/octet-stream --remote >/dev/null 2>&1 \
+             && $W4 r2 object get "${BUCKET}/${KEY_NAME}" --file check.age --remote >/dev/null 2>&1; then
+            WHERE="R2 ${BUCKET}/${KEY_NAME}"
+          else
+            echo "R2 不能用（多半是權杖沒有 R2 權限），改存 Workers KV"
+            NS=$($W4 kv namespace list 2>/dev/null | python3 -c "import json,sys;d=json.load(sys.stdin);print(next((x['id'] for x in d if x['title']=='$BUCKET'),''))" || true)
+            if [ -z "$NS" ]; then
+              $W4 kv namespace create "$BUCKET" >/dev/null
+              NS=$($W4 kv namespace list | python3 -c "import json,sys;d=json.load(sys.stdin);print(next((x['id'] for x in d if x['title']=='$BUCKET'),''))")
+            fi
+            [ -n "$NS" ] || { echo "::error::KV 也建不起來，需要 Andy 在 Cloudflare 權杖加 R2 或 KV 權限"; exit 1; }
+            $W4 kv key put "$KEY_NAME" --path "$KEY_NAME" --namespace-id "$NS" --ttl 2592000 --remote >/dev/null
+            $W4 kv key get "$KEY_NAME" --namespace-id "$NS" --remote > check.age
+            WHERE="KV ${BUCKET}/${KEY_NAME}"
           fi
-          npx --yes wrangler@4 r2 object put "${BUCKET}/${KEY_NAME}" --file "$KEY_NAME" \
-              --content-type application/octet-stream --remote >/dev/null
 
           # 5. 下載回來比對雜湊，確認真的有上去
-          npx --yes wrangler@4 r2 object get "${BUCKET}/${KEY_NAME}" --file check.age --remote >/dev/null
           GOT=$(sha256sum check.age | cut -d' ' -f1)
           if [ "$GOT" != "$SHA" ]; then
-            echo "::error::R2 上的檔案跟本機加密檔雜湊不同"
+            echo "::error::雲端檔案跟本機加密檔雜湊不同（${WHERE}）"
             exit 1
           fi
-          echo "已上傳並驗證：${BUCKET}/${KEY_NAME}"
+          echo "已上傳並驗證：${WHERE}"
           {
             echo "### 會員資料每日加密備份"
             echo ""
-            echo "✅ 已上傳並下載比對一致：\`${BUCKET}/${KEY_NAME}\`（age 加密；解密私鑰只在 Andy 的密碼管理器）"
+            echo "✅ 已上傳並下載比對一致：\`${WHERE}\`（age 加密；解密私鑰只在 Andy 的密碼管理器）"
           } >> "$GITHUB_STEP_SUMMARY"
