@@ -96,6 +96,8 @@ def t_neworders_1201(b, base, code):
         st = pm.evaluate("() => { const d = document.getElementById('nwPop'); if (!d) return null; const r = d.getBoundingClientRect(); return { t: d.innerText, l: r.left, r: r.right, top: r.top, b: r.bottom, w: innerWidth, h: innerHeight, over: document.documentElement.scrollWidth > innerWidth + 1 }; }")
         ok(f"★ [{T}（390）] 站主開站跳「有 2 筆新單未讀」，在畫面內、不撐出橫向捲動", bool(got) and st and "有 2 筆新單未讀" in st["t"] and st["l"] >= 0 and st["r"] <= st["w"] and st["b"] <= st["h"] and not st["over"], st)
         pm.screenshot(path=f"{_NO_SHOT}/neworders_390.png")
+        tb = pm.evaluate("() => { const b = document.getElementById('nwBtn'), t = document.getElementById('m4Tools'); if (!b || !t) return { b: !!b, t: !!t }; const r = b.getBoundingClientRect(); const kids = [...t.children].filter(e => e.getClientRects().length).map(e => { const q = e.getBoundingClientRect(); return [e.id || e.className, Math.round(q.left), Math.round(q.right)]; }); return { inTools: b.parentNode === t, nextBell: (b.nextElementSibling || {}).id, l: r.left, r: r.right, w: innerWidth, kids, out: kids.filter(k => k[1] < 0 || k[2] > innerWidth).length, over: document.documentElement.scrollWidth > innerWidth + 1 }; }")
+        ok(f"★ [{T}（390）] 手機頂欄有「新單」圖示（鈴鐺左邊），圖示在畫面內、不撐出橫向捲動（站主頂欄最右的身分預覽眼睛＋帳號鈕原本就超出 390，另案）", tb.get("inTools") and tb.get("nextBell") == "ntBell" and tb.get("l", -1) >= 0 and tb.get("r", 999) <= tb.get("w", 0) and not tb.get("over"), tb)
         pm.click("#nwPopX")
         ok(f"[{T}（390）] 按 × 關掉", pm.evaluate("() => !document.getElementById('nwPop')"))
 
