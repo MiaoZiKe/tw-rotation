@@ -2,11 +2,9 @@
   "steps": {
     "tape.collect": {
       "ok": true,
-      "rows": 24780,
-      "seconds": 0.5
-    },
-    "tape_5m": {
-      "stored": 24780
+      "rows": 0,
+      "seconds": 0.1,
+      "skipped": "沒有待補的交易日"
     },
     "inst_official": {
       "ok": true,
@@ -159,102 +157,56 @@
       "rows": 7
     },
     "fut_inst": {
-      "stored": 0
+      "stored": 9
     },
     "mktfut.fut_inst": {
       "ok": true,
-      "rows": 63
+      "rows": 72
     },
     "fut_oi": {
-      "stored": 0
+      "stored": 3
     },
     "mktfut.fut_oi": {
       "ok": true,
-      "rows": 21
+      "rows": 24
     },
     "finmind.institutional_bulk": {
       "ok": true,
       "rows": 897,
-      "seconds": 0.1
+      "seconds": 0.2
     },
     "inst_daily": {
-      "stored": 2
+      "stored": 0
     },
     "institutional_codes": {
-      "requested": 20,
-      "returned": 2
+      "requested": 18,
+      "returned": 0
     },
     "finmind.institutional": {
-      "ok": true,
-      "rows": 2,
-      "seconds": 4.5
+      "ok": false,
+      "rows": 0,
+      "seconds": 3.2
     },
     "inst_flags": {
-      "rebuild": true,
+      "rebuild": false,
       "post": true
     },
     "build_payload": {
       "ok": true,
-      "deferred": true
+      "skipped": "沒有新增今天的法人"
     }
   },
   "errors": [],
-  "empty": [],
+  "empty": [
+    "finmind.institutional"
+  ],
   "gaps": [],
   "rebuilt": [],
   "phase": "inst",
-  "freshness": {
-    "trade_date": "2026-12-01",
-    "tables": {
-      "inst_daily": {
-        "label": "個股三大法人",
-        "latest": "2026-12-01",
-        "rows": 2225,
-        "median": 2228.5,
-        "status": "ok",
-        "reason": null
-      },
-      "inst_market_daily": {
-        "label": "全市場三大法人金額",
-        "latest": "2026-12-01",
-        "rows": 1,
-        "median": 1.0,
-        "status": "ok",
-        "reason": null
-      },
-      "margin_total": {
-        "label": "整體融資融券",
-        "latest": "2026-12-01",
-        "rows": 1,
-        "median": 1.0,
-        "status": "ok",
-        "reason": null
-      },
-      "fut_inst": {
-        "label": "期貨三大法人",
-        "latest": "2026-12-01",
-        "rows": 9,
-        "median": 9.0,
-        "status": "ok",
-        "reason": null
-      },
-      "fut_oi": {
-        "label": "期貨全市場未平倉",
-        "latest": "2026-12-01",
-        "rows": 3,
-        "median": 3.0,
-        "status": "ok",
-        "reason": null
-      }
-    },
-    "warn": [],
-    "warn_labels": []
-  },
-  "warn": [],
-  "started_at": "2026-12-02T06:22:46.165166+00:00",
-  "finished_at": "2026-12-02T06:23:05.113591+00:00",
-  "duration_seconds": 18.9,
+  "started_at": "2026-12-02T07:23:32.984580+00:00",
+  "finished_at": "2026-12-02T07:23:49.216402+00:00",
+  "duration_seconds": 16.2,
   "trade_date": "2026-12-01",
   "complete": true,
-  "finmind_budget_left": 483
+  "finmind_budget_left": 485
 }
