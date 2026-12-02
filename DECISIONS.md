@@ -7390,3 +7390,9 @@ Andy 11-09 點頭「02 05 03 04 06」。口徑全文 `docs/peer_valuation.md`。
 - 以後新增分頁一律不准：改 `GROUPS`／`SUBS` 時把新項目插在陣列中間期待它顯示在中間（有存順序的站台會被排到最後，這是對的）、改 KEY_RE 讓舊鍵被濾掉、動 `tw.nav.ord` 鍵名或形狀。
 - 驗收：`scripts/uitest_sections/20261202_側欄收合與順序固定.py`（伺服器塞已存順序→重載→新分頁在群組末端、已存順序不動；再砍一項模擬再新增一次）。
 - 同日修的另一件（④）：群組標題三角形對「專案」看起來沒反應——收合 CSS 是逐項清單，漏了頻道規劃的六個子項、又把題材（tc）誤放在今日市場。改成 `applyFold` 依 `GROUPS` 替每格加 `.l4-gcl`，CSS 只認 class；收合狀態仍記 localStorage `l4.navFold`。
+
+## 2026-12-03 頻道隱藏時，單篇直接連結照樣開放（Andy 12-03 拍板，經主控轉達）
+- 決定：頻道（tech／ligu／caffaine／healing）整個分頁隱藏時，**單篇直接連結 `#article/<id>` 照樣任何人可讀**（維持 12-02 的現狀）；只有站主在文章上按眼睛「逐篇隱藏」（`/v1/articles/hidden`）的那幾篇，非站主拿不到（Worker 回 not_found）。
+- 理由：IG／Threads 公開貼文與私訊都附單篇連結、不帶憑證，擋掉會讓社群導流全斷。
+- 不改程式：`workers/account-api` 的 `/v1/articles/file`、`/v1/articles/get` 照 12-02 版；`hidden_articles.test.mjs` 斷言「頻道隱藏時單篇仍可讀、逐篇隱藏 404」即為此決定的守門。
+- 相關：GitHub 公開倉庫看得到原檔 → Andy 選「倉庫改私人」，評估見 `docs/security/20261203_倉庫改私人評估.md`（設定由 Andy 本人改）。

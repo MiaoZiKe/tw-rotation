@@ -47,8 +47,15 @@
   };
   /* 預覽中只放行「讀」的 API；寫入、扣次、統計一律不送 */
   var READ = /^\/v1\/(me|plans\/public|perm\/me|articles\/(get|file|tabs|hidden|stats(\/[a-z]+)?)|grants\/(public|me)|notices(\/mine)?|nav\/(order|hidden)|lists\/get|mdash\/get|data\/.*|billing\/me|invite\/me|wish\/mine|pay\/my|session)$/;
+  var ME = /^\/v1\/me$/;
   if (realCall) A.call = function (path, body, hd) {
     if (tier() && !READ.test(String(path || ''))) return Promise.resolve({ _s: 200, ok: true, opv: 1 });
+    /* 12-03 Andy「OK」：預覽中呼叫 Worker 不帶站主權杖，伺服器把你當一般人（看不到隱藏分類、隱藏文章）；
+       只有確認站主身分的 /v1/me 照帶（不然預覽本身會失效）。離開預覽會重新整理，之後照常帶權杖。 */
+    /* 身分還沒確認（開站第一個 /v1/me 回來前）但這台瀏覽器在預覽中 → 也先不帶；確認不是站主就清掉預覽旗標 */
+    var u0 = realUser(), pend = rawTier() && (!u0 || priv(u0));
+    if (ME.test(String(path || ''))) return realCall(path, body, hd).then(function (j) { if (j && j.user && !priv(j.user)) lsDel(K); return j; });
+    if (tier() || pend) return realCall(path, body, hd, { anon: 1 });
     return realCall(path, body, hd);
   };
   if (realTrack) A.track = function () { if (tier()) return; return realTrack.apply(null, arguments); };

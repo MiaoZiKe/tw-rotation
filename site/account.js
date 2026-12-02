@@ -51,14 +51,17 @@
     try { localStorage.setItem('tw.vd', day + ':' + id); } catch (e) { /* 存不了也照送 */ }
     return id;
   }
-  async function call(path, body, hdr) {   // hdr：額外的請求標頭（防白嫖：訪客編號 X-Tw-Guest；有自訂標頭瀏覽器會先預檢，Worker 已允許）
+  /* opt.anon（12-03 Andy：身分預覽時完全當一般人）：這一次不帶登入權杖；伺服器回 401 也不當作登出（因為根本沒送權杖） */
+  async function call(path, body, hdr, opt) {   // hdr：額外的請求標頭（防白嫖：訪客編號 X-Tw-Guest；有自訂標頭瀏覽器會先預檢，Worker 已允許）
     if (!S.api) return null;
+    const anon = !!(opt && opt.anon);
     try {
-      const r = await fetch(S.api + path, { method: 'POST', headers: Object.assign({ 'content-type': 'text/plain' }, hdr || {}), body: JSON.stringify(Object.assign({}, body || {}, S.tok ? { t: S.tok } : {})), credentials: 'omit' });
+      const b0 = Object.assign({}, body || {}); if (anon) delete b0.t;
+      const r = await fetch(S.api + path, { method: 'POST', headers: Object.assign({ 'content-type': 'text/plain' }, hdr || {}), body: JSON.stringify(Object.assign(b0, S.tok && !anon ? { t: S.tok } : {})), credentials: 'omit' });
       let j = {}; try { j = await r.json(); } catch (e) { j = {}; }
       j._s = r.status;
       /* 權杖失效（過期、帳號被刪、Worker 換了金鑰）→ 當作登出，不要一直拿壞的權杖打 */
-      if (r.status === 401 && S.tok && path !== '/auth/redeem') setUser(null, null);
+      if (r.status === 401 && S.tok && !anon && path !== '/auth/redeem') setUser(null, null);
       return j;
     } catch (e) { return null; }       // 連不到（公司網路、離線）：呼叫端自己決定怎麼退
   }
