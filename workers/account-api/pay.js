@@ -67,6 +67,7 @@ export const PAY_PROMO = { trialPct: 20, trialDays: 7, earlyPct: 20 };
 const PAY_PROMO_REV = '20261202-7d';
 const promoInt = (x, lo, hi) => { const n = Number(x); return Number.isInteger(n) && n >= lo && n <= hi ? n : null; };
 const PAY_RENEW_DAYS = 7;                // 轉帳會員：到期前 7 天與 1 天提醒
+const PAY_MAIL_WARN = 3;                 // 12-02 付費統整 P0④：近 7 天寄信失敗（重試 3 次以上或超過 3 天沒送出）達這個數 → 管理頁警示＋站主鈴鐺
 export const PAY_STATUS = { pending: '待付款', review: '待確認', paid: '已入帳', active: '已開通', failed: '失敗', rejected: '已退回', expired: '已逾期', refunded: '已退款', cancelled: '已取消（未付款）', superseded: '已被取代' };
 const ID_RE = /^LG[0-9A-Z]{10,18}(P\d{1,3})?$/;
 const DAY = 86400 * 1000;
@@ -161,6 +162,16 @@ export function installPay(Hub, H) {
           ((prefix || '新訂單：') + String(subject)).slice(0, 80), String(body).slice(0, 1500), r2.slice(0, 200), this.now());
       }
     } catch (e) { /* 通知失敗不影響金流本身 */ }
+  };
+  /* 12-02 付費統整 P0②：金流異常一律主動通知站主（信＋管理者鈴鐺，ref 冪等）；測試單在標題註明 */
+  Hub.prototype.payAlert = function (o, subject, body, ref) {
+    const t = o && o.test ? '（綠界測試模式）' : '';
+    this.payNotifyOwner(subject + t, body + '\n\n請到管理區「付款與訂單」處理：https://liguligu-puipui.com/#admin/pay', ref, '異常：');
+  };
+  /* 首單付款失敗：站主＋會員各一次（ref＝訂單） */
+  Hub.prototype.payFailTell = function (o, why) {
+    this.payAlert(o, `綠界付款失敗 ${o.id}`, `${why}\n訂單：${o.id}｜${o.plan_name}｜NT$ ${o.amount}｜${o.email}`, 'fail-' + o.id);
+    if (!o.test) this.payTell(o.email, '付款沒有成功', `你的訂單 ${o.id}（${o.plan_name}・${o.period === 'year' ? '年繳' : '月繳'}，NT$ ${o.amount}）付款沒有成功，沒有扣款、方案未變更。\n可以到網站「訂閱方案」重新結帳，或改用銀行轉帳。`, 'fail-' + o.id);
   };
   Hub.prototype.payMailFlush = async function () {
     const e = this.env;
@@ -392,6 +403,7 @@ export function installPay(Hub, H) {
       if (live && rc && ro && rc > ro) {
         this.paySet(o.id, { status: 'paid', anomaly: `方案衝突：會員目前是 ${cur.plan}（${cur.expires ? '到 ' + tpeDay(cur.expires) : '不到期'}），這筆 ${o.plan_name}・${o.period === 'year' ? '年繳' : '月繳'} 沒有開通；請決定延長、轉換或退款`, paid_at: o.paid_at || now });
         this.payEv(o.id, 'plan_conflict', { cur: cur.plan, exp: cur.expires });
+        this.payAlert(o, `已收款但方案衝突未開通 ${o.id}`, `會員目前是 ${cur.plan}（${cur.expires ? '到 ' + tpeDay(cur.expires) : '不到期'}），這筆 ${o.plan_name} 沒有開通，請決定延長、轉換或退款。\n會員：${email}`, 'conf-' + o.id);
         this.payTell(email, '已收到款項，專人處理中', `我們已收到你的訂單 ${o.id}（${o.plan_name}・${o.period === 'year' ? '年繳' : '月繳'}，NT$ ${o.recv_amount || o.amount}）的款項。\n因為你目前已有較高的方案（到 ${cur.expires ? tpeDay(cur.expires) : '不到期'}），這筆沒有自動開通，專人會在 1～2 個工作天內跟你聯絡（延長、轉換或退款）。`, 'conflict-' + o.id);
         return { ok: false, error: 'plan_conflict' };
       }
@@ -452,10 +464,12 @@ export function installPay(Hub, H) {
     if (this.ecCfg().test && !this.env.ECPAY_STAGE_HOST && String(this.env.PAY_TEST_ACTIVATE || '') !== '1') {
       set.anomaly = '測試模式付款：沒有設定正式金鑰，不自動開通（防偽造通知）';
       this.paySet(o.id, set); this.payEv(o.id, 'test_no_activate', info);
+      this.payAlert(o, `測試模式付款未開通 ${o.id}`, `綠界通知這筆已付款，但目前是測試模式（沒設正式金鑰），為防偽造通知沒有自動開通。\n訂單：${o.id}｜${o.plan_name}｜NT$ ${o.amount}｜${o.email}`, 'testna-' + o.id);
       return { ok: false, error: 'test_mode' };
     }
     this.paySet(o.id, set);
     const res = this.payActivate(o.id, src);
+    if (set.anomaly) this.payAlert(o, `${PAY_STATUS[o.status] || o.status}之後才收到付款 ${o.id}`, `這筆在「${PAY_STATUS[o.status] || o.status}」之後才收到綠界付款，系統已照樣開通（${res.ok ? '成功' : '失敗：' + (res.error || '')}）。\n訂單：${o.id}｜${o.plan_name}｜NT$ ${o.amount}｜${o.email}`, 'late-' + o.id);
     /* 10-16：綠界付款完成也是「新訂單事件」→ 同一個 email 比它舊的待確認轉帳、待處理申請自動處理 */
     if (!o.parent) this.payReconcile(o.email);
     return res;
@@ -478,7 +492,7 @@ export function installPay(Hub, H) {
     if (String(f.TradeStatus) === '1') {
       return this.payMarkPaid(o2, { amount: f.TradeAmt, trade_no: f.TradeNo, pay_type: f.PaymentType, paid_at: parseTpe(f.PaymentDate) || this.now(), msg: '查單：已付款' }, src);
     }
-    if (String(f.TradeStatus) !== '0' && o2.status === 'pending') this.paySet(o.id, { status: 'failed', rtn_msg: `查單：交易狀態 ${f.TradeStatus}` });
+    if (String(f.TradeStatus) !== '0' && o2.status === 'pending') { this.paySet(o.id, { status: 'failed', rtn_msg: `查單：交易狀態 ${f.TradeStatus}` }); this.payFailTell(o2, `查單：交易狀態 ${f.TradeStatus}`); }
     return { ok: false, error: 'unpaid', status: f.TradeStatus };
   };
 
@@ -500,7 +514,7 @@ export function installPay(Hub, H) {
     const c = this.payOrder(cid);
     /* 稽核 H8：這個定期定額之後會員又買了別的（升級／改年繳）→ 這期不開通（不准蓋回舊方案），列異常、排程會去終止 */
     const sup = this.paySuperseding(p);
-    if (sup && !c.applied) { this.paySet(cid, { anomaly: `舊的定期定額照扣：會員已改買 ${sup.plan_name}（訂單 ${sup.id}），這期沒有開通，請退款並確認已終止自動扣款` }); return { ok: false, error: 'superseded' }; }
+    if (sup && !c.applied) { this.paySet(cid, { anomaly: `舊的定期定額照扣：會員已改買 ${sup.plan_name}（訂單 ${sup.id}），這期沒有開通，請退款並確認已終止自動扣款` }); this.payAlert(p, `舊的自動扣款照扣、未開通 ${cid}`, `會員已改買 ${sup.plan_name}（訂單 ${sup.id}），舊定期定額這期仍扣款，請退款並確認已終止自動扣款。\n會員：${p.email}`, 'sup-' + cid); return { ok: false, error: 'superseded' }; }
     if ((parseInt(info.amount, 10) || p.amount) !== p.amount) { this.paySet(cid, { anomaly: `金額不符：綠界 ${info.amount}、訂單 ${p.amount}` }); this.payNotifyOwner(`定期定額金額不符 ${cid}`, `綠界 ${info.amount}／訂單 ${p.amount}。請到管理區「付款與訂單」處理。`, 'amt-' + cid, '異常：'); return { ok: false, error: 'amount_mismatch' }; }
     return c.applied ? { ok: true, dup: true } : this.payActivate(cid, src);
   };
@@ -561,6 +575,35 @@ export function installPay(Hub, H) {
     this.q("UPDATE orders SET status = 'expired', updated = ? WHERE method = 'bank' AND status = 'pending' AND created < ?", now, now - PAY_BANK_DAYS * DAY);
     this.q("UPDATE orders SET status = 'cancelled', rtn_msg = '超過 3 天未付款，自動取消', updated = ? WHERE method = 'ecpay' AND status = 'pending' AND applied = 0 AND parent IS NULL AND created < ?", now, now - PAY_ECPAY_EXPIRE_DAYS * DAY);
   };
+  /* 12-02 付費統整 P0③：到期前 7 天／1 天提醒。每天（台北 9 點後）掃一次；有信用卡自動續扣的人不發；
+     會員 payTell（ref＝email+expires+stage 冪等）＋站主一封彙總（只列這次新發的） */
+  Hub.prototype.payRemind = function (now) {
+    const day = tpeDay(now), hr = new Date(now + 8 * 3600e3).getUTCHours();
+    if (hr < 9 || this.kv('pay_remind_day') === day) return null;
+    this.setKv('pay_remind_day', day);
+    const sent = [];
+    for (const r of this.q("SELECT email, plan, expires FROM perm WHERE plan <> 'free' AND expires > ? AND expires <= ? ORDER BY expires", now, now + PAY_RENEW_DAYS * DAY)) {
+      const em = norm(r.email);
+      if (this.q("SELECT 1 FROM orders WHERE email = ? AND recur = 1 AND parent IS NULL AND applied = 1 AND period_state = 'active' LIMIT 1", em).length) continue;
+      const stage = r.expires - now <= DAY ? 'd1' : 'd7', ref = `rmd-${em}-${r.expires}-${stage}`;
+      if (this.q('SELECT 1 FROM user_notices WHERE ref = ? LIMIT 1', ref).length) continue;
+      const nm = (this.plan(r.plan) || {}).name || r.plan, left = Math.max(1, Math.ceil((r.expires - now) / DAY));
+      this.payTell(em, stage === 'd1' ? `方案明天到期：${nm}` : `方案 ${left} 天後到期：${nm}`,
+        `你的方案 ${nm} 將在 ${tpeDay(r.expires)} 到期（還有約 ${left} 天）。\n想繼續使用，到網站「訂閱方案」續訂即可，續訂的期間會接在原本到期日之後；不續訂的話，到期後帳號回到註冊會員。`, ref);
+      sent.push(`${em}｜${nm}｜到期 ${tpeDay(r.expires)}｜${stage === 'd1' ? '1 天前' : '7 天內'}`);
+    }
+    if (sent.length) this.payNotifyOwner(`到期提醒 ${day}：已提醒 ${sent.length} 位會員`, `今天寄出的到期前提醒（有信用卡自動續扣的不寄）：\n${sent.join('\n')}\n\n管理區「付款與訂單 → 會員訂閱」可看全部。`, 'rmd-own-' + day, '到期提醒：');
+    return sent.length;
+  };
+  /* 12-02 付費統整 P0④：寄信健康度（近 7 天）。failed＝重試 3 次以上或超過 3 天還沒送出（排程已放棄） */
+  Hub.prototype.payMailHealth = function () {
+    const now = this.now(), e = this.env, since = now - 7 * DAY;
+    const failed = this.q("SELECT COUNT(*) AS c FROM mail_out WHERE status = 'pending' AND created > ? AND (tries >= 3 OR created < ?)", since, now - 3 * DAY)[0].c;
+    const pending = this.q("SELECT COUNT(*) AS c FROM mail_out WHERE status = 'pending' AND created > ?", since)[0].c;
+    const last = this.q("SELECT msg FROM mail_out WHERE status = 'pending' AND msg IS NOT NULL AND msg <> '' ORDER BY created DESC LIMIT 1")[0];
+    const configured = !!(e.RESEND_API_KEY && e.MAIL_FROM);
+    return { failed, pending, configured, lastErr: last ? last.msg : '', warn: !configured || failed >= PAY_MAIL_WARN, threshold: PAY_MAIL_WARN };
+  };
   /* 排程（每 10 分鐘，wrangler.toml）：補開通 → 對帳 → 到期紀錄 */
   Hub.prototype.paySweep = async function () {
     this.payInit();
@@ -584,7 +627,13 @@ export function installPay(Hub, H) {
       else out.cancelled = (out.cancelled || 0) + 1;
     }
     this.payExpireLog();
+    try { out.remind = this.payRemind(now); } catch (e) { /* 提醒失敗明天再試 */ }
     try { out.mail = await this.payMailFlush(); } catch (e) { /* 寄信失敗下次再試 */ }
+    try {
+      const h = this.payMailHealth();
+      if (h.warn) this.payNotifyOwner(`寄信異常：${h.configured ? `近 7 天 ${h.failed} 封寄不出去` : '寄信服務（Resend）沒有設定'}`,
+        `${h.configured ? `近 7 天有 ${h.failed} 封通知信重試 3 次以上或超過 3 天沒送出（門檻 ${h.threshold}）。最近一次錯誤：${h.lastErr || '（無）'}` : 'RESEND_API_KEY／MAIL_FROM 沒設，所有通知信都只留在佇列、不會寄出。'}\n站內鈴鐺照常。請告知 Claude 檢查。`, 'mailwarn-' + tpeDay(now), '異常：');
+    } catch (e) { /* 略 */ }
     return out;
   };
 
@@ -889,13 +938,15 @@ export function installPay(Hub, H) {
         .map((e) => { let d = {}; try { d = JSON.parse(e.detail); } catch (x) { d = {}; } return { id: e.id, at: e.at, oid: e.oid, kind: e.kind, by: d.by || '', from: d.from || '', to: d.to || '', email: d.email || '', detail: d }; });
       /* 12-02 付費統整 B：站主通知信收件人來源（env＝Worker 另設了 NOTIFY_EMAIL；default＝用 payNotifyOwner 的程式預設）。只回來源不回信箱 */
       const notifySrc = this.env.NOTIFY_EMAIL ? 'env' : 'default';
-      return this.json(req, { now, reqs, orders, refunds, subs, anomalies, expiring, events, audit, bank: this.payBank(), promo: this.payPromoCfg(), promoDefault: PAY_PROMO, test: this.ecCfg().test, status: PAY_STATUS, notifySrc });
+      return this.json(req, { now, reqs, orders, refunds, subs, anomalies, expiring, events, audit, bank: this.payBank(), promo: this.payPromoCfg(), promoDefault: PAY_PROMO, test: this.ecCfg().test, status: PAY_STATUS, notifySrc, mail: this.payMailHealth() });
     },
     '/v1/admin/pay/confirm': async function (req, b) {
       const v = await this.admin(req, b); if (!v) return this.json(req, { error: 'forbidden' }, 403);
       this.payInit();
       const o = this.payOrder(b.id);
       if (!o || o.method !== 'bank') return this.json(req, { error: 'not_found' }, 404);
+      /* 12-02 付費統整 P0①：測試單不准人工核款開通（測試資料不能變成真的權限） */
+      if (o.test) return this.json(req, { error: 'test_order', msg: '這是測試單，不能確認入帳' }, 409);
       /* 重複按／另一位管理者已確認：不重複開通，回是誰、何時開通的 */
       if (o.applied) return this.json(req, { ok: true, dup: true, order: admOrder(o), ...this.payLastBy(o.id) });
       const stC = this.payStale(o, b); if (stC) return this.json(req, stC, 409);
@@ -1180,7 +1231,7 @@ export function installPay(Hub, H) {
       this.paySet(o.id, { pay_type: f.PaymentType || o.pay_type, pay_info: JSON.stringify(info), rtn_msg: f.RtnMsg || '' });
       return txt('1|OK');
     }
-    if (!o.applied && o.status === 'pending') this.paySet(o.id, { status: 'failed', rtn_msg: subClean(f.RtnMsg, 120) });
+    if (!o.applied && o.status === 'pending') { this.paySet(o.id, { status: 'failed', rtn_msg: subClean(f.RtnMsg, 120) }); this.payFailTell(o, `綠界回覆 ${rc}：${subClean(f.RtnMsg, 120)}`); }
     return txt('1|OK');
   };
   Hub.prototype.payPeriodNotify = async function (req) {
@@ -1191,7 +1242,14 @@ export function installPay(Hub, H) {
     this.payEv(f.MerchantTradeNo, 'period_notify', { RtnCode: f.RtnCode, Amount: f.Amount, TotalSuccessTimes: f.TotalSuccessTimes });
     if (!p || !p.recur) return txt('0|Order Not Found', 404);
     if (String(f.SimulatePaid) === '1') return txt('1|OK');
-    if (String(f.RtnCode) !== '1') { this.paySet(p.id, { rtn_msg: '續扣失敗：' + subClean(f.RtnMsg, 100) }); return txt('1|OK'); }
+    if (String(f.RtnCode) !== '1') {
+      this.paySet(p.id, { rtn_msg: '續扣失敗：' + subClean(f.RtnMsg, 100) });
+      /* 12-02 付費統整 P0②：續扣失敗 → 站主＋會員（同一期同一天只通知一次） */
+      const k = p.id + '-' + (parseInt(f.TotalSuccessTimes, 10) || 0) + '-' + tpeDay(this.now());
+      this.payAlert(p, `信用卡續扣失敗 ${p.id}`, `綠界回覆 ${subClean(f.RtnCode, 20)}：${subClean(f.RtnMsg, 120)}\n訂單：${p.id}｜${p.plan_name}｜NT$ ${p.amount}｜${p.email}`, 'pfail-' + k);
+      this.payTell(p.email, '信用卡自動扣款失敗', `你的訂單 ${p.id}（${p.plan_name}・${p.period === 'year' ? '年繳' : '月繳'}）這一期信用卡自動扣款沒有成功（${subClean(f.RtnMsg, 80) || '銀行未授權'}）。\n請確認卡片額度或有效期限；方案到期後若仍未扣款成功會回到註冊會員，也可以到網站「訂閱方案」改用其他方式續訂。`, 'pfail-' + k);
+      return txt('1|OK');
+    }
     const n = parseInt(f.TotalSuccessTimes, 10) || 1;
     const r = this.payPeriodCharge(p, n, { amount: f.Amount, trade_no: f.Gwsr || '', paid_at: parseTpe(f.ProcessDate) || this.now(), msg: f.RtnMsg }, 'period_notify');
     if (!r.ok && r.error === 'activate_failed') return txt('0|Activate Failed', 500);

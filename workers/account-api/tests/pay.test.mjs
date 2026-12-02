@@ -984,3 +984,63 @@ test('早鳥價鎖定 12-02：先買的人之後調漲照原價續訂；新會�
   db.prepare("UPDATE plans SET price = 199 WHERE id = 'plus'").run();
   assert.equal((await quote()).amount, 199, '降價時照較低的新價');
 });
+
+/* ============================================================ 12-02 付費統整 P0 止漏（docs/site_plan/20261202_付費系統統整.md） */
+const ownerN = (db, like) => db.prepare("SELECT COUNT(*) AS c FROM user_notices WHERE email = 'andy@example.com' AND title LIKE ?").get(like).c;
+test('P0①：轉帳核款擋測試單', async () => {
+  const { hub, db, bob, andy } = await setup();
+  await pj(hub, '/v1/admin/pay/bank/put', { t: andy, bank_name: '測試銀行', bank_code: '999', account: '0000-1111-2222', holder: '測試戶名' });
+  const c = (await pj(hub, '/v1/pay/bank/create', { t: bob, plan: 'plus', period: 'month' })).j;
+  await pj(hub, '/v1/pay/bank/report', { t: bob, name: '鮑伯', id: c.id, last5: '54321', date: '2026-10-11' });
+  db.prepare('UPDATE orders SET test = 1 WHERE id = ?').run(c.id);
+  const r = await pj(hub, '/v1/admin/pay/confirm', { t: andy, id: c.id, received: 299 });
+  assert.deepEqual([r.s, r.j.error], [409, 'test_order']);
+  assert.equal(ord(db, c.id).applied, 0, '沒有開通');
+});
+test('P0②：付款失敗、續扣失敗 → 站主＋會員各一次（重送不重複）；測試未開通 → 站主', async () => {
+  const { hub, db, bob } = await setup();
+  const c = await ecCreate(hub, bob);
+  db.prepare('UPDATE orders SET test = 0 WHERE id = ?').run(c.id);   // 模擬正式單（測試單不通知會員）
+  await notify(hub, c.id, 299, { RtnCode: '10100248', RtnMsg: '拒絕交易' });
+  await notify(hub, c.id, 299, { RtnCode: '10100248', RtnMsg: '拒絕交易' });
+  assert.equal(ord(db, c.id).status, 'failed');
+  assert.equal(ownerN(db, '異常：綠界付款失敗%'), 1, '站主鈴鐺一則');
+  assert.equal(db.prepare("SELECT COUNT(*) AS c FROM user_notices WHERE email = 'bob@example.com' AND title = '付款沒有成功'").get().c, 1, '會員一則');
+  const p = await ecCreate(hub, bob, { recur: true, plan: 'pro' });
+  await notify(hub, p.id, p.amount);
+  for (let i = 0; i < 2; i++) await form(hub, '/v1/pay/ecpay/period', { MerchantTradeNo: p.id, RtnCode: '10100058', RtnMsg: '額度不足', Amount: String(p.amount), TotalSuccessTimes: '1', SimulatePaid: '0' });
+  assert.equal(ownerN(db, '異常：信用卡續扣失敗%'), 1, '續扣失敗站主一則');
+  assert.equal(db.prepare("SELECT COUNT(*) AS c FROM user_notices WHERE email = 'bob@example.com' AND title = '信用卡自動扣款失敗'").get().c, 1);
+  const { hub: h2, db: d2, bob: b2 } = await setup({ PAY_TEST_ACTIVATE: '0' });
+  const t = await ecCreate(h2, b2);
+  await notify(h2, t.id, 299);
+  assert.equal(ord(d2, t.id).applied, 0);
+  assert.equal(ownerN(d2, '異常：測試模式付款未開通%'), 1, '測試未開通也通知站主（標題註明測試）');
+});
+test('P0③：到期前 7 天／1 天提醒，每天一次、冪等；有自動續扣的不發；站主彙總', async () => {
+  const { hub, db, bob } = await setup();
+  const ins = (em, plan, exp) => db.prepare('INSERT OR REPLACE INTO perm (email, plan, over, updated, expires) VALUES (?, ?, ?, ?, ?)').run(em, plan, '{}', clock, exp);
+  ins('bob@example.com', 'plus', clock + 5 * DAY);
+  ins('carol@example.com', 'plus', clock + 12 * DAY);
+  ins('dan@example.com', 'plus', clock + 3 * DAY);
+  db.prepare("INSERT INTO orders (id, uid, email, plan, plan_name, period, amount, method, recur, status, applied, period_state, created) VALUES ('LGAUTO000001', 'x', 'dan@example.com', 'plus', 'Plus', 'month', 299, 'ecpay', 1, 'active', 1, 'active', ?)").run(clock);
+  assert.equal(hub.payRemind(clock), 1, '只提醒 bob（carol 還沒進 7 天、dan 有自動續扣）');
+  assert.equal(hub.payRemind(clock), null, '同一天只掃一次');
+  assert.ok(db.prepare("SELECT 1 FROM user_notices WHERE email = 'bob@example.com' AND title LIKE '方案 5 天後到期%'").get());
+  assert.equal(ownerN(db, '到期提醒：%'), 1, '站主彙總一則');
+  clock += 4 * DAY;
+  assert.equal(hub.payRemind(clock), 1, '剩 1 天再提醒一次');
+  assert.ok(db.prepare("SELECT 1 FROM user_notices WHERE email = 'bob@example.com' AND title LIKE '方案明天到期%'").get());
+  clock += DAY / 24; hub.setKv('pay_remind_day', '');
+  assert.equal(hub.payRemind(clock), 0, '同一階段不重發');
+});
+test('P0④：寄信失敗累積到門檻 → 管理頁 mail.warn ＋站主鈴鐺（每天一則）', async () => {
+  const { hub, db, andy } = await setup({ RESEND_API_KEY: 'k', MAIL_FROM: 'a@b.c' });
+  let l = (await pj(hub, '/v1/admin/pay/list', { t: andy })).j;
+  assert.equal(l.mail.warn, false);
+  for (let i = 0; i < 3; i++) db.prepare("INSERT INTO mail_out (id, email, subject, body, created, status, tries, msg) VALUES (?, 'x@y.z', 's', 'b', ?, 'pending', 5, 'HTTP 403 x')").run('m' + i, clock - DAY);
+  l = (await pj(hub, '/v1/admin/pay/list', { t: andy })).j;
+  assert.deepEqual([l.mail.warn, l.mail.failed, l.mail.lastErr], [true, 3, 'HTTP 403 x']);
+  await hub.paySweep(); await hub.paySweep();
+  assert.equal(ownerN(db, '異常：寄信異常%'), 1);
+});

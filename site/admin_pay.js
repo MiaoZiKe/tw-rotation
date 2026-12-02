@@ -153,6 +153,7 @@
     v.innerHTML = `<div class="card pay" id="payAdm">
       <div class="hd"><h3>付款與訂單</h3>${d.test ? '<span class="tst" title="綠界正式金鑰還沒設：綠界付款走測試環境">綠界測試模式</span>' : ''}
         <span class="anom${nAn ? '' : ' zero'}" id="payAnom" title="已付款但沒開通、開通出錯、金額不符">異常 ${nAn}</span>
+        ${d.mail && d.mail.warn ? `<span class="anom" style="background:#e5484d;color:#fff" id="payMailWarn" title="${esc(d.mail.configured ? '最近一次錯誤：' + (d.mail.lastErr || '（無）') : 'RESEND_API_KEY／MAIL_FROM 沒設，通知信不會寄出')}">⚠️ 寄信異常${d.mail.configured ? ` ${d.mail.failed} 封寄不出去` : '：寄信服務沒設定'}（站內鈴鐺照常）</span>` : ''}
         ${nRev ? `<span class="anom" style="background:var(--amber);color:#04121a" id="payRevCnt">待確認轉帳 ${nRev}</span>` : ''}
         ${nReq ? `<span class="anom" style="background:#e5484d;color:#fff;cursor:pointer" id="payReqCnt" title="會員按了取消訂閱或申請退款，還沒處理">待處理申請 ${nReq}</span>` : ''}
         <span class="sp"></span>${d.notifySrc ? `<small class="muted" id="payNotifySrc" title="站主通知信（新單、付款、異常）的收件人設定來源">站主通知信：${d.notifySrc === 'env' ? 'Worker 另設的 NOTIFY_EMAIL' : '程式預設信箱'}</small>` : ''}<button type="button" id="payReload">重新整理</button></div>
