@@ -1,6 +1,10 @@
 /* 2026-12-02 Andy：科技透明圈「文章」先拿掉，IG 入口（articles.js paintStage 的 #artStage a.tcigl）。
-   12-02 Andy「放這邊太浪費空間幫我優化」：不再獨佔一列，縮成與分類鈕同高的小膠囊，併到「全部／半導體上游…其他」那排；
-   桌機靠右（articles.js margin-left:auto），手機（≤640 的 m4）當同排最後一顆、跟著橫向捲動。 */
+   12-02 Andy「放這邊太浪費空間幫我優化」：不再獨佔一列，縮成與分類鈕同高的小膠囊，併到「全部／半導體上游…其他」那排；桌機靠右（articles.js margin-left:auto）。
+   12-02 Andy「手機版太不明顯」：手機（≤640 的 m4）鈕列可橫捲，入口原本排最後要滑才看得到 → 改成黏在那排最右邊（position:sticky），
+   不用滑就看得到；只留 LOGO＋「IG」省寬度、帳號放在 aria-label；金色邊框＋左側遮罩，捲過去的分類鈕不會透出來。 */
 @media (max-width:640px){
-  :root.m4 #artStage .tcigl{margin-left:0;height:auto;align-self:stretch}
+  :root.m4 #artStage .tcigl{position:sticky;right:0;z-index:1;margin-left:auto;height:auto;align-self:stretch;padding:0 12px 0 6px;
+    border:1.5px solid #e3b341;color:#e3b341;background:var(--panel);box-shadow:-10px 0 10px -2px var(--bg,var(--panel))}
+  :root.m4 #artStage .tcigl .tcigt b{color:#e3b341}
+  :root.m4 #artStage .tcigl .tcigt small{display:none}
 }
