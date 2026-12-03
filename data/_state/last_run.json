@@ -1,225 +1,216 @@
 {
   "steps": {
-    "twse.price_daily": {
-      "ok": true,
-      "rows": 1343,
-      "seconds": 1.6
-    },
-    "price_daily": {
-      "stored": 2358
-    },
-    "twse.valuation": {
-      "ok": true,
-      "rows": 1088,
-      "seconds": 0.2
-    },
-    "valuation_daily": {
-      "stored": 1088
-    },
-    "twse.index": {
-      "ok": true,
-      "rows": 266,
-      "seconds": 0.2
-    },
-    "index_daily": {
-      "stored": 266
-    },
-    "twse.market": {
-      "ok": true,
-      "rows": 2,
-      "seconds": 0.2
-    },
-    "market_daily": {
-      "stored": 1
-    },
-    "tpex.price_daily": {
-      "ok": true,
-      "rows": 1016,
-      "seconds": 9.2
-    },
-    "mis.date_check": {
-      "mis_date": "2026-12-03",
-      "openapi_date": "2026-12-02",
-      "lake_latest": "2026-12-02",
-      "twse_rows_on_mis_date": 0,
-      "min_needed": 800,
-      "session_closed": true,
-      "will_fill": true
-    },
-    "mis.price_snapshot": {
-      "ok": true,
-      "rows": 2358,
-      "seconds": 10.6
-    },
-    "mis.market_snapshot": {
-      "ok": true,
-      "rows": 1,
-      "seconds": 0.2
-    },
-    "intraday.since": {
-      "since": "2026-12-02T13:00:00+08:00",
-      "codes": 2044,
-      "skipped_no_data": 0,
-      "period": "8d",
-      "lake_last": "2026-12-02T13:00:00+08:00",
-      "got_codes": 2040,
-      "rows": 9202
-    },
-    "yahoo.intraday_60m": {
-      "ok": true,
-      "rows": 9202,
-      "seconds": 132.8
-    },
-    "intraday_60m": {
-      "stored": 9202
-    },
-    "yahoo.index_intraday": {
-      "ok": true,
-      "rows": 46,
-      "seconds": 0.6
-    },
-    "index_intraday": {
-      "stored": 840
-    },
     "tape.collect": {
       "ok": true,
       "rows": 0,
       "seconds": 0.1,
       "skipped": "沒有待補的交易日"
     },
-    "mis.index_minute": {
+    "inst_official": {
       "ok": true,
-      "rows": 840,
-      "seconds": 3.7
-    },
-    "news.collect": {
-      "ok": true,
-      "rows": 135,
-      "seconds": 8.0
-    },
-    "news": {
-      "stored": 111
-    },
-    "news.broker_views": {
-      "ok": true,
-      "rows": 1,
-      "seconds": 0.0
-    },
-    "broker_views": {
-      "stored": 1
-    },
-    "mops.material_news": {
-      "ok": true,
-      "rows": 84,
-      "seconds": 1.6
-    },
-    "material_news": {
-      "stored": 0
-    },
-    "risk.punish": {
-      "ok": true,
-      "rows": 12,
-      "seconds": 6.9
-    },
-    "risk_punish": {
-      "stored": 2
-    },
-    "risk.notice": {
-      "ok": true,
-      "rows": 22,
-      "seconds": 0.6
-    },
-    "risk_notice": {
-      "stored": 0
-    },
-    "finmind.index_ohlc": {
-      "ok": false,
-      "rows": 0,
-      "seconds": 0.5
-    },
-    "finmind.futures_ohlc": {
-      "ok": false,
-      "rows": 0,
-      "seconds": 0.0
-    },
-    "finmind.market_institutional": {
-      "ok": false,
-      "rows": 0,
-      "seconds": 0.0
-    },
-    "mktfut.margin_total": {
-      "ok": false,
-      "rows": 0
-    },
-    "mktfut.fut_inst": {
-      "ok": false,
-      "rows": 0
-    },
-    "mktfut.fut_oi": {
-      "ok": false,
-      "rows": 0
-    },
-    "optivx.daily": {
-      "ok": false,
-      "rows": 0,
-      "seconds": 0.0,
-      "error": "FinMind 沒回應或額度用完"
-    },
-    "margin_total_otc": {
-      "stored": 0
-    },
-    "tpex.margin_total_otc": {
-      "ok": true,
-      "rows": 1,
+      "rows": 875,
+      "date": "2026-12-03",
       "diag": [
         {
-          "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_margin_balance",
+          "url": "https://openapi.twse.com.tw/v1/swagger.json",
           "http": 200,
-          "head": "[ {\"Date\":\"1151202\",\"SecuritiesCompanyCode\":\"00411A\",\"CompanyName\":\"主動統一前沿科技\",\"MarginPurchaseBalancePreviousDay\":\"22985\",\"MarginPurchase\":\"125\",\"MarginSales\":\"122\",\"CashRedemption\":\"0\",\"MarginPurchase"
+          "head": "{\"swagger\":\"2.0\",\"info\":{\"description\":\"\\u672c\\u5e73\\u81fa\\u63d0\\u4f9b\\u81fa\\u7063\\u8b49\\u5238\\u4ea4\\u6613\\u6240\\u670d\\u52d9API\\uff0c\\u6b61\\u8fce\\u5404\\u4f4d\\u4ecb\\u63a5\\u4f7f\\u7528\\u3002<br><br>[\\u4f"
+        },
+        {
+          "swagger": "https://openapi.twse.com.tw/v1/swagger.json",
+          "n_paths": 143,
+          "fund_paths": [
+            "/fund/MI_QFIIS_cat",
+            "/fund/MI_QFIIS_sort_20"
+          ]
+        },
+        {
+          "swagger_path": "/fund/MI_QFIIS_cat",
+          "summary": "集中市場外資及陸資投資類股持股比率表"
+        },
+        {
+          "swagger_path": "/fund/MI_QFIIS_sort_20",
+          "summary": "集中市場外資及陸資持股前 20 名彙總表"
+        },
+        {
+          "url": "https://openapi.twse.com.tw/v1/fund/T86",
+          "http": 200,
+          "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\"> <head> <meta http-equiv=\"Content-T"
+        },
+        {
+          "url": "https://openapi.twse.com.tw/v1/fund/TWT38U",
+          "http": 200,
+          "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\"> <head> <meta http-equiv=\"Content-T"
+        },
+        {
+          "url": "https://openapi.twse.com.tw/v1/fund/TWT43U",
+          "http": 200,
+          "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\"> <head> <meta http-equiv=\"Content-T"
+        },
+        {
+          "url": "https://openapi.twse.com.tw/v1/fund/TWT44U",
+          "http": 200,
+          "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\"> <head> <meta http-equiv=\"Content-T"
+        },
+        {
+          "url": "https://openapi.twse.com.tw/v1/fund/MI_QFIIS_cat",
+          "http": 200,
+          "head": "[ {\"IndustryCat\":\"ETF\",\"Numbers\":\"252\",\"ShareNumber\":\"309293136260\",\"ForeignMainlandAreaShare\":\"5686261897\",\"Percentage\":\"1.84\"}, {\"IndustryCat\":\"水泥工業\",\"Numbers\":\"8\",\"ShareNumber\":\"14107198706\",\"Forei"
+        },
+        {
+          "url": "https://openapi.twse.com.tw/v1/fund/MI_QFIIS_cat",
+          "cols": [
+            "IndustryCat",
+            "Numbers",
+            "ShareNumber",
+            "ForeignMainlandAreaShare",
+            "Percentage"
+          ],
+          "n": 36
+        },
+        {
+          "url": "https://openapi.twse.com.tw/v1/fund/MI_QFIIS_sort_20",
+          "http": 200,
+          "head": "[ {\"Rank\":\"1\",\"Code\":\"2923\",\"Name\":\"鼎固-KY\",\"ShareNumber\":\"1740296982\",\"AvailableShare\":\"7314419\",\"SharesHeld\":\"1732982563\",\"AvailableInvestPer\":\"0.42\",\"SharesHeldPer\":\"99.57\",\"Upperlimit\":\"100.00\"}, {"
+        },
+        {
+          "url": "https://openapi.twse.com.tw/v1/fund/MI_QFIIS_sort_20",
+          "cols": [
+            "Rank",
+            "Code",
+            "Name",
+            "ShareNumber",
+            "AvailableShare",
+            "SharesHeld",
+            "AvailableInvestPer",
+            "SharesHeldPer",
+            "Upperlimit"
+          ],
+          "n": 20
+        },
+        {
+          "market": "上市",
+          "rows": 0,
+          "parts": []
+        },
+        {
+          "url": "https://www.tpex.org.tw/openapi/swagger.json",
+          "http": 200,
+          "head": "{\"openapi\":\"3.0.0\",\"info\":{\"description\":\"\\u672c\\u5e73\\u81fa\\u63d0\\u4f9b\\u6ac3\\u6aaf\\u8cb7\\u8ce3\\u5e02\\u5834\\u8cc7\\u6599\\u670d\\u52d9API\\uff0c\\u5305\\u542b\\u4e0a\\u6ac3\\u3001\\u8208\\u6ac3\\u3001\\u5275\\u6ac"
+        },
+        {
+          "swagger": "https://www.tpex.org.tw/openapi/swagger.json",
+          "n_paths": 225,
+          "fund_paths": [
+            "/tpex_opfund_latest",
+            "/tpex_opfund_market_highlight",
+            "/tpex_opfund_recommended_dealer"
+          ]
+        },
+        {
+          "swagger_path": "/tpex_3insti_qfii",
+          "summary": "上櫃僑外資及陸資持股比例排行表"
+        },
+        {
+          "swagger_path": "/tpex_3insti_qfii_industry",
+          "summary": "上櫃各類股僑外資及陸資持股比例表"
+        },
+        {
+          "swagger_path": "/tpex_3insti_daily_trading",
+          "summary": "上櫃股票三大法人買賣明細資訊"
+        },
+        {
+          "swagger_path": "/tpex_3insti_dealer_trading",
+          "summary": "上櫃股票自營商買賣超彙總表"
+        },
+        {
+          "swagger_path": "/tpex_3insti_summary",
+          "summary": "上櫃股票三大法人買賣金額彙總表"
+        },
+        {
+          "swagger_path": "/tpex_3insti_trading",
+          "summary": "上櫃股票投信買賣超彙總表"
+        },
+        {
+          "swagger_path": "/tpex_3insti_qfii_trading",
+          "summary": "上櫃股票外資及陸資買賣超彙總表"
+        },
+        {
+          "url": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
+          "http": 200,
+          "head": "[ {\"Date\":\"1151203\",\"SecuritiesCompanyCode\":\"00411A\",\"CompanyName\":\"主動統一前沿科技\",\"Foreign Investors include Mainland Area Investors (Foreign Dealers excluded)-Total Buy\":\"7889000\",\" Foreign Investors inc"
+        },
+        {
+          "market": "上櫃",
+          "rows": 875,
+          "parts": [
+            875
+          ]
         }
       ]
     },
+    "margin_total": {
+      "stored": 0
+    },
+    "mktfut.margin_total": {
+      "ok": true,
+      "rows": 8
+    },
+    "fut_inst": {
+      "stored": 0
+    },
+    "mktfut.fut_inst": {
+      "ok": true,
+      "rows": 81
+    },
+    "fut_oi": {
+      "stored": 0
+    },
+    "mktfut.fut_oi": {
+      "ok": true,
+      "rows": 27
+    },
+    "finmind.institutional_bulk": {
+      "ok": true,
+      "rows": 875,
+      "seconds": 0.4
+    },
+    "inst_daily": {
+      "stored": 110
+    },
+    "institutional_codes": {
+      "requested": 465,
+      "returned": 110
+    },
+    "finmind.institutional": {
+      "ok": true,
+      "rows": 110,
+      "seconds": 24.0
+    },
+    "inst_flags": {
+      "rebuild": true,
+      "post": true
+    },
     "build_payload": {
-      "ok": true
+      "ok": true,
+      "deferred": true
     }
   },
   "errors": [],
-  "empty": [
-    "finmind.index_ohlc",
-    "finmind.futures_ohlc",
-    "finmind.market_institutional",
-    "optivx.daily"
-  ],
+  "empty": [],
   "gaps": [],
   "rebuilt": [],
-  "phase": "price",
-  "provisional_date": "2026-12-03",
-  "index_minute_days": {
-    "FUT": [
-      "2026-12-03"
-    ],
-    "OTC": [
-      "2026-12-03"
-    ],
-    "TSE": [
-      "2026-12-03"
-    ]
-  },
-  "started_at": "2026-12-03T07:48:20.769946+00:00",
-  "finished_at": "2026-12-03T08:17:40.901814+00:00",
-  "duration_seconds": 1760.1,
-  "trade_date": "2026-12-02",
-  "complete": true,
+  "phase": "inst",
   "freshness": {
     "trade_date": "2026-12-03",
     "tables": {
       "inst_daily": {
         "label": "個股三大法人",
-        "latest": "2026-12-02",
-        "rows": 0,
+        "latest": "2026-12-03",
+        "rows": 992,
         "median": 2228.5,
         "status": "pending",
-        "reason": "behind"
+        "reason": "thin"
       },
       "inst_market_daily": {
         "label": "全市場三大法人金額",
@@ -258,288 +249,10 @@
     "warn_labels": []
   },
   "warn": [],
-  "finmind_budget_left": 0,
-  "tables": [
-    {
-      "table": "price_daily",
-      "rows": 10060054,
-      "latest": "2026-12-03"
-    },
-    {
-      "table": "valuation_daily",
-      "rows": 60730,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "margin_daily",
-      "rows": 2735358,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "margin_total",
-      "rows": 1435,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "margin_total_otc",
-      "rows": 19,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "fut_inst",
-      "rows": 12234,
-      "latest": "2026-12-03"
-    },
-    {
-      "table": "fut_oi",
-      "rows": 3444,
-      "latest": "2026-12-03"
-    },
-    {
-      "table": "opt_pc",
-      "rows": 4542,
-      "latest": "2026-10-30"
-    },
-    {
-      "table": "opt_ivx",
-      "rows": 945,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "index_daily",
-      "rows": 14973,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "market_daily",
-      "rows": 63,
-      "latest": "2026-12-03"
-    },
-    {
-      "table": "inst_daily",
-      "rows": 5542659,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "inst_market_daily",
-      "rows": 1435,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "inst_market_first",
-      "rows": 28,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "paper/ledger",
-      "rows": 185,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "paper/satellite",
-      "rows": 15,
-      "latest": "2026-11-10"
-    },
-    {
-      "table": "paper/e2sat_holdings",
-      "rows": 234,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "paper/swing_signals",
-      "rows": 50,
-      "latest": "2026-11-19"
-    },
-    {
-      "table": "paper/swing_holdings",
-      "rows": 22,
-      "latest": "2026-11-05"
-    },
-    {
-      "table": "paper/swing_watch",
-      "rows": 407,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "risk_notice",
-      "rows": 407,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "risk_punish",
-      "rows": 87,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "revenue_monthly",
-      "rows": 301427,
-      "latest": "2026-10"
-    },
-    {
-      "table": "financial_q",
-      "rows": 99192,
-      "latest": "—"
-    },
-    {
-      "table": "balance_q",
-      "rows": 95795,
-      "latest": "—"
-    },
-    {
-      "table": "dividend",
-      "rows": 1223,
-      "latest": "—"
-    },
-    {
-      "table": "shareholding_weekly",
-      "rows": 904876,
-      "latest": "2026-11-27"
-    },
-    {
-      "table": "company_info",
-      "rows": 3196,
-      "latest": "—"
-    },
-    {
-      "table": "nonmgr_salary",
-      "rows": 0,
-      "latest": "—"
-    },
-    {
-      "table": "news",
-      "rows": 16193,
-      "latest": "2026-12-03"
-    },
-    {
-      "table": "broker_views",
-      "rows": 428,
-      "latest": "2026-12-03"
-    },
-    {
-      "table": "intl_daily",
-      "rows": 42879,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "macro",
-      "rows": 15706,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "macro_calendar",
-      "rows": 27,
-      "latest": "2026-12-23"
-    },
-    {
-      "table": "dividend_events",
-      "rows": 26156,
-      "latest": "—"
-    },
-    {
-      "table": "dividend_results",
-      "rows": 26890,
-      "latest": "2026-11-27"
-    },
-    {
-      "table": "next_wave_forward",
-      "rows": 232,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "etf_dividend_events",
-      "rows": 4532,
-      "latest": "—"
-    },
-    {
-      "table": "etf_holdings",
-      "rows": 1057307,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "etf_holdings_monthly",
-      "rows": 9115,
-      "latest": "2026-10-31"
-    },
-    {
-      "table": "index_ohlc",
-      "rows": 21011,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "intraday_60m",
-      "rows": 7722922,
-      "latest": "—"
-    },
-    {
-      "table": "tape_5m",
-      "rows": 655565,
-      "latest": "—"
-    },
-    {
-      "table": "index_intraday",
-      "rows": 403889,
-      "latest": "—"
-    },
-    {
-      "table": "material_news",
-      "rows": 7446,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "company_website",
-      "rows": 898,
-      "latest": "—"
-    },
-    {
-      "table": "daytrade_daily",
-      "rows": 769836,
-      "latest": "2026-12-02"
-    },
-    {
-      "table": "sbl_daily",
-      "rows": 841747,
-      "latest": "2026-11-30"
-    },
-    {
-      "table": "insider_holding",
-      "rows": 5941,
-      "latest": "2026-10"
-    },
-    {
-      "table": "bigsmall_daily",
-      "rows": 456,
-      "latest": "2026-12-03"
-    }
-  ],
-  "groups_health": {
-    "reviewed": "2026-09-21",
-    "days_since_review": 73,
-    "is_stale": false,
-    "group_count": 95,
-    "code_count": 444,
-    "multi_group_codes": {
-      "2317": 2,
-      "2354": 2,
-      "2467": 2,
-      "2486": 2,
-      "3008": 2,
-      "3017": 2,
-      "3211": 2,
-      "3324": 2,
-      "3653": 2,
-      "3711": 2,
-      "4938": 2,
-      "5269": 2,
-      "5289": 2,
-      "5351": 2,
-      "5388": 2,
-      "6121": 2,
-      "6223": 2,
-      "6239": 2,
-      "6285": 2,
-      "6789": 2,
-      "6805": 2
-    },
-    "empty_groups": []
-  }
+  "started_at": "2026-12-03T08:51:43.621052+00:00",
+  "finished_at": "2026-12-03T08:52:26.182738+00:00",
+  "duration_seconds": 42.6,
+  "trade_date": "2026-12-03",
+  "complete": true,
+  "finmind_budget_left": 0
 }
