@@ -1,0 +1,27 @@
+name: mis 分時檔探測（暫時）
+on:
+  push:
+    branches: [probe/mis-ohlc]
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for i in TSE OTC; do
+            curl -s -m 20 -H "Referer: https://mis.twse.com.tw/stock/index.jsp" -H "User-Agent: Mozilla/5.0" -D /tmp/h.$i -o /tmp/b.$i "https://mis.twse.com.tw/stock/data/mis_ohlc_$i.txt"
+            echo "== $i"; head -12 /tmp/h.$i; wc -c /tmp/b.$i
+            python3 - <<PY
+          import json,datetime
+          j=json.load(open('/tmp/b.$i'))
+          print('keys',list(j.keys()))
+          print('info',(j.get('infoArray') or [{}])[0])
+          o=j.get('ohlcArray') or []
+          print('n',len(o)); print('first',o[:1]); print('last',o[-2:])
+          for p in (o[:1]+o[-1:]):
+              print(datetime.datetime.utcfromtimestamp(int(p['t'])/1000+8*3600))
+          print('rtcode',j.get('rtcode'),j.get('lastDatetime'))
+          PY
+          done
+          curl -s -m 20 -H "Referer: https://mis.twse.com.tw/stock/index.jsp" "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?json=1&delay=0&ex_ch=otc_o00.tw%7Ctse_t00.tw" | head -c 900
