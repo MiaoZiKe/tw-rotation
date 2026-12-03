@@ -66,9 +66,81 @@
   "disclaimer": "研究用，不是買賣建議，不會下單。",
   "start": "2026-10-29",
   "status": "ok",
-  "rows_added": 0,
+  "rows_added": 2,
   "signal_rows_added": 0,
-  "data_last": "2026-12-02",
+  "data_last": "2026-12-03",
+  "watch_top": [
+   {
+    "rank": 1,
+    "code": "3029",
+    "name": "零壹",
+    "group": "ind_資訊服務業",
+    "score": 99.0
+   },
+   {
+    "rank": 2,
+    "code": "6416",
+    "name": "瑞祺電通",
+    "group": "ind_通信網路業",
+    "score": 98.2
+   },
+   {
+    "rank": 3,
+    "code": "3701",
+    "name": "大眾控",
+    "group": "ind_電腦及週邊設備業",
+    "score": 93.7
+   },
+   {
+    "rank": 4,
+    "code": "6108",
+    "name": "競國",
+    "group": "ind_電子零組件業",
+    "score": 92.5
+   },
+   {
+    "rank": 5,
+    "code": "6667",
+    "name": "信紘科",
+    "group": "semi_facility",
+    "score": 92.4
+   },
+   {
+    "rank": 6,
+    "code": "4916",
+    "name": "事欣科",
+    "group": "ems",
+    "score": 92.2
+   },
+   {
+    "rank": 7,
+    "code": "3715",
+    "name": "定穎投控",
+    "group": "pcb_rigid",
+    "score": 91.9
+   },
+   {
+    "rank": 8,
+    "code": "6221",
+    "name": "晉泰",
+    "group": "ind_資訊服務業",
+    "score": 90.5
+   },
+   {
+    "rank": 9,
+    "code": "2480",
+    "name": "敦陽科",
+    "group": "ind_資訊服務業",
+    "score": 90.3
+   },
+   {
+    "rank": 10,
+    "code": "6199",
+    "name": "天品",
+    "group": "ind_其他",
+    "score": 90.3
+   }
+  ],
   "SWING": {
    "nav": 9349730.902114296,
    "positions": [],
@@ -80,5 +152,5 @@
    "tomorrow_candidates": []
   }
  },
- "generated": "2026-12-03T07:14Z"
+ "generated": "2026-12-03T08:17Z"
 }
