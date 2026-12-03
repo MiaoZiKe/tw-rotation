@@ -3,7 +3,7 @@
     "twse.price_daily": {
       "ok": true,
       "rows": 1343,
-      "seconds": 1.7
+      "seconds": 1.9
     },
     "price_daily": {
       "stored": 0
@@ -27,7 +27,7 @@
     "twse.market": {
       "ok": true,
       "rows": 2,
-      "seconds": 0.2
+      "seconds": 0.1
     },
     "market_daily": {
       "stored": 0
@@ -35,7 +35,7 @@
     "tpex.price_daily": {
       "ok": true,
       "rows": 1016,
-      "seconds": 16.7
+      "seconds": 12.4
     },
     "mis.date_check": {
       "mis_date": "2026-12-03",
@@ -49,7 +49,7 @@
     "mis.price_snapshot": {
       "ok": true,
       "rows": 0,
-      "seconds": 2.1,
+      "seconds": 1.9,
       "skipped": "mis 2026-12-03 不用補：上市已有 1342 檔"
     },
     "intraday.since": {
@@ -64,13 +64,13 @@
     "yahoo.intraday_60m": {
       "ok": true,
       "rows": 0,
-      "seconds": 139.3,
+      "seconds": 158.4,
       "skipped": "Yahoo 回 2040 檔、都已在湖裡（湖最後一根 2026-12-03T13:00:00+08:00），沒有新的 60 分 K"
     },
     "yahoo.index_intraday": {
       "ok": true,
       "rows": 0,
-      "seconds": 0.6,
+      "seconds": 1.9,
       "skipped": "Yahoo 回 138 列、都已在湖裡，沒有新的 60／15 分 K"
     },
     "tape.collect": {
@@ -82,10 +82,10 @@
     "mis.index_minute": {
       "ok": true,
       "rows": 840,
-      "seconds": 1.4
+      "seconds": 2.6
     },
     "index_intraday": {
-      "stored": 1081
+      "stored": 1350
     },
     "taifex.futures_minute": {
       "ok": true,
@@ -96,15 +96,15 @@
     "twse.margin": {
       "ok": true,
       "rows": 1315,
-      "seconds": 1.7
+      "seconds": 1.0
     },
     "margin_daily": {
-      "stored": 1313
+      "stored": 0
     },
     "twse.company_info": {
       "ok": true,
       "rows": 1098,
-      "seconds": 0.6
+      "seconds": 0.5
     },
     "company_info": {
       "stored": 0
@@ -112,13 +112,13 @@
     "finmind.stock_info": {
       "ok": true,
       "rows": 3196,
-      "seconds": 0.9,
+      "seconds": 0.7,
       "added": 2097
     },
     "twse.revenue": {
       "ok": true,
       "rows": 1091,
-      "seconds": 0.3
+      "seconds": 0.2
     },
     "revenue_monthly": {
       "stored": 0
@@ -134,7 +134,7 @@
     "twse.dividend": {
       "ok": true,
       "rows": 1195,
-      "seconds": 0.4
+      "seconds": 0.3
     },
     "dividend": {
       "stored": 0
@@ -147,72 +147,72 @@
     "etf.exright_notice": {
       "ok": true,
       "rows": 14,
-      "seconds": 0.6
+      "seconds": 1.1
     },
     "risk.notice": {
       "ok": true,
-      "rows": 22,
-      "seconds": 0.5
+      "rows": 54,
+      "seconds": 0.3
     },
     "risk_notice": {
-      "stored": 0
+      "stored": 32
     },
     "risk.punish": {
       "ok": true,
-      "rows": 12,
-      "seconds": 0.5
+      "rows": 15,
+      "seconds": 0.3
     },
     "risk_punish": {
-      "stored": 0
+      "stored": 3
     },
     "tdcc.shareholding": {
       "ok": true,
       "rows": 70329,
-      "seconds": 3.3
+      "seconds": 3.1
     },
     "shareholding_weekly": {
       "stored": 0
     },
     "etf_pcf.holdings": {
       "ok": true,
-      "rows": 29734,
-      "seconds": 534.4
+      "rows": 29764,
+      "seconds": 462.1
     },
     "etf_holdings": {
-      "stored": 29438
+      "stored": 326
     },
     "sitca.etf_top10": {
       "ok": true,
       "rows": 0,
-      "seconds": 1.9,
+      "seconds": 1.4,
       "skipped": "公會最新月份 202610 已在資料湖"
     },
     "next_wave.forward_log": {
       "ok": true,
       "rows": 10,
-      "seconds": 1.8
+      "seconds": 1.6
     },
     "next_wave_forward": {
-      "stored": 10
+      "stored": 2
     },
     "news.collect": {
       "ok": true,
-      "rows": 132,
+      "rows": 130,
       "seconds": 3.6
     },
     "news": {
-      "stored": 39
+      "stored": 30
     },
     "news.broker_views": {
       "ok": true,
       "rows": 0,
       "seconds": 0.0,
-      "skipped": "132 則新聞中沒有帶目標價的券商引述"
+      "skipped": "130 則新聞中沒有帶目標價的券商引述"
     },
     "mops.material_news": {
       "ok": true,
       "rows": 84,
-      "seconds": 2.6
+      "seconds": 1.6
     },
     "material_news": {
       "stored": 0
@@ -220,7 +220,7 @@
     "mops.insider_holdings": {
       "ok": true,
       "rows": 1986,
-      "seconds": 17.2
+      "seconds": 60.6
     },
     "insider_holding": {
       "stored": 0
@@ -228,15 +228,15 @@
     "macro.intl": {
       "ok": true,
       "rows": 4518,
-      "seconds": 1.1
+      "seconds": 1.6
     },
     "intl_daily": {
-      "stored": 4
+      "stored": 0
     },
     "macro.fred": {
       "ok": true,
       "rows": 15706,
-      "seconds": 5.2
+      "seconds": 2.6
     },
     "macro": {
       "stored": 0
@@ -244,7 +244,7 @@
     "macro.fred_calendar": {
       "ok": true,
       "rows": 20,
-      "seconds": 1.1
+      "seconds": 1.3
     },
     "macro_calendar": {
       "stored": 0
@@ -252,15 +252,15 @@
     "finmind.index_ohlc": {
       "ok": true,
       "rows": 56,
-      "seconds": 0.7
+      "seconds": 0.6
     },
     "index_ohlc": {
-      "stored": 2
+      "stored": 0
     },
     "finmind.futures_ohlc": {
       "ok": true,
       "rows": 56,
-      "seconds": 0.4
+      "seconds": 0.3
     },
     "finmind.market_institutional": {
       "ok": true,
@@ -268,10 +268,7 @@
       "seconds": 0.2
     },
     "inst_market_daily": {
-      "stored": 1
-    },
-    "inst_market_first": {
-      "stored": 1
+      "stored": 0
     },
     "margin_total": {
       "stored": 0
@@ -296,11 +293,9 @@
     },
     "optivx.daily": {
       "ok": true,
-      "rows": 1,
-      "seconds": 0.5
-    },
-    "opt_ivx": {
-      "stored": 1
+      "rows": 0,
+      "seconds": 0.0,
+      "skipped": "湖裡已到 2026-12-03（今天 2026-12-03），窗內已處理過，不用再抓"
     },
     "margin_total_otc": {
       "stored": 0
@@ -331,32 +326,32 @@
     "finmind.tse_minute": {
       "ok": true,
       "rows": 1350,
-      "seconds": 3.1
+      "seconds": 3.0
     },
     "finmind.institutional_bulk": {
       "ok": true,
       "rows": 875,
-      "seconds": 18.9
+      "seconds": 13.3
     },
     "inst_daily": {
-      "stored": 353
+      "stored": 302
     },
     "institutional_codes": {
-      "requested": 355,
-      "returned": 354
+      "requested": 304,
+      "returned": 303
     },
     "finmind.institutional": {
       "ok": true,
-      "rows": 3182,
-      "seconds": 77.8
+      "rows": 2708,
+      "seconds": 59.0
     },
     "balance_q": {
-      "stored": 0
+      "stored": 1
     },
     "finmind.financial_refresh": {
       "ok": true,
-      "rows": 120,
-      "seconds": 13.1
+      "rows": 216,
+      "seconds": 18.4
     },
     "build_payload": {
       "ok": true
@@ -380,13 +375,13 @@
   },
   "inst_today_codes": {
     "date": "2026-12-03",
-    "before": 992,
-    "after": 1345,
-    "added": 353
+    "before": 1345,
+    "after": 1647,
+    "added": 302
   },
-  "started_at": "2026-12-03T09:34:29.936635+00:00",
-  "finished_at": "2026-12-03T10:16:06.176095+00:00",
-  "duration_seconds": 2496.2,
+  "started_at": "2026-12-03T10:50:09.454681+00:00",
+  "finished_at": "2026-12-03T11:24:29.837094+00:00",
+  "duration_seconds": 2060.4,
   "trade_date": "2026-12-02",
   "complete": true,
   "freshness": {
@@ -395,9 +390,9 @@
       "inst_daily": {
         "label": "個股三大法人",
         "latest": "2026-12-03",
-        "rows": 1345,
+        "rows": 1647,
         "median": 2228.5,
-        "status": "pending",
+        "status": "warn",
         "reason": "thin"
       },
       "inst_market_daily": {
@@ -413,7 +408,7 @@
         "latest": "2026-12-02",
         "rows": 0,
         "median": 1.0,
-        "status": "pending",
+        "status": "warn",
         "reason": "behind"
       },
       "fut_inst": {
@@ -433,10 +428,19 @@
         "reason": null
       }
     },
-    "warn": [],
-    "warn_labels": []
+    "warn": [
+      "inst_daily",
+      "margin_total"
+    ],
+    "warn_labels": [
+      "個股三大法人",
+      "整體融資融券"
+    ]
   },
-  "warn": [],
+  "warn": [
+    "inst_daily",
+    "margin_total"
+  ],
   "finmind_budget_left": 0,
   "tables": [
     {
@@ -496,7 +500,7 @@
     },
     {
       "table": "inst_daily",
-      "rows": 5544004,
+      "rows": 5544306,
       "latest": "2026-12-03"
     },
     {
@@ -511,7 +515,7 @@
     },
     {
       "table": "paper/ledger",
-      "rows": 187,
+      "rows": 192,
       "latest": "2026-12-03"
     },
     {
@@ -521,8 +525,8 @@
     },
     {
       "table": "paper/e2sat_holdings",
-      "rows": 234,
-      "latest": "2026-12-02"
+      "rows": 241,
+      "latest": "2026-12-03"
     },
     {
       "table": "paper/swing_signals",
@@ -541,13 +545,13 @@
     },
     {
       "table": "risk_notice",
-      "rows": 407,
-      "latest": "2026-12-02"
+      "rows": 439,
+      "latest": "2026-12-03"
     },
     {
       "table": "risk_punish",
-      "rows": 87,
-      "latest": "2026-12-02"
+      "rows": 90,
+      "latest": "2026-12-03"
     },
     {
       "table": "revenue_monthly",
@@ -561,7 +565,7 @@
     },
     {
       "table": "balance_q",
-      "rows": 95795,
+      "rows": 95796,
       "latest": "—"
     },
     {
@@ -586,7 +590,7 @@
     },
     {
       "table": "news",
-      "rows": 16232,
+      "rows": 16262,
       "latest": "2026-12-03"
     },
     {
@@ -621,7 +625,7 @@
     },
     {
       "table": "next_wave_forward",
-      "rows": 242,
+      "rows": 244,
       "latest": "2026-12-03"
     },
     {
@@ -631,7 +635,7 @@
     },
     {
       "table": "etf_holdings",
-      "rows": 1086745,
+      "rows": 1087071,
       "latest": "2026-12-03"
     },
     {
@@ -656,7 +660,7 @@
     },
     {
       "table": "index_intraday",
-      "rows": 404970,
+      "rows": 406320,
       "latest": "—"
     },
     {
