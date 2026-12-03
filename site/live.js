@@ -865,6 +865,7 @@
    細節（最後更新時間、節奏、錯誤）本來就寫在鈕的滑鼠提示。.livetg-t 節點留著當機器讀數（驗收與 aria 用），畫面上藏起來。*/
 .livetg .livetg-t{display:none!important}
 .livetg.bad .livetg-b,.livetg.stale .livetg-b{border-color:var(--amber);color:var(--amber)}
+.livetg.closed .livetg-b[aria-pressed="true"]{border-color:var(--line);color:var(--ink-2)}
 .livetg.mb{margin:0;align-self:stretch}
 .livetg.mb .livetg-b{flex-direction:column;justify-content:center;gap:2px;border-radius:0;border:0;border-left:1px solid var(--line);min-height:44px;padding:0 8px;font-size:12px}
 .livetg.mb .livetg-b::before{display:none}
@@ -941,6 +942,18 @@
           + (err ? `\n上一次抓失敗：${err}（自動重試中）` : '')
           + (stale && !err ? '\n⚠ 已超過平常間隔沒有新資料' : '');
       }
+      /* ★ 2026-12-03（Andy 15:29：資料停在 10:50，標章還寫「即時」）：卡片可以交一個 meta.badge ——
+         { kind:'delay'|'close', text, short, tip }。delay＝資料停更（標章改寫「延遲・最後更新 hh:mm」、琥珀色）；
+         close＝盤外且資料完整（寫「收盤」、灰色）；沒給＝照舊「即時」。開關本身（按下去開／關）完全不受影響。*/
+      const bd = on ? meta.badge : null;
+      const lab = w.querySelector('.livetg-l') || b;
+      const want = bd ? (w.classList.contains('mb') ? bd.short : bd.text) : '即時';
+      if (lab.textContent !== want) lab.textContent = want;
+      w.classList.toggle('delay', !!bd && bd.kind === 'delay');
+      w.classList.toggle('closed', !!bd && bd.kind === 'close');
+      if (bd && bd.kind === 'delay') cls = 'bad';
+      if (bd && bd.tip) tip = bd.tip + '\n\n' + tip;
+      w.dataset.badge = bd ? bd.kind : 'live';
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.title = tip;
       b.setAttribute('aria-label', `${name}即時更新：${on ? '開' : '關'}`);

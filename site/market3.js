@@ -202,6 +202,12 @@
      它只打 /fut，不碰那三個分時檔（收盤後它們不會再變，多打是白費）。
      期交所行情看板本身是秒級更新，一分鐘問一次已經很客氣。 */
   const MS_NIGHT = 60 * 1000;
+  /* ★ 2026-12-03：卡死防線與「延遲」判定（Andy 15:29 截圖，見 m3Health）
+       FETCH_TIMEOUT_MS  分時檔單支請求逾時（以前沒有）
+       SLOT_WAIT_MS      排節流閥最久等多久
+       BUSY_MAX_MS       refresh() 的 busy 旗標最久佔多久，超過就當上一輪死了、放行下一輪
+       DELAY_MIN         資料停更超過幾分鐘，標章改寫「延遲・最後更新 hh:mm」 */
+  const FETCH_TIMEOUT_MS = 15 * 1000, SLOT_WAIT_MS = 20 * 1000, BUSY_MAX_MS = 40 * 1000, DELAY_MIN = 5;
 
   const state = { data: {}, err: {}, liveQ: {}, liveAt: 0, fTimer: null, fBusy: false, fErr: '', lakeHead: {}, mode: 'line', tf: 'D', big: '', kcharts: {}, busy: false, at: 0,
     hist: {}, histErr: {}, histBusy: {}, timer: null, nTimer: null, tickMs: 0, fails: 0,
@@ -1084,11 +1090,23 @@
     const base = proxy();
     if (!base) throw new Error('還沒設定即時來源');
     // 分時檔跟 /quote 同一台主機（mis.twse），一起排 live.js 的節流閥（每 5 秒最多 3 個請求）
-    if (window.Live && window.Live.slot) await window.Live.slot(1);
+    // ★ 2026-12-03：排隊也加上限（20 秒）。以前 slot() 排不到就一直等，refresh() 的 busy 旗標跟著卡死，三張圖就不再更新。
+    if (window.Live && window.Live.slot) {
+      await Promise.race([window.Live.slot(1), new Promise((_, rej) => setTimeout(() => rej(new Error('排隊逾時')), SLOT_WAIT_MS))]);
+    }
     // 排隊等節流閥的期間使用者把「即時」關了 → 這一個就不打（關掉之後不准再有請求）
     if (!state.runManual && !m3On()) throw new Error('OFF');
     if (!liveOK()) throw new Error('OFF');               // 2026-10-08：排隊期間站主或管理員登出（閘門原地關）→ 不打
-    const r = await fetch(base + '/chart?id=' + id + '&t=' + Date.now(), { cache: 'no-store' });
+    /* ★ 2026-12-03（Andy 15:29：三張圖停在 10:50、櫃買停在昨天、標章卻還亮著）：這支 fetch 以前沒有逾時。
+       手機換網路、代理半開連線時 fetch 永遠不回，refresh() 的 busy 旗標就永遠是 true，之後每一輪都被
+       `if (state.busy) return` 擋掉 —— 走勢線再也不動，只有 live.js 那批（自己有 12 秒逾時）的數字還在跳。
+       這裡加 15 秒逾時；refresh() 另外有 busy 看門狗（BUSY_MAX_MS）當第二道。*/
+    const ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    const tm = ctl ? setTimeout(() => ctl.abort(), FETCH_TIMEOUT_MS) : 0;
+    let r;
+    try { r = await fetch(base + '/chart?id=' + id + '&t=' + Date.now(), ctl ? { cache: 'no-store', signal: ctl.signal } : { cache: 'no-store' }); }
+    catch (e) { if (e && e.name === 'AbortError') throw new Error('分時逾時（' + FETCH_TIMEOUT_MS / 1000 + ' 秒沒回應）'); throw e; }
+    finally { if (tm) clearTimeout(tm); }
     if (r.status === 404 || r.status === 400) {
       // Worker 還是舊版（只有 /quote）。這是 Andy 要自己去 Cloudflare 重貼的那一步，直接寫在畫面上。
       throw new Error('NOCHART');
@@ -1220,7 +1238,11 @@
 
   async function refresh(manual) {
     if (!liveOK()) return;                               // 不是管理者：不抓任何即時來源（DECISIONS #326；畫面由 seedLake 的資料湖種子撐著）
-    if (state.busy) return;
+    if (state.busy) {
+      // 上一輪超過 BUSY_MAX_MS 還沒收尾＝卡死了（fetch 不回、await 永遠不結束）：放掉旗標讓這一輪接手，舊的那輪就算晚點回來也不准蓋掉新資料
+      if (Date.now() - (state.busyAt || 0) < BUSY_MAX_MS) return;
+      state.stuckN = (state.stuckN || 0) + 1;
+    }
     if (!document.getElementById('m3')) return;          // 版面上根本沒有這一塊
     // 分頁切走就不要一直打人家的端點；切回來 visibilitychange 會補跑一次
     if (!manual && document.hidden) return;
@@ -1231,12 +1253,14 @@
     /* ★ 每一輪都重新評估要看哪一段 —— 網頁可能整天開著，跨過 13:45（日盤收）
        或 15:00（夜盤開）時要自己翻過去，不能等使用者重新整理。*/
     syncSession();
-    state.busy = true;
-    if (state.seedP) { try { await state.seedP; } catch (e) {} }
+    state.busy = true; state.busyAt = Date.now();
+    const runId = state.runId = (state.runId || 0) + 1;  // 這一輪的編號：被看門狗放掉的舊輪，晚到了也不准寫回
+    if (state.seedP) { try { await Promise.race([state.seedP, new Promise(r => setTimeout(r, 8000))]); } catch (e) {} }
     const jobs = IDX.map(async x => {
       let d = null, err = '';
       try { d = tidyDay(x, await fetchOne(x.id)); } catch (e) { err = String(e.message || e); }
       if (err === 'OFF') return;                       // 卡片剛被關掉：這一輪什麼都不動（不去打 Yahoo 備援）
+      if (runId !== state.runId) return;               // 已被看門狗接手的舊輪
       /* ★ 2026-10-04（週日）Andy 截圖：加權走勢只剩 13:15～13:30 一小段、從 46,000 暴衝到 51,000，
          5 分 K 冒出 14:01～15:00 的棒。根因：週末證交所分時回空 → 退到 Yahoo 1 分線，
          Yahoo 在非交易日給的是「收盤前後一小段 ＋ 盤後亂值」，以前**照單全收**。
@@ -1311,6 +1335,7 @@
       jobs.push(pullNight());
     }
     await Promise.all(jobs);
+    if (runId !== state.runId) return;                 // 舊輪：busy 旗標與畫面都已經交給新的那輪
     state.busy = false; state.at = Date.now();
     state.fails = IDX.every(x => state.err[x.id]) ? state.fails + 1 : 0;
     if (manual) draw(); else drawLive();        // 計時器那一輪走輕量版（見 drawLive）；手動／掛載那一次照舊整張畫
@@ -1323,7 +1348,8 @@
   function patchLive(id, q) {
     const d = state.data[id];
     if (!d || !d.points || !d.points.length || q == null || q.last == null) return false;
-    if (q.date && d.date && String(q.date) !== String(d.date)) return false;     // 不同天不混
+    // 不同天不混：但先把這筆當下值記起來（cardHead 在分時還是舊的一天時，標題數字改用它，不讓「昨天的收盤」假裝成今天的即時；2026-12-03 櫃買事故）
+    if (q.date && d.date && String(q.date) !== String(d.date)) { state.liveQ[id] = q; return false; }
     const tNew = hmsNum(q.time), tOld = hmsNum(d.time);
     if (tNew == null || (tOld != null && tNew < tOld)) return false;             // 不准往回
     const changed = d.last !== q.last || tNew !== tOld;
@@ -1354,7 +1380,7 @@
       const r = window.Live.raw(code, 6000); if (!r) return;
       const m = r.m, z = num(m.z);
       if (z === null) return;                        // 指數兩次撮合之間 z 可能是 '-'，不拿買價那套去猜
-      if (patchLive(id, { last: z, high: num(m.h), low: num(m.l), time: m.t, date: m.d })) moved.push(id);
+      if (patchLive(id, { last: z, high: num(m.h), low: num(m.l), open: num(m.o), prev: num(m.y), time: m.t, date: m.d })) moved.push(id);
     });
     if (moved.length) { state.liveAt = Date.now(); drawLive(moved); m3Stamp(); }
     return moved.length > 0;
@@ -1377,11 +1403,79 @@
     state.fBusy = false;
     m3Stamp();
   }
+  /* ★ 2026-12-03（Andy 15:29 截圖：加權停在 10:50、櫃買是昨天、「● 即時」標章卻亮著）
+     標章以前只看「開關有沒有開」，不看資料有沒有真的在動 —— 停更三、四個小時也照樣寫「即時」。
+     m3Health() 用「資料自己的時間」（走勢最後一點、當下報價的撮合時間）跟台北現在比，回三種狀態：
+       live   盤中、資料跟得上（落後 ≤ DELAY_MIN 分鐘）                       → 標章「即時」
+       delay  盤中落後超過 DELAY_MIN 分鐘／分時還是舊的一天／沒有任何資料；
+              或收盤後這一天的分時沒收齊（只到 10:50）                         → 標章「延遲・最後更新 hh:mm」（舊的一天寫 MM/DD hh:mm）
+       close  盤外（收盤後、週末、開盤前）且資料就是完整的那一天              → 標章「收盤」
+     判斷用的日期取自報價回應裡的 d（CLAUDE.md：交易日不用執行當下的日期）；沒有報價才退回台北今天。
+     台指期夜盤那一段有自己的連線與說明，不在這裡判。*/
+  const hmOf = (min) => String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+  function m3Health() {
+    const now = taipeiNow(), nowMin = now.getHours() * 60 + now.getMinutes(), ymd = tpeDay();
+    const intr = isIntraday();
+    let refDate = '';
+    try { const r = window.Live && window.Live.raw ? (window.Live.raw('t00', 6 * 3600e3) || window.Live.raw('o00', 6 * 3600e3)) : null; refDate = r && r.m && r.m.d ? String(r.m.d) : ''; } catch (e) {}
+    const trading = refDate ? refDate === ymd : (intr && !!ymd);          // 今天開不開盤：有報價以報價的日期為準
+    const rows = [];
+    IDX.forEach(x => {
+      if (x.id === 'FUT' && nightHas()) return;
+      const d = state.data[x.id], sess = SESSION[x.id];
+      const L = d && d.points && d.points.length ? d.points[d.points.length - 1] : null;
+      let lastMin = L ? L.min : null, date = d && d.date ? String(d.date) : '';
+      const q = state.liveQ[x.id];
+      if (q && q.time && (!date || String(q.date) === date)) {
+        const t = hmsNum(q.time); if (t != null) { const mm = Math.floor(t / 10000) * 60 + Math.floor(t / 100) % 100; if (lastMin == null || mm > lastMin) lastMin = mm; }
+      }
+      const r = { id: x.id, date, lastMin, bad: '' };
+      if (lastMin == null) r.bad = '沒有資料';
+      else if (trading && date && date < ymd) r.bad = '分時還是上一個交易日';
+      else if (intr && trading && nowMin >= sess[0] + DELAY_MIN + 1 && Math.min(nowMin, sess[1] + 2) - lastMin > DELAY_MIN) r.bad = '資料停更';
+      else if (!intr && trading && date === ymd && nowMin > sess[1] && d && d.points && d.points.length && !fullDay(x, d)) r.bad = '收盤後分時沒收齊';
+      rows.push(r);
+    });
+    const bad = rows.filter(r => r.bad);
+    let kind = 'live', at = '';
+    const stale = (arr) => arr.reduce((a, r) => (!a || (r.date + hmOf(r.lastMin == null ? 0 : r.lastMin)) < (a.date + hmOf(a.lastMin == null ? 0 : a.lastMin)) ? r : a), null);
+    if (bad.length) {
+      kind = 'delay';
+      const w = stale(bad);
+      at = w && w.lastMin != null ? (w.date && w.date !== ymd ? w.date.slice(4, 6) + '/' + w.date.slice(6) + ' ' : '') + hmOf(w.lastMin) : '';
+    } else if (!intr || !trading) {
+      kind = 'close';
+      const w = stale(rows.filter(r => r.lastMin != null));
+      at = w ? hmOf(w.lastMin) : '';
+    }
+    return { kind, at, rows, trading, refDate, ymd, intr };
+  }
+  /** 看門狗＋自癒（每 15 秒）：標章要即時反映「停更」，而且停更時主動重抓，不能等使用者重新整理。 */
+  function healTick() {
+    if (!document.getElementById('m3') || !m3Shown()) return;
+    m3Stamp();
+    if (document.hidden || !liveOK() || !m3On()) return;
+    const h = m3Health();
+    if (h.kind !== 'delay') { state.healN = 0; return; }
+    // 收盤後分時沒收齊的補抓有次數上限（避免來源一直壞時整晚打）；盤中停更照樣一直試
+    if (!h.intr && state.healN >= 20) return;
+    if (Date.now() - (state.healAt || 0) < 30 * 1000) return;
+    state.healAt = Date.now(); state.healN = (state.healN || 0) + 1;
+    refresh();
+  }
+  setInterval(healTick, 15 * 1000);
+  window.addEventListener('online', () => { if (document.getElementById('m3')) refresh(); });
   /** 卡片上那行「更新 HH:MM:SS」（live.js 的開關共用元件）。*/
   function m3Stamp() {
     if (!window.Live || !window.Live.stampCard) return;
     const allBad = IDX.every(x => state.err[x.id]);
+    const hl = liveOK() ? m3Health() : { kind: 'live', at: '' };
     window.Live.stampCard('m3', { at: Math.max(state.at || 0, state.liveAt || 0),
+      badge: hl.kind === 'live' ? null : { kind: hl.kind, text: hl.kind === 'delay' ? '延遲・最後更新 ' + hl.at : '收盤' + (hl.at ? ' ' + hl.at : ''),
+        short: hl.kind === 'delay' ? '延遲 ' + hl.at : '收盤',
+        tip: hl.kind === 'delay'
+          ? '延遲：' + hl.rows.filter(r => r.bad).map(r => ({ TSE: '加權', OTC: '櫃買', FUT: '台指期' }[r.id]) + '（' + r.bad + (r.lastMin != null ? '，最後 ' + (r.date && r.date !== hl.ymd ? r.date.slice(4, 6) + '/' + r.date.slice(6) + ' ' : '') + hmOf(r.lastMin) : '') + '）').join('、') + '。已超過 ' + DELAY_MIN + ' 分鐘沒有新資料，自動重試中。'
+          : '收盤：資料是最近一個交易日完整的分時（最後 ' + (hl.at || '—') + '）。' },
       err: allBad ? (state.err.TSE || '分時抓不到') : '', every: isIntraday() ? MS_FAST : MS_AFTER, lbl: '5/15秒',
       // 這張卡裡三個數字的節奏不一樣（DECISIONS #299）：卡上的短字寫最快那個，提示框把三條分開講清楚
       tip: '盤中：加權、櫃買每 5 秒更新；台指期日盤每 15 秒；分時走勢線每 10 秒' });
@@ -1864,6 +1958,12 @@
     const f = F();
     if ((!d || !d.points || !d.points.length) && !isNight(x) && state.lakeHead && state.lakeHead[x.id]) d = state.lakeHead[x.id];
     if (!d || !f) return `<div class="m3-nums"><span class="m3-px">—</span></div>`;
+    /* ★ 2026-12-03（Andy 15:29：櫃買 310.92 −6.54 和昨天截圖一模一樣）：分時檔還是上一個交易日（種子／備援）、
+       但 live.js 那批已經拿到今天的當下值 → 標題數字用今天的（昨收＝報價自己的 y），走勢線另外由「延遲」標章交代。 */
+    { const q = state.liveQ && state.liveQ[x.id];
+      if (!d.night && q && q.last != null && q.prev && q.date && d.date && String(q.date) > String(d.date))
+        d = Object.assign({}, d, { last: q.last, prev: q.prev, open: q.open != null ? q.open : d.open, high: q.high != null ? q.high : d.high,
+          low: q.low != null ? q.low : d.low, date: String(q.date), time: q.time || d.time, src: '即時報價（分時延遲）' }); }
     const chg = (d.last != null && d.prev) ? d.last - d.prev : null;
     const pct = chg != null ? chg / d.prev * 100 : null;
     const dp = x.id === 'FUT' ? 0 : 2;
@@ -3076,6 +3176,7 @@
 
   window.Market3 = {
     mount, refresh, draw, schedule, placeKpi,
+    health: m3Health,                        // 驗收用：{kind:'live'|'delay'|'close', at, rows}
     get state() { return state; },
     toBars,                                  // 驗收用
     get session() { return state.futSession; },          // 驗收用：時鐘現在在哪一段（決定要不要去抓夜盤）
