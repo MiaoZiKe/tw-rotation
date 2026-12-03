@@ -1,6 +1,111 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "topics": [
+  {
+   "id": "n_yen161_1203",
+   "cat": "news",
+   "title": "日圓貶破 161：日銀 12 月升息為何擋不住",
+   "why": "12/02 美元兌日圓突破 161、創約四個月新高（Reuters、FXStreet 12/02）；日銀 12/18 被預期升息，但 Fed 12/09 也可能升、利差仍大，讀者會問日本升息日圓為何還貶、會不會干預",
+   "score": 5,
+   "format_hint": "兩者",
+   "added": "2026-12-03"
+  },
+  {
+   "id": "n_nvdaprobe_1203",
+   "cat": "news",
+   "title": "輝達出口管制調查擴大：法務長證詞為何受關注",
+   "why": "12/02 輝達股價下跌，據報導法務長向國會說明出口管制遵循、調查擴大到晶片是否流入中國（Investing.com、AP 12/03）；黃仁勳 12/03（美東）出席參院聽證，只寫事件說明不預測結果，數字發稿前補第二來源",
+   "score": 4,
+   "format_hint": "貼文",
+   "added": "2026-12-03"
+  },
+  {
+   "id": "n_usd21m_1203",
+   "cat": "news",
+   "title": "美元指數衝 21 個月高：強美元為何壓亞洲市場",
+   "why": "12/01 美元指數貼近 21 個月高點（Reuters 12/01、12/02 兩篇）、美債 10 年期約 5% 上下；讀者會問強美元跟台股資金、換匯有什麼關係（以美元指數為主詞，不重寫新台幣題）",
+   "score": 3,
+   "format_hint": "貼文",
+   "added": "2026-12-03"
+  },
+  {
+   "id": "k_ion_implant_1203",
+   "cat": "know",
+   "title": "離子佈植是什麼？晶片怎麼把導電原子打進矽裡",
+   "why": "製程迴圈的沉積、蝕刻、研磨、光阻、光罩都已有知識題，佈植還沒講；借站內 3D 圖 foundry（一顆電晶體的源極／汲極）標出摻雜區，佈植機用 illus（style:2）重繪",
+   "score": 3,
+   "format_hint": "文章＋3D 圖",
+   "site_links": [
+    "#industry/group/foundry",
+    "#industry/group/fab_process_equip"
+   ],
+   "added": "2026-12-03"
+  },
+  {
+   "id": "k_reclaim_wafer_1203",
+   "cat": "know",
+   "title": "再生晶圓是什麼？測試片為何能磨掉重用",
+   "why": "晶圓廠每天耗用大量測試片，磨掉膜層再拋光重用就是再生晶圓；站內 3D 圖 silicon_wafer（從熔湯到拋光鏡面片）可直接嵌入講拋光這一步，再補再生流程 illus",
+   "score": 3,
+   "format_hint": "文章＋3D 圖",
+   "site_links": [
+    "#industry/group/silicon_wafer"
+   ],
+   "added": "2026-12-03"
+  },
+  {
+   "id": "k_phased_array_1203",
+   "cat": "know",
+   "title": "相位陣列天線是什麼？衛星訊號怎麼不轉向就追星",
+   "why": "低軌衛星族群近 5 交易日（11/25→12/02）成交值加權漲 25.4%（本站資料），終端天線是讀者最常問的零件；用站內 2.5D 圖 satellite（含相位陣列天線）",
+   "score": 4,
+   "format_hint": "文章＋3D 圖",
+   "site_links": [
+    "#heatmap/theme/satellite",
+    "#industry/group/satellite"
+   ],
+   "added": "2026-12-03"
+  },
+  {
+   "id": "i_copper_pass_1203",
+   "cat": "intro",
+   "title": "銅價怎麼傳到 PCB：銅箔、CCL 到板廠的轉嫁鏈",
+   "why": "銅箔族群近 5 交易日（11/25→12/02）漲 27.5%、PCB 硬板漲 22.4%（本站資料）；已有材料鏈與 HVLP 知識題，本題只講成本怎麼一段段轉嫁、各段報價週期，附供應鏈圖，不排受惠",
+   "score": 4,
+   "format_hint": "文章",
+   "site_links": [
+    "#industry/group/copper_foil",
+    "#industry/group/ccl",
+    "#industry/group/pcb_rigid"
+   ],
+   "added": "2026-12-03"
+  },
+  {
+   "id": "i_mlcc_price_1203",
+   "cat": "intro",
+   "title": "MLCC 報價怎麼傳：粉體、原廠、通路到組裝廠",
+   "why": "被動元件 MLCC 族群近 5 交易日漲 23.6%（本站資料）；既有 MLCC 鏈講製程，本題講報價與庫存在原廠、通路、組裝廠之間怎麼傳，附供應鏈圖，不排受惠",
+   "score": 4,
+   "format_hint": "文章",
+   "site_links": [
+    "#industry/group/mlcc",
+    "#industry/group/ic_distribution"
+   ],
+   "added": "2026-12-03"
+  },
+  {
+   "id": "i_dram_contract_1203",
+   "cat": "intro",
+   "title": "記憶體合約價與現貨價：報價怎麼一路傳到模組廠",
+   "why": "HBM 族群近 5 交易日漲 26.0%、外資買超約 3.8 萬張（本站資料）；既有模組鏈講出貨，本題講合約價、現貨價由原廠到模組廠、通路的傳導順序，附供應鏈圖",
+   "score": 4,
+   "format_hint": "文章",
+   "site_links": [
+    "#industry/group/hbm",
+    "#industry/group/memory_module"
+   ],
+   "added": "2026-12-03"
+  },
   {
    "id": "n_tw_1000_to_red_1202",
    "cat": "news",
