@@ -55,7 +55,21 @@
   },
   {
    "t": "p",
-   "text": "排程於台北時間 2026-12-03 20:27 發布到 Instagram 與 Threads；發出後補上公開網址。"
+   "text": "已於台北時間 2026-12-03 20:31 發布到 Instagram 與 Threads。"
+  },
+  {
+   "t": "links",
+   "title": "公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/DgfIvbmhyco/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@talk_01010909/post/DgfI18qOAmN"
+    }
+   ]
   }
  ],
  "sources": [
@@ -78,8 +92,8 @@
  "confidence": "官方或一手發布者數字經兩個獨立來源一致；原表未能開啟，發布前人工複核；一年、一天差額為自行計算",
  "status": "published",
  "social": {
-  "ig": null,
-  "threads": null,
+  "ig": "https://www.instagram.com/reel/DgfIvbmhyco/",
+  "threads": "https://www.threads.com/@talk_01010909/post/DgfI18qOAmN",
   "queue": "20261203v_minwage",
   "format": "video",
   "video": "https://liguligu-puipui.com/media/healing/20261203v_minwage/video.mp4"
