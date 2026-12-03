@@ -1,0 +1,25 @@
+name: Worker 現況探測（暫時）
+on:
+  push:
+    branches: [probe/worker-now]
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B=https://tw-quote.kcq01010909.workers.dev
+          for p in "/health" "/chart?id=TSE" "/chart?id=OTC" "/quote?ex_ch=tse_t00.tw%7Cotc_o00.tw" "/tape?date=20261203" "/futnight?diag=1" "/y?symbol=%5ETWOII&interval=1m&range=1d"; do
+            echo "=== $p"
+            curl -s -m 25 -H "Origin: https://liguligu-puipui.com" -D /tmp/h -o /tmp/b "$B$p"; head -1 /tmp/h; grep -i -E "x-proxy-cache|x-tw|cf-ray|retry-after" /tmp/h; wc -c < /tmp/b; head -c 500 /tmp/b | tr '\n' ' '; echo
+          done
+          python3 - <<'PY'
+          import json,urllib.request
+          for i in ("TSE","OTC"):
+              r=urllib.request.Request("https://tw-quote.kcq01010909.workers.dev/chart?id="+i,headers={"Origin":"https://liguligu-puipui.com"})
+              try:
+                  j=json.load(urllib.request.urlopen(r,timeout=25)); o=j["ohlcArray"]
+                  print(i,len(o),o[-1],j["infoArray"][0].get("d"),j["infoArray"][0].get("z"))
+              except Exception as e: print(i,"ERR",e)
+          PY
