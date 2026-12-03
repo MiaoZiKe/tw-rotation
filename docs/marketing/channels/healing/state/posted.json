@@ -592,5 +592,26 @@
     "link": "https://www.threads.com/@talk_01010909/post/DgeR6gWDg-D"
    }
   }
+ },
+ "20261203v_minwage": {
+  "ig": {
+   "id": "18148719100582754",
+   "link": "https://www.instagram.com/reel/DgfIvbmhyco/",
+   "at": "2026-12-03T20:31:54+08:00",
+   "format": "video",
+   "video_via": "site"
+  },
+  "at": "2026-12-03T20:31:54+08:00",
+  "threads": {
+   "id": "17920918071536150",
+   "link": "https://www.threads.com/@talk_01010909/post/DgfI18qOAmN",
+   "at": "2026-12-03T20:31:54+08:00",
+   "format": "video",
+   "video_via": "site",
+   "reply": {
+    "id": "18114528221179986",
+    "link": "https://www.threads.com/@talk_01010909/post/DgfI841oN28"
+   }
+  }
  }
 }

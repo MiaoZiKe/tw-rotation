@@ -1,24 +1,28 @@
 {
- "at": "2026-12-03T12:31:43+08:00",
+ "at": "2026-12-03T20:31:54+08:00",
  "mode": "live",
- "item": "20261203_minwage",
+ "item": "20261203v_minwage",
  "posted": {
   "ig": {
-   "id": "18072954926509638",
-   "link": "https://www.instagram.com/p/DgeRz-xjcst/",
-   "at": "2026-12-03T12:31:43+08:00"
+   "id": "18148719100582754",
+   "link": "https://www.instagram.com/reel/DgfIvbmhyco/",
+   "at": "2026-12-03T20:31:54+08:00",
+   "format": "video",
+   "video_via": "site"
   },
   "threads": {
-   "id": "18110494784525275",
-   "link": "https://www.threads.com/@talk_01010909/post/DgeR5NJjh_p",
-   "at": "2026-12-03T12:31:43+08:00",
+   "id": "17920918071536150",
+   "link": "https://www.threads.com/@talk_01010909/post/DgfI18qOAmN",
+   "at": "2026-12-03T20:31:54+08:00",
+   "format": "video",
+   "video_via": "site",
    "reply": {
-    "id": "18133075087857261",
-    "link": "https://www.threads.com/@talk_01010909/post/DgeR6gWDg-D"
+    "id": "18114528221179986",
+    "link": "https://www.threads.com/@talk_01010909/post/DgfI841oN28"
    }
   }
  },
  "errors": {},
  "notes": [],
- "summary": "20261203_minwage：已發 ig https://www.instagram.com/p/DgeRz-xjcst/；threads https://www.threads.com/@talk_01010909/post/DgeR5NJjh_p"
+ "summary": "20261203v_minwage：已發 ig https://www.instagram.com/reel/DgfIvbmhyco/；threads https://www.threads.com/@talk_01010909/post/DgfI18qOAmN"
 }
