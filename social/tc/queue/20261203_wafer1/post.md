@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-12-03T18:00+08:00
 weekday: 四
 platforms: ig, threads
@@ -9,6 +9,22 @@ video: tech-wafer1.mp4
 images: cover.jpg
 title: 科技透明圈影片：矽晶圓-1，一塊砂怎麼變成晶圓（tech-wafer1 v3）
 hook_type: 問句（接上一支）＋冷知識（#1）
+urls_ig: https://www.instagram.com/reel/Dge4EiiMwbV/
+ids_ig: 18153456367567475
+verified_ig: VIDEO
+urls_threads: https://www.threads.com/@tech_01010909/post/Dge4L7cvinI
+ids_threads: 17885199912627326
+ids_threads_reply: 17909801571656357
+verified_threads: VIDEO
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/Dge4TJAkXHE
+ids_fb: 1875482086985123
+urls_fb: https://www.facebook.com/reel/1875482086985123/
+fb_posted_at: 2026-12-03T18:06+08:00
+fb_error: 
+done: ig, threads
+urls: https://www.instagram.com/reel/Dge4EiiMwbV/ https://www.threads.com/@tech_01010909/post/Dge4L7cvinI https://www.threads.com/@tech_01010909/post/Dge4TJAkXHE
+posted_at: 2026-12-03T18:06+08:00
+error: 
 ---
 # 頻道②「科技透明圈」：影片「矽晶圓-1：一塊砂怎麼變成晶圓」
 
