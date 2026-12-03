@@ -3,12 +3,12 @@
   "folder": "1rIT3-MXx8HdD0f7QKsejSISs6zs6SidL",
   "files": {
     "00_總索引_SYSTEM_PLAYBOOK.md": {
-      "id": "1-Qz4Xux1GuIYOtt4G15XNIggepG87xsb",
-      "sha256": "4c960f1d862172852b6a40f38dd2c7c615ca5facce6e96d324f25250c3c8b78d"
+      "id": "1xkptyL1tM0N84YB3I1Osn14FSlDurvRD",
+      "sha256": "d700e65eb6d74c1ed8f580cdeeb3f9868ddc91b56fd87ba8a1057d8b11f344f3"
     },
     "A_入口與總規則.md": {
-      "id": "17dATLrw19g_4151n1ZXFy-u98jftL5O5",
-      "sha256": "fd5ae44f7aa65ca30f182430d7a55a160353af78394f1ad59208d13ccfb936b5"
+      "id": "1C_8RpPRcDiIkeIQqgQetezmZPC3HgJAi",
+      "sha256": "90906e0937b05cb9a21c021af284c278baa37e192efefd445f8dcce0217696f5"
     },
     "B_網站系統與資料管線.md": {
       "id": "1zaqreDmonhy2EjOncykzQqLJ5OdfkPIk",
@@ -56,14 +56,14 @@
       "sha256": "ee2b7b8eb98a57c52c1b733c715e01cf32041dab68c9ac084146e3624bfd6510"
     },
     "I_影片製作_ai-mp4_科技透明圈分支.md": {
-      "id": "1MJNL1zp4iq_0VOphjgQ0yIvLZ-mETkeS",
+      "id": "1bbVdqET2q9LOggcVviBjZeDd0tLRb7oE",
       "branch": "claude/nifty-goodall-syke8a-1548",
-      "sha256": "79be4124ff4e4035380fac235552a55e5af59578a669a9cdb10b5709eee949e1"
+      "sha256": "aeeaaf619cff4a3afd8789e0a0b0836e14a4500b7f7dee29f90aa92bfd7030d3"
     },
     "I_影片製作_ai-mp4_main.md": {
-      "id": "1xfjrum08hGgGWVygiFRz2yVP6FnVEjZg",
+      "id": "1qfwQ_N9a6nSW41Ratk9AkIRprgr20sQS",
       "branch": "main",
-      "sha256": "061f9eab01c4d018cf4fc2e19c0e2feb87504b5f04494f076600315f1eb00ddc"
+      "sha256": "7d46818dcb0ada791cb573b0daa3938d5a88c7be41fafbf607517cd6bcba1491"
     }
   },
   "old_folder": "1Na3jf4ZXqMzrB4l9rgsgc0RxmPFXfCTb",
@@ -89,6 +89,10 @@
     "1QtTIiQUOV4_7DL226Kb9JHm20MdCWsOW": "E_社群發文_至1130.md",
     "1-tAotUFxE8J1-oIoBINEqUSS4lvzbHBl": "F-2_頻道②科技透明圈_至1130.md",
     "1axAXlwKySFE5rOZb757ChkzekWAG__Du": "H_組織與對話管理_至1130.md",
-    "1YI0QAJ4rkvXIZNskPr3GFHUDrKbSWsQ6": "F-2_頻道②科技透明圈_至1201.md"
+    "1YI0QAJ4rkvXIZNskPr3GFHUDrKbSWsQ6": "F-2_頻道②科技透明圈_至1201.md",
+    "1-Qz4Xux1GuIYOtt4G15XNIggepG87xsb": "00_總索引_SYSTEM_PLAYBOOK_至1203.md",
+    "17dATLrw19g_4151n1ZXFy-u98jftL5O5": "A_入口與總規則_至1203.md",
+    "1MJNL1zp4iq_0VOphjgQ0yIvLZ-mETkeS": "I_影片製作_ai-mp4_科技透明圈分支_至1203.md",
+    "1xfjrum08hGgGWVygiFRz2yVP6FnVEjZg": "I_影片製作_ai-mp4_main_至1203.md"
   }
 }
