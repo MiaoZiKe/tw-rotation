@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-03T18:23:48+08:00",
+  "checked_at": "2026-12-03T19:47:43+08:00",
   "today": "2026-12-03",
   "expected_price_date": "2026-12-03",
   "is_trading_day": true,
@@ -18,11 +18,11 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "social-live 今天有成功執行 10 次",
+          "why": "social-live 今天有成功執行 13 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47085294920",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47071061166",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47070565913"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47097201917",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47096633891",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47091724428"
           ],
           "busy": false,
           "hard": false
@@ -54,11 +54,11 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "daily.yml 今天有成功執行 3 次",
+          "why": "daily.yml 今天有成功執行 4 次",
           "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47088106149",
             "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47075709747",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47059624650",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47056627437"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47059624650"
           ],
           "busy": false,
           "hard": false
@@ -90,9 +90,9 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "daily.yml 今天有成功的 price／full 輪 2 次",
+          "why": "daily.yml 今天有成功的 price／full 輪 3 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47075709747"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47088106149"
           ],
           "busy": false,
           "hard": false,
@@ -309,11 +309,11 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "pages.yml 今天有成功執行 33 次",
+          "why": "pages.yml 今天有成功執行 34 次",
           "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47085275678",
             "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47071047802",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47064176336",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47050013402"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47064176336"
           ],
           "busy": false,
           "hard": false
