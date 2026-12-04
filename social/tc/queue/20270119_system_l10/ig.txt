@@ -14,8 +14,8 @@
 
 —
 出處（查證截至 2026/12/04）：
-・L6 準系統、L10 整機、L11 整櫃的分法，L10 要裝的零件與開機驗證、零件偵測、韌體檢查、網路與儲存測試、燒機與壓力測試，L10 成品可單獨出貨或進入整櫃＝技嘉官網術語頁「伺服器製造層級」
-・L10 為整機組裝與測試＝Equus、AMAX 伺服器製造層級說明
+・L6 準系統、L10 整機、L11 整櫃的分法，L10 要裝的零件與開機驗證、零件偵測、韌體檢查、網路與儲存測試、燒機與壓力測試，L10 成品可單獨出貨或進入整櫃＝技嘉官網術語頁「伺服器製造層級」https://www.gigabyte.com/glossary/server-manufacturing-levels
+・L10 為整機完成、測試的階段（各家寫法與範圍不完全相同）＝Equus 整合服務說明 https://channel.equuscs.com/services/integration/、AMAX 伺服器製造層級說明 https://www.amax.com/server-manufacturing-levels-defined
 ・分層是業界常見分法，各廠定義不同（技嘉術語頁註明）
 ・交屋驗收是我們的比喻
 影片為示意動畫，非特定機型或廠商產品；商標屬各公司所有。

@@ -1,8 +1,8 @@
 ---
 channel: tc
 status: draft
-scheduled_at:
-weekday:
+scheduled_at: 2027-01-19T18:00+08:00
+weekday: 二
 platforms: ig, threads
 media: video
 video: tech-system-l10.mp4
@@ -13,7 +13,7 @@ hook_type: 問句＋反差
 # 頻道②「科技透明圈」：影片「零件裝好就能送機房嗎？先開機全部測一遍（L10 整機）」
 
 - 依據：Andy 2026-12-04「開人平行寫 S-03 到 S-07」；清單 `docs/marketing/channels/tc/topic_list_ic_upstream_system_20261204.md` 第三節 S-04、第四節不可主張事項。
-- 排程：**scheduled_at 留空，由頻道②主對話排**（清單排程段：系統廠 7 集排 1/16～1/22，S-04 依序為 1/19，資料夾名先照此取；日期以主對話為準）。
+- 排程：2027-01-19（二）18:00（②第四棒 12-04 排定；`TZ=Asia/Taipei date -d 2027-01-19 +%A`＝Tuesday），#95。影片、cover.jpg 未產出前仍不准發（#37）。
 - 狀態：**念稿＋文案＋分鏡已寫，法遵有條件通過、必改已改**；未配音、未渲染、未發文。影片、cover.jpg 都還沒有，不准排程（#37）。
 - 念稿：script.md（268 字，v7 步調約 66.2 秒）；分鏡：storyboard.md。
 - 區隔：11/20 伺服器片已講每層托盤 4 顆繪圖晶片＋2 顆處理器（裝了什麼）；本集只講這一層裝上哪些零件、裝完測什麼、測完去哪，不重講數量。

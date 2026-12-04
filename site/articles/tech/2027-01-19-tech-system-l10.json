@@ -122,12 +122,20 @@
   {
    "title": "伺服器製造層級：L6 準系統、L10 整機、L11 整櫃、L12 叢集；L10 安裝零件與測試項目；各廠定義不同",
    "publisher": "技嘉官網術語頁（server manufacturing levels）",
-   "date": "查證日 2026-12-04（發文前 2027-01 再確認頁面仍在）"
+   "date": "查證日 2026-12-04（發文前 2027-01 再確認頁面仍在）",
+   "url": "https://www.gigabyte.com/glossary/server-manufacturing-levels"
   },
   {
-   "title": "L10 為整機組裝與系統測試",
-   "publisher": "Equus、AMAX 伺服器製造層級說明",
-   "date": "查證日 2026-12-04"
+   "title": "伺服器製造層級說明（L10 為整機完成、測試的階段；各層定義與技嘉不完全相同）",
+   "publisher": "AMAX",
+   "date": "查證日 2026-12-04",
+   "url": "https://www.amax.com/server-manufacturing-levels-defined"
+  },
+  {
+   "title": "伺服器整合服務說明（L10 整機組裝與測試）",
+   "publisher": "Equus",
+   "date": "查證日 2026-12-04",
+   "url": "https://channel.equuscs.com/services/integration/"
   }
  ],
  "confidence": "中高：分層與測試項目為技嘉官網術語頁（高，但原文為「可能包含」、範圍依廠商與專案而異）；Equus、AMAX 為輔助來源（中）；裝配順序、燒機時數、各廠分工本文不寫",
