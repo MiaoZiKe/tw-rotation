@@ -109,8 +109,9 @@
           return hit.then(function (res) {
             var cached = !!res;
             return (res ? Promise.resolve(res) : fetch(url).then(function (r) {
-              if (cache) { try { cache.put(key, r.clone()); } catch (e) { /* 快取失敗不影響載入 */ } }
-              return r;
+              if (!cache) return r;
+              // 等 put 寫完再往下：不然頁面／Worker 一關，還沒寫完的快取就被丟掉（Actions 量測 5 年只命中 1／11）
+              return cache.put(key, r.clone()).catch(function () { /* 快取失敗不影響載入 */ }).then(function () { return r; });
             })).then(function (r) { return r.text(); }).then(function (t) {
               done++; if (onProgress) onProgress({ loaded: done, total: want.length, file: s.file, fromCache: cached, bytes: t.length });
               return JSON.parse(t);
