@@ -618,6 +618,7 @@ def build() -> None:
         "revenue": revenue, "financial": financial, "margin": margin, "shareholding": sh_all,
         "dividend_events": div_events,
         "dividend_results": div_results,
+        "balance": balance,   # ★ 2026-12-04 選股策略負債比（explore.debt_ratios，照法定可用日）
         "company": company,
         # ★ 2026-09-19：重大訊息（公司自己公告的）。跟 news（媒體寫的）分開放，
         #   因為 M4 事件面要否決一筆進場，靠的是公告不是報導。
@@ -1305,6 +1306,17 @@ def candidates(price: pd.DataFrame, valuation: pd.DataFrame,
     hist_dir.mkdir(parents=True, exist_ok=True)
     hist_stat = {"codes": 0, "files": 0, "bars": 0}
     hist_pages: dict[str, int] = {}        # 代號 → 這一檔有幾段（給前端的目錄檔）
+    # ★ 2026-12-04 選股策略待補欄位：全市場表先算成 dict（逐檔查表），口徑見 compute/explore.py 各函式
+    try:
+        _ex_pb = explore.pb_ratios(valuation[valuation["date"].astype(str) == str(latest)] if not valuation.empty else None,
+                                   pd.DataFrame([{"code": f_.get("code"), "pb": f_.get("pb")} for f_ in (fund or [])]))
+        _ex_debt = explore.debt_ratios((deep or {}).get("balance"), latest)
+        _ex_exd = explore.next_exdiv((deep or {}).get("dividend_events"), latest)
+        _recent5 = sorted(price["date"].astype(str).unique())[-explore.NOTICE_N:]
+        _ex_risk = explore.risk_flags(store.read("risk_notice"), store.read("risk_punish"), latest, _recent5)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("選股策略待補欄位前置表失敗（只影響這幾欄顯示無資料）：%s", exc)
+        _ex_pb, _ex_debt, _ex_exd, _ex_risk = {}, {}, {}, {}
     tech_bars_rows: list[list] = []        # 選股策略技術面可調參數（compute/explore.bars_row）
     explore_rows: list[list] = []          # 選股探索頁（compute/explore.py）：迴圈裡順手抽，不多抓資料
 
@@ -1580,7 +1592,8 @@ def candidates(price: pd.DataFrame, valuation: pd.DataFrame,
                 turnover=g["turnover"], pe_now=row.get("pe"), pe_hist=page.get("pe_history"),
                 dividends=page.get("dividends"), inst=insth_by.get(code), this_year=int(str(latest)[:4]),
                 shareholding=shw_by.get(code), margin=mgn_by.get(code),
-                news_dates=news_dates_by_code.get(code), mops=mops_all_by_code.get(code), latest=str(latest)))
+                news_dates=news_dates_by_code.get(code), mops=mops_all_by_code.get(code), latest=str(latest),
+                pb=_ex_pb.get(code), debt=_ex_debt.get(code), exd=_ex_exd.get(code), risk=_ex_risk.get(code)))
         except Exception as exc:  # noqa: BLE001
             log.debug("%s 選股探索欄位失敗：%s", code, exc)
         # 技術面可調參數的日 K（只讀 ind／g，不多抓；不合格的回 None 不收）
@@ -1773,7 +1786,11 @@ def candidates(price: pd.DataFrame, valuation: pd.DataFrame,
             if v is not None and pd.notna(v):
                 it["inst"] = int(round(float(v) / 1000))
     _write("stocks", index)
-    _write("explore", explore.payload(explore_rows, latest))
+    # 緊湊分隔符：2026-12-04 加了 13 欄，用 ", " 會超過 300KB 上限
+    _ex_p = config.SITE_DATA / "explore.json"
+    _ex_p.write_text(json.dumps(_clean(explore.payload(explore_rows, latest)), ensure_ascii=False,
+                                separators=(",", ":")), encoding="utf-8")
+    log.info("寫出 %s（%.1f KB，%d 檔）", _ex_p.name, _ex_p.stat().st_size / 1024, len(explore_rows))
     # tech_bars 是整數陣列為主的大檔：用緊湊分隔符（不留逗號後空白），體積約少 2 成（目標壓縮前 ≤ 2.5MB）
     _tb = config.SITE_DATA / "tech_bars.json"
     _tb.write_text(json.dumps(_clean(explore.bars_payload(tech_bars_rows, latest)), ensure_ascii=False,

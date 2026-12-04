@@ -7,6 +7,13 @@
 
 - 2026-11-16 頻道③ CaffAIne 第一支 Reels（AI 代理：看、做、檢查，ai-mp4 caffaine-agent-loop）：Andy 11-16 決定不發。佇列資料夾沒有推進 main、隱藏文章沒做、dm_config.json 沒動（留言私訊維持關閉）。⚠ 待清：影片已推到 `media/caffaine/20261116_agent_loop` 分支，但工作流 `clean` 只清佇列裡發過的資料夾、清不到它，這個 session 刪分支被代理擋（HTTP 403）；之後有權限的 session 執行 `git push origin --delete media/caffaine/20261116_agent_loop`（social-ops-lead）。
 
+## 2026-12-04 選股策略補「待補欄位」＋註冊會員可自訂 2 張（金融專家）
+- **欄位**（explore.json 新 13 欄，口徑見 DECISIONS「2026-12-04 選股策略待補欄位口徑」）：pb、debt、f_days、ft_days、b400、b400_wk、big_wk、ssr、short_bal、exd、pun、ntc、bb_ago；
+  前端 `strategy_params.js` FIELDS 新增 pb／debt／fd／ftd／b400／b400w／bigw／ssr／sbal／exd／npun／ntc／bb，三張新卡 pbr（低股價淨值比且有獲利）／ftbuy（外資投信同買）／exdiv（除權息前・排除處置股）。
+- **沒做精確的**：負債比用 (總資產 − 母公司權益)/總資產（湖裡沒負債總額，略高估）；庫藏股只能看 2026-09-19 起的重訊；除權息只做「前 N 天」。
+- **權限**：Andy 12-04 拍板註冊會員 explore.params.n 1 → 2（plan_presets、features defBy）。⚠️ 若伺服器「註冊會員」範本已寫入 1（曾在 12-04 上線後按過「套用建議方案」），要到 #admin/perm 改成 2 張或再按一次「套用建議方案」。
+- **這批只驗了**：pytest 全跑（4 failed＋5 errors 皆為既有：ligu 留言 2、影片佇列 1、tc_autopost 佇列 1、缺 yfinance 5；新 test_explore_fields_1204 10 條全過）、`_preview.py`、`_uitest` 選股策略可調參數（含新「外資連買」真操作、註冊 2 張上限）、選股策略1005（卡數改 8/4/5/4）、桌機守門1008。非空率：pb 84.6%、debt 81.7%、外資連買／同買 94.8%、400 張／連增 93.7%、券資比 62.1%、融券 64.6%、除權息 0.4%（12 月淡季，屬實）、處置／注意 100%（無＝0）、庫藏股 3.3%。
+
 ## 2026-12-04 選股策略卡可調參數（Andy：「針對單一項目做數值上調整…讓 User 更客製化」）
 - **做法**：新檔 `site/strategy_params.js`（條件模型＝{t,p,op,v}、技術面 13 種類型用 `KInd` 現算、基本面／籌碼面／消息面 22 個欄位可挑、參數範圍檢查、localStorage 存取）；
   `explore.js` 每張卡標題列加「調整參數」齒輪（浮層，卡片高度不變）、改過的卡標「已自訂」、完整名單頁「篩選條件」顯示目前自訂條件。

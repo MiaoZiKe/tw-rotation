@@ -25394,8 +25394,9 @@ def t_explore_1005(pg, base):
               [...x.querySelectorAll('.sl-card')].every(c => c.dataset.cat === x.dataset.cat)])""")
     ok(f"[{tag}] 每個面向只畫自己那一區、卡只屬於該區", [x[0] for x in secs] == ["fund", "tech", "chip", "news"] and all(x[2] for x in secs), secs)
     cnt = {c[0]: c[2] for c in chips}
-    ok(f"[{tag}] 晶片數量＝各區卡數（基本 7／技術 4／籌碼 4／消息 3）", all(cnt[x[0]] == x[1] for x in secs)
-       and [cnt[k] for k in ("fund", "tech", "chip", "news")] == [7, 4, 4, 3], [cnt, secs])
+    # ★ 2026-12-04 補欄位後各面向多一張（低股價淨值比／外資投信同買／除權息前）：7/4/4/3 → 8/4/5/4
+    ok(f"[{tag}] 晶片數量＝各區卡數（基本 8／技術 4／籌碼 5／消息 4）", all(cnt[x[0]] == x[1] for x in secs)
+       and [cnt[k] for k in ("fund", "tech", "chip", "news")] == [8, 4, 5, 4], [cnt, secs])
     for k, ids in (("chip", {"whale", "settle"}), ("news", {"buzz", "conf", "themeup"})):
         click(pg, f'.sl-chip[data-cat="{k}"]', 0); pg.wait_for_timeout(200)
         v = pg.evaluate("""() => ({secs: [...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat),

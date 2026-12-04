@@ -150,6 +150,8 @@
     pct: (v) => `${n1(v)}%`, pct2: (v) => `${n1(v, 2)}%`, sgpct: (v) => `${sg(v)}%`, x: (v) => `${n1(v)} 倍`, day: (v) => `${ok(v) ? Math.round(v) : '—'} 天`,
     mon: (v) => `${ok(v) ? v : '—'} 個月`, yr: (v) => `${ok(v) ? v : '—'} 年`, pp: (v) => `${sg(v, 2)} 個百分點`, pos: (v) => `第 ${n1(v, 0)} 百分位`,
     cnt: (v) => `${ok(v) ? v : '—'} 則`, sc: (v) => `${n1(v, 0)} 分`, yn: (v) => (v ? '是' : '否'),
+    wk: (v) => `${ok(v) ? v : '—'} 週`, lot: (v) => `${ok(v) ? Math.round(v).toLocaleString('en-US') : '—'} 張`, tm: (v) => `${ok(v) ? v : '—'} 次`,
+    x2: (v) => `${n1(v, 2)} 倍`,
   };
   const FIELDS = {
     roe: FD('ROE（近四季）', 'fund', (r) => r.roe, VSP(15, -50, 100, 0.5, '%'), FMT.pct),
@@ -162,23 +164,38 @@
     rec: FD('最新月營收創歷史新高', 'fund', (r) => (r.rec ? 1 : 0), null, FMT.yn, { bool: true }),
     dy: FD('近 12 個月現金殖利率', 'fund', (r) => r.dy, VSP(4, 0, 30, 0.1, '%'), FMT.pct2),
     dv: FD('連續配現金股利', 'fund', (r) => r.dv, VSP(5, 0, 50, 1, ' 年'), FMT.yr),
+    /* ★ 2026-12-04 待補欄位（pipeline/compute/explore.py；範圍照研調文件第三～五節） */
+    pb: FD('股價淨值比', 'fund', (r) => r.pb, VSP(1.5, 0.3, 5, 0.1, ' 倍', '<='), FMT.x2),
+    debt: FD('負債比（最近一季）', 'fund', (r) => r.debt, VSP(50, 10, 90, 1, '%', '<='), FMT.pct),
     bd: FD('三大法人合計連續淨買超', 'chip', (r) => r.bd, VSP(5, 0, 60, 1, ' 天'), FMT.day),
     td: FD('投信連續買超', 'chip', (r) => r.td, VSP(3, 0, 60, 1, ' 天'), FMT.day),
     big: FD('千張大戶持股比例', 'chip', (r) => r.big, VSP(10, 0, 100, 0.5, '%'), FMT.pct),
     bw: FD('千張大戶持股比例週變化', 'chip', (r) => r.bw, VSP(0.5, -20, 20, 0.1, ' 個百分點'), FMT.pp),
     mg5: FD('融資餘額 5 日變化', 'chip', (r) => r.mg5, VSP(-5, -100, 100, 1, '%', '<='), FMT.pct),
     r5: FD('股價 5 日漲跌', 'chip', (r) => r.r5, VSP(0, -50, 100, 0.5, '%', '>'), FMT.pct),
+    fd: FD('外資連續淨買超', 'chip', (r) => r.fd, VSP(5, 1, 20, 1, ' 天'), FMT.day),
+    ftd: FD('外資＋投信同買連續天數', 'chip', (r) => r.ftd, VSP(3, 1, 10, 1, ' 天'), FMT.day),
+    b400: FD('400 張以上大戶持股比例', 'chip', (r) => r.b400, VSP(50, 0, 100, 0.5, '%'), FMT.pct),
+    b400w: FD('400 張以上大戶持股比連增', 'chip', (r) => r.b400w, VSP(4, 2, 8, 1, ' 週'), FMT.wk),
+    bigw: FD('千張大戶持股比連增', 'chip', (r) => r.bigw, VSP(2, 1, 8, 1, ' 週'), FMT.wk),
+    ssr: FD('券資比（融券 ÷ 融資）', 'chip', (r) => r.ssr, VSP(30, 0, 100, 1, '%'), FMT.pct),
+    sbal: FD('融券餘額', 'chip', (r) => r.sbal, VSP(1000, 0, 1000000, 100, ' 張'), FMT.lot),
     n7: FD('近 7 日新聞則數', 'news', (r) => r.n7, VSP(3, 0, 500, 1, ' 則'), FMT.cnt),
     nr: FD('新聞則數相對前 4 週平均', 'news', (r) => r.nr, VSP(2, 0, 50, 0.5, ' 倍'), FMT.x),
     conf: FD('已公告法說會（會議日）', 'news', (r) => (r.conf ? 1 : 0), null, (v) => (v ? '有' : '無'), { bool: true }),
     confd: FD('距會議日（負數＝已開完）', 'news', (r) => r.confd, VSP(30, -30, 365, 1, ' 天', '<='), FMT.day),
     thh: FD('所屬題材熱度（0–100）', 'news', (r) => r.thh, VSP(60, 0, 100, 1, ' 分'), FMT.sc),
     thu: FD('題材資金佔比：今日 − 5 日平均', 'news', (r) => r.thu, VSP(0, -20, 20, 0.1, ' 個百分點', '>'), FMT.pp),
+    /* na：explore.json 有載到、但這檔就是「沒有」（例如沒有已公告的除權息）時顯示的字，不寫成「無資料」 */
+    exd: FD('距下次除權息日', 'news', (r) => r.exd, VSP(10, 0, 30, 1, ' 天', '<='), FMT.day, { na: (r) => (r.exOk ? '近期無已公告除權息' : '') }),
+    npun: FD('非處置股（排除處置中）', 'news', (r) => (r.pun == null ? null : (r.pun ? 0 : 1)), null, FMT.yn, { bool: true }),
+    ntc: FD('近 5 個交易日被列注意股', 'news', (r) => r.ntc, VSP(0, 0, 5, 1, ' 次', '<='), FMT.tm),
+    bb: FD('距最近一則庫藏股相關重訊', 'news', (r) => r.bb, VSP(30, 1, 90, 1, ' 天', '<='), FMT.day, { na: (r) => (r.exOk ? '近 90 天無庫藏股重訊' : '') }),
   };
   const FIELD_ORDER = {
-    fund: ['roe', 'gm', 'eps_pos', 'pe', 'pepct', 'ry', 'rs', 'rec', 'dy', 'dv'],
-    chip: ['bd', 'td', 'big', 'bw', 'mg5', 'r5'],
-    news: ['n7', 'nr', 'conf', 'confd', 'thh', 'thu'],
+    fund: ['roe', 'gm', 'eps_pos', 'pe', 'pepct', 'ry', 'rs', 'rec', 'dy', 'dv', 'pb', 'debt'],
+    chip: ['bd', 'td', 'fd', 'ftd', 'big', 'bw', 'bigw', 'b400', 'b400w', 'mg5', 'ssr', 'sbal', 'r5'],
+    news: ['n7', 'nr', 'conf', 'confd', 'thh', 'thu', 'exd', 'npun', 'ntc', 'bb'],
   };
   const F_ = (f, op, v) => ({ t: 'f', f, op: op || FIELDS[f].v.op, v: v == null ? FIELDS[f].v.def : v });
   const FB_ = (f) => ({ t: 'f', f, op: '>=', v: 1 });
@@ -200,6 +217,9 @@
     buzz: [F_('n7', '>=', 3), F_('nr', '>=', 2)],
     conf: [FB_('conf'), F_('confd', '<=', 30)],
     themeup: [F_('thh', '>=', 60), F_('thu', '>', 0)],
+    pbr: [F_('pb', '<=', 1.5), FB_('eps_pos')],
+    ftbuy: [F_('ftd', '>=', 3)],
+    exdiv: [F_('exd', '<=', 10), FB_('npun')],
     lead: [T_('ret_n', { n: 60 }, '>=', 20), T_('ma_pos', { n: 20, dir: 'above' })],
     macd: [T_('ma_align', { dir: 'bull', ns: [5, 20, 60] }), T_('macd', { f: 12, s: 26, g: 9, mode: 'osc_pos' }), T_('rsi', { n: 14 }, '<=', 70)],
     steady: [T_('vola', { n: 60 }, '<=', 30), T_('ma_pos', { n: 20, dir: 'above' }), T_('ma_pos', { n: 60, dir: 'above' })],
@@ -298,8 +318,9 @@
       const f = FIELDS[c.f];
       if (f.skip && f.skip(r)) return { label: f.label, txt: '金融業無此項，略過', thTxt: '', pass: true, skip: true };
       let v = null; try { v = f.get(r); } catch (e) { v = null; }
-      if (f.bool) return { label: f.label, val: v, txt: ok(v) ? f.fmt(v) : '無資料', thTxt: '', pass: ok(v) && v >= 1 };
-      return { label: f.label, val: v, txt: ok(v) ? f.fmt(v) : '無資料', thTxt: pt.th, pass: ok(v) && OPS[c.op](+v, c.v) };
+      const na = (f.na && f.na(r)) || '無資料';
+      if (f.bool) return { label: f.label, val: v, txt: ok(v) ? f.fmt(v) : na, thTxt: '', pass: ok(v) && v >= 1 };
+      return { label: f.label, val: v, txt: ok(v) ? f.fmt(v) : na, thTxt: pt.th, pass: ok(v) && OPS[c.op](+v, c.v) };
     }
     const d = TYPES[c.t], b = barsOf(r.code);
     let out = null; if (b) { try { out = d.calc(b, c.p); } catch (e) { out = null; } }

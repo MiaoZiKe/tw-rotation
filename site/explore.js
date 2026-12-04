@@ -47,6 +47,9 @@
     news: ['新聞', '鉅亨網、TechNews 科技新報、經濟日報'],
     mops: ['重大訊息', '公開資訊觀測站'],
     theme: ['題材熱度', '本站計算'],
+    pbv: ['股價淨值比', '臺灣證券交易所（上櫃以收盤 ÷ 每股淨值自算）'],
+    bal: ['資產負債表', '公開資訊觀測站'],
+    risk: ['注意／處置股', '臺灣證券交易所、證券櫃檯買賣中心'],
   };
   /* 出處 ⓘ：跟全站 App.srcInfo 同一個寫法（claude/copy-trim2 分支，還沒上 main）—— 有就直接用它；
      沒有就產出同樣的標記（class srcinfo＋title；樣式等 .srcinfo 進 index.html 才有，這之前借既有的 .muted 灰字）。
@@ -164,9 +167,22 @@
       key: ['題材熱度', (r) => r.thh, (v) => `${n1(v, 0)} 分`], src: ['theme', 'news', 'price'],
       how: '只看本站題材熱度頁的題材成分股。熱度＝資金佔比變化、佔比排名、法人 5 日淨買、新聞提及量的加權百分位（0–100）；再要求題材今天的資金佔比高於 5 日平均（正在升溫，不是退燒中）。一檔屬於多個題材時取符合條件中熱度最高的那個。',
       care: '題材熱度是族群層級的訊號，不代表裡面每一檔都同步受惠；成分由人工維護，可能漏列。' },
+    /* ---------- 2026-12-04 待補欄位補上後的三張新卡（每個面向一張） ---------- */
+    { id: 'pbr', name: '低股價淨值比且有獲利', cat: 'fund', en: 'Low P/B, Profitable', zh: '股價淨值比低、近四季有獲利', tags: ['股價淨值比', '獲利'], need: 'ex',
+      key: ['淨值比', (r) => r.pb, (v) => `${n1(v, 2)} 倍`], src: ['pbv', 'fin', 'calc'],
+      how: '股價淨值比＝收盤價 ÷ 每股淨值。上市用證交所每日公布值；上櫃（證交所表裡沒有）以收盤 ÷ 最近一季每股淨值自算（淨值照法定公告期限才算可用）。再要求近四季 EPS 合計 > 0，排除帳面便宜但在虧錢的。',
+      care: '淨值比低可能是資產品質差、獲利能力弱（ROE 低），金融、傳產天生偏低；最好跟同業比。' },
+    { id: 'ftbuy', name: '外資投信同買', cat: 'chip', en: 'Foreign + Trust Buying', zh: '外資與投信同一天都買超、連續數天', tags: ['外資', '投信', '連續買超'], need: 'ex',
+      key: ['同買', (r) => r.ftd, (v) => `${v} 天`], src: ['inst', 'calc'],
+      how: '外資（含外資自營商）與投信在同一個交易日都淨買超才算一天，從最近一個交易日往回數連續天數；任一方賣超或持平就歸零。',
+      care: '兩大法人同買常出現在已經上漲一段的股票；外資也可能只是被動調整指數成分。' },
+    { id: 'exdiv', name: '除權息前（排除處置股）', cat: 'news', en: 'Before Ex-Dividend', zh: '已公告除權息、除權息日在近期，且不在處置中', tags: ['除權息', '處置股'], need: 'ex',
+      key: ['距除權息', (r) => r.exd, (v) => `${v} 天`], src: ['div', 'risk', 'calc'],
+      how: '從證交所、櫃買中心的除權息預告找「已公告、除權息交易日還沒到」的最近一次，算距最新交易日幾天（日曆天）。處置股＝已公告處置、處置期間還沒結束（含明天才開始的）。',
+      care: '除權息當天股價會扣掉股利，不是賺到；填息要看之後走勢。處置股撮合變慢、要預收款，流動性差。' },
   ];
   /* 依四大面向、再依 Andy 列的順序排（卡片牆依這個順序分區畫） */
-  const ORDER = ['record', 'accel', 'quality', 'margin', 'value', 'below', 'divcon', 'lead', 'macd', 'steady', 'volup', 'trust', 'accum', 'whale', 'settle', 'buzz', 'conf', 'themeup'];
+  const ORDER = ['record', 'accel', 'quality', 'margin', 'value', 'below', 'pbr', 'divcon', 'lead', 'macd', 'steady', 'volup', 'trust', 'accum', 'ftbuy', 'whale', 'settle', 'buzz', 'conf', 'themeup', 'exdiv'];
   S_.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   const SBY = {}; S_.forEach((s) => { SBY[s.id] = s; });
 
@@ -221,6 +237,9 @@
         big: e.big_pct, bw: e.big_wchg, mg5: e.mg_chg5, r5: e.ret5,
         n7: e.news7, nr: ok(e.news7) ? e.news7 / Math.max(e.news_base || 0, 0.5) : null,
         conf: e.conf || null, confd: e.conf ? dd(e.conf, day0) : null,
+        /* ★ 2026-12-04 待補欄位（explore.json 沒載到就全是 undefined → 條件顯示「無資料」，不猜） */
+        pb: e.pb, debt: e.debt, fd: e.f_days, ftd: e.ft_days, b400: e.b400, b400w: e.b400_wk, bigw: e.big_wk,
+        ssr: e.ssr, sbal: e.short_bal, exd: e.exd, pun: e.pun, ntc: e.ntc, bb: e.bb_ago, exOk: !!exRow[s.code],
         thh: thBy[s.code] ? thBy[s.code].heat : null, thu: thBy[s.code] ? thBy[s.code].up : null, thn: thBy[s.code] ? thBy[s.code].name : '',
       });
     });
@@ -269,7 +288,7 @@
   }
   const paramNote = () => {
     const c = capN(); if (c === Infinity) return '';
-    return c === 0 ? '調整策略參數：註冊後可自訂 1 張策略卡' : `已自訂 ${nCustom()}／${c} 張策略卡・Plus 以上不限張數`;
+    return c === 0 ? '調整策略參數：註冊後可自訂 2 張策略卡' : `已自訂 ${nCustom()}／${c} 張策略卡・Plus 以上不限張數`;
   };
   const keyOf = (s) => (useBars(s) && s.kb ? s.kb : s.key);
   const reasonLine = (c) => `${c.label} ${c.txt}${c.skip ? '' : ` ${c.thTxt}`} ${c.pass ? '✓' : '✗'}`;

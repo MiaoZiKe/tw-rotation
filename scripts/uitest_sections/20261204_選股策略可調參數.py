@@ -4,7 +4,8 @@
 # 真的操作：Plus 進 #explore/tech → 開「均線多頭排列」的調整參數 → 新增 K 值條件、改門檻 → 符合家數真的變；
 #   新增「收盤站上 MA240」→ 家數變；超出範圍的輸入被擋並出現提示；還原預設 → 家數回到原值；
 #   重新整理後自訂還在（localStorage）；完整名單頁顯示「已自訂」；基本面卡改門檻；
-#   訪客「調整參數」鈕反灰＋一行小字；註冊會員 1 張卡上限（第二張卡反灰）；浮層開關不改變卡片高度；
+#   訪客「調整參數」鈕反灰＋一行小字；註冊會員 2 張卡上限（Andy 12-04 拍板；第三張卡反灰）；
+#   ★ 12-04 待補欄位：籌碼面新增「外資連續淨買超」→ 改天數 → 家數變；消息面新卡「除權息前」改天數；浮層開關不改變卡片高度；
 #   口徑對帳：日 K 現算的 RSI／OSC 跟 candidates.json 的 Python 值差在容許範圍內。
 import json as _t1204_json  # noqa: F401
 
@@ -33,8 +34,9 @@ def t_strat_params_1204(b, base, code):
     d = pg.evaluate("""() => { const F = TwFeatures, f = F.byId('explore.params.n'), P = TW_PLAN_PRESETS, tier = (k) => P.tiers.find(t => t.key === k);
         return { reg: f ? [f.kind, f.unit, f.opts.join(','), f.defBy.guest, f.defBy.free] : null,
                  pres: ['guest', 'free', 'plus', 'pro'].map(k => tier(k).feats['explore.params.n']) }; }""")
-    ok(f"{T} 功能鍵 explore.params.n 已登記（limit、張、opts、訪客 0、註冊 1）、四方案範本 訪客 0／註冊 1／Plus 999／Pro 999",
-       d["reg"] == ["limit", "張", "0,1,2,3,5,10,999", 0, 1] and d["pres"] == [0, 1, 999, 999], d)
+    # Andy 12-04 拍板「選股策略可調參數，註冊會員改成 2 張」
+    ok(f"{T} 功能鍵 explore.params.n 已登記（limit、張、opts、訪客 0、註冊 2）、四方案範本 訪客 0／註冊 2／Plus 999／Pro 999",
+       d["reg"] == ["limit", "張", "0,1,2,3,5,10,999", 0, 2] and d["pres"] == [0, 2, 999, 999], d)
 
     # ---------------------------------------------------------------- 1. 技術面改用日 K
     st = pg.evaluate("() => TwExplore.debug()")
@@ -121,6 +123,39 @@ def t_strat_params_1204(b, base, code):
     pg.click("#slReset"); settle(pg)
     ok(f"{T} 基本面還原預設 → 家數回 {q0}", cnt(pg) == q0, cnt(pg))
     pg.keyboard.press("Escape")
+
+    # ---------------------------------------------------------------- 8b. 籌碼面：新增「外資連續淨買超」→ 改天數 → 家數變（2026-12-04 待補欄位）
+    pg.evaluate("() => { location.hash = '#explore/chip'; }")
+    wait_until(pg, "() => !!document.querySelector('.sl-card[data-sid=\"accum\"]') && !!document.querySelector('.sl-card[data-sid=\"ftbuy\"]')", 15000); pg.wait_for_timeout(400)
+    ft_n = card_n(pg, "ftbuy")
+    ok(f"{T} 籌碼面新卡「外資投信同買」有符合家數（{ft_n}）", ft_n is not None and ft_n > 0, ft_n)
+    pg.click(gear("accum")); wait_until(pg, "() => !!document.querySelector('#slPop .sl-pr')", 5000)
+    opts = pg.evaluate("() => [...document.querySelectorAll('#slAdd option')].map(o => o.value)")
+    ok(f"{T} 籌碼面「＋新增條件」清單有外資連買、同買、400 張大戶、千張連增、券資比、融券餘額", all(k in opts for k in ("fd", "ftd", "b400", "b400w", "bigw", "ssr", "sbal")), opts)
+    f0 = cnt(pg)
+    pg.select_option("#slAdd", "fd"); settle(pg)
+    f1 = cnt(pg); labf = pg.evaluate("() => document.querySelector('#slPop .sl-pr:nth-child(2) .sl-pt').innerText")
+    pg.fill("#slPop .sl-pr:nth-child(2) input[data-v]", "1"); settle(pg)
+    f2 = cnt(pg)
+    pg.fill("#slPop .sl-pr:nth-child(2) input[data-v]", "15"); settle(pg)
+    f3 = cnt(pg)
+    ok(f"{T} 籌碼面「法人連續買超」新增「外資連續淨買超」（預設 ≥5 天：{f0} → {f1}），天數改 1 → {f2}、改 15 → {f3}（家數真的變）；列文字「{labf.strip()[:16]}」",
+       "外資" in labf and None not in (f1, f2, f3) and f1 <= f0 and f2 >= f1 and f3 <= f1 and f2 != f3 and card_n(pg, "accum") == f3, [f0, f1, f2, f3])
+    pg.fill("#slPop .sl-pr:nth-child(2) input[data-v]", "25"); pg.wait_for_timeout(700)
+    e25 = pg.evaluate("() => (document.querySelector('#slPop .sl-pr:nth-child(2) .sl-perr') || {}).textContent || ''")
+    ok(f"{T} 外資連買天數輸入 25（上限 20）→ 擋下提示「{e25}」", "20" in e25, e25)
+    pg.click("#slReset"); settle(pg)
+    ok(f"{T} 籌碼面還原預設 → 家數回 {f0}", cnt(pg) == f0, cnt(pg))
+    pg.keyboard.press("Escape")
+    # 消息面新卡：除權息前（排除處置股）＋新欄位在清單裡
+    pg.evaluate("() => { location.hash = '#explore/news'; }")
+    wait_until(pg, "() => !!document.querySelector('.sl-card[data-sid=\"exdiv\"]')", 15000); pg.wait_for_timeout(400)
+    pg.click(gear("exdiv")); wait_until(pg, "() => !!document.querySelector('#slPop .sl-pr')", 5000)
+    nopts = pg.evaluate("() => [...document.querySelectorAll('#slAdd option')].map(o => o.value)")
+    e0 = cnt(pg); pg.fill("#slPop .sl-pr:nth-child(1) input[data-v]", "30"); settle(pg); e1 = cnt(pg)
+    ok(f"{T} 消息面「除權息前」卡：清單有 exd／npun／ntc／bb；距除權息 ≤10 → ≤30 天（{e0} → {e1}，不會變少）",
+       all(k in nopts for k in ("exd", "npun", "ntc", "bb")) and e0 is not None and e1 is not None and e1 >= e0, [nopts, e0, e1])
+    pg.click("#slReset"); settle(pg); pg.keyboard.press("Escape")
     c.close()
 
     # ---------------------------------------------------------------- 9. 口徑對帳：日 K 現算 vs candidates.json（Python）
@@ -154,12 +189,19 @@ def t_strat_params_1204(b, base, code):
     pg.click(gear("quality")); wait_until(pg, "() => !!document.querySelector('#slPop .sl-pr')", 5000)
     pg.fill("#slPop .sl-pr:nth-child(1) input[data-v]", "25"); settle(pg)
     pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
-    f = pg.evaluate("""() => { const o = document.querySelector('.sl-card[data-sid="margin"] .sl-gear'), q = document.querySelector('.sl-card[data-sid="quality"] .sl-gear'), n = document.querySelector('#slPNote');
-        return { otherDis: !!o && o.disabled, selfDis: !!q && q.disabled, note: n ? n.textContent : '' }; }""")
-    ok(f"{T} 註冊會員（上限 1 張）：自訂第一張後，其他卡的鈕反灰、自己那張還能開、小字「{f['note']}」", f["otherDis"] and not f["selfDis"] and "1／1" in f["note"], f)
-    pg.click(gear("quality")); wait_until(pg, "() => !!document.querySelector('#slReset')", 5000); pg.click("#slReset"); settle(pg)
+    f = pg.evaluate("""() => { const o = document.querySelector('.sl-card[data-sid="margin"] .sl-gear'), n = document.querySelector('#slPNote');
+        return { otherDis: !!o && o.disabled, note: n ? n.textContent : '' }; }""")
+    ok(f"{T} 註冊會員（上限 2 張，Andy 12-04 拍板）：自訂第 1 張後，第 2 張卡的鈕仍可按、小字「{f['note']}」", not f["otherDis"] and "1／2" in f["note"], f)
+    pg.click(gear("margin")); wait_until(pg, "() => !!document.querySelector('#slPop .sl-pr')", 5000)
+    pg.fill("#slPop .sl-pr:nth-child(1) input[data-v]", "45"); settle(pg)
     pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
-    ok(f"{T} 註冊會員還原預設後，其他卡的鈕恢復可按（還原不佔額度）", pg.evaluate("() => { const o = document.querySelector('.sl-card[data-sid=\"margin\"] .sl-gear'); return !!o && !o.disabled; }"), None)
+    f = pg.evaluate("""() => { const g = (s) => document.querySelector(`.sl-card[data-sid="${s}"] .sl-gear`), n = document.querySelector('#slPNote');
+        return { thirdDis: !!g('value') && g('value').disabled, op: g('value') ? +getComputedStyle(g('value')).opacity : 1, q: !!g('quality') && g('quality').disabled, m: !!g('margin') && g('margin').disabled, note: n ? n.textContent : '' }; }""")
+    ok(f"{T} 註冊會員自訂第 2 張後：第 3 張卡（低本益比）的鈕反灰、已自訂的兩張還能開、小字「{f['note']}」", f["thirdDis"] and f["op"] < 1 and not f["q"] and not f["m"] and "2／2" in f["note"], f)
+    for sid in ("quality", "margin"):
+        pg.click(gear(sid)); wait_until(pg, "() => !!document.querySelector('#slReset')", 5000); pg.click("#slReset"); settle(pg)
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+    ok(f"{T} 註冊會員兩張都還原預設後，第 3 張卡的鈕恢復可按（還原不佔額度）", pg.evaluate("() => { const o = document.querySelector('.sl-card[data-sid=\"value\"] .sl-gear'); return !!o && !o.disabled; }"), None)
     c.close()
     ok(f"{T}：全程沒有網頁錯誤", not errs, errs[:5])
 

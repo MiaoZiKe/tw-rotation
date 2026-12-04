@@ -22,13 +22,24 @@ import pandas as pd
 COLS = ["code", "vol60", "above20", "above60", "ret60", "pe_pct", "pe_n",
         "dy", "div_years", "buy_days", "net10", "tv20",
         # ★ 2026-10-05 第四版（四大面向）新增：籌碼面兩張、消息面兩張卡要的欄位
-        "big_pct", "big_wchg", "mg_chg5", "ret5", "news7", "news_base", "mops7", "conf"]
+        "big_pct", "big_wchg", "mg_chg5", "ret5", "news7", "news_base", "mops7", "conf",
+        # ★ 2026-12-04 選股策略「待補欄位」：基本面 2、籌碼面 7、消息面 4（口徑見各函式 docstring、DECISIONS）
+        "pb", "debt", "f_days", "ft_days", "b400", "b400_wk", "big_wk", "ssr", "short_bal",
+        "exd", "pun", "ntc", "bb_ago"]
 
 # 籌碼沉澱與消息熱度的回看窗：都用「最近 N 個有資料的點」而不是日曆天，避免連假讓分母忽大忽小
 MG_N = 5            # 融資餘額 5 個交易日變化
 NEWS_DAYS = 7       # 近 7 日新聞則數
 NEWS_BASE_DAYS = 28  # 基準：之前 28 天的平均每 7 日則數
 CONF_AHEAD = 30     # 法說會：已公告、會議日在今天前 7 天～後 30 天內
+
+# 大戶連增週數：兩個集保資料點相隔超過這麼多天就視為「中間缺週」，連增從這裡斷開（不把缺的那週當成有增加）
+SH_GAP_DAYS = 10
+# 處置／注意：「近 N 個交易日被列注意」的 N
+NOTICE_N = 5
+# 庫藏股重訊回看上限（天）：前端門檻可調 1～90，超過就不給天數
+BB_MAX_DAYS = 90
+BB_WORDS = ("買回", "庫藏股")
 
 # 本益比歷史位置至少要幾季才算數：少於 8 季（兩年）的位置，一兩季的高低就會讓百分位亂跳
 PE_MIN_Q = 8
@@ -104,7 +115,8 @@ def buy_streak(inst: pd.DataFrame | None) -> tuple[int, float | None]:
             n += 1
         else:
             break
-    return n, _r(float(s.tail(10).sum()) / 1000, 0)
+    net = _r(float(s.tail(10).sum()) / 1000, 0)
+    return n, (int(net) if net is not None else None)   # 整數張：JSON 少寫「.0」
 
 
 def holder_change(sh: pd.DataFrame | None) -> tuple[float | None, float | None]:
@@ -170,12 +182,202 @@ def mops_recent(rows: list[dict] | None, latest: str) -> tuple[int, str | None]:
     return m7, best
 
 
+def _streak(mask) -> int:
+    """布林序列從最後一個往回數連續 True 的個數。"""
+    n = 0
+    for v in reversed(list(mask)):
+        if v:
+            n += 1
+        else:
+            break
+    return n
+
+
+def foreign_streaks(inst: pd.DataFrame | None) -> tuple[int | None, int | None]:
+    """(外資連續淨買超天數, 外資與投信「同一天都淨買超」的連續天數)，從最新一天往回數。
+
+    · 外資用 foreign_total（外資＋外資自營商，跟證交所「外陸資買賣超」合計同口徑）。
+    · 同買：同一天 foreign_total > 0 **且** trust > 0 才算一天；任一方賣超或持平就斷。
+    · 沒有法人資料回 (None, None)（前端顯示「無資料」，不拿 0 冒充「沒在買」）。"""
+    if inst is None or not isinstance(inst, pd.DataFrame) or inst.empty or "foreign_total" not in inst:
+        return None, None
+    d = inst.drop_duplicates("date", keep="last").sort_values("date")
+    f = pd.to_numeric(d["foreign_total"], errors="coerce").fillna(0)
+    t = pd.to_numeric(d["trust"], errors="coerce").fillna(0) if "trust" in d else pd.Series(0, index=d.index)
+    return _streak(f > 0), _streak((f > 0) & (t > 0))
+
+
+def _level_pct(sh: pd.DataFrame, levels) -> pd.DataFrame:
+    g = sh[pd.to_numeric(sh["level"], errors="coerce").isin(list(levels))]
+    g = g.assign(pct=pd.to_numeric(g["pct"], errors="coerce")).dropna(subset=["pct"])
+    g = g.drop_duplicates(["date", "level"], keep="last")
+    return g.groupby("date")["pct"].sum().sort_index().reset_index()
+
+
+def _up_weeks(g: pd.DataFrame) -> int | None:
+    """持股比例「比上一週高」連續幾週（從最新一週往回數）。少於兩週回 None；中間缺週（相隔 > SH_GAP_DAYS 天）就斷。"""
+    if len(g) < 2:
+        return None
+    dt = pd.to_datetime(g["date"].astype(str).str[:10], errors="coerce").tolist()
+    pc = g["pct"].astype(float).tolist()
+    n = 0
+    for i in range(len(pc) - 1, 0, -1):
+        if pd.isna(dt[i]) or pd.isna(dt[i - 1]) or (dt[i] - dt[i - 1]).days > SH_GAP_DAYS:
+            break
+        if pc[i] > pc[i - 1] + 1e-9:
+            n += 1
+        else:
+            break
+    return n
+
+
+def holder_streaks(sh: pd.DataFrame | None) -> tuple[float | None, int | None, int | None]:
+    """(400 張以上大戶持股比例 %, 400 張以上連增週數, 千張大戶連增週數)。
+
+    口徑（DECISIONS 2026-12-04，待 Andy 確認）：集保股權分散表分級 12（400,001～600,000 股）、
+    13、14、15（1,000,001 股以上）四級的「占集保庫存數比例」相加 ＝ 400 張以上大戶持股比例。
+    千張大戶只取分級 15（跟既有 holder_change 同口徑）。17＝合計、16＝差異調整，一律不加。"""
+    if sh is None or not isinstance(sh, pd.DataFrame) or sh.empty or "level" not in sh:
+        return None, None, None
+    g400 = _level_pct(sh, (12, 13, 14, 15))
+    g1000 = _level_pct(sh, (15,))
+    b400 = _r(g400["pct"].iloc[-1]) if len(g400) else None
+    return b400, _up_weeks(g400), _up_weeks(g1000)
+
+
+def short_ratio(mg: pd.DataFrame | None) -> tuple[float | None, int | None]:
+    """(券資比 %, 融券餘額 張)，用該檔最新一個有資料的交易日。
+
+    券資比 ＝ 融券餘額 ÷ 融資餘額 × 100。融資餘額 ≤ 0 時不給券資比（除以零），融券餘額照給。"""
+    if mg is None or not isinstance(mg, pd.DataFrame) or mg.empty or "short_balance" not in mg:
+        return None, None
+    d = mg.drop_duplicates("date", keep="last").sort_values("date")
+    sb = pd.to_numeric(d["short_balance"], errors="coerce")
+    mb = pd.to_numeric(d["margin_balance"], errors="coerce") if "margin_balance" in d else pd.Series(dtype=float)
+    if sb.dropna().empty:
+        return None, None
+    s_ = float(sb.iloc[-1]) if pd.notna(sb.iloc[-1]) else None
+    if s_ is None:
+        return None, None
+    m_ = float(mb.iloc[-1]) if len(mb) and pd.notna(mb.iloc[-1]) else None
+    ratio = _r(s_ / m_ * 100, 1) if (m_ is not None and m_ > 0) else None
+    return ratio, int(round(s_))
+
+
+def buyback_ago(rows: list[dict] | None, latest: str) -> int | None:
+    """最近一則「主旨含『買回』或『庫藏股』」的重大訊息距今幾天（0＝最新交易日當天）；BB_MAX_DAYS 內沒有回 None。
+    只看公告日（date），未來日期（時區）當 0。"""
+    if not latest:
+        return None
+    t0 = pd.Timestamp(str(latest)[:10])
+    best = None
+    for r in rows or []:
+        subj = str(r.get("subject") or "")
+        if not any(w in subj for w in BB_WORDS):
+            continue
+        d = pd.to_datetime(str(r.get("date") or "")[:10], errors="coerce")
+        if pd.isna(d):
+            continue
+        a = max(0, (t0 - d).days)
+        if a <= BB_MAX_DAYS and (best is None or a < best):
+            best = a
+    return best
+
+
+def debt_ratios(balance_q: pd.DataFrame | None, latest: str) -> dict:
+    """代號 → 負債比 %（最近一季、**法定可用日 announce_date ≤ 最新交易日** 的那一季）。
+
+    負債比 ＝ (總資產 − 母公司業主權益) ÷ 總資產 × 100。資料湖的資產負債表只存了總資產與母公司權益
+    （pipeline/sources/finmind.py _BS_FIELDS），沒有「負債總額」與「非控制權益」，所以分子裡含非控制權益，
+    有子公司少數股權的集團會**略高估**（DECISIONS 2026-12-04 記這個限制）。
+    總資產 ≤ 0 或缺值不給；算出 < 0（母公司權益 > 總資產，資料異常）也不給。"""
+    if balance_q is None or not isinstance(balance_q, pd.DataFrame) or balance_q.empty:
+        return {}
+    b = balance_q.copy()
+    if "announce_date" in b:
+        b = b[b["announce_date"].astype(str).str[:10] <= str(latest)[:10]]
+    if b.empty:
+        return {}
+    b["qidx"] = pd.to_numeric(b["year"], errors="coerce") * 4 + pd.to_numeric(b["quarter"], errors="coerce")
+    b = b.dropna(subset=["qidx"]).sort_values(["code", "qidx"]).groupby("code").tail(1)
+    ta = pd.to_numeric(b["total_assets"], errors="coerce")
+    eq = pd.to_numeric(b["equity_parent"], errors="coerce")
+    out = {}
+    for c, a, e in zip(b["code"].astype(str), ta, eq):
+        if pd.isna(a) or pd.isna(e) or a <= 0:
+            continue
+        v = (1 - e / a) * 100
+        if 0 <= v <= 100:
+            out[c] = _r(v, 1)
+    return out
+
+
+def pb_ratios(official: pd.DataFrame | None, computed: pd.DataFrame | None) -> dict:
+    """代號 → 股價淨值比。先用證交所每日本益比殖利率淨值比（valuation_daily.pb，交易所公布值），
+    沒有的（上櫃目前不在那張表）退回 收盤 ÷ 每股淨值（fundamental.valuation 的 pb，BPS 已照股本變動換算）。
+    ≤ 0 一律不給（淨值為負的公司 PBR 沒有意義）。"""
+    out: dict = {}
+    for df in (computed, official):            # 後寫的蓋前面：官方值優先
+        if df is None or not isinstance(df, pd.DataFrame) or df.empty or "pb" not in df:
+            continue
+        for c, v in zip(df["code"].astype(str), pd.to_numeric(df["pb"], errors="coerce")):
+            if pd.notna(v) and v > 0:
+                out[c] = _r(v, 2)
+    return out
+
+
+def next_exdiv(events: pd.DataFrame | None, latest: str) -> dict:
+    """代號 → 距下次除權息交易日幾天（日曆天；0＝最新交易日當天）。
+    只看已公告（announce_date ≤ 最新交易日）且除權息日 ≥ 最新交易日的事件；現金、股票取最近一個。"""
+    if events is None or not isinstance(events, pd.DataFrame) or events.empty or "ex_date" not in events:
+        return {}
+    e = events.copy()
+    day = str(latest)[:10]
+    e["_ex"] = e["ex_date"].astype(str).str[:10]
+    e = e[e["_ex"] >= day]
+    if "announce_date" in e:
+        ad = e["announce_date"].astype(str).str[:10]
+        e = e[(ad <= day) | e["announce_date"].isna()]
+    t0 = pd.Timestamp(day)
+    out: dict = {}
+    for c, x in zip(e["code"].astype(str), pd.to_datetime(e["_ex"], errors="coerce")):
+        if pd.isna(x):
+            continue
+        d = (x - t0).days
+        if c not in out or d < out[c]:
+            out[c] = d
+    return out
+
+
+def risk_flags(notice: pd.DataFrame | None, punish: pd.DataFrame | None, latest: str,
+               recent_dates: list | None = None) -> dict:
+    """代號 → (處置中 0/1, 近 NOTICE_N 個交易日被列「注意股」的次數)。
+
+    · 處置：公告日 ≤ 最新交易日，且處置迄日 ≥ 最新交易日（含「今天盤後公告、明天起處置」的，選股是給下一個交易日用的）。
+    · 注意：recent_dates＝最近 NOTICE_N 個交易日（由呼叫端用價量表的日期給，不用執行當下日期）；
+      沒給就只看最新交易日當天。"""
+    day = str(latest)[:10]
+    out: dict = {}
+    if punish is not None and isinstance(punish, pd.DataFrame) and not punish.empty and "end" in punish:
+        p = punish[(punish["date"].astype(str).str[:10] <= day) & (punish["end"].astype(str).str[:10] >= day)]
+        for c in p["code"].astype(str).unique():
+            out[c] = [1, 0]
+    if notice is not None and isinstance(notice, pd.DataFrame) and not notice.empty:
+        ds = {str(x)[:10] for x in (recent_dates or [day])}
+        n = notice[notice["date"].astype(str).str[:10].isin(ds)].drop_duplicates(["date", "code"])
+        for c, k in n.groupby(n["code"].astype(str)).size().items():
+            out.setdefault(c, [0, 0])[1] = int(k)
+    return {c: tuple(v) for c, v in out.items()}
+
+
 def stock_row(code: str, *, close: pd.Series, ma20, ma60, turnover: pd.Series,
               pe_now, pe_hist, dividends: dict | None, inst: pd.DataFrame | None,
               this_year: int, shareholding: pd.DataFrame | None = None,
               margin: pd.DataFrame | None = None, news_dates=None, mops: list | None = None,
-              latest: str | None = None) -> list:
-    """一檔一列（順序照 COLS）。"""
+              latest: str | None = None, pb=None, debt=None, exd=None,
+              risk: tuple | None = None) -> list:
+    """一檔一列（順序照 COLS）。pb／debt／exd／risk 由呼叫端用全市場表先算好（pb_ratios、debt_ratios、
+    next_exdiv、risk_flags）再逐檔傳進來，避免每檔重掃一次全表。"""
     c = pd.to_numeric(close, errors="coerce").dropna()
     last = float(c.iloc[-1]) if len(c) else None
     ret60 = None
@@ -198,11 +400,20 @@ def stock_row(code: str, *, close: pd.Series, ma20, ma60, turnover: pd.Series,
     day = latest or ""   # 沒給最新交易日就不算消息面（不拿執行當下日期當交易日，CLAUDE.md 第 3 條）
     n7, nbase = news_counts(news_dates or [], day) if day else (0, 0)
     m7, conf = mops_recent(mops, day) if day else (0, None)
+    fd, ftd = foreign_streaks(inst)
+    b400, b400w, bigw = holder_streaks(shareholding)
+    ssr, sbal = short_ratio(margin)
+    bb = buyback_ago(mops, day) if day else None
+    pun, ntc = risk if risk else (0, 0)
     return [code, volatility(c), a20, a60, ret60, pct, n, dy, dyears, bd, net10, tv20,
-            big_pct, big_wchg, mg5, ret5, n7, nbase, m7, conf]
+            big_pct, big_wchg, mg5, ret5, n7, nbase, m7, conf,
+            _r(pb), _r(debt, 1), fd, ftd, b400, b400w, bigw, ssr, sbal, exd, pun, ntc, bb]
 
 
 def payload(rows: list[list], asof: str) -> dict:
+    """ETF（代號 00 開頭）不收：前端選股頁本來就跳過、族群同業估值（peerval）也只比普通股；
+    省下約 15% 列數，讓 2026-12-04 新增 13 欄後仍守住 300KB 上限。"""
+    rows = [r for r in rows if r and not str(r[0]).startswith("00")]
     return {"v": 1, "asof": asof, "cols": COLS, "rows": rows}
 
 
