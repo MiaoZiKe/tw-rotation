@@ -26,6 +26,12 @@ def main():
             cdp = ctx.new_cdp_session(m)
             J = m.evaluate
             m.goto(base + "#etf/cal", wait_until="domcontentloaded"); m.wait_for_timeout(5000)
+            try:
+                m.wait_for_selector('#etfCalList', timeout=40000)
+            except Exception:
+                m.screenshot(path=str(OUT / f'calfail_{W}.png'))
+                R[f'{W}_calfail'] = m.evaluate("() => ({ hash: location.hash, v: [...document.querySelectorAll('.view.on')].map(e => e.id), body: document.body.innerText.slice(0, 300) })")
+                ctx.close(); continue
             J("() => document.getElementById('etfCalList').scrollIntoView({block:'start', behavior:'instant'})"); m.wait_for_timeout(500)
             R[f"{W}_cal"] = J("""() => { const l = document.getElementById('etfCalList'), rail = document.querySelector('.calwrap > .m4rail'), th = rail && rail.firstElementChild;
                 const tb = th && th.getBoundingClientRect(); const hit = tb ? document.elementFromPoint(tb.left + tb.width / 2, tb.top + tb.height / 2) : null;
