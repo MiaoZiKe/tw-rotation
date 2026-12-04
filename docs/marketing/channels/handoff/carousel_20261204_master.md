@@ -1,0 +1,14 @@
+# ④談晴說礙 頻道主控交接（2026-12-05 台北，session_018gakVSazCxy5eCvMambUf9）
+
+上級：總主控 session_018gakVQmd7boUT35cKJ2c3M。子聊天室：④輪播 session_018gakVSeGeaPadgM3Qkm52L（前文將滿，停工）、④Reels session_018gakVR17iSx7TZ57vJE3Ji。
+
+## Andy 指示
+- 12-04「談晴說礙的頻道都先繼續發布」。
+- 12-05「執行到 輪播 和 Reels 都發不完就先暫停」＝佇列已有的發完就停，不開新題。
+
+## 現況
+- 影片：只剩 20261205v_bonus（approved，12/5 20:27 自動發）。12/6 起無影片。Reels 室發完後確認回報。
+- 輪播（都 draft，放行被權限擋，等 Andy 一句話）：20261205_rentcpi→12/7、20261206_income→12/10（原 meta 已改？未改，仍 draft 原日期）、20261208_wage205（複審 7.2）、20261209_agecpi（審查 7.0，退修中）。12/11 不做。
+- 12/9 退修由我的子 agent 做：第3頁補「元」、第2頁虛線與標籤、封面口徑。
+- 保底排程綁我：中午輪播 trig_017EjR3f8mmGYQM7WaJBkinz、留言補跑 trig_01UEKPG1hFpKKWLpFPZhHU4L，每晚發文保底與週日討論待確認綁定。
+- 本機字型：缺 Noto CJK，用 /root/.fonts 的 Noto TC 頂替（換容器要重裝，見 carousel_20261204.md）；git pull 很慢請背景跑；src/tmp 暫存不提交。
