@@ -105,27 +105,32 @@
     {
      "label": "拿基本架構",
      "text": "先拿一個為加速運算最佳化的基本系統架構當機殼起點。",
-     "icon": "server"
+     "icon": "server",
+     "img": "articles/tech/img/system/chassis.svg"
     },
     {
      "label": "選繪圖晶片",
      "text": "挑要用哪種繪圖晶片（GPU），它負責 AI 的大量計算。",
-     "icon": "chip"
+     "icon": "chip",
+     "img": "articles/tech/img/system/gpu.svg"
     },
     {
      "label": "選資料處理晶片",
      "text": "挑資料處理晶片（DPU），它負責管網路、搬資料。",
-     "icon": "net"
+     "icon": "net",
+     "img": "articles/tech/img/system/nic.svg"
     },
     {
      "label": "選處理器",
      "text": "挑處理器（CPU），它負責指揮整台機器。",
-     "icon": "memory"
+     "icon": "memory",
+     "img": "articles/tech/img/system/cpu.svg"
     },
     {
      "label": "裝進機櫃",
      "text": "輝達說明它相容開放運算計畫（OCP）與 EIA 標準的伺服器機櫃。",
-     "icon": "factory"
+     "icon": "factory",
+     "img": "articles/tech/img/system/rack.svg"
     }
    ],
    "source": "輝達 2023 年 Computex 新聞稿；輝達 MGX 產品頁"
@@ -144,6 +149,24 @@
   {
    "t": "p",
    "text": "另一種做法像整套廚房設備先組好送來，店家只管裝潢水電：最核心的部分（八顆繪圖晶片和它們之間的高速連線）已經在同一塊主板上裝好連好；照輝達產品頁的描述，系統廠負責外圍的機殼、電源、散熱，把它變成一台伺服器。下面這張圖由內往外看，哪一層是誰做的。"
+  },
+  {
+   "t": "img",
+   "layout": "obj",
+   "title": "八顆晶片主板、整台伺服器長什麼樣",
+   "items": [
+    {
+     "src": "articles/tech/img/system/hgx.svg",
+     "alt": "八顆繪圖晶片排成兩排裝在同一塊主板上的示意圖，每顆上有散熱鰭片，中間有高速通道走線",
+     "cap": "八顆晶片主板：八顆繪圖晶片（上面的鰭片是散熱器）排在同一塊板上，中間走高速通道連在一起。"
+    },
+    {
+     "src": "articles/tech/img/system/server.svg",
+     "alt": "掀開上蓋的整台伺服器示意圖，有風扇牆、散熱座、電源供應器",
+     "cap": "整台伺服器：主板之外的機殼、電源、風扇，是系統廠做的外圍。"
+    }
+   ],
+   "note": "示意圖，非實物比例，不代表任何廠牌的實際外觀。"
   },
   {
    "t": "stack",
