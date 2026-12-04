@@ -6,11 +6,27 @@
    "items": [
     {
      "cat": "科技",
-     "title": "「歐」積電引爆2000職缺！經部與德國菁英大學簽意向書 打造半導體人才庫",
-     "url": "https://news.cnyes.com/news/id/6680369",
+     "title": "晶片主管高喊「離不開台積電」！亞馬遜Trainium4敲定HBM4路線 正與三星、SK海力士談供貨",
+     "url": "https://news.cnyes.com/news/id/6680440",
      "source": "鉅亨",
-     "time": "2026-12-04T15:52:02+08:00",
+     "time": "2026-12-04T18:01:19+08:00",
+     "desc": "亞馬遜洽三星電子、SK海力士採購Trainium4所需HBM4、HBM4E，供貨協議未簽，明年下半年推出；Bshara稱AWS離不開台積電魏哲家，台積電增強版2…"
+    },
+    {
+     "cat": "新聞",
+     "title": "營收速報 - 臻鼎-KY(4958)11月營收257.45億元年增率高達42.07％",
+     "url": "https://news.cnyes.com/news/id/6680564",
+     "source": "鉅亨",
+     "time": "2026-12-04T17:50:44+08:00",
      "desc": ""
+    },
+    {
+     "cat": "科技",
+     "title": "駁 AI 泡沫化，AWS 高層：AI 代理推升算力需求、趨勢加速",
+     "url": "https://technews.tw/2026/12/04/aws-exec-ai-agents-drive-computing-demand/",
+     "source": "科技新報",
+     "time": "2026-12-04T15:25:12+08:00",
+     "desc": "外界關注人工智慧（AI）投資是否出現泡沫，雲端大廠亞馬遜網路服務（AWS）運算與機器學習服務資深副總裁特雷德威"
     },
     {
      "cat": "事件",
@@ -21,28 +37,12 @@
      "desc": "根據 TrendForce 最新 AI server 產業研究，近期美國加強管制高階晶片出口、期中選舉結果可能"
     },
     {
-     "cat": "科技",
-     "title": "OpenAI年化營收停在500億美元、低於內部預期Anthropic升至810億美元，軟銀收跌7%",
-     "url": "https://news.cnyes.com/news/id/6680412",
+     "cat": "總經",
+     "title": "台灣外匯存底降至逾1年半低 央行：11月外資匯出超過1兆元史上最多",
+     "url": "https://news.cnyes.com/news/id/6680553",
      "source": "鉅亨",
-     "time": "2026-12-04T16:00:29+08:00",
-     "desc": ""
-    },
-    {
-     "cat": "新聞",
-     "title": "宏碁智新11月營收1.2億元年增79.9% 累計前11月12.7億元年增40.8% 雙創同期新高",
-     "url": "https://news.cnyes.com/news/id/6680370",
-     "source": "鉅亨",
-     "time": "2026-12-04T15:30:06+08:00",
-     "desc": ""
-    },
-    {
-     "cat": "新聞",
-     "title": "比特幣升級恐耗數年、存亡拉警報 Strategy 慘套牢",
-     "url": "https://finance.technews.tw/2026/12/04/bitcoin-upgrade-years-survival-alarm-strategy-heavy-losses/",
-     "source": "科技新報",
-     "time": "2026-12-04T15:15:19+08:00",
-     "desc": "AI 技術快速突破，引發市場對比特幣底層密碼技術恐遭破解的疑慮，業界高層呼籲加速導入先進加密技術，警告若未能升"
+     "time": "2026-12-04T17:55:43+08:00",
+     "desc": "11月底外匯存底5896.38億美元，月減67.99億，連3月下滑，並創2025年4月來新低；央行稱主因賣匯調節匯市，11月外資匯出350億美元創單月新高；外匯…"
     }
    ]
   },
