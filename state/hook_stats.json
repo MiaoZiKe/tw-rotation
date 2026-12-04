@@ -1,0 +1,331 @@
+{
+ "updated": "2026-12-05T06:32+08:00",
+ "v2_start": "2026-11-02",
+ "posts": 43,
+ "by_version": {
+  "v1": {
+   "n": 20,
+   "views": 2325,
+   "inter": 18,
+   "avg_views": 116.2,
+   "avg_inter": 0.9,
+   "inter_rate": 0.0077
+  },
+  "v2": {
+   "n": 23,
+   "views": 2509,
+   "inter": 59,
+   "avg_views": 109.1,
+   "avg_inter": 2.57,
+   "inter_rate": 0.0235
+  }
+ },
+ "by_version_kind": {
+  "v1": {
+   "premarket": {
+    "n": 4,
+    "views": 254,
+    "inter": 3,
+    "avg_views": 63.5,
+    "avg_inter": 0.75,
+    "inter_rate": 0.0118
+   },
+   "intraday": {
+    "n": 4,
+    "views": 233,
+    "inter": 1,
+    "avg_views": 58.2,
+    "avg_inter": 0.25,
+    "inter_rate": 0.0043
+   },
+   "close": {
+    "n": 5,
+    "views": 1104,
+    "inter": 4,
+    "avg_views": 220.8,
+    "avg_inter": 0.8,
+    "inter_rate": 0.0036
+   },
+   "article": {
+    "n": 7,
+    "views": 734,
+    "inter": 10,
+    "avg_views": 104.9,
+    "avg_inter": 1.43,
+    "inter_rate": 0.0136
+   }
+  },
+  "v2": {
+   "premarket": {
+    "n": 1,
+    "views": 14,
+    "inter": 6,
+    "avg_views": 14.0,
+    "avg_inter": 6.0,
+    "inter_rate": 0.4286
+   },
+   "intraday": {
+    "n": 1,
+    "views": 67,
+    "inter": 1,
+    "avg_views": 67.0,
+    "avg_inter": 1.0,
+    "inter_rate": 0.0149
+   },
+   "close": {
+    "n": 17,
+    "views": 1924,
+    "inter": 33,
+    "avg_views": 113.2,
+    "avg_inter": 1.94,
+    "inter_rate": 0.0172
+   },
+   "article": {
+    "n": 4,
+    "views": 504,
+    "inter": 19,
+    "avg_views": 126.0,
+    "avg_inter": 4.75,
+    "inter_rate": 0.0377
+   }
+  }
+ },
+ "by_hook_type": {
+  "冷知識": {
+   "n": 4,
+   "views": 371,
+   "inter": 13,
+   "avg_views": 92.8,
+   "avg_inter": 3.25,
+   "inter_rate": 0.035
+  },
+  "反差": {
+   "n": 8,
+   "views": 417,
+   "inter": 21,
+   "avg_views": 52.1,
+   "avg_inter": 2.62,
+   "inter_rate": 0.0504
+  },
+  "對話": {
+   "n": 2,
+   "views": 719,
+   "inter": 9,
+   "avg_views": 359.5,
+   "avg_inter": 4.5,
+   "inter_rate": 0.0125
+  },
+  "趨勢": {
+   "n": 2,
+   "views": 340,
+   "inter": 4,
+   "avg_views": 170.0,
+   "avg_inter": 2.0,
+   "inter_rate": 0.0118
+  },
+  "數據": {
+   "n": 5,
+   "views": 351,
+   "inter": 9,
+   "avg_views": 70.2,
+   "avg_inter": 1.8,
+   "inter_rate": 0.0256
+  },
+  "對比": {
+   "n": 2,
+   "views": 311,
+   "inter": 3,
+   "avg_views": 155.5,
+   "avg_inter": 1.5,
+   "inter_rate": 0.0096
+  }
+ },
+ "by_emotion": {
+  "吐槽": {
+   "n": 5,
+   "views": 782,
+   "inter": 25,
+   "avg_views": 156.4,
+   "avg_inter": 5.0,
+   "inter_rate": 0.032
+  },
+  "好笑": {
+   "n": 4,
+   "views": 642,
+   "inter": 6,
+   "avg_views": 160.5,
+   "avg_inter": 1.5,
+   "inter_rate": 0.0093
+  },
+  "專業": {
+   "n": 14,
+   "views": 1085,
+   "inter": 28,
+   "avg_views": 77.5,
+   "avg_inter": 2.0,
+   "inter_rate": 0.0258
+  }
+ },
+ "by_template": {
+  "p_k2": {
+   "n": 1,
+   "views": 14,
+   "inter": 6,
+   "avg_views": 14.0,
+   "avg_inter": 6.0,
+   "inter_rate": 0.4286
+  },
+  "i_f5": {
+   "n": 1,
+   "views": 67,
+   "inter": 1,
+   "avg_views": 67.0,
+   "avg_inter": 1.0,
+   "inter_rate": 0.0149
+  },
+  "c_k3": {
+   "n": 1,
+   "views": 277,
+   "inter": 1,
+   "avg_views": 277.0,
+   "avg_inter": 1.0,
+   "inter_rate": 0.0036
+  },
+  "c_f5": {
+   "n": 1,
+   "views": 246,
+   "inter": 2,
+   "avg_views": 246.0,
+   "avg_inter": 2.0,
+   "inter_rate": 0.0081
+  },
+  "c_d2": {
+   "n": 1,
+   "views": 316,
+   "inter": 2,
+   "avg_views": 316.0,
+   "avg_inter": 2.0,
+   "inter_rate": 0.0063
+  },
+  "c_t3": {
+   "n": 1,
+   "views": 255,
+   "inter": 3,
+   "avg_views": 255.0,
+   "avg_inter": 3.0,
+   "inter_rate": 0.0118
+  },
+  "c_d4": {
+   "n": 2,
+   "views": 254,
+   "inter": 3,
+   "avg_views": 127.0,
+   "avg_inter": 1.5,
+   "inter_rate": 0.0118
+  },
+  "c_c3": {
+   "n": 1,
+   "views": 290,
+   "inter": 1,
+   "avg_views": 290.0,
+   "avg_inter": 1.0,
+   "inter_rate": 0.0034
+  },
+  "c_t2": {
+   "n": 1,
+   "views": 85,
+   "inter": 1,
+   "avg_views": 85.0,
+   "avg_inter": 1.0,
+   "inter_rate": 0.0118
+  },
+  "c_d6": {
+   "n": 1,
+   "views": 56,
+   "inter": 2,
+   "avg_views": 56.0,
+   "avg_inter": 2.0,
+   "inter_rate": 0.0357
+  },
+  "c_c5": {
+   "n": 1,
+   "views": 21,
+   "inter": 2,
+   "avg_views": 21.0,
+   "avg_inter": 2.0,
+   "inter_rate": 0.0952
+  },
+  "g_d1": {
+   "n": 1,
+   "views": 16,
+   "inter": 2,
+   "avg_views": 16.0,
+   "avg_inter": 2.0,
+   "inter_rate": 0.125
+  },
+  "c_x5": {
+   "n": 2,
+   "views": 42,
+   "inter": 5,
+   "avg_views": 21.0,
+   "avg_inter": 2.5,
+   "inter_rate": 0.119
+  },
+  "c_x2": {
+   "n": 2,
+   "views": 29,
+   "inter": 4,
+   "avg_views": 14.5,
+   "avg_inter": 2.0,
+   "inter_rate": 0.1379
+  },
+  "c_d1": {
+   "n": 1,
+   "views": 25,
+   "inter": 2,
+   "avg_views": 25.0,
+   "avg_inter": 2.0,
+   "inter_rate": 0.08
+  },
+  "c_x4": {
+   "n": 1,
+   "views": 12,
+   "inter": 3,
+   "avg_views": 12.0,
+   "avg_inter": 3.0,
+   "inter_rate": 0.25
+  },
+  "a_d2": {
+   "n": 1,
+   "views": 403,
+   "inter": 7,
+   "avg_views": 403.0,
+   "avg_inter": 7.0,
+   "inter_rate": 0.0174
+  },
+  "a_k2": {
+   "n": 1,
+   "views": 67,
+   "inter": 5,
+   "avg_views": 67.0,
+   "avg_inter": 5.0,
+   "inter_rate": 0.0746
+  },
+  "g_k1": {
+   "n": 1,
+   "views": 13,
+   "inter": 1,
+   "avg_views": 13.0,
+   "avg_inter": 1.0,
+   "inter_rate": 0.0769
+  },
+  "a_f4": {
+   "n": 1,
+   "views": 21,
+   "inter": 6,
+   "avg_views": 21.0,
+   "avg_inter": 6.0,
+   "inter_rate": 0.2857
+  }
+ }
+}
