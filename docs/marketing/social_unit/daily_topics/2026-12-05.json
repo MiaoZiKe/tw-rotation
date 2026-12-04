@@ -1,0 +1,521 @@
+{
+  "target_date": "2026-12-05",
+  "data_date": "2026-12-05",
+  "warning": "",
+  "n": 8,
+  "track_a": {
+    "name": "A 總經",
+    "schedule": [
+      {
+        "date_et": "2026-12-04",
+        "tw_time": "12/04 21:30",
+        "kind": "nfp",
+        "title": "美國非農就業",
+        "ref": "",
+        "org": "美國勞工統計局（BLS）",
+        "via": "fred",
+        "phase": "已過公布日",
+        "confidence": "待查證"
+      },
+      {
+        "date_et": "2026-12-09",
+        "tw_time": "12/10 03:00",
+        "kind": "fomc",
+        "title": "FOMC 利率決議（附點陣圖）",
+        "ref": "",
+        "org": "聯準會（Federal Reserve）",
+        "via": "yaml",
+        "phase": "未來",
+        "confidence": "待查證"
+      },
+      {
+        "date_et": "2026-12-10",
+        "tw_time": "12/10 21:30",
+        "kind": "cpi",
+        "title": "美國 CPI 消費者物價",
+        "ref": "",
+        "org": "美國勞工統計局（BLS）",
+        "via": "fred",
+        "phase": "未來",
+        "confidence": "待查證"
+      }
+    ],
+    "news": [
+      {
+        "title": "OpenAI營收拉警報！甲骨文債券殖利率逼近9%台灣AI供應鏈曝險15%起跳",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6681021",
+        "date": "2026-12-05",
+        "groups": [
+          "AI 伺服器組裝",
+          "智慧型手機",
+          "系統組裝 / 機櫃",
+          "液冷散熱"
+        ],
+        "companies": [
+          {
+            "code": "2317",
+            "name": "鴻海"
+          },
+          {
+            "code": "2382",
+            "name": "廣達"
+          },
+          {
+            "code": "6669",
+            "name": "緯穎"
+          },
+          {
+            "code": "3706",
+            "name": "神達"
+          }
+        ],
+        "also_reported_by": [
+          {
+            "source": "cnyes",
+            "url": "https://news.cnyes.com/news/id/6681015"
+          }
+        ],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "AI 伺服器組裝（ODM）的流程與主要客戶關係",
+          "伺服器供應鏈上下游誰跟誰合作",
+          "AI 伺服器為什麼需要散熱升級（氣冷到液冷）",
+          "散熱模組的供應鏈介紹",
+          "AI 伺服器電源供應的架構與供應鏈"
+        ]
+      },
+      {
+        "title": "OpenAI營收不如預期甲骨文違約保障成本創高，2036年債殖利率逼近9%",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6680990",
+        "date": "2026-12-05",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這件事的來龍去脈：背景與時間線",
+          "它對利率、匯率、油價或台股資金流的傳導路徑（描述，不預測）",
+          "過去類似事件發生時市場怎麼反應（歷史對照）"
+        ]
+      },
+      {
+        "title": "美國11月非農意外減少6,000人前兩月下修7.8萬人，製造業仍增1.3萬人",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6680910",
+        "date": "2026-12-04",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這件事的來龍去脈：背景與時間線",
+          "它對利率、匯率、油價或台股資金流的傳導路徑（描述，不預測）",
+          "過去類似事件發生時市場怎麼反應（歷史對照）"
+        ]
+      },
+      {
+        "title": "SK海力士旗下Solidigm放棄紐約NAND設廠大連擴產許可未到手",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6680825",
+        "date": "2026-12-04",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這件事的來龍去脈：背景與時間線",
+          "它對利率、匯率、油價或台股資金流的傳導路徑（描述，不預測）",
+          "過去類似事件發生時市場怎麼反應（歷史對照）"
+        ]
+      },
+      {
+        "title": "AI推論｜Token用量增至年初44倍OpenRouter支出自10月初近乎持平",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6680817",
+        "date": "2026-12-04",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這件事的來龍去脈：背景與時間線",
+          "它對利率、匯率、油價或台股資金流的傳導路徑（描述，不預測）",
+          "過去類似事件發生時市場怎麼反應（歷史對照）"
+        ]
+      },
+      {
+        "title": "AI算力明明供不應求，為何有企業開始轉租GPU？",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6680799",
+        "date": "2026-12-04",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這件事的來龍去脈：背景與時間線",
+          "它對利率、匯率、油價或台股資金流的傳導路徑（描述，不預測）",
+          "過去類似事件發生時市場怎麼反應（歷史對照）"
+        ]
+      },
+      {
+        "title": "OECD上修明年全球經濟成長率至3.3% AI投資推升動能 但警示股市風險",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6680676",
+        "date": "2026-12-04",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這件事的來龍去脈：背景與時間線",
+          "它對利率、匯率、油價或台股資金流的傳導路徑（描述，不預測）",
+          "過去類似事件發生時市場怎麼反應（歷史對照）"
+        ]
+      },
+      {
+        "title": "NAND營收季增23%創新高AI帶旺企業級SSD，鎧俠看淡PC需求",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6680750",
+        "date": "2026-12-04",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這件事的來龍去脈：背景與時間線",
+          "它對利率、匯率、油價或台股資金流的傳導路徑（描述，不預測）",
+          "過去類似事件發生時市場怎麼反應（歷史對照）"
+        ]
+      }
+    ]
+  },
+  "track_b": {
+    "name": "B 科技",
+    "news": [
+      {
+        "title": "黃仁勳缺席台積電美廠動土！魏哲家：他派輝達團隊來了",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6681038",
+        "date": "2026-12-05",
+        "groups": [
+          "晶圓代工",
+          "矽光子晶圓代工"
+        ],
+        "companies": [
+          {
+            "code": "2330",
+            "name": "台積電"
+          }
+        ],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "晶圓代工的製程流程怎麼走（從矽晶圓到完成 IC 的主要步驟）",
+          "先進製程為什麼這麼貴、卡在哪裡",
+          "半導體製程流程怎麼走（設計→製造→封裝→測試）",
+          "半導體上下游合作關係：誰供貨給誰",
+          "這個環節目前邁向哪個階段"
+        ]
+      },
+      {
+        "title": "德銀預測AI股「2028年5月1日」見頂！2032年前恐回吐一半漲幅",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6680263",
+        "date": "2026-12-04",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這項技術或產品是什麼（一張圖看懂）",
+          "它在 AI／半導體供應鏈的位置",
+          "台股相關供應鏈介紹（依環節）"
+        ]
+      },
+      {
+        "title": "中國學者在量子糾錯領域取得關鍵突破",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6680833",
+        "date": "2026-12-04",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這項技術或產品是什麼（一張圖看懂）",
+          "它在 AI／半導體供應鏈的位置",
+          "台股相關供應鏈介紹（依環節）"
+        ]
+      },
+      {
+        "title": "華邦電 11 月營收突破 300 億元大關創新高，前 11 個月年增超過 200%",
+        "source": "technews",
+        "url": "https://finance.technews.tw/2026/12/04/winbonds-november-revenue-surpasses-nt30-billion-mark-hitting-a-new-high/",
+        "date": "2026-12-04",
+        "groups": [
+          "NOR Flash 利基記憶體",
+          "DRAM / NOR Flash"
+        ],
+        "companies": [
+          {
+            "code": "2344",
+            "name": "華邦電"
+          }
+        ],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "DRAM／NOR 的應用與景氣循環怎麼看",
+          "記憶體產業目前邁向哪個階段（供需與報價）",
+          "半導體製程流程怎麼走（設計→製造→封裝→測試）",
+          "半導體上下游合作關係：誰供貨給誰",
+          "這個環節目前邁向哪個階段"
+        ]
+      },
+      {
+        "title": "神盾以換股加現金收購創星電路設計 95% 股權，搶攻 AI 與智慧記憶體版圖",
+        "source": "technews",
+        "url": "https://finance.technews.tw/2026/12/04/egis-acquires-95-stake-in-chuangxing-circuit-design-via-stock-and-cash-deal/",
+        "date": "2026-12-04",
+        "groups": [
+          "光感測與元件"
+        ],
+        "companies": [
+          {
+            "code": "6462",
+            "name": "神盾"
+          }
+        ],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "半導體製程流程怎麼走（設計→製造→封裝→測試）",
+          "半導體上下游合作關係：誰供貨給誰",
+          "這個環節目前邁向哪個階段",
+          "台股半導體供應鏈介紹（依環節）",
+          "完成一顆 IC 要哪些程序"
+        ]
+      },
+      {
+        "title": "450億美元NAND廠喊停！SK海力士子公司撤案 紐約州府點名川普政府",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6680819",
+        "date": "2026-12-04",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這項技術或產品是什麼（一張圖看懂）",
+          "它在 AI／半導體供應鏈的位置",
+          "台股相關供應鏈介紹（依環節）"
+        ]
+      },
+      {
+        "title": "黃仁勳本周國會應詢落幕 輝達能上車了嗎？投資經理人這樣說",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6680793",
+        "date": "2026-12-04",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這項技術或產品是什麼（一張圖看懂）",
+          "它在 AI／半導體供應鏈的位置",
+          "台股相關供應鏈介紹（依環節）"
+        ]
+      },
+      {
+        "title": "上海書記落馬震盪AI圈！階躍星辰與無問芯穹傳急踩IPO煞車",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6680684",
+        "date": "2026-12-04",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這項技術或產品是什麼（一張圖看懂）",
+          "它在 AI／半導體供應鏈的位置",
+          "台股相關供應鏈介紹（依環節）"
+        ]
+      }
+    ],
+    "lectures": [
+      {
+        "date": "2026-12-07",
+        "code": "1560",
+        "name": "中砂",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-07",
+        "code": "1727",
+        "name": "中華化",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-07",
+        "code": "2308",
+        "name": "台達電",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-07",
+        "code": "2915",
+        "name": "潤泰全",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-07",
+        "code": "9917",
+        "name": "中保科",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-08",
+        "code": "1432",
+        "name": "大魯閣",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-08",
+        "code": "2006",
+        "name": "東和鋼鐵",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-08",
+        "code": "2467",
+        "name": "志聖",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-08",
+        "code": "2484",
+        "name": "希華",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-08",
+        "code": "3501",
+        "name": "維熹",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-08",
+        "code": "6191",
+        "name": "精成科",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-08",
+        "code": "7732",
+        "name": "金興精密",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-09",
+        "code": "1590",
+        "name": "亞德客-KY",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-09",
+        "code": "2308",
+        "name": "台達電",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-09",
+        "code": "2536",
+        "name": "宏普",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-09",
+        "code": "2634",
+        "name": "漢翔",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-09",
+        "code": "3023",
+        "name": "信邦",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-10",
+        "code": "2429",
+        "name": "銘旺科",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-10",
+        "code": "2464",
+        "name": "盟立",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-11",
+        "code": "1726",
+        "name": "永記",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-11",
+        "code": "2465",
+        "name": "麗臺",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-11",
+        "code": "9924",
+        "name": "福興",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      }
+    ]
+  }
+}
