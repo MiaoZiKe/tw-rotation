@@ -67,32 +67,38 @@
     {
      "label": "晶片",
      "text": "晶圓廠做好、封裝好的晶片送到系統廠。",
-     "icon": "chip"
+     "icon": "chip",
+     "img": "articles/tech/img/system/chip.svg"
     },
     {
      "label": "採購零件",
      "text": "電路板、電池、外殼、散熱等零件備齊。",
-     "icon": "truck"
+     "icon": "truck",
+     "img": "articles/tech/img/system/parts.svg"
     },
     {
      "label": "電路板組裝",
      "text": "把晶片和其他元件焊到電路板上。",
-     "icon": "board"
+     "icon": "board",
+     "img": "articles/tech/img/system/board.svg"
     },
     {
      "label": "整機組裝",
      "text": "電路板裝進機殼，接上電源、螢幕、散熱。",
-     "icon": "factory"
+     "icon": "factory",
+     "img": "articles/tech/img/system/factory.svg"
     },
     {
      "label": "測試",
      "text": "開機、跑測試，確認每台都正常。",
-     "icon": "eye"
+     "icon": "eye",
+     "img": "articles/tech/img/system/test.svg"
     },
     {
      "label": "出貨",
      "text": "貼上品牌、包裝，送到品牌或通路。",
-     "icon": "package"
+     "icon": "package",
+     "img": "articles/tech/img/system/parcel.svg"
     }
    ],
    "note": "順序為一般電子產品的組裝流程示意，各廠實際分工不同。",
@@ -288,28 +294,50 @@
    "text": "AI 伺服器同樣要有人把晶片、主機板、電源、散熱組成整台、整櫃，台灣的系統廠也在這條供應鏈裡，鴻海、廣達、緯創都被列在其中（口袋證券學堂〈鴻海、廣達、緯創如何撐起台灣 AI 伺服器供應鏈〉）。流程跟筆電一樣是「晶片→電路板→整機→測試出貨」，只是最後組的是一整台伺服器、甚至一整櫃。"
   },
   {
+   "t": "img",
+   "layout": "obj",
+   "title": "伺服器長什麼樣：一台、一櫃",
+   "items": [
+    {
+     "src": "articles/tech/img/system/server.svg",
+     "alt": "整台伺服器掀開上蓋的示意圖，可看到前排風扇、處理器散熱座、記憶體與後方電源供應器",
+     "cap": "整台伺服器（掀開上蓋）：前排風扇把空氣吹過處理器散熱座，後方是電源供應器。"
+    },
+    {
+     "src": "articles/tech/img/system/rack.svg",
+     "alt": "伺服器機櫃的示意圖，一層層薄型伺服器疊在鐵架裡，側邊有電源條與網路線",
+     "cap": "整櫃：多台伺服器一層層疊進鐵架，側邊接電源條與網路線。"
+    }
+   ],
+   "note": "示意圖，非實物比例；實際內部配置依機型而異。"
+  },
+  {
    "t": "steps",
    "title": "AI 伺服器也走同一條路",
    "items": [
     {
      "label": "晶片",
      "text": "繪圖晶片、處理器等。",
-     "icon": "chip"
+     "icon": "chip",
+     "img": "articles/tech/img/system/gpu.svg"
     },
     {
      "label": "主機板",
      "text": "晶片裝上電路板。",
-     "icon": "board"
+     "icon": "board",
+     "img": "articles/tech/img/system/board.svg"
     },
     {
      "label": "整台伺服器",
      "text": "裝進機殼，接電源、散熱。",
-     "icon": "server"
+     "icon": "server",
+     "img": "articles/tech/img/system/server.svg"
     },
     {
      "label": "整櫃",
      "text": "機櫃是放伺服器的鐵架子，多台伺服器疊進去、接好電與網路。",
-     "icon": "net"
+     "icon": "net",
+     "img": "articles/tech/img/system/rack.svg"
     }
    ],
    "note": "不同的是：用輝達晶片的 AI 伺服器，輝達會先畫好一套參考藍圖給系統廠選用，下一篇就從這份藍圖開始。"
