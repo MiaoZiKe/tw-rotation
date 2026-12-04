@@ -19,6 +19,10 @@ on:
         description: _uitest --sections（可空）
         required: false
         default: ""
+      script:
+        description: 有填就改跑 main 上的這支腳本（例 scripts/shots/explore_v2_A.py），不跑 _uitest；shots_out/** 一併上傳
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -35,6 +39,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.inputs.target }}
+      - name: 取 main 上的截圖腳本（target 分支沒有它）
+        if: ${{ github.event.inputs.script != '' }}
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: _main_src
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -55,7 +65,17 @@ jobs:
           echo "快取命中：${{ steps.cache.outputs.cache-matched-key }}"
           test -f site/data/stocks.json || { echo "⚠️ 沒有 site/data，無法驗收"; exit 1; }
           echo "site/data $(du -sh site/data | cut -f1)"
+      - name: 跑截圖腳本
+        if: ${{ github.event.inputs.script != '' }}
+        env:
+          SCRIPT: ${{ github.event.inputs.script }}
+        run: |
+          mkdir -p "$(dirname "$SCRIPT")"
+          cp "_main_src/$SCRIPT" "$SCRIPT"
+          python "$SCRIPT" 2>&1 | tee uitest.log | tail -100
+          exit ${PIPESTATUS[0]}
       - name: 跑段落
+        if: ${{ github.event.inputs.script == '' }}
         env:
           ONLY: ${{ github.event.inputs.only }}
           SECTIONS: ${{ github.event.inputs.sections }}
@@ -73,4 +93,5 @@ jobs:
             uitest.log
             uitest_result.json
             scripts/_uitest_shots/**
+            shots_out/**
           if-no-files-found: ignore
