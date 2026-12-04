@@ -368,8 +368,105 @@ def chassis():
     for i in range(6): fw += lq(120, 11 + i * 16.8, 7, 14, 12, '#2a3142', '#171b26', .4)
     put(0, 112, 170, 8, fw, 0)
 
+
+# ---------------------------------------------------------------- 2027-01-20 整櫃（S-05）新增：機櫃背面、運算托盤、整櫃通電通水測試、多櫃
+COP = '#d0873a'
+def rack_back():
+    """機櫃背面：中間一條直立銅排（送電）、兩側成束銅線、藍（進水）紅（回水）兩條液冷分水管，每層接一小段水管。"""
+    w, d, h = 120, 96, 160
+    s = shadow(0, 0, w, d, 8) + box(0, 0, 0, w, d, 8, '#47536b') + box(3, 3, 8, w - 6, d - 6, h - 16, '#59677f', .9) + box(0, 0, h - 8, w, d, 8, '#47536b')
+    sc.cur = 0; add(s)
+    n = 14; uh = (h - 28) / n
+    fr = ''
+    for i in range(n):
+        z = 12 + i * uh
+        fr += lq(d - 3, 8, z, w - 16, uh - 1.6, '#3a4457', '#232a3a', .5)
+        fr += lq(d - 3, 10, z + 1.6, 6, uh - 4.8, '#2a3142')          # 托盤後方接頭
+        fr += lq(d - 3, w - 16, z + 1.6, 6, uh - 4.8, '#2a3142')
+    put(0, d - 3, w, 3, fr, 1)
+    bb = lq(d - 2, w / 2 - 5, 10, 10, h - 22, COP, '#7a4a1c', .7) + ''.join(lq(d - 2, w / 2 - 3, 14 + i * uh, 6, 2, lt(COP, .35)) for i in range(n))
+    put(0, d - 2, w, 2, bb, 3)
+    cab = ''
+    for k in range(7):
+        for x0 in (18 + k * 3.2, w - 18 - k * 3.2):
+            cab += pline([(x0, d - 1, 14), (x0 + (1.2 if k % 2 else -1.2), d - 1, 60), (x0, d - 1, 100), (x0 + (-1 if k % 2 else 1), d - 1, h - 14)], mix(GOLD, '#8a5a1c', k / 9), 1.3)
+    put(0, d - 1, w, 1, cab, 4)
+    mf = lq(d - 1, 44, 10, 5, h - 22, BLU, '#2a4f8a', .6) + lq(d - 1, 71, 10, 5, h - 22, RED, '#8a2d28', .6)
+    for i in range(n):
+        z = 14 + i * uh
+        mf += pline([(49, d - 1, z + 2), (54, d - .5, z + 2)], lt(BLU, .2), 1.6) + pline([(71, d - 1, z + 2), (66, d - .5, z + 2)], lt(RED, .2), 1.6)
+    mf += pline([(46.5, d - 1, 10), (46.5, d + 10, 2), (30, d + 22, 0)], BLU, 3) + pline([(73.5, d - 1, 10), (73.5, d + 10, 2), (90, d + 22, 0)], RED, 3)
+    put(0, d - 1, w, 30, mf, 6)
+
+def tray():
+    """一層運算托盤（抽屜式、打開上蓋）：四塊繪圖晶片冷板＋兩塊處理器冷板，藍紅水管把冷板串起來接到後方。"""
+    w, d, h = 200, 120, 12
+    k = [0]
+    def at(svg): k[0] += 1; sc.items.append((k[0], svg))
+    sc.cur = 0
+    at(shadow(0, 0, w, d, 5) + box(0, 0, 0, w, d, 3, '#47536b') + tq(3, 3, w - 6, d - 6, 3, '#2f3748', '#171b26', .5))
+    at(box(0, 0, 3, 4, d, h - 3, '#8d9bb0', .7) + box(0, 0, 3, w, 4, h - 3, '#8d9bb0', .7))
+    at(box(14, 10, 3, 172, 96, 2, PCB, .6))
+    for x, y in ((28, 18), (98, 18), (28, 64), (98, 64)):
+        at(box(x, y, 5, 32, 32, 6, COP, .7) + tq(x + 6, y + 6, 20, 20, 11.05, lt(COP, .25), '#7a4a1c', .4))
+    for x, y in ((150, 22), (150, 68)):
+        at(box(x, y, 5, 26, 26, 5, '#b9c3d3', .7))
+    t = ''
+    for x in (44, 114):
+        t += pline([(x, 50, 11.2), (x, 64, 11.2)], lt(BLU, .3), 2.2)
+        t += pline([(x - 6, 18, 11.2), (x - 6, 9, 11.5), (196, 9, 11.5)], BLU, 2.4) + pline([(x + 6, 96, 11.2), (x + 6, 104, 11.5), (196, 104, 11.5)], RED, 2.4)
+    at(t)
+    at(box(w - 4, 0, 3, 4, d, h - 3, '#8d9bb0', .7))
+    fw = box(0, d - 6, 0, w, 6, h, '#9aa7ba', .8) + ''.join(lq(d, 10 + i * 16, 3, 10, 6, '#2a3142') for i in range(6)) + lq(d, w - 40, 4, 4, 4, GRN) + lq(d, w - 32, 4, 4, 4, BLU)
+    at(fw)
+
+def rack_test():
+    """整櫃通電、通水測試：機櫃接上測試用的電源線與藍紅水管，前方的測試站螢幕顯示波形與打勾。"""
+    w, d, h = 90, 80, 150
+    k = [0]
+    def at(svg): k[0] += 1; sc.items.append((k[0], svg))
+    sc.cur = 0
+    at(shadow(-4, -4, 190, 96, 4) + box(-4, -4, 0, 190, 96, 3, '#7b6a55'))
+    r = box(0, 0, 3, w, d, 8, '#47536b') + box(3, 3, 11, w - 6, d - 6, h - 16, '#59677f', .9) + box(0, 0, h - 5, w, d, 8, '#47536b')
+    n = 12; uh = (h - 26) / n
+    for i in range(n):
+        z = 16 + i * uh
+        r += lq(d, 8, z, w - 16, uh - 2, '#b4bfd0' if i % 4 else '#c8d2e2', '#3a4457', .5)
+        r += lq(d, w - 22, z + (uh - 2) / 2 - 1.5, 3, 3, GRN) + lq(d, w - 16, z + (uh - 2) / 2 - 1.5, 3, 3, GRN)
+    at(r)
+    at(box(116, 40, 3, 56, 40, 40, '#8d9bb0', .8) + lq(80, 122, 10, 44, 22, '#6b788e', '#434d60', .5) + ''.join(lq(80, 126 + i * 10, 14, 6, 14, '#2a3142') for i in range(4)))
+    scr = box(140, 56, 43, 8, 8, 10, '#47536b', .7) + box(114, 58, 53, 60, 6, 40, '#2a3142', .9) + lq(64, 117, 56, 54, 34, '#0f1a22', '#171b26', .5)
+    scr += pline([(120, 64.1, 76), (126, 64.1, 84), (132, 64.1, 70), (138, 64.1, 82), (144, 64.1, 73), (150, 64.1, 79)], GRN, 1.4)
+    scr += pline([(154, 64.1, 66), (159, 64.1, 61), (167, 64.1, 72)], GRN, 2.6)
+    at(scr)
+    hz = pline([(w, 70, 70), (104, 72, 66), (114, 74, 52), (122, 74, 43.5)], BLU, 3.4) + pline([(w, 76, 56), (102, 77, 52), (112, 78, 46), (124, 78, 43.5)], RED, 3.4)
+    hz += pline([(w, 64, 100), (108, 68, 90), (124, 70, 62), (130, 70, 43.5)], ORG, 2.6)
+    at(hz)
+
+def cluster():
+    """好幾櫃連成一群：四個機櫃排成一列，上方走線架把各櫃的網路線連在一起。"""
+    w, d, h, gap = 60, 70, 140, 8
+    sc.cur = 0
+    add(shadow(-4, -4, 4 * w + 3 * gap + 8, d + 8, 4))
+    for k in range(4):
+        x0 = k * (w + gap)
+        r = box(x0, 0, 0, w, d, 6, '#47536b') + box(x0 + 2, 2, 6, w - 4, d - 4, h - 12, '#59677f', .8) + box(x0, 0, h - 6, w, d, 6, '#47536b')
+        for i in range(10):
+            z = 12 + i * 12
+            r += lq(d, x0 + 6, z, w - 12, 9.6, '#b4bfd0' if i % 3 else '#c8d2e2', '#3a4457', .5) + lq(d, x0 + w - 16, z + 3.5, 2.6, 2.6, GRN)
+        r += rq(x0 + w, d - 10, 8, 6, h - 22, '#e5534b', '#8a2d28', .5) if k == 3 else ''
+        put(x0, 0, w, d, r, 0)
+    tray_ = box(-4, 26, h + 18, 4 * w + 3 * gap + 8, 18, 4, '#9aa7ba', .7)
+    for k in range(4):
+        x0 = k * (w + gap) + w / 2
+        tray_ += pline([(x0, 35, h), (x0, 35, h + 18)], GOLD, 2) + pline([(x0 + 6, 35, h), (x0 + 6, 35, h + 18)], BLU, 2)
+    tray_ += pline([(0, 32, h + 22.2), (4 * w + 3 * gap, 32, h + 22.2)], GOLD, 2) + pline([(0, 38, h + 22.2), (4 * w + 3 * gap, 38, h + 22.2)], BLU, 2)
+    put(0, 26, 4 * w + 3 * gap, 18, tray_, 200)
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for n, fn in [('chip', chip), ('gpu', gpu), ('cpu', cpu), ('nic', nic), ('board', board), ('hgx', hgx), ('server', server), ('chassis', chassis), ('rack', rack), ('factory', factory), ('test', test), ('parcel', parcel), ('parts', parts)]:
-        build(n, fn)
+    import sys
+    pick = set(sys.argv[1:])
+    for n, fn in [('rack_back', rack_back), ('tray', tray), ('rack_test', rack_test), ('cluster', cluster), ('chip', chip), ('gpu', gpu), ('cpu', cpu), ('nic', nic), ('board', board), ('hgx', hgx), ('server', server), ('chassis', chassis), ('rack', rack), ('factory', factory), ('test', test), ('parcel', parcel), ('parts', parts)]:
+        if not pick or n in pick: build(n, fn)
 if __name__ == '__main__': main()
