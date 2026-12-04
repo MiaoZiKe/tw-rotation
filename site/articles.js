@@ -597,6 +597,51 @@
 .arttoc .sc{display:flex;flex-wrap:wrap;gap:6px}
 .arttoc .sc a{display:inline-flex;gap:4px;align-items:center;height:24px;padding:0 8px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);text-decoration:none;font-size:var(--fs-min);white-space:nowrap}
 .arttoc .sc a b{font-family:var(--mono);color:var(--cyan);font-weight:600}
+/* 12-04 字卡加強（Andy：「字卡部分也需要在加強」）：數字卡／對照卡／流程節點卡／公司卡。規格表 docs/tc_cards_spec.md
+   原則：層次靠字級＋字重＋色條，不靠特效；字級最小 12；舊文章資料欄位不變，只改畫法。 */
+.artkpi{gap:var(--sp-3)}
+.artkpi .akc{padding:var(--sp-4) var(--sp-3) var(--sp-3);gap:6px;min-height:116px;border-radius:var(--r,12px)}
+.artkpi .akl{font-size:var(--fs-sm);font-weight:600;letter-spacing:.2px}
+.artkpi .akv b{font-size:24px;font-weight:700;color:color-mix(in srgb,var(--pc,var(--cyan)) 78%,var(--ink))}
+.artkpi .akv small{font-size:var(--fs-body,14px);font-weight:600;color:var(--ink-2);margin-left:4px}
+.artkpi .akd,.artkpi .akn{margin-top:auto;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--pc,var(--cyan)) 35%,var(--line))}
+.artkpi .akn{display:block;font-size:var(--fs-min);color:var(--ink-2);line-height:1.5;white-space:normal;overflow:visible;text-overflow:clip}
+.artkpi .akd span{font-size:var(--fs-min);color:var(--ink-2)}
+.artcmp .cmc{gap:var(--sp-3);padding:var(--sp-4) var(--sp-4) var(--sp-3)}
+.artcmp .cmc h5{display:flex;align-items:center;gap:var(--sp-2);font-size:17px;line-height:1.35}
+.artcmp .cmc h5::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--tn) center/14px 14px no-repeat;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.artcmp .tn-neutral h5::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E")}
+.artcmp .tn-warn h5::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M12 6v7M12 18v.01'/%3E%3C/svg%3E")}
+.artcmp .cmc ul{gap:var(--sp-2)}
+.artcmp .cmc li{font-size:var(--fs-body,14px);line-height:1.6;padding-left:var(--sp-4)}
+.artcmp .cmc li::before{top:.55em;width:8px;height:8px;border-radius:50%}
+.artcmp .cmc .vd{position:relative;padding:var(--sp-2) var(--sp-3) var(--sp-2) 14px;border-radius:10px;font-size:var(--fs-body,14px);overflow:hidden}
+.artcmp .cmc .vd::before{content:"結論";display:block;font-size:var(--fs-min);font-weight:700;letter-spacing:.5px;color:var(--tn);margin-bottom:2px}
+.artcmp .cmc .vd::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tn)}
+.artflow .fcol{gap:var(--sp-3)}
+.artflow .fch{font-size:var(--fs-sm);padding:3px 12px}
+.artflow .fnodes{gap:var(--sp-3)}
+.artflow .fnd{padding:var(--sp-3) var(--sp-3) var(--sp-3) 14px;border-left-width:4px;border-radius:12px}
+.artflow .fnd>b{font-size:15px;line-height:1.4}
+.artflow .fnd>span{font-size:var(--fs-sm);line-height:1.55;margin-top:4px}
+/* 只有 1 欄的清單型流程（沒有欄與欄之間的箭頭）：節點改 3 欄格狀，不再一長條撐滿整行 */
+.artflow .fl[style*="--cols:1"] .fnodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+@media (max-width:820px){.artflow .fl[style*="--cols:1"] .fnodes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.artflow .fcodes{gap:6px;margin-top:var(--sp-2)}
+.artflow .fcodes a{height:26px;padding:0 10px;font-size:var(--fs-sm)}
+/* 公司卡：桌機固定 2 欄（4 張＝2×2，不再 3＋1）、單數最後一張橫跨整列；說明全文顯示不省略；LOGO 放大 */
+.artstk.neo .g{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+.artstk.neo .g>a,.artstk.neo .g>.sc{gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);border-radius:12px}
+.artstk.neo .g>:last-child:nth-child(odd){grid-column:1/-1}
+.artstk.neo .h{gap:var(--sp-3)}
+.artstk.neo .h .lg{width:auto;height:44px;min-width:60px;max-width:116px;padding:4px 8px;border-radius:8px}
+.artstk.neo .h .lg.tx{width:60px;font-size:var(--fs-body,14px)}
+.artstk.neo .t{gap:2px}
+.artstk.neo .t b{font-size:var(--fs-sm)}
+.artstk.neo .t span{font-size:var(--fs-h3,16px);font-weight:700;line-height:1.3}
+.artstk.neo .bz{font-size:var(--fs-body,14px);font-weight:600;line-height:1.55;white-space:normal;overflow:visible;text-overflow:clip}
+.artstk.neo .w{font-size:var(--fs-sm);line-height:1.6;color:var(--ink-2);white-space:normal;overflow:visible;text-overflow:clip;padding-top:var(--sp-2);border-top:1px solid var(--line)}
 @media (max-width:820px){.artflow .fl{column-gap:32px}}
 /* 手機（≤640，只限 m4 這段寬度，桌機一行都不受影響）：一欄、內文 16px、標題 21px、篩選列兩行；分類分頁四格等寬；關係圖改由上到下 */
 @media (max-width:640px){
@@ -659,6 +704,13 @@
   .artsteps .sta{top:60px;left:27px;width:2px;height:calc(100% - 64px + 22px)}
   .artsteps .sta::after{right:auto;left:-4px;top:auto;bottom:-1px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid color-mix(in srgb,var(--pc) 60%,var(--ink-3));border-bottom:0}
   .artcmp .cmg{grid-template-columns:minmax(0,1fr)!important}
+  .artkpi{gap:var(--sp-2)}
+  .artkpi .akc{padding:var(--sp-3);min-height:108px}
+  .artkpi .akv b{font-size:22px}
+  .artcmp .cmc{padding:var(--sp-4) var(--sp-3) var(--sp-3)}
+  .artcmp .cmc h5{font-size:16px}
+  .artstk.neo .g>a,.artstk.neo .g>.sc{padding:var(--sp-3)}
+  .artstk.neo .h .lg{height:40px}
 }
 `
 + Object.keys(PRIV).map((k) => `:root{--art-${k}:${PRIV[k].col[0]}}:root[data-theme="light"]{--art-${k}:${PRIV[k].col[1]}}.k-${k}{--k:var(--art-${k})}`).join('');
