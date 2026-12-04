@@ -14,9 +14,9 @@
 【第 1 則留言】
 —
 出處（查證截至 2026/12/04）：
-・第一層（L6）＝主機板、機殼、電源、散熱、背板、基本接口整合，尚未裝處理器、記憶體、硬碟；各廠中間層級定義不同＝技嘉〈伺服器製造層級〉術語頁、AMAX〈Server Manufacturing Levels〉、微星 S2206-02 產品頁、商業周刊
+・第一層（L6）＝主機板、機殼、電源、散熱、背板、基本接口整合，尚未裝處理器、記憶體、硬碟；各廠中間層級定義不同＝技嘉術語頁 https://www.gigabyte.com/glossary/server-manufacturing-levels、AMAX https://www.amax.com/server-manufacturing-levels-defined、微星 S2206-02 產品頁（標示 L6 Barebone）https://tw-store.msi.com/collections/made-to-order/products/s2206-02、商業周刊 https://www.businessweekly.com.tw/business/blog/3021578
+・L6 即準系統＝科技新報 https://technews.tw/2025/06/09/chatgpt-brain/、鉅亨網 https://news.cnyes.com/news/id/6342847；通電測試＝科技新報（鉅亨網寫基本電源與接口測試）
 ・下一層（L10）配置成可獨立運作的完整伺服器＝技嘉術語頁
-・L6 即準系統＝科技新報 2025/06/09、鉅亨網；通電測試＝科技新報（鉅亨網寫基本電源與接口測試）
-・產品頁列明搭載 HGX B200 8-GPU 基板的機型＝技嘉 G894-SD1-AAX5、美超微 SYS-822GS-NBRT 產品頁
+・產品頁列明搭載 HGX B200 8-GPU 基板的機型＝技嘉 G894-SD1-AAX5 https://www.gigabyte.com/tw/Enterprise/GPU-Server/G894-SD1-AAX5、美超微 SYS-822GS-NBRT https://www.supermicro.com/zh_tw/products/system/gpu/8u/sys-822gs-nbrt
 ・毛胚屋是我們的比喻；「規格可以等買方決定」是我們的整理，非公司說法
 影片為示意動畫，非特定機型或廠商產品；商標屬各公司所有。

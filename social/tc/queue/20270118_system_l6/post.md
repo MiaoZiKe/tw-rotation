@@ -1,8 +1,8 @@
 ---
 channel: tc
 status: draft
-scheduled_at:
-weekday:
+scheduled_at: 2027-01-18T18:00+08:00
+weekday: 一
 platforms: ig, threads
 media: video
 video: tech-system-l6.mp4
@@ -13,7 +13,7 @@ hook_type: 問句＋反差
 # 頻道②「科技透明圈」：影片「AI 伺服器第一步，為什麼先不裝處理器？（準系統）」
 
 - 依據：Andy 2026-12-04「開人平行寫 S-03 到 S-07」；清單 docs/marketing/channels/tc/topic_list_ic_upstream_system_20261204.md 第三節 S-03、第四節不可主張事項。
-- 排程：**scheduled_at 留空，由上級排**（清單排程段建議 2027-01-18（一）18:00，資料夾名先照此命名；上級改日期時一併改名）。
+- 排程：2027-01-18（一）18:00（上級②第四棒 12-04 定；`TZ=Asia/Taipei date -d 2027-01-18 +%A`＝Monday），#95。
 - 狀態：**念稿＋文案草稿已寫、法遵審查見下方**；待上游 AI-Mp4 claude/tech-system-l6 念稿全文核對、配音、渲染、art-director 審片。影片、cover.jpg 都還沒有，不准排程（#37）。
 - 念稿：script.md（255 字，含停頓 4.05 字／秒、換幕 1.2 秒，估 63.0 秒）。
 - 區隔：11/20 伺服器片已點名電源、滑軌、機殼的台灣公司；S-02 已講參考設計與八顆晶片主板。本集只講「第一層裝到哪為止、為什麼先停在這」。片尾預告 S-04。
