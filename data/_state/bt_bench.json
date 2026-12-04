@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated": "2026-12-04T18:03:27Z",
+ "generated": "2026-12-04T18:33:07Z",
  "runs": [
   {
    "presets": null,
@@ -73,11 +73,11 @@
     }
    ],
    "python_sec": {
-    "adjust_prices": 10.3,
-    "panel": 5.6,
-    "write_shards": 20.3,
-    "conditions": 0.2,
-    "backtest": 0.4
+    "adjust_prices": 14.9,
+    "panel": 9.4,
+    "write_shards": 43.8,
+    "conditions": 0.4,
+    "backtest": 0.8
    },
    "python_summary": {
     "n_closed": 8777,
@@ -106,9 +106,9 @@
    "python_trades": 8797,
    "python_closed": 8777,
    "node": {
-    "parse_ms": 89,
-    "decode_ms": 43,
-    "compute_ms": 32,
+    "parse_ms": 131,
+    "decode_ms": 65,
+    "compute_ms": 48,
     "start": "2025-12-04",
     "result": {
      "signals": 8928,
@@ -129,10 +129,10 @@
      "days": 466,
      "start": "2025-12-04",
      "ms": {
-      "load": 140.59999999997672,
-      "decode": 40.29999999998836,
-      "compute": 30.70000000001164,
-      "total": 211.59999999997672
+      "load": 238,
+      "decode": 58.90000000002328,
+      "compute": 42,
+      "total": 338.9000000000233
      },
      "result": {
       "signals": 8928,
@@ -154,10 +154,10 @@
      "days": 466,
      "start": "2025-12-04",
      "ms": {
-      "load": 88.69999999995343,
-      "decode": 51.800000000046566,
-      "compute": 30.099999999976717,
-      "total": 170.59999999997672
+      "load": 130.5,
+      "decode": 74.69999999995343,
+      "compute": 45.90000000002328,
+      "total": 251.09999999997672
      },
      "result": {
       "signals": 8928,
@@ -279,9 +279,9 @@
     }
    ],
    "python_sec": {
-    "adjust_prices": 14.1,
-    "panel": 12.4,
-    "write_shards": 69.0,
+    "adjust_prices": 14.5,
+    "panel": 12.6,
+    "write_shards": 69.2,
     "conditions": 0.5,
     "backtest": 2.1
    },
@@ -312,8 +312,8 @@
    "python_trades": 25997,
    "python_closed": 25977,
    "node": {
-    "parse_ms": 263,
-    "decode_ms": 112,
+    "parse_ms": 259,
+    "decode_ms": 111,
     "compute_ms": 96,
     "start": "2023-12-04",
     "result": {
@@ -335,10 +335,10 @@
      "days": 947,
      "start": "2023-12-04",
      "ms": {
-      "load": 381.69999999995343,
-      "decode": 98.90000000002328,
-      "compute": 84,
-      "total": 564.5999999999767
+      "load": 456.70000000006985,
+      "decode": 105.59999999997672,
+      "compute": 83.19999999995343,
+      "total": 645.5999999999767
      },
      "result": {
       "signals": 26257,
@@ -354,16 +354,16 @@
     {
      "years": 3,
      "shards": 7,
-     "cacheHits": 6,
+     "cacheHits": 7,
      "rawBytes": 39797864,
      "codes": 1872,
      "days": 947,
      "start": "2023-12-04",
      "ms": {
-      "load": 277.4000000000233,
-      "decode": 112.20000000006985,
-      "compute": 88.5,
-      "total": 478.10000000009313
+      "load": 253.70000000006985,
+      "decode": 117.59999999997672,
+      "compute": 86.69999999995343,
+      "total": 458
      },
      "result": {
       "signals": 26257,
@@ -502,11 +502,11 @@
     }
    ],
    "python_sec": {
-    "adjust_prices": 15.4,
-    "panel": 15.1,
-    "write_shards": 57.3,
-    "conditions": 0.5,
-    "backtest": 2.3
+    "adjust_prices": 11.7,
+    "panel": 11.1,
+    "write_shards": 49.8,
+    "conditions": 0.4,
+    "backtest": 2.0
    },
    "python_summary": {
     "n_closed": 42205,
@@ -535,9 +535,9 @@
    "python_trades": 42225,
    "python_closed": 42205,
    "node": {
-    "parse_ms": 364,
-    "decode_ms": 150,
-    "compute_ms": 139,
+    "parse_ms": 303,
+    "decode_ms": 153,
+    "compute_ms": 120,
     "start": "2021-12-06",
     "result": {
      "signals": 42554,
@@ -558,10 +558,10 @@
      "days": 1437,
      "start": "2021-12-06",
      "ms": {
-      "load": 537.1000000000931,
-      "decode": 130.0999999998603,
-      "compute": 119.30000000004657,
-      "total": 786.6000000000931
+      "load": 536.8999999999069,
+      "decode": 126.70000000006985,
+      "compute": 109,
+      "total": 772.5999999999767
      },
      "result": {
       "signals": 42554,
@@ -577,16 +577,16 @@
     {
      "years": 5,
      "shards": 11,
-     "cacheHits": 1,
+     "cacheHits": 11,
      "rawBytes": 58206153,
      "codes": 1943,
      "days": 1437,
      "start": "2021-12-06",
      "ms": {
-      "load": 550.2999999998137,
-      "decode": 120.60000000009313,
-      "compute": 125.39999999990687,
-      "total": 796.2999999998137
+      "load": 319.4000000000233,
+      "decode": 142,
+      "compute": 129.69999999995343,
+      "total": 591.0999999999767
      },
      "result": {
       "signals": 42554,
