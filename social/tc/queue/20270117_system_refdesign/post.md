@@ -1,8 +1,8 @@
 ---
 channel: tc
 status: draft
-scheduled_at: 2027-01-17T18:00+08:00
-weekday: 日
+scheduled_at: 2027-01-18T17:00+08:00
+weekday: 一
 platforms: ig, threads
 media: video
 video: tech-system-refdesign.mp4
@@ -12,6 +12,7 @@ hook_type: 問句＋反差
 ---
 # 頻道②「科技透明圈」：影片「AI 伺服器能自由設計嗎？輝達先畫好藍圖（參考設計）」
 
+- 2026-12-04 約 19:50 延一天：Andy 選「1」，1/16 改發主機板片，系統廠整串往後延一天 → 本支 2027-01-18（一）17:00（與 12-05 相差 44 天；星期 `TZ=Asia/Taipei date` 驗算）。資料夾名與網站文章代號 2027-01-17-tech-system-refdesign 照上游總覽慣例不改名（改名會牽動私訊網址與驗收段），只改文章 date。
 - 依據：Andy 2026-12-04「下游接著系統廠」；清單第三節 S-02。
 - 排程：2027-01-17（日）18:00（`TZ=Asia/Taipei date -d 2027-01-17 +%A`＝Sunday），#95。
 - 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 18:00（與 12-05 相差 43 天）。

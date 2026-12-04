@@ -1,8 +1,8 @@
 ---
 channel: tc
 status: draft
-scheduled_at: 2027-01-16T17:00+08:00
-weekday: 六
+scheduled_at: 2027-01-17T18:00+08:00
+weekday: 日
 platforms: ig, threads
 media: video
 video: tech-system-overview.mp4
@@ -12,12 +12,13 @@ hook_type: 反差＋問句（獨立開場，lessons #104）
 ---
 # 頻道②「科技透明圈」：影片「晶片做好後，誰把它組成手機和筆電？（系統廠總覽）」
 
+- 2026-12-04 約 19:50 延一天：Andy 選「1」，1/16 改發主機板片，系統廠整串往後延一天 → 本支 2027-01-17（日）18:00（與 12-05 相差 43 天；星期 `TZ=Asia/Taipei date` 驗算）。資料夾名與網站文章代號 2027-01-16-tech-system-overview 照上游總覽慣例不改名（改名會牽動私訊網址與驗收段），只改文章 date。
 - 依據：Andy 2026-12-04「下游接著系統廠」；清單 docs/marketing/channels/tc/topic_list_ic_upstream_system_20261204.md 第三節 S-01。
 - 排程：2027-01-16（六）17:00（`TZ=Asia/Taipei date -d 2027-01-16 +%A`＝Saturday），lessons #95 固定 18:00。
 - 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 42 天）。
 - 狀態：**念稿＋文案已寫、法遵審查見下方**；**待新②交 ai-mp4 渲染，之後 art-director 審片**。本容器沒有 ai-mp4、加入權限被擋，所以影片、封面、cover.jpg、tech-system-overview.mp4 都還沒有。
 - 念稿：script.md（約 262 字，含停頓估 58～61 秒）。
-- 鏈：系統廠系列總覽片，開場獨立（#103／#104），全片與文案不出現「前一集」；片尾帶出「用 AI 伺服器當例子」，接 1/17 S-02 參考設計。
+- 鏈：系統廠系列總覽片，開場獨立（#103／#104），全片與文案不出現「前一集」；片尾帶出「用 AI 伺服器當例子」，接 1/18 S-02 參考設計（12-04 延一天）。
 - 留言關鍵字：系統廠（片尾念稿與文案一致，#79）→ 回覆隱藏文章 https://liguligu-puipui.com/#article/2027-01-16-tech-system-overview（dm_config 已登記 post_keywords.system_overview；IG 私訊、Threads 主題句新增，代號先放 legal_pending，法遵審過與文章上線後再拿掉）。私訊用完整文章（#117）：`site/articles/tech/2027-01-16-tech-system-overview.json`，已登記 `site/articles/tech/index.json`；影片渲染後補 mp4、cover 區塊（#27）。threads.txt 關鍵字行「傳給你」改「回覆給你」（pytest cta_check：Threads 是公開回覆）。
 - 社群文不放股票代號；不寫市占與「最大／龍頭／第一」；不寫「非投資建議」（#46）；不放比比；英文縮寫只放畫面標籤、不念（#92）。
 - 比喻（#97）：麵包店配方＝設計圖；寫明「配方誰寫」對應「設計圖誰畫」，再回到 ODM／OEM 本體。

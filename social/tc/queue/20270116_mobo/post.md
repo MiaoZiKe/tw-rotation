@@ -1,8 +1,8 @@
 ---
 channel: tc
-status: draft
-scheduled_at: 2027-02-02T18:00+08:00
-weekday: 二
+status: approved
+scheduled_at: 2027-01-16T17:00+08:00
+weekday: 六
 platforms: ig, threads
 media: video
 video: tech-mobo.mp4
@@ -12,7 +12,8 @@ hook_type: 問句（接上一支）
 ---
 # 頻道②「科技透明圈」：影片「AI 伺服器主機板：為什麼越疊越多層」
 
-- status 寫 draft：Andy 還沒看片核准（2026-11-30 交發文包）。核准由 Andy 把 status 改 approved（或回 CEO「X 核准」）。
+- 2026-12-04 約 19:50 改回 1/16 並核准：Andy 在主對話看過證據後親口選「1」（取代較早的「主機板那支排到 2/2」與 lessons #112「不做」，見 lessons #129）→ scheduled_at 2027-01-16（六）17:00（與 12-05 相差 42 天，偶數＝17:00；星期 `TZ=Asia/Taipei date -d 2027-01-16 +%A` 驗算），status 改 approved（成片 ai-mp4 renders/series2 renders/tech-mobo.v1.mp4、法遵 11-30 已過，Andy 這次選定即核准）。定位：中游 PCB 材料延伸，接 1/15 銅箔與玻纖布片尾預告；系統廠 S-01、S-02 各往後延一天。上方「status 寫 draft」「移出 1/16」兩條已失效。
+- （已失效）status 寫 draft：Andy 還沒看片核准（2026-11-30 交發文包）。核准由 Andy 把 status 改 approved（或回 CEO「X 核准」）。
 - 成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-mobo.v1.mp4（渲染原始碼 b09d3fd，66.03 秒、1080×1920、30fps、md5 1a9d6da6e1f149eac62c0c136c9d50a3）。
 - 配音一次過（音高 130.8 Hz、起伏 61.4）。若系列 3 沒順延，1/15 是空檔，本片仍排 1/16。
 - 排程：2027-01-16（六）17:00（`TZ=Asia/Taipei date -d 2027-01-16 +%A` 算出），時間照 lessons 第 95 條固定 18:00。
