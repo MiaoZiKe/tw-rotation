@@ -142,32 +142,50 @@
   {
    "title": "整櫃（L11）含機櫃設計、組裝、設定、測試；測完到資料中心即可開始用；L12 多櫃",
    "publisher": "美超微機櫃服務手冊（Brochure-Rack-Services）",
-   "date": "查證日 2026-12-04"
+   "date": "查證日 2026-12-04",
+   "url": "https://www.supermicro.com/manuals/brochure/Brochure-Rack-Services.pdf"
   },
   {
    "title": "新一代機櫃驗證：整櫃互連完整性、機櫃供電、反覆開關機、高負載壓力測試",
-   "publisher": "華碩伺服器網站〈ASUS's 6 Layers Rack-Scale Validation for NVIDIA Vera Rubin NVL72〉；HPCwire 轉述",
-   "date": "查證日 2026-12-04"
+   "publisher": "華碩伺服器網站〈ASUS's 6 Layers Rack-Scale Validation for NVIDIA Vera Rubin NVL72〉",
+   "date": "查證日 2026-12-04",
+   "url": "https://servers.asus.com/insight/ASUS-Rack-Scale-Validationn-for-NVIDIA-Vera-Rubin-NVL72"
+  },
+  {
+   "title": "新一代機櫃驗證：整櫃互連完整性、機櫃供電、反覆開關機、高負載壓力測試",
+   "publisher": "HPCwire 轉述",
+   "date": "查證日 2026-12-04",
+   "url": "https://hpcwire.com/off-the-wire/asus-ramps-up-nvidia-vera-rubin-nvl72-shipments-showcases-ai-factory-reference-architecture-at-sc26"
   },
   {
    "title": "出貨的新一代機櫃每櫃含完整液冷測試與驗證",
    "publisher": "美超微新聞稿〈Now Shipping NVIDIA Vera Rubin NVL72 Racks〉",
-   "date": "2026-09-23"
+   "date": "2026-09-23",
+   "url": "https://www.supermicro.com/en/pressreleases/supermicro-now-shipping-nvidia-vera-rubin-nvl72-racks"
   },
   {
    "title": "整櫃出廠前已組裝並測試",
    "publisher": "戴爾部落格〈Dell Delivers Market's First NVIDIA GB300 NVL72 to CoreWeave〉",
-   "date": "查證日 2026-12-04"
+   "date": "查證日 2026-12-04",
+   "url": "https://www.dell.com/en-us/blog/dell-delivers-market-s-first-nvidia-gb300-nvl72-to-coreweave/"
   },
   {
    "title": "GB300 NVL72 的 L10 伺服器與 L11 機櫃系統測試驗證",
    "publisher": "雲達（廣達旗下）部落格",
-   "date": "2025-08"
+   "date": "2025-08",
+   "url": "https://blog.qct.io/?p=1904"
   },
   {
    "title": "分層是常見分法、各廠定義可能不同；L12 多櫃連成叢集",
-   "publisher": "技嘉伺服器詞彙表；Glenn Klockwood HPC 術語表",
-   "date": "查證日 2026-12-04"
+   "publisher": "技嘉伺服器詞彙表",
+   "date": "查證日 2026-12-04",
+   "url": "https://www.gigabyte.com/glossary/server-manufacturing-levels"
+  },
+  {
+   "title": "分層是常見分法、各廠定義可能不同；L12 多櫃連成叢集",
+   "publisher": "Glenn Klockwood HPC 術語表",
+   "date": "查證日 2026-12-04",
+   "url": "https://www.glennklockwood.com/garden/manufacturing-level"
   }
  ],
  "confidence": "中：測試做法全是公司官網、新聞稿與部落格的自述（華碩、美超微、戴爾、雲達），且多為新一代平台，沒有第三方媒體佐證；分層為常見分法；查證只讀搜尋摘要，發文前需人工開原頁確認",

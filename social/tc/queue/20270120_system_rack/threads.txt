@@ -16,12 +16,12 @@
 【第 1 則留言】
 —
 出處（查證截至 2026/12/04）：
-・整櫃（L11）＝機櫃內元件都接好線、含組裝與測試；分層是常見分法、各廠不同＝美超微機櫃服務手冊、技嘉伺服器詞彙表、Glenn Klockwood HPC 術語表
-・整櫃連線、供電、反覆開關機、高負載測試＝華碩伺服器網站〈ASUS's 6 Layers Rack-Scale Validation for NVIDIA Vera Rubin NVL72〉（新一代平台）
-・每櫃連液冷一起測試驗證＝美超微 2026/09/23 新聞稿（新一代平台）
-・測完到機房即可運作＝美超微機櫃服務手冊、戴爾部落格（GB300 NVL72 交付 CoreWeave）
-・廣達整櫃測試＝廣達旗下雲達部落格 2025/08（GB300 NVL72 的 L10 伺服器、L11 機櫃系統測試驗證）
-・好幾櫃連成一群（L12）＝技嘉伺服器詞彙表、美超微機櫃服務手冊
-・以上測試項目都是公司自己公布的說法；72 顆繪圖晶片、銅線、液冷、銅排見 11/20～11/22 三支影片出處
+・整櫃（L11）＝機櫃內元件都接好線、含組裝與測試；分層是常見分法、各廠不同＝美超微機櫃服務手冊 https://www.supermicro.com/manuals/brochure/Brochure-Rack-Services.pdf、技嘉伺服器詞彙表 https://www.gigabyte.com/glossary/server-manufacturing-levels、Glenn Klockwood HPC 術語表 https://www.glennklockwood.com/garden/manufacturing-level
+・整櫃連線、供電、反覆開關機、高負載測試＝華碩伺服器網站（新一代平台） https://servers.asus.com/insight/ASUS-Rack-Scale-Validationn-for-NVIDIA-Vera-Rubin-NVL72
+・每櫃連液冷一起測試驗證＝美超微 2026/09/23 新聞稿（新一代平台） https://www.supermicro.com/en/pressreleases/supermicro-now-shipping-nvidia-vera-rubin-nvl72-racks
+・測完到機房即可開始用＝美超微機櫃服務手冊 https://www.supermicro.com/manuals/brochure/Brochure-Rack-Services.pdf、戴爾部落格（GB300 NVL72 交付 CoreWeave） https://www.dell.com/en-us/blog/dell-delivers-market-s-first-nvidia-gb300-nvl72-to-coreweave/
+・廣達整櫃測試＝廣達旗下雲達部落格 2025/08 https://blog.qct.io/?p=1904
+・好幾櫃連成一群（L12）＝技嘉伺服器詞彙表 https://www.gigabyte.com/glossary/server-manufacturing-levels、美超微機櫃服務手冊
+・以上測試項目都是公司自己公布的說法；72 顆繪圖晶片、銅線、液冷、銅排見 11/20～11/22 三篇文章出處 https://liguligu-puipui.com/#article/2026-11-20-tech-server、https://liguligu-puipui.com/#article/2026-11-21-tech-cooling、https://liguligu-puipui.com/#article/2026-11-22-tech-800v
 ・大樓水電驗收是我們的比喻
 影片為示意動畫，非特定機型或廠商產品；商標屬各公司所有。
