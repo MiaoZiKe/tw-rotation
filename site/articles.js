@@ -2548,7 +2548,9 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
           return `<b>${esc(x[i])}</b><br>${p.marker}${esc(p.seriesName)}：${fmtV(vals[i])}${esc(unit)}` + (marks.has(i) ? `<br>◆ ${esc(marks.get(i))}` : ''); } }),
         // D 款：不畫直格線、不畫數值軸線（產業地圖族群漲跌幅同一組）；有正有負時零軸那條用 ink3 1.5px 分正負
         xAxis: logAx ? { type: 'log', logBase: 10, name: (unit ? unit + '・' : '') + '對數刻度', nameLocation: 'middle', nameGap: 26, nameTextStyle: { color: C.ink3, fontSize: 12 }, axisLabel: axLab, splitLine: { show: false }, axisLine: { show: false }, axisTick: { show: false } }
-          : { type: 'value', name: unit, nameTextStyle: { color: C.ink3, fontSize: 12 }, axisLabel: axLab, splitLine: { show: false }, axisLine: { show: false }, axisTick: { show: false } },
+          : Object.assign({ type: 'value', name: unit, nameTextStyle: { color: C.ink3, fontSize: 12 }, axisLabel: axLab, splitLine: { show: false }, axisLine: { show: false }, axisTick: { show: false } },
+            /* 12-04 最長那根的數值標籤（例：4,650）會超出底軌末端：軸上限多留 15% 再取整（跟網站 theme4 長條同一招），標籤落在底軌內 */
+            window.T4 && typeof window.T4.niceUp === 'function' ? { max: (v) => (v.max > 0 ? window.T4.niceUp(v.max * 1.15) : v.max) } : {}),
         yAxis: { type: 'category', inverse: true, data: x, axisLabel: catLabH, axisTick: { show: false },
           axisLine: lo < 0 ? { show: true, onZero: true, lineStyle: { color: C.ink3, width: 1.5 } } : { show: false } },
         series: [{ name: sName(s, 0), type: 'bar', emphasis: EMPH,
