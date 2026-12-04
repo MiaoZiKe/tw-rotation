@@ -50,6 +50,10 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt playwright && python -m playwright install --with-deps chromium
+      - name: 把 chromium 接到 _uitest 寫死的路徑
+        run: |
+          EXE=$(python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); print(p.chromium.executable_path); p.stop()")
+          sudo mkdir -p /opt/pw-browsers && sudo ln -sf "$EXE" /opt/pw-browsers/chromium && ls -l /opt/pw-browsers/chromium
       - name: 還原前端 JSON（pages.yml 快取，最近一份）
         id: cache
         uses: actions/cache/restore@v4
@@ -84,7 +88,16 @@ jobs:
           [ -n "$ONLY" ] && ARGS="$ARGS --only $ONLY"
           [ -n "$SECTIONS" ] && ARGS="$ARGS --sections $SECTIONS"
           python scripts/_uitest.py $ARGS --json uitest_result.json 2>&1 | tee uitest.log | tail -200
-          exit ${PIPESTATUS[0]}
+          RC=${PIPESTATUS[0]}
+          # 容器下載不到 artifact（blob 網域被擋），把結果尾段寫成註記，用 check-runs API 讀
+          python - <<'PY'
+          import re
+          t=open('uitest.log',encoding='utf-8',errors='replace').read().splitlines()
+          bad=[l for l in t if re.search(r'✗|❌|FAIL|失敗|爆掉|Error',l)][:60]
+          msg='\n'.join(bad+['--- 尾段 ---']+t[-25:])[:60000]
+          print('::error title=uitest 結果::'+msg.replace('%','%25').replace('\r','').replace('\n','%0A'))
+          PY
+          exit $RC
       - if: always()
         uses: actions/upload-artifact@v4
         with:
