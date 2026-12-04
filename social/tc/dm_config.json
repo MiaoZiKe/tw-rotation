@@ -520,23 +520,23 @@
       "system_rack": "謝謝留言！「整櫃：一台台都測過了，為什麼整櫃還要再測一次」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-20-tech-system-rack",
       "system_sites": "謝謝留言！「組裝地點：AI 伺服器都在台灣組嗎」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-21-tech-system-sites",
       "system_compare": "謝謝留言！「組一台筆電和組一櫃 AI 伺服器，差在哪」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-22-tech-system-compare",
-      "ic_flow": "謝謝留言！「一顆晶片從想法到量產，要過哪幾關」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-flow",
-      "ic_spec": "謝謝留言！「想清楚要做什麼：晶片的規格書」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-spec",
-      "ic_arch": "謝謝留言！「畫藍圖：先分區，再用文字寫出電路，常用的買現成」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-arch",
-      "ic_verify": "謝謝留言！「反覆檢查：設計最花時間的一關」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-verify",
-      "ic_layout": "謝謝留言！「把藍圖排成電路圖：擺位置、拉線」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-layout",
-      "ic_signoff": "謝謝留言！「交件前最後驗收：驗屋，順便預留體檢孔」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-signoff",
-      "ic_tapeout": "謝謝留言！「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-tapeout",
-      "ic_bringup": "謝謝留言！「第一批晶片回來：點亮、找問題、改版」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-bringup",
-      "ic_mass": "謝謝留言！「放行量產：哪幾關可以整包交給別人做」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-mass",
-      "ictype_soc": "謝謝留言！「手機的大腦：一顆晶片塞進整支手機」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-soc",
-      "ictype_gpu": "謝謝留言！「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-gpu",
-      "ictype_pmic": "謝謝留言！「把一路電分成各零件要的電壓」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-pmic",
-      "ictype_mcu": "謝謝留言！「家電裡的小電腦」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-mcu",
-      "ictype_ddi": "謝謝留言！「螢幕背後的指揮」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-ddi",
-      "ictype_net": "謝謝留言！「讓裝置互相講話：上網和傳輸用的晶片」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-net",
-      "ictype_sensor": "謝謝留言！「讓機器看得到、摸得到：影像感測與觸控晶片」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-sensor",
-      "ictype_ssd": "謝謝留言！「固態硬碟裡的管理員」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-ssd"
+      "ic_flow": "謝謝留言！「一顆晶片從想法到量產，要過哪幾關」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-flow",
+      "ic_spec": "謝謝留言！「想清楚要做什麼：晶片的規格書」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-spec",
+      "ic_arch": "謝謝留言！「畫藍圖：先分區，再用文字寫出電路，常用的買現成」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-arch",
+      "ic_verify": "謝謝留言！「反覆檢查：設計最花時間的一關」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-verify",
+      "ic_layout": "謝謝留言！「把藍圖排成電路圖：擺位置、拉線」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-layout",
+      "ic_signoff": "謝謝留言！「交件前最後驗收：驗屋，順便預留體檢孔」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-signoff",
+      "ic_tapeout": "謝謝留言！「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-tapeout",
+      "ic_bringup": "謝謝留言！「第一批晶片回來：點亮、找問題、改版」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-bringup",
+      "ic_mass": "謝謝留言！「放行量產：哪幾關可以整包交給別人做」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-mass",
+      "ictype_soc": "謝謝留言！「手機的大腦：一顆晶片塞進整支手機」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-soc",
+      "ictype_gpu": "謝謝留言！「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-gpu",
+      "ictype_pmic": "謝謝留言！「把一路電分成各零件要的電壓」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-pmic",
+      "ictype_mcu": "謝謝留言！「家電裡的小電腦」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-mcu",
+      "ictype_ddi": "謝謝留言！「螢幕背後的指揮」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-ddi",
+      "ictype_net": "謝謝留言！「讓裝置互相講話：上網和傳輸用的晶片」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-net",
+      "ictype_sensor": "謝謝留言！「讓機器看得到、摸得到：影像感測與觸控晶片」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-sensor",
+      "ictype_ssd": "謝謝留言！「固態硬碟裡的管理員」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-ssd"
     },
     "unlock_note": "2026-11-16：私訊（確認追蹤後才發）的網站連結，程式會自動在網址後接 ?tc=頻道憑證（來自 GitHub Secret TC_UNLOCK_CODE，scripts/tc_dm_keys.with_unlock）。註冊會員用這個連結開啟就解鎖「科技透明圈」全部文章；沒設 Secret 就原樣送（只能看單篇）。公開回覆（threads_reply／public_fallback）不帶憑證。contents 裡連結照舊寫 https://liguligu-puipui.com/#article/…，不用手動加。",
     "per_user_per_day": 1,
@@ -853,55 +853,55 @@
         "已經將「組一台筆電和組一櫃 AI 伺服器，差在哪」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-22-tech-system-compare"
       ],
       "ic_flow": [
-        "已經將「一顆晶片從想法到量產，要過哪幾關」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ic-flow"
+        "已經將「一顆晶片從想法到量產，要過哪幾關」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-flow"
       ],
       "ic_spec": [
-        "已經將「想清楚要做什麼：晶片的規格書」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ic-spec"
+        "已經將「想清楚要做什麼：晶片的規格書」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-spec"
       ],
       "ic_arch": [
-        "已經將「畫藍圖：先分區，再用文字寫出電路，常用的買現成」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ic-arch"
+        "已經將「畫藍圖：先分區，再用文字寫出電路，常用的買現成」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-arch"
       ],
       "ic_verify": [
-        "已經將「反覆檢查：設計最花時間的一關」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ic-verify"
+        "已經將「反覆檢查：設計最花時間的一關」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-verify"
       ],
       "ic_layout": [
-        "已經將「把藍圖排成電路圖：擺位置、拉線」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ic-layout"
+        "已經將「把藍圖排成電路圖：擺位置、拉線」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-layout"
       ],
       "ic_signoff": [
-        "已經將「交件前最後驗收：驗屋，順便預留體檢孔」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ic-signoff"
+        "已經將「交件前最後驗收：驗屋，順便預留體檢孔」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-signoff"
       ],
       "ic_tapeout": [
-        "已經將「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ic-tapeout"
+        "已經將「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-tapeout"
       ],
       "ic_bringup": [
-        "已經將「第一批晶片回來：點亮、找問題、改版」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ic-bringup"
+        "已經將「第一批晶片回來：點亮、找問題、改版」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-bringup"
       ],
       "ic_mass": [
-        "已經將「放行量產：哪幾關可以整包交給別人做」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ic-mass"
+        "已經將「放行量產：哪幾關可以整包交給別人做」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-mass"
       ],
       "ictype_soc": [
-        "已經將「手機的大腦：一顆晶片塞進整支手機」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ictype-soc"
+        "已經將「手機的大腦：一顆晶片塞進整支手機」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ictype-soc"
       ],
       "ictype_gpu": [
-        "已經將「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ictype-gpu"
+        "已經將「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ictype-gpu"
       ],
       "ictype_pmic": [
-        "已經將「把一路電分成各零件要的電壓」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ictype-pmic"
+        "已經將「把一路電分成各零件要的電壓」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ictype-pmic"
       ],
       "ictype_mcu": [
-        "已經將「家電裡的小電腦」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ictype-mcu"
+        "已經將「家電裡的小電腦」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ictype-mcu"
       ],
       "ictype_ddi": [
-        "已經將「螢幕背後的指揮」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ictype-ddi"
+        "已經將「螢幕背後的指揮」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ictype-ddi"
       ],
       "ictype_net": [
-        "已經將「讓裝置互相講話：上網和傳輸用的晶片」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ictype-net"
+        "已經將「讓裝置互相講話：上網和傳輸用的晶片」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ictype-net"
       ],
       "ictype_sensor": [
-        "已經將「讓機器看得到、摸得到：影像感測與觸控晶片」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ictype-sensor"
+        "已經將「讓機器看得到、摸得到：影像感測與觸控晶片」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ictype-sensor"
       ],
       "ictype_ssd": [
-        "已經將「固態硬碟裡的管理員」完整資訊給你囉～https://liguligu-puipui.com/#article/<日期>-tech-ictype-ssd"
+        "已經將「固態硬碟裡的管理員」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ictype-ssd"
       ]
     }
   }

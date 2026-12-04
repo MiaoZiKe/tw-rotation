@@ -54,32 +54,32 @@
 
 ### IC 上游主線 1～9（全部🆕新訂、尚未擬稿、無文章）
 
-文章網址日期待排，先用 `<日期>` 佔位；排好日期後把 `<日期>` 換成發片日（格式 `2027-01-23`）。
+文章代號不帶日期（例 `tech-ic-flow`），網址現在就固定，不必等排日期。
 
 | 集 | 主題代號（新訂） | 留言關鍵字（新訂） | 私訊回覆內容 | 狀態 |
 |---|---|---|---|---|
-| 1 | ic_flow | 晶片流程 | 謝謝留言！「一顆晶片從想法到量產，要過哪幾關」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-flow | 🆕🕒⚖️ |
-| 2 | ic_spec | 規格書 | 謝謝留言！「想清楚要做什麼：晶片的規格書」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-spec | 🆕🕒⚖️ |
-| 3 | ic_arch | 電路藍圖 | 謝謝留言！「畫藍圖：先分區，再用文字寫出電路，常用的買現成」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-arch | 🆕🕒⚖️ |
-| 4 | ic_verify | 驗證 | 謝謝留言！「反覆檢查：設計最花時間的一關」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-verify | 🆕🕒⚖️ |
-| 5 | ic_layout | 拉線 | 謝謝留言！「把藍圖排成電路圖：擺位置、拉線」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-layout | 🆕🕒⚖️ |
-| 6 | ic_signoff | 驗屋 | 謝謝留言！「交件前最後驗收：驗屋，順便預留體檢孔」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-signoff | 🆕🕒⚖️ |
-| 7 | ic_tapeout | 投片 | 謝謝留言！「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-tapeout | 🆕🕒⚖️ |
-| 8 | ic_bringup | 點亮 | 謝謝留言！「第一批晶片回來：點亮、找問題、改版」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-bringup | 🆕🕒⚖️ |
-| 9 | ic_mass | 量產 | 謝謝留言！「放行量產：哪幾關可以整包交給別人做」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ic-mass | 🆕🕒⚖️ |
+| 1 | ic_flow | 晶片流程 | 謝謝留言！「一顆晶片從想法到量產，要過哪幾關」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-flow | 🆕🕒⚖️ |
+| 2 | ic_spec | 規格書 | 謝謝留言！「想清楚要做什麼：晶片的規格書」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-spec | 🆕🕒⚖️ |
+| 3 | ic_arch | 電路藍圖 | 謝謝留言！「畫藍圖：先分區，再用文字寫出電路，常用的買現成」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-arch | 🆕🕒⚖️ |
+| 4 | ic_verify | 驗證 | 謝謝留言！「反覆檢查：設計最花時間的一關」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-verify | 🆕🕒⚖️ |
+| 5 | ic_layout | 拉線 | 謝謝留言！「把藍圖排成電路圖：擺位置、拉線」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-layout | 🆕🕒⚖️ |
+| 6 | ic_signoff | 驗屋 | 謝謝留言！「交件前最後驗收：驗屋，順便預留體檢孔」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-signoff | 🆕🕒⚖️ |
+| 7 | ic_tapeout | 投片 | 謝謝留言！「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-tapeout | 🆕🕒⚖️ |
+| 8 | ic_bringup | 點亮 | 謝謝留言！「第一批晶片回來：點亮、找問題、改版」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-bringup | 🆕🕒⚖️ |
+| 9 | ic_mass | 量產 | 謝謝留言！「放行量產：哪幾關可以整包交給別人做」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-mass | 🆕🕒⚖️ |
 
 ### IC 種類 T-1～T-8（全部🆕新訂、尚未擬稿、無文章）
 
 | 集 | 主題代號（新訂） | 留言關鍵字（新訂） | 私訊回覆內容 | 狀態 |
 |---|---|---|---|---|
-| T-1 | ictype_soc | 手機晶片 | 謝謝留言！「手機的大腦：一顆晶片塞進整支手機」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-soc | 🆕🕒⚖️ |
-| T-2 | ictype_gpu | AI晶片 | 謝謝留言！「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-gpu | 🆕🕒⚖️ |
-| T-3 | ictype_pmic | 電源晶片 | 謝謝留言！「把一路電分成各零件要的電壓」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-pmic | 🆕🕒⚖️ |
-| T-4 | ictype_mcu | MCU、mcu、微控制器 | 謝謝留言！「家電裡的小電腦」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-mcu | 🆕🕒⚖️ |
-| T-5 | ictype_ddi | 驅動晶片 | 謝謝留言！「螢幕背後的指揮」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-ddi | 🆕🕒⚖️ |
-| T-6 | ictype_net | 網通晶片 | 謝謝留言！「讓裝置互相講話：上網和傳輸用的晶片」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-net | 🆕🕒⚖️ |
-| T-7 | ictype_sensor | 感測晶片 | 謝謝留言！「讓機器看得到、摸得到：影像感測與觸控晶片」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-sensor | 🆕🕒⚖️ |
-| T-8 | ictype_ssd | 硬碟控制 | 謝謝留言！「固態硬碟裡的管理員」完整解說放在這：https://liguligu-puipui.com/#article/<日期>-tech-ictype-ssd | 🆕🕒⚖️ |
+| T-1 | ictype_soc | 手機晶片 | 謝謝留言！「手機的大腦：一顆晶片塞進整支手機」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-soc | 🆕🕒⚖️ |
+| T-2 | ictype_gpu | AI晶片 | 謝謝留言！「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-gpu | 🆕🕒⚖️ |
+| T-3 | ictype_pmic | 電源晶片 | 謝謝留言！「把一路電分成各零件要的電壓」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-pmic | 🆕🕒⚖️ |
+| T-4 | ictype_mcu | MCU、mcu、微控制器 | 謝謝留言！「家電裡的小電腦」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-mcu | 🆕🕒⚖️ |
+| T-5 | ictype_ddi | 驅動晶片 | 謝謝留言！「螢幕背後的指揮」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-ddi | 🆕🕒⚖️ |
+| T-6 | ictype_net | 網通晶片 | 謝謝留言！「讓裝置互相講話：上網和傳輸用的晶片」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-net | 🆕🕒⚖️ |
+| T-7 | ictype_sensor | 感測晶片 | 謝謝留言！「讓機器看得到、摸得到：影像感測與觸控晶片」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-sensor | 🆕🕒⚖️ |
+| T-8 | ictype_ssd | 硬碟控制 | 謝謝留言！「固態硬碟裡的管理員」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-ssd | 🆕🕒⚖️ |
 
 新訂關鍵字原則：避開已用過的字（「流程」已給晶圓流程、「光罩」已給光罩-1、「設計公司」已給上游總覽、「代工」已給晶圓代工），取題名最白話的 2～4 字；程式端用「包含」比對，不能是別篇關鍵字的一部分（例：不用「晶片」單字）。標題取自選題清單第二版的白話題名（去掉括號術語），擬稿後以定稿標題替換。新訂 17 題都還沒有文案，自然也沒過法遵，所以一併標⚖️。
 
