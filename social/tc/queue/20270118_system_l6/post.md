@@ -15,7 +15,8 @@ hook_type: 問句＋反差
 - 依據：Andy 2026-12-04「開人平行寫 S-03 到 S-07」；清單 docs/marketing/channels/tc/topic_list_ic_upstream_system_20261204.md 第三節 S-03、第四節不可主張事項。
 - 排程：2027-01-18（一）18:00（上級②第四棒 12-04 定；`TZ=Asia/Taipei date -d 2027-01-18 +%A`＝Monday），#95。
 - 狀態：**念稿＋文案草稿已寫、法遵審查見下方**；待上游 AI-Mp4 claude/tech-system-l6 念稿全文核對、配音、渲染、art-director 審片。影片、cover.jpg 都還沒有，不准排程（#37）。
-- 念稿：script.md（255 字，含停頓 4.05 字／秒、換幕 1.2 秒，估 63.0 秒）。
+- 念稿：script.md（248 字，含停頓 4.05 字／秒、換幕 1.2 秒，估 61.2 秒；12-04 Andy 選乙案定稿後重算）。
+- 12-04 上游第二棒轉告：Andy 選 B 版（乙案）定稿。幕 4「這一層叫準系統，裝好通常會先做基本測試。不過這是常見分法，各家切法不同，叫法也不一定一樣。」；幕 6「處理器和記憶體的規格，可以等買方決定，先不裝才好改。」；script.md、ig.txt、threads.txt、article_draft.md、文章 JSON「我們的整理」段已同步（文章其餘維持三方審過的乙案寫法）。
 - 區隔：11/20 伺服器片已點名電源、滑軌、機殼的台灣公司；S-02 已講參考設計與八顆晶片主板。本集只講「第一層裝到哪為止、為什麼先停在這」。片尾預告 S-04。
 - 比喻（#97）：毛胚屋——格局水電先做好、之後很難改＝主機板機殼電源風扇；家具最後搬、看屋主挑＝處理器和記憶體規格可以等買方決定（「我們的整理」）。
 - 留言關鍵字：準系統（念稿與文案一致，#79）→ 私訊完整文章草稿 `article_draft.md`（同資料夾）；預定網址 https://liguligu-puipui.com/#article/2027-01-18-tech-system-l6。12-04 上級改指示：本分支已轉 `site/articles/tech/2027-01-18-tech-system-l6.json`（status draft）、登記 index.json 與 dm_config（post_keywords、ig_dm、threads_reply 的 system_l6，代號放 legal_pending）；合併衝突由上級處理。
@@ -60,3 +61,18 @@ hook_type: 問句＋反差
 | news.cnyes.com/news/id/6342847 | 仍無法驗證 | 無日期、無第二來源；為倫元投顧分析師陳學進專欄，不宜寫「媒體報導」 |
 | gigabyte.com/tw/.../G894-SD1-AAX5 | 第二來源對照（規格書、英文版） | 相符 |
 | supermicro.com/zh_tw/.../sys-822gs-nbrt | 第二來源對照（英文版、規格書） | 相符 |
+
+### 12-04 晚 出處網址補查（WebFetch 對 8 個網域都解析不到，全部用 WebSearch 多組關鍵字）
+| 出處 | 結果 | 處理 |
+|---|---|---|
+| 技嘉術語頁 | 只靠摘要；頁面原標題是英文「server manufacturing levels」 | 各檔都寫「技嘉伺服器製造層級術語頁」、不加書名號；article_draft.md 原有〈伺服器製造層級〉書名號已拿掉 |
+| AMAX 術語頁 | 只靠摘要；摘要說 AMAX 把儲存、處理器與記憶體放在 L6 之後的層級，沒直接寫「L6 不含處理器、記憶體、硬碟」 | script.md 幕 1 出處改「儲存、處理器與記憶體排在 L6 之後的層級」，「不含」改掛微星產品頁；article_draft.md 的 AMAX 書名號拿掉 |
+| 微星 S2206-02 | 只靠摘要；搜尋標題含「L6 Barebone」，內文「不包含處理器、記憶體、硬碟等零件」 | 不用改 |
+| 科技新報 | 只靠摘要；標題〈ChatGPT 大腦 AI 伺服器是什麼？拆解台廠提供哪一塊主要零組件〉，L6 整合主機板並做通電測試 | 不用改 |
+| 鉅亨網 6342847 | 只靠摘要；表格列 L6 為主機板、機殼整合與基本電源及 I/O 測試 | 不用改 |
+| 商業周刊 blog/3021578 | **查無原文**（3 組關鍵字含 site: 查詢都找不到） | script.md、ig.txt、threads.txt 三處拿掉 |
+| 技嘉 G894-SD1-AAX5 | 只靠摘要；英文與各語系頁、規格書都寫 HGX B200 8 顆 GPU；台灣語系路徑沒直接出現在結果 | 網址照舊，發文前點開 |
+| 美超微 SYS-822GS-NBRT | 只靠摘要；zh_tw 網址就在搜尋結果 | 不用改 |
+- **更正上方「AMAX 未上市」**：AMAX 官網〈關於我們〉（https://www.amax.com/about-us/ ，搜尋摘要）寫在台灣上市（TWSE 6933），本站個股資料也有 6933 AMAX-KY；AMAX Engineering 為 AMAX-KY 的美國子公司（第二來源為股市資料網站摘要）。依 #125 第 2 點應補 6933 公司卡（AMAX-KY 官方 LOGO 本環境取不到）；因文章已過三方審，未直接改，交上級決定是否補卡並重送審。
+- Threads 第 1 則留言原本 793 字，`tc_post.validate` 擋 500 字上限；精簡出處行到 500 字內（拿掉商周與 AMAX 網址，AMAX 仍在 IG 出處與文章出處）。`validate` 無錯誤、`weekday_check` 回 ('','')。
+- 法遵：本次改字（乙案定稿、出處行精簡、我們的整理句）待 legal-compliance（非製作者）複看；本次子代理環境沒有派子代理的工具，交上級派。
