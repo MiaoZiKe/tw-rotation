@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: draft
+status: approved
 scheduled_at: 2027-01-17T18:00+08:00
 weekday: 日
 platforms: ig, threads
@@ -11,7 +11,7 @@ title: 科技透明圈影片：晶片做好後，誰把它組成手機和筆電�
 hook_type: 反差＋問句（獨立開場，lessons #104）
 ---
 
-- **2026-12-05 S-01 定版（Andy 親口「這核准 這分數8.5分」）**：成片 AI-Mp4 `ci/voiced/s01-take3-r3` 23200c1 `out-preview/tech-system-overview-voiced-preview.mp4`（70.5 秒、1080×1920、配音第 3 抽＋語速 1.03 倍，md5 292cde770ffbbbc815bd31a8ae66ad1a）；pace-check v7 與 tech-checks 七項 0 錯；封面取第 40 幀。排 2027-01-17（日）18:00；status 維持 draft，待完成「廣達早期業務」原文查核（S-01 室處理中）。
+- **2026-12-05 S-01 定版（Andy 親口「這核准 這分數8.5分」）**：成片 AI-Mp4 `ci/voiced/s01-take3-r3` 23200c1 `out-preview/tech-system-overview-voiced-preview.mp4`（70.5 秒、1080×1920、配音第 3 抽＋語速 1.03 倍，md5 292cde770ffbbbc815bd31a8ae66ad1a）；pace-check v7 與 tech-checks 七項 0 錯；封面取第 40 幀。排 2027-01-17（日）18:00。12-05 廣達／仁寶 ODM 查核過：數位時代 bnext.com.tw/article/58842（林百里「一開始大部分業務就是設計代工」）、中央社 cna.com.tw/news/afe/202307130338；仁寶＝口袋證券 pocket.tw/school/articles/6407、數位時代 bnext.com.tw/article/12751。旁白「都替筆電品牌做過這類設計代工」屬實，照用；status 改 approved。
 # 頻道②「科技透明圈」：影片「晶片做好後，誰把它組成手機和筆電？（系統廠總覽）」
 
 - **2026-12-05 成片 Andy 核准**（原話「這核准 這分數8.5分」）：AI-Mp4 ci/voiced/s01-take3-r3 23200c1 out-preview/tech-system-overview-voiced-preview.mp4（70.5 秒、atempo 1.03 一併核准，md5 292cde770ffb…），已放入本資料夾，封面取第 40 幀。**status 仍為 draft：發文前要先核對廣達早期業務原文，核完才改 approved**（2027-01-17 18:00）。
