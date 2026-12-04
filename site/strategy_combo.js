@@ -196,12 +196,12 @@
     if (!o.rows.length) return '<div class="cb-none">目前沒有同時符合所有條件的公司。放寬其中一條，或看上面字卡的家數是從哪一條掉光的。</div>';
     const th = cs.map((c) => `<th scope="col" title="${esc(condHead(c))}">${esc(condHead(c))}</th>`).join('');
     const tr = rows.map(({ r, ev }, i) => `<tr data-code="${esc(r.code)}"><td class="cb-rk">${i + 1}</td>
-      <td class="cb-co"><a href="#stock/${esc(r.code)}" class="cb-lk">${CTX.logo(r, 24)}<span class="cb-cn"><b>${esc(r.name)}</b><small>${esc(r.code)}</small></span></a></td>
+      <td class="cb-co"><a href="#stock/${esc(r.code)}" class="cb-lk">${CTX.logo(r, 24)}<span class="cb-cn"><b title="${esc(r.name)}">${esc(r.name)}</b><small>${esc(r.code)}</small></span></a></td>
       <td class="cb-px"><b>${n1(r.close, r.close >= 100 ? 1 : 2)}</b><small class="${CTX.chgCls(r.chg)}">${CTX.chgTxt(r.chg)}</small></td>
       <td class="cb-sp">${CTX.spark(r.code, 64, 24)}</td>
-      ${ev.map((e) => `<td class="cb-v${e.pass ? ' y' : ' n'}"><span class="mk">${e.pass ? '✓' : '✗'}</span> ${esc(e.txt)}</td>`).join('')}</tr>`).join('');
+      ${ev.map((e) => `<td class="cb-v${e.pass ? ' y' : ' n'}" title="${esc(e.txt)}"><span class="mk">${e.pass ? '✓' : '✗'}</span> ${esc(e.txt)}</td>`).join('')}</tr>`).join('');
     const more = o.rows.length > k ? `<button type="button" class="cb-btn" id="cbMore">展開更多（再看 ${Math.min(SHOW_STEP, o.rows.length - k, SHOW_MAX - k)} 家）</button>` : '';
-    return `<div class="cb-tw"><table class="cb-t"><thead><tr><th>#</th><th>公司</th><th>現價／漲跌</th><th>走勢</th>${th}</tr></thead><tbody>${tr}</tbody></table></div>
+    return `<div class="cb-tw"><table class="cb-t" style="--cbn:${cs.length}"><colgroup><col class="cb-c-rk"><col class="cb-c-co"><col class="cb-c-px"><col class="cb-c-sp">${cs.map(() => '<col class="cb-c-v">').join('')}</colgroup><thead><tr><th>#</th><th>公司</th><th>現價／漲跌</th><th>走勢</th>${th}</tr></thead><tbody>${tr}</tbody></table></div>
       <div class="cb-tf2"><span>顯示 ${rows.length}／${o.rows.length} 家，依近 20 日平均成交值排序（不是推薦名次）</span>${more}</div>`;
   }
   /* 字卡列：「全部 N 家」起點＋每條條件一張字卡（顯示篩到這一條還剩幾家，右上角 ✕ 刪除）；累計家數就在字卡上，不另排一列 */

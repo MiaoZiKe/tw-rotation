@@ -224,20 +224,31 @@
 #v-explore .cb-fun li{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--line-2);font-size:12px;color:var(--ink-2);max-width:100%}
 #v-explore .cb-fun li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
 #v-explore .cb-fun li b{font-family:var(--mono,monospace);color:var(--ink)}
-#v-explore .cb-tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-#v-explore .cb-t{width:100%;border-collapse:collapse;font-size:13px}
-#v-explore .cb-t th{position:sticky;top:0;text-align:left;font-size:12px;font-weight:600;color:var(--ink-3);padding:7px 10px;background:var(--panel-2);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
-#v-explore .cb-t td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:middle}
-#v-explore .cb-rk{color:var(--ink-3);font-family:var(--mono,monospace);width:34px}
-#v-explore .cb-lk{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+/* ★ 2026-12-05 結果表排版重做（Andy 圖四）：固定欄寬＋table-layout:fixed。
+   舊版 table 用 auto 排版，條件欄被 min-width 與表寬一起撐開、值靠最右，公司名一長就把代號擠歪；
+   現在前四欄寬度固定、條件欄平均分配（每欄至少 250px），總寬不夠就在 .cb-tw 內水平捲動，不裁切；
+   每格單行＋省略號＋title，所以列高一致、不會疊到下一列。 */
+#v-explore .cb-tw{width:fit-content;max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+#v-explore .cb-t{width:100%;min-width:calc(406px + var(--cbn,1) * 250px);max-width:calc(406px + var(--cbn,1) * 296px);table-layout:fixed;border-collapse:collapse;font-size:13px}
+#v-explore .cb-t col.cb-c-rk{width:40px}
+#v-explore .cb-t col.cb-c-co{width:180px}
+#v-explore .cb-t col.cb-c-px{width:92px}
+#v-explore .cb-t col.cb-c-sp{width:94px}
+#v-explore .cb-t th{position:sticky;top:0;text-align:left;font-size:12px;font-weight:600;color:var(--ink-3);padding:7px 10px;background:var(--panel-2);line-height:1.3;vertical-align:bottom}
+#v-explore .cb-t td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:middle;text-align:left;height:50px;overflow:hidden}
+#v-explore .cb-t th:nth-child(3),#v-explore .cb-t td.cb-px{text-align:right}
+#v-explore .cb-rk{color:var(--ink-3);font-family:var(--mono,monospace)}
+#v-explore .cb-lk{display:flex;align-items:center;gap:8px;min-width:0;color:inherit;text-decoration:none}
+#v-explore .cb-lk>:first-child{flex:none}
 #v-explore .cb-lk:hover b{color:var(--xp-acc)}
-#v-explore .cb-cn{display:flex;flex-direction:column;line-height:1.25}
+#v-explore .cb-cn{display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1;line-height:1.25;text-align:left}
+#v-explore .cb-cn b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #v-explore .cb-cn small,#v-explore .cb-px small{font-size:11.5px;color:var(--ink-3)}
 #v-explore .cb-px{white-space:nowrap}
 #v-explore .cb-px small{display:block}
 #v-explore .cb-px small.up{color:var(--rise,#ff5b6e)}
 #v-explore .cb-px small.dn{color:var(--fall,#18b27a)}
-#v-explore td.cb-v{font-size:12.5px;color:var(--ink-2);min-width:150px}
+#v-explore td.cb-v{font-size:12.5px;color:var(--ink-2);white-space:nowrap;text-overflow:ellipsis}
 #v-explore td.cb-v .mk{font-weight:700}
 #v-explore td.cb-v.y .mk{color:var(--ok,#18b27a)}
 #v-explore td.cb-v.n .mk{color:var(--rise,#ff5b6e)}
