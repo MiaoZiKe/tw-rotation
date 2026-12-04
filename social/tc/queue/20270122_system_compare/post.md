@@ -19,7 +19,7 @@ hook_type: 問句＋對照
 - 區隔：本集只做筆電 vs AI 伺服器對照；S-01 分工、S-02 參考設計、S-03～S-05 三層組裝與整櫃測試、S-06 地點、11/20 櫃內組成都不重講。
 - 系列最後一支：片尾回顧整段＋留言關鍵字，不導向下一集（#122③）。
 - 比喻（#97）：成衣（同版型大量裁）＝筆電；訂製西裝（基本版型＋量身改）＝AI 伺服器；對應點寫在 script.md。
-- 留言關鍵字：訂製西裝（念稿與文案一致，#79）。**待上級登記** `social/tc/dm_config.json` post_keywords（建議代號 system_compare，先放 legal_pending）與私訊完整文章 `site/articles/tech/2027-01-22-tech-system-compare.json`（#117、#27），本分支未做。
+- 留言關鍵字：訂製西裝（念稿與文案一致，#79）。dm_config 已登記代號 system_compare（post_keywords、IG 私訊、Threads 回覆，先放 legal_pending）；私訊完整文章草稿 `site/articles/tech/2027-01-22-tech-system-compare.json`（status draft，網站不顯示；已登記 index.json），文章待法遵審，上線時改 published、影片渲染後補 mp4 區塊（#117、#27）。
 - 不寫：見 script.md 末段。
 
 ## 法遵（legal-compliance）
