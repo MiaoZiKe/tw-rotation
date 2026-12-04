@@ -20,6 +20,7 @@ def main():
         b = p.chromium.launch()
         for W in (402, 360):
             ctx = U._p12_ctx(b, plan="plus", width=W, touch=True)
+            ctx.add_init_script('window.TW_SITE_MODE_OFF = true;')
             m = ctx.new_page()
             m.route("**/fonts.googleapis.com/**", lambda r: r.abort())
             cdp = ctx.new_cdp_session(m)
