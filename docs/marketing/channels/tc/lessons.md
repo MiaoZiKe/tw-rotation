@@ -322,3 +322,5 @@
   4. 審查：機構＋物理＋外觀合併一次獨立審查，最多 2 輪。讀音短檔每天集中一次給 Andy。
   5. 子 agent 一次最多 1 個；主對話只收結果、不轉述過程；回報 8 行內，輪播與 Reels 分開、Reels 優先，結尾附 https://liguligu-puipui.com/#articles/tech/text 。
   6. 排程與 Actions 監工（tc_watchdog.yml）重複者，經 Andy 同意後刪除。
+
+- 12-04 Andy：「你應該要做完就放在主控給我預覽」「這邊就是 For 科技頻道 後面執行請記住」→ 科技透明圈每支影片做好（approved 或待審）就把 mp4 交主控傳給 Andy 預覽，不只放佇列。
