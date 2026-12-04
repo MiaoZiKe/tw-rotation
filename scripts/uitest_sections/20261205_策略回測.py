@@ -21,9 +21,10 @@ def _bt_wait_ready(pg, ms=30000):
 
 
 def _bt_run(pg, ms=120000):
-    """真的按「回測」，等績效卡或錯誤出現；回傳畫面上的數字"""
+    """真的按「回測」，等「這一次」的結果（用 #xbRes 的 data-n 計次，避免讀到上一次的舊結果）；回傳畫面上的數字"""
+    n0 = pg.evaluate("() => +(document.querySelector('#xbRes') || {dataset: {}}).dataset.n || 0")
     pg.click("#xbRun")
-    wait_until(pg, "() => !!document.querySelector('#xbCards') || !!document.querySelector('#xbErr')", ms)
+    wait_until(pg, "(n0) => { const r = document.querySelector('#xbRes'); return !!r && +r.dataset.n > n0 && !document.querySelector('#xbProg'); }".replace("(n0)", "()").replace("n0", str(n0)), ms)
     pg.wait_for_timeout(400)
     return pg.evaluate("""() => { const q = (s) => { const e = document.querySelector(s); return e ? e.innerText.replace(/\\s+/g, ' ').trim() : ''; };
       return { err: q('#xbErr'), win: q('#xbWin'), ann: q('#xbAnn'), mdd: q('#xbMdd'), pf: q('#xbPf'), n: q('#xbN'), bench: q('#xbBench'),
@@ -46,8 +47,8 @@ def t_strat_bt_1205(b, base, code):
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(base + "#explore", wait_until="domcontentloaded")
     wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwFeatures && !!window.TW_PLAN_PRESETS", 30000)
-    d = pg.evaluate("""() => { const F = TwFeatures, P = TW_PLAN_PRESETS, t = (k) => P.tiers.find(x => x.key === k).feats;
-      return { run: !!F.byId('explore.bt.run'), span: !!F.byId('explore.bt.span'), runs: ['guest', 'free', 'plus', 'pro'].map(k => t(k)['explore.bt.run']),
+    d = pg.evaluate("""() => { const F = TwFeatures, P = TW_PLAN_PRESETS, t = (k) => P.tiers.find(x => x.key === k).feats, L = (k) => P.tiers.find(x => x.key === k).lims;
+      return { run: !!F.byId('explore.bt.run'), span: !!F.byId('explore.bt.span'), runs: ['guest', 'free', 'plus', 'pro'].map(k => L(k)['explore.bt.run']),
                spans: ['guest', 'free', 'plus', 'pro'].map(k => t(k)['explore.bt.span']) }; }""")
     _bt_ok(f"{T} 功能鍵 explore.bt.run／explore.bt.span 已登記；每日次數 訪客 0／註冊 5／Plus 30／Pro 不限（不寫）、期間 0／1／3／5 年",
        d["run"] and d["span"] and d["runs"] == [0, 5, 30, None] and d["spans"] == [0, 1, 3, 5], d)
@@ -97,7 +98,7 @@ def t_strat_bt_1205(b, base, code):
       why: document.querySelector('#xbWhy').innerText, gray: document.querySelectorAll('#cbChips .cb-card.xb-no').length, tip: [...document.querySelectorAll('#cbChips .cb-card.xb-no')].map(e => e.title) })""")
     _bt_ok(f"{T} 加基本面條件：回測鈕反灰、下方寫原因「{g['blk']}」、鈕旁寫「{g['why'][:30]}」、該條件名片反灰 {g['gray']} 張且 title 有原因",
        g["dis"] == "true" and len(g["blk"]) == 1 and "歷史資料" in g["blk"][0] and g["gray"] == 1 and "不能回測" in g["tip"][0], g)
-    pg.click("#xbRun"); pg.wait_for_timeout(500)
+    pg.evaluate("() => document.querySelector('#xbRun').click()"); pg.wait_for_timeout(500)
     _bt_ok(f"{T} 反灰的回測鈕按了不會跑（沒進度條、沒轉成回測中）", pg.evaluate("() => !document.querySelector('#xbProg') && document.querySelector('#xbRun').textContent.trim() === '回測'"))
     pg.close(); c.close()
 

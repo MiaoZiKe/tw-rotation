@@ -112,7 +112,7 @@
     return `${cardHTML(res)}<div class="xb-ch"><div id="xbEq" class="xb-cv" aria-label="淨值曲線（起始 100）與回撤"></div></div>
       <h4 class="xb-h">逐筆交易</h4>${tradesHTML(res)}`;
   }
-  const bodyHTML = () => `<div class="xb-set" id="xbSet">${settingHTML()}</div>${blockHTML()}${progHTML()}<div id="xbRes">${resultHTML()}</div><p class="xb-note">${NOTE}</p>`;
+  const bodyHTML = () => `<div class="xb-set" id="xbSet">${settingHTML()}</div>${blockHTML()}${progHTML()}<div id="xbRes" data-n="${S().n || 0}">${resultHTML()}</div><p class="xb-note">${NOTE}</p>`;
   function html() {
     const st = S(); if (st.open == null) st.open = (window.innerWidth || 1024) > 640;
     return `<div class="xp-bt xp-bt-on" id="xpBt" aria-label="回測"><button type="button" class="xp-bth xb-hd" id="xbTog" aria-expanded="${st.open}"><b>回測</b><span id="xbSum">${esc(summaryLine())}</span><i aria-hidden="true">${st.open ? '收起' : '展開'}</i></button>
@@ -147,7 +147,7 @@
   /* 局部重畫：不重建整個 #xpBt，免得輸入框失焦 */
   function repaintSet() { const e = $('#xbSet'); if (e) e.innerHTML = settingHTML(); const b = $('#xbBlk'), h = blockHTML(); if (b) b.outerHTML = h || '<span id="xbBlk" hidden></span>'; else if (h) { const s = $('#xbSet'); if (s) s.insertAdjacentHTML('afterend', h); } sum(); }
   function sum() { const e = $('#xbSum'); if (e) e.textContent = summaryLine(); }
-  function repaintRes() { const e = $('#xbRes'); if (!e) return; e.innerHTML = resultHTML(); drawChart(); sum(); }
+  function repaintRes() { const e = $('#xbRes'); if (!e) return; e.dataset.n = String(S().n || 0); e.innerHTML = resultHTML(); drawChart(); sum(); }
   function repaintProg() { const p = $('#xbProg'), h = progHTML(); if (p) { if (h) p.outerHTML = h; else p.remove(); } else if (h) { const r = $('#xbRes'); if (r) r.insertAdjacentHTML('beforebegin', h); } }
   function refreshRunBtn() { const b = $('#xbRun'), w = $('#xbWhy'); if (!b) return; const no = whyNo(); b.toggleAttribute('aria-disabled', !!no); if (b.getAttribute('aria-disabled') !== 'true') b.removeAttribute('aria-disabled'); if (w && no) w.textContent = no; }
 
@@ -194,6 +194,7 @@
       BY[tid].busy = false; BY[tid].prog = null;
       if (res && res.ok === false) { BY[tid].res = null; BY[tid].err = res.refused || '這組條件目前無法回測'; } else { BY[tid].res = res; BY[tid].shown = TRADE_PAGE; }
     } catch (e) { BY[tid].busy = false; BY[tid].prog = null; BY[tid].res = null; BY[tid].err = String((e && e.message) || e); }
+    BY[tid].n = (BY[tid].n || 0) + 1;   // 第幾次回測完成（驗收靠它判斷「這一次」跑完了，不會讀到舊結果）
     if (tid === tabId()) { repaintProg(); repaintSet(); repaintRes(); }
   }
 
