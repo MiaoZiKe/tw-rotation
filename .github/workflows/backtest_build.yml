@@ -1,0 +1,75 @@
+name: 回測面板與效能量測
+
+# 策略選股頁「回測」第 0 批 spike（docs/site_plan/20261205_策略選股回測規格.md）。
+# Andy 12-05：能給 Actions 做的就交給 Actions，容器只跑小樣本。重運算（全市場面板、1／3／5 年回測、
+# 真瀏覽器 Worker 量測）都在這裡，容器只讀 data/_state/bt_bench.json 的結論。
+# 只讀資料湖、不寫 Parquet；唯一會 commit 的是 data/_state/bt_bench.json（小檔）。
+# cancel-in-progress 不開（寫入佇列與每日管線共用同一組 group，見 daily.yml）。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        years: [1, 3, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 安裝
+        run: |
+          pip install -r requirements.txt
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: 產分片、跑引擎、量 node 與瀏覽器 Worker
+        run: python scripts/bt_bench.py --years ${{ matrix.years }} --out part_${{ matrix.years }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bt-part-${{ matrix.years }}
+          path: part_${{ matrix.years }}.json
+
+  merge:
+    needs: bench
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: tw-rotation-data-write
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          pattern: bt-part-*
+          merge-multiple: true
+      - name: 合併成 data/_state/bt_bench.json 並寫 job summary
+        run: |
+          python scripts/bt_bench.py --merge parts --out data/_state/bt_bench.json | tee out.txt
+          { echo '### 回測第 0 批量測'; echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: commit（只有這個小 JSON）
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add data/_state/bt_bench.json
+          git diff --cached --quiet && exit 0
+          git commit -m "回測第 0 批量測結果（bt_bench.json）"
+          for i in 1 2 3; do
+            git push origin "${{ github.ref_name }}" && exit 0
+            git pull --rebase -X ours origin "${{ github.ref_name }}" || git rebase --abort
+          done
+          exit 1

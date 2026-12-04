@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>回測 Worker 效能原型</title>
+<p>第 0 批 spike：只量效能，不接任何畫面。<code>?years=1|3|5</code></p>
+<script>
+  var q = new URLSearchParams(location.search), years = +q.get('years') || 1;
+  var w = new Worker('bt_worker.js'); window.__bt = null;
+  w.onmessage = function (e) { window.__bt = e.data; document.body.append(JSON.stringify(e.data)); };
+  w.postMessage({ years: years, base: '../data/bt/' });
+</script>

@@ -370,6 +370,15 @@ def build() -> None:
 
     lap("讀資料湖")
 
+    # 回測專用價量面板（還原開高低收＋量＋旗標、含下市股、只用已收完的 K 棒）：分年度 lazy 分片，
+    # 單片壓縮後 ≤3MB、使用者按「回測」才載入，不影響任何首屏檔（規格 §3.2）。SKIP_BT=1 可略過。
+    if not os.environ.get("SKIP_BT"):
+        try:
+            from .compute import bt_panel
+            bt_panel.write_shards(bt_panel.build_panel(price, price_adj, start="2020-01-01"), config.SITE_DATA / "bt")
+        except Exception as exc:  # noqa: BLE001
+            log.warning("回測面板產出失敗（只影響尚未上線的回測頁）：%s", exc)
+
     # 台指期策略（2026-10-28，現在在交易練習室「台指期」子分頁，site/lab/futures.js）
     # 只讀資料湖 paper/ledger（F2 台指期 1.3 倍與 0050 含息）＋寫死的回測結論；失敗只影響這一塊，前端讀不到會寫「尚無」。
     try:
