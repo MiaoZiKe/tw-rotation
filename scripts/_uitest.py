@@ -776,12 +776,12 @@ def t_sidesub_1010(b, base):
         const vis = (id) => { const e = document.getElementById(id); return !!(e && e.getClientRects().length); };
         return { hash: location.hash, l4sub: document.documentElement.getAttribute('data-l4sub'), sub1: sub ? sub.textContent : '',
                  ons: [...document.querySelectorAll('#tabs .l4subtab.on')].map(b => b.dataset.l4sub),
-                 mseg: vis('mktSeg2'), chips: vis('slChips'),
+                 mseg: vis('mktSeg2'), chips: vis('xpTabs'),
                  mtitle: ((document.getElementById('mktTitle') || {}).textContent || '').trim(),
                  rows: document.querySelectorAll('#mktBody tr[data-code], #mktBody .ma, #mktBody #trustRank .srrow[data-code], #mktBody .itrow[data-code], #mktBody canvas').length,
                  secs: [...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat),
                  cards: [...document.querySelectorAll('#slGrid .sl-card')].map(x => x.dataset.sid).join(','),
-                 chipOn: (document.querySelector('#slChips .sl-chip.on') || {dataset: {}}).dataset.cat || '' }; }"""
+                 chipOn: document.querySelector('#xpTabs .xptab[data-home].on') ? 'home' : '' }; }"""
     try:
         pg.goto(f"{base}#overview", wait_until="networkidle"); pg.wait_for_timeout(800)
         ok(f"【{T}】側欄已掛上（1440 電腦版 html.l4）",
@@ -826,14 +826,7 @@ def t_sidesub_1010(b, base):
         click(pg, '#tabs .tab[data-view="explore"]', 600)
         wait_until(pg, "() => /^#explore/.test(location.hash) && document.querySelector('#slGrid .sl-card')", 15000)
         d = pg.evaluate(ST)
-        ok(f"★【{T}】點側欄「策略選股」→ 預設開「全部」（#explore、四個面向區段）、頁內第一層分頁看得到", d["chipOn"] == "all" and d["secs"] == ["fund", "tech", "chip", "news"] and d["chips"], d)
-        for k, t in XP:
-            click(pg, f'#slChips .sl-chip[data-cat="{k}"]', 300)
-            wait_until(pg, f"() => location.hash === '#explore/{k}' && [...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat).join() === '{k}'", 15000)
-            pg.wait_for_timeout(300)
-            d = pg.evaluate(ST); cards[k] = d["cards"]
-            ok(f"★【{T}】點頁內分頁「{t}」→ 網址 #explore/{k}、策略卡換成「{t}」那一區", d["hash"] == f"#explore/{k}" and d["secs"] == [k] and d["chipOn"] == k and bool(d["cards"]), d)
-        ok(f"【{T}】四個面向的策略卡各不相同", len(set(cards.values())) == 4, cards)
+        ok(f"★【{T}】點側欄「策略選股」→ 開主頁（#explore、四個面向區塊）、頁籤列看得到", d["chipOn"] == "home" and d["secs"] == ["fund", "tech", "chip", "news"] and d["chips"], d)
         # 完整名單頁 → 亮所屬面向；從名單頁點側欄別的面向 → 回卡片牆
         pg.goto(f"{base}#explore/fund", wait_until="networkidle"); pg.wait_for_timeout(800)
         click(pg, '.sl-card[data-sid="quality"] .sl-more', 300)
@@ -841,11 +834,11 @@ def t_sidesub_1010(b, base):
         d = pg.evaluate(ST)
         ok(f"【{T}】進完整名單頁（#explore/quality）：母項「策略選股」亮著", pg.evaluate("() => !!document.querySelector('#tabs .tab.on[data-view=\"explore\"]')"), d)
         bk = pg.evaluate("() => (document.querySelector('.sl-back') || {}).getAttribute ? document.querySelector('.sl-back').getAttribute('href') : ''")
-        ok(f"【{T}】名單頁「‹ 選股策略」回到所屬面向（#explore/fund）", bk == "#explore/fund", bk)
+        ok(f"【{T}】名單頁「‹ 選股策略」回到主頁（#explore）", bk == "#explore", bk)
         pg.goto(f"{base}#explore/tech", wait_until="networkidle")
-        wait_until(pg, "() => location.hash === '#explore/tech' && document.querySelector('#slGrid .sl-sec')", 10000)
+        wait_until(pg, "() => document.querySelector('#slGrid .sl-sec')", 10000)
         d = pg.evaluate(ST)
-        ok(f"【{T}】從完整名單頁回到策略卡牆的技術面", d["secs"] == ["tech"], d)
+        ok(f"【{T}】舊網址 #explore/tech → 主頁（四個面向都在）", d["secs"] == ["fund", "tech", "chip", "news"], d)
         # ③ 直接開網址：群組展開、亮對的那格
         for h, key in (("#market/ma", "mkt-ma"), ("#explore/news", "explore"), ("#explore", "explore"), ("#market", "mkt-updown"), ("#explore/quality", "explore")):
             p2 = c.new_page(); p2.on("pageerror", lambda e: errs.append(str(e)))
@@ -858,7 +851,7 @@ def t_sidesub_1010(b, base):
                 vis = all(x["vis"] for x in p2.evaluate(SIDE, "market"))
                 ok(f"★【{T}】直接開 {h}：市場明細群組展開、亮「{key}」", d["ons"] == [key] and vis, d)
             if h == "#explore":
-                ok(f"【{T}】直接開 #explore（舊網址）→ 預設「全部」", d["chipOn"] == "all", d)
+                ok(f"【{T}】直接開 #explore → 主頁", d["chipOn"] == "home", d)
             p2.close()
         # ④ ▾ 收起／展開（跟 ETF 同一個狀態機）
         # 量之前滑鼠移到內容區、等轉場結束：滑鼠停在母分頁上會吃到 :hover 的字色，量出來的是「滑過」不是「選中」
@@ -917,11 +910,10 @@ def t_sidesub_1010(b, base):
         ok(f"【{T} 390】手機點頁內「三大法人」→ 照舊換頁", q.evaluate("location.hash") == "#market/inst"
            and q.evaluate("(document.querySelector('#mktSeg2 button.on') || {dataset: {}}).dataset.k") == "inst")
         q.goto(f"{base}#explore", wait_until="networkidle")
-        wait_until(q, "() => document.querySelectorAll('#slChips button').length === 5", 10000); q.wait_for_timeout(600)
-        vis = q.evaluate("() => [...document.querySelectorAll('#slChips button')].filter(b => b.getClientRects().length).length")
-        q.locator("#slChips button[data-cat=chip]").tap(); q.wait_for_timeout(600)
-        ok(f"【{T} 390】手機選股：頁內分頁（全部＋四個面向）看得見、點「籌碼面」照舊切換",
-           vis == 5 and q.evaluate("[...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat).join()") == "chip", vis)
+        wait_until(q, "() => !!document.querySelector('#xpTabs') && document.querySelectorAll('#slGrid .sl-sec').length === 4", 10000); q.wait_for_timeout(600)
+        vis = q.evaluate("() => [...document.querySelectorAll('#xpTabs button')].filter(b => b.getClientRects().length).length")
+        ok(f"【{T} 390】手機選股：頁籤列（主頁、＋）看得見、主頁四塊都在（2026-12-05 v2 取代面向分頁）",
+           vis >= 2 and q.evaluate("[...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat).join()") == "fund,tech,chip,news", vis)
         sx = q.evaluate("() => document.documentElement.scrollWidth - innerWidth")
         ok(f"【{T} 390】手機沒有橫向捲軸", sx <= 1, sx)
         ok(f"【{T} 390】手機沒有 JS 錯誤", not errs2, errs2[:3])
@@ -25286,145 +25278,72 @@ def t_tabdrag_1006(pg, base, b=None):
 
 
 def t_explore_1005(pg, base):
-    """★ 2026-10-05 第二版（Andy：「改成圖片那樣類似好了，策略但寫成英文……標示原因……附上資料出處」）。
-    ★ 第三版（Andy：「中文內容」「版面都要固定大小，不是一大一小」）：主標題中文、所有卡同高（差 ≤ 1px）、
-    原因與出處改浮層 —— 打開浮層前後卡高不變。
-    真的操作：卡數 ≥ 9、每卡 ≤ 3 列、中文標題、點晶片→卡數真的變、點一列→浮層原因有數值與門檻、
-    點 i→浮層出處有來源文字、點 ›→完整名單頁筆數＝debug 集合、禁用字、1440／1100 無橫捲與欄數。"""
+    """★ 2026-10-05 策略卡片牆（Andy：「標示原因說明清楚，最好附上資料出處」「版面都要固定大小」）。
+    ★ 2026-12-05 策略選股 v2：卡片牆搬進「主頁」四面向 2×2 的塊內（面向分頁、子標籤下拉、系統預設／自訂分頁已拿掉，
+      對應的斷言改在「策略選股v2版面」）；本段留下跟卡片內容有關、仍然有效的檢查：
+      卡數、每卡 ≤ 3 列、中文主標題、免責一行、沒有內部口徑字樣、點一列看原因／點 i 看條件與出處（浮層不改卡高）、禁用字、點 › 的完整名單頁。"""
     import re as _re
     tag = "選股策略1005"
     XP_INTERNAL = r"資料湖|管線|回補|種子|資料準備中|還沒產出|FinMind|Taiwan[A-Z][A-Za-z]+|OpenAPI|t187ap|BWIBBU|MI_MARGN|STOCK_DAY|pipeline/|\.py\b|\.ya?ml|docs/|DECISIONS|持股分級"
     for w in (1440, 1100):
         pg.set_viewport_size({"width": w, "height": 950})
         pg.goto(base + "#explore")
-        # ★ 10-06：沒有「全部」，預設只畫基本面（7 張）
-        if not ok(f"[{tag} {w}] 策略卡片牆畫出來（預設基本面 ≥ 5 張）",
-                  wait_until(pg, "() => document.querySelectorAll('#slGrid .sl-card').length >= 5", 15000)):
+        if not ok(f"[{tag} {w}] 主頁四塊的策略卡畫出來（≥ 15 張）",
+                  wait_until(pg, "() => document.querySelectorAll('#slGrid .sl-card').length >= 15", 20000)):
             return
+        pg.wait_for_timeout(800)
         r = pg.evaluate("() => ({sx: document.documentElement.scrollWidth, vw: innerWidth})")
         ok(f"[{tag} {w}] 整頁沒有橫向捲軸", r["sx"] <= r["vw"] + 1, r)
         g = pg.evaluate("""() => { const cs = [...document.querySelectorAll('#slGrid .sl-card')];
             const hs = cs.map(c => c.getBoundingClientRect().height), ws = cs.map(c => c.getBoundingClientRect().width);
-            return {cols: getComputedStyle(document.querySelector('#slGrid .sl-grid')).gridTemplateColumns.split(' ').length,
-                    dh: Math.max(...hs) - Math.min(...hs), dw: Math.max(...ws) - Math.min(...ws), hs}; }""")
-        ok(f"[{tag} {w}] 欄數固定（1440＝3、1100＝2）", g["cols"] == (3 if w == 1440 else 2), g["cols"])
-        ok(f"[{tag} {w}] 所有卡片同高同寬（差 ≤ 1px）", g["dh"] <= 1 and g["dw"] <= 1, g)
-    # 2026-10-06 Andy：頂端提示列移除，免責改放標題右側一行；面向標題不留英文
+            const bl = [...document.querySelectorAll('.xp-blk')].map(b => Math.round(b.getBoundingClientRect().left));
+            return {cols: new Set(bl).size, dw: Math.max(...ws) - Math.min(...ws), n: cs.length}; }""")
+        ok(f"[{tag} {w}] 主頁 2 欄、所有卡同寬（差 ≤ 1px）", g["cols"] == 2 and g["dw"] <= 1, g)
     lg = pg.evaluate("""() => { const l = document.querySelector('#xpLegal'), h = document.querySelector('.sl-head h2');
         const r = l && l.getBoundingClientRect();
         return {inH: !!(l && h && h.contains(l)), txt: l ? l.textContent : '', title: l ? l.title : '', oneLine: r ? r.height < 24 : false,
                 topBar: !!document.querySelector('#v-explore > .xp-legal'), secen: document.querySelectorAll('.sl-secen').length,
                 howto: (h ? h.textContent : '').includes('每張卡'), secsm: document.querySelectorAll('.sl-sech small').length, sectt: [...document.querySelectorAll('.sl-sech')].every(x => x.title.length > 4), fs: l ? parseFloat(getComputedStyle(l).fontSize) : 0}; }""")
-    # ★ 2026-10-07 改前→改後（Andy 01:15 全站統一一句）：畫面那一行＝DISC_LINE_1007；改前那句的細節（非投顧、不是好壞名次）搬進 title，沒有刪
     ok(f"[{tag}] 免責在標題列內、一行、≥11px、全站統一那一句、細節在 title", lg["inH"] and lg["oneLine"] and lg["fs"] >= 11 and lg["txt"] == DISC_LINE_1007
        and '不構成投資建議' in lg["title"] and '不是好壞名次' in lg["title"], lg)
     ok(f"[{tag}] 無頂端提示列、無操作說明句、面向標題無英文", not lg["topBar"] and not lg["howto"] and lg["secen"] == 0, lg)
-    ok(f"[{tag}] 面向副標已移入標題滑過提示（卡面無 small、title 有字）", lg["secsm"] == 0 and lg["sectt"], lg)
-    # ★ 2026-10-06（Andy：「全部分頁拿掉」）：分頁只剩四個面向、預設基本面、重新整理回基本面
-    dz = pg.evaluate("""() => ({chips: [...document.querySelectorAll('.sl-chip')].map(b => b.dataset.cat),
-        on: [...document.querySelectorAll('.sl-chip.on')].map(b => b.dataset.cat), secs: [...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat)})""")
-    ok(f"[{tag}] 第一層分頁＝全部｜基本面｜技術面｜籌碼面｜消息面（2026-12-04 Andy 加「全部」放最前面）", dz["chips"] == ["all", "fund", "tech", "chip", "news"], dz)
-    ok(f"[{tag}] 預設選中「全部」、四個面向的區段都畫（系統預設）", dz["on"] == ["all"] and dz["secs"] == ["fund", "tech", "chip", "news"], dz)
-    click(pg, '.sl-chip[data-cat="tech"]', 0); pg.wait_for_timeout(200)
-    mid = pg.evaluate("() => [...document.querySelectorAll('.sl-chip.on')].map(b => b.dataset.cat)")
-    # ★ 2026-10-10 改前→改後（Andy：「選股策略 分頁改成像 ETF 側邊欄位一樣 變成子分頁」）：面向進了網址（#explore/tech，同 ETF 的 #etf/inc），
-    #   重新整理「同一個網址」留在那個面向（跟 ETF 一樣）；不帶面向的 #explore 重新整理一律回基本面（10-06 規矩：不讀 localStorage）。
-    pg.goto(base + "#explore"); pg.reload(); wait_until(pg, "() => document.querySelectorAll('#slGrid .sl-card').length >= 5", 15000)
-    dz2 = pg.evaluate("() => [...document.querySelectorAll('.sl-chip.on')].map(b => b.dataset.cat)")
-    ok(f"[{tag}] 切到技術面真的切了；#explore 重新整理回到預設「全部」", mid == ["tech"] and dz2 == ["all"], [mid, dz2])
-    info = []
-    for k in ("fund", "tech", "chip", "news"):
-        click(pg, f'.sl-chip[data-cat="{k}"]', 0); pg.wait_for_timeout(200)
-        info += pg.evaluate("""() => [...document.querySelectorAll('#slGrid .sl-card')].map(c => ({
+    ok(f"[{tag}] 面向副標已移入標題滑過提示（塊標題無 small、title 有字）", lg["secsm"] == 0 and lg["sectt"], lg)
+    info = pg.evaluate("""() => [...document.querySelectorAll('#slGrid .sl-card')].map(c => ({ cat: c.dataset.cat, sid: c.dataset.sid,
         en: c.querySelector('.sl-en').textContent, zh: c.querySelector('.sl-zh').textContent, h: c.getBoundingClientRect().height,
         rows: c.querySelectorAll('.sl-row').length, date: !!c.querySelector('.sl-date')}))""")
-    click(pg, '.sl-chip[data-cat="fund"]', 0); pg.wait_for_timeout(200)
     ok(f"[{tag}] 每卡 ≤ 3 列", all(x["rows"] <= 3 for x in info), info)
-    # 2026-10-06 廢話普查第二輪：四個面向的卡片牆＋每張卡的 i 浮層（含所有滑過提示）都沒有內部口徑／排程說明
+    ok(f"[{tag}] 各面向卡數＝基本 8／技術 4／籌碼 5／消息 4", [sum(1 for x in info if x["cat"] == k) for k in ("fund", "tech", "chip", "news")] == [8, 4, 5, 4], [x["sid"] for x in info])
     badw = []
-    for k in ("fund", "tech", "chip", "news"):
-        click(pg, f'.sl-chip[data-cat="{k}"]', 0); pg.wait_for_timeout(150)
-        for sid in pg.evaluate("() => [...document.querySelectorAll('#slGrid .sl-card')].map(c => c.dataset.sid)"):
-            pg.click(f'.sl-card[data-sid="{sid}"] .sl-i'); pg.wait_for_timeout(60)
-            m = pg.evaluate("(re) => { const els = [document.querySelector('#v-explore'), document.querySelector('#slPop')].filter(Boolean); const t = els.map(r => r.innerText + ' ' + [...r.querySelectorAll('[title]')].map(e => e.title).join(' ')).join(' '); const x = t.match(new RegExp(re)); return x ? x[0] : null; }", XP_INTERNAL)
-            if m:
-                badw.append((sid, m))
-            pg.keyboard.press("Escape"); pg.wait_for_timeout(40)
-    click(pg, '.sl-chip[data-cat="fund"]', 0); pg.wait_for_timeout(200)
+    for sid in [x["sid"] for x in info]:
+        pg.evaluate("(sid) => document.querySelector('.sl-card[data-sid=\"' + sid + '\"]').scrollIntoView({ block: 'center' })", sid)
+        pg.click(f'.sl-card[data-sid="{sid}"] .sl-i'); pg.wait_for_timeout(60)
+        m = pg.evaluate("(re) => { const els = [document.querySelector('#v-explore'), document.querySelector('#slPop')].filter(Boolean); const t = els.map(r => r.innerText + ' ' + [...r.querySelectorAll('[title]')].map(e => e.title).join(' ')).join(' '); const mm = t.match(new RegExp(re)); return mm ? mm[0] : ''; }", XP_INTERNAL)
+        if m:
+            badw.append((sid, m))
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(40)
     ok(f"★ [{tag}] 四個面向的卡片＋每張卡的 i 浮層（含滑過提示）沒有內部口徑（資料湖／管線／FinMind 資料集／端點代碼／程式路徑／資料準備中）", not badw, badw[:5])
     ok(f"[{tag}] 主標題是中文（英文只是小字副標）", all(_re.search(r"[\u4e00-\u9fff]", x["zh"]) and not _re.search(r"[A-Za-z]{3,}", x["zh"]) for x in info), info)
-    # ★ 10-05：分類＝產業地圖同一套資料夾分頁（.nbsw）；子標籤＝下拉多選（先打開才看得到選項）
-    ok(f"[{tag}] 分類分頁用產業地圖同一個 class（.nbsw）、子標籤是一顆下拉鈕不是一排膠囊",
-       pg.evaluate("() => document.getElementById('slChips').classList.contains('nbsw') && !!document.querySelector('#slTags #slTagDd') && !document.querySelector('#slTags > .sl-tag')"))
-    pg.click('#slTagDd'); pg.wait_for_timeout(150)
-    tg_f = pg.evaluate("() => [...document.querySelectorAll('#slTagMenu input[data-tag]')].map(x => x.dataset.tag)")
-    ui = pg.evaluate("""() => ({h2: document.querySelector('.sl-head h2').firstChild.textContent.trim(),
-        chips: [...document.querySelectorAll('.sl-chip')].map(b => b.firstChild.textContent.trim()),
-        tags: [...document.querySelectorAll('.sl-tag')].map(b => b.textContent.trim()), tl: document.querySelector('.sl-tl').textContent})""")
-    # ★ 2026-10-07 改前→改後（標題重複普查）：正文標題「選股策略」→「選股策略：四個面向的條件篩選」（頁首已有頁名）
-    ok(f"[{tag}] 頁標題＝選股策略：…、分類晶片與子標籤是中文", ui["h2"].startswith("選股策略：") and all(_re.search(r"[\u4e00-\u9fff]", c) for c in ui["chips"])
-       and ui["tl"] == "子標籤" and sum(1 for t in ui["tags"] if _re.search(r"[\u4e00-\u9fff]", t)) >= len(ui["tags"]) - 2, ui)
     ok(f"[{tag}] 至少 9 張卡有名單列", sum(1 for x in info if x["rows"] > 0) >= 9, info)
-    # 2026-10-06 改前→改後（DECISIONS #329 轉交 explore.js）：「每卡有資料日期徽章」→ 卡片標題列一律不放資料日期膠囊
     ok(f"★ [{tag}] 卡片標題列沒有資料日期膠囊（.sl-date）", not any(x["date"] for x in info) and pg.evaluate("() => !document.querySelector('#v-explore .sl-date')"), info)
     txt = pg.evaluate("() => document.querySelector('#v-explore').innerText")
-    # 2026-10-07 改前→改後：頁頂那一句統一成 DISC_LINE_1007（「不構成任何投資建議或參考」，中間多了「任何」）
     ok(f"[{tag}] 頁頂有法遵提示＋非推薦名次", DISC_LINE_1007 in txt and "非推薦名次" in txt)
     bad = [x for x in ("推薦買", "推薦股", "買進", "目標價", "最值得買", "必漲") if x in txt]
     ok(f"[{tag}] 整頁沒有禁用字", not bad, bad)
-    ok(f"[{tag}] 子標籤下拉只列基本面的標籤（沒有技術／籌碼／消息面的）", "ROE" in tg_f and not any(x in tg_f for x in ("MACD", "三大法人", "新聞", "均線")), tg_f)
-    nall = pg.evaluate("() => document.querySelectorAll('#slGrid .sl-card').length")
-    pg.click('#slTagMenu input[data-tag] >> nth=0'); pg.wait_for_timeout(200)
-    d1 = pg.evaluate("() => ({n: document.querySelectorAll('#slGrid .sl-card').length, lab: document.getElementById('slTagDd').textContent, open: !!document.getElementById('slTagMenu'), h: document.getElementById('slTagDd').getBoundingClientRect().height})")
-    ok(f"[{tag}] 下拉勾一個子標籤 → 卡片數變少、按鈕寫出所選、選單還開著、按鈕一行", 0 < d1["n"] < nall and "不限" not in d1["lab"] and d1["open"] and d1["h"] <= 34, [nall, d1])
-    pg.click('#slTagMenu .sl-ddclr'); pg.wait_for_timeout(150)
-    ok(f"[{tag}] 下拉「清除」→ 回到全部卡片、按鈕回「不限」", pg.evaluate("() => document.querySelectorAll('#slGrid .sl-card').length") == nall and "不限" in pg.inner_text('#slTagDd'))
-    pg.mouse.click(5, 900); pg.wait_for_timeout(150)
-    ok(f"[{tag}] 點外面 → 子標籤下拉收起", not pg.is_visible('#slTagMenu'))
-    # 晶片：切 Technicals → 卡數變成該分類的數量
-    click(pg, '.sl-chip[data-cat="tech"]', 0); pg.wait_for_timeout(200)
-    n = pg.evaluate("() => [...document.querySelectorAll('#slGrid .sl-card')].map(c => c.dataset.cat)")
-    ok(f"[{tag}] 點 Technicals 晶片 → 只剩技術面卡", 0 < len(n) < len(info) and set(n) == {"tech"}, n)
-    pg.click('#slTagDd'); pg.wait_for_timeout(150)
-    tg_t = pg.evaluate("() => [...document.querySelectorAll('#slTagMenu input[data-tag]')].map(x => x.dataset.tag)")
-    pg.mouse.click(5, 900); pg.wait_for_timeout(150)
-    ok(f"[{tag}] 切到技術面 → 子標籤下拉換成技術面的（有均線、沒有 ROE）", "均線" in tg_t and "ROE" not in tg_t, tg_t)
-    # ★ 第四版（Andy：「需要分成以下大族群：基本面、技術面、籌碼面、消息面」）
-    chips = pg.evaluate("() => [...document.querySelectorAll('.sl-chip')].map(b => [b.dataset.cat, b.firstChild.textContent.trim(), +b.querySelector('em').textContent])")
-    ok(f"[{tag}] 晶片＝全部｜基本面｜技術面｜籌碼面｜消息面", [c[1] for c in chips] == ["全部", "基本面", "技術面", "籌碼面", "消息面"], chips)
-    secs = []
-    for k in ("fund", "tech", "chip", "news"):
-        click(pg, f'.sl-chip[data-cat="{k}"]', 0); pg.wait_for_timeout(200)
-        secs += pg.evaluate("""() => [...document.querySelectorAll('#slGrid .sl-sec')].map(x => [x.dataset.cat, x.querySelectorAll('.sl-card').length,
-              [...x.querySelectorAll('.sl-card')].every(c => c.dataset.cat === x.dataset.cat)])""")
-    ok(f"[{tag}] 每個面向只畫自己那一區、卡只屬於該區", [x[0] for x in secs] == ["fund", "tech", "chip", "news"] and all(x[2] for x in secs), secs)
-    cnt = {c[0]: c[2] for c in chips}
-    # ★ 2026-12-04 補欄位後各面向多一張（低股價淨值比／外資投信同買／除權息前）：7/4/4/3 → 8/4/5/4
-    ok(f"[{tag}] 晶片數量＝各區卡數（基本 8／技術 4／籌碼 5／消息 4）", all(cnt[x[0]] == x[1] for x in secs)
-       and [cnt[k] for k in ("fund", "tech", "chip", "news")] == [8, 4, 5, 4], [cnt, secs])
-    for k, ids in (("chip", {"whale", "settle"}), ("news", {"buzz", "conf", "themeup"})):
-        click(pg, f'.sl-chip[data-cat="{k}"]', 0); pg.wait_for_timeout(200)
-        v = pg.evaluate("""() => ({secs: [...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat),
-            cards: [...document.querySelectorAll('#slGrid .sl-card')].map(c => [c.dataset.sid, c.querySelectorAll('.sl-row:not(.sl-blank)').length, c.querySelector('.sl-meta').textContent])})""")
-        sids = {c[0] for c in v["cards"]}
-        ok(f"[{tag}] 點「{k}」晶片 → 只剩那一區，且新策略都在", v["secs"] == [k] and ids <= sids, v)
-        ok(f"[{tag}] 「{k}」新策略：有名單或誠實說明（不是空白）", all(c[1] > 0 or ("尚無資料" in c[2] or "符合 0" in c[2]) for c in v["cards"] if c[0] in ids), v["cards"])
-    click(pg, '.sl-chip[data-cat="news"]', 0); pg.wait_for_timeout(200)
+    pg.evaluate("() => document.querySelector('.sl-card[data-sid=\"conf\"]').scrollIntoView({ block: 'center' })")
     if pg.is_visible('.sl-card[data-sid="conf"] .sl-rbtn'):
         pg.click('.sl-card[data-sid="conf"] .sl-rbtn >> nth=0')
         why = pg.inner_text('#slPop .sl-why') if pg.is_visible('#slPop .sl-why') else ""
         ok(f"[{tag}] 消息面「近期法說會」點一列 → 原因寫出距會議日", "法說會" in why and "天" in why and "✓" in why, why)
         pg.keyboard.press("Escape"); pg.wait_for_timeout(100)
+    pg.evaluate("() => document.querySelector('.sl-card[data-sid=\"buzz\"]').scrollIntoView({ block: 'center' })")
     pg.click('.sl-card[data-sid="buzz"] .sl-i')
     src = pg.inner_text('#slPop .sl-info') if pg.is_visible('#slPop .sl-info') else ""
     si = pg.evaluate("() => [...document.querySelectorAll('#slPop .sl-wt .srcinfo')].map(e => e.title)")
-    # 2026-10-06 改前→改後（廢話普查第二輪）：「篩選條件＋一行『資料：日期・出處』」→ 篩選條件＋標題旁出處 ⓘ（只寫機構名、沒有日期）
     ok(f"★ [{tag}] 消息面 i → 精簡：篩選條件；出處收在標題旁 ⓘ（鉅亨網…），沒有整行「資料：」", "篩選條件" in src and "資料：" not in src and "計算方式" not in src
        and len(si) == 1 and si[0].startswith("出處：") and "鉅亨網" in si[0], (src[:200], si))
     pg.keyboard.press("Escape"); pg.wait_for_timeout(100)
-    click(pg, '.sl-chip[data-cat="fund"]', 0); pg.wait_for_timeout(200)
-    # 原因展開
     hq = "() => [...document.querySelectorAll('#slGrid .sl-card')].map(c => Math.round(c.getBoundingClientRect().height))"
+    pg.evaluate("() => document.querySelector('.sl-card[data-sid=\"quality\"]').scrollIntoView({ block: 'center' })")
     h0 = pg.evaluate(hq)
     pg.click('.sl-card[data-sid="quality"] .sl-rbtn >> nth=0')
     why = pg.inner_text('#slPop .sl-why') if pg.is_visible('#slPop .sl-why') else ""
@@ -25432,20 +25351,17 @@ def t_explore_1005(pg, base):
     ok(f"[{tag}] 展開原因不改變任何一張卡的高度", pg.evaluate(hq) == h0, [h0, pg.evaluate(hq)])
     pg.mouse.click(5, 900); pg.wait_for_timeout(150)
     ok(f"[{tag}] 點外面 → 浮層關閉", not pg.is_visible('#slPop'))
-    # 出處（法人連續買超在籌碼面）
-    click(pg, '.sl-chip[data-cat="chip"]', 0); pg.wait_for_timeout(200)
+    pg.evaluate("() => document.querySelector('.sl-card[data-sid=\"accum\"]').scrollIntoView({ block: 'center' })")
     h0 = pg.evaluate(hq)
     pg.click('.sl-card[data-sid="accum"] .sl-i')
     src = pg.inner_text('#slPop .sl-info') if pg.is_visible('#slPop .sl-info') else ""
     si = pg.evaluate("() => [...document.querySelectorAll('#slPop .srcinfo')].map(e => e.title).join(' ')")
     ok(f"[{tag}] 打開 i 不改變卡高", pg.evaluate(hq) == h0)
     pg.keyboard.press("Escape"); pg.wait_for_timeout(100)
-    ok(f"[{tag}] 點 i → 只剩篩選條件（10-05 精簡：沒有計算方式／共同門檻／要小心）", "篩選條件" in src and not any(w in src for w in ("計算方式", "共同門檻", "要小心", "資料出處", "資料：")), src[:200])
-    # 2026-10-06 改前→改後（廢話普查第二輪）：出處寫「FinMind TaiwanStockInstitutionalInvestorsBuySell（…官網條款禁止…）」→ 只留機構名
+    ok(f"[{tag}] 點 i → 只剩篩選條件（沒有計算方式／共同門檻／要小心）", "篩選條件" in src and not any(w in src for w in ("計算方式", "共同門檻", "要小心", "資料出處")), src[:200])
     ok(f"★ [{tag}] 法人連買的出處 ⓘ 只寫機構名（證交所／櫃買中心），沒有 FinMind 資料集名、端點代碼、程式路徑",
        "臺灣證券交易所" in si and not _re.search(XP_INTERNAL, si), si)
-    # 完整名單
-    click(pg, '.sl-chip[data-cat="fund"]', 0); pg.wait_for_timeout(200)
+    pg.evaluate("() => document.querySelector('.sl-card[data-sid=\"quality\"]').scrollIntoView({ block: 'center' })")
     pg.click('.sl-card[data-sid="quality"] .sl-more')
     okf = wait_until(pg, "() => location.hash === '#explore/quality' && document.querySelector('#slTbl tbody tr')", 8000)
     ok(f"[{tag}] 點 › → 完整名單頁", bool(okf), pg.url)
@@ -25457,12 +25373,10 @@ def t_explore_1005(pg, base):
         ok(f"[{tag}] 名單每列有原因欄（含 ✓ 與數值）", "✓" in rs and "ROE" in rs, rs[:200])
         ok(f"[{tag}] 完整名單頁標題是中文", pg.inner_text('.sl-fhead h2').startswith("高獲利品質"), pg.inner_text('.sl-fhead h2'))
         fi = pg.evaluate("() => { const f = document.querySelector('.sl-finfo'); const s = f.querySelector('h3 .srcinfo'); return { t: f.innerText, src: s ? s.title : '', fh: document.querySelector('.sl-fhead').innerText }; }")
-        # 2026-10-06 改前→改後：「資料日期：…」＋「資料出處：」一長串端點／資料集 → 標題旁 ⓘ 只寫機構名；名單頁頂沒有日期膠囊
         ok(f"★ [{tag}] 完整名單頁：出處收進「篩選條件」標題旁 ⓘ（公開資訊觀測站…），卡內沒有「資料出處／資料日期」整行、頁頂沒有日期膠囊",
            "公開資訊觀測站" in fi["src"] and "資料出處" not in fi["t"] and "資料日期" not in fi["t"] and "計算方式" in fi["t"]
            and not _re.search(r"\d{4}-\d\d-\d\d", fi["fh"]), fi)
-        # 整頁（含所有滑過提示）掃一次內部口徑
-        bad = pg.evaluate("(re) => { const r = document.querySelector('#v-explore'); const t = r.innerText + ' ' + [...r.querySelectorAll('[title]')].map(e => e.title).join(' '); const m = t.match(new RegExp(re)); return m ? m[0] : null; }", XP_INTERNAL)
+        bad = pg.evaluate("(re) => { const r = document.querySelector('#v-explore'); const t = r.innerText + ' ' + [...r.querySelectorAll('[title]')].map(e => e.title).join(' '); const m = t.match(new RegExp(re)); return m ? m[0] : ''; }", XP_INTERNAL)
         ok(f"★ [{tag}] 完整名單頁（含滑過提示）沒有內部口徑字樣", not bad, bad)
         r = pg.evaluate("() => ({sx: document.documentElement.scrollWidth, vw: innerWidth})")
         ok(f"[{tag}] 完整名單頁沒有橫向捲軸", r["sx"] <= r["vw"] + 1, r)
@@ -27796,15 +27710,11 @@ def t_mobile_m4_etf2_1009(b, base, code):
             tp("touchMove", x0 + dx * k / steps, y0 + dy * k / steps); m.wait_for_timeout(16)
         tp("touchEnd", 0, 0); m.wait_for_timeout(500)
     try:
-        # ① 選股：「基本面／技術面／籌碼面／消息面」四格等寬、填滿左右（根因：第 23 節 width:fit-content!important 蓋掉滿寬）
+        # ① 選股（2026-12-05 v2）：頁籤列「主頁｜＋」同一列、在畫面內（舊的四格面向分頁已拿掉）
         go("explore")
-        t = J("""() => { const s = document.getElementById('slChips'); const bs = [...s.querySelectorAll('button')].map(b => b.getBoundingClientRect());
-            const p = s.parentElement.getBoundingClientRect(); return { n: bs.length, w: bs.map(r => Math.round(r.width * 10) / 10), span: bs[bs.length - 1].right - bs[0].left, pw: p.width,
-            rows: new Set(bs.map(r => Math.round(r.top))).size }; }""")
-        ok(f"【{T}】選股四個頁籤等寬（{t['w']}，差 ≤ 2）、同一列、總寬 ≥ 98%（{round(t['span'])}／{round(t['pw'])}）",
-           t["n"] == 4 and max(t["w"]) - min(t["w"]) <= 2 and t["rows"] == 1 and t["span"] >= t["pw"] * 0.98, t)
-        m.locator("#slChips button[data-cat]").nth(2).tap(); m.wait_for_timeout(800)
-        ok(f"【{T}】選股點第三個頁籤（籌碼面）→ 那一格亮起", J("() => document.querySelectorAll('#slChips button')[2].classList.contains('on')"))
+        t = J("""() => { const s = document.getElementById('xpTabs'); const bs = [...s.querySelectorAll('button')].map(b => b.getBoundingClientRect());
+            return { n: bs.length, rows: new Set(bs.map(r => Math.round(r.top))).size, vw: innerWidth, right: Math.max(...bs.map(r => r.right)) }; }""")
+        ok(f"【{T}】選股頁籤列（主頁、＋）同一列、在畫面內（{t}）", t["n"] >= 2 and t["rows"] == 1 and t["right"] <= t["vw"] + 1, t)
 
         # ② ETF 配息行事曆：除息表高度 ≤ 上方月曆高度、超過就框內捲（overflow auto）、表頭黏頂、右側拉 Bar 手指拖得動
         go("etf/cal", 4500)
@@ -27949,12 +27859,11 @@ def t_mobile_m4_etfqa_1009(b, base, code):
         def go(h, wait=3500):
             m.goto(base + "#" + h, wait_until="domcontentloaded"); m.wait_for_timeout(wait)
         try:
-            # 1. 選股四頁籤等寬填滿
+            # 1. 選股頁籤列（2026-12-05 v2：主頁｜＋）在畫面內、整頁不橫捲
             go("explore")
-            t = J("""() => { const s = document.getElementById('slChips'), bs = [...s.querySelectorAll('button')].map(b => b.getBoundingClientRect()), p = s.parentElement.getBoundingClientRect();
-                return { w: bs.map(r => Math.round(r.width * 10) / 10), span: bs[bs.length - 1].right - bs[0].left, pw: p.width, page: document.documentElement.scrollWidth, vw: innerWidth }; }""")
-            ok(f"【{T}】{W}：選股四頁籤等寬（{t['w']}）、總寬 ≥ 98%（{round(t['span'])}／{round(t['pw'])}）、整頁不橫捲",
-               max(t["w"]) - min(t["w"]) <= 2 and t["span"] >= t["pw"] * 0.98 and t["page"] <= t["vw"], t)
+            t = J("""() => { const s = document.getElementById('xpTabs'), bs = [...s.querySelectorAll('button')].map(b => b.getBoundingClientRect());
+                return { right: Math.max(...bs.map(r => r.right)), page: document.documentElement.scrollWidth, vw: innerWidth }; }""")
+            ok(f"【{T}】{W}：選股頁籤列在畫面內、整頁不橫捲", t["right"] <= t["vw"] + 1 and t["page"] <= t["vw"], t)
             # 7a. 選股策略卡：英文副標、「60 日」「OSC」「營收年增」等小字 ≥ 12px
             sm = J(SMALL, "#v-explore.view.on *")
             ok(f"【{T}】{W}：選股頁沒有小於 12px 的字（{len(sm)} 個）", not sm, sm[:6])
@@ -28770,29 +28679,18 @@ def t_m4_xpetf_1009(b, base):
     try:
         # ── A. 選股策略 ──
         go("explore", 3500)
-        xa = J("""() => { const bar = document.getElementById('slChips'), bs = [...bar.children].map(b => b.getBoundingClientRect()), br = bar.getBoundingClientRect();
+        # ★ 2026-12-05 策略選股 v2：頁內分頁改成「主頁｜我的策略 ⋯｜＋」頁籤列、主頁四塊單欄堆疊（舊的 #slChips 面向分頁／子標籤已拿掉）
+        wait_until(m, "() => !!document.getElementById('xpTabs') && document.querySelectorAll('#v-explore .xp-blk .sl-card').length > 5", 20000)
+        m.wait_for_timeout(800)
+        xa = J("""() => { const bar = document.getElementById('xpTabs'); if (!bar) return { dbg: (document.querySelector('#v-explore') || { innerText: 'noview' }).innerText.slice(0, 300), h: location.hash, cls: document.documentElement.className }; const bs = [...bar.querySelectorAll('button')].map(b => b.getBoundingClientRect());
             const t = document.querySelector('#v-explore .sl-head h2 > .m4tt'), lh = t ? parseFloat(getComputedStyle(t.parentElement).lineHeight) : 0;
-            const on = bar.querySelector('button.on'), cs = on ? getComputedStyle(on) : null;
-            const kids = [...document.querySelectorAll('#slTags .sl-tl, #slTags .sl-dd')].map(e => e.getBoundingClientRect());
-            const cards = [...document.querySelectorAll('#v-explore .sl-grid > .sl-card + .sl-card')].filter(c => c.getClientRects().length);
-            return { n: bs.length, ws: bs.map(r => Math.round(r.width)), hs: bs.map(r => Math.round(r.height)), gapL: Math.round(bs[0].left - br.left), gapR: Math.round(br.right - bs[bs.length - 1].right),
-              barW: Math.round(br.width), mainW: Math.round(document.querySelector('main').clientWidth), ul: cs ? [cs.borderBottomWidth, cs.borderTopWidth] : null,
-              th: t ? Math.round(t.getBoundingClientRect().height) : null, lh: Math.round(lh),
-              tagDy: kids.length >= 2 ? Math.round(Math.max(...kids.map(r => r.top + r.height / 2)) - Math.min(...kids.map(r => r.top + r.height / 2))) : 99,
-              tagH: Math.round(document.getElementById('slTags').getBoundingClientRect().height),
-              lines: cards.map(c => parseFloat(getComputedStyle(c).borderTopWidth)), docW: document.documentElement.scrollWidth }; }""")
-        ok(f"【{T}】選股：4 個頁籤等寬（{xa['ws']}）、填滿左右（左 {xa['gapL']}／右 {xa['gapR']}px，列寬 {xa['barW']}）、高 ≥ 40、底線頁籤（選中 {xa['ul']}）",
-           xa["n"] == 4 and max(xa["ws"]) - min(xa["ws"]) <= 1 and xa["gapL"] <= 1 and xa["gapR"] <= 1 and min(xa["hs"]) >= 40 and xa["ul"] == ["2px", "0px"], xa)
+            const blk = [...document.querySelectorAll('#v-explore .xp-blk')].filter(c => c.getClientRects().length);
+            return { n: bs.length, hs: bs.map(r => Math.round(r.height)), th: t ? Math.round(t.getBoundingClientRect().height) : null, lh: Math.round(lh),
+              cols: new Set(blk.map(c => Math.round(c.getBoundingClientRect().left))).size, nb: blk.length, docW: document.documentElement.scrollWidth }; }""")
+        ok(f"【{T}】選股：頁籤列「主頁」「＋」高 ≥ 40（{xa.get('hs')}）", xa.get("n", 0) >= 2 and min(xa.get("hs") or [0]) >= 40, xa)
         ok(f"【{T}】選股：頁面標題單行（高 {xa['th']} ≤ 1.6 × 行高 {xa['lh']}）", xa["th"] and xa["th"] <= 1.6 * xa["lh"], xa)
-        ok(f"【{T}】選股：「子標籤 不限 ▾」同一行（中心差 {xa['tagDy']}px、列高 {xa['tagH']}）", xa["tagDy"] <= 4 and xa["tagH"] <= 48, xa)
-        ok(f"【{T}】選股：策略卡之間有分隔線（{xa['lines'][:4]}）", len(xa["lines"]) >= 2 and all(w >= 1 for w in xa["lines"]), xa["lines"])
+        ok(f"【{T}】選股：主頁四塊單欄堆疊（{xa['nb']} 塊、{xa['cols']} 欄）", xa["nb"] == 4 and xa["cols"] == 1, xa)
         ok(f"【{T}】選股：沒有水平捲軸（{xa['docW']}）", xa["docW"] <= 402, xa["docW"])
-        sx = lambda: J("() => [...document.querySelectorAll('#v-explore .sl-sec')].filter(e => e.getClientRects().length).map(e => e.dataset.cat).join(',') + '|' + [...document.querySelectorAll('#v-explore .sl-card')].filter(e => e.getClientRects().length).map(e => e.dataset.sid).join(',')")
-        for cat in ("tech", "chip", "news", "fund"):
-            s0 = sx()
-            m.locator(f"#slChips > button[data-cat='{cat}']").tap(); m.wait_for_timeout(700)
-            s1 = sx()
-            ok(f"【{T}】選股：點「{cat}」頁籤 → 下面的策略卡真的換成那一面（{s1[:40]}）", s1 != s0 and s1.startswith(cat) and J("() => document.querySelector('#slChips button.on').dataset.cat") == cat, (s0[:60], s1[:60]))
         bad = J(M4_TTL_JS)
         ok(f"【{T}】選股：頁面上的標題（h2／h3）都只有一行", bad == [], bad)
         # ── B3. 打開 ETF 預設停在配息行事曆（抽屜點進去、站內連到沒帶子頁的 #etf 都一樣）──
@@ -32853,7 +32751,6 @@ SUBTAB_1009 = {   # 頁 → (子分頁列選擇器, 要點的按鈕選擇器, �
     "heatmap":  ("#m4Title .m4subtabs", "button", 0, "#heatmap"),   # 2026-12-03 熱力圖單頁、沒有子分頁鈕
     "industry": ("#chainSwitch", "button", 1, "#industry"),
     "market":   ("#mktSeg2", "button", 1, "#market"),
-    "explore":  ("#slChips", "button", 2, "#explore"),
     "etf":      ("#m4Title .m4subtabs", "button", 2, "#etf/cal"),
     "earnings": ("#earnFilt", "button", 1, "#earnings"),
     "watch":    ("#wpTabs", "button.wptab", 1, "#watch"),
@@ -62804,8 +62701,8 @@ def t_admin_sw_1005(b, base, code):
     # 2026-10-07：⚙（範本設定）是圖示鈕不是分頁，註冊會員也有了（每日額度）→ 不列入分頁字級比較
     got = pg.evaluate(tq, "#ptTier button[role=tab]:not(.add), #ptSub button:not(.ptgear), #admTabs a")
     pg.evaluate("() => { location.hash = '#explore'; }")
-    wait_until(pg, "() => document.querySelector('#slChips button')", 10000)
-    got += pg.evaluate(tq, "#slChips > button:not(.on)")
+    wait_until(pg, "() => document.querySelector('#xpTabs button')", 10000)
+    got += pg.evaluate(tq, "#xpTabs > button:not(.on)")
     ok(f"{T}：管理區／選股的分頁字級＝產業地圖分頁（{ref}）、文字置中", got and all((x[0] == ref or x[0] == "12.5px") and x[1] == "center" for x in got), [ref, got])
     ok(f"{T}：沒有 JS 錯誤", not errs, errs[:3])
     c.close()
@@ -68569,8 +68466,8 @@ def t_free_open_1011(b, base, code):
 #     反灰：點了／拖了畫面沒有任何改變（拉桿不動、▶ 不播、勾選不變、日期不變）。
 #   Plus 抽 5 點驗都能用；手機 390 抽 3 點。為了不讓一段跑太久，「第 N 次」多半先塞 N−1 次（seed），從第 N 次開始驗。
 #   截圖：TW_FREE1012_SHOTS＝資料夾（p01.png～p16.png，桌機淺色，拍反灰或「已用完」的狀態）。⚠ 一律 --workers 1。
-def _p12_ctx(b, plan="free", width=1440, seed=None, touch=False, theme="light"):
-    c, sent, st = _sub_ctx(b, "member" if plan != "guest" else None, width=width, plan=plan, feats={}, lims={}, touch=touch)
+def _p12_ctx(b, plan="free", width=1440, seed=None, touch=False, theme="light", lims=None, feats=None):
+    c, sent, st = _sub_ctx(b, "member" if plan != "guest" else None, width=width, plan=plan, feats=feats or {}, lims=lims or {}, touch=touch)
     # seed 只塞一次（用 localStorage 記，開新分頁也不會再塞一次 —— 「觀看次數」要開新分頁才算下一次）
     js = (f"try {{ localStorage.setItem('tw.theme', '{theme}'); if (!localStorage.getItem('p12.init')) {{ localStorage.setItem('p12.init', '1');"
           " localStorage.setItem('tw.live.on', '0'); localStorage.setItem('tw.dg3d', '0');")

@@ -33,12 +33,20 @@
      total.limit 走 pickClosed（沒資料照訪客算），擁有者／會員系統沒開（本機）仍是不限 */
   const qlim = (id) => { const Q = window.TwQuota; return !Q ? Infinity : Q.total && Q.total.limit ? Q.total.limit(id) : Q.pick(id); };
   const cap = () => qlim('explore.combo.custom');
-  const conds = (cat) => { if (!ST.st) ST.st = TS().loadCombo(); return ST.st[cat] || (ST.st[cat] = []); };
+  /* ★ 2026-12-05 策略選股 v2：「我的策略」頁籤＝一份跨面向的條件清單，用 cat＝'tab:<頁籤 id>' 表示；條件存在 TwXTabs（ctx.tabGet），
+     其餘行為（字卡、編輯小視窗、結果表、通知）跟原本「全部」面向相同。 */
+  const isTab = (cat) => typeof cat === 'string' && cat.indexOf('tab:') === 0;
+  const allLike = (cat) => cat === 'all' || isTab(cat);
+  const conds = (cat) => {
+    if (isTab(cat)) { const t = CTX && CTX.tabGet ? CTX.tabGet(cat.slice(4)) : null; return t ? t.conds : []; }
+    if (!ST.st) ST.st = TS().loadCombo(); return ST.st[cat] || (ST.st[cat] = []);
+  };
   /* 條件上限＝四個面向「所有條件加總」（Andy 12-04：註冊 4／Plus 12／Pro 不限）；ST.st 還沒載入時先載 */
-  const total = () => { conds('tech'); return Object.keys(ST.st).reduce((n, k) => n + ST.st[k].length, 0); };
+  const total = () => { const k = CTX && CTX.cat && CTX.cat(); if (isTab(k)) return conds(k).length; conds('tech'); return Object.keys(ST.st).reduce((n, k2) => n + ST.st[k2].length, 0); };
   const persist = () => {
     const cc = CTX && CTX.cat && CTX.cat();
     if (cc && nf()[cc] && nf()[cc].on) { nf()[cc].codes = null; nf()[cc].asof = (CTX.asof && CTX.asof()) || ''; nsave(); }   // 條件改了＝名單比對基準重來，避免誤通知
+ if (isTab(cc)) { CTX.tabSave(cc.slice(4)); return; }
  const o = {}; Object.keys(ST.st).forEach((k) => { if (ST.st[k].length) o[k] = ST.st[k]; }); TS().saveCombo(o); };
   /* ---------------- 名單變動通知（本機版：鈴鐺走 TwNotices.pushLocal，沒有伺服器推播） ---------------- */
   const NKEY = 'tw.explore.combo.notify.v1';
@@ -77,11 +85,11 @@
     const lst = (a) => `${a.slice(0, 3).map(nm).join('、')}${a.length > 3 ? '…' : ''}`;
     const parts = []; if (add.length) parts.push(`新進 ${add.length} 家（${lst(add)}）`); if (rm.length) parts.push(`移出 ${rm.length} 家${add.length ? '' : `（${lst(rm)}）`}`);
     if (window.TwNotices && window.TwNotices.pushLocal) {
-      window.TwNotices.pushLocal({ id: `d-${asof.replace(/-/g, '')}-combo-${cat}`, title: `${NAME[cat]}自訂組合：${parts.join('，')}`,
-        body: `你設定的條件重算後，符合名單有變動（資料日 ${asof}）。\n新進：${add.map(nm).join('、') || '無'}\n移出：${rm.map(nm).join('、') || '無'}\n依公開資料計算的名單變動，非推薦名次，不構成投資建議。\n[回到${NAME[cat]}自訂組合](#explore/${cat}/custom)` });
+      window.TwNotices.pushLocal({ id: `d-${asof.replace(/-/g, '')}-combo-${cat.replace(/[^\w-]/g, "-")}`, title: `${NAME[cat] || (CTX.tabName ? CTX.tabName(cat.slice(4)) : '我的策略')}自訂組合：${parts.join('，')}`,
+        body: `你設定的條件重算後，符合名單有變動（資料日 ${asof}）。\n新進：${add.map(nm).join('、') || '無'}\n移出：${rm.map(nm).join('、') || '無'}\n依公開資料計算的名單變動，非推薦名次，不構成投資建議。\n[回到${isTab(cat) ? (CTX.tabName ? CTX.tabName(cat.slice(4)) : '我的策略') : NAME[cat] + '自訂組合'}](${isTab(cat) ? '#explore/my/' + cat.slice(4) : '#explore/' + cat + '/custom'})` });
     }
   }
-  function checkAll(ctx) { if (ctx) CTX = ctx; ['all', 'fund', 'tech', 'chip', 'news'].forEach((c) => { checkNotify(c).catch(() => {}); }); }
+  function checkAll(ctx) { if (ctx) CTX = ctx; ['all', 'fund', 'tech', 'chip', 'news'].concat(Object.keys(nf()).filter(isTab)).forEach((c) => { checkNotify(c).catch(() => {}); }); }
 
 
   /* ---------------- 一列條件的畫面 ---------------- */
@@ -176,7 +184,7 @@
     seen.forEach((k) => need.push(k === 'hist' ? T.loadHist(app) : T.loadTf(app, k)));
     if (need.length) await Promise.all(need);
   }
-  const hasTech = (cat) => cat === 'tech' || (cat === 'all' && conds(cat).some((c) => faceOf(c) === 'tech'));
+  const hasTech = (cat) => cat === 'tech' || (allLike(cat) && conds(cat).some((c) => faceOf(c) === 'tech'));
   function run(cat) {
     const T = TS(), cs = conds(cat), R = CTX.R();
     const pool = hasTech(cat) ? R.filter((r) => T.barsOf(r.code, 'D')) : R;
@@ -209,12 +217,13 @@
     const first = `<div class="cb-card cb-c0"><span class="cb-ct">全部</span><em data-n="${o.pool}">${o.pool.toLocaleString('en-US')} 家</em></div>`;
     return first + cs.map((c, i) => `<div class="cb-card${ST.edit === i ? ' on' : ''}" data-i="${i}">
       <button type="button" class="cb-cbody" data-edit="${i}" aria-expanded="${ST.edit === i}" title="點一下修改參數：${esc(condHead(c))}">
-        <span class="cb-ct"><i>${NUMS[i] || i + 1}</i>${cat === 'all' ? `<u class="cb-fc cb-fc-${faceOf(c)}">${SHORT[faceOf(c)]}</u>` : ''}${esc(cardText(c))}</span><em data-n="${o.steps[i] != null ? o.steps[i] : 0}">剩 ${(o.steps[i] || 0).toLocaleString('en-US')} 家</em></button>
+        <span class="cb-ct"><i>${NUMS[i] || i + 1}</i>${allLike(cat) ? `<u class="cb-fc cb-fc-${faceOf(c)}">${SHORT[faceOf(c)]}</u>` : ''}${esc(cardText(c))}</span><em data-n="${o.steps[i] != null ? o.steps[i] : 0}">剩 ${(o.steps[i] || 0).toLocaleString('en-US')} 家</em></button>
       <button type="button" class="cb-x" data-del="${i}" aria-label="刪除第 ${i + 1} 條條件" title="刪除這條條件">✕</button></div>`).join('');
   }
   function capNote(cat) {
     const c = cap(), n = total();
     if (c === Infinity) return '';
+    if (isTab(cat)) return c === 0 ? '目前方案只能看這個區塊；註冊後可以組合 4 條條件（這一頁四個面向合計）' : `已用 ${n}／上限 ${c} 條（這一頁四個面向合計）・Pro 不限條數`;
     return c === 0 ? '目前方案只能看這個區塊與說明；註冊後可以組合 4 條條件（四個面向合計）' : `已用 ${n}／上限 ${c} 條（四個面向合計）・Pro 不限條數`;
   }
   /* 只更新字卡列與結果表（不動編輯小視窗，打字時不會掉焦點） */
@@ -223,7 +232,7 @@
     snapshot(cat, o);
     const ch = $('#cbChips'); if (ch) ch.innerHTML = chipsHTML(cat, o, cs);
     const box = $('#cbRes'); if (!box) return;
-    if (!cs.length) { box.innerHTML = '<div class="cb-empty" id="cbEmpty">還沒有條件。按上面「＋新增條件」選一個，會出現一張字卡，點字卡就能改參數與時間週期；所有條件一起算，同時成立才入選。</div>'; return; }
+    if (!cs.length) { box.innerHTML = isTab(cat) ? '<div class="cb-empty" id="cbEmpty">還沒有條件，點上面任一個指標加入。</div>' : '<div class="cb-empty" id="cbEmpty">還沒有條件。按上面「＋新增條件」選一個，會出現一張字卡，點字卡就能改參數與時間週期；所有條件一起算，同時成立才入選。</div>'; return; }
     box.innerHTML = `<div class="cb-sum" role="status">符合 <em id="cbCnt" data-n="${o.rows.length}">${o.rows.length.toLocaleString('en-US')}</em> 家
         <small>（字卡上的家數是每多加一條，在上一條結果裡再篩）</small></div>${tableHTML(cat, o, cs)}`;
     CTX.upgrade(box);
@@ -245,19 +254,21 @@
     const root = $('#slCombo'); if (!root) return;
     const cs = conds(cat), c = cap(), full = c !== Infinity && total() >= c, lim = full || cs.length >= MAXC;
     const strat = CTX.strategies(cat);
-    root.innerHTML = `<div class="cb-head"><h3>自訂組合篩選：${esc(NAME[cat])}</h3>
-        <small class="cb-legal">依公開資料計算、非推薦名次，不構成投資建議</small></div>
+    const tab = isTab(cat);
+    root.innerHTML = `${tab ? '' : `<div class="cb-head"><h3>自訂組合篩選：${esc(NAME[cat])}</h3>
+        <small class="cb-legal">依公開資料計算、非推薦名次，不構成投資建議</small></div>`}
       <div class="cb-foot">
-        <select class="cb-sel" id="cbAdd" aria-label="新增條件"${lim ? ' disabled' : ''}><option value="">＋ 新增條件</option>${addOptionsHTML(cat)}</select>
-        <select class="cb-sel" id="cbFrom" aria-label="從策略卡帶入"${c === 0 ? ' disabled' : ''}><option value="">從策略卡帶入…</option>${strat.map((s) => `<option value="${s.id}">${cat === 'all' ? esc(SHORT[s.cat]) + '・' : ''}${esc(s.name)}</option>`).join('')}</select>
+        ${tab ? '' : `<select class="cb-sel" id="cbAdd" aria-label="新增條件"${lim ? ' disabled' : ''}><option value="">＋ 新增條件</option>${addOptionsHTML(cat)}</select>`}
+        <select class="cb-sel" id="cbFrom" aria-label="從策略卡帶入"${c === 0 ? ' disabled' : ''}><option value="">從策略卡帶入…</option>${strat.map((s) => `<option value="${s.id}">${allLike(cat) ? esc(SHORT[s.cat]) + '・' : ''}${esc(s.name)}</option>`).join('')}</select>
         <button type="button" class="cb-btn" id="cbClear"${cs.length ? '' : ' disabled'}>全部清除</button>
         <label class="cb-nt${ncap() <= 0 || !cs.length ? ' off' : ''}"><input type="checkbox" id="cbNotify"${nOn(cat) ? ' checked' : ''}${ncap() <= 0 || !cs.length ? ' disabled' : ''}> 符合名單有變動時通知我</label>
         <span class="cb-cap" id="cbCap" role="note">${esc(lim && !full ? `最多 ${MAXC} 條條件` : capNote(cat))}</span></div>
       <div class="cb-ntn" id="cbNtNote" role="note">${esc(ntNote(cat))}</div>
-      <p class="cb-hint">${cat === 'all' ? '跨面向混搭：下拉依面向分組，把基本、技術、籌碼、消息的條件放在一起，全部同時成立才入選（例如「站上 MA20（日）」＋「ROE 近 5 年每年 ≥ 10%」＋「外資近 20 日買超」＋「非處置股」）。新增後下面出現字卡（左上角標面向），點字卡修改參數、時間週期或期間。' : cat === 'tech' ? '所有條件一起設定、同時成立才入選，每個條件自己選時間週期（日／週／月／季／年／1 小時／4 小時）。例如「站上 MA20（日）」＋「KD 黃金交叉（週）」＋「RSI 黃金交叉（日）」。新增後下面出現字卡，點字卡修改參數。'
-        : '所有條件一起設定、同時成立才入選，每個條件自己選「期間」（例如 ROE 近 5 年每年都 ≥ 10%、外資近 20 日買超 ≥ 1,000 張）。新增後下面出現字卡，點字卡修改參數；沒有期間可選的欄位固定顯示更新頻率。'}</p>
+      ${tab ? '' : `<p class="cb-hint">${cat === 'all' ? '跨面向混搭：下拉依面向分組，把基本、技術、籌碼、消息的條件放在一起，全部同時成立才入選（例如「站上 MA20（日）」＋「ROE 近 5 年每年 ≥ 10%」＋「外資近 20 日買超」＋「非處置股」）。新增後下面出現字卡（左上角標面向），點字卡修改參數、時間週期或期間。' : cat === 'tech' ? '所有條件一起設定、同時成立才入選，每個條件自己選時間週期（日／週／月／季／年／1 小時／4 小時）。例如「站上 MA20（日）」＋「KD 黃金交叉（週）」＋「RSI 黃金交叉（日）」。新增後下面出現字卡，點字卡修改參數。'
+        : '所有條件一起設定、同時成立才入選，每個條件自己選「期間」（例如 ROE 近 5 年每年都 ≥ 10%、外資近 20 日買超 ≥ 1,000 張）。新增後下面出現字卡，點字卡修改參數；沒有期間可選的欄位固定顯示更新頻率。'}</p>`}
       <div class="cb-chips" id="cbChips"></div>
       <div id="cbPop" class="cb-pop" role="dialog" aria-label="編輯條件" hidden></div>
+      ${tab && CTX.mid ? CTX.mid() : ''}
       <div id="cbRes" class="cb-res"></div>`;
     paintView(cat); paintPop(cat);
   }
@@ -341,6 +352,14 @@
     }
   }
 
+  /* 「我的策略」頁的指標按鈕：加一條條件並直接開編輯小視窗（等於原本「＋新增條件」下拉選一項）；超過上限回 false */
+  function addCond(face, id) {
+    const cat = CTX.cat(), cs = conds(cat), c = cap();
+    if ((c !== Infinity && total() >= c) || cs.length >= MAXC) return false;
+    cs.push(TS().newComboCond(face, id)); ST.edit = cs.length - 1; persist(); paintAll(cat); refresh(cat); return true;
+  }
+  /* 這一頁的條件已達上限？（指標按鈕要不要反灰） */
+  function full() { if (!CTX) return false; const c = cap(); return (c !== Infinity && total() >= c) || conds(CTX.cat()).length >= MAXC; }
   function mount(ctx) {
     CTX = ctx;
     const root = $('#slCombo'); if (!root) return;
@@ -360,5 +379,5 @@
   }
   /* 開著通知的面向：網站載入約 5 秒後在背景載入選股資料並比對（不必先進選股頁） */
   setTimeout(() => { try { if (Object.keys(nf()).some((k) => nf()[k] && nf()[k].on) && window.TwExplore && window.TwExplore.bootCheck) window.TwExplore.bootCheck(); } catch (e) { /* 略 */ } }, 5000);
-  window.TwCombo = { checkAll, mount, conds: (cat) => conds(cat), run, cap };
+  window.TwCombo = { checkAll, mount, conds: (cat) => conds(cat), run, cap, addCond, full, repaint: (cat) => { paintAll(cat); refresh(cat); } };
 })();

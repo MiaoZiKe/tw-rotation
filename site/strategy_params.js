@@ -556,5 +556,5 @@
   window.TwStrat = { TYPES, TECH_ORDER, FIELDS, FIELD_ORDER, DEF, MA_STD, OPT, validate, parts, condText, evalCond, metric,
     loadBars, barsOk, barsOf, barsState: () => B.state, barsAsof: () => B.asof, load, save, same, clone, newCond, KEY,
     TFS, TF_ORDER, loadTf, tfInfo, tfState: (tf) => BT[tf].state, SF, SF_ORDER, perWhy, perName, loadHist, histState: () => H.state,
-    histInfo: () => ({ asof: H.asof, newsFrom: H.newsFrom, mopsFrom: H.mopsFrom }), loadCombo, saveCombo, newComboCond, faceOf, CKEY, AKEY };
+    histInfo: () => ({ asof: H.asof, newsFrom: H.newsFrom, mopsFrom: H.mopsFrom }), loadCombo, saveCombo, newComboCond, faceOf, goodList, CKEY, AKEY };
 })();

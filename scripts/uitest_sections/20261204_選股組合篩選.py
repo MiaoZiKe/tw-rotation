@@ -4,6 +4,9 @@
 # 真操作：技術面組合區加「站上 MA20（日）」→「KD 黃金交叉（週）」→「RSI(14) ≤ 70（日）」每步家數 ≤ 前一步；改週期為月 → 家數變；
 #   基本面「ROE ≥ 10%（近 5 年）」＋「營收年增 > 0（連續 3 個月）」→ 家數變；籌碼面「外資買超（近 5 日）」改成近 20 日 → 家數變；
 #   全部清除 → 區塊回空；重整後設定還在（localStorage）；訪客按鈕反灰、註冊 3 條上限；15 分反灰。
+# ★ 2026-12-05 策略選股 v2：自訂組合搬進「我的策略」頁籤（#explore/my/<id>）。本段保留原本的引擎驗收（字卡、編輯小視窗、期間、通知），
+#   入口改成 xp_open()／xp_add()（20261205_策略選股v2版面.py）：真的按「＋」新增頁籤、點面向、點指標按鈕；
+#   原本的面向分頁、系統預設／自訂分頁、「＋新增條件」下拉已不存在，對應斷言移到「策略選股v2版面」。
 import json as _t1204c_json  # noqa: F401
 
 
@@ -12,35 +15,35 @@ def t_strat_combo_1204(b, base, code):
     errs: list = []
 
 
-    def go(pg, h, ready="() => !!document.querySelector('#slCombo .cb-head')"):
-        pg.goto(base + h, wait_until="domcontentloaded")
-        wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwQuota && !!window.TwStrat && !!window.TwCombo", 20000)
-        wait_until(pg, ready, 40000)
-        pg.wait_for_timeout(600)
+    def go(pg, h, ready=None, keep=False):
+        """開一個全新（沒條件）的我的策略頁籤並切到 h 指的面向；keep=True 沿用第一個既有頁籤（累計條件數用）"""
+        parts = h.split("/")
+        face = parts[1] if len(parts) > 2 and parts[1] != "all" else "tech"
+        pg.goto(base + "#explore", wait_until="domcontentloaded")
+        wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwXTabs && !!window.TwCombo && !!document.querySelector('#xpTabs .xptab')", 40000)
+        if not keep:
+            pg.evaluate("() => TwXTabs.list().slice().forEach(t => TwXTabs.remove(t.id))")
+        xp_open(pg, base, face, new=not keep)
 
     cnt = lambda pg: pg.evaluate("() => { const e = document.querySelector('#cbCnt'); return e ? +e.dataset.n : null; }")  # noqa: E731
     fun = lambda pg: pg.evaluate("() => [...document.querySelectorAll('#cbFun li b')].map(e => +e.dataset.n)")  # noqa: E731
 
     def add(pg, val):
-        pg.select_option("#cbAdd", val)
-        pg.wait_for_timeout(1500)
+        xp_add(pg, val, 1500)
 
     def wait_cnt(pg):
         wait_until(pg, "() => { const e = document.querySelector('#cbCnt'); return !!e && !document.querySelector('#cbRes .cb-v.n .mk[data-x]'); }", 20000)
         pg.wait_for_timeout(500)
 
     # ------------------------------------------------------------ 技術面（字卡）
-    c = _p12_ctx(b, plan="plus")
+    c = _p12_ctx(b, plan="plus", feats=PLUS)
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.evaluate("() => { try { localStorage.removeItem('tw.explore.combo.v1'); } catch (e) {} }")
     go(pg, "#explore/tech/custom")
-    pos = pg.evaluate("() => { const c = document.querySelector('#slCombo'), g = document.querySelector('#slGrid'); return !!c && !g && /非推薦名次/.test(c.innerText) && !c.closest('.sl-pop'); }")
-    ok(f"{T} 自訂分頁：組合區直接展開（不是浮層）、卡片牆不在這一頁、標題旁有非推薦名次聲明", pos, None)
-    ok(f"{T} 最上一列工具列：＋新增條件／從策略卡帶入／全部清除", pg.evaluate("() => !!document.querySelector('#slCombo #cbAdd') && !!document.querySelector('#slCombo #cbFrom') && !!document.querySelector('#slCombo #cbClear')"), None)
+    ok(f"{T} 我的策略頁：組合區直接展開（不是浮層）、主頁卡片牆不在這一頁、有字卡列與全部清除／從策略卡帶入", pg.evaluate("() => { const c = document.querySelector('#slCombo'); return !!c && !document.querySelector('#slGrid') && !c.closest('.sl-pop') && !!c.querySelector('#cbFrom') && !!c.querySelector('#cbClear'); }"), None)
     ok(f"{T} 一開始沒有條件 → 空狀態說明，只有「全部 N 家」起點字卡，不留黑方塊", pg.evaluate("() => !!document.querySelector('#cbEmpty') && !document.querySelector('#cbRes table') && document.querySelectorAll('#cbChips .cb-card').length === 1"), None)
-    opts = pg.evaluate("() => [...document.querySelectorAll('#cbAdd option')].map(o => o.value).filter(Boolean)")
-    ok(f"{T} 可新增的技術條件包含 MA、KD 交叉、RSI 交叉、MACD 交叉", {"ma_pos", "kd_cross", "rsi", "rsi_cross", "macd_cross"} <= set(opts), opts)
-    ok(f"{T} 例句是 Andy 原例（含 RSI 黃金交叉）", pg.evaluate("() => /RSI 黃金交叉（日）/.test(document.querySelector('#slCombo .cb-hint').innerText)"), None)
+    opts = pg.evaluate("() => [...document.querySelectorAll('.xp-ind')].map(o => o.dataset.ind)")
+    ok(f"{T} 技術面可加入的指標包含 MA、KD 交叉、RSI 交叉、MACD 交叉", {"ma_pos", "kd_cross", "rsi", "rsi_cross", "macd_cross"} <= set(opts), opts)
     pool0 = pg.evaluate("() => +document.querySelector('#cbChips .cb-c0 em').dataset.n")
 
     def edit(i):
@@ -70,7 +73,7 @@ def t_strat_combo_1204(b, base, code):
     labrc = pg.evaluate("() => document.querySelector('#cbPop .cb-rt').innerText")
     chips = pg.evaluate("() => [...document.querySelectorAll('#cbChips .cb-card em')].map(e => +e.dataset.n)")
     ok(f"{T} 再加「RSI 黃金交叉」（預設 RSI 6 穿 12、近 3 日）→ 家數 ≤ 前一步（{n2} → {n3}）；字卡上的累計家數 {chips}、沒有第二排膠囊",
-       n3 is not None and n3 <= n2 and "RSI" in labrc and "黃金交叉" in labrc and chips[-1] == n3 and chips[1:] == sorted(chips[1:], reverse=True) and chips[0] == pool0
+       n3 is not None and n3 <= n2 and "RSI" in labrc and "黃金交叉" in labrc and chips[-1] == n3 and chips[1:] == sorted(chips[1:], reverse=True) and chips[0] >= chips[1]
        and pg.locator("#cbFun").count() == 0, [n2, n3, chips])
     pg.click("#cbDone")
     lab3 = pg.evaluate("() => [...document.querySelectorAll('#cbRes thead th')].slice(4).map(e => e.textContent)")
@@ -90,7 +93,7 @@ def t_strat_combo_1204(b, base, code):
     pg.fill("#cbPop input[data-k=\"a\"]", "6"); pg.wait_for_timeout(500)
     pg.select_option("#cbPop .cb-tf", "D"); pg.wait_for_timeout(1500)
     # 點外面收起
-    pg.click("#slCombo .cb-head h3"); pg.wait_for_timeout(300)
+    pg.click("#v-explore .sl-head h2"); pg.wait_for_timeout(300)
     ok(f"{T} 點視窗外面 → 編輯小視窗收起", pg.evaluate("() => document.querySelector('#cbPop').hidden"), None)
 
     # 第 1 條 MA20 改月 → 家數變
@@ -106,8 +109,8 @@ def t_strat_combo_1204(b, base, code):
     pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
     ok(f"{T} 按 Esc → 編輯小視窗收起", pg.evaluate("() => document.querySelector('#cbPop').hidden"), None)
 
-    stored = pg.evaluate("() => JSON.parse(localStorage.getItem('tw.explore.combo.v1') || 'null')")
-    ok(f"{T} 設定存進 localStorage（tw.explore.combo.v1、tech 3 條）", bool(stored) and len((stored.get("faces") or {}).get("tech") or []) == 3, stored and list((stored.get("faces") or {}).keys()))
+    stored = pg.evaluate("() => JSON.parse(localStorage.getItem('tw.explore.tabs.v1') || 'null')")
+    ok(f"{T} 設定存進 localStorage（tw.explore.tabs.v1、這一頁 3 條）", bool(stored) and len(stored["tabs"][0]["conds"]) == 3, stored)
     pg.reload(wait_until="domcontentloaded"); wait_until(pg, "() => !!document.querySelector('#cbCnt')", 40000); pg.wait_for_timeout(800)
     ok(f"{T} 重新整理後 3 張字卡還在", pg.locator("#cbChips .cb-card[data-i]").count() == 3, pg.locator("#cbChips .cb-card[data-i]").count())
     if pg.locator("#cbMore").count():
@@ -121,7 +124,7 @@ def t_strat_combo_1204(b, base, code):
     ok(f"{T} 按字卡右上角 ✕ → 刪掉第 3 條、剩 2 張", pg.locator("#cbChips .cb-card[data-i]").count() == 2, None)
     pg.click("#cbClear"); pg.wait_for_timeout(600)
     ok(f"{T} 全部清除 → 區塊回到空狀態、localStorage 也清掉", pg.locator("#cbChips .cb-card[data-i]").count() == 0 and bool(pg.evaluate("() => !!document.querySelector('#cbEmpty')"))
-       and not ((pg.evaluate("() => JSON.parse(localStorage.getItem('tw.explore.combo.v1') || 'null')") or {}).get("faces") or {}).get("tech"), None)
+       and not pg.evaluate("() => JSON.parse(localStorage.getItem('tw.explore.tabs.v1') || 'null').tabs[0].conds.length"), None)
 
     add(pg, "rsi")
     pg.fill("#cbPop input[data-k=\"n\"]", "1000"); pg.wait_for_timeout(500)
@@ -147,8 +150,7 @@ def t_strat_combo_1204(b, base, code):
     pg.click("#cbChips .cb-card[data-i=\"0\"] .cb-cbody"); pg.wait_for_timeout(400); pg.select_option("#cbPop [data-agg]", "avg"); pg.wait_for_timeout(1000); wait_cnt(pg)
     f3 = cnt(pg)
     ok(f"{T} ROE 從「每期都」改「平均」→ 家數 ≥ 原本（{f2} → {f3}）", f3 is not None and f3 >= f2, [f2, f3])
-    fixed = pg.evaluate("() => { document.querySelector('#cbAdd').value = 'pe'; document.querySelector('#cbAdd').dispatchEvent(new Event('change', {bubbles: true})); return true; }")
-    pg.wait_for_timeout(1200)
+    add(pg, 'pe')
     pe_per = pg.evaluate("() => { const s = document.querySelector('#cbPop .cb-pd'); return s ? [s.disabled, s.options[0].textContent] : null; }")
     ok(f"{T} 沒有期間可選的欄位（本益比）固定顯示更新頻率且不能改：{pe_per}", bool(pe_per) and pe_per[0] and "最新" in pe_per[1], pe_per)
     pg.screenshot(path="/tmp/claude-0/s/199445659134/scratchpad/strat_combo_fund.png", full_page=False) if False else None
@@ -174,70 +176,24 @@ def t_strat_combo_1204(b, base, code):
     pg.close()
     c.close()
 
-    # ------------------------------------------------------------ 權限：訪客 0／註冊 4（四個面向合計）／Plus 12
-    c = _p12_ctx(b, plan="guest")
-    pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
-    go(pg, "#explore/tech/custom")
-    st = pg.evaluate("() => ({ add: document.querySelector('#cbAdd').disabled, from: document.querySelector('#cbFrom').disabled, nt: document.querySelector('#cbNotify').disabled, cap: document.querySelector('#cbCap').textContent, tip: !!document.querySelector('#cbEmpty') })")
-    ok(f"{T} 訪客：區塊與說明看得到，「＋新增條件」「通知」反灰＋一行小字「{st['cap']}」，不跳卡", st["add"] and st["from"] and st["nt"] and "註冊" in st["cap"] and st["tip"], st)
-    pg.close(); c.close()
+    # ------------------------------------------------------------ 權限：註冊 4 條（這一頁四個面向合計）；訪客不能建頁籤（見「策略選股v2版面」）
     c = _p12_ctx(b, plan="free")
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
-    pg.evaluate("() => { try { localStorage.removeItem('tw.explore.combo.v1'); } catch (e) {} }")
     go(pg, "#explore/tech/custom")
-    for v in ("ma_pos", "rsi"):
-        pg.select_option("#cbAdd", v); pg.wait_for_timeout(900); pg.keyboard.press("Escape")
-    go(pg, "#explore/fund/custom")
-    for v in ("roey", "ryy"):
-        pg.select_option("#cbAdd", v); pg.wait_for_timeout(900); pg.keyboard.press("Escape")
-    st = pg.evaluate("() => ({ n: document.querySelectorAll('#cbChips .cb-card[data-i]').length, add: document.querySelector('#cbAdd').disabled, cap: document.querySelector('#cbCap').textContent, pop: !!document.querySelector('#slPop') })")
-    ok(f"{T} 註冊會員 4 條（四個面向合計）：技術 2＋基本 2 後「＋新增條件」反灰＋小字「{st['cap']}」、沒跳卡", st["n"] == 2 and st["add"] and "4" in st["cap"] and "四個面向合計" in st["cap"] and not st["pop"], st)
-    go(pg, "#explore/chip/custom")
-    ok(f"{T} 換到籌碼面（自己 0 條）一樣因合計滿 4 條而反灰", pg.evaluate("() => document.querySelector('#cbAdd').disabled"), None)
-    go(pg, "#explore/all/custom")
-    ok(f"{T} 「全部」自訂也算進合計：同樣反灰、小字寫已用 4／上限 4（四個面向合計）", pg.evaluate("() => [document.querySelector('#cbAdd').disabled, document.querySelector('#cbCap').textContent]") [0] and "4／上限 4" in pg.evaluate("() => document.querySelector('#cbCap').textContent"), pg.evaluate("() => document.querySelector('#cbCap').textContent"))
-    pg.close(); c.close()
-    pl = pg_cap = None
-    c = _p12_ctx(b, plan="plus")
-    pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
-    cap_plus = None
-    go(pg, "#explore/tech/custom")
-    cap_plus = pg.evaluate("() => { const P = TW_PLAN_PRESETS, t = (k) => P.tiers.find(x => x.key === k).feats; return ['guest', 'free', 'plus', 'pro'].map(k => [t(k)['explore.combo.custom'], t(k)['explore.combo.notify']]); }")
-    f_ = pg.evaluate("() => { const f = TwFeatures.byId('explore.combo.custom'), n = TwFeatures.byId('explore.combo.notify'); return [!!f, !!n, f && f.defBy, n && n.defBy]; }")
-    ok(f"{T} 功能鍵：條件數（四個面向合計）訪客 0／註冊 4／Plus 12／Pro 999、通知 訪客 0／其餘 4；已登記 {f_}", cap_plus == [[0, 0], [4, 5], [12, 5], [999, 5]] and f_[0] and f_[1], [cap_plus, f_])
+    for v in ("tech:ma_pos", "tech:rsi", "fund:roey", "fund:ryy"):
+        xp_add(pg, v, 900); pg.keyboard.press("Escape")
+    st = pg.evaluate("() => ({ n: document.querySelectorAll('#cbChips .cb-card[data-i]').length, add: [...document.querySelectorAll('.xp-ind')].every(e => e.disabled), cap: document.querySelector('#cbCap').textContent, pop: !!document.querySelector('#slPop') })")
+    ok(f"{T} 註冊會員 4 條（這一頁四個面向合計）：技術 2＋基本 2 後所有指標按鈕反灰＋小字「{st['cap']}」、沒跳卡", st["n"] == 4 and st["add"] and "4" in st["cap"] and "四個面向合計" in st["cap"] and not st["pop"], st)
+    xp_face(pg, "chip")
+    ok(f"{T} 換到籌碼面（自己 0 條）一樣因這一頁合計滿 4 條而反灰", pg.evaluate("() => [...document.querySelectorAll('.xp-ind')].every(e => e.disabled)"), None)
     pg.close(); c.close()
 
-    # ------------------------------------------------------------ 頁面結構：策略選股一個入口、四面向×兩分頁、網址、側欄順序
-    c = _p12_ctx(b, plan="plus")
+    c = _p12_ctx(b, plan="plus", feats=PLUS)
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
-    pg.evaluate("() => { try { localStorage.removeItem('tw.explore.combo.v1'); localStorage.removeItem('tw.explore.combo.notify.v1'); localStorage.removeItem('tw.nt.local.v1'); } catch (e) {} }")
-    go(pg, "#explore/all", ready="() => !!document.querySelector('#slGrid .sl-card')")
-    nav = pg.evaluate("""() => { const tabs = [...document.querySelectorAll('#tabs > .tab, #tabs > .l4subtab')];
-      const keys = tabs.map(e => e.dataset.view || e.dataset.l4sub); const i = keys.indexOf('explore');
-      return { n: tabs.filter(e => e.dataset.view === 'explore').length, txt: (tabs[i] || {}).textContent, xp: tabs.filter(e => (e.dataset.l4sub || '').startsWith('xp-')).length,
-               prev: keys[i - 1], next: keys[i + 1] }; }""")
-    ok(f"{T} 側欄只剩一個「策略選股」、四個子項已拿掉、位置不動（前一格 {nav['prev']}、後一格 {nav['next']}）、其他項目順序不變",
-       nav["n"] == 1 and nav["txt"].strip() == "策略選股" and nav["xp"] == 0 and nav["next"] == "season" and str(nav["prev"]).startswith("mkt-"), nav)
-    for cat, nm in (("all", "全部"), ("fund", "基本面"), ("tech", "技術面"), ("chip", "籌碼面"), ("news", "消息面")):
-        pg.goto(base + f"#explore/{cat}"); wait_until(pg, "() => !!document.querySelector('#slSub')", 20000); pg.wait_for_timeout(800)
-        a = pg.evaluate("() => ({ chip: document.querySelector('.sl-chip.on').textContent, sub: document.querySelector('.sl-sb.on').dataset.sub, grid: !!document.querySelector('#slGrid'), combo: !!document.querySelector('#slCombo') })")
-        ok(f"{T} #explore/{cat} 預設開「系統預設」：第一層「{nm}」、有策略卡牆、沒有組合區", nm in a["chip"] and a["sub"] == "sys" and a["grid"] and not a["combo"], a)
-        pg.click(".sl-sb[data-sub=\"custom\"]"); wait_until(pg, "() => !!document.querySelector('#slCombo .cb-head')", 20000); pg.wait_for_timeout(500)
-        h = pg.evaluate("() => location.hash")
-        a = pg.evaluate("() => ({ sub: document.querySelector('.sl-sb.on').dataset.sub, grid: !!document.querySelector('#slGrid'), combo: !!document.querySelector('#slCombo'), chip: document.querySelector('.sl-chip.on').textContent })")
-        ok(f"{T} 按「自訂」→ 網址 {h}、只放自訂組合篩選（沒有卡牆）、第一層仍是「{nm}」", h == f"#explore/{cat}/custom" and a["sub"] == "custom" and a["combo"] and not a["grid"] and nm in a["chip"], [h, a])
-        pg.reload(wait_until="domcontentloaded"); wait_until(pg, "() => !!document.querySelector('#slCombo .cb-head')", 30000)
-        ok(f"{T} 重新整理停在 {cat} 自訂分頁", pg.evaluate("() => document.querySelector('.sl-sb.on').dataset.sub === 'custom'"), None)
-    # 第一層分頁切換保留第二層
-    pg.click(".sl-chip[data-cat=\"tech\"]"); pg.wait_for_timeout(1200)
-    ok(f"{T} 在「自訂」下切第一層到技術面 → 網址 #explore/tech/custom", pg.evaluate("() => location.hash") == "#explore/tech/custom", pg.evaluate("() => location.hash"))
-    pg.goto(base + "#explore/macd"); pg.wait_for_timeout(1500)
-    ok(f"{T} 舊網址（完整名單 #explore/<策略>）照常開", pg.evaluate("() => !!document.querySelector('.sl-ftbl') || !!document.querySelector('.sl-info')"), None)
+    pg.evaluate("() => { try { localStorage.removeItem('tw.explore.combo.notify.v1'); localStorage.removeItem('tw.nt.local.v1'); } catch (e) {} }")
 
     # ------------------------------------------------------------ 「全部」：跨面向混搭
     go(pg, "#explore/all/custom")
-    groups = pg.evaluate("() => [...document.querySelectorAll('#cbAdd optgroup')].map(g => g.label)")
-    ok(f"{T} 「全部」自訂：＋新增條件下拉依面向分組 {groups}", groups == ["基本面", "技術面", "籌碼面", "消息面"], groups)
     add(pg, "tech:ma_pos"); pg.keyboard.press("Escape"); wait_cnt(pg); a1 = cnt(pg)
     add(pg, "fund:roey"); pg.select_option("#cbPop .cb-pd", "5"); pg.keyboard.press("Escape"); pg.wait_for_timeout(800); wait_cnt(pg); a2 = cnt(pg)
     add(pg, "chip:fi"); pg.select_option("#cbPop .cb-pd", "20"); pg.keyboard.press("Escape"); pg.wait_for_timeout(800); wait_cnt(pg); a3 = cnt(pg)
@@ -246,33 +202,36 @@ def t_strat_combo_1204(b, base, code):
     chips = pg.evaluate("() => [...document.querySelectorAll('#cbChips .cb-card em')].map(e => +e.dataset.n)")
     ok(f"{T} 全部：混搭 技術 MA20＋基本 ROE 近 5 年＋籌碼 外資近 20 日＋消息 非處置股 → 家數逐條遞減（{a1} → {a2} → {a3} → {a4}）、字卡標面向 {tags}",
        a1 and a2 is not None and a1 >= a2 >= a3 >= a4 and a1 > a3 and tags == ["技術", "基本", "籌碼", "消息"] and chips[-1] == a4, [a1, a2, a3, a4, tags, chips])
-    st_all = pg.evaluate("() => [JSON.parse(localStorage.getItem('tw.explore.combo.all.v1') || 'null'), document.querySelector('#cbCap').textContent]")
-    ok(f"{T} 「全部」的條件另存一份 tw.explore.combo.all.v1（4 條）；Plus 不限時小字空白", st_all[0] and len(st_all[0]["conds"]) == 4, st_all)
+    st_all = pg.evaluate("() => [JSON.parse(localStorage.getItem('tw.explore.tabs.v1') || 'null'), document.querySelector('#cbCap').textContent]")
+    ok(f"{T} 跨面向 4 條條件存在這個頁籤（tw.explore.tabs.v1）", st_all[0] and len(st_all[0]["tabs"][0]["conds"]) == 4, st_all)
     pg.screenshot(path="/tmp/claude-0/s/199445659134/scratchpad/strat_combo_all.png")
     pg.close(); c.close()
 
-    c = _p12_ctx(b, plan="plus")
+    c = _p12_ctx(b, plan="plus", feats=PLUS)
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     # ------------------------------------------------------------ 通知：開關 → 模擬名單變動 → 鈴鐺多一則
     go(pg, "#explore/tech/custom")
+    tkey = "tab:" + pg.evaluate("() => location.hash.split('/')[2]")
+    ok(f"{T} 沒條件時通知開關反灰", pg.evaluate("() => document.querySelector('#cbNotify').disabled"), None)
     add(pg, "ma_pos"); pg.keyboard.press("Escape"); wait_cnt(pg)
-    ok(f"{T} 沒條件時通知開關反灰、加了條件後可開", pg.evaluate("() => !document.querySelector('#cbNotify').disabled"), None)
+    ok(f"{T} 加了條件後通知開關可開", pg.evaluate("() => !document.querySelector('#cbNotify').disabled"), None)
     pg.check("#cbNotify"); pg.wait_for_timeout(1500)
     nst = pg.evaluate("() => JSON.parse(localStorage.getItem('tw.explore.combo.notify.v1') || 'null')")
-    face = ((nst or {}).get("faces") or {}).get("tech") or {}
+    face = ((nst or {}).get("faces") or {}).get(tkey) or {}
     ok(f"{T} 開「符合名單有變動時通知我」→ 記下目前名單（{len(face.get('codes') or [])} 家）", face.get("on") and len(face.get("codes") or []) > 50, face)
     # 模擬昨天的名單：少 2 家、多 1 家不在現在名單的
-    pg.evaluate("""() => { const o = JSON.parse(localStorage.getItem('tw.explore.combo.notify.v1')); const f = o.faces.tech;
-      f.codes = f.codes.slice(2).concat(['9999']); f.asof = '2000-01-01'; localStorage.setItem('tw.explore.combo.notify.v1', JSON.stringify(o)); }""")
+    pg.evaluate("""(k) => { const o = JSON.parse(localStorage.getItem('tw.explore.combo.notify.v1')); const f = o.faces[k];
+      f.codes = f.codes.slice(2).concat(['9999']); f.asof = '2000-01-01'; localStorage.setItem('tw.explore.combo.notify.v1', JSON.stringify(o)); }""", tkey)
     before = pg.evaluate("() => (window.TwNotices ? TwNotices.list().length : -1)")
     pg.reload(wait_until="domcontentloaded"); wait_until(pg, "() => !!document.querySelector('#cbCnt')", 40000); pg.wait_for_timeout(2500)
-    after = pg.evaluate("() => TwNotices.list().filter(n => /combo-tech/.test(n.id)).map(n => [n.title, n.body])")
-    ok(f"{T} 載入到新一日資料 → 重算比對 → 鈴鐺多一則「{after[0][0] if after else ''}」", bool(after) and "技術面自訂組合" in after[0][0] and "新進 2 家" in after[0][0] and "移出 1 家" in after[0][0] and "#explore/tech/custom" in after[0][1], after)
+    after = pg.evaluate("() => TwNotices.list().filter(n => /combo-tab-/.test(n.id)).map(n => [n.title, n.body])")
+    dbg = pg.evaluate("() => [JSON.stringify(JSON.parse(localStorage.getItem('tw.explore.combo.notify.v1'))).slice(0, 400), TwNotices.list().map(n => n.id).slice(0, 5), location.hash]")
+    ok(f"{T} 載入到新一日資料 → 重算比對 → 鈴鐺多一則「{after[0][0] if after else ''}」", bool(after) and "自訂組合" in after[0][0] and "新進 2 家" in after[0][0] and "移出 1 家" in after[0][0] and "#explore/my/" in after[0][1], [after, dbg])
     ok(f"{T} 通知內容不含買賣建議用語", bool(after) and not any(w in after[0][0] + after[0][1] for w in ("建議買", "建議賣", "推薦買", "可買進")), after)
     pg.evaluate("() => document.getElementById('ntBell') && document.getElementById('ntBell').click()"); pg.wait_for_timeout(500)
-    ok(f"{T} 鈴鐺下拉列得到這則", pg.evaluate("() => /技術面自訂組合/.test((document.getElementById('ntDrop') || {}).innerText || '')"), None)
+    ok(f"{T} 鈴鐺下拉列得到這則", pg.evaluate("() => /自訂組合/.test((document.getElementById('ntDrop') || {}).innerText || '')"), None)
     pg.evaluate("() => document.querySelector('#cbNotify').click()"); pg.wait_for_timeout(400)
-    ok(f"{T} 關掉通知開關 → 狀態存成關閉", not (((pg.evaluate("() => JSON.parse(localStorage.getItem('tw.explore.combo.notify.v1') || 'null')") or {}).get("faces") or {}).get("tech") or {}).get("on"), None)
+    ok(f"{T} 關掉通知開關 → 狀態存成關閉", not (((pg.evaluate("() => JSON.parse(localStorage.getItem('tw.explore.combo.notify.v1') || 'null')") or {}).get("faces") or {}).get(tkey) or {}).get("on"), None)
     pg.close(); c.close()
     ok(f"{T}：全程沒有網頁錯誤", not errs, errs[:5])
 

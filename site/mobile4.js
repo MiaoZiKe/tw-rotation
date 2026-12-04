@@ -117,7 +117,7 @@
      有網址的子分頁（資金流向、熱力圖、ETF、市場明細、產業地圖）靠抽屜的網址（render 裡的 href）就落在第一格，不必在這裡處理。
      「最左邊」看畫面位置（getBoundingClientRect().left），不看 DOM 順序 —— tabdrag.js 讓使用者拖過順序的，畫面最左那格才是最左。
      只有抽屜會叫這支（html.m4、≤640）；頁內自己點、上一頁鍵、站內連結都不經過這裡。 */
-  const MENU_FIRST = { overview: { sel: '#v-overview > .mpager', ls: 'tw.mia.overview.' }, explore: { sel: '#slChips' },
+  const MENU_FIRST = { overview: { sel: '#v-overview > .mpager', ls: 'tw.mia.overview.' }, explore: { sel: '#xpTabs', btn: 'button.xptab' },
     earnings: { sel: '#earnFilt' }, watch: { sel: '#wpTabs', btn: 'button.wptab' } };
   let menuTok = 0;
   function menuFirst(v, pre) {

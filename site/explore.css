@@ -284,3 +284,76 @@
 #v-explore .cb-ntn{margin:0 0 8px;font-size:12px;color:var(--ink-3)}
 #v-explore .cb-fc{font-style:normal;text-decoration:none;font-size:11px;font-weight:700;padding:0 6px;margin-right:5px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);vertical-align:1px}
 #v-explore .cb-fc-tech{color:#2f7de1;border-color:#2f7de1}#v-explore .cb-fc-fund{color:#18a05e;border-color:#18a05e}#v-explore .cb-fc-chip{color:#c26b00;border-color:#c26b00}#v-explore .cb-fc-news{color:#8a4fd1;border-color:#8a4fd1}
+
+/* ============================================================================
+   策略選股 v2（Andy 2026-12-05 第 A 批）：頁籤列＋主頁 2×2＋我的策略頁
+   頁籤列版型照自選頁（watchpage.js）：全站 .nbsw 資料夾頁籤、選中頁籤右邊「⋯」、最後一顆「＋」
+   ============================================================================ */
+#v-explore .xp-tabw{position:relative;margin-top:2px}
+#v-explore .xp-tabs{scroll-behavior:auto}
+#xpTabs>button .xpn{display:inline-block;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+#xpTabs>button.xptab.hasmore{border-top-right-radius:0;border-right:0;padding-right:var(--sp-1)}
+#xpTabs>button.xpmore{align-self:stretch;margin-top:0;margin-left:-3px;padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-1);background:var(--panel);color:var(--ink-2);font-weight:700;
+  border-color:var(--line);border-left:0;border-radius:0 9px 0 0;box-shadow:inset 0 3px 0 var(--cyan);min-width:30px;letter-spacing:1px}
+#xpTabs>button.xpmore:hover,#xpTabs>button.xpmore[aria-expanded="true"]{color:var(--cyan);background:var(--panel)}
+#xpTabs>button.xpnew{color:var(--cyan);font-weight:700;border-style:dashed;border-color:var(--cyan);background:none;min-width:40px}
+#xpTabs>button.xpnew:disabled{border-color:var(--line-2);color:var(--ink-3);cursor:not-allowed}
+#xpTabs>.xpedit{flex:0 0 auto;display:inline-flex;align-items:center;margin-top:0;padding:4px var(--sp-2);border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;
+  background:var(--panel);box-shadow:inset 0 3px 0 var(--cyan)}
+#xpTabs>.xpedit input{height:30px;width:9em;font-size:14px;border:1px solid var(--cyan);border-radius:7px;background:var(--panel-2);color:var(--ink);padding:0 8px}
+.xp-menu{position:absolute;z-index:30;min-width:150px;padding:4px 0;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r-sm,8px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.xp-menu[hidden]{display:none}
+.xp-menu button{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 14px;border:0;background:none;color:var(--ink);font-size:13.5px;cursor:pointer;text-align:left;white-space:nowrap}
+.xp-menu button:hover,.xp-menu button:focus-visible{background:var(--row-hover)}
+.xp-menu button.danger{color:var(--fall-warn,#ff6b7a)}
+/* 頁籤列下一行小字：已用幾個／上限原因／刪除後復原（不自成框；超過上限只顯示這一行，不跳卡） */
+#v-explore .xp-tnote{display:flex;align-items:center;gap:var(--sp-3);min-height:20px;margin:var(--sp-1) 2px var(--sp-2);font-size:12px;color:var(--ink-3)}
+#v-explore .xp-tnote:empty{display:none}
+#v-explore .xp-undo{display:inline-flex;align-items:center;gap:var(--sp-2);color:var(--ink)}
+#v-explore .xp-undo button{height:24px;padding:0 10px;border:1px solid var(--cyan);border-radius:6px;background:none;color:var(--cyan);font-size:12px;cursor:pointer}
+#v-explore .xp-msg{color:var(--amber)}
+#v-explore .xp-lim{margin-left:auto}
+/* 主頁 2×2：每塊同寬同高，區內放該面向全部策略卡、超出在塊內捲動（拉 Bar）；塊高跟著視窗，兩排剛好一屏 */
+#v-explore .xp-home{--xp-bh:clamp(300px,calc((100vh - 280px) / 2),460px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:var(--xp-bh);gap:var(--sp-3)}
+#v-explore .xp-blk{display:flex;flex-direction:column;min-width:0;min-height:0;margin:0;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);padding:var(--sp-3) var(--sp-3) 0;overflow:hidden}
+#v-explore .xp-bh{flex:none;margin:0 0 var(--sp-2);padding-bottom:var(--sp-2)}
+#v-explore .xp-bs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--sp-2);padding:0 var(--sp-1) var(--sp-3) 0;scrollbar-width:thin}
+#v-explore .xp-bs:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+#v-explore .xp-bs .sl-card{flex:none;height:auto;overflow:visible;padding:var(--sp-2) var(--sp-3) var(--sp-1);background:var(--panel-2)}
+#v-explore .xp-bs .sl-ch{height:auto;min-height:36px;align-items:center}
+#v-explore .xp-bs .sl-tt{flex:1;min-width:0}
+#v-explore .xp-bs .sl-rows{height:auto}
+#v-explore .xp-bs .sl-row{height:40px}
+#v-explore .xp-bs .sl-row.sl-blank{display:none}
+#v-explore .xp-copy{flex:none;height:28px;padding:0 10px;border:1px solid var(--cyan);border-radius:var(--r-sm,8px);background:none;color:var(--cyan);font-size:12px;cursor:pointer;white-space:nowrap}
+#v-explore .xp-copy:hover{background:var(--panel)}
+#v-explore .xp-copy[aria-disabled="true"]{border-color:var(--line-2);color:var(--ink-3);cursor:not-allowed}
+#v-explore .xp-foot{margin:var(--sp-2) 2px 0;font-size:12px;color:var(--ink-3)}
+/* 我的策略頁：四面向切換＋指標按鈕＋回測版位 */
+#v-explore .xp-my{display:flex;flex-direction:column;gap:var(--sp-3)}
+#v-explore .xp-faces{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+#v-explore .xp-fb{display:inline-flex;align-items:center;gap:var(--sp-2);height:36px;padding:0 var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-sm,8px);background:var(--panel-2);color:var(--ink-2);font-size:13.5px;cursor:pointer;white-space:nowrap}
+#v-explore .xp-fb em{font-style:normal;font-size:11.5px;color:var(--cyan)}
+#v-explore .xp-fb.on{background:var(--panel);color:var(--cyan);font-weight:700;border-color:var(--cyan)}
+#v-explore .xp-inds{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2);max-height:132px;overflow-y:auto;padding:2px}
+#v-explore .xp-ind{height:32px;padding:0 var(--sp-3);border:1px solid var(--line-2);border-radius:999px;background:var(--panel-2);color:var(--ink);font-size:13px;cursor:pointer;white-space:nowrap}
+#v-explore .xp-ind:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}
+#v-explore .xp-ind:disabled{opacity:.45;cursor:not-allowed}
+#v-explore .xp-bt{border:1px dashed var(--line-2);border-radius:12px;padding:var(--sp-3);margin:var(--sp-3) 0;background:var(--panel-2)}
+#v-explore .xp-bth{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-2);font-size:14px}
+#v-explore .xp-bth span{font-size:12px;color:var(--ink-3)}
+#v-explore .xp-bts{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2)}
+#v-explore .xp-bs1{display:flex;flex-direction:row;align-items:center;gap:var(--sp-3);min-height:36px;padding:var(--sp-2) var(--sp-3);border:1px dashed var(--line-2);border-radius:8px;color:var(--ink-3);font-size:12px}
+#v-explore .xp-bs1 b{font-size:13px;color:var(--ink-2)}
+#v-explore .xp-bs1{grid-column:1/-1}
+#v-explore #xpBtK{min-height:64px}
+#v-explore #xpBtDD{min-height:44px}
+@media (max-width:640px){
+  #v-explore .xp-home{--xp-bh:320px;grid-template-columns:minmax(0,1fr)}
+  #xpTabs>button{min-height:40px}
+  #xpTabs>button.xptab.on,#xpTabs>button.xpmore,#xpTabs>.xpedit{min-height:46px}
+  #xpTabs>button .xpn{max-width:7.5em}
+  .xp-menu button{height:44px;font-size:14px}
+  #v-explore .xp-faces{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #v-explore .xp-fb{height:40px}
+}
