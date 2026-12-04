@@ -12,6 +12,8 @@ hook_type: 反差＋問句（獨立開場，lessons #104）
 ---
 # 頻道②「科技透明圈」：影片「晶片做好後，誰把它組成手機和筆電？（系統廠總覽）」
 
+- **2026-12-05 成片 Andy 核准**（原話「這核准 這分數8.5分」）：AI-Mp4 ci/voiced/s01-take3-r3 23200c1 out-preview/tech-system-overview-voiced-preview.mp4（70.5 秒、atempo 1.03 一併核准，md5 292cde770ffb…），已放入本資料夾，封面取第 40 幀。**status 仍為 draft：發文前要先核對廣達早期業務原文，核完才改 approved**（2027-01-17 18:00）。
+
 - 2026-12-04 約 19:50 延一天：Andy 選「1」，1/16 改發主機板片，系統廠整串往後延一天 → 本支 2027-01-17（日）18:00（與 12-05 相差 43 天；星期 `TZ=Asia/Taipei date` 驗算）。資料夾名與網站文章代號 2027-01-16-tech-system-overview 照上游總覽慣例不改名（改名會牽動私訊網址與驗收段），只改文章 date。
 - 依據：Andy 2026-12-04「下游接著系統廠」；清單 docs/marketing/channels/tc/topic_list_ic_upstream_system_20261204.md 第三節 S-01。
 - 排程：2027-01-16（六）17:00（`TZ=Asia/Taipei date -d 2027-01-16 +%A`＝Saturday），lessons #95 固定 18:00。
