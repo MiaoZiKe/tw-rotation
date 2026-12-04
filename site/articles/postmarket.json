@@ -1,6 +1,35 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "days": [
+  {
+   "date": "2026-12-04",
+   "items": [
+    {
+     "cat": "科技",
+     "title": "擬出席台積電美廠擴建典禮，AWS 副總裁：沒有魏哲家活不下去",
+     "url": "https://technews.tw/2026/12/04/nafea-bshara-to-attend-tsmc-arizona-plant-expansion-ceremony/",
+     "source": "科技新報",
+     "time": "2026-12-04T13:50:07+08:00",
+     "desc": "亞馬遜雲端運算服務（AWS）副總裁暨傑出工程師布沙拉（Nafea Bshara）今天接受台灣媒體聯訪時表示，他"
+    },
+    {
+     "cat": "總經",
+     "title": "應對通膨加劇 印度央行大幅升息2碼至6% 超出預期",
+     "url": "https://news.cnyes.com/news/id/6680276",
+     "source": "鉅亨",
+     "time": "2026-12-04T13:30:02+08:00",
+     "desc": "印度央行周五升息50個基點至6.00%，連兩次升息，貨幣緊縮明顯加快；10月印度CPI升至6.09%，首度突破2%至6%目標上限；Malhotra稱通膨更根深蒂…"
+    },
+    {
+     "cat": "科技",
+     "title": "Anthropic 12/21納入那斯達克100！上市僅月餘 估引逾120億美元買盤",
+     "url": "https://news.cnyes.com/news/id/6680182",
+     "source": "鉅亨",
+     "time": "2026-12-04T13:40:04+08:00",
+     "desc": "那斯達克宣布Anthropic將於12月21日納入那斯達克100，配合年度成分股調整；JPMorgan估將帶來逾120億美元需求，指數資產逾8,000億美元；股…"
+    }
+   ]
+  },
   {
    "date": "2026-12-03",
    "items": [
