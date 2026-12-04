@@ -158,7 +158,7 @@
     document.querySelectorAll('#xbTbl tbody tr.xb-sel').forEach((r) => r.classList.remove('xb-sel'));
     document.querySelectorAll('#xbTbl tbody tr').forEach((r) => { if (r.dataset.code === code) r.classList.add('xb-sel'); });
     window.TwXBtK.mount(code, st.res, nameOf);
-    try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* 舊瀏覽器 */ }
+    try { box.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { /* 舊瀏覽器 */ }
   }
   function unpick() {
     const st = S(); st.sel = null; const box = $('#xbDetBox'); if (box) box.innerHTML = '';

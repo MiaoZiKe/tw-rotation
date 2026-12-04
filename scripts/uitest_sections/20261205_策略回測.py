@@ -67,9 +67,10 @@ def _bt_detail(pg, T):
     _bt_ok(f"{T} 單檔明細有該檔年化「{d['ann']}」與最大回撤「{d['mdd']}」、三張卡、個股頁連結 {d['sp']}",
            d["cards"] == 3 and "%" in d["mdd"] and re.search(r"\d|—", d["ann"]) and d["sp"] == f"#stock/{code}", d)
     # 縮放／拖曳 K 線 → 回撤圖同步（真的用滑鼠滾輪與拖曳）
+    pg.evaluate("() => document.querySelector('#xbK').scrollIntoView({ block: 'center', behavior: 'instant' })"); pg.wait_for_timeout(400)
     r0 = pg.evaluate("() => TwXBtK._ranges()")
     box = pg.evaluate("() => { const r = document.querySelector('#xbK').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }")
-    pg.mouse.move(box["x"], box["y"]); pg.mouse.wheel(0, -700); pg.wait_for_timeout(500)
+    pg.mouse.move(box["x"], box["y"]); pg.mouse.wheel(0, -500); pg.wait_for_timeout(300); pg.mouse.wheel(0, -500); pg.wait_for_timeout(500)
     r1 = pg.evaluate("() => TwXBtK._ranges()")
     pg.mouse.move(box["x"], box["y"]); pg.mouse.down(); pg.mouse.move(box["x"] + 120, box["y"], steps=8); pg.mouse.up(); pg.wait_for_timeout(500)
     r2 = pg.evaluate("() => TwXBtK._ranges()")

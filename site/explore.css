@@ -415,7 +415,7 @@
 #v-explore .xb-tbl tr.xb-pk{cursor:pointer}
 #v-explore .xb-tbl tr.xb-sel td{background:var(--panel-2)}
 #v-explore .xb-hs{font-size:12px;font-weight:400;color:var(--ink-3)}
-#v-explore .xb-det{margin:var(--sp-3) 0;padding:var(--sp-3);border:1px solid var(--cyan);border-radius:12px;background:var(--panel)}
+#v-explore .xb-det{scroll-margin-top:72px;margin:var(--sp-3) 0;padding:var(--sp-3);border:1px solid var(--cyan);border-radius:12px;background:var(--panel)}
 #v-explore .xb-dh{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);font-size:15px}
 #v-explore .xb-dh small{font-size:12px;color:var(--ink-3)}
 #v-explore .xb-dh .xb-sp{margin-left:0}
