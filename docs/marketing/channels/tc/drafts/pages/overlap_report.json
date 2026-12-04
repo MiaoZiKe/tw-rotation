@@ -1,0 +1,441 @@
+{
+ "W3-1_5-6_raise_5yr": {
+  "p02": {
+   "elements": 13,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  },
+  "p03": {
+   "elements": 18,
+   "issues": [],
+   "logos": [
+    {
+     "name": "台積電",
+     "code": "2330",
+     "src": "data/logos/2330.png",
+     "scale": 2.71,
+     "src_px": [
+      64,
+      48
+     ]
+    },
+    {
+     "name": "智邦",
+     "code": "2345",
+     "src": "data/logos/2345.png",
+     "scale": 2.03,
+     "src_px": [
+      64,
+      64
+     ]
+    }
+   ],
+   "names_in_text": [
+    "台積電",
+    "智邦"
+   ]
+  },
+  "p04": {
+   "elements": 22,
+   "issues": [],
+   "logos": [
+    {
+     "name": "華泰",
+     "code": "2329",
+     "src": "data/logos/2329.png",
+     "scale": 2.03,
+     "src_px": [
+      64,
+      64
+     ]
+    },
+    {
+     "name": "瑞昱",
+     "code": "2379",
+     "src": "data/logos/2379.png",
+     "scale": 4.0,
+     "src_px": [
+      60,
+      13
+     ]
+    },
+    {
+     "name": "廣達",
+     "code": "2382",
+     "src": "data/logos/2382.png",
+     "scale": 3.33,
+     "src_px": [
+      64,
+      39
+     ]
+    }
+   ],
+   "names_in_text": [
+    "華泰",
+    "瑞昱",
+    "廣達"
+   ]
+  },
+  "p05": {
+   "elements": 16,
+   "issues": [],
+   "logos": [
+    {
+     "name": "台積電",
+     "code": "2330",
+     "src": "data/logos/2330.png",
+     "scale": 2.71,
+     "src_px": [
+      64,
+      48
+     ]
+    }
+   ],
+   "names_in_text": [
+    "台積電"
+   ]
+  },
+  "p06": {
+   "elements": 25,
+   "issues": [],
+   "logos": [
+    {
+     "name": "台積電",
+     "code": "2330",
+     "src": "data/logos/2330.png",
+     "scale": 2.62,
+     "src_px": [
+      64,
+      48
+     ]
+    },
+    {
+     "name": "廣達",
+     "code": "2382",
+     "src": "data/logos/2382.png",
+     "scale": 2.62,
+     "src_px": [
+      64,
+      39
+     ]
+    },
+    {
+     "name": "聯發科",
+     "code": "2454",
+     "src": "data/logos/2454.png",
+     "scale": 2.03,
+     "src_px": [
+      64,
+      64
+     ]
+    },
+    {
+     "name": "聯電",
+     "code": "2303",
+     "src": "data/logos/tc/umc.com.png",
+     "scale": 1.35,
+     "src_px": [
+      124,
+      24
+     ]
+    }
+   ],
+   "names_in_text": [
+    "台積電",
+    "廣達",
+    "聯發科",
+    "聯電"
+   ]
+  },
+  "p07": {
+   "elements": 14,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  }
+ },
+ "W3-2_3-10_median_double": {
+  "p02": {
+   "elements": 12,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  },
+  "p03": {
+   "elements": 15,
+   "issues": [],
+   "logos": [
+    {
+     "name": "祥碩",
+     "code": "5269",
+     "src": "data/logos/5269.png",
+     "scale": 2.5,
+     "src_px": [
+      56,
+      52
+     ]
+    }
+   ],
+   "names_in_text": [
+    "祥碩"
+   ]
+  },
+  "p04": {
+   "elements": 18,
+   "issues": [],
+   "logos": [
+    {
+     "name": "光聖",
+     "code": "6442",
+     "src": "data/logos/6442.png",
+     "scale": 2.03,
+     "src_px": [
+      64,
+      64
+     ]
+    },
+    {
+     "name": "漢唐",
+     "code": "2404",
+     "src": "data/logos/2404.png",
+     "scale": 3.75,
+     "src_px": [
+      64,
+      15
+     ]
+    }
+   ],
+   "names_in_text": [
+    "光聖",
+    "漢唐"
+   ]
+  },
+  "p05": {
+   "elements": 11,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  },
+  "p06": {
+   "elements": 14,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  }
+ },
+ "W3-3_3-22_median_vs_starting": {
+  "p02": {
+   "elements": 12,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  },
+  "p03": {
+   "elements": 16,
+   "issues": [],
+   "logos": [
+    {
+     "name": "台積電",
+     "code": "2330",
+     "src": "data/logos/2330.png",
+     "scale": 2.71,
+     "src_px": [
+      64,
+      48
+     ]
+    }
+   ],
+   "names_in_text": [
+    "台積電"
+   ]
+  },
+  "p04": {
+   "elements": 14,
+   "issues": [],
+   "logos": [
+    {
+     "name": "台積電",
+     "code": "2330",
+     "src": "data/logos/2330.png",
+     "scale": 2.71,
+     "src_px": [
+      64,
+      48
+     ]
+    }
+   ],
+   "names_in_text": []
+  },
+  "p05": {
+   "elements": 17,
+   "issues": [],
+   "logos": [
+    {
+     "name": "台積電",
+     "code": "2330",
+     "src": "data/logos/2330.png",
+     "scale": 2.71,
+     "src_px": [
+      64,
+      48
+     ]
+    }
+   ],
+   "names_in_text": []
+  },
+  "p06": {
+   "elements": 14,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  }
+ },
+ "W12-1_6-14_jobhop_raise": {
+  "p02": {
+   "elements": 11,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  },
+  "p03": {
+   "elements": 11,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  },
+  "p04": {
+   "elements": 11,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  },
+  "p05": {
+   "elements": 14,
+   "issues": [],
+   "logos": [
+    {
+     "name": "台積電",
+     "code": "2330",
+     "src": "data/logos/2330.png",
+     "scale": 2.71,
+     "src_px": [
+      64,
+      48
+     ]
+    }
+   ],
+   "names_in_text": [
+    "台積電"
+   ]
+  },
+  "p06": {
+   "elements": 14,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  }
+ },
+ "W12-2_6-18_hops_10yr": {
+  "p02": {
+   "elements": 11,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  },
+  "p03": {
+   "elements": 13,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  },
+  "p04": {
+   "elements": 13,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  },
+  "p05": {
+   "elements": 13,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  },
+  "p06": {
+   "elements": 11,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  },
+  "p07": {
+   "elements": 14,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  }
+ },
+ "W12-3_7-13_hop_vs_stay": {
+  "p02": {
+   "elements": 11,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  },
+  "p03": {
+   "elements": 12,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  },
+  "p04": {
+   "elements": 15,
+   "issues": [],
+   "logos": [
+    {
+     "name": "台積電",
+     "code": "2330",
+     "src": "data/logos/2330.png",
+     "scale": 2.71,
+     "src_px": [
+      64,
+      48
+     ]
+    }
+   ],
+   "names_in_text": [
+    "台積電"
+   ]
+  },
+  "p05": {
+   "elements": 15,
+   "issues": [],
+   "logos": [
+    {
+     "name": "瑞昱",
+     "code": "2379",
+     "src": "data/logos/2379.png",
+     "scale": 4.0,
+     "src_px": [
+      60,
+      13
+     ]
+    }
+   ],
+   "names_in_text": [
+    "瑞昱"
+   ]
+  },
+  "p06": {
+   "elements": 12,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  },
+  "p07": {
+   "elements": 12,
+   "issues": [],
+   "logos": [],
+   "names_in_text": []
+  }
+ }
+}
