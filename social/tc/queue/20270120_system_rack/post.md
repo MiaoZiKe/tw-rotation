@@ -51,3 +51,18 @@ hook_type: 問句＋反差
   4. 測試項目 × 公司矩陣：華碩（連線、供電、開關機、高負載）、美超微（液冷）、戴爾（組裝並測試）、雲達（L10／L11 測試驗證），每格標出處＝「出廠前整櫃測什麼」。
   5. 櫃內組成數字（72 顆 GPU、18 層運算托盤、9 層交換器、5,000 多條銅線）可做組成圖，但要沿用 11/20 文章出處、不新增數字。
 - 等精選文範本到了再照改文章；本段只是盤點，尚未改文章。
+
+## 私訊文章網址查核表（legal-compliance 三方審核，2026-12-04）
+- 本環境連不上這些網站，查核由法遵用第二來源對照；「仍無法驗證」的兩則，文章已改引其他出處或標明轉述。
+
+| 網址 | 狀態 | 備註 |
+|---|---|---|
+| supermicro.com/…/Brochure-Rack-Services.pdf | 第二來源對照（https://www.supermicro.com/en/solutions/rack-integration） | L11 設計、組裝、設定、測試，相符 |
+| servers.asus.com/insight/ASUS-Rack-Scale-Validation… | 第二來源對照（https://unite.ai/asus-increases-vera-rubin-nvl72-output-for-rack-scale-ai-deployments） | 互連完整性、供電、反覆開關機、高負載，相符 |
+| hpcwire.com/off-the-wire/asus-ramps-up… | 仍無法驗證 | 同則消息可對照 unite.ai |
+| supermicro.com/en/pressreleases/…vera-rubin-nvl72-racks | 第二來源對照（https://www.techpowerup.com/352993/supermicro-now-shipping-nvidia-vera-rubin-nvl72-racks，2026-09-23） | 每櫃連液冷一起測試，相符 |
+| dell.com/en-us/blog/dell-delivers-market-s-first… | 第二來源對照（Tom's Hardware CoreWeave 報導） | 「出廠前組裝並測試」為記者轉述 |
+| blog.qct.io/?p=1904 | 第二來源對照（同頁摘要，2025-08） | 相符 |
+| gigabyte.com/glossary/server-manufacturing-levels | 第二來源對照（/za/ 版） | 分層為 L1～L12 |
+| glennklockwood.com/garden/manufacturing-level | 第二來源對照（同頁摘要） | 相符 |
+| developer.nvidia.com/blog/…trillion-parameter… | 仍無法驗證（托盤數、銅線數） | 改引 L2 兩頁 |

@@ -384,19 +384,24 @@ def rack_back():
         fr += lq(d - 3, 10, z + 1.6, 6, uh - 4.8, '#2a3142')          # 托盤後方接頭
         fr += lq(d - 3, w - 16, z + 1.6, 6, uh - 4.8, '#2a3142')
     put(0, d - 3, w, 3, fr, 1)
-    bb = lq(d - 2, w / 2 - 5, 10, 10, h - 22, COP, '#7a4a1c', .7) + ''.join(lq(d - 2, w / 2 - 3, 14 + i * uh, 6, 2, lt(COP, .35)) for i in range(n))
+    bb = lq(d - 2, w / 2 - 9, 10, 18, h - 22, COP, '#7a4a1c', .9) + ''.join(lq(d - 2, w / 2 - 6, 14 + i * uh, 12, 2.4, lt(COP, .35)) for i in range(n))
     put(0, d - 2, w, 2, bb, 3)
     cab = ''
     for k in range(7):
         for x0 in (18 + k * 3.2, w - 18 - k * 3.2):
             cab += pline([(x0, d - 1, 14), (x0 + (1.2 if k % 2 else -1.2), d - 1, 60), (x0, d - 1, 100), (x0 + (-1 if k % 2 else 1), d - 1, h - 14)], mix(GOLD, '#8a5a1c', k / 9), 1.3)
     put(0, d - 1, w, 1, cab, 4)
-    mf = lq(d - 1, 44, 10, 5, h - 22, BLU, '#2a4f8a', .6) + lq(d - 1, 71, 10, 5, h - 22, RED, '#8a2d28', .6)
+    mf = lq(d - 1, 38, 10, 9, h - 22, BLU, '#2a4f8a', .8) + lq(d - 1, 73, 10, 9, h - 22, RED, '#8a2d28', .8)
     for i in range(n):
         z = 14 + i * uh
-        mf += pline([(49, d - 1, z + 2), (54, d - .5, z + 2)], lt(BLU, .2), 1.6) + pline([(71, d - 1, z + 2), (66, d - .5, z + 2)], lt(RED, .2), 1.6)
-    mf += pline([(46.5, d - 1, 10), (46.5, d + 10, 2), (30, d + 22, 0)], BLU, 3) + pline([(73.5, d - 1, 10), (73.5, d + 10, 2), (90, d + 22, 0)], RED, 3)
+        mf += pline([(47, d - 1, z + 2), (50, d - .5, z + 2)], lt(BLU, .2), 1.8) + pline([(73, d - 1, z + 2), (70, d - .5, z + 2)], lt(RED, .2), 1.8)
+    mf += pline([(42.5, d - 1, 10), (42.5, d + 10, 2), (26, d + 22, 0)], BLU, 4.2) + pline([(77.5, d - 1, 10), (77.5, d + 10, 2), (94, d + 22, 0)], RED, 4.2)
     put(0, d - 1, w, 30, mf, 6)
+    # 圖內標「背面」：掛在機櫃左上方的小牌子
+    tx, ty = P(-26, d, h + 26)
+    tag = '<g transform="translate(%s %s)"><rect x="-30" y="-15" width="60" height="30" rx="7" fill="#2a3142" stroke="#c5cfdd" stroke-width="1.4"/><text x="0" y="7" text-anchor="middle" font-size="19" font-weight="700" fill="#f4f1ea" font-family="sans-serif">背面</text></g>' % (f(tx), f(ty))
+    sc.P(-26 - 40, d, h + 46); sc.P(-26 + 40, d, h + 6)
+    sc.items.append((9999, tag))
 
 def tray():
     """一層運算托盤（抽屜式、打開上蓋）：四塊繪圖晶片冷板＋兩塊處理器冷板，藍紅水管把冷板串起來接到後方。"""
@@ -467,6 +472,6 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     import sys
     pick = set(sys.argv[1:])
-    for n, fn in [('rack_back', rack_back), ('tray', tray), ('rack_test', rack_test), ('cluster', cluster), ('chip', chip), ('gpu', gpu), ('cpu', cpu), ('nic', nic), ('board', board), ('hgx', hgx), ('server', server), ('chassis', chassis), ('rack', rack), ('factory', factory), ('test', test), ('parcel', parcel), ('parts', parts)]:
+    for n, fn in [('rack_back', rack_back), ('tray', tray), ('rack_test', rack_test), ('l11-cluster', cluster), ('chip', chip), ('gpu', gpu), ('cpu', cpu), ('nic', nic), ('board', board), ('hgx', hgx), ('server', server), ('chassis', chassis), ('rack', rack), ('factory', factory), ('test', test), ('parcel', parcel), ('parts', parts)]:
         if not pick or n in pick: build(n, fn)
 if __name__ == '__main__': main()
