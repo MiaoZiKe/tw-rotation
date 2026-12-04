@@ -2,7 +2,7 @@
 channel: tc
 status: draft
 scheduled_at: 2027-01-23T18:00:00+08:00
-weekday: 日
+weekday: 六
 platforms: ig, threads
 media: video
 video: tech-upstream.mp4
