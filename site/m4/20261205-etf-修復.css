@@ -2,7 +2,7 @@
    ① 除息一覽標題（b.lt）整句放不下就換行，不再用 … 截掉（全站不截字）。
    ② 360 寬除息表：表格右緣要停在拉 Bar 左緣之前、框內不橫捲 → 儲存格左右內距收窄、最後一欄最小寬收一點。
    ③ 360 寬報酬率前 5：「代號・上市以來 N 年」那行在 140px 欄寬放不下 → 列的左右內距與欄距各收 2px、該行字距收 0.2px（字級維持 12px、兩欄數字 70／54 不變）。 */
-:root.m4 #v-etf #etfCalList .ph b.lt{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
+:root.m4 #v-etf #etfCalList b.lt{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35;display:block}
 @media (max-width:380px){
   :root.m4 #v-etf #etfCalList table.et :is(th,td){padding-left:1px!important;padding-right:1px!important}
   :root.m4 #v-etf #etfCalList.m4cs table.et :is(th,td):last-child{min-width:4.2em}
