@@ -1,0 +1,244 @@
+[
+ {
+  "code": "2330",
+  "tag": "official",
+  "error": "403 Client Error: Forbidden for url: https://www.tsmc.com/themes/custom/bootstrap_sass/images/logo.png",
+  "url": "https://www.tsmc.com/themes/custom/bootstrap_sass/images/logo.png"
+ },
+ {
+  "code": "2330",
+  "tag": "commons0",
+  "file": "2330_commons0.png",
+  "size": [
+   960,
+   757
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Tsmc-text.svg",
+  "title": "File:Tsmc-text.svg",
+  "license": "Public domain"
+ },
+ {
+  "code": "2330",
+  "tag": "commons1",
+  "file": "2330_commons1.png",
+  "size": [
+   960,
+   540
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:TSMC_logo_on_Taichung_factory_building.jpg",
+  "title": "File:TSMC logo on Taichung factory building.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "code": "2330",
+  "tag": "commons2",
+  "file": "2330_commons2.png",
+  "size": [
+   960,
+   242
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:TSMC_wordmark.svg",
+  "title": "File:TSMC wordmark.svg",
+  "license": "Public domain"
+ },
+ {
+  "code": "2345",
+  "tag": "official",
+  "file": "2345_official.png",
+  "size": [
+   685,
+   685
+  ],
+  "url": "https://www.accton.com/wp-content/uploads/2024/07/Accton-blue-circle-icon.png",
+  "license": "官方網站原圖"
+ },
+ {
+  "code": "2345",
+  "tag": "commons0",
+  "file": "2345_commons0.png",
+  "size": [
+   960,
+   214
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Accton_logo.svg",
+  "title": "File:Accton logo.svg",
+  "license": "Public domain"
+ },
+ {
+  "code": "2329",
+  "tag": "official",
+  "file": "2329_official.png",
+  "size": [
+   180,
+   180
+  ],
+  "url": "https://www.ose.com.tw/images/cropped-ose-favicon-180x180.jpg",
+  "license": "官方網站原圖"
+ },
+ {
+  "code": "2379",
+  "tag": "official",
+  "file": "2379_official.png",
+  "size": [
+   182,
+   45
+  ],
+  "url": "https://www.realtek.com/imgs/realtek_logo.png",
+  "license": "官方網站原圖"
+ },
+ {
+  "code": "2379",
+  "tag": "commons0",
+  "file": "2379_commons0.png",
+  "size": [
+   960,
+   191
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Realtek_logotype.svg",
+  "title": "File:Realtek logotype.svg",
+  "license": "Public domain"
+ },
+ {
+  "code": "2379",
+  "tag": "commons1",
+  "file": "2379_commons1.png",
+  "size": [
+   960,
+   720
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Realtek_ALC662_Writing_(49778880512).jpg",
+  "title": "File:Realtek ALC662 Writing (49778880512).jpg",
+  "license": "Public domain"
+ },
+ {
+  "code": "2382",
+  "tag": "commons0",
+  "file": "2382_commons0.png",
+  "size": [
+   960,
+   590
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Quanta_Computer_logo.svg",
+  "title": "File:Quanta Computer logo.svg",
+  "license": "Public domain"
+ },
+ {
+  "code": "2382",
+  "tag": "commons1",
+  "file": "2382_commons1.png",
+  "size": [
+   960,
+   272
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Quanta_Computer.svg",
+  "title": "File:Quanta Computer.svg",
+  "license": "Public domain"
+ },
+ {
+  "code": "2382",
+  "tag": "commons2",
+  "error": "cannot identify image file <_io.BytesIO object at 0x75c647ea5f30>",
+  "url": "https://commons.wikimedia.org/wiki/File:Quanta_Computer.jpg",
+  "title": "File:Quanta Computer.jpg",
+  "license": "Public domain"
+ },
+ {
+  "code": "2454",
+  "tag": "official",
+  "file": "2454_official.png",
+  "size": [
+   256,
+   256
+  ],
+  "url": "https://www.mediatek.com/hubfs/fav-icon.ico",
+  "license": "官方網站原圖"
+ },
+ {
+  "code": "2454",
+  "tag": "commons0",
+  "file": "2454_commons0.png",
+  "size": [
+   960,
+   252
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:MediaTek_logo.svg",
+  "title": "File:MediaTek logo.svg",
+  "license": "Public domain"
+ },
+ {
+  "code": "2454",
+  "tag": "commons1",
+  "file": "2454_commons1.png",
+  "size": [
+   960,
+   252
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:MediaTek_Logo_wiki.svg",
+  "title": "File:MediaTek Logo wiki.svg",
+  "license": "Public domain"
+ },
+ {
+  "code": "2454",
+  "tag": "commons2",
+  "error": "cannot identify image file <_io.BytesIO object at 0x75c647d53ba0>",
+  "url": "https://commons.wikimedia.org/wiki/File:Mediatek_Logo_th.png",
+  "title": "File:Mediatek Logo th.png",
+  "license": "CC BY 4.0"
+ },
+ {
+  "code": "2303",
+  "tag": "official",
+  "file": "2303_official.png",
+  "size": [
+   16,
+   16
+  ],
+  "url": "https://www.umc.com/favicon.ico",
+  "license": "官方網站原圖"
+ },
+ {
+  "code": "5269",
+  "tag": "official",
+  "file": "5269_official.png",
+  "size": [
+   128,
+   128
+  ],
+  "url": "https://www.asmedia.com.tw/static/en/styles/images/static/favicon.ico",
+  "license": "官方網站原圖"
+ },
+ {
+  "code": "5269",
+  "tag": "commons0",
+  "file": "5269_commons0.png",
+  "size": [
+   960,
+   352
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:ASMedia_logo.png",
+  "title": "File:ASMedia logo.png",
+  "license": "CC0"
+ },
+ {
+  "code": "6442",
+  "tag": "official",
+  "file": "6442_official.png",
+  "size": [
+   72,
+   72
+  ],
+  "url": "https://www.ezconn.com/dist/assets/img/favicon.ico?t=1",
+  "license": "官方網站原圖"
+ },
+ {
+  "code": "2404",
+  "tag": "official",
+  "file": "2404_official.png",
+  "size": [
+   435,
+   100
+  ],
+  "url": "https://www.uisco.com.tw/img/UIS_LOGO.jpg",
+  "license": "官方網站原圖"
+ }
+]
