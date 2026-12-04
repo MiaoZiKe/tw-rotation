@@ -301,6 +301,20 @@
       "fb": "https://www.facebook.com/reel/1875482086985123/",
       "ids_fb": "1875482086985123",
       "last_posted_at": "2026-12-03T18:06:24+08:00"
+    },
+    {
+      "id": "20261204_wafer2",
+      "first_posted_at": "2026-12-04T18:06:16+08:00",
+      "ig": "https://www.instagram.com/reel/Dghc2j0BUbl/",
+      "threads": "https://www.threads.com/@tech_01010909/post/Dghc7hrRwSn",
+      "threads_reply": "https://www.threads.com/@tech_01010909/post/DghdCkbIHCi",
+      "verified_ig": "VIDEO",
+      "verified_threads": "VIDEO",
+      "ids_ig": "18123644944948813",
+      "ids_threads": "18129967637315273",
+      "fb": "https://www.facebook.com/reel/1032333199890382/",
+      "ids_fb": "1032333199890382",
+      "last_posted_at": "2026-12-04T18:06:16+08:00"
     }
   ]
 }
