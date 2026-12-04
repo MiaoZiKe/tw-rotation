@@ -408,3 +408,32 @@
 #v-explore .xb-tbl tr.xb-skip td{opacity:.5}
 #v-explore .xb-more{display:block;margin:var(--sp-2) auto 0;height:34px;padding:0 var(--sp-4);border:1px solid var(--line-2);border-radius:8px;background:var(--panel-2);color:var(--cyan);font-size:13px;cursor:pointer}
 #v-explore .xb-cnt,#v-explore .xb-note{margin:var(--sp-2) 0 0;font-size:12px;color:var(--ink-3)}
+/* 2026-12-05 第 E 批：單檔明細（site/explore_bt_k.js）。K 線與回撤圖同寬、上下相接（共用時間軸）；手機版在 site/m4/20261205-策略回測.css */
+#v-explore .xb-pick{background:none;border:0;padding:0;margin:0;color:var(--ink);font:inherit;cursor:pointer;text-align:left;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-explore .xb-pick:hover b{color:var(--cyan);text-decoration:underline}
+#v-explore .xb-sp{margin-left:var(--sp-2);font-size:11.5px;color:var(--cyan);text-decoration:none;white-space:nowrap}
+#v-explore .xb-tbl tr.xb-pk{cursor:pointer}
+#v-explore .xb-tbl tr.xb-sel td{background:var(--panel-2)}
+#v-explore .xb-hs{font-size:12px;font-weight:400;color:var(--ink-3)}
+#v-explore .xb-det{margin:var(--sp-3) 0;padding:var(--sp-3);border:1px solid var(--cyan);border-radius:12px;background:var(--panel)}
+#v-explore .xb-dh{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);font-size:15px}
+#v-explore .xb-dh small{font-size:12px;color:var(--ink-3)}
+#v-explore .xb-dh .xb-sp{margin-left:0}
+#v-explore .xb-x{margin-left:auto;height:32px;padding:0 var(--sp-3);border:1px solid var(--line-2);border-radius:8px;background:var(--panel-2);color:var(--ink);font-size:13px;cursor:pointer}
+#v-explore .xb-dcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2);margin:var(--sp-2) 0}
+#v-explore .xb-dleg{margin:0 0 var(--sp-2);font-size:12px;color:var(--ink-3);line-height:1.6}
+#v-explore .xb-mk{font-weight:700;white-space:nowrap}
+#v-explore .xb-mk.in{color:var(--amber)}
+#v-explore .xb-mk.up{color:var(--rise)}
+#v-explore .xb-mk.down{color:var(--fall)}
+#v-explore .xb-kv{width:100%;height:320px;border-radius:8px 8px 0 0;overflow:hidden}
+#v-explore .xb-ddv{width:100%;height:150px;border-radius:0 0 8px 8px;overflow:hidden;border-top:1px solid var(--line-2)}
+#v-explore .xb-kv.isempty,#v-explore .xb-ddv.isempty{height:0;border:0}
+#v-explore .xb-dst{margin:var(--sp-2) 0;font-size:12.5px;color:var(--ink-2)}
+#v-explore .xb-dtbl{min-width:600px}
+#v-explore .xb-dtbl th:nth-child(n),#v-explore .xb-dtbl td:nth-child(n){width:auto;text-align:right}
+#v-explore .xb-dtbl th:last-child,#v-explore .xb-dtbl td:last-child{text-align:left}
+#v-explore .xb-dact{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin-top:var(--sp-2)}
+#v-explore .xb-csv{height:34px;padding:0 var(--sp-4);border:1px solid var(--cyan);border-radius:8px;background:var(--panel-2);color:var(--cyan);font-size:13px;font-weight:700;cursor:pointer}
+#v-explore .xb-csv[aria-disabled="true"]{opacity:.45;cursor:not-allowed;color:var(--ink-3);border-color:var(--line-2)}
+

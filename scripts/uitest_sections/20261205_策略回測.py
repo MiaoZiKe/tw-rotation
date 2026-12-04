@@ -12,7 +12,7 @@ def _bt_ok(name, cond, detail=None):
     return r
 
 
-BT_PLUS = {"explore.my.n": 5, "explore.combo.custom": 12, "explore.bt.span": 3}
+BT_PLUS = {"explore.my.n": 5, "explore.combo.custom": 12, "explore.bt.span": 3, "explore.bt.csv": True}
 
 
 def _bt_wait_ready(pg, ms=30000):
@@ -38,6 +38,74 @@ def _bt_ntrades(txt):
     return int(m.group(1) or m.group(2)) if m else -1
 
 
+def _bt_detail(pg, T):
+    """第 E 批單檔明細：真的點逐筆表某一檔 → K 線標記數＝該檔交易數、縮放 K 線回撤圖同步、清單列數＝交易數、CSV 行數＝表格行數；沒權限時鈕反灰"""
+    import re
+    code = pg.evaluate("() => { const b = document.querySelector('#xbTbl tbody tr .xb-pick'); return b ? b.dataset.pick : ''; }")
+    if not code:
+        _bt_ok(f"{T} 單檔明細：逐筆表有可點的股票", False, code)
+        return
+    # 優先挑交易筆數 ≥ 2 的檔，標記數＝交易數才不是巧合
+    code2 = pg.evaluate("() => { const r = Object.entries(document.querySelector('#xbRes') ? window.TwXBt._state().res.byCode : {}).sort((a, b) => b[1].idx.length - a[1].idx.length)[0]; return r ? r[0] : ''; }")
+    code = code2 or code
+    pg.evaluate("(c) => { const b = [...document.querySelectorAll('#xbTbl tbody tr .xb-pick')].find(x => x.dataset.pick === c); if (b) b.scrollIntoView({block: 'center'}); }", code)
+    pg.click(f'#xbTbl tbody tr .xb-pick[data-pick="{code}"]')
+    wait_until(pg, "() => { const s = document.querySelector('#xbDSt'); return !!s && /根日 K|沒有這檔/.test(s.innerText); }", 60000)
+    pg.wait_for_timeout(600)
+    d = pg.evaluate("""() => { const st = TwXBtK._st(), k = document.querySelector('#xbK'), dd = document.querySelector('#xbDD');
+      const kr = k.getBoundingClientRect(), dr = dd.getBoundingClientRect();
+      return { code: st && st.code, nTr: st ? st.trades.length : -1, en: st ? st.nEntry : -1, ex: st ? st.nExit : -1, bars: st ? st.bars : 0, ready: !!(st && st.ready),
+               ds: k.dataset.entries, rows: document.querySelectorAll('#xbDTbl tbody tr').length, cv: k.querySelectorAll('canvas').length, cv2: dd.querySelectorAll('canvas').length,
+               gap: Math.round(dr.top - kr.bottom), kh: Math.round(kr.height), dh: Math.round(dr.height), kw: Math.round(kr.width), dw: Math.round(dr.width),
+               ann: document.querySelector('#xbDAnn').innerText, mdd: document.querySelector('#xbDMdd').innerText, name: document.querySelector('#xbDet .xb-dh b').innerText,
+               cards: document.querySelectorAll('#xbDCards .xb-c').length, sp: (document.querySelector('#xbDet .xb-dh a') || {}).getAttribute ? document.querySelector('#xbDet .xb-dh a').getAttribute('href') : '',
+               sel: document.querySelectorAll('#xbTbl tbody tr.xb-sel').length, byc: TwXBt._state().res.byCode[st.code].idx.length }; }""")
+    _bt_ok(f"{T} 點「{d['name']}」{code}：K 線與回撤圖各畫出（{d['bars']} 根日 K、canvas {d['cv']}／{d['cv2']}）、上下緊貼（間距 {d['gap']}px）、同寬（{d['kw']}／{d['dw']}）",
+           d["ready"] and d["cv"] >= 1 and d["cv2"] >= 1 and abs(d["gap"]) <= 3 and d["kw"] == d["dw"] and d["kh"] >= 200 and d["dh"] >= 80, d)
+    _bt_ok(f"{T} 進場標記數 {d['en']} ＝ 該檔交易數 {d['nTr']} ＝ byCode {d['byc']}（出場標記 {d['ex']}）；清單 {d['rows']} 列＝交易數；選中那一列有亮起",
+           d["en"] == d["nTr"] == d["byc"] == d["rows"] and d["ds"] == str(d["en"]) and d["ex"] <= d["nTr"] and d["sel"] >= 1, d)
+    _bt_ok(f"{T} 單檔明細有該檔年化「{d['ann']}」與最大回撤「{d['mdd']}」、三張卡、個股頁連結 {d['sp']}",
+           d["cards"] == 3 and "%" in d["mdd"] and re.search(r"\d|—", d["ann"]) and d["sp"] == f"#stock/{code}", d)
+    # 縮放／拖曳 K 線 → 回撤圖同步（真的用滑鼠滾輪與拖曳）
+    r0 = pg.evaluate("() => TwXBtK._ranges()")
+    box = pg.evaluate("() => { const r = document.querySelector('#xbK').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }")
+    pg.mouse.move(box["x"], box["y"]); pg.mouse.wheel(0, -700); pg.wait_for_timeout(500)
+    r1 = pg.evaluate("() => TwXBtK._ranges()")
+    pg.mouse.move(box["x"], box["y"]); pg.mouse.down(); pg.mouse.move(box["x"] + 120, box["y"], steps=8); pg.mouse.up(); pg.wait_for_timeout(500)
+    r2 = pg.evaluate("() => TwXBtK._ranges()")
+    same = lambda r: abs(r["k"]["from"] - r["d"]["from"]) < 0.05 and abs(r["k"]["to"] - r["d"]["to"]) < 0.05
+    _bt_ok(f"{T} 滾輪縮放 K 線：範圍 {round(r0['k']['to'] - r0['k']['from'])} → {round(r1['k']['to'] - r1['k']['from'])} 根有變，回撤圖 x 範圍跟著一樣（{round(r1['d']['from'], 1)}～{round(r1['d']['to'], 1)}）",
+           (abs(r1["k"]["from"] - r0["k"]["from"]) > 0.5 or abs(r1["k"]["to"] - r0["k"]["to"]) > 0.5) and same(r1), [r0, r1])
+    _bt_ok(f"{T} 拖曳 K 線平移：範圍起點 {round(r1['k']['from'], 1)} → {round(r2['k']['from'], 1)}，回撤圖同步", abs(r2["k"]["from"] - r1["k"]["from"]) > 0.5 and same(r2), [r1, r2])
+    # 反向：拖曳回撤圖，K 線也要跟著
+    box2 = pg.evaluate("() => { const r = document.querySelector('#xbDD').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }")
+    pg.mouse.move(box2["x"], box2["y"]); pg.mouse.down(); pg.mouse.move(box2["x"] - 90, box2["y"], steps=8); pg.mouse.up(); pg.wait_for_timeout(500)
+    r3 = pg.evaluate("() => TwXBtK._ranges()")
+    _bt_ok(f"{T} 反過來拖曳回撤圖：K 線範圍也跟著動（{round(r2['k']['from'], 1)} → {round(r3['k']['from'], 1)}）", abs(r3["k"]["from"] - r2["k"]["from"]) > 0.5 and same(r3), [r2, r3])
+    # CSV：行數＝表格行數，開頭 BOM
+    with pg.expect_download(timeout=10000) as di:
+        pg.click("#xbCsv")
+    path = di.value.path(); raw = open(path, "rb").read()
+    txt = raw.decode("utf-8-sig"); lines = [x for x in txt.split("\r\n") if x != ""]
+    _bt_ok(f"{T} 匯出 CSV：檔名「{di.value.suggested_filename}」、開頭有 BOM、{len(lines)} 行＝表頭＋{d['rows']} 筆、第一筆進場日在檔裡",
+           raw[:3] == b"\xef\xbb\xbf" and len(lines) == d["rows"] + 1 and lines[0].startswith("代號,名稱,進場日") and all(l.split(",")[0] == code for l in lines[1:]), [lines[:2], len(lines)])
+    first = pg.evaluate("() => { const t = document.querySelector('#xbDTbl tbody tr'); return [t.children[0].innerText, t.children[4].innerText.replace(/\\s+/g, '')]; }")
+    _bt_ok(f"{T} CSV 第一筆與表格第一列一致（{first}）", len(lines) > 1 and first[0] in lines[1] and first[1] in lines[1], [first, lines[1:2]])
+    # 沒有權限：鈕反灰、按了不下載、旁邊寫原因
+    pg.evaluate("() => { window.__canOrig = TwPerm.can; TwPerm.can = (id) => id === 'explore.bt.csv' ? false : window.__canOrig.call(TwPerm, id); document.querySelector('#xbDetX').click(); }")
+    pg.evaluate("(c) => document.querySelector('#xbTbl tbody tr .xb-pick[data-pick=\"' + c + '\"]').click()", code)
+    wait_until(pg, "() => !!document.querySelector('#xbCsv')", 20000)
+    got = []
+    pg.on("download", lambda dl: got.append(dl))
+    pg.evaluate("() => document.querySelector('#xbCsv').click()"); pg.wait_for_timeout(600)
+    lk = pg.evaluate("() => ({ dis: document.querySelector('#xbCsv').getAttribute('aria-disabled'), why: document.querySelector('#xbCsvWhy').innerText })")
+    _bt_ok(f"{T} 沒有 explore.bt.csv 權限：匯出鈕反灰、按了不下載、旁邊寫「{lk['why']}」", lk["dis"] == "true" and "Plus" in lk["why"] and not got, [lk, len(got)])
+    pg.evaluate("() => { TwPerm.can = window.__canOrig; }")
+    # 收起：單檔區塊消失、圖銷毀
+    pg.evaluate("() => document.querySelector('#xbDetX').click()"); pg.wait_for_timeout(300)
+    _bt_ok(f"{T} 按「收起」單檔明細消失、選中列取消", pg.evaluate("() => !document.querySelector('#xbDet') && !document.querySelector('#xbTbl tr.xb-sel') && !TwXBtK._st()"))
+
+
 def t_strat_bt_1205(b, base, code):
     T = "策略回測"
     errs: list = []
@@ -49,9 +117,10 @@ def t_strat_bt_1205(b, base, code):
     wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwFeatures && !!window.TW_PLAN_PRESETS", 30000)
     d = pg.evaluate("""() => { const F = TwFeatures, P = TW_PLAN_PRESETS, t = (k) => P.tiers.find(x => x.key === k).feats, L = (k) => P.tiers.find(x => x.key === k).lims;
       return { run: !!F.byId('explore.bt.run'), span: !!F.byId('explore.bt.span'), runs: ['guest', 'free', 'plus', 'pro'].map(k => L(k)['explore.bt.run']),
-               spans: ['guest', 'free', 'plus', 'pro'].map(k => t(k)['explore.bt.span']) }; }""")
+               spans: ['guest', 'free', 'plus', 'pro'].map(k => t(k)['explore.bt.span']), csv: !!F.byId('explore.bt.csv'), csvs: ['guest', 'free', 'plus', 'pro'].map(k => t(k)['explore.bt.csv']) }; }""")
     _bt_ok(f"{T} 功能鍵 explore.bt.run／explore.bt.span 已登記；每日次數 訪客 0／註冊 5／Plus 30／Pro 不限（不寫）、期間 0／1／3／5 年",
        d["run"] and d["span"] and d["runs"] == [0, 5, 30, None] and d["spans"] == [0, 1, 3, 5], d)
+    _bt_ok(f"{T} 功能鍵 explore.bt.csv（匯出 CSV）已登記：訪客 false／註冊 false／Plus true／Pro true（待 Andy 拍板）", d["csv"] and d["csvs"] == [False, False, True, True], d)
 
     # ------------------------------------------------------------ 技術面條件 → 回測 1 年
     tid = xp_open(pg, base, "tech", new=True)
@@ -82,6 +151,9 @@ def t_strat_bt_1205(b, base, code):
         if r1["rows"]:
             link = pg.evaluate("() => { const a = document.querySelector('#xbTbl tbody tr a'); return a ? a.getAttribute('href') : ''; }")
             _bt_ok(f"{T} 逐筆表每列的股票能點到個股頁（{link}）", link.startswith("#stock/"), link)
+
+            # ------------------------------------------------------ 第 E 批：點某檔 → K 線進出場標記＋同軸回撤＋清單＋CSV
+            _bt_detail(pg, T)
 
         # ---------------------------------------------------------- 切 3 年 → 筆數變
         pg.click("#xbSet [data-yr=\"3\"]"); pg.wait_for_timeout(300)
@@ -126,6 +198,26 @@ def t_strat_bt_1205(b, base, code):
     m2 = pg.evaluate("""() => { const small = []; document.querySelectorAll('#xpBt button, #xpBt label, #xpBt span, #xpBt small, #xpBt p').forEach(e => { if (e.getClientRects().length && e.textContent.trim() && parseFloat(getComputedStyle(e).fontSize) < 11) small.push(e.textContent.trim().slice(0, 10)); });
       return { open: document.querySelector('#xbTog').getAttribute('aria-expanded'), vis: !document.querySelector('#xbBody').hidden, hx: document.documentElement.scrollWidth - document.documentElement.clientWidth, small }; }""")
     _bt_ok(f"{T} 手機 390：點「回測」標題展開、無橫向捲軸、字不小於 11px（{m2['small']}）", m2["open"] == "true" and m2["vis"] and m2["hx"] <= 0 and not m2["small"], m2)
+    xp_face(pg, "tech")
+    pg.evaluate("() => { const b = document.querySelector('.xp-ind[data-ind=\"ma_pos\"]'); if (b) b.click(); }"); pg.wait_for_timeout(1500)
+    _bt_wait_ready(pg)
+    mr = _bt_run(pg)
+    if mr["err"] or not mr["rows"]:
+        _bt_ok(f"{T} 手機 390：回測有結果可點（{mr['err']}）", False, mr)
+    else:
+        mcode = pg.evaluate("() => TwXBt._state().res.trades.length ? Object.entries(TwXBt._state().res.byCode).sort((a, b) => b[1].idx.length - a[1].idx.length)[0][0] : ''")
+        pg.evaluate("(c) => { const b = [...document.querySelectorAll('#xbTbl tbody tr .xb-pick')].find(x => x.dataset.pick === c); if (b) b.scrollIntoView({block: 'center'}); }", mcode)
+        pg.tap(f'#xbTbl tbody tr .xb-pick[data-pick="{mcode}"]')
+        wait_until(pg, "() => { const s = document.querySelector('#xbDSt'); return !!s && /根日 K|沒有這檔/.test(s.innerText); }", 60000)
+        pg.wait_for_timeout(900)
+        md = pg.evaluate("""() => { const st = TwXBtK._st(), k = document.querySelector('#xbK').getBoundingClientRect(), dd = document.querySelector('#xbDD').getBoundingClientRect(), det = document.querySelector('#xbDet').getBoundingClientRect(), small = [];
+          document.querySelectorAll('#xbDet button, #xbDet small, #xbDet em, #xbDet p, #xbDet th, #xbDet td, #xbDet a').forEach(e => { if (e.getClientRects().length && e.textContent.trim() && parseFloat(getComputedStyle(e).fontSize) < 11) small.push(e.textContent.trim().slice(0, 12)); });
+          const tw = document.querySelector('#xbDet .xb-tw');
+          return { hx: document.documentElement.scrollWidth - document.documentElement.clientWidth, en: st ? st.nEntry : -1, n: st ? st.trades.length : -2, kTop: Math.round(k.top), vh: innerHeight, kh: Math.round(k.height), dh: Math.round(dd.height),
+                   detW: Math.round(det.width), vw: innerWidth, small, twScroll: tw ? tw.scrollWidth > tw.clientWidth : null, right: Math.round(Math.max(det.right, k.right, dd.right)) }; }""")
+        _bt_ok(f"{T} 手機 390 單檔明細：K 線（高 {md['kh']}）與回撤（高 {md['dh']}）都在、標記數 {md['en']}＝交易數 {md['n']}、整頁無橫向溢出（{md['hx']}）、明細不超出畫面（右緣 {md['right']}／{md['vw']}）、字不小於 11px（{md['small']}）",
+               md["en"] == md["n"] and md["hx"] <= 0 and md["right"] <= md["vw"] + 1 and not md["small"] and md["kh"] >= 200 and md["dh"] >= 90, md)
+        _bt_ok(f"{T} 手機 390 單檔明細：K 線頂端在首屏內（top {md['kTop']} < 視窗高 {md['vh']}）", 0 <= md["kTop"] < md["vh"], md)
     pg.close(); c.close()
     _bt_ok(f"{T}：全程沒有網頁錯誤", not errs, errs[:5])
 

@@ -9,4 +9,15 @@
   :root.m4 #v-explore .xb-why{flex-basis:100%}
   :root.m4 #v-explore .xb-cv{height:240px}
   :root.m4 #v-explore .xb-hd span{font-size:12px}
+  /* 第 E 批單檔明細：三格卡改一列三欄縮小字、K 線與回撤圖降高（首屏見主圖）、清單與按鈕全寬，整頁不橫向溢出 */
+  :root.m4 #v-explore .xb-det{padding:var(--sp-2)}
+  :root.m4 #v-explore .xb-dcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-1)}
+  :root.m4 #v-explore .xb-dcards .xb-c{padding:var(--sp-1) var(--sp-2)}
+  :root.m4 #v-explore .xb-dcards .xb-c b{font-size:16px}
+  :root.m4 #v-explore .xb-kv{height:230px}
+  :root.m4 #v-explore .xb-ddv{height:110px}
+  :root.m4 #v-explore .xb-csv{flex:1 1 100%;height:40px}
+  :root.m4 #v-explore .xb-x{height:36px}
+  :root.m4 #v-explore .xb-pick{min-height:34px}
+  :root.m4 #v-explore .xb-sp{display:inline-block;padding:var(--sp-2) 0;font-size:12px}
 }

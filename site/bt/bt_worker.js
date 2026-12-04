@@ -40,6 +40,20 @@ function runCmd(m) {
 self.onmessage = function (ev) {
   var m = ev.data;
   if (m.cmd === 'check') { self.postMessage({ id: m.id, result: self.BtCond.checkAll(m.conds) }); return; }
+  /* 單檔日 K（第 E 批 K 線進出場標記用）：從已解碼的面板取，與引擎用同一批還原價，所以標記價位對得上 K 棒。
+     沒有 run 過（CACHE.dec 空）或查無此檔就回 null，前端寫「沒有這檔的價格資料」。無成交列（NaN）的日子略過。 */
+  if (m.cmd === 'bars') {
+    var dec = CACHE.dec, a = dec && dec.codes[m.code], out = null;
+    if (a) {
+      out = { code: m.code, dates: [], o: [], h: [], l: [], c: [], v: [] };
+      for (var d = 0; d < dec.dates.length; d++) {
+        var dt = dec.dates[d];
+        if ((m.start && dt < m.start) || (m.end && dt > m.end) || a.c[d] !== a.c[d]) continue;
+        out.dates.push(dt); out.o.push(a.o[d]); out.h.push(a.h[d]); out.l.push(a.l[d]); out.c.push(a.c[d]); out.v.push(a.v[d]);
+      }
+    }
+    self.postMessage({ id: m.id, result: out }); return;
+  }
   if (m.cmd === 'run') {
     runCmd(m).then(function (r) { self.postMessage({ id: m.id, result: r }); })
       .catch(function (e) { self.postMessage({ id: m.id, error: String(e && e.message || e) }); });

@@ -98,19 +98,21 @@
     const st = S(), tr = (res.trades || []).slice().sort((a, b) => (a.entry_date < b.entry_date ? 1 : -1));
     if (!tr.length) return '<p class="xb-warn" id="xbNone">這段期間沒有任何訊號進場（條件太嚴或期初已成立不追）。</p>';
     const nm = (c) => (CTX && CTX.nameOf ? CTX.nameOf(c) : '');
-    const rows = tr.slice(0, st.shown).map((t) => `<tr data-code="${esc(t.code)}"${t.in_portfolio ? '' : ' class="xb-skip" title="持股已滿，未進入組合（不計入績效）"'}>
-      <td class="xb-nm"><a href="#stock/${esc(t.code)}"><b>${esc(nm(t.code) || t.code)}</b> <small>${esc(t.code)}</small></a></td>
+    const rows = tr.slice(0, st.shown).map((t) => `<tr data-code="${esc(t.code)}" class="xb-pk${t.in_portfolio ? '' : ' xb-skip'}${st.sel === t.code ? ' xb-sel' : ''}"${t.in_portfolio ? '' : ' title="持股已滿，未進入組合（不計入績效）"'}>
+      <td class="xb-nm"><button type="button" class="xb-pick" data-pick="${esc(t.code)}" aria-label="看 ${esc(nm(t.code) || t.code)} 的 K 線與進出場"><b>${esc(nm(t.code) || t.code)}</b> <small>${esc(t.code)}</small></button><a class="xb-sp" href="#stock/${esc(t.code)}" title="到個股頁">個股頁</a></td>
       <td class="num">${esc(t.entry_date)}<small>${px(t.entry_px)}</small></td><td class="num">${t.status === 'open' ? '仍持有' : esc(t.exit_date)}<small>${px(t.exit_px)}</small></td>
       <td class="num ${sgn(t.net)}"><b>${t.net > 0 ? '+' : ''}${pct(t.net)}</b></td><td class="num">${t.hold_days}</td><td class="xb-rs">${esc(REASON[t.reason] || t.reason)}</td></tr>`).join('');
     return `<div class="xb-tw"><table class="xb-tbl" id="xbTbl"><thead><tr><th>股票</th><th>進場日／價</th><th>出場日／價</th><th>漲幅（已扣成本）</th><th>持有日</th><th>出場原因</th></tr></thead><tbody>${rows}</tbody></table></div>
       ${tr.length > st.shown ? `<button type="button" class="xb-more" id="xbMore">再顯示 ${Math.min(TRADE_PAGE, tr.length - st.shown)} 筆（共 ${tr.length} 筆）</button>` : `<p class="xb-cnt">共 ${tr.length} 筆</p>`}`;
   }
+  const nameOf = (c) => (CTX && CTX.nameOf ? CTX.nameOf(c) : '');
   function resultHTML() {
     const st = S();
     if (st.err) return `<p class="xb-err" id="xbErr" role="alert">${esc(st.err)}</p>`;
     const res = st.res; if (!res) return '<p class="xb-hint" id="xbHint">設好期間與出場規則後按「回測」，會用歷史資料模擬這組條件的進出場，並列出每一筆交易。</p>';
     return `${cardHTML(res)}<div class="xb-ch"><div id="xbEq" class="xb-cv" aria-label="淨值曲線（起始 100）與回撤"></div></div>
-      <h4 class="xb-h">逐筆交易</h4>${tradesHTML(res)}`;
+      <div id="xbDetBox">${st.sel && res.byCode[st.sel] && window.TwXBtK ? window.TwXBtK.html(st.sel, res, nameOf) : ''}</div>
+      <h4 class="xb-h">逐筆交易<small class="xb-hs">　點某一檔 → 上方展開 K 線進出場標記與回撤</small></h4>${tradesHTML(res)}`;
   }
   const bodyHTML = () => `<div class="xb-set" id="xbSet">${settingHTML()}</div>${blockHTML()}${progHTML()}<div id="xbRes" data-n="${S().n || 0}">${resultHTML()}</div><p class="xb-note">${NOTE}</p>`;
   function html() {
@@ -146,8 +148,25 @@
 
   /* 局部重畫：不重建整個 #xpBt，免得輸入框失焦 */
   function repaintSet() { const e = $('#xbSet'); if (e) e.innerHTML = settingHTML(); const b = $('#xbBlk'), h = blockHTML(); if (b) b.outerHTML = h || '<span id="xbBlk" hidden></span>'; else if (h) { const s = $('#xbSet'); if (s) s.insertAdjacentHTML('afterend', h); } sum(); }
+  /* 單檔明細（第 E 批，site/explore_bt_k.js）：選了哪一檔記在狀態裡，重畫結果區時跟著回來 */
+  function mountDet() { const st = S(); if (window.TwXBtK) { if (st.sel && st.res && st.res.byCode[st.sel]) window.TwXBtK.mount(st.sel, st.res, nameOf); else window.TwXBtK.destroy(); } }
+  function pick(code) {
+    const st = S(); if (!st.res || !st.res.byCode[code] || !window.TwXBtK) return;
+    st.sel = code;
+    const box = $('#xbDetBox'); if (!box) return;
+    box.innerHTML = window.TwXBtK.html(code, st.res, nameOf);
+    document.querySelectorAll('#xbTbl tbody tr.xb-sel').forEach((r) => r.classList.remove('xb-sel'));
+    document.querySelectorAll('#xbTbl tbody tr').forEach((r) => { if (r.dataset.code === code) r.classList.add('xb-sel'); });
+    window.TwXBtK.mount(code, st.res, nameOf);
+    try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* 舊瀏覽器 */ }
+  }
+  function unpick() {
+    const st = S(); st.sel = null; const box = $('#xbDetBox'); if (box) box.innerHTML = '';
+    document.querySelectorAll('#xbTbl tbody tr.xb-sel').forEach((r) => r.classList.remove('xb-sel'));
+    if (window.TwXBtK) window.TwXBtK.destroy();
+  }
   function sum() { const e = $('#xbSum'); if (e) e.textContent = summaryLine(); }
-  function repaintRes() { const e = $('#xbRes'); if (!e) return; e.dataset.n = String(S().n || 0); e.innerHTML = resultHTML(); drawChart(); sum(); }
+  function repaintRes() { const e = $('#xbRes'); if (!e) return; e.dataset.n = String(S().n || 0); e.innerHTML = resultHTML(); drawChart(); sum(); mountDet(); }
   function repaintProg() { const p = $('#xbProg'), h = progHTML(); if (p) { if (h) p.outerHTML = h; else p.remove(); } else if (h) { const r = $('#xbRes'); if (r) r.insertAdjacentHTML('beforebegin', h); } }
   function refreshRunBtn() { const b = $('#xbRun'), w = $('#xbWhy'); if (!b) return; const no = whyNo(); b.toggleAttribute('aria-disabled', !!no); if (b.getAttribute('aria-disabled') !== 'true') b.removeAttribute('aria-disabled'); if (w && no) w.textContent = no; }
 
@@ -192,7 +211,7 @@
     try {
       const res = await window.TwBt.run({ spec: { conds: cs }, period, cfg }, { onProgress: (p) => { BY[tid].prog = p; if (tid === tabId()) repaintProg(); } });
       BY[tid].busy = false; BY[tid].prog = null;
-      if (res && res.ok === false) { BY[tid].res = null; BY[tid].err = res.refused || '這組條件目前無法回測'; } else { BY[tid].res = res; BY[tid].shown = TRADE_PAGE; }
+      if (res && res.ok === false) { BY[tid].res = null; BY[tid].err = res.refused || '這組條件目前無法回測'; } else { BY[tid].res = res; BY[tid].shown = TRADE_PAGE; BY[tid].sel = null; }
     } catch (e) { BY[tid].busy = false; BY[tid].prog = null; BY[tid].res = null; BY[tid].err = String((e && e.message) || e); }
     BY[tid].n = (BY[tid].n || 0) + 1;   // 第幾次回測完成（驗收靠它判斷「這一次」跑完了，不會讀到舊結果）
     if (tid === tabId()) { repaintProg(); repaintSet(); repaintRes(); }
@@ -213,6 +232,9 @@
         repaintSet(); return;
       }
       if (t.closest('#xbRun')) { if (t.closest('#xbRun').getAttribute('aria-disabled') === 'true') { const w = $('#xbWhy'); if (w) w.textContent = whyNo(); return; } run(); return; }
+      if ((b = t.closest('#xbDetX'))) { unpick(); return; }
+      if (t.closest('a')) return;   // 「個股頁」連結照常跳轉
+      if ((b = t.closest('#xbTbl tbody tr[data-code]'))) { pick(b.dataset.code); return; }
       if (t.closest('#xbMore')) { st.shown += TRADE_PAGE; const r = $('#xbRes'); if (r) { const y = window.scrollY; repaintRes(); window.scrollTo(0, y); } }
     });
     document.addEventListener('change', (e) => {

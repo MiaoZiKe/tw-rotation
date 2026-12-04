@@ -37,6 +37,8 @@
     run: function (req, opts) {
       return call({ cmd: 'run', base: dataBase(opts), spec: req.spec, period: req.period || { years: 1 }, cfg: req.cfg || {} }, opts && opts.onProgress);
     },
+    /** 單檔日 K（已跑過 run 才有；與引擎同一批還原價）：回 {dates,o,h,l,c,v} 或 null */
+    bars: function (code, start, end) { return call({ cmd: 'bars', code: code, start: start, end: end }); },
     check: function (conds) { return call({ cmd: 'check', conds: conds }); }
   };
 })(window);
