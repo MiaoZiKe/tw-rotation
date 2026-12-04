@@ -1,0 +1,118 @@
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:2524: SyntaxWarning: invalid escape sequence '\D'
+  g = J("""() => { const hs = [...document.querySelectorAll('#etfGrid .sghd')].map(h => [h.dataset.sg, +h.querySelector('small').textContent.replace(/\D/g, '')]);
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:3041: SyntaxWarning: invalid escape sequence '\.'
+  const noEmptyY = !cs.some(c => [...c.querySelectorAll('dt')].some(d => /殖利率/.test(d.textContent) && /^(—|0\.00%)$/.test(d.nextElementSibling.textContent.trim())));
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:3285: SyntaxWarning: invalid escape sequence '\s'
+  lab4 = J("() => document.getElementById('incCSortW').textContent.replace(/\s+/g, '')")
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:6982: SyntaxWarning: invalid escape sequence '\s'
+  return b ? (b.innerText || '').replace(/\s+/g, ' ') : ''; })() })"""
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:7157: SyntaxWarning: invalid escape sequence '\s'
+  return b ? (b.innerText || '').replace(/\s+/g, ' ') : ''; })(),
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:7822: SyntaxWarning: invalid escape sequence '\s'
+  labels: [...b.querySelectorAll('.ms a.grow')].map(a => a.innerText.replace(/\s+/g, ' ')),
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:10070: SyntaxWarning: invalid escape sequence '\-'
+  tv: rs.map(r => parseFloat(((r.querySelectorAll('.v')[1] || {}).textContent || '').replace(/[^0-9.\-]/g, ''))),
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:15274: SyntaxWarning: invalid escape sequence '\/'
+  window.fetch = (u, o) => /\/y\?/.test(String(u))
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:15752: SyntaxWarning: invalid escape sequence '\s'
+  const m = title.match(/A\s*(\d+)\s*檔\s*\/\s*B\s*(\d+)\s*檔/);
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:17418: SyntaxWarning: invalid escape sequence '\s'
+  text: (c.innerText || '').replace(/\s+/g, ' ').trim(),
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:18282: SyntaxWarning: invalid escape sequence '\s'
+  const opts = [...dd.querySelectorAll('.ddopt')].map(o => ({ c: o.dataset.c, t: o.textContent.replace(/\s+/g, ' ').trim(),
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:22269: SyntaxWarning: invalid escape sequence '\/'
+  const link = [...document.querySelectorAll('link[rel="stylesheet"]')].find(l => /(^|\/)theme4\.css(\?|$)/.test(l.getAttribute('href') || ''));
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:23083: SyntaxWarning: invalid escape sequence '\/'
+  if (/(^|\/)data\/[^?]*\.json/.test(u)) return new Promise(r => setTimeout(r, 10000)).then(() => F.call(this, i, o));
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:23235: SyntaxWarning: invalid escape sequence '\.'
+  if (/fake-worker\.test\/(quote|chart)\?/.test(s)) window.__misSent.push(performance.now()); } catch (e) {}
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:25461: SyntaxWarning: invalid escape sequence '\d'
+  pinned: Math.abs(top2) <= 12, bottomBtns: p.querySelectorAll('#earnGoStock, .pact').length, dates: /\d{4}-\d\d-\d\d/.test([...p.querySelectorAll('h4')].map(e => e.textContent).join(' ')) }; }""")
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:28314: SyntaxWarning: invalid escape sequence '\s'
+  if (!e.getClientRects().length || !/[×✕]\s*$/.test(e.textContent.trim()) || e.textContent.trim().length < 3) continue;
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:29712: SyntaxWarning: invalid escape sequence '\d'
+  const n = (e) => { const m = /(\d+)\s*$/.exec(e.textContent.trim()); return m ? +m[1] : 999; };
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:32906: SyntaxWarning: invalid escape sequence '\/'
+  pngprop: [...document.querySelectorAll('#bibiStage .bp-ball img, #bibiStage .bp-grass img, #bibiStage .bp-hammer img')].every(i => /brand\/bibi\/props\/[a-z_]+\.png\?v=/.test(i.getAttribute('src') || '')) });
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:33393: SyntaxWarning: invalid escape sequence '\/'
+  png: !!im && !e.querySelector('svg') && /brand\/bibi\/props\/[a-z_]+\.png\?v=/.test(im.getAttribute('src') || '') }; });
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:35100: SyntaxWarning: invalid escape sequence '\('
+  const lum = (c) => { const isFn = /^color\(srgb/.test(c);
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:36101: SyntaxWarning: invalid escape sequence '\s'
+  head: c ? ((c.querySelector('h3') || {}).textContent || '').replace(/\s+/g, ' ').trim() : '',
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:41502: SyntaxWarning: invalid escape sequence '\s'
+  if (n.closest('.anc') || (n.getAttribute('class') || '').split(/\s+/).indexOf('non') >= 0) return;
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:42264: SyntaxWarning: invalid escape sequence '\s'
+  const primary = /(^|\s)(lbl|hd|ttl|non)(\s|$)/.test(cls) || !cls;
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:43593: SyntaxWarning: invalid escape sequence '\d'
+  const m = /M([-\d.]+),([-\d.]+) L([-\d.]+),([-\d.]+) L([-\d.]+),([-\d.]+) L([-\d.]+),([-\d.]+)Z/.exec(bd_ || '');
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:43713: SyntaxWarning: invalid escape sequence '\s'
+  const steps = [...svg.querySelectorAll('.step')].map(g => g.textContent.replace(/\s+/g, ''));
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:44984: SyntaxWarning: invalid escape sequence '\s'
+  txt: (b.innerText || '').replace(/\s+/g, ' ').slice(0, 90),
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:47346: SyntaxWarning: invalid escape sequence '\d'
+  hasCount: /\d+\s*檔/.test(txt), hasChg: txt.indexOf('今日') >= 0,
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:47444: SyntaxWarning: invalid escape sequence '\s'
+  len: (s.innerText || '').replace(/\s+/g, '').length }; }""")
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:47557: SyntaxWarning: invalid escape sequence '\s'
+  .map(e => ({ t: e.textContent.replace(/\s+/g,' ').trim(), h: Math.round(e.getBoundingClientRect().height) }))""")
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:48073: SyntaxWarning: invalid escape sequence '\('
+  wrapBg: wbg, opaque: /^rgb\(/.test(wbg) || (/rgba\(.*,\s*1\)$/.test(wbg)),
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:49130: SyntaxWarning: invalid escape sequence '\-'
+  .filter(td => /^[+\-]?[\d,.]+%?$/.test(td.textContent.trim()) && getComputedStyle(td).textAlign === 'right');
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:50026: SyntaxWarning: invalid escape sequence '\d'
+  const p = (s) => (s.match(/[\d.]+/g) || []).map(Number);
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:57410: SyntaxWarning: invalid escape sequence '\d'
+  return !!c && /^（\d+）$/.test(c.textContent) && getComputedStyle(c).fontSize === getComputedStyle(n).fontSize; }),
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:57680: SyntaxWarning: invalid escape sequence '\d'
+  return { txt, bad: txt.filter(t => !/^\d+%$/.test(t) || gn.some(n => t.includes(n))), dots: names.size }; }""")
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:61735: SyntaxWarning: invalid escape sequence '\d'
+  const head = document.querySelector('.trhead small').textContent.match(/共 ([\d,]+) 次瀏覽・([\d,]+) 次開站/);
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:61748: SyntaxWarning: invalid escape sequence '\d'
+  u = pg.evaluate("""() => { const num = t => +String(t).replace(/,/g, ''); let s = 0; document.querySelectorAll('#trHrBars .dc').forEach(d => { const m = (d.getAttribute('data-tip') || '').replace(/<[^>]*>/g, ' ').match(/([\d,]+) 次・占/); if (m) s += num(m[1]); });
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:61966: SyntaxWarning: invalid escape sequence '\d'
+  return { id, right: ul.left >= sv.right - 2, oneCol: rows === lis.length, cut, pct: lis.every(l => /^\d+(\.\d)?%$/.test(l.querySelector('small').textContent.trim())), w: Math.round(sv.width) }; })""")
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:61982: SyntaxWarning: invalid escape sequence '\/'
+  yy = pg.evaluate("""() => { const d = document.getElementById('admDayBars'), cs = getComputedStyle(d), m = /\/ ([0-9.]+)\)/.exec(cs.backgroundImage); return { ticks: document.querySelectorAll('.dayy span').length, alpha: m ? +m[1] : 1, weekend: !!document.querySelector('#admDayBars .we, #admDayBars .weekend') }; }""")
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:62531: SyntaxWarning: invalid escape sequence '\d'
+  const rgb = (x) => (x.match(/\d+/g) || []).map(Number), blue = (x) => { const [r, g, bl] = rgb(x); return bl > 150 && bl > r + 60 && bl > g + 10; };
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:63091: SyntaxWarning: invalid escape sequence '\s'
+  feat: [...document.querySelectorAll('#msFeat > .bl')].map((e, i) => [e.textContent.trim(), +document.querySelectorAll('#msFeat > .bn')[i].textContent.trim().split(/\s+/)[0].replace(/,/g, '')]), stk: [...document.querySelectorAll('#msStock .bl')].map(e => e.textContent),
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:63991: SyntaxWarning: invalid escape sequence '\/'
+  if (/(^|\/)data\/[^?]*\.json/.test(u)) return new Promise(r => setTimeout(r, 4000)).then(() => F.call(this, i, o));
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:64544: SyntaxWarning: invalid escape sequence '\s'
+  shape: sv ? sv.innerHTML.replace(/\s+/g, '') : '' }; }); }""")
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:71060: SyntaxWarning: invalid escape sequence '\$'
+  ok(f"{T}：轉帳金額唯讀＝應付 NT$ 299（不是輸入框）", pc.evaluate("() => { const e = document.getElementById('coXAmt'); return !!e && e.tagName !== 'INPUT' && /NT\$ 299/.test(e.innerText); }"))
+/home/runner/work/tw-rotation/tw-rotation/scripts/_uitest.py:71065: SyntaxWarning: invalid escape sequence '\$'
+  ok(f"{T}：送出前先出現確認區（姓名、末 5 碼、日期、金額 NT$ 299）", bool(wait_until(pc, "() => { const c = document.getElementById('coCfm'); return c && /請確認匯款資料/.test(c.innerText) && /卡蘿/.test(c.innerText) && /12345/.test(c.innerText) && /NT\$ 299/.test(c.innerText) ? 1 : 0; }", 3000)))
+Traceback (most recent call last):
+  File "/home/runner/work/tw-rotation/tw-rotation/scripts/shots/explore_v2_A.py", line 105, in <module>
+    main()
+  File "/home/runner/work/tw-rotation/tw-rotation/scripts/shots/explore_v2_A.py", line 95, in main
+    new_tab(pg, tap=True)
+  File "/home/runner/work/tw-rotation/tw-rotation/scripts/shots/explore_v2_A.py", line 35, in new_tab
+    (pg.tap if tap else pg.click)("#xpNew")
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 20705, in tap
+    self._sync(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py", line 1208, in tap
+    return await self._main_frame.tap(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py", line 716, in tap
+    return await self._channel.tap(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.tap: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#xpNew")
+
