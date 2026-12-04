@@ -73,12 +73,13 @@ def psu():
     put(0, 0, 120, 70, p, 0)
 
 
-# ---------------------------------------------------------------- 風扇模組（四顆一排）
+# ---------------------------------------------------------------- 風扇模組（扁平，一排並列）
 def fanwall():
-    g.sc.cur = 0; add(shadow(0, 0, 160, 34, 4))
+    g.sc.cur = 0; add(shadow(0, 0, 168, 40, 4))
+    add(box(0, 0, 0, 168, 40, 3, '#47536b', .8))   # 共用底座
     for i in range(4):
-        x = i * 40
-        put(x, 0, 36, 30, box(x, 0, 0, 36, 30, 34, '#2a3142', .8) + fan(x + 18, 15, 34.1, 13, BLU) + lq(30, x + 4, 4, 4, 4, GRN), 0)
+        x = 4 + i * 41
+        put(x, 4, 38, 32, box(x, 4, 3, 38, 32, 7, '#2a3142', .8) + fan(x + 19, 20, 10.1, 13.5, BLU) + lq(36, x + 3, 5, 3, 3, GRN), 3)
 
 
 # ---------------------------------------------------------------- 毛胚屋（格局隔好、水電管線拉好、沒有家具）
@@ -97,7 +98,41 @@ def house():
     put(150, 100, 14, 14, cyl(156, 108, 5, 4, 3, '#5b6470') + cyl(140, 120, 5, 3, 2.4, '#5b6470'), 6)   # 地上排水孔
 
 
+# ---------------------------------------------------------------- 空的主機板（處理器座空著、記憶體插槽空著；空座畫法同 l6-barebone）
+def board_empty():
+    g.sc.cur = 1
+    s = shadow(0, 0, 160, 120) + box(0, 0, 0, 160, 120, 4, PCB)
+    for i in range(6): s += line3((10, 12 + i * 18, 4), (36, 12 + i * 18, 4), '#9fe0b8', .9, .8)
+    for i in range(10): s += lq(120, 40 + i * 6, .2, 3.5, 4, GOLD)
+    add(s)
+    for i, (y, h) in enumerate([(10, 14), (30, 10), (46, 14), (66, 10)]):   # 後方連接埠
+        put(0, y, 16, h, box(0, y, 4, 16, h, 12, STEEL, .8) + rq(16, y + 2, 7, h - 4, 5, '#171b26'), 4)
+    put(40, 22, 32, 34, _socket(40, 22), 5)   # 空處理器座：金色針腳＋固定桿
+    for i in range(4):   # 空記憶體插槽
+        x = 92 + i * 14
+        put(x, 14, 6, 70, box(x, 14, 4, 6, 70, 3, '#232a3a', .6) + tq(x + 1.5, 16, 3, 66, 7.1, '#0f131b'), 4)
+    for i in range(4): put(40 + i * 10, 70, 6, 6, cyl(43 + i * 10, 73, 4, 3.4, 9, ['#4f8fe6', '#c5cfdd'][i % 2]), 4)
+    put(30, 96, 80, 8, box(24, 96, 4, 100, 8, 5, '#232a3a', .7) + tq(26, 98, 96, 4, 9, '#0f131b'), 4)
+    put(30, 106, 60, 8, box(24, 108, 4, 60, 8, 5, '#232a3a', .7) + tq(26, 110, 56, 4, 9, '#0f131b'), 4)
+
+
+def _inner(name):
+    t = open(os.path.join(g.OUT, name + '.svg'), encoding='utf-8').read()
+    return t[t.index('<g transform'):t.rindex('</svg>')]
+
+
+def compose(name, names):
+    """三件併一張 4:3 組圖（上兩件、下一件置中），讓手機上一張圖就看完一組。"""
+    pos = [(0, 0), (240, 0), (120, 180)]
+    body = ''.join('<svg x="%d" y="%d" width="240" height="180" viewBox="0 0 240 180">%s</svg>' % (x, y, _inner(n)) for (x, y), n in zip(pos, names))
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img">'
+           '<style>*{vector-effect:non-scaling-stroke}</style>%s</svg>' % body)
+    open(os.path.join(g.OUT, name + '.svg'), 'w', encoding='utf-8').write(svg); print(name, len(svg))
+
+
 def main():
-    for n, fn in [('l6-barebone', barebone), ('l6-dimm', dimm), ('l6-ssd', ssd), ('l6-psu', psu), ('l6-fanwall', fanwall), ('l6-house', house)]:
+    for n, fn in [('l6-barebone', barebone), ('l6-dimm', dimm), ('l6-ssd', ssd), ('l6-psu', psu), ('l6-fanwall', fanwall), ('l6-house', house), ('l6-board-empty', board_empty)]:
         g.build(n, fn)
+    compose('l6-set-installed', ['l6-board-empty', 'l6-psu', 'l6-fanwall'])
+    compose('l6-set-pending', ['cpu', 'l6-dimm', 'l6-ssd'])
 if __name__ == '__main__': main()
