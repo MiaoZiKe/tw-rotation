@@ -6257,3 +6257,9 @@ agent 改了 13 處，我合併後又補上漏掉的 2 處（`t_mlcc` 的回歸�
 - 12-02 23:59 部署加速（cefd633d3）：pages.yml checkout 改 sparse＋blob:none（只抓 site pipeline data scripts workers，部署步驟要讀新目錄須加進清單）→ checkout 4.5 分→1.6～1.9 分；workflow_dispatch 也可同日沿用 JSON，但 daily.yml 派的（-f data_update=true）照舊要完全命中，另加「快取產出後 daily.yml 又跑完一輪就重算」新鮮度檢查。實測兩輪（push、手動派）皆 12～13 分、兩站 ✅；這兩輪都是完全命中，dispatch 的同日沿用分支尚待自然觸發時看 Step Summary 判定行。只改工作流程，未跑 pytest／_uitest。
 
 - 12-04 ⑤網站：#admin/feedback 訂閱申請區修復（f05dc095）：按鈕欄直排不溢出、自動測試只認站主（ADMIN_EMAILS，不含後加管理者）、test=-1 可蓋過自動判定、測試列狀態顯示「測試」。只驗了：訂閱申請修復1204（新）、訂閱申請處理1202、新單通知1201、客服與反饋1007（2 項既有 mailto）、桌機守門1008；Worker 測試 193 過。細節見 docs/site_plan/20261202_付費系統統整.md「12-04」段。
+
+## 12-05 ETF 手機版驗收 8 項修復（維修子聊天室，⑤派）
+- 原失敗：Actions run 47420575757「手機v2選股ETF」8 項。
+- 修法：① 選股頁籤數 2 項＝頁籤變 5 個、驗收條件寫死 4 個 → `_uitest.py` 改「≥ 4」（沒動 explore 檔）；② 除息表拖拉 Bar 1 項＝拇指被頂欄蓋住 → 驗收改 scrollIntoView 置中；③ 除息標題被 … 截掉 2 項、360 寬除息表字壓到拉 Bar 與框內橫捲 2 項、360 寬報酬率前 5 截字 1 項 → 新增 `site/m4/20261205-etf-修復.css`（只 `:root.m4 #v-etf`；360 另限 ≤380px），已跑 `m4_css_links.py`、`stamp_assets.py`。
+- 診斷腳本：`scripts/shots/etf_diag.py`（Actions `uitest_section.yml` 的 script 輸入跑；要關手機限定文章模式 `TW_SITE_MODE_OFF`、用會員情境）。
+- **這批驗了**：手機v2選股ETF 0（run 47437067253）、桌機守門1008 0（run 47438002775），commit 965cd2fae。
