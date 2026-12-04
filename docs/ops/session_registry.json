@@ -32,8 +32,8 @@
       "since": "2026-12-05T01:33+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
-        "②Reels": "待②主控開",
-        "②輪播": "待②主控開"
+        "②Reels": "session_018gakVStpka2R5jhEr9tQY9",
+        "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH"
       },
       "triggers": {
         "trig_01E6gMPA2fjnFr3PBGPBNd3T": "②發文監工 17:47／18:47／22:47",
@@ -51,8 +51,8 @@
       "since": "2026-12-05T01:33+08:00",
       "scope": "④談晴說礙全部；底下自開④Reels、④輪播兩個子聊天室",
       "children": {
-        "④Reels": "待④主控開",
-        "④輪播": "待④主控開"
+        "④Reels": "session_018gakVR17iSx7TZ57vJE3Ji",
+        "④輪播": "session_018gakVSeGeaPadgM3Qkm52L"
       },
       "triggers": {
         "trig_017EjR3f8mmGYQM7WaJBkinz": "④中午輪播保底 12:41",
@@ -63,7 +63,8 @@
       "previous": [
         "session_018gakVSZVAL6vzC3eMoeAT9",
         "session_018gakVTzeXSDW2mudrj9cW6"
-      ]
+      ],
+      "note": "Andy 12-05：「談晴說礙 執行到 輪播 和 Reels 都發不完就先暫停」→ 佇列發完即停，不開新題"
     }
   },
   "disabled_old_triggers": [
