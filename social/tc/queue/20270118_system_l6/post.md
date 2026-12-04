@@ -77,3 +77,19 @@ hook_type: 問句＋反差
 - Threads 第 1 則留言原本 793 字，`tc_post.validate` 擋 500 字上限；精簡出處行到 500 字內（拿掉商周與 AMAX 網址，AMAX 仍在 IG 出處與文章出處）。`validate` 無錯誤、`weekday_check` 回 ('','')。
 - 法遵：本次改字（乙案定稿、出處行精簡、我們的整理句）待 legal-compliance（非製作者）複看；本次子代理環境沒有派子代理的工具，交上級派。
 - 法遵複看（12-04 晚，legal-compliance，非製作者；審 c211a736；不是法律意見）：**有條件通過，必改 1 條已改**。①乙案幕 4「通常會先做基本測試」比「通電測試」保守，兩個出處（科技新報、鉅亨網專欄）都涵蓋，信心中，可用；幕 6 拿掉家具比喻無法遵疑慮；商周拿掉正確（查無原文不能掛）；Threads 出處精簡後每句事實仍有出處，可用。②**必改（已改）**：文章 JSON 出處清單把「L6 出貨不含處理器、記憶體、硬碟」掛在 AMAX，資料信心也寫「只出自微星與 AMAX」，與本次補查（AMAX 摘要只說處理器、記憶體排在 L6 之後）不符，屬出處張冠李戴；已改成 AMAX 的實際說法，「不含」只掛微星。③AMAX 上市：WebSearch 兩組關鍵字（Yahoo 股市公司資料頁掛牌日 2023/11/08、時報報導當日以 96 元掛牌、Investing／TradingView 代號 6933），信心高。對外檔（文章 JSON、IG、Threads、念稿、article_draft.md）**沒有**「未上市／非上市」字樣，對外不必改；內部 article_enrich_prep.md 寫「非上市」會誤導公司卡判斷，判定必改、已改成 6933 台灣上市；本檔上方舊句加註更正。④建議（不擋）：文章「我們的整理」段仍保留「就像家具等屋主自己挑」並標我們的比喻，法遵無疑慮，但與 Andy 乙案「幕 6 拿掉家具比喻」不完全一致，交上級決定是否同步拿掉。⑤待上級：是否補 6933 公司卡與官方 LOGO；若補，文章就出現台股上市公司代號與個股連結，只能作為出處說明、不得帶任何評價或推介語，補完要重送法遵；收費訂閱後證顧法問題同前，須律師確認。
+### 12-04 夜 白名單開通後逐一點開（第二棒接手，curl＋網頁讀取代理）
+| 網址 | 狀態 | 原頁怎麼寫 | 處理 |
+|---|---|---|---|
+| https://www.amax.com/server-manufacturing-levels-defined | **已點開** | Level 6：主機板裝進機殼並通電測試；L6 準系統出貨「missing components such as CPU, memory, hard drives, networking cards」；Level 9 才裝處理器與記憶體；L10 整機組裝、全系統測試、作業系統與軟體整合；L11 節點組裝後上機櫃 | 「不含處理器、記憶體、硬碟」恢復掛 AMAX（原頁逐字有）；文章出處改標「已點開」；補 6933 AMAX-KY 公司卡 |
+| https://technews.tw/2025/06/09/chatgpt-brain/ | **已點開** | 作者姚惠茹，2025-06-09；L6「整合主機板，進行通電測試，成為『伺服器準系統』」；L10、L11 定義與文章一致 | 補發文日期；L11 已驗到 |
+| https://news.cnyes.com/news/id/6342847 | **已點開** | 倫元投顧陳學進專欄，2026-02-13；表格 L6 準系統＝主機板 SMT、機殼整合、基本電源與 I/O 測試 | 補日期；文章已寫「專欄（倫元投顧分析師）」相符 |
+| https://www.supermicro.com/zh_tw/products/system/gpu/8u/sys-822gs-nbrt | **已點開** | 「NVIDIA HGX B200 8-GPU」「8 onboard GPUs」 | 相符，不用改 |
+| https://www.gigabyte.com/glossary/server-manufacturing-levels | 打不開（站方 Akamai 回 403 拒絕，非代理擋） | — | 仍只靠摘要；發文前需用一般瀏覽器點開 |
+| https://www.gigabyte.com/tw/Enterprise/GPU-Server/G894-SD1-AAX5 | 打不開（站方 403） | — | 同上 |
+| https://tw-store.msi.com/collections/made-to-order/products/s2206-02 | 打不開（curl 回站方驗證牆 403；讀取代理回 404） | — | ⚠️ 可能已下架。發文前點開；若確定下架，刪微星公司卡與此出處（「不含」已有 AMAX 原頁支撐） |
+| 商業周刊 blog/3021578 | 已刪（查無原文） | — | 原支撐「L6 尚未裝處理器、記憶體、硬碟」，改由 AMAX 原頁（已點開）＋科技新報接替，不另找新出處 |
+
+- **AMAX 上市更正（12-04 夜）**：本站資料湖 company_info（來源為證交所公開資料）：6933 AMAX-KY、艾瑪斯科技控股股份有限公司、TWSE、電腦及週邊設備業、2023-11-08 上市；第二來源鉅亨／旺得富／nstock 摘要（業務 AI 高效能運算、液冷整機櫃，美國營收約六成）。公開資訊觀測站接口本容器無法連線，未直接查；AMAX 官網〈關於我們〉只寫總部在美國 Fremont、未寫上市，**AMAX-KY 與 amax.com 為同一集團信心中高**。已補 6933 公司卡（LOGO 用本站 data/logos/6933.png，取自公司官網）；需過法遵。
+- 仍擋的網域：www.gigabyte.com（站方 403）、tw-store.msi.com、www.msi.com（站方驗證牆）、www.amax.tw、openapi.twse.com.tw、mops.twse.com.tw 接口、docs.nvidia.com（代理不通）。
+
+- 註：7fbdb3800 法遵複看依搜尋摘要把 AMAX 改成「排在 L6 之後」；點開原頁後原文確有「missing components such as CPU, memory, hard drives」，文章出處標題與資料信心已改回並註明已點開，需法遵再看一次。
