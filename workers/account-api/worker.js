@@ -50,6 +50,7 @@ const PRESENCE_TTL_MS = 1920 * 1000;   // 超過這個時間的在線紀錄直�
 /* 2026-11-02 Andy：「在線人數的計算區間，幫我放寬到最近 30 分鐘」→ 360 秒改 1800 秒（真實數字，只是「在線」的定義變成最近 30 分鐘內有動作）。
    關分頁照舊用 beacon leave 立刻刪。 */
 const PRESENCE_WINDOW_MS = 1800 * 1000;
+const PRESENCE_WRITE_EVERY_MS = 10 * 60 * 1000; // 2026-12-05：同一分頁 10 分鐘內最多寫一次 presence（省免費方案每日寫入列數）
 const LOGIN_TTL_MS = 10 * 60 * 1000;   // 一次登入流程（從按鈕到拿到權杖）最長 10 分鐘
 const USAGE_KEEP_MONTHS = 13;          // 使用統計彙總保留 13 個月
 const USER_IDLE_DAYS = 730;            // 會員連續 24 個月沒用就刪
@@ -152,6 +153,11 @@ export class Hub {
     this.fbIp = new Map();          // 訪客反饋：IP → [小時, 次數]（1007：訪客每 IP 每小時上限；只在記憶體）
     this.rate = new Map();          // IP → [分鐘, 次數]（只在記憶體，不落地、不寫進資料庫）
     this.lastClean = 0;
+    this.pres = new Map();          // 2026-12-05 sid → [鍵, 上次寫入時間]（只在記憶體）
+    /* 2026-12-05 1101 事故：免費方案每日寫入額度用完時，這段建表／遷移會丟例外、整個物件起不來。
+       包起來記在 initErr：唯讀的功能（看文章、驗權杖）照常；要寫入的請求各自回 500 JSON。*/
+    this.initErr = null;
+    try {
     this.q('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)');
     this.q('CREATE TABLE IF NOT EXISTS users (uid TEXT PRIMARY KEY, subh TEXT UNIQUE, email TEXT, name TEXT, pic TEXT, created INTEGER, seen INTEGER, tv INTEGER)');
     this.q('CREATE TABLE IF NOT EXISTS lists (uid TEXT PRIMARY KEY, data TEXT, rev INTEGER, updated INTEGER)');
@@ -187,6 +193,7 @@ export class Hub {
        不進 repo、不是 GitHub Secret、Andy 也不用產生 —— 少一個要人記得設的東西。
        要讓所有人強制重新登入：刪掉這一列（或換 Worker 名稱）即可。*/
     if (!this.q('SELECT v FROM kv WHERE k = ?', 'hmac').length) this.q('INSERT INTO kv (k, v) VALUES (?, ?)', 'hmac', rand(32));
+    } catch (e) { this.initErr = String((e && e.message) || e).slice(0, 200); }
     if (state.storage.getAlarm && state.storage.setAlarm) {
       Promise.resolve(state.storage.getAlarm()).then((a) => { if (a == null) return state.storage.setAlarm(this.now() + ALARM_EVERY_MS); }).catch(() => {});
     }
@@ -260,7 +267,7 @@ export class Hub {
       if (req.method === 'OPTIONS') {
         return this.cors(req, new Response(null, { status: 204, headers: { 'Access-Control-Allow-Methods': 'POST, GET', 'Access-Control-Allow-Headers': 'content-type, x-tw-guest', 'Access-Control-Max-Age': '86400' } }));
       }
-      if (p === '/health') return this.json(req, { ok: true, service: 'tw-rotation account-api', configured: this.configured(), admins: this.admins().length > 0 });
+      if (p === '/health') return this.json(req, { ok: true, service: 'tw-rotation account-api', configured: this.configured(), admins: this.admins().length > 0, ...(this.initErr ? { degraded: this.initErr } : {}) });
       if (req.method === 'GET' && p === '/auth/start') return await this.authStart(req, url);
       if (req.method === 'GET' && p === '/auth/callback') return await this.authCallback(req, url);
       if (req.method !== 'POST') return this.json(req, { error: 'not_found' }, 404);
@@ -454,11 +461,19 @@ export class Hub {
         this.q('INSERT INTO ev2 (day, page, comp, detail, n) VALUES (?, ?, ?, ?, ?) ON CONFLICT(day, page, comp, detail) DO UPDATE SET n = n + excluded.n', day, pg, comp, d, n);
       }
     }
-    if (b.leave) this.q('DELETE FROM presence WHERE sid = ?', sid);
+    if (b.leave) { this.pres.delete(sid); this.q('DELETE FROM presence WHERE sid = ?', sid); }
     else {
       const route = VIEWS.includes(b.r) ? b.r : 'other';
-      this.q('INSERT INTO presence (sid, uid, route, seen) VALUES (?, ?, ?, ?) ON CONFLICT(sid) DO UPDATE SET uid = excluded.uid, route = excluded.route, seen = excluded.seen',
+      /* 2026-12-05 1101 事故（免費方案每日寫入列數用完）：線上判定窗口 30 分鐘，不必每分鐘每個分頁都寫一次。
+         同一分頁、同一頁、同一身分在 10 分鐘內只寫一次（只記在記憶體；Durable Object 重啟就重新寫，不影響正確性）。*/
+      const pk = sid + '|' + route + '|' + (v ? v.user.uid : ''), last = this.pres.get(sid);
+      const skip = last && last[0] === pk && now - last[1] < PRESENCE_WRITE_EVERY_MS;
+      if (!skip) {
+        if (this.pres.size > 5000) this.pres.clear();
+        this.pres.set(sid, [pk, now]);
+        this.q('INSERT INTO presence (sid, uid, route, seen) VALUES (?, ?, ?, ?) ON CONFLICT(sid) DO UPDATE SET uid = excluded.uid, route = excluded.route, seen = excluded.seen',
         sid, v ? v.user.uid : null, route, now);
+      }
       if (v && now - (v.user.seen || 0) > 3600 * 1000) this.q('UPDATE users SET seen = ? WHERE uid = ?', now, v.user.uid);
     }
     if (now - this.lastClean > 60 * 1000) this.cleanup();
