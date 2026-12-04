@@ -44,3 +44,40 @@ hook_type: 問句＋反差
 ## lessons 自查（逐條比對 1～123，念稿與文案相關）
 - 全過：#5（無「據了解、網友回報」）、#7（無內部代號）、#8（每句事實附機構與日期，兩來源）、#9（鉤子＋解讀＋對你：看新聞留意開了沒、做哪一層）、#10、#11（無跨口徑比較）、#12（產業鏈主軸）、#16（出處只在文案）、#32（念稿第 2 行 CEO 配音）、#46、#79（片尾關鍵字與文案一致）、#92（GB200、NVL72、GB300、L6 只放標籤）、#95（發文時間由上級排）、#97（比喻三段：分店→每家負責的菜不同→台灣導入試做、墨西哥整櫃、德州運算模組）、#101（不放查證日期框）、#103／#104（開場不接上一集）、#110（無定義不明的標題數字）、#116（鴻海、緯創、輝達同畫面放 LOGO）、#117（貼文精簡＋留言關鍵字）、#118（無比較）、#120（題名白話）、#121（grep「合作關係」0 筆）、#122（禁用字 0 筆；本集非最後一支，可預告 S-07）、#123（外商只有輝達、三幕念出，外商卡 ≥2.5 秒；讀音風險表已列；全稿 0 個「種」）、plan_v7 步調（268 字、含停頓 4.05 字／秒、換幕 1.2 秒）。
 - 未完成（不屬本次範圍）：配音、渲染、#102 撕裂檢查、重疊檢查、#116 封面（art-director）、#37 審片紀錄、#27／#117 私訊完整文章與回覆文字、scheduled_at。
+
+## 私訊精選文章改版（12-04，照 lessons #125 重改到 S-01／S-02 水準）
+- 檔案：`site/articles/tech/2027-01-21-tech-system-sites.json`（status 維持 draft；檔名、id、日期未動；index.json 只改摘要與閱讀時間 5→8）。
+- 圖示區塊 8 種：kpi、compare、img（實物插圖）、stack、chart（橫條圖）、steps（含實物插圖的時間線）、flow、stocks；每個小標底下都有圖。
+- 新插圖：`site/articles/tech/img/system/s06-superchip.svg`（運算板：一顆處理器＋兩顆繪圖晶片）、`s06-sites.svg`（三地組圖，圓圈數字 1～3）、`s06-tw.svg`（工廠＋零組件料架）；由 `scripts/gen_system_illus_s06.py` 產生，共用產生器未動。
+- 公司卡：鴻海 2317、緯創 3231、輝達 NVDA（NASDAQ）；LOGO 都已在 SOURCES.md，未新增。
+- **出處查核後的修正**：
+  1. 聯合報 9647485 查不到「新產品導入留在台灣」字樣 → 改引聯合報 9645544、工商時報 20260723700678：說話者是**緯創總經理林建勳**（不是董事長），原意是「台灣仍是最主要的量產與新產品導入（NPI）據點」。
+  2. 「新產品先在台灣導入**試做**」與數位時代對不上：報導寫**加州**負責開發、試產與工程協作，德州承接規模化製造 → 文章刪「試做」，改寫「新產品導入、量產以台灣為主」，並補加州／德州分工。**念稿、字幕、IG、Threads 的「試做」寫法也要同步改（不在本次範圍，請上級排）。**
+  3. 中央社 2025/08/27 是另一場論壇受訪（鼓勵企業往外走），不是德州設廠的說明 → 文章分開寫，不再和赴美三點並列。
+  4. 商業週刊原文第三點寫「地緣政治」，內文指原本看好墨西哥、後來發現美墨免稅協議並不穩固 → 依法遵前次決定寫「美墨免稅協議不穩」並附這段原意；請法遵再確認。
+  5. Expansión 另寫哈利斯科州州長說新廠將在托納拉；路透寫瓜達拉哈拉 → 文章寫「各報導說法不一，只寫瓜達拉哈拉一帶」，不寫兩地關係。
+  6. 緯創開幕日：美國時間 7/21（台灣 7/22）。
+- **新增引用（請 legal-compliance 審）**：輝達台灣生態系部落格的「超過 100 萬個 Vera Rubin MGX 機櫃零組件、25 個廠區」（輝達說法，TVBS 英文新聞同引）；數位時代的加州／德州分工；Expansión 的托納拉；路透改附 Investing.com 轉載網址。皆出自已列或同篇出處，未加出處外事實。
+- 公司卡業務出處：鴻海＝財報四大產品分類（自由時報報導）；緯創＝鉅亨網公司基本資料、維基百科；輝達＝官網產品頁。三家官網本環境都連不上。
+
+### 網址查核表（本環境 WebFetch 全部連不上：blogs.nvidia.com、nvidia.com、theregister.com 等 DNS 不通，一律改用搜尋摘要找第二來源）
+| 網址 | 狀態 | 備註 |
+|---|---|---|
+| https://udn.com/news/story/7240/9647485 | 仍無法驗證 | 搜尋找不到這篇內容與「新產品導入留在台灣」字樣 → 已從文章出處移除，改引下兩列 |
+| https://udn.com/news/story/7240/9645544 | 第二來源對照（https://www.ctee.com.tw/news/20260723700678-430502） | 新增；林建勳：台灣仍是最主要的量產與 NPI 據點 |
+| https://www.ctee.com.tw/news/20260723700678-430502 | 第二來源對照（https://udn.com/news/story/7240/9645544） | 新增；同上 |
+| https://www.businessweekly.com.tw/business/blog/3022037 | 第二來源對照（https://finance.technews.tw/2026/08/01/wistron-us-factory/） | 三大原因：土地與電力不足、市場在美國、地緣政治（美墨免稅協議不穩）；文章用「有限」較原文弱，未擴大 |
+| https://www.bnext.com.tw/article/91589/wistron-us-ai-factory-eight-questions | 第二來源對照（https://udn.com/news/story/7240/9645544） | 加州開發試產、德州規模化製造；摘要未見赴美三點 → 三點只掛商業週刊 |
+| https://www.cna.com.tw/news/afe/202508270049.aspx | 第二來源對照（https://wantrich.chinatimes.com/news/20250827900487-420101） | 2025/08/27 論壇受訪，資源有限、鼓勵往外走 |
+| https://blogs.nvidia.com/blog/taiwan-ecosystem-ai-infrastructure | 第二來源對照（https://news.tvbs.com.tw/english/3218910） | 超過 100 萬個零組件、25 個廠區；輝達說法，無獨立驗證 |
+| https://ca.investing.com/news/economy-news/foxconn-building-worlds-largest-nvidia-superchip-factory-3634110 | 第二來源對照（https://theprint.in/tech/foxconn-building-nvidia-superchip-facility-in-mexico-executives-say/2303601） | 路透 2024/10/07 轉載；標題含「最大」，文章不引這個說法 |
+| https://expansion.mx/tecnologia/2025/04/07/foxconn-ya-hace-data-centers-de-nvidia-en-mexico | 第二來源對照（https://mexicobusiness.news/cloudanddata/news/foxconn-builds-nvidia-ai-servers-mexico-stargate-project） | GB200 NVL72 已在墨西哥生產、鴻海組裝；州長說新廠將在托納拉 |
+| https://www.nvidia.com/en-us/data-center/gb200-nvl72/ | 第二來源對照（https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/） | 72 顆 Blackwell、36 顆 Grace；兩者皆輝達自家頁 |
+| https://blogs.nvidia.com/blog/nvidia-manufacture-american-made-ai-supercomputers-us/ | 第二來源對照（Tom's Hardware、The Register、https://www.aljazeera.com/economy/2025/4/14/nvidia-commits-to-500bn-ai-server-production-in-the-us） | 2025/04/14；鴻海休士頓、緯創達拉斯 |
+| https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-aims-to-build-usd500-billion-worth-of-ai-servers-in-the-usa-by-2029 | 第二來源對照（輝達部落格 2025/04/14） | 相符 |
+| https://www.theregister.com/2025/04/15/nvidia_made_in_america/ | 第二來源對照（輝達部落格 2025/04/14） | 相符 |
+| https://blogs.nvidia.com/blog/wistron-manufacturing-texas/ | 第二來源對照（https://www.techpowerup.com/350985/wistron-celebrates-grand-opening-of-first-u-s-smart-factory） | 7/21 開幕、沃斯堡、GB300 超級晶片；部落格另寫一條產線將做 Vera Rubin，文章未寫 |
+| https://udn.com/news/story/7240/9644304 | 第二來源對照（https://www.ctee.com.tw/news/20260722700435-430502） | 開幕、GB300 運算基板 |
+| https://focustaiwan.tw/business/202607220005 | 第二來源對照（https://www.taipeitimes.com/News/biz/archives/2026/07/23/2003861201） | 相符 |
+| https://www.ctee.com.tw/news/20260722700435-430502 | 第二來源對照（https://udn.com/news/story/7240/9644304） | 美國中部時間 21 日（台灣 22 日）開幕 |
+| https://news.tvbs.com.tw/english/3218910 | 第二來源對照（輝達台灣生態系部落格） | 新增；引述輝達 |
