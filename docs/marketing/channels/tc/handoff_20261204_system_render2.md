@@ -14,3 +14,9 @@
 - 試配前照規劃第 7 節先調聲音自然度（對齊上游 v7 聊天室 session_018gakVSR3R7tx8fQqyijuSw）。
 - 規劃已由上級複審通過。今日額度分配：上游 v7 ≤6 次優先；系統廠今天只 1 次＝等上游同步參數後配 1 句試聽樣本（正式念稿真句＋loudnorm＋淡入淡出）量測對照基準，附檔路徑回報上級。兩集試配與整支移到明天。16:05 已排提醒（trig_01Vok1RQsMLafT5wfoArePG2）。
 - 全程：不推 main、status draft、不改 scheduled_at、不發文。
+
+## 收工狀態（台北 16:11，本聊天室上下文已滿）
+- 試聽樣本：尚未配（今天系統廠額度只 1 次）。上游 v7 第一棒已收工，參數同步改由上游第二棒 session_018gakVTaXhk89kMVnRvFm41（交接 AI-Mp4 claude/tech-upstream-v7 videos/tech-upstream/handoff-v7.md）負責；同步前不送。
+- 接手者第一步：問上游第二棒同步時間 → 收到參數後配 1 句（正式念稿真句＋loudnorm＋淡入淡出），量 f0 中位／IQR／頻譜重心對照 118 Hz、51、0.8–1.4 kHz，附檔路徑回報上級 session_018gakVTjKYJQPQXVGG4Uvzy。
+- 本聊天室排的 16:45 保底提醒已取消，由接手者自行排。
+- S-03（claude/tech-system-l6）由上游聊天室接手做配音前準備，不屬本棒。
