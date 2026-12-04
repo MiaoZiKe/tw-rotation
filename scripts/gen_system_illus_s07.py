@@ -46,36 +46,60 @@ def laptop():
 
 
 def laptops():
-    """同一款筆電闔起來疊成三疊：表示同一型號大量做。"""
+    """同一款筆電闔起來疊成一高疊、最上面一台掀開：表示同一型號大量做（12-04 版面審：構圖與成衣不同、看得出是筆電）。"""
     g.sc.cur = 0
-    add(shadow(0, 0, 300, 82, 6))
-    k = 0
-    for col in range(3):
-        x = col * 104
-        for lv in range(4):
-            g.sc.items.append((10 + col * 10 + lv, _laptop(x, 0, lv * 11, open_=False, w=92, d=70)))
-            k += 1
+    W_, D_ = 120, 82
+    add(shadow(0, 0, W_, D_, 6))
+    n = 5
+    for lv in range(n):
+        z = lv * 10.5
+        s = _laptop(0, 0, z, open_=False, w=W_, d=D_)
+        # 鉸鏈：右側面靠後緣的深色條，闔起來的筆電一眼看得出開合處
+        s += rq(W_, 3, z + 4.2, 16, 3.2, dk(ALU, .5), dk(ALU, .7), .5)
+        # 上蓋與底座的接縫（前面、右面各一條亮線）
+        s += line3((0, D_, z + 6), (W_, D_, z + 6), lt(ALU, .45), .7)
+        s += line3((W_, 0, z + 6), (W_, D_, z + 6), lt(ALU, .3), .7)
+        g.sc.items.append((10 + lv, s))
+    lid, base = _laptop(0, 0, n * 10.5, w=W_, d=D_)
+    g.sc.items.append((10 + n + .5, lid))
+    g.sc.items.append((10 + n + 1, base))
 
 
-def shirts():
-    """同一款成衣摺好疊起來：每件同色同大小。"""
-    g.sc.cur = 0
-    C = '#5b8fd6'
-    add(shadow(0, 0, 290, 70, 6))
-    for col in range(3):
-        x = col * 100
-        for lv in range(4):
-            z = lv * 10
-            s = box(x, 0, z, 86, 64, 9, C, .8)
-            # 領口（V 形＋領片）
-            cx = x + 43
-            s += poly([(cx - 14, 6, z + 9.1), (cx + 14, 6, z + 9.1), (cx, 22, z + 9.1)], lt(C, .55), dk(C, .5), .6)
-            s += poly([(cx - 14, 6, z + 9.2), (cx - 4, 6, z + 9.2), (cx - 8, 16, z + 9.2)], '#f4f1ea', dk(C, .5), .5)
-            s += poly([(cx + 4, 6, z + 9.2), (cx + 14, 6, z + 9.2), (cx + 8, 16, z + 9.2)], '#f4f1ea', dk(C, .5), .5)
-            # 鈕扣
-            for b in range(3):
-                s += tq(cx - 1.2, 26 + b * 11, 2.4, 2.4, z + 9.2, '#f4f1ea', None)
-            g.sc.items.append((10 + col * 10 + lv, s))
+def shirts_svg():
+    """同一款襯衫摺好疊成三疊（平面正視示意）：領口、前襟、釦子、胸袋、袖子摺線都畫出來，每疊同色同大小。"""
+    C, Cd, Cl, W_ = '#5b8fd6', '#2f5b99', '#8fb3e6', '#f4f1ea'
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" role="img">',
+           '<ellipse cx="120" cy="158" rx="112" ry="6" fill="#5b6b82" opacity=".22"/>']
+    for i in range(3):
+        x = 10 + i * 76
+        cx = x + 34
+        # 下面幾件的摺邊（同色，一層一層）
+        for k in range(3, 0, -1):
+            y = 112 + (k - 1) * 13
+            out.append('<rect x="%d" y="%d" width="68" height="13" rx="3" fill="%s" stroke="%s" stroke-width="1.2"/>' % (x, y, C if k % 2 else Cl, Cd))
+            out.append('<path d="M%d %d h68" stroke="%s" stroke-width="1" opacity=".6"/>' % (x, y + 6, Cd))
+        # 最上面一件：身體
+        out.append('<path d="M%d 32 L%d 26 L%d 26 L%d 32 L%d 116 L%d 116 Z" fill="%s" stroke="%s" stroke-width="1.4" stroke-linejoin="round"/>' % (x, x + 18, x + 50, x + 68, x + 68, x, C, Cd))
+        # 袖子摺到背面留下的兩條直摺線
+        out.append('<path d="M%d 44 V112 M%d 44 V112" stroke="%s" stroke-width="1.2" opacity=".7"/>' % (x + 10, x + 58, Cd))
+        # 領口內側（看得到後領）
+        out.append('<path d="M%d 26 Q%d 15 %d 26 Z" fill="%s" stroke="%s" stroke-width="1.2"/>' % (cx - 14, cx, cx + 14, Cd, Cd))
+        out.append('<path d="M%d 26 Q%d 19 %d 26" fill="none" stroke="%s" stroke-width="3"/>' % (cx - 13, cx, cx + 13, W_))
+        # 前襟（門襟）
+        out.append('<rect x="%d" y="30" width="8" height="86" fill="%s" stroke="%s" stroke-width="1.1"/>' % (cx - 4, Cl, Cd))
+        # 釦子 5 顆
+        for b in range(5):
+            out.append('<circle cx="%d" cy="%d" r="2.2" fill="%s" stroke="%s" stroke-width=".8"/>' % (cx, 40 + b * 16, W_, Cd))
+        # 領片（左右兩片尖領，白色）
+        out.append('<path d="M%d 24 L%d 27 L%d 44 L%d 33 Z" fill="%s" stroke="%s" stroke-width="1.1" stroke-linejoin="round"/>' % (cx - 15, cx, cx - 8, cx - 18, W_, Cd))
+        out.append('<path d="M%d 24 L%d 27 L%d 44 L%d 33 Z" fill="%s" stroke="%s" stroke-width="1.1" stroke-linejoin="round"/>' % (cx + 15, cx, cx + 8, cx + 18, W_, Cd))
+        # 左胸口袋
+        out.append('<path d="M%d 52 h13 v13 l-6.5 3 l-6.5 -3 Z" fill="none" stroke="%s" stroke-width="1.1"/>' % (x + 14, Cd))
+    out.append('</svg>')
+    svg = ''.join(out)
+    with open(os.path.join(g.OUT, 's07-shirts.svg'), 'w', encoding='utf-8') as fh:
+        fh.write(svg)
+    print('s07-shirts', len(svg))
 
 
 def suit_svg():
@@ -116,8 +140,9 @@ def suit_svg():
 
 def main():
     os.makedirs(g.OUT, exist_ok=True)
-    for n, fn in [('s07-laptop', laptop), ('s07-laptops', laptops), ('s07-shirts', shirts)]:
+    for n, fn in [('s07-laptop', laptop), ('s07-laptops', laptops)]:
         g.build(n, fn)
+    shirts_svg()
     suit_svg()
 
 
