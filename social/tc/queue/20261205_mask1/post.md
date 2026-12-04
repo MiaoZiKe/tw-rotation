@@ -1,7 +1,7 @@
 ---
 channel: tc
 status: approved
-scheduled_at: 2026-12-05T18:00+08:00
+scheduled_at: 2026-12-05T17:00+08:00
 weekday: 六
 platforms: ig, threads
 media: video
@@ -14,7 +14,8 @@ hook_type: 問句（接上一支）＋反直覺（#20）
 
 - 11-25 Andy 確認成片 OK（「矽晶圓-1、矽晶圓-2、光罩-1。 都OK」）；文案 Andy 還沒看過 → status 寫 draft，等 Andy 核准才改 approved。成片來源：ai-mp4 的 out/tech-mask1.v3.mp4（md5 前 8 碼 97d229fb），未重渲。
 - 法遵 2026-11-27 審過：貼文文案、IG 私訊與 Threads 回覆、網站文章公司段無投資建議、無個股推薦或目標價，公司描述中立且標出處；空白光罩來源句補「（研究機構報告）」，其餘原樣通過；dm_config 已從 legal_pending 拿掉。
-- 排程：2026-12-05（六）18:00（`TZ=Asia/Taipei date -d 2026-12-05 +%A` 已驗算星期），照 docs/marketing/channels/tc/schedule_1203.md。tc_post 照 scheduled_at 發，再套 per_day／min_gap_hours 順延。
+- 排程：2026-12-05（六）17:00（`TZ=Asia/Taipei date -d 2026-12-05 +%A` 已驗算星期），照 docs/marketing/channels/tc/schedule_1203.md。tc_post 照 scheduled_at 發，再套 per_day／min_gap_hours 順延。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 0 天）。
 - 影片：1080×1920、30fps；佇列放成片原檔。封面：影片 0.5 秒畫面截圖 cover.jpg。
 - 內容只用 ai-mp4 videos/tech-mask1/research.md 與 script.json（旁白為主文骨架），不加 research 沒有的數字。查證截至 2026/11/23。
 - 系列 2 第 3 集：接上一支矽晶圓-2 的片尾「電路怎麼印上去？靠光罩」。

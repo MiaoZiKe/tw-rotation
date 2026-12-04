@@ -30,7 +30,7 @@ model: opus
 - 數字：都有出處（機構、調查名稱、日期），兩個來源對得上；比較是否同口徑（不准拿單一公司比全國平均）。
 - 沒有【Andy 的經驗】這種要 Andy 補的空格。
 - 法遵已過（legal-compliance 結論與修改已套用）；圖已過重疊檢查與 art-director。
-- 私訊精選文章（lessons #124）：每個小標底下都有圖示區塊、整篇 ≥4 種圖表型別；提到的公司都有 stocks 個股卡＋LOGO＋站內個股連結；每個數字都進 kpi／chart；art-director＋finance-content-editor＋legal-compliance 三方審核結論已寫進 `docs/marketing/channels/tc/article_review.md`，三方都過才可上線。
+- 私訊精選文章（lessons #125）：每個小標底下都有圖示區塊、整篇 ≥4 種圖表型別；提到的公司都有 stocks 個股卡＋LOGO＋站內個股連結；每個數字都進 kpi／chart；art-director＋finance-content-editor＋legal-compliance 三方審核結論已寫進 `docs/marketing/channels/tc/article_review.md`，三方都過才可上線。
 
 ## 派工
 - 選題與研究 → market-researcher；擬稿 → content-planner；法遵 → legal-compliance；圖 → product-design-lead／art-director；影片 → storyboard-artist、video-editor；發文管線 → social-ops-lead。

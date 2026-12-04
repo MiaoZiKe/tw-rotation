@@ -1,7 +1,7 @@
 ---
 channel: tc
 status: approved
-scheduled_at: 2027-01-08T18:00+08:00
+scheduled_at: 2027-01-08T17:00+08:00
 weekday: 五
 platforms: ig, threads
 media: video
@@ -14,7 +14,8 @@ hook_type: 問句（接上一支）
 
 - status 寫 approved：Andy 11-28 04:00 前後「這都OK」（他看過兩支成片）。成片來源：ai-mp4 的 out/tech-abfsub.v1.mp4（57.4 秒、1080×1920、30fps、md5 b06b9383a1b94b47e04f1328ae61e012）。審片紀錄見 ai-mp4 videos/tech-abfsub/README.md。換版時只換 tech-abfsub.mp4 與 cover.jpg（網站 site/media/tech/20270107v_abfsub/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵：2026-11-28 法遵審過（貼文文案、IG 私訊、Threads 回覆、網站文章），原樣通過：無投資建議、無個股推薦或目標價，台日廠標媒體報導、市占不寫，尺寸與層數標路線圖／研調出處；已從 legal_pending 拿掉。
-- 排程：2027-01-07（四）18:00（`TZ=Asia/Taipei date -d 2027-01-07 +%a` 算出），接在 1/6 ABF 膜之後每天一集；時間照 lessons 第 95 條固定 18:00。
+- 排程：2027-01-07（四）17:00（`TZ=Asia/Taipei date -d 2027-01-07 +%a` 算出），接在 1/6 ABF 膜之後每天一集；時間照 lessons 第 95 條固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 34 天）。
 - 影片：封面取 2.0 秒畫面：kicker「接上集：膜備好了」＋大字「載板怎麼做？」。
 - 內容用 ai-mp4 videos/tech-abfsub/ 的 script.json（旁白為主文骨架）、research.md（狀態標籤與出處）；數字只用 research 有出處的。
 - 系列 3「晶片往下游走」第 8 集：上一支 1/6 ABF 膜（片頭「前一集，味之素的膜備好了」），下一支 系列 3 第 9 集 BT 載板（片尾「下一集，看另一種常見的載板」）。

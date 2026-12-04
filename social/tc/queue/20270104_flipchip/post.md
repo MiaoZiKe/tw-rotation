@@ -1,7 +1,7 @@
 ---
 channel: tc
 status: approved
-scheduled_at: 2027-01-04T18:00+08:00
+scheduled_at: 2027-01-04T17:00+08:00
 weekday: 一
 platforms: ig, threads
 media: video
@@ -14,7 +14,8 @@ hook_type: 問句（接上一支）
 
 - status 寫 approved：Andy 11-27 22:52「上面有的影片都 OK」（他看過成片）。成片來源：ai-mp4 的 out/tech-flipchip.v1.mp4（62.5 秒、1080×1920、30fps、md5 2a7f5b849f9bea2910b8a09683767f69）。審片紀錄見 ai-mp4 videos/tech-flipchip/README.md。換版時只換 tech-flipchip.mp4 與 cover.jpg（網站 site/media/tech/20270103v_flipchip/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵 2026-11-27 審過：貼文文案、IG 私訊與 Threads 回覆無投資建議、無個股推薦或目標價，公司描述中立且標出處；文案公司那句補上「（公司官網）」出處，其餘原樣；dm_config 已從 legal_pending 拿掉。
-- 排程：2027-01-03（日）18:00（`TZ=Asia/Taipei date -d 2027-01-03 +%a` 算出），日期照 docs/marketing/channels/tc/series_plan.md（2-11 科磊＝12/13 起每天一集）；時間照 lessons 第 95 條固定 18:00。
+- 排程：2027-01-03（日）17:00（`TZ=Asia/Taipei date -d 2027-01-03 +%a` 算出），日期照 docs/marketing/channels/tc/series_plan.md（2-11 科磊＝12/13 起每天一集）；時間照 lessons 第 95 條固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 30 天）。
 - 影片：封面取 5.37 秒畫面：kicker「接上集：倒過來好在哪？」＋大字「腳不夠用？」。
 - 內容用 ai-mp4 videos/tech-flipchip/ 的 script.json（旁白為主文骨架）、research.md（狀態標籤與出處）；數字只用 research 有出處的。
 - 系列 3「晶片往下游走」第 4 集：上一支 1/2 封裝材料（片頭「前一集看完封裝材料」），下一支 1/4 扇出型與晶圓級封裝（片尾「把線直接做在晶圓」）。

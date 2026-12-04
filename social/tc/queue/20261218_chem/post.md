@@ -15,6 +15,7 @@ hook_type: 問句（接上一支）
 - status 寫 approved：Andy 11-27 22:52「上面有的影片都 OK」（他看過成片）。成片來源：ai-mp4 的 out/tech-chem.v1.mp4（64.1 秒、1080×1920、30fps、md5 90f824f96fab7d3290b5426553bdcb8c）。審片紀錄見 ai-mp4 videos/tech-chem/README.md。換版時只換 tech-chem.mp4 與 cover.jpg（網站 site/media/tech/20261218v_chem/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵 2026-11-27 審過：貼文文案、IG 私訊與 Threads 回覆無投資建議、無個股推薦或目標價，公司描述中立且標出處，原樣通過；dm_config 已從 legal_pending 拿掉。
 - 排程：2026-12-18（五）18:00（`TZ=Asia/Taipei date -d 2026-12-18 +%a` 算出），日期照 docs/marketing/channels/tc/series_plan.md（2-11 科磊＝12/13 起每天一集）；時間照 lessons 第 95 條固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 18:00（與 12-05 相差 13 天）。
 - 影片：封面取 5.5 秒畫面：kicker「接上集：看完氣體，換看液體」＋大字「一粒灰都不行？」。
 - 內容用 ai-mp4 videos/tech-chem/ 的 script.json（旁白為主文骨架）、research.md（狀態標籤與出處）；數字只用 research 有出處的。
 - 系列 2「代工的供應商」第 16 集：上一支 12/17 特用氣體（片頭「前一集看完氣體，這一集換看液體」），下一支 12/19 研磨墊（片尾「還缺一塊把晶圓磨平的墊子」）。

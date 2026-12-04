@@ -1,7 +1,7 @@
 ---
 channel: tc
 status: approved
-scheduled_at: 2027-01-06T18:00+08:00
+scheduled_at: 2027-01-06T17:00+08:00
 weekday: 三
 platforms: ig, threads
 media: video
@@ -14,7 +14,8 @@ hook_type: 問句（接上一支）
 
 - status 寫 approved：Andy 11-27 22:52「上面有的影片都 OK」（他看過成片）。成片來源：ai-mp4 的 out/tech-pkgequip.v1.mp4（63.2 秒、1080×1920、30fps、md5 95e6d098a432306a621c36a75e4aff14）。審片紀錄見 ai-mp4 videos/tech-pkgequip/README.md。換版時只換 tech-pkgequip.mp4 與 cover.jpg（網站 site/media/tech/20270105v_pkgequip/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵 2026-11-27 審過：貼文文案、IG 私訊與 Threads 回覆無投資建議、無個股推薦或目標價，公司描述中立且標出處，原樣通過；dm_config 已從 legal_pending 拿掉。
-- 排程：2027-01-05（二）18:00（`TZ=Asia/Taipei date -d 2027-01-05 +%a` 算出），日期照 docs/marketing/channels/tc/series_plan.md（2-11 科磊＝12/13 起每天一集）；時間照 lessons 第 95 條固定 18:00。
+- 排程：2027-01-05（二）17:00（`TZ=Asia/Taipei date -d 2027-01-05 +%a` 算出），日期照 docs/marketing/channels/tc/series_plan.md（2-11 科磊＝12/13 起每天一集）；時間照 lessons 第 95 條固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 32 天）。
 - 影片：封面取 6.37 秒畫面：kicker「接上集：好幾顆晶片封在一起」＋大字「記憶體疊 12 層」。
 - 內容用 ai-mp4 videos/tech-pkgequip/ 的 script.json（旁白為主文骨架）、research.md（狀態標籤與出處）；數字只用 research 有出處的。
 - 系列 3「晶片往下游走」第 6 集：上一支 1/4 扇出型與晶圓級封裝（片頭「前一集說，晶片封在一起，需要更精密的機台」），下一支 1/6 ABF 膜（片尾「看載板裡的絕緣膜」）。

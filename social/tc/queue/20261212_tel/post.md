@@ -14,7 +14,8 @@ hook_type: 問句（接上一支）
 
 - status 寫 draft，等 Andy 回「核准」才改 approved。成片來源：ai-mp4 的 out/tech-tel.v3.mp4（75.0 秒、1080×1920、30fps、md5 前 8 碼 fa521ef6）。審片：ai-mp4 README 記第 3 輪複審機台 8.5／物理 8.5、第 4 輪機台 9 過、物理只卡換幕空白已補修；Andy 還沒看過成片。換版時只換 tech-tel.mp4 與 cover.jpg（網站 site/media/tech/20261212v_tel/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵 2026-11-27 審過：貼文文案、IG 私訊與 Threads 回覆、網站文章公司段無投資建議、無個股推薦或目標價，公司描述中立且標出處；「約九成」為公司引述 Gartner、文案與文章已並列第三方估計，影片也念這個數字，標出處保留，其餘原樣通過；dm_config 已從 legal_pending 拿掉。
-- 排程：2026-12-12（六）20:00（`TZ=Asia/Taipei date -d 2026-12-12 +%A`＝Saturday），照 docs/marketing/channels/tc/schedule_1203.md。（交辦訊息寫 12/12（五），實際是星期六，照算出來的寫。）
+- 排程：2026-12-12（六）18:00（`TZ=Asia/Taipei date -d 2026-12-12 +%A`＝Saturday），照 docs/marketing/channels/tc/schedule_1203.md。（交辦訊息寫 12/12（五），實際是星期六，照算出來的寫。）
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 18:00（與 12-05 相差 7 天）。
 - 影片：封面取 6.0 秒畫面：kicker「接上集：光阻要先塗好」＋大字「誰來塗光阻？」，名牌卡 TEL LOGO＋日本國旗＋「約九成」都已亮起，字幕「塗佈顯影機約九成是它的」整句（2.9 秒那格卡片還在淡入，不用）。
 - 內容用 ai-mp4 videos/tech-tel/ 的 script.json（旁白為主文骨架）、research.md（數字與出處）、physics-spec.md（只確認構造與物理說法）。不寫 research「查不到」：產品別營收占比、爐管市占、TELINDY PLUS 管徑／溫度／分區數、單批時間、150 片；單批片數只說「上百片」；乾蝕刻市占不寫。
 - 系列 2「代工的供應商」第 10 集：上一支科林研發（結尾說「蝕刻之前光阻得先塗好，所以下一支看東京威力科創」），下一支科磊（量測檢測）。

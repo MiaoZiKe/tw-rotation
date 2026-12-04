@@ -1,7 +1,7 @@
 ---
 channel: tc
 status: draft
-scheduled_at: 2027-01-16T18:00+08:00
+scheduled_at: 2027-01-16T17:00+08:00
 weekday: 六
 platforms: ig, threads
 media: video
@@ -15,7 +15,8 @@ hook_type: 問句（接上一支）
 - status 寫 draft：Andy 還沒看片核准（2026-11-30 交發文包）。核准由 Andy 把 status 改 approved（或回 CEO「X 核准」）。
 - 成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-mobo.v1.mp4（渲染原始碼 b09d3fd，66.03 秒、1080×1920、30fps、md5 1a9d6da6e1f149eac62c0c136c9d50a3）。
 - 配音一次過（音高 130.8 Hz、起伏 61.4）。若系列 3 沒順延，1/15 是空檔，本片仍排 1/16。
-- 排程：2027-01-16（六）18:00（`TZ=Asia/Taipei date -d 2027-01-16 +%A` 算出），時間照 lessons 第 95 條固定 18:00。
+- 排程：2027-01-16（六）17:00（`TZ=Asia/Taipei date -d 2027-01-16 +%A` 算出），時間照 lessons 第 95 條固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 42 天）。
 - 封面：取成片第 40 幀（片頭問句大字＋片名卡），縮圖看過無重疊；封面字照成片（script.json cover 欄）。
 - 鏈：上一支 3-12 銅箔與玻纖布（未順延 1/14、順延後 1/15，片尾已預告「AI 伺服器主機板，為什麼越疊越多層」），下一支 上游總覽 tech-upstream（1/17）；系列 3 收尾。
 - 內容依 ai-mp4 assets/tech-mobo/video/script.json 的旁白與每幕 sources；數字只用旁白已有、有出處的（估算有標）。

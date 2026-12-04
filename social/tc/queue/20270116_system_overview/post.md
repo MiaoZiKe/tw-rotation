@@ -1,7 +1,7 @@
 ---
 channel: tc
 status: draft
-scheduled_at: 2027-01-16T18:00+08:00
+scheduled_at: 2027-01-16T17:00+08:00
 weekday: 六
 platforms: ig, threads
 media: video
@@ -13,7 +13,8 @@ hook_type: 反差＋問句（獨立開場，lessons #104）
 # 頻道②「科技透明圈」：影片「晶片做好後，誰把它組成手機和筆電？（系統廠總覽）」
 
 - 依據：Andy 2026-12-04「下游接著系統廠」；清單 docs/marketing/channels/tc/topic_list_ic_upstream_system_20261204.md 第三節 S-01。
-- 排程：2027-01-16（六）18:00（`TZ=Asia/Taipei date -d 2027-01-16 +%A`＝Saturday），lessons #95 固定 18:00。
+- 排程：2027-01-16（六）17:00（`TZ=Asia/Taipei date -d 2027-01-16 +%A`＝Saturday），lessons #95 固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 42 天）。
 - 狀態：**念稿＋文案已寫、法遵審查見下方**；**待新②交 ai-mp4 渲染，之後 art-director 審片**。本容器沒有 ai-mp4、加入權限被擋，所以影片、封面、cover.jpg、tech-system-overview.mp4 都還沒有。
 - 念稿：script.md（約 262 字，含停頓估 58～61 秒）。
 - 鏈：系統廠系列總覽片，開場獨立（#103／#104），全片與文案不出現「前一集」；片尾帶出「用 AI 伺服器當例子」，接 1/17 S-02 參考設計。

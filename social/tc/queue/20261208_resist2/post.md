@@ -14,7 +14,8 @@ hook_type: 問句（接上一支）＋冷知識（#1）
 
 - 11-25 Andy 確認成片 OK（光罩-2、光阻-1、光阻-2 都說 OK）；文案 Andy 還沒看過 → status 寫 draft，等 Andy 回「核准」才改 approved。成片來源：ai-mp4 的 out/tech-resist2.v4.mp4（md5 前 8 碼 9ecbe9c8），未重渲。
 - 法遵 2026-11-27 審過：貼文文案、IG 私訊與 Threads 回覆、網站文章公司段無投資建議、無個股推薦或目標價，公司描述中立且標出處；原樣通過；dm_config 已從 legal_pending 拿掉。
-- 排程：2026-12-08（二）20:00（`TZ=Asia/Taipei date -d 2026-12-08 +%A` 已驗算星期），照 docs/marketing/channels/tc/schedule_1203.md。tc_post 照 scheduled_at 發，再套 per_day／min_gap_hours 順延。
+- 排程：2026-12-08（二）18:00（`TZ=Asia/Taipei date -d 2026-12-08 +%A` 已驗算星期），照 docs/marketing/channels/tc/schedule_1203.md。tc_post 照 scheduled_at 發，再套 per_day／min_gap_hours 順延。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 18:00（與 12-05 相差 3 天）。
 - 影片：1080×1920、30fps；佇列放成片原檔。封面：影片 0.5 秒畫面截圖 cover.jpg。
 - 內容只用 ai-mp4 videos/tech-resist2/research.md 與 script.json（旁白為主文骨架），不加 research 沒有的數字。查證截至 2026/11/24。
 - 系列 2「代工的供應商」第 6 集：上一支光阻-1 講光阻要塗得又薄又平，這支看誰塗、誰洗。

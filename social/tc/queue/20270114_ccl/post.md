@@ -1,7 +1,7 @@
 ---
 channel: tc
 status: approved
-scheduled_at: 2027-01-14T18:00+08:00
+scheduled_at: 2027-01-14T17:00+08:00
 weekday: 四
 platforms: ig, threads
 media: video
@@ -14,7 +14,8 @@ hook_type: 問句（接上一支）
 
 - status 寫 approved：Andy 2026-11-29 看過系列 3 後段成片後說「都 OK」。成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-ccl.v2.mp4（commit a0658d8，66.1 秒、1080×1920、30fps、md5 ea20a5b3d20d4764eef5f750e98d5664）。審片紀錄見 ai-mp4 videos/tech-ccl/README.md。換版時只換 tech-ccl.mp4 與 cover.jpg（網站 site/media/tech/20270113v_ccl/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵：2026-11-29 法遵審過，可發（無投資建議、無個股推薦或目標價、無股票代號；公司標出處、市占不寫；原樣通過）。
-- 排程：2027-01-13（三）18:00（`TZ=Asia/Taipei date -d 2027-01-13 +%a` 算出），照 industry_map_order.md 發文順序；時間照 lessons 第 95 條固定 18:00。
+- 排程：2027-01-13（三）17:00（`TZ=Asia/Taipei date -d 2027-01-13 +%a` 算出），照 industry_map_order.md 發文順序；時間照 lessons 第 95 條固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 40 天）。
 - 影片：封面取第 40 幀，看過無重疊（成片已過審，片頭若有「查證截至」框屬 #101 之前已完成、Andy 說 OK 的片，不重渲）。
 - 內容用 ai-mp4 videos/tech-ccl/ 的 script.json（旁白為主文骨架）、research.md（狀態標籤與出處）；數字只用 research 有出處的。
 - 系列 3 第 11 集（3-11，發文順序第 14 支）：上一支 IC 通路（2027-01-12），下一支 銅箔與玻纖布（1/14）。開頭接上一支＋問句，結尾預告下一支＋提問（#31、#40、#81、#47）。
