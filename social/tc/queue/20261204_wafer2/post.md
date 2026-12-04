@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-12-04T18:00+08:00
 weekday: 五
 platforms: ig, threads
@@ -9,6 +9,22 @@ video: tech-wafer2.mp4
 images: cover.jpg
 title: 科技透明圈影片：矽晶圓-2，台灣誰在做（tech-wafer2 v4）
 hook_type: 問句（接上一支）＋反差（#2）
+urls_ig: https://www.instagram.com/reel/Dghc2j0BUbl/
+ids_ig: 18123644944948813
+verified_ig: VIDEO
+urls_threads: https://www.threads.com/@tech_01010909/post/Dghc7hrRwSn
+ids_threads: 18129967637315273
+ids_threads_reply: 17923290915465715
+verified_threads: VIDEO
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/DghdCkbIHCi
+ids_fb: 1032333199890382
+urls_fb: https://www.facebook.com/reel/1032333199890382/
+fb_posted_at: 2026-12-04T18:06+08:00
+fb_error: 
+done: ig, threads
+urls: https://www.instagram.com/reel/Dghc2j0BUbl/ https://www.threads.com/@tech_01010909/post/Dghc7hrRwSn https://www.threads.com/@tech_01010909/post/DghdCkbIHCi
+posted_at: 2026-12-04T18:06+08:00
+error: 
 ---
 # 頻道②「科技透明圈」：影片「矽晶圓-2：台灣誰在做」
 
