@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: draft
+status: approved
 scheduled_at: 2027-01-20T17:00+08:00
 weekday: 三
 platforms: ig, threads
@@ -12,6 +12,9 @@ hook_type: 問句＋反差
 ---
 # 頻道②「科技透明圈」：影片「零件裝好就能送機房嗎？先開機全部測一遍（L10 整機）」
 
+- **2026-12-05 定版（Andy 在 S-04 子聊天室核准）**：成片＝AI-Mp4 `ci/final/l10` 9b0781d `final/tech-system-l10.mp4`（Andy 看過的 final2 整支 ×1.03，70.04 秒、1080×1920、H.264＋AAC，md5 5a0321d22a92f20ea2f35b34acc0f914，入佇列後已核對相符）→ 本資料夾 `tech-system-l10.mp4`。配音 1 抽、男聲 Iapetus 135 Hz；tech-checks `ci/check/l10-final2` 0 錯誤；l10-fast 已作廢。
+- 封面 `cover.jpg`：取成片第 40 幀（「整機測試／裝好就能送機房？」＋L10 整機），1080×1920；8 格抽幀（1.3／10／20／30／40／50／60／68 秒）目視無重疊、安全區內、無缺字。片內計時列顯示總長 1:12（加速前數字），Andy 看過此版核准，不再重出。
+- 法遵：腳本與文章皆有條件通過、必改已改（2a496d7d9），法遵齊＋Andy 核准 → status 改 approved（新②主控 session_018gakVT1sff2LS2ypn9PsUA）。
 - 依據：Andy 2026-12-04「開人平行寫 S-03 到 S-07」；清單 `docs/marketing/channels/tc/topic_list_ic_upstream_system_20261204.md` 第三節 S-04、第四節不可主張事項。
 - 排程：2027-01-19（二）18:00（②第四棒 12-04 排定；`TZ=Asia/Taipei date -d 2027-01-19 +%A`＝Tuesday），#95。影片、cover.jpg 未產出前仍不准發（#37）。
 - 狀態：**念稿＋文案＋分鏡已寫，法遵有條件通過、必改已改**；未配音、未渲染、未發文。影片、cover.jpg 都還沒有，不准排程（#37）。
