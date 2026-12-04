@@ -14,6 +14,7 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
+from . import bt_hist as BHI
 from .bt_panel import Panel
 
 TECH = ["ma_pos", "ma_align", "ma_cross", "k_level", "kd_cross", "rsi", "rsi_cross", "macd", "macd_cross", "boll",
@@ -197,6 +198,11 @@ def _within(i, k, test):
 
 def normalize(cond: dict) -> dict:
     t = cond["t"]
+    if t == "f":
+        # r5（股價 5 日漲跌）本質是技術面的 ret_n(5)，直接換成技術面條件算，不另寫第二套
+        if cond.get("f") == "r5":
+            return {"t": "ret_n", "p": {"n": 5}, "tf": "D", "op": cond.get("op") or ">=", "v": cond.get("v"), "src": "r5"}
+        return {"t": "f", "f": cond.get("f"), "p": {}, "tf": "D", "op": cond.get("op") or ">=", "v": cond.get("v")}
     p = {k: (list(v) if isinstance(v, list) else v) for k, v in DEF.get(t, {}).items()}
     p.update(cond.get("p") or {})
     out = {"t": t, "p": p, "tf": cond.get("tf") or "D"}
@@ -208,8 +214,21 @@ def normalize(cond: dict) -> dict:
 
 def check(cond: dict) -> tuple[bool, str]:
     t = cond.get("t")
+    if t == "f":
+        f = cond.get("f")
+        if f in BHI.GRAY:
+            return False, BHI.GRAY[f]
+        if f not in BHI.BT_FIELDS:
+            return False, "這個條件欄位不支援回測"
+        if cond.get("op") not in (None, *OPS):
+            return False, "比較方式不正確"
+        try:
+            float(cond.get("v"))
+        except (TypeError, ValueError):
+            return False, "請填入門檻數值"
+        return True, ""
     if t not in TECH:
-        return False, "基本面、籌碼面、消息面條件的歷史資料還沒建置"
+        return False, "這個條件不支援回測"
     c = normalize(cond)
     p, tf = c["p"], c["tf"]
     if tf in ("H1", "H4"):
@@ -228,6 +247,11 @@ def check(cond: dict) -> tuple[bool, str]:
         except (TypeError, ValueError):
             return False, "請填入門檻數值"
     return True, ""
+
+
+def needs(conds: list[dict]) -> set[str]:
+    """這組條件要載入哪些歷史資料集（inst／margin／rev／fin）；r5 與技術面條件不需要。"""
+    return {BHI.FIELD_DS[c["f"]] for c in conds if c.get("t") == "f" and c.get("f") in BHI.FIELD_DS}
 
 
 def bar_state(cond: dict, c, h, l, v, tf: str, memo: dict):  # noqa: E741
@@ -370,8 +394,9 @@ def bar_state(cond: dict, c, h, l, v, tf: str, memo: dict):  # noqa: E741
     return o
 
 
-def evaluate(spec: dict, p: Panel) -> tuple[pd.DataFrame, list[int]]:
-    """所有條件 AND；回傳（日期 × 代號 布林矩陣, 每個條件「有幾檔曾經算得出來」）。"""
+def evaluate(spec: dict, p: Panel, hist: "BHI.Hist | None" = None) -> tuple[pd.DataFrame, list[int]]:
+    """所有條件 AND；回傳（日期 × 代號 布林矩陣, 每個條件「有幾檔曾經算得出來」）。
+    含基本面／籌碼面條件時要給 hist（bt_hist.Hist，日期軸必須與 p 相同）；沒給或缺資料集就拒絕，不當作通過。"""
     conds = spec.get("conds", [])
     if not conds:
         raise ValueError("至少要有一個條件")
@@ -380,6 +405,11 @@ def evaluate(spec: dict, p: Panel) -> tuple[pd.DataFrame, list[int]]:
         if not ok:
             raise ValueError(why)
     cs = [normalize(c) for c in conds]
+    for ds in needs(cs):
+        if hist is None or ds not in hist.have:
+            raise ValueError(f"{BHI.DS_LABEL[ds]}的歷史面板沒有載入，不能回測")
+    if hist is not None and hist.dates != [str(d) for d in p.dates]:
+        raise ValueError("歷史面板的日期軸與價量面板不同")
     dates = [str(d) for d in p.dates]
     D = len(dates)
     masks = {c["tf"]: completion_mask(dates, c["tf"]) for c in cs if c["tf"] != "D"}
@@ -394,6 +424,12 @@ def evaluate(spec: dict, p: Panel) -> tuple[pd.DataFrame, list[int]]:
         bars, memos, states = {}, {}, []
         for k, c in enumerate(cs):
             tf = c["tf"]
+            if c["t"] == "f":
+                axis = BHI.f_state(hist, c, str(p.codes[j]), valid)
+                if any(x >= 0 for x in axis):
+                    defined[k] += 1
+                states.append(axis)
+                continue
             if tf not in bars:
                 bars[tf] = build_bars(hh, ll, cc, vv, valid, tf, masks.get(tf))
                 memos[tf] = {}

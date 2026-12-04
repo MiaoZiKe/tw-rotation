@@ -10,9 +10,12 @@
  *  - 參數裡的「近 k 日內」「N 日」一律是「該週期的 K 棒根數」（週線的 k＝週）。
  *  - K 棒不足、停牌日、指標算不出來一律是「不成立」，不補值、不當作通過。
  *  - 當天沒有成交列的股票條件一律 0（引擎的邊緣觸發因此在復牌後會重新觸發，與 Python 一致）。
- * 做不到（反灰）：1 小時／4 小時週期（資料湖只有約兩個月的 60 分 K，不夠回測）；基本面／籌碼面／消息面條件（F 批才有歷史面板）。 */
+ * 基本面／籌碼面條件（t:'f'，F 批）：{t:'f', f:欄位代號, op, v}，歷史面板與可用日規則見 bt_hist.js；r5（股價 5 日漲跌）直接換成技術面 ret_n(5)。
+ *   條件要用的歷史資料集（inst／margin／rev／fin）由 needs() 回報，沒載入或回測起始日早於資料起點引擎一律拒絕，不當作通過。
+ * 做不到（反灰）：1 小時／4 小時週期（資料湖只有約兩個月的 60 分 K，不夠回測）；集保大戶、新聞重訊、法說會、處置注意、題材熱度、估值股利、除權息（原因見 bt_hist.js GRAY）。 */
 (function (root) {
   'use strict';
+  var BH = root.BtHist || (typeof require !== 'undefined' ? require('./bt_hist.js') : null);
   var F_NOROW = 8;
   var TECH = ['ma_pos', 'ma_align', 'ma_cross', 'k_level', 'kd_cross', 'rsi', 'rsi_cross', 'macd', 'macd_cross', 'boll', 'vol_ratio', 'ret_n', 'vola', 'new_high', 'bias'];
   var PPY = { D: 252, W: 52, M: 12, Q: 4, Y: 1 };
@@ -233,6 +236,11 @@
   /* ---------------- 規格整理與檢查 ---------------- */
   function normalize(cond) {
     var t = cond.t, d = DEF[t] || {}, p = {}, k;
+    if (t === 'f') {
+      // r5（股價 5 日漲跌）本質是技術面的 ret_n(5)，直接換成技術面條件算，不另寫第二套
+      if (cond.f === 'r5') return { t: 'ret_n', p: { n: 5 }, tf: 'D', op: cond.op || '>=', v: cond.v };
+      return { t: 'f', f: cond.f, p: {}, tf: 'D', op: cond.op || '>=', v: cond.v };
+    }
     for (k in d) p[k] = Array.isArray(d[k]) ? d[k].slice() : d[k];
     for (k in (cond.p || {})) p[k] = cond.p[k];
     var out = { t: t, p: p, tf: cond.tf || 'D' };
@@ -242,7 +250,8 @@
   /** 這個條件能不能回測？回傳 {ok, reason}；反灰時 reason 是要給使用者看的原因 */
   function check(cond) {
     var t = cond && cond.t;
-    if (TECH.indexOf(t) < 0) return { ok: false, reason: '基本面、籌碼面、消息面條件的歷史資料還沒建置（規劃在回測 F 批），先移除這個條件才能回測' };
+    if (t === 'f') return BH.check(cond);
+    if (TECH.indexOf(t) < 0) return { ok: false, reason: '這個條件不支援回測' };
     var tf = cond.tf || 'D', c = normalize(cond), p = c.p;
     if (tf === 'H1' || tf === 'H4') return { ok: false, reason: '1 小時、4 小時週期只有約兩個月的資料，不足以回測，請改用日以上週期' };
     if (!PPY[tf]) return { ok: false, reason: '不支援的週期：' + tf };
@@ -259,16 +268,33 @@
     return { status: st, blocked: blocked, ok: blocked.length === 0 && (conds || []).length > 0 };
   }
 
-  /** dec＝BtCore.decode() 的結果；回傳 {cond:{code:Uint8Array(D)}, defined:[每個條件有幾檔股票曾經算得出來]} */
+  /** 這組條件要載入哪些歷史資料集（字母順序）；r5 與技術面條件不需要 */
+  function needs(conds) {
+    var o = {};
+    (conds || []).forEach(function (c) { if (c && c.t === 'f' && BH.FIELD_DS[c.f]) o[BH.FIELD_DS[c.f]] = 1; });
+    return Object.keys(o).sort();
+  }
+
+  /** dec＝BtCore.decode() 的結果（含基本面／籌碼面條件時要先掛上 dec.hist＝BtHist.attach(...)）；回傳 {cond:{code:Uint8Array(D)}, defined:[每個條件有幾檔股票曾經算得出來]} */
   function compute(dec, conds) {
     var chk = checkAll(conds);
     if (!chk.ok) throw new Error(chk.blocked.length ? '有條件不能回測：' + chk.blocked[0].reason : '至少要有一個條件');
     var cs = conds.map(normalize), D = dec.dates.length, masks = {}, cond = {}, defined = cs.map(function () { return 0; });
+    needs(cs).forEach(function (ds) {
+      if (!dec.hist || !dec.hist.have[ds]) throw new Error(BH.DS_LABEL[ds] + '的歷史面板沒有載入，不能回測');
+    });
     cs.forEach(function (c) { if (c.tf !== 'D' && !masks[c.tf]) masks[c.tf] = completionMask(dec.dates, c.tf); });
     Object.keys(dec.codes).forEach(function (code) {
       var a = dec.codes[code], res = new Uint8Array(D), bars = {}, memos = {}, states = [], ci;
       cs.forEach(function (c, k) {
         var tf = c.tf;
+        if (c.t === 'f') {
+          var fs = BH.fState(dec.hist, c, code, a), any0 = false;
+          for (var z = 0; z < D; z++) if (fs[z] >= 0) { any0 = true; break; }
+          if (any0) defined[k]++;
+          states.push(fs);
+          return;
+        }
         if (!bars[tf]) { bars[tf] = buildBars(a, D, tf, masks[tf]); memos[tf] = {}; }
         var B = bars[tf], st = barState(c, B, memos[tf], tf), axis = new Int8Array(D).fill(-1), i, any = false;
         for (i = 0; i < B.n; i++) {
@@ -290,7 +316,7 @@
     return { cond: cond, defined: defined };
   }
 
-  root.BtCond = { TECH: TECH, DEF: DEF, check: check, checkAll: checkAll, compute: compute, normalize: normalize,
+  root.BtCond = { TECH: TECH, DEF: DEF, check: check, checkAll: checkAll, compute: compute, normalize: normalize, needs: needs,
     _sma: sma, _ema: ema, _rsi: rsi, _kd: kd, _macd: macd, _boll: boll };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.BtCond;
 })(typeof self !== 'undefined' ? self : this);

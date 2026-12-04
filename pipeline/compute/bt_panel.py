@@ -221,7 +221,10 @@ def build_from_lake(start: str = "2020-01-01", out_dir: Path | None = None) -> l
     b50 = adj[adj["code"].astype(str) == "0050"]
     if not b50.empty:
         write_bench(pd.Series(b50["close"].to_numpy(), index=b50["date"].astype(str).str.slice(0, 10).to_numpy()), out)
-    return write_shards(p, out)
+    info = write_shards(p, out)
+    from . import bt_hist          # 基本面／籌碼面歷史面板（F 批）：要在 write_shards 之後，它會把 hist 摘要併進同一份 manifest
+    bt_hist.write_from_lake(p, out)
+    return info
 
 
 def panel_from_shards(shards: list[dict]) -> Panel:

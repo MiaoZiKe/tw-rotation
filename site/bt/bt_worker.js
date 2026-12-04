@@ -3,8 +3,8 @@
  *  ② 前端回測：{cmd:'run', id, base, spec, period, cfg} → {id, progress}（載入中）、{id, result}（完成）或 {id, error}；
  *     {cmd:'check', id, conds} → {id, result:{status,blocked,ok}}（條件能不能回測，反灰用）。
  * 已載入的分片解碼後留在 Worker 裡（key＝資料日＋檔名清單），連按「回測」不會重載、重解碼。 */
-importScripts('bt_core.js', 'bt_engine.js', 'bt_cond.js', 'bt_run.js');
-var CACHE = { key: null, dec: null, bench: undefined };
+importScripts('bt_core.js', 'bt_engine.js', 'bt_hist.js', 'bt_cond.js', 'bt_run.js');
+var CACHE = { key: null, dec: null, bench: undefined, hkey: null };
 
 function benchOnce(base) {
   if (CACHE.bench !== undefined) return Promise.resolve(CACHE.bench);
@@ -24,7 +24,17 @@ function runCmd(m) {
     }).then(function (shards) {
       var dec = self.BtCore.decode(shards); CACHE.key = key; CACHE.dec = dec; return dec;
     });
-    return Promise.all([p, benchOnce(base)]).then(function (x) {
+    // 含基本面／籌碼面條件才載歷史面板（每日型依年份分片、月營收與財報各一檔）；條件本身不能回測時不白載，交給 runStrategy 回拒絕原因
+    var need = self.BtCond.checkAll((m.spec && m.spec.conds) || []).ok ? self.BtCond.needs(m.spec.conds) : [];
+    var hp = p.then(function (dec) {
+      if (!need.length) return dec;
+      var hkey = key + '|' + need.join(',');
+      if (CACHE.hkey === hkey && dec.hist) return dec;
+      return self.BtCore.loadHist(base, man, need, fromYear, function (pg) {
+        if (pg.fromCache) hits++; self.postMessage({ id: m.id, progress: pg });
+      }).then(function (h) { dec.hist = self.BtHist.attach(dec.dates, h.parts, h.froms); CACHE.hkey = hkey; return dec; });
+    });
+    return Promise.all([hp, benchOnce(base)]).then(function (x) {
       var dec = x[0], t1 = performance.now(), cfg = {}, k;
       for (k in (m.cfg || {})) cfg[k] = m.cfg[k];
       // 載入的第一個分片就是整份面板最早的一年 → 暖機要滿 1 年；否則（從更晚的年份開始載）已多留 1 年，不必再查

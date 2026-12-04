@@ -126,6 +126,25 @@
       }));
     });
   }
+  /** 基本面／籌碼面歷史面板（F 批）：needs＝BtCond.needs() 的資料集清單；每日型（inst／margin）依年份分片、跟技術面一樣只載 fromYear 之後，
+   *  月營收與財報各一個檔。回傳 {parts:{inst:[…],margin:[…],rev:檔,fin:檔}, froms:{資料集: 最早日期}}。manifest 沒有該資料集就拒絕（不靜默略過）。 */
+  function loadHist(base, man, needs, fromYear, onProgress) {
+    var hm = man.hist || {}, want = [], plan = [];
+    for (var i = 0; i < needs.length; i++) {
+      var ds = needs[i];
+      if (!hm[ds] || !hm[ds].shards || !hm[ds].shards.length) return Promise.reject(new Error('歷史面板（' + ds + '）尚未建置，不能回測'));
+      var sh = hm[ds].shards.filter(function (s) { return !s.year || s.year >= fromYear; }).sort(function (a, b) { return a.year - b.year || a.half - b.half; });
+      plan.push({ ds: ds, n: sh.length, from: hm[ds].from }); want = want.concat(sh);
+    }
+    return loadFiles(base, man, want, onProgress).then(function (files) {
+      var parts = {}, froms = {}, k = 0;
+      plan.forEach(function (pl) {
+        var fs = files.slice(k, k + pl.n); k += pl.n; froms[pl.ds] = pl.from;
+        if (pl.ds === 'inst' || pl.ds === 'margin') parts[pl.ds] = fs; else parts[pl.ds] = fs[0];
+      });
+      return { parts: parts, froms: froms };
+    });
+  }
   function loadShards(base, years, onProgress, opts) {
     return loadManifest(base).then(function (man) {
       return loadFiles(base, man, pickShards(man, years, opts && opts.fromYear), onProgress);
@@ -136,6 +155,6 @@
     return fetch(base + 'bt_bench.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
 
-  root.BtCore = { decode: decode, run: run, loadShards: loadShards, loadManifest: loadManifest, pickShards: pickShards, loadFiles: loadFiles, loadBench: loadBench };
+  root.BtCore = { decode: decode, run: run, loadShards: loadShards, loadManifest: loadManifest, pickShards: pickShards, loadFiles: loadFiles, loadHist: loadHist, loadBench: loadBench };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.BtCore;
 })(typeof self !== 'undefined' ? self : this);

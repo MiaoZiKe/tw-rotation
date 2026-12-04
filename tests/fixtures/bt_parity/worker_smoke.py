@@ -26,9 +26,9 @@ with sync_playwright() as pw:
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(url)
-    chk = pg.evaluate("TwBt.check([{t:'ma_pos'},{t:'f',f:'roe'},{t:'rsi',tf:'H1',op:'>=',v:50}])")
+    chk = pg.evaluate("TwBt.check([{t:'ma_pos'},{t:'f',f:'big',op:'>=',v:10},{t:'rsi',tf:'H1',op:'>=',v:50},{t:'f',f:'roe',op:'>=',v:10}])")
     print("check:", json.dumps(chk, ensure_ascii=False)[:300])
-    if not (chk["status"][0]["ok"] and not chk["status"][1]["ok"] and not chk["status"][2]["ok"] and chk["status"][1]["reason"]):
+    if not (chk["status"][0]["ok"] and not chk["status"][1]["ok"] and not chk["status"][2]["ok"] and chk["status"][1]["reason"] and chk["status"][3]["ok"]):
         bad.append("check 結果不對")
     out = []
     for years in (1, 1, 3):
@@ -44,7 +44,18 @@ with sync_playwright() as pw:
             bad.append(f"{years}年 結果缺欄位")
     if out[0].get("ok") and out[1].get("ok") and out[1]["timing"]["load_ms"] > max(2000, out[0]["timing"]["load_ms"] * 0.8):
         bad.append("第二次 run 沒有走記憶體快取")
-    blocked = pg.evaluate("(a) => TwBt.run({spec: {conds: [{t:'f', f:'roe', op:'>=', v:15}]}, period: {years: 1}})", None)
+    # F 批：基本面／籌碼面條件經 Worker 載入歷史面板（法人、融資券、營收、財報）後回測；5 年含融資券（資料自 2021-01 起）
+    FSPEC = {"conds": [{"t": "f", "f": "ry", "op": ">=", "v": 10}, {"t": "f", "f": "fd", "op": ">=", "v": 3},
+                       {"t": "f", "f": "mg5", "op": "<=", "v": 0}, {"t": "f", "f": "roe", "op": ">=", "v": 8}]}
+    for years in (1, 5, 5):
+        r = pg.evaluate("(a) => TwBt.run({spec: a.spec, period: {years: a.years}}, {})", {"spec": FSPEC, "years": years})
+        if not r.get("ok"):
+            bad.append(f"基本面籌碼面 {years}年 run 失敗：{r.get('refused')}")
+            continue
+        print(f"基本面＋籌碼面 {years}年 筆數={r['summary']['n_closed']} 耗時={r['timing']} 條件算得出的檔數={[c['codes_defined'] for c in r['condInfo']]}")
+        if not r["summary"]["n_closed"] or any(not c["codes_defined"] for c in r["condInfo"]):
+            bad.append(f"基本面籌碼面 {years}年 沒有交易或有條件算不出來")
+    blocked = pg.evaluate("(a) => TwBt.run({spec: {conds: [{t:'f', f:'big', op:'>=', v:15}]}, period: {years: 1}})", None)
     if blocked.get("ok") or not blocked.get("refused"):
         bad.append("不可回測的條件沒有被拒絕")
     if errs:

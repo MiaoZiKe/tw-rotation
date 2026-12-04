@@ -1,0 +1,521 @@
+"""回測用「基本面／籌碼面」歷史面板（策略選股頁「回測」F 批，規格 §3.4、批 4）。
+
+為什麼要另外一份：選股頁今天的名單用「現在」的 explore.json／fundamental.json 算，只有最新值；
+回測要的是「每一個交易日當時已經知道的值」。這裡把資料湖的歷史推導成 as-of 面板，並且**每一筆都標上可用日**，
+引擎在 t 日只能看到「可用日 ≤ t」的資料（收盤後產生訊號、隔日開盤成交，與技術面同一條紅線）。
+
+可用日（寧可晚用，不可偷看）：
+  - 月營收：次月 10 日（法定申報期限）；資料湖的 announce_date 若比法定期限晚，取較晚者。
+  - 季報／年報（Q4＝年報）：法定期限 Q1 5/15、Q2 8/14、Q3 11/14、Q4 隔年 3/31（config.FINANCIAL_DEADLINES、
+    fundamental.statutory_available）；announce_date 比法定期限晚時取較晚者，比較早時**仍用法定期限**（不因為早公布就提早用）。
+    實測資料湖 announce_date 目前全等於法定期限（沒有真實公告日），所以實際上就是法定期限；這個規則是為了日後補到真實公告日時不必改引擎。
+  - 三大法人、融資融券：交易日當天收盤後公布（盤後資料，signal 在當日收盤後產生、隔日開盤成交，不前視）。
+  - 可用日當天就能用（t ＝ 可用日 → 用得到），前一天用不到。可用日若不是交易日，順延到下一個交易日自然生效。
+
+資料來源都在資料湖（inst_daily、margin_daily、revenue_monthly、financial_q、balance_q），沒有新抓的資料；
+推導結果每次重算、寫到 site/data/bt/，不寫回 data/（絕不覆寫 Parquet）。
+
+這份檔與 site/bt/bt_hist.js 逐行對應（as-of 對齊、連買天數、融資變化…算術順序一致，tests/test_backtest_hist.py 逐格對帳）。
+重的推導（月營收連續年增、創高、近四季合計、ROE…）只在這裡做一次，JS 只做「查 as-of 那一列＋比門檻」，兩邊不會各算各的。
+
+定義（與選股頁今日名單同口徑，欄位代號同 site/strategy_params.js 的 FIELDS）：
+  bd 三大法人合計（inst_total）連續淨買超天數｜td 投信連續買超｜fd 外資（foreign_total）連續淨買超｜ftd 外資＋投信同日都買超的連續天數
+    連買從該日往回數；沒有法人資料列的日子（停牌）不中斷也不計入；該日自己沒有資料列＝條件算不出來（不成立）。
+  mg5 融資餘額 5 個交易日變化 %（5 日前餘額 < 100 張不算）｜ssr 券資比＝融券餘額÷融資餘額×100（融資餘額 ≤ 0 不算）｜sbal 融券餘額（張）
+  r5 股價 5 日漲跌（用技術面的 ret_n 同一套算）
+  ry 月營收年增（2 月用 1+2 月合併，同 fundamental.revenue_momentum 的 yoy_adj）｜rs 連續年增月數｜rec 當月營收創「截至當月」歷史新高｜rm 月增
+  gm 最新一季毛利率｜eps_pos 近四季合計 EPS > 0（四季要連續，否則算不出來）｜debt 負債比（最近一季）｜roe 近四季淨利 ÷ 同季母公司權益
+  （ROE 的可用日取損益表與資產負債表兩者較晚）。
+不能回測（反灰附原因）：集保大戶（只累積約 12 週）、新聞／重訊／法說／處置注意（2026-09 起）、題材熱度（當日快照）、
+  估值與股利（pe／pepct／pb／dy／dv，G 批自算）、除權息已公告（exd，G 批）。
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import logging
+import math
+import re
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from . import bt_panel as BP
+
+log = logging.getLogger(__name__)
+
+NAN = float("nan")
+EPOCH = date(1970, 1, 1)
+KEEP_DAYS = 150          # 面板第一天往前多留幾天的列（外加每檔「最後一列在這之前」的那一筆），as-of 才接得起來
+MG_N = 5
+MG_MIN = 100             # 融資餘額 5 日變化：5 日前餘額低於 100 張不算（分母太小，同 explore.margin_change）
+OPS = {">=": lambda a, b: a >= b, "<=": lambda a, b: a <= b, ">": lambda a, b: a > b, "<": lambda a, b: a < b}
+
+# 欄位代號 → 資料集（要載入哪些分片）。fin 一個檔裡有 inc／bal／roe 三組 as-of 序列。
+FIELD_DS = {"bd": "inst", "td": "inst", "fd": "inst", "ftd": "inst", "mg5": "margin", "ssr": "margin", "sbal": "margin",
+            "ry": "rev", "rs": "rev", "rec": "rev", "rm": "rev", "gm": "fin", "eps_pos": "fin", "debt": "fin", "roe": "fin"}
+BT_FIELDS = set(FIELD_DS) | {"r5"}
+# 欄位 → (序列名, 欄名)：只有基本面用得到
+SER = {"ry": ("rev", "ry"), "rs": ("rev", "rs"), "rec": ("rev", "rec"), "rm": ("rev", "rm"),
+       "gm": ("inc", "gm"), "eps_pos": ("inc", "ep"), "debt": ("bal", "debt"), "roe": ("roe", "roe")}
+DS_LABEL = {"inst": "三大法人", "margin": "融資融券", "rev": "月營收", "fin": "財報"}
+
+_CHIP_GRAY = ("集保股權分散表的歷史只累積到 2026-09（約 12 週），不足以回測；"
+              "目前只能用在今日名單，累積滿 1 年後開放")
+_NEWS_GRAY = "新聞、重訊的歷史只累積到 2026-09（約 3 個月），不足以回測；目前只能用在今日名單"
+_VAL_GRAY = "估值與股利的歷史要由股價與法定可用日後的財報自行重算，尚未開放回測（規劃在回測 G 批）"
+GRAY = {
+    "big": _CHIP_GRAY, "bw": _CHIP_GRAY, "bigw": _CHIP_GRAY, "b400": _CHIP_GRAY, "b400w": _CHIP_GRAY,
+    "n7": _NEWS_GRAY, "nr": _NEWS_GRAY, "bb": _NEWS_GRAY,
+    "conf": "法說會日程沒有完整歷史（只有未來日程），不能回測", "confd": "法說會日程沒有完整歷史（只有未來日程），不能回測",
+    "thh": "題材熱度只有當日快照，沒有歷史，不能回測", "thu": "題材熱度只有當日快照，沒有歷史，不能回測",
+    "exd": "「距下次除權息日」要還原當時已公告的未來除權息，規劃在回測 G 批",
+    "npun": "處置、注意股的歷史只累積到 2026-10，不足以回測", "ntc": "處置、注意股的歷史只累積到 2026-10，不足以回測",
+    "pe": _VAL_GRAY, "pepct": _VAL_GRAY, "pb": _VAL_GRAY, "dy": _VAL_GRAY, "dv": _VAL_GRAY,
+}
+
+
+def _isn(x) -> bool:
+    return x == x
+
+
+# ------------------------------------------------------------------ 日期與可用日
+def day_num(s: str) -> int:
+    """'YYYY-MM-DD' → 距 1970-01-01 的天數（與 JS 的 Math.floor(Date.UTC/86400000) 相同）。"""
+    return (date(int(s[:4]), int(s[5:7]), int(s[8:10])) - EPOCH).days
+
+
+def rev_legal(ym: str) -> str:
+    """月營收法定可用日：次月 10 日。"""
+    y, m = int(ym[:4]), int(ym[5:7])
+    y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return f"{y:04d}-{m:02d}-10"
+
+
+def qtr_legal(year: int, quarter: int) -> str:
+    from . import fundamental
+    return fundamental.statutory_available(int(year), int(quarter))
+
+
+def avail_date(legal: str, announce) -> str:
+    """可用日＝法定期限與實際公告日較晚者；公告日缺值或格式不對就用法定期限。公告日比法定期限早也不提早（保守）。"""
+    a = str(announce)[:10] if announce is not None and announce == announce else ""
+    return max(legal, a) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", a) else legal
+
+
+# ------------------------------------------------------------------ 推導：月營收
+def _pct(a, b):
+    return float(a / b * 100 - 100) if (a is not None and b is not None and _isn(a) and _isn(b) and b > 0) else NAN
+
+
+def rev_rows(rev: pd.DataFrame) -> dict[str, list[dict]]:
+    """每檔每個月一列：p＝月序（年×12＋月）、a＝可用日、ry／rs／rec／rm。邏輯照 fundamental.revenue_momentum，
+    差別只是「每個月都算一次」而不是只算最後一個月；每一列只用該月以前的資料，沒有前視。"""
+    if rev is None or rev.empty:
+        return {}
+    cols = ["ym", "code", "revenue"] + [c for c in ("revenue_last_year", "announce_date") if c in rev.columns]
+    df = rev[cols].copy()
+    df["revenue"] = pd.to_numeric(df["revenue"], errors="coerce")
+    df["off"] = pd.to_numeric(df["revenue_last_year"], errors="coerce") if "revenue_last_year" in df else np.nan
+    df["ann"] = df["announce_date"] if "announce_date" in df else None
+    df = df.dropna(subset=["ym", "code", "revenue"])
+    df = df[df["ym"].astype(str).str.match(r"^\d{4}-(0[1-9]|1[0-2])$", na=False)]
+    df = df.drop_duplicates(["code", "ym"], keep="last")
+    df["mi"] = df["ym"].str[:4].astype(int) * 12 + df["ym"].str[5:7].astype(int)
+    out: dict[str, list[dict]] = {}
+    for code, g in df.sort_values(["code", "mi"]).groupby("code"):
+        mis, rvs = g["mi"].astype(int).tolist(), g["revenue"].astype(float).tolist()
+        offs, yms, anns = g["off"].tolist(), g["ym"].tolist(), g["ann"].tolist()
+        val = dict(zip(mis, rvs))
+        off = {m: float(o) for m, o in zip(mis, offs) if _isn(o)}
+
+        def tot(ids):
+            vs = [val.get(i) for i in ids]
+            return None if any(v is None for v in vs) else float(sum(vs))
+        rows, streak, hi = [], 0, -math.inf
+        for i, m in enumerate(mis):
+            r = rvs[i]
+            yoy = _pct(r, off.get(m, val.get(m - 12)))
+            mom = _pct(r, val.get(m - 1))
+            year, month = (m - 1) // 12, (m - 1) % 12 + 1
+            yoy_adj = yoy
+            if month == 2:
+                a, b = tot([year * 12 + 1, year * 12 + 2]), tot([(year - 1) * 12 + 1, (year - 1) * 12 + 2])
+                jf = _pct(a, b) if a is not None and b is not None else NAN
+                if _isn(jf):
+                    yoy_adj = jf
+            streak = (1 + (streak if (i > 0 and mis[i - 1] == m - 1) else 0)) if (_isn(yoy) and yoy > 0) else 0
+            hi = max(hi, r)
+            if i == 0:                       # 同 revenue_momentum：不到兩筆資料的不給
+                continue
+            rows.append({"p": m, "a": avail_date(rev_legal(yms[i]), anns[i]), "ry": yoy_adj, "rs": streak,
+                         "rec": 1 if r >= hi else 0, "rm": mom})
+        out[str(code)] = rows
+    return out
+
+
+# ------------------------------------------------------------------ 推導：財報
+def fin_rows(fin: pd.DataFrame, bal: pd.DataFrame | None) -> dict[str, dict[str, list[dict]]]:
+    """每檔每一季一列，三組序列：inc（gm、ep）、bal（debt）、roe。
+    單季值先把證交所來源的累計數還原（fundamental._decumulate）；近四季要四季連續，缺一季就不給（不拿三季湊）。"""
+    from . import fundamental as F
+    if fin is None or fin.empty:
+        return {}
+    f = fin.copy()
+    for c in ("year", "quarter"):
+        f[c] = pd.to_numeric(f[c], errors="coerce")
+    f = f.dropna(subset=["year", "quarter", "code"])
+    f["qidx"] = f["year"].astype(int) * 4 + f["quarter"].astype(int)
+    f = f.sort_values(["code", "qidx"]).drop_duplicates(["code", "qidx"], keep="last")
+    if "announce_date" not in f.columns:
+        f["announce_date"] = np.nan
+    f = F._decumulate(f)
+    bq: dict[tuple[str, int], tuple[float, float, str]] = {}
+    bq_by: dict[str, dict[int, tuple[float, float, str]]] = {}
+    if bal is not None and not bal.empty:
+        b = bal.copy()
+        for c in ("year", "quarter"):
+            b[c] = pd.to_numeric(b[c], errors="coerce")
+        b = b.dropna(subset=["year", "quarter", "code"])
+        b["qidx"] = b["year"].astype(int) * 4 + b["quarter"].astype(int)
+        b = b.sort_values(["code", "qidx"]).drop_duplicates(["code", "qidx"], keep="last")
+        ann = b["announce_date"] if "announce_date" in b else pd.Series([None] * len(b), index=b.index)
+        for code, qi, ta, eq, yy, qq, an in zip(b["code"].astype(str), b["qidx"].astype(int),
+                                                pd.to_numeric(b["total_assets"], errors="coerce"),
+                                                pd.to_numeric(b["equity_parent"], errors="coerce"),
+                                                b["year"].astype(int), b["quarter"].astype(int), ann):
+            bq[(code, qi)] = (float(ta) if _isn(ta) else NAN, float(eq) if _isn(eq) else NAN,
+                              avail_date(qtr_legal(yy, qq), an))
+            bq_by.setdefault(code, {})[qi] = bq[(code, qi)]
+    out: dict[str, dict[str, list[dict]]] = {}
+    for code, g in f.groupby("code"):
+        code = str(code)
+        q = g["qidx"].astype(int).tolist()
+        yr, qt = g["year"].astype(int).tolist(), g["quarter"].astype(int).tolist()
+        ann = g["announce_date"].tolist()
+        eps = pd.to_numeric(g["eps"], errors="coerce").tolist()
+        ni = pd.to_numeric(g["net_income"], errors="coerce").tolist()
+        gp = pd.to_numeric(g["gross_profit"], errors="coerce").tolist()
+        rv = pd.to_numeric(g["revenue"], errors="coerce").tolist()
+        inc, roe = [], []
+        for i in range(len(q)):
+            a_inc = avail_date(qtr_legal(yr[i], qt[i]), ann[i])
+            gm = float(gp[i] / rv[i] * 100) if (_isn(gp[i]) and _isn(rv[i]) and rv[i]) else NAN
+            complete = i >= 3 and q[i] - q[i - 3] == 3
+            e4 = n4 = NAN
+            if complete:
+                es, ns = eps[i - 3:i + 1], ni[i - 3:i + 1]
+                e4 = float(sum(es)) if all(_isn(x) for x in es) else NAN
+                n4 = float(sum(ns)) if all(_isn(x) for x in ns) else NAN
+            ep = NAN if not _isn(e4) else (0 if float(np.round(e4, 6)) <= 0 else 1)
+            inc.append({"p": q[i], "a": a_inc, "gm": gm, "ep": ep})
+            b_ = bq.get((code, q[i]))
+            if b_ is not None and _isn(n4) and _isn(b_[1]) and b_[1] > 0:
+                roe.append({"p": q[i], "a": max(a_inc, b_[2]), "roe": float(n4 / b_[1] * 100)})
+        bal_rows = []
+        for qi, (ta, eq, a_b) in bq_by.get(code, {}).items():
+            v = NAN
+            if _isn(ta) and _isn(eq) and ta > 0:
+                v = float((1 - eq / ta) * 100)
+                v = v if 0 <= v <= 100 else NAN        # 同 explore.debt_ratios：算出 < 0 或 > 100 是資料異常，不給
+            bal_rows.append({"p": qi, "a": a_b, "debt": v})
+        out[code] = {"inc": inc, "bal": bal_rows, "roe": roe}
+    return out
+
+
+# ------------------------------------------------------------------ 分片輸出
+def _num(x, nd=4):
+    if x is None or not _isn(x):
+        return None
+    r = round(float(x), nd)
+    return int(r) if r == int(r) else r
+
+
+def _pack_rows(rows: list[dict], keys: list[str], cut: str) -> dict | None:
+    """依（可用日、期別）排序；只留可用日 ≥ cut 的列，外加 cut 之前最後一筆（as-of 起點）。"""
+    rows = sorted(rows, key=lambda r: (r["a"], r["p"]))
+    keep = [r for r in rows if r["a"] >= cut]
+    before = [r for r in rows if r["a"] < cut]
+    if before:
+        keep = [before[-1]] + keep
+    if not keep:
+        return None
+    d = {"p": [int(r["p"]) for r in keep], "a": [day_num(r["a"]) for r in keep]}
+    for k in keys:
+        nd = 4 if k not in ("rs", "rec", "ep") else 0
+        d[k] = [_num(r[k], nd) for r in keep]
+    return d
+
+
+def _first_avail(rows_by_code: dict) -> str | None:
+    best = None
+    for rs in rows_by_code.values():
+        for r in (rs if isinstance(rs, list) else [x for v in rs.values() for x in v]):
+            if best is None or r["a"] < best:
+                best = r["a"]
+    return best
+
+
+def rev_payload(rev: pd.DataFrame, first_date: str) -> tuple[dict, str | None]:
+    rows = rev_rows(rev)
+    cut = (pd.Timestamp(first_date) - pd.Timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
+    codes = {}
+    for c, rs in rows.items():
+        d = _pack_rows(rs, ["ry", "rs", "rec", "rm"], cut)
+        if d:
+            codes[c] = d
+    return {"v": 1, "kind": "rev", "series": {"rev": codes}}, _first_avail(rows)
+
+
+def fin_payload(fin: pd.DataFrame, bal: pd.DataFrame, first_date: str) -> tuple[dict, str | None]:
+    rows = fin_rows(fin, bal)
+    cut = (pd.Timestamp(first_date) - pd.Timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
+    series = {"inc": {}, "bal": {}, "roe": {}}
+    for c, ser in rows.items():
+        for name, keys in (("inc", ["gm", "ep"]), ("bal", ["debt"]), ("roe", ["roe"])):
+            d = _pack_rows(ser[name], keys, cut)
+            if d:
+                series[name][c] = d
+    return {"v": 1, "kind": "fin", "series": series}, _first_avail(rows)
+
+
+INST_COLS = (("foreign_total", "f"), ("trust", "t"), ("inst_total", "d"))
+MARGIN_COLS = (("margin_balance", "mb"), ("short_balance", "sb"))
+
+
+def daily_payload(kind: str, df: pd.DataFrame, p: BP.Panel, year: int, half: int = 0) -> dict:
+    """法人／融資券某一年（或上下半年）的逐日序列，日期軸＝回測面板的交易日。只收該段內曾通過流動性門檻的代號（含已下市）。
+    inst 一檔三組（f 外資、t 投信、d 合計，單位張＝股數÷1000，保留正負號與小數，連買判斷用）；margin 兩組（mb 融資餘額、sb 融券餘額，張）。
+    沒有資料列的日子存 null（不是 0）。"""
+    cols = INST_COLS if kind == "inst" else MARGIN_COLS
+    ds = np.array([str(d) for d in p.dates])
+    my = np.array([d.startswith(str(year)) for d in ds])
+    m = np.array([a and (half == 0 or (d[5:7] <= "06") == (half == 1)) for a, d in zip(my, ds)])
+    if not m.any():
+        return {}
+    i0, i1 = int(np.argmax(m)), int(len(m) - np.argmax(m[::-1]))
+    dates = ds[i0:i1].tolist()
+    # 代號名單用「整年」判斷（不是只看這半年）：切不切半年，同一檔的資料範圍都一樣，連買天數不會因為分片切法不同而變
+    y0, y1 = int(np.argmax(my)), int(len(my) - np.argmax(my[::-1]))
+    liq = (p.tv20.iloc[y0:y1] >= BP.MIN_TV).any(axis=0)
+    uni = set(str(c) for c in p.codes[liq.to_numpy()])
+    sub = df[df["date"].astype(str).str.slice(0, 10).between(dates[0], dates[-1]) & df["code"].astype(str).isin(uni)].copy()
+    sub["date"] = sub["date"].astype(str).str.slice(0, 10)
+    sub["code"] = sub["code"].astype(str)
+    sub = sub.drop_duplicates(["date", "code"], keep="last")
+    codes = {}
+    if not sub.empty:
+        mats = {k: sub.pivot(index="date", columns="code", values=c).reindex(index=dates) for c, k in cols if c in sub}
+        exist_col = cols[0][1] if cols[0][1] in mats else next(iter(mats))
+        for code in mats[exist_col].columns:
+            ex = mats[exist_col][code].notna().to_numpy()
+            if kind == "inst":      # 該列存在但某欄空值＝0（同 explore.buy_streak 的 fillna(0)）
+                ex = ex | np.any([mats[k][code].notna().to_numpy() for k in mats], axis=0)
+            if not ex.any():
+                continue
+            first, last = int(np.argmax(ex)), int(len(ex) - 1 - np.argmax(ex[::-1]))
+            e = {"i": first}
+            for k, mat in mats.items():
+                arr = mat[code].to_numpy()[first:last + 1]
+                if kind == "inst":
+                    e[k] = [None if not ex[first + j] else _num(0 if not _isn(v) else v / 1000, 3) for j, v in enumerate(arr)]
+                else:
+                    e[k] = [_num(v, 3) for v in arr]
+            codes[code] = e
+    return {"v": 1, "kind": kind, "year": year, "half": half, "dates": dates, "codes": codes}
+
+
+def _gz_kb(t: str) -> int:
+    return round(len(gzip.compress(t.encode(), 6)) / 1024)
+
+
+def _write_daily(kind: str, df: pd.DataFrame, p: BP.Panel, out_dir: Path) -> list[dict]:
+    info = []
+    for y in sorted({int(str(d)[:4]) for d in p.dates}):
+        pay = daily_payload(kind, df, p, y)
+        if not pay or not pay["codes"]:
+            continue
+        t = json.dumps(pay, separators=(",", ":"))
+        parts = [(0, pay, t)]
+        if len(gzip.compress(t.encode(), 6)) > BP.SHARD_SPLIT_GZ:       # 同技術面：單片壓縮後超過門檻就切上下半年
+            parts = []
+            for half in (1, 2):
+                ph = daily_payload(kind, df, p, y, half)
+                if ph and ph["codes"]:
+                    parts.append((half, ph, json.dumps(ph, separators=(",", ":"))))
+        for half, ph, th in parts:
+            name = f"bt_{kind}_{y}.json" if half == 0 else f"bt_{kind}_{y}h{half}.json"
+            (out_dir / name).write_text(th, encoding="utf-8")
+            info.append({"file": name, "year": y, "half": half, "raw_kb": round(len(th) / 1024), "gz_kb": _gz_kb(th),
+                         "codes": len(ph["codes"]), "days": len(ph["dates"])})
+            log.info("寫出 %s（%d KB，壓縮後 %d KB，%d 檔）", name, info[-1]["raw_kb"], info[-1]["gz_kb"], info[-1]["codes"])
+    return info
+
+
+def write_hist(p: BP.Panel, out_dir: Path, *, inst=None, margin=None, rev=None, fin=None, bal=None,
+               froms: dict | None = None) -> dict:
+    """寫歷史面板並把摘要併進 bt_manifest.json 的 hist 欄（要在 bt_panel.write_shards 之後呼叫，write_shards 會重寫 manifest）。
+    froms：{資料集: 該資料集在資料湖的最早日期}，前端用來拒絕「回測起始日早於資料起點」。回傳 hist 摘要。"""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for pat in ("bt_inst_*.json", "bt_margin_*.json", "bt_rev.json", "bt_fin.json"):    # 切法每天可能不同，舊檔留著前端會雙載
+        for old in out_dir.glob(pat):
+            old.unlink()
+    first = str(p.dates[0])
+    froms = dict(froms or {})
+    hist: dict = {}
+    for kind, df in (("inst", inst), ("margin", margin)):
+        if df is None or len(df) == 0:
+            continue
+        sh = _write_daily(kind, df, p, out_dir)
+        if sh:
+            hist[kind] = {"from": froms.get(kind) or str(df["date"].astype(str).str.slice(0, 10).min()), "shards": sh}
+    for kind, pay_fn, args in (("rev", rev_payload, (rev, first)), ("fin", fin_payload, (fin, bal, first))):
+        src = args[0]
+        if src is None or len(src) == 0:
+            continue
+        pay, fa = pay_fn(*args)
+        t = json.dumps(pay, separators=(",", ":"))
+        name = f"bt_{kind}.json"
+        (out_dir / name).write_text(t, encoding="utf-8")
+        n = max(len(v) for v in pay["series"].values()) if pay["series"] else 0
+        hist[kind] = {"from": froms.get(kind) or fa, "shards": [{"file": name, "year": 0, "half": 0, "raw_kb": round(len(t) / 1024),
+                                                                "gz_kb": _gz_kb(t), "codes": n, "days": 0}]}
+        log.info("寫出 %s（%d KB，壓縮後 %d KB）", name, hist[kind]["shards"][0]["raw_kb"], hist[kind]["shards"][0]["gz_kb"])
+    mf = out_dir / "bt_manifest.json"
+    man = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else {"v": 1, "shards": []}
+    man["hist"] = hist
+    mf.write_text(json.dumps(man, separators=(",", ":")), encoding="utf-8")
+    return hist
+
+
+def _lake_from(table: str, col: str = "date") -> str | None:
+    """資料表在資料湖裡的最早日期（只讀最早那一年的分割檔，不載整張表）。"""
+    from .. import config
+    from ..util import store
+    d = config.DATA / table
+    ys = sorted(int(x.name.split("=")[1]) for x in d.glob("year=*") if x.name.split("=")[1].isdigit()) if d.exists() else []
+    if not ys:
+        return None
+    df = store.read(table, years=[ys[0]])
+    return str(df[col].astype(str).str.slice(0, 10).min()) if not df.empty else None
+
+
+def write_from_lake(p: BP.Panel, out_dir: Path) -> dict:
+    """從資料湖讀五張表並寫歷史面板（build_payload 與手動驗證共用）。法人／融資只讀面板涵蓋的年份。"""
+    from ..util import store
+    ys = sorted({int(str(d)[:4]) for d in p.dates})
+    kw = dict(
+        inst=store.read("inst_daily", years=ys), margin=store.read("margin_daily", years=ys),
+        rev=store.read("revenue_monthly"), fin=store.read("financial_q"), bal=store.read("balance_q"),
+        froms={"inst": _lake_from("inst_daily"), "margin": _lake_from("margin_daily")})
+    return write_hist(p, out_dir, **kw)
+
+
+# ------------------------------------------------------------------ 載入與 as-of 對齊（JS 版是 site/bt/bt_hist.js）
+class Hist:
+    """parts：{'inst':[分片…], 'margin':[分片…], 'rev': 檔, 'fin': 檔}（bt_hist 寫出的 JSON 物件）；froms：{資料集: 最早日期}。
+    dates：回測面板的日期軸（引擎吃的那一條）。逐日序列對齊到這條軸；as-of 序列依「可用日 ≤ 該日」取當時最新一期。"""
+
+    def __init__(self, dates, parts: dict, froms: dict | None = None):
+        self.dates = [str(d) for d in dates]
+        self.D = len(self.dates)
+        self.idx = {d: i for i, d in enumerate(self.dates)}
+        self.dn = [day_num(d) for d in self.dates]
+        self.froms = dict(froms or {})
+        self.have = {k for k, v in parts.items() if v}
+        self.seg = {"inst": {}, "margin": {}}
+        for kind in ("inst", "margin"):
+            for sh in parts.get(kind) or []:
+                gi = [self.idx.get(d, -1) for d in sh["dates"]]
+                for code, e in sh["codes"].items():
+                    n = len(next(v for k, v in e.items() if k != "i"))
+                    ix = [gi[e["i"] + k] for k in range(n)]
+                    self.seg[kind].setdefault(code, []).append((ix, e))
+        self.ser = {}
+        for kind in ("rev", "fin"):
+            if parts.get(kind):
+                self.ser.update(parts[kind]["series"])
+
+    def daily(self, kind: str, code: str, key: str) -> list[float]:
+        out = [NAN] * self.D
+        for ix, e in self.seg[kind].get(code, ()):
+            arr = e[key]
+            for k, g in enumerate(ix):
+                if g >= 0 and arr[k] is not None:
+                    out[g] = float(arr[k])
+        return out
+
+    def asof(self, sname: str, code: str, key: str) -> list[float]:
+        """每個日期 as-of 的欄位值（沒有可用的列或該欄空值＝NaN）。同期別多筆（重編）取排序較後者。"""
+        s = self.ser.get(sname, {}).get(code)
+        out = [NAN] * self.D
+        if not s:
+            return out
+        A, P, V = s["a"], s["p"], s[key]
+        n, ptr, best, bestp = len(A), 0, -1, 0
+        for d in range(self.D):
+            dn = self.dn[d]
+            while ptr < n and A[ptr] <= dn:
+                if best < 0 or P[ptr] >= bestp:
+                    best, bestp = ptr, P[ptr]
+                ptr += 1
+            if best >= 0 and V[best] is not None:
+                out[d] = float(V[best])
+        return out
+
+
+def _streak_vals(x: list[float], ok) -> list[float]:
+    """逐日連續天數：該日沒資料列（NaN）→ 算不出來（NaN）且不中斷之前的連買；有資料列 → 符合就 +1、不符合歸 0。"""
+    out, run = [NAN] * len(x), 0
+    for d, v in enumerate(x):
+        if v != v:
+            continue
+        run = run + 1 if ok(d) else 0
+        out[d] = float(run)
+    return out
+
+
+def f_values(h: Hist, f: str, code: str) -> list[float]:
+    """欄位 f 在每個交易日的值（NaN＝算不出來）。r5 不在這裡（走技術面 ret_n）。"""
+    if f in ("bd", "td", "fd", "ftd"):
+        F_, T_, D_ = h.daily("inst", code, "f"), h.daily("inst", code, "t"), h.daily("inst", code, "d")
+        if f == "bd":
+            return _streak_vals(D_, lambda d: D_[d] > 0)
+        if f == "td":
+            return _streak_vals(T_, lambda d: T_[d] > 0)
+        if f == "fd":
+            return _streak_vals(F_, lambda d: F_[d] > 0)
+        return _streak_vals(F_, lambda d: F_[d] > 0 and T_[d] > 0)
+    if f == "mg5":
+        mb = h.daily("margin", code, "mb")
+        out = [NAN] * h.D
+        for d in range(MG_N, h.D):
+            a, b = mb[d], mb[d - MG_N]
+            if a == a and b == b and b >= MG_MIN:
+                out[d] = (a / b - 1) * 100
+        return out
+    if f == "ssr":
+        mb, sb = h.daily("margin", code, "mb"), h.daily("margin", code, "sb")
+        return [(sb[d] / mb[d] * 100) if (mb[d] == mb[d] and sb[d] == sb[d] and mb[d] > 0) else NAN for d in range(h.D)]
+    if f == "sbal":
+        return h.daily("margin", code, "sb")
+    s, k = SER[f]
+    return h.asof(s, code, k)
+
+
+def coverage_refusal(h: Hist | None, needs, start: str) -> str | None:
+    """回測起始日早於資料起點就拒絕（不是靜默回傳）；回傳原因或 None。needs 照字母順序檢查，與 JS 一致。"""
+    for ds in sorted(needs):
+        fr = h.froms.get(ds) if h is not None else None
+        if fr and start < fr:
+            return f"{DS_LABEL[ds]}資料自 {fr} 起才有，晚於回測起始日 {start}，不能回測"
+    return None
+
+
+def f_state(h: Hist, cond: dict, code: str, valid) -> list[int]:
+    """一個基本面／籌碼面條件在每個交易日的狀態：-1 算不出來、0 不成立、1 成立。沒有成交列的日子一律 -1。"""
+    val = f_values(h, cond["f"], code)
+    cmp, thr = OPS[cond["op"]], float(cond["v"])
+    return [(1 if cmp(val[d], thr) else 0) if (valid[d] and val[d] == val[d]) else -1 for d in range(h.D)]
