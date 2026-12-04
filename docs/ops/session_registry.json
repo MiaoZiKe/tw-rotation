@@ -33,9 +33,9 @@
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
         "②影片 S-04 整機": "session_018gakVRqyL2wDLLDWWYWYAN",
-        "②影片 S-02 參考設計": "session_018gakVUyvedzMPEoCCHKytf",
         "②影片 S-03 準系統": "session_018gakVRBu7KwsDNxi9Y2XFA",
-        "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH"
+        "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH",
+        "②影片 S-05 機櫃": "session_018gakVSSGLfFa3Hvhodj5Q6"
       },
       "triggers": {
         "trig_011apDJo9Bn6f7AHFhsAvHby": "②發文監工 17:47／18:47／22:47",
