@@ -14,7 +14,8 @@ hook_type: 問句（接上一支）
 
 - status 寫 draft，等 Andy 回「核准」才改 approved。成片來源：ai-mp4 的 out/tech-amat.v1.mp4（72.4 秒、md5 前 8 碼 7ce30c35）。⚠ 同 ASML：lessons 第 89 條要求機台擬真度與物理專業度 ≥8，ai-mp4 README 記的複審是 機台 7／物理 7.5，第三次評分未做，Andy 還沒看過成片；換版時只換 tech-amat.mp4 與 cover.jpg（網站 site/media/tech/20261210v_amat/ 同步換）。
 - 法遵 2026-11-27 審過：貼文文案、IG 私訊與 Threads 回覆、網站文章公司段無投資建議、無個股推薦或目標價，公司描述中立且標出處；「答案是應用材料」改「其中一家大廠是」（沉積不只一家供應商），網站文章結論句同步，其餘原樣通過；dm_config 已從 legal_pending 拿掉。
-- 排程：2026-12-10（四）20:00（`TZ=Asia/Taipei date -d 2026-12-10 +%A`＝Thursday），照 docs/marketing/channels/tc/schedule_1203.md。
+- 排程：2026-12-10（四）18:00（`TZ=Asia/Taipei date -d 2026-12-10 +%A`＝Thursday），照 docs/marketing/channels/tc/schedule_1203.md。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 18:00（與 12-05 相差 5 天）。
 - 影片：1080×1920、30fps。封面取影片 2 秒畫面：0.5 秒那格字幕只有「上集說曝光前」半句，所以改取 2 秒（kicker「接上集：先鋪薄膜」＋大字「誰來鋪薄膜？」，字幕「要先鋪薄膜」）。
 - 內容用 ai-mp4 videos/tech-amat/ 的 script.json（旁白為主文骨架）、research.md（數字與出處）、physics-spec.md（只確認構造與物理說法）。不寫 research 第七節「片中不講」：台灣營收占比、腔數、噴頭孔數、溫度、植入深度、市占數字；單一報導的帆宣、翔名、瑞耘、光洋科不寫。
 - 系列 2「代工的供應商」第 8 集：上一支 ASML（曝光機，結尾說「下一支來看鋪薄膜的應用材料」），下一支科林研發（蝕刻）。

@@ -1,7 +1,7 @@
 ---
 channel: tc
 status: approved
-scheduled_at: 2026-12-27T18:00+08:00
+scheduled_at: 2026-12-27T17:00+08:00
 weekday: 日
 platforms: ig, threads
 media: video
@@ -14,7 +14,8 @@ hook_type: 問句（接上一支）
 
 - status 寫 approved：Andy 11-29「其餘影片 ok 除了那個配音的」（他看過 v1 成片）。成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-compound.v1.mp4（67.7 秒、1080×1920、30fps、md5 7dd44a5b5b960d845a0ca44a33906adc）。審片紀錄見 ai-mp4 videos/tech-compound/README.md。換版時只換 tech-compound.mp4 與 cover.jpg（網站 site/media/tech/20261227v_compound/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵 2026-11-29 審過：原樣通過。貼文文案、IG 私訊、Threads 回覆、網站文章（含相關公司欄）：無投資建議、無個股推薦或目標價，公司描述中立且標出處，市占不寫；網站文章相關公司欄放股票代號比照 probe2 先例（只列代號與產業分工，附「本文只說明產業分工」）；dm_config 已從 legal_pending 拿掉。
-- 排程：2026-12-27（日）18:00（`TZ=Asia/Taipei date -d 2026-12-27 +%a` 算出），中游補充篇 M1～M6 排 12/25～12/30（handoff_20261129.md）；時間照 lessons 第 95 條固定 18:00。
+- 排程：2026-12-27（日）17:00（`TZ=Asia/Taipei date -d 2026-12-27 +%a` 算出），中游補充篇 M1～M6 排 12/25～12/30（handoff_20261129.md）；時間照 lessons 第 95 條固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 22 天）。
 - 影片：封面取第 40 幀（約 1.3 秒，script.json cover.frame）：kicker「接上集：矽撐不住高壓」＋大字「那換什麼？」。
 - 內容用 ai-mp4 videos/tech-compound/ 的 script.json（旁白為主文骨架）、research.md（狀態標籤與出處）；數字只用 research 有出處的。
 - 鏈：上一支 12/26 M2 記憶體製造（片頭「前一集說矽撐不住」）；下一支 12/28 M4 再生晶圓（片尾「下一集看再生晶圓」）。

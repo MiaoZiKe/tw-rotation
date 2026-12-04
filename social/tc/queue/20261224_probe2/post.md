@@ -15,6 +15,7 @@ hook_type: 問句（接上一支）
 - status 寫 approved：Andy 11-27 22:52「上面有的影片都 OK」（他看過成片）。成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-probe2.v2.mp4（60.7 秒、1080×1920、30fps、md5 e04de1399587507ef088336a105b8d79）。2026-11-29 由 v1 換成 v2：只改片尾，預告改成中游補充篇 M1「成熟製程代工」（v1 是預告晶圓切割）；Andy 11-29「其餘影片 ok 除了那個配音的」。v1 保留在 renders/series2。審片紀錄見 ai-mp4 videos/tech-probe2/README.md。換版時只換 tech-probe2.mp4 與 cover.jpg（網站 site/media/tech/20261224v_probe2/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵 2026-11-27 審過：貼文文案、IG 私訊與 Threads 回覆無投資建議、無個股推薦或目標價，公司描述中立且標出處，原樣通過；dm_config 已從 legal_pending 拿掉。
 - 排程：2026-12-24（四）18:00（`TZ=Asia/Taipei date -d 2026-12-24 +%a` 算出），日期照 docs/marketing/channels/tc/series_plan.md（2-11 科磊＝12/13 起每天一集）；時間照 lessons 第 95 條固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 18:00（與 12-05 相差 19 天）。
 - 影片：封面取 5.5 秒畫面（11-29 改從 v2 取，畫面同 v1、時間條改 1:00）：kicker「接上集：好幾萬根針」＋大字「誰做得出來？」。
 - 內容用 ai-mp4 videos/tech-probe2/ 的 script.json（旁白為主文骨架）、research.md（狀態標籤與出處）；數字只用 research 有出處的。
 - 系列 2「代工的供應商」第 22 集（系列收尾）：上一支 12/23 探針卡-1（片頭「前一集，一張探針卡有好幾萬根針」），下一支 12/25 中游補充篇 M1 成熟製程代工（v2 片尾「那每顆晶片，都要用最先進的製程嗎？下一集，看成熟製程代工」；2026-11-29 改，原本預告 12/31 晶圓切割，晶圓切割改接 12/30 M6）。

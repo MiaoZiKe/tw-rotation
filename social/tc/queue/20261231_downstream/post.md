@@ -1,7 +1,7 @@
 ---
 channel: tc
 status: approved
-scheduled_at: 2026-12-31T18:00+08:00
+scheduled_at: 2026-12-31T17:00+08:00
 weekday: 四
 platforms: ig, threads
 media: video
@@ -15,7 +15,8 @@ hook_type: 問句（接上一支）
 - 核准紀錄：Andy 2026-11-30 核准下游總覽發文排程（v4 成片已 PASS）。系列 3 順延已一併套用（見下一條）。
 - 成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-downstream.v4.mp4（66.4 秒、1080×1920，md5 3a90477e5033ba86d9221579526430f8；Andy 11-30 PASS，+2dB 高架後製版）；封面取成片第 40 幀。v4 旁白與文案逐句對過，文案未改，法遵 11-30 結論沿用。
 - 系列 3 順延（lessons #103③）：已套用，12/31 dicing 順延 1/1，其後各支各順延一天，12/31 只剩本篇。
-- 排程：2026-12-31（四）18:00（`TZ=Asia/Taipei date -d 2026-12-31 +%A` 算出），時間照 lessons 第 95 條固定 18:00。
+- 排程：2026-12-31（四）17:00（`TZ=Asia/Taipei date -d 2026-12-31 +%A` 算出），時間照 lessons 第 95 條固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 26 天）。
 - 封面：取成片第 40 幀（片頭問句大字＋片名卡），縮圖看過無重疊；封面字照成片（script.json cover 欄）。
 - 鏈：上一支 M6 材料分析與故障分析（12/30，片尾預告「看晶圓切割」，本片開頭「前一集說要切晶圓…先看整個下游」接上），下一支 3-1 晶圓切割與薄化（順延後 1/1）。
 - 內容依 ai-mp4 assets/tech-downstream/video/script.json 的旁白與每幕 sources；數字只用旁白已有、有出處的（估算有標）。

@@ -1,7 +1,7 @@
 ---
 channel: tc
 status: approved
-scheduled_at: 2026-12-09T18:00+08:00
+scheduled_at: 2026-12-09T17:00+08:00
 weekday: 三
 platforms: ig, threads
 media: video
@@ -14,7 +14,8 @@ hook_type: 問句（接上一支）＋反差（全世界只有一家）
 
 - status 寫 draft，等 Andy 回「核准」才改 approved。成片來源：ai-mp4 的 out/tech-asml.v1.mp4（69.4 秒、md5 前 8 碼 ced4f7f9），未重渲。⚠ lessons 第 89 條：ASML v1 被評專業度 6 分，成片 Andy 還沒說 OK，要不要重做爆炸分解版由 Andy／CEO 決定；影片換版時只換 tech-asml.mp4 與 cover.jpg。
 - 法遵 2026-11-27 審過：貼文文案、IG 私訊與 Threads 回覆、網站文章公司段無投資建議、無個股推薦或目標價，公司描述中立且標出處；原樣通過；dm_config 已從 legal_pending 拿掉。
-- 排程：2026-12-09（三）18:00（`TZ=Asia/Taipei date -d 2026-12-09 +%A` 驗算＝Wednesday），照 docs/marketing/channels/tc/schedule_1203.md。tc_post 照 scheduled_at 發，再套 per_day／min_gap_hours 順延。
+- 排程：2026-12-09（三）17:00（`TZ=Asia/Taipei date -d 2026-12-09 +%A` 驗算＝Wednesday），照 docs/marketing/channels/tc/schedule_1203.md。tc_post 照 scheduled_at 發，再套 per_day／min_gap_hours 順延。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 4 天）。
 - 影片：1080×1920、30fps。封面：影片 0.5 秒畫面（kicker「接上集：看曝光機」＋大字「誰做得出來？」，完整句，不是半句）。
 - 內容只用 ai-mp4 videos/tech-asml/ 的 research.md、script.json（旁白為主文骨架）、optics-spec.md（只用於確認錫滴、真空、收集鏡的說法，不加沒有兩來源的數字）。不寫 research 第五節「片中不講」的項目（在台員工 5,000 人、高雄、2%）。
 - 系列 2「代工的供應商」第 7 集：上一支光阻-2 講塗佈顯影機（結尾說「下一篇來看艾司摩爾」），這支講曝光機誰做。片尾預告下一支應用材料（已排 12/10）。

@@ -15,6 +15,7 @@ hook_type: 問句（接上一支）
 - status 寫 approved：Andy 11-27 22:52「上面有的影片都 OK」（他看過成片）。成片來源：ai-mp4 的 out/tech-parts.v1.mp4（58.7 秒、1080×1920、30fps、md5 cbc2514b8946464263f0e5ffb41bff22）。審片紀錄見 ai-mp4 videos/tech-parts/README.md。換版時只換 tech-parts.mp4 與 cover.jpg（網站 site/media/tech/20261220v_parts/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵 2026-11-27 審過：貼文文案、IG 私訊與 Threads 回覆無投資建議、無個股推薦或目標價，公司描述中立且標出處，原樣通過；dm_config 已從 legal_pending 拿掉。
 - 排程：2026-12-20（日）18:00（`TZ=Asia/Taipei date -d 2026-12-20 +%a` 算出），日期照 docs/marketing/channels/tc/series_plan.md（2-11 科磊＝12/13 起每天一集）；時間照 lessons 第 95 條固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 18:00（與 12-05 相差 15 天）。
 - 影片：封面取 5.33 秒畫面：kicker「接上集：研磨墊磨壞就換」＋大字「一直被打薄」。
 - 內容用 ai-mp4 videos/tech-parts/ 的 script.json（旁白為主文骨架）、research.md（狀態標籤與出處）；數字只用 research 有出處的。
 - 系列 2「代工的供應商」第 18 集：上一支 12/19 研磨墊（片頭「前一集，研磨墊磨壞就換」），下一支 12/21 無塵室（片尾「零件和機台，都放在一個超乾淨的房間」）。

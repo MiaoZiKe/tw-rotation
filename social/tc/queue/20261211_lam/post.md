@@ -1,7 +1,7 @@
 ---
 channel: tc
 status: approved
-scheduled_at: 2026-12-11T18:00+08:00
+scheduled_at: 2026-12-11T17:00+08:00
 weekday: 五
 platforms: ig, threads
 media: video
@@ -14,7 +14,8 @@ hook_type: 問句（接上一支）
 
 - status 寫 draft，等 Andy 回「核准」才改 approved。成片來源：ai-mp4 的 out/tech-lam.v1.mp4（72.8 秒、md5 前 8 碼 e3a17ab6）。⚠ 同 ASML／應用材料：lessons 第 89 條要求專業度 ≥8，ai-mp4 README 記複審是 機台 8（過）／物理 7.5，第 2 輪 4 條已修、最後一次評分未做，Andy 還沒看過成片；換版時只換 tech-lam.mp4 與 cover.jpg（網站 site/media/tech/20261211v_lam/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵 2026-11-27 審過：貼文文案、IG 私訊與 Threads 回覆、網站文章公司段無投資建議、無個股推薦或目標價，公司描述中立且標出處；原樣通過；dm_config 已從 legal_pending 拿掉。
-- 排程：2026-12-11（五）18:00（`TZ=Asia/Taipei date -d 2026-12-11 +%A`＝Friday），照 docs/marketing/channels/tc/schedule_1203.md。
+- 排程：2026-12-11（五）17:00（`TZ=Asia/Taipei date -d 2026-12-11 +%A`＝Friday），照 docs/marketing/channels/tc/schedule_1203.md。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 6 天）。
 - 影片：1080×1920、30fps。封面取影片 2.6 秒畫面：0.5 秒那格字幕只有「上集說把多的刻掉」半句，所以改取「怎麼刻？」整句出現的 2.6 秒（kicker「接上集：把多的刻掉」＋大字「怎麼刻掉多的？」，字幕「怎麼刻？」）。
 - 內容用 ai-mp4 videos/tech-lam/ 的 script.json（旁白為主文骨架）、research.md（數字與出處）、physics-spec.md（只確認構造與物理說法）。不寫 research 第七節「片中不講」：壓力／功率／溫度／蝕刻速率單一數值、市占百分比、台灣營收占比、Sense.i 腔數；單一來源的「蝕刻產出密度提高 50%」「最深 10 微米」不寫；「零下數十度」明講溫度公司未公開、為示意。
 - 系列 2「代工的供應商」第 9 集：上一支應用材料（結尾說「下一支來看蝕刻機大廠科林研發」），下一支東京威力科創。

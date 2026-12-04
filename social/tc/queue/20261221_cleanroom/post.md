@@ -1,7 +1,7 @@
 ---
 channel: tc
 status: approved
-scheduled_at: 2026-12-21T18:00+08:00
+scheduled_at: 2026-12-21T17:00+08:00
 weekday: 一
 platforms: ig, threads
 media: video
@@ -14,7 +14,8 @@ hook_type: 問句（接上一支）
 
 - status 寫 approved：Andy 11-27 22:52「上面有的影片都 OK」（他看過成片）。成片來源：ai-mp4 的 out/tech-cleanroom.v1.mp4（62.8 秒、1080×1920、30fps、md5 ad3f116d4d671c5aa9d6c28f19479877）。審片紀錄見 ai-mp4 videos/tech-cleanroom/README.md。換版時只換 tech-cleanroom.mp4 與 cover.jpg（網站 site/media/tech/20261221v_cleanroom/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵 2026-11-27 審過：貼文文案、IG 私訊與 Threads 回覆無投資建議、無個股推薦或目標價，公司描述中立且標出處，原樣通過；dm_config 已從 legal_pending 拿掉。
-- 排程：2026-12-21（一）18:00（`TZ=Asia/Taipei date -d 2026-12-21 +%a` 算出），日期照 docs/marketing/channels/tc/series_plan.md（2-11 科磊＝12/13 起每天一集）；時間照 lessons 第 95 條固定 18:00。
+- 排程：2026-12-21（一）17:00（`TZ=Asia/Taipei date -d 2026-12-21 +%a` 算出），日期照 docs/marketing/channels/tc/series_plan.md（2-11 科磊＝12/13 起每天一集）；時間照 lessons 第 95 條固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 16 天）。
 - 影片：封面取 5.97 秒畫面：kicker「接上集：超乾淨的房間也分等級」＋大字「最乾淨一級：10 顆」。
 - 內容用 ai-mp4 videos/tech-cleanroom/ 的 script.json（旁白為主文骨架）、research.md（狀態標籤與出處）；數字只用 research 有出處的。
 - 系列 2「代工的供應商」第 19 集：上一支 12/20 零組件耗材（片頭「前一集說，機台都放在超乾淨的房間」），下一支 12/22 水氣電（片尾「機台還需要水、氣、電」）。

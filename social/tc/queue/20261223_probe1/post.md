@@ -1,7 +1,7 @@
 ---
 channel: tc
 status: approved
-scheduled_at: 2026-12-23T18:00+08:00
+scheduled_at: 2026-12-23T17:00+08:00
 weekday: 三
 platforms: ig, threads
 media: video
@@ -13,7 +13,8 @@ hook_type: 問句（接上一支）
 # 頻道②「科技透明圈」：影片「探針卡：哪顆晶片是好的，怎麼知道」
 
 - status 寫 approved：Andy 11-27 19:15「我剛剛說 OK 的都是可以安排發布」（他 11-27 看過成片說 OK）。法遵 2026-11-27 審過這版文案與留言回覆（可發），dm_config 的 probe1 已從 legal_pending 拿掉。成片來源：ai-mp4 的 out/tech-probe1.v1.mp4（65.9 秒、1080×1920、30fps、md5 前 8 碼 f34efefc）。審片紀錄見 ai-mp4 videos/tech-probe1/README.md。換版時只換 tech-probe1.mp4 與 cover.jpg（網站 site/media/tech/20261223v_probe1/ 同步換，網站用的是同一支重新壓縮的小檔）。
-- 排程：2026-12-23（三）18:00（`TZ=Asia/Taipei date -d 2026-12-23 +%A`＝Wednesday），日期照 docs/marketing/channels/tc/series_plan.md（2-11 科磊＝12/13 起每天一集）；時間照 lessons 第 95 條固定 18:00。
+- 排程：2026-12-23（三）17:00（`TZ=Asia/Taipei date -d 2026-12-23 +%A`＝Wednesday），日期照 docs/marketing/channels/tc/series_plan.md（2-11 科磊＝12/13 起每天一集）；時間照 lessons 第 95 條固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 18 天）。
 - 影片：封面取 1.5 秒畫面：kicker「接上集：水氣電備齊」＋大字「哪顆是好的？」，字幕「哪顆晶片是好的」。
 - 內容用 ai-mp4 videos/tech-probe1/ 的 script.json（旁白為主文骨架）、research.md（狀態標籤與出處）；數字只用 research 有出處的。
 - 系列 2「代工的供應商」第 21 集：上一支 12/22 廠務-2 水氣電（片頭「前一集水氣電備齊，晶圓做完了」），下一支 12/24 探針卡-2 誰在做（片尾「這麼精細的卡，誰做的？下一集看」）。

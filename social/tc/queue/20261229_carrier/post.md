@@ -1,7 +1,7 @@
 ---
 channel: tc
 status: approved
-scheduled_at: 2026-12-29T18:00+08:00
+scheduled_at: 2026-12-29T17:00+08:00
 weekday: 二
 platforms: ig, threads
 media: video
@@ -14,7 +14,8 @@ hook_type: 問句（接上一支）
 
 - status 寫 approved：Andy 11-29「其餘影片 ok 除了那個配音的」（他看過 v1 成片）。成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-carrier.v1.mp4（66.5 秒、1080×1920、30fps、md5 ca5e4cf32bb31dfa97f78105b5c08cd7）。審片紀錄見 ai-mp4 videos/tech-carrier/README.md。換版時只換 tech-carrier.mp4 與 cover.jpg（網站 site/media/tech/20261229v_carrier/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵 2026-11-29 審過：原樣通過。貼文文案、IG 私訊、Threads 回覆、網站文章（含相關公司欄）：無投資建議、無個股推薦或目標價，公司描述中立且標出處，市占不寫；網站文章相關公司欄放股票代號比照 probe2 先例（只列代號與產業分工，附「本文只說明產業分工」）；dm_config 已從 legal_pending 拿掉。家登「晶圓盒也是主力產品」是產品結構描述、有媒體出處，保留；中勤查不到代號，不放代號。
-- 排程：2026-12-29（二）18:00（`TZ=Asia/Taipei date -d 2026-12-29 +%a` 算出），中游補充篇 M1～M6 排 12/25～12/30（handoff_20261129.md）；時間照 lessons 第 95 條固定 18:00。
+- 排程：2026-12-29（二）17:00（`TZ=Asia/Taipei date -d 2026-12-29 +%a` 算出），中游補充篇 M1～M6 排 12/25～12/30（handoff_20261129.md）；時間照 lessons 第 95 條固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 24 天）。
 - 影片：封面取第 40 幀（約 1.3 秒，script.json cover.frame）：kicker「接上集：再生晶圓」＋大字「晶圓盒長怎樣？」。
 - 內容用 ai-mp4 videos/tech-carrier/ 的 script.json（旁白為主文骨架）、research.md（狀態標籤與出處）；數字只用 research 有出處的。
 - 鏈：上一支 12/28 M4 再生晶圓（片頭「前一集說的密封盒」）；下一支 12/30 M6 材料分析與故障分析（片尾「下一集看故障分析」）。

@@ -1,7 +1,7 @@
 ---
 channel: tc
 status: approved
-scheduled_at: 2026-12-13T18:00+08:00
+scheduled_at: 2026-12-13T17:00+08:00
 weekday: 日
 platforms: ig, threads
 media: video
@@ -14,7 +14,8 @@ hook_type: 問句（接上一支）
 
 - status 寫 draft，等 Andy 回「核准」才改 approved。成片來源：ai-mp4 的 out/tech-kla.v3.mp4（82.2 秒、1080×1920、30fps、md5 前 8 碼 cacdee5d）。審片：ai-mp4 README 記初審機台 7／物理 7.0，第 2 輪複審機台 8／物理 8.5 後 5 條已修、最後一次評分未記；Andy 還沒看過成片。換版時只換 tech-kla.mp4 與 cover.jpg（網站 site/media/tech/20261213v_kla/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵 2026-11-27 審過：貼文文案、IG 私訊與 Threads 回覆、網站文章公司段無投資建議、無個股推薦或目標價，公司描述中立且標出處；原樣通過；dm_config 已從 legal_pending 拿掉。
-- 排程：2026-12-13（日）18:00（`TZ=Asia/Taipei date -d 2026-12-13 +%A`＝Sunday），照 docs/marketing/channels/tc/schedule_1203.md。（交辦訊息寫 12/13（六），實際是星期日，照算出來的寫。）
+- 排程：2026-12-13（日）17:00（`TZ=Asia/Taipei date -d 2026-12-13 +%A`＝Sunday），照 docs/marketing/channels/tc/schedule_1203.md。（交辦訊息寫 12/13（六），實際是星期日，照算出來的寫。）
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 8 天）。
 - 影片：封面取 4.2 秒畫面：kicker「接上集：每一步做對了嗎」＋大字「誰來檢查？」，名牌卡 KLA LOGO＋美國國旗＋「檢測機一片一片找」都已亮起，字幕「科磊」。3.2 秒那格英文字幕慢一段（中文「誰來檢查？」配英文 was every step done right?），不取。
 - 內容用 ai-mp4 videos/tech-kla/ 的 script.json（旁白為主文骨架）、research.md（狀態標籤與出處）、physics-spec.md（只確認構造與物理說法）。不寫 research 標「查不到／不採用」的：能抓幾奈米的缺陷、市占「過半」、竹北新總部投資金額（兩種口徑對不上）；電子束量測不說是科磊招牌。
 - 系列 2「代工的供應商」第 11 集：上一支東京威力科創（結尾「怎麼確認每一步都做對？下一集看量測檢測的科磊」），下一支 12/14 台灣自己的設備廠。

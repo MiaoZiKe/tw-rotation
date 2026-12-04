@@ -15,6 +15,7 @@ hook_type: 問句（接上一支）
 - status 寫 approved：Andy 2026-11-29 看過系列 3 後段成片後說「都 OK」。成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-icdist.v1.mp4（commit 15eb170，65.5 秒、1080×1920、30fps、md5 1e55f29ba9f47d12c04795c1a5b1831f）。審片紀錄見 ai-mp4 videos/tech-icdist/README.md。換版時只換 tech-icdist.mp4 與 cover.jpg（網站 site/media/tech/20270112v_icdist/ 同步換，網站用的是同一支重新壓縮的小檔）。
 - 法遵：2026-11-29 法遵審過，可發（無投資建議、無個股推薦或目標價、無股票代號；公司標出處、市占不寫；補「原廠通常只接大客戶（媒體報導）」）。
 - 排程：2027-01-12（二）18:00（`TZ=Asia/Taipei date -d 2027-01-12 +%a` 算出），照 industry_map_order.md 發文順序；時間照 lessons 第 95 條固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 18:00（與 12-05 相差 39 天）。
 - 影片：封面取第 40 幀，看過無重疊（成片已過審，片頭若有「查證截至」框屬 #101 之前已完成、Andy 說 OK 的片，不重渲）。
 - 內容用 ai-mp4 videos/tech-icdist/ 的 script.json（旁白為主文骨架）、research.md（狀態標籤與出處）；數字只用 research 有出處的。
 - 系列 3 下游出貨（IC 通路，發文順序第 13 支）：上一支 最終測試（2027-01-11），下一支 銅箔基板（1/13）。開頭接上一支＋問句，結尾預告下一支＋提問（#31、#40、#81、#47）。

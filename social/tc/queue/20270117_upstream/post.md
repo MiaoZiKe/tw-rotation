@@ -2,7 +2,7 @@
 channel: tc
 status: draft
 scheduled_at: 2027-01-23T18:00:00+08:00
-weekday: 日
+weekday: 六
 platforms: ig, threads
 media: video
 video: tech-upstream.mp4
@@ -16,6 +16,7 @@ hook_type: 問句（獨立開場，lessons #104）
 - 成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-upstream.v5.mp4（104.5 秒、1080×1920，md5 39604fbff62ade85c459021745a2222f；Andy 11-30 PASS）；封面取成片第 40 幀。
 - v6（Andy 2026-12-04 三點）：①「義隆」念 yì（念稿套替身字「益隆」，字幕維持原字）；② 刪禁用字「雲端大廠」，改「幫客戶做客製 AI 晶片」（台積電 OIP 公司說法），文案同步刪「雲端服務商」；③ 發文順序中游→下游→上游，上游是最後一支總覽，片尾改回顧整個上游、不導向晶圓／下一集，文案結尾同步。念稿與畫面在 ai-mp4 分支 claude/tech-upstream-v6；**本資料夾的 tech-upstream.mp4 與 cover.jpg 仍是 v5，重配渲染後要換成 v6 成片**。
 - 排程：2027-01-23（六）18:00（`TZ=Asia/Taipei date -d 2027-01-23 +%A` 算出；Andy 12-04 改順序：下游之後先接系統廠 7 集 1/16～1/22，上游總覽改到 1/23。資料夾名稱 20270117_upstream 先不改，隱藏文章代號 2027-01-17-tech-upstream 暫不動），時間照 lessons 第 95 條固定 18:00。
+- 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 18:00（與 12-05 相差 49 天）。
 - 封面：取成片第 40 幀（片頭問句大字＋片名卡），縮圖看過無重疊；封面字照成片（script.json cover 欄）。
 - 鏈：總覽片獨立，文案與影片都不接上一支；上一支只指排程順序（1/16 空缺，主機板不做，lessons #112）。片尾回顧整個上游（兩類＋各環節），不導向晶圓代工或下一集（Andy 12-04，取代 #104 補充的「片尾銜接晶圓流程」）。
 - 內容依 ai-mp4 assets/tech-upstream/video/script.json 的旁白與每幕 sources；數字只用旁白已有、有出處的（估算有標）。
