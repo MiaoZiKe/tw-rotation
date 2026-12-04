@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-04T09:34:11+08:00",
+  "checked_at": "2026-12-04T13:34:22+08:00",
   "today": "2026-12-04",
   "expected_price_date": "2026-12-03",
   "is_trading_day": true,
   "summary": {
-    "fail": 1,
+    "fail": 2,
     "pending": 1,
-    "ok": 5,
+    "ok": 4,
     "skip": 0,
     "disabled": 1
   },
@@ -18,8 +18,9 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "social-live 今天有成功執行 2 次",
+          "why": "social-live 今天有成功執行 3 次",
           "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47256577440",
             "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47235460628",
             "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47215831781"
           ],
@@ -37,10 +38,10 @@
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 2006f05，已包含最新資料；Cloudflare 主站 部署到 2006f05，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 ce461dd，已包含最新資料；Cloudflare 主站 部署到 ce461dd，已包含最新資料",
           "evidence": [
-            "2006f0529e0eb5b8583b6a16863f38241cdcedb5",
-            "2006f0529e0eb5b8583b6a16863f38241cdcedb5"
+            "ce461dd27f62fda1f763ecd10836cf22b8b55699",
+            "ce461dd27f62fda1f763ecd10836cf22b8b55699"
           ],
           "busy": false,
           "hard": false,
@@ -73,10 +74,10 @@
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 2006f05，已包含最新資料；Cloudflare 主站 部署到 2006f05，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 ce461dd，已包含最新資料；Cloudflare 主站 部署到 ce461dd，已包含最新資料",
           "evidence": [
-            "2006f0529e0eb5b8583b6a16863f38241cdcedb5",
-            "2006f0529e0eb5b8583b6a16863f38241cdcedb5"
+            "ce461dd27f62fda1f763ecd10836cf22b8b55699",
+            "ce461dd27f62fda1f763ecd10836cf22b8b55699"
           ],
           "busy": false,
           "hard": false,
@@ -92,13 +93,13 @@
       "status": "fail",
       "gates": {
         "run": {
-          "ok": false,
-          "why": "daily.yml price／full 輪失敗（失敗步驟：Run actions/deploy-pages@v4），之後沒有成功的一輪",
+          "ok": true,
+          "why": "daily.yml 今天有成功的 price／full 輪 6 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47201631671"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47247795453"
           ],
           "busy": false,
-          "hard": true,
+          "hard": false,
           "deadline": "2026-12-03 16:15:00+08:00"
         },
         "price": {
@@ -126,8 +127,8 @@
           "deadline": "2026-12-03 18:40:00+08:00"
         },
         "health": {
-          "ok": true,
-          "why": "last_run 錯誤 0 筆；連續失敗來源 無",
+          "ok": false,
+          "why": "last_run 錯誤 0 筆；連續失敗來源 ['optivx.daily']",
           "evidence": [
             "last_run.json",
             "source_health.json"
@@ -146,7 +147,7 @@
         },
         "etf_hold": {
           "ok": true,
-          "why": "ETF 成分股湖內最新 2026-12-03（應有 2026-12-03）、來源連續失敗 0 天（紅線 2 天）、來源最後成功紀錄 2026-12-02",
+          "why": "ETF 成分股湖內最新 2026-12-03（應有 2026-12-03）、來源連續失敗 0 天（紅線 2 天）、來源最後成功紀錄 2026-12-03",
           "evidence": [
             "source_health.json"
           ],
@@ -156,7 +157,7 @@
         },
         "etf_notice": {
           "ok": true,
-          "why": "ETF 除權息預告來源最後成功 2026-12-02、連續失敗 0 天（應有 2026-12-03，最後成功容忍到 2026-12-02）",
+          "why": "ETF 除權息預告來源最後成功 2026-12-03、連續失敗 0 天（應有 2026-12-03，最後成功容忍到 2026-12-02）",
           "evidence": [
             "source_health.json"
           ],
@@ -182,10 +183,10 @@
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 2006f05，已包含最新資料；Cloudflare 主站 部署到 2006f05，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 ce461dd，已包含最新資料；Cloudflare 主站 部署到 ce461dd，已包含最新資料",
           "evidence": [
-            "2006f0529e0eb5b8583b6a16863f38241cdcedb5",
-            "2006f0529e0eb5b8583b6a16863f38241cdcedb5"
+            "ce461dd27f62fda1f763ecd10836cf22b8b55699",
+            "ce461dd27f62fda1f763ecd10836cf22b8b55699"
           ],
           "busy": false,
           "hard": false,
@@ -200,7 +201,7 @@
           "phase": "full"
         }
       },
-      "remedy_note": "已派出 daily.yml（今天第 1 次）"
+      "remedy_note": "已派出 daily.yml（今天第 2 次）"
     },
     {
       "id": "close_post",
@@ -216,11 +217,11 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "healing_post 今天有成功執行 5 次",
+          "why": "healing_post 今天有成功執行 9 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47162559661",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47156562900",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47153662808"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47273970093",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47270325331",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47268565071"
           ],
           "busy": false,
           "hard": false
@@ -319,21 +320,21 @@
     {
       "id": "website",
       "name": "網站部署（GitHub Pages＋Cloudflare 主站）",
-      "status": "ok",
+      "status": "fail",
       "gates": {
         "run": {
           "ok": true,
-          "why": "pages.yml 今天有成功執行 36 次",
+          "why": "pages.yml 今天有成功執行 34 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47236179259",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47215810906",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47128359492"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47267447903",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47256561807",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47251042792"
           ],
           "busy": false,
           "hard": false
         },
         "content": {
-          "ok": true,
+          "ok": false,
           "why": "價量／法人／融資券／來源健康（同每日資料關卡）",
           "evidence": [],
           "busy": false,
@@ -342,10 +343,10 @@
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 2006f05，已包含最新資料；Cloudflare 主站 部署到 2006f05，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 ce461dd，已包含最新資料；Cloudflare 主站 部署到 ce461dd，已包含最新資料",
           "evidence": [
-            "2006f0529e0eb5b8583b6a16863f38241cdcedb5",
-            "2006f0529e0eb5b8583b6a16863f38241cdcedb5"
+            "ce461dd27f62fda1f763ecd10836cf22b8b55699",
+            "ce461dd27f62fda1f763ecd10836cf22b8b55699"
           ],
           "busy": false,
           "hard": false,
@@ -353,14 +354,19 @@
         }
       },
       "deadline": null,
-      "remedy": null
+      "remedy": {
+        "action": "dispatch",
+        "workflow": "pages.yml",
+        "inputs": {}
+      },
+      "remedy_note": "已派出 pages.yml（今天第 1 次）"
     }
   ],
   "errors": [],
   "remedies": {
     "data": {
       "date": "2026-12-04",
-      "count": 1,
+      "count": 2,
       "attempts": [
         {
           "at": "2026-12-04T09:34:11+08:00",
@@ -370,6 +376,34 @@
           },
           "ok": true,
           "msg": "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47244635516",
+          "run_id": 47244635516,
+          "run_status": "completed",
+          "run_conclusion": "success"
+        },
+        {
+          "at": "2026-12-04T13:34:22+08:00",
+          "workflow": "daily.yml",
+          "inputs": {
+            "phase": "full"
+          },
+          "ok": true,
+          "msg": "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47274913572",
+          "run_id": null,
+          "run_status": null,
+          "run_conclusion": null
+        }
+      ]
+    },
+    "website": {
+      "date": "2026-12-04",
+      "count": 1,
+      "attempts": [
+        {
+          "at": "2026-12-04T13:34:22+08:00",
+          "workflow": "pages.yml",
+          "inputs": {},
+          "ok": true,
+          "msg": "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47274917159",
           "run_id": null,
           "run_status": null,
           "run_conclusion": null
