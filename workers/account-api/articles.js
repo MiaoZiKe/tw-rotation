@@ -451,6 +451,9 @@ export function installArticles(Hub, EXPORT_TABLES) {
     /* 沒有任何設定時的預設（跟 site/features.js 的 defBy 一致）：guest／free／plus／其他付費；Infinity＝不限 */
     'events.total': { guest: 5, free: Infinity, plus: Infinity, other: Infinity },
     'art.read.n': { guest: 0, free: 0, plus: 5, other: Infinity },
+    /* 2026-12-04 IG 私訊訪客每日可讀篇數（Andy：「若他是訪客，由私訊連結點入，還是可以看到其他文章和其他功能，但就是會限制文章數量」）；
+       只用在「帶有效私訊憑證 tc、沒登入」讀頻道單篇（/v1/articles/file）。訪客 3 篇＝跟訪客其他新鍵同一個量級，數字待 Andy 拍板（features.js art.dm.n） */
+    'art.dm.n': { guest: 3, free: Infinity, plus: Infinity, other: Infinity },
   };
   const TOT_KEY_RE = /^[A-Za-z0-9_.-]{1,40}$/;
   const IP_MULT = 4, IP_NEW_GUESTS = 3, GUEST_KEEP_DAYS = 180, IP_KEEP_DAYS = 8, WEEK_MS = 7 * 86400e3;
@@ -503,6 +506,7 @@ export function installArticles(Hub, EXPORT_TABLES) {
     this.artInit();
     const now = this.now();
     this.q('DELETE FROM tot_ip WHERE at < ?', now - IP_KEEP_DAYS * 86400e3);
+    this.q("DELETE FROM tot_use WHERE id = 'art.dm.n' AND at < ?", now - 3 * 86400e3);   // 12-04 私訊訪客每日篇數：只需要今天，3 天前的就刪
     this.q('DELETE FROM tot_ipg WHERE sub NOT IN (SELECT sub FROM tot_guest WHERE seen >= ?)', now - IP_KEEP_DAYS * 86400e3);
     const old = this.q('SELECT sub FROM tot_guest WHERE seen < ?', now - GUEST_KEEP_DAYS * 86400e3);
     for (const r of old) { this.q('DELETE FROM tot_use WHERE sub = ?', r.sub); this.q('DELETE FROM tot_guest WHERE sub = ?', r.sub); }
@@ -672,6 +676,35 @@ export function installArticles(Hub, EXPORT_TABLES) {
     const hs = u && u[k] && Array.isArray(u[k].sha256) ? u[k].sha256 : [];
     return hs.length > 0 && hs.includes(await sha256Hex(String(tc)));
   };
+  /* 2026-12-04 私訊訪客每日篇數（art.dm.n）：帶有效私訊憑證、沒登入的人讀頻道單篇時計數。
+     資安／隱私（security-privacy 觀點）：
+       · 跟今日事件同一套防白嫖：訪客編號 g1.<隨機>.<HMAC 簽章>（X-Tw-Guest，前端偽造不了，亂編＝當新訪客重發）＋連線 IP 的每週換鹽 HMAC 雜湊；
+         同一 IP 這週超過 3 個訪客編號才啟用 IP 總量（上限×4），共用網路的正常人不互相拖累。不存 IP 明文、不用 Cookie；紀錄 3 天後刪。
+       · 同一篇同一天重看不重算；第 N+1 篇回 402 quota（不給全文），前端換成註冊卡。
+     ⚠ 擋不住的（誠實講）：頻道單篇本來就設計成「拿到直接連結任何人可讀」（IG／Threads 公開貼文會連過來），
+       所以不帶憑證直接打單篇網址不受這個上限；這個上限管的是「用私訊憑證逛整個頻道」這條路。 */
+  const tpeDay = (ms) => new Date(ms + 8 * 3600e3).toISOString().slice(0, 10);
+  Hub.prototype.dmUse = async function (req, name) {
+    this.artInit();
+    const id = 'art.dm.n', lim = this.totLimitOf(id, null);
+    if (lim === Infinity) return { ok: true, out: { limit: null, used: [] } };
+    const now = this.now(), day = tpeDay(now) + '/', key = day + name;
+    let sub = await this.guestVerify(req.headers.get('X-Tw-Guest')), g = null;
+    if (!sub) { const n = await this.guestIssue(); sub = n.sub; g = n.g; }
+    const today = () => keysOf(this, sub, id).filter((k) => k.startsWith(day));
+    const out = (extra) => Object.assign({ limit: limOut(lim), used: today().map((k) => k.slice(day.length)) }, g ? { g } : {}, extra || {});
+    if (this.q('SELECT 1 FROM tot_use WHERE sub = ? AND id = ? AND key = ?', sub, id, key).length) return { ok: true, out: out() };
+    const iph = await this.totIpHash(req);
+    this.q('INSERT INTO tot_guest (sub, seen) VALUES (?, ?) ON CONFLICT(sub) DO UPDATE SET seen = excluded.seen', sub, now);
+    this.q('INSERT OR IGNORE INTO tot_ipg (iph, sub) VALUES (?, ?)', iph, sub);
+    if (today().length >= lim) return { ok: false, out: out({ why: 'quota' }) };
+    const guests = this.q('SELECT COUNT(*) AS c FROM tot_ipg WHERE iph = ?', iph)[0].c;
+    const ipUsed = this.q('SELECT COUNT(*) AS c FROM tot_ip WHERE iph = ? AND id = ? AND key LIKE ?', iph, id, day + '%')[0].c;
+    if (guests > IP_NEW_GUESTS && ipUsed >= lim * IP_MULT) return { ok: false, out: out({ why: 'ip' }) };
+    this.q('INSERT OR IGNORE INTO tot_ip (iph, id, sub, key, at) VALUES (?, ?, ?, ?, ?)', iph, id, sub, key, now);
+    this.q('INSERT INTO tot_use (sub, id, key, at) VALUES (?, ?, ?, ?)', sub, id, key, now);
+    return { ok: true, out: out() };
+  };
   Object.assign(Hub.prototype.subRoutes, {
     '/v1/articles/file': async function (req, b) {
       const path = String((b && b.path) || '');
@@ -703,14 +736,23 @@ export function installArticles(Hub, EXPORT_TABLES) {
       if (!PRIV_KEYS.includes(dir)) return this.json(req, { error: 'bad_path' }, 400);
       if (name !== 'index' && !adm && hidIds.has(name)) return NONE();
       let ok = adm || tabs.has('show' + dir) || name !== 'index';   // 單篇直接連結：任何人（單篇隱藏上一行已擋）
-      if (!ok && b && b.tc && (await tcOk(this, dir, b.tc))) {
-        if (name !== 'index') ok = true;
-        else { let v = null; try { v = b.t ? await this.verify(b.t) : null; } catch (e) { v = null; } ok = !!v; }
-      }
+      /* 2026-12-04 私訊訪客放行：清單（只有標題）帶有效憑證就給，不再要求登入 —— 訪客從私訊進站也能逛頻道其他文章；
+         讀全文改由下面的「每日篇數」管（art.dm.n）。 */
+      const tcGood = !adm && b && b.tc ? await tcOk(this, dir, b.tc) : false;
+      if (!ok && tcGood) ok = true;
       if (!ok) return NONE();
+      let dm = null;
+      if (name !== 'index' && tcGood) {
+        let v = null; try { v = b.t ? await this.verify(b.t) : null; } catch (e) { v = null; }
+        if (!v) {
+          const q = await this.dmUse(req, name);
+          if (!q.ok) return this.json(req, Object.assign({ error: 'quota' }, q.out), 402);
+          dm = q.out;
+        }
+      }
       const j = await srcJson(this, dir + '/' + name); if (!j) return GOT(j);
       if (name === 'index' && !adm) j.articles = (Array.isArray(j.articles) ? j.articles : []).filter(keep);
-      return this.json(req, { ok: true, data: j });
+      return this.json(req, Object.assign({ ok: true, data: j }, dm ? { dm } : {}));
     },
   });
 

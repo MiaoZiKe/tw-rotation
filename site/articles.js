@@ -895,13 +895,21 @@
      （scripts/strip_hidden_articles.py），一律改向會員 Worker /v1/articles/file 要：伺服器依當下的隱藏名單＋站主身分決定給不給，
      所以 F12、直接打網址都拿不到隱藏的內容；站主帶權杖照拿。p＝不含 .json 的路徑（index、posts/<id>、tech/index…）。
      沒設會員 API（本機、驗收）或舊版 Worker 沒這條路由 → 退回讀靜態檔（正式站那些檔已不存在，退回也只會 404）。 */
-  const artFile = (p) => {
+  const artFile = (p, o) => {
     const A = window.TwAccount, cfg = window.TW_ACCOUNT_OVERRIDE || window.TW_ACCOUNT;
     const stat = () => fetchJson('articles/' + p.split('/').map(encodeURIComponent).join('/') + '.json');
     if (!(cfg && cfg.api) || !A || typeof A.call !== 'function') return stat();
     const ready = A.on && A.on() ? Promise.resolve() : new Promise((res) => { const t = setTimeout(res, 3000); window.addEventListener('tw:account-config', () => { clearTimeout(t); res(); }, { once: true }); });
-    const tc = (unlRead()[p.split('/')[0]] || {}).tc;
-    return ready.then(() => A.call('/v1/articles/file', Object.assign({ path: p }, typeof tc === 'string' && tc ? { tc } : {}))).then((j) => {
+    const tc = o && o.noTc ? '' : (unlRead()[p.split('/')[0]] || {}).tc;
+    let gid = ''; try { gid = localStorage.getItem('tw.gid') || ''; } catch (e) { /* 私密視窗 */ }
+    const hd = tc && /^g1\.[\w-]{22}\.[\w-]{22}$/.test(gid) ? { 'X-Tw-Guest': gid } : undefined;   // 12-04 私訊訪客每日篇數：伺服器用訪客編號計
+    return ready.then(() => A.call('/v1/articles/file', Object.assign({ path: p }, typeof tc === 'string' && tc ? { tc } : {}), hd)).then((j) => {
+      const dm = j && j.dm;
+      if (dm && typeof dm === 'object') {
+        if (typeof dm.g === 'string' && /^g1\.[\w-]{22}\.[\w-]{22}$/.test(dm.g)) { try { localStorage.setItem('tw.gid', dm.g); } catch (e) { /* 私密視窗 */ } }
+        if (Array.isArray(dm.used)) dmWrite(dmRead().concat(dm.used));
+      }
+      if (j && j.error === 'quota') { const e = new Error('quota'); e.quota = true; throw e; }   // 12-04 私訊訪客今天額滿：不退回靜態檔
       if (j && j.ok && j.data && typeof j.data === 'object') return j.data;
       if (j && j._s === 404 && j.error === 'not_found') throw new Error('404');   // 隱藏或沒有這個檔：不退回靜態檔
       return stat();
@@ -932,7 +940,23 @@
      「公開」記在伺服器的隱藏名單裡，用 'show'+key 當標記（例 showtech；Worker 的鍵格式 a-z 2～20 字剛好吃得下，不用改 Worker）。
      沒有標記＝隱藏（讀不到、被清空都回到隱藏，不會意外公開）。 */
   const privOpen = (k) => !!PRIV[k] && !!(S.hid && S.hid.has('show' + k));
-  const canPriv = (k) => !!PRIV[k] && (privOpen(k) || isAdminUser() || (memberOn() && chUnlocked(k)));
+  /* 2026-12-04 私訊訪客放行（Andy：「若他是訪客，由私訊連結點入，還是可以看到其他文章和其他功能，但就是會限制文章數量」）：
+     以前要「已登入＋憑證」才看得到頻道清單；現在訪客有憑證也看得到清單、可逛其他文章，但頻道單篇全文每天最多 dmLim() 篇（功能鍵 art.dm.n）。
+     計數兩層：本機 tw.dm.reads（沒會員 API 時也擋）＋伺服器 /v1/articles/file 用訪客編號＋IP 雜湊計（Worker 回 402 quota＝今天額滿）。
+     不算的：私訊連的那一篇、這台裝置讀過的（unlRead().arts）、同一篇同一天重看。登入後照會員規則（不限）。 */
+  const canPriv = (k) => !!PRIV[k] && (privOpen(k) || isAdminUser() || chUnlocked(k));
+  const dmGuest = (k) => !!PRIV[k] && chUnlocked(k) && !memberOn() && !isAdminUser();
+  const DM_KEY = 'tw.dm.reads';
+  const dmDay = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);   // 台北日期（換日就歸零）
+  function dmLim() {
+    try { const v = ((window.TwPerm && TwPerm.state && TwPerm.state().feats) || {})['art.dm.n']; if (Number.isInteger(v)) return v >= 999 ? Infinity : Math.max(0, v); } catch (e) { /* 照預設 */ }
+    try { const F = window.TwFeatures, f = F && F.byId && F.byId('art.dm.n'), d = f && F.defOf ? F.defOf(f, 'guest') : 3; return Number.isInteger(d) ? (d >= 999 ? Infinity : d) : 3; } catch (e) { return 3; }
+  }
+  const dmRead = () => { try { const o = JSON.parse(localStorage.getItem(DM_KEY) || 'null'); return o && o.d === dmDay() && Array.isArray(o.ids) ? o.ids.filter(okId) : []; } catch (e) { return []; } };
+  const dmWrite = (ids) => { try { localStorage.setItem(DM_KEY, JSON.stringify({ d: dmDay(), ids: [...new Set(ids)].filter(okId).slice(-50) })); } catch (e) { /* 私密視窗 */ } };
+  const dmFree = (k, id) => { const e = unlRead()[k]; return !!(e && Array.isArray(e.arts) && e.arts.includes(id)); };
+  /* 這一篇此刻要不要擋（只問本機；伺服器另外再擋一次）*/
+  const dmOver = (k, id) => dmGuest(k) && !dmFree(k, id) && !dmRead().includes(id) && dmRead().length >= dmLim();
   async function sha256Hex(t) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
     return [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -1027,9 +1051,10 @@
     if (!S.unl[id]) {
       const ks = Object.keys(PRIV), hit = ks.find((k) => new RegExp('^\\d{4}-\\d{2}-\\d{2}-' + k + '-').test(id));
       const order = hit ? [hit].concat(ks.filter((k) => k !== hit)) : ks;
-      const tryK = (i) => (i >= order.length ? Promise.resolve(null) : artFile(order[i] + '/' + id)
-        .then((d) => (d && d.title && Array.isArray(d.blocks) ? Object.assign({}, d, { id, cat: order[i] }) : tryK(i + 1))).catch(() => tryK(i + 1)));
-      S.unl[id] = tryK(0).then((d) => { if (!d) delete S.unl[id]; return d; });
+      const tryK = (i) => (i >= order.length ? Promise.resolve(null) : artFile(order[i] + '/' + id, { noTc: dmFree(order[i], id) })
+        .then((d) => (d && d.title && Array.isArray(d.blocks) ? Object.assign({}, d, { id, cat: order[i] }) : tryK(i + 1)))
+        .catch((e) => (e && e.quota ? { quota: true, id, cat: order[i] } : tryK(i + 1))));
+      S.unl[id] = tryK(0).then((d) => { if (!d || d.quota) delete S.unl[id]; return d; });   // 額滿不快取：登入後要能重讀
     }
     return S.unl[id];
   }
@@ -1256,6 +1281,12 @@
   /* 沒授權時單篇頁內文處放的升級提示卡（沿用 qcard.js 的 .qcard 款式）*/
   function lockOpts(a) {
     const n = plusN();
+    if (a.mode === 'dm') {
+      return { kind: 'lock', kick: '訪客・IG 私訊專屬', title: '今天可讀的 ' + a.lim + ' 篇已讀完',
+        sub: '從 IG 私訊連結進站的訪客，每天可讀 ' + a.lim + ' 篇頻道文章全文，明天自動恢復。免費註冊並登入，就能看頻道全部文章。', lh: '免費註冊後',
+        items: [{ t: '頻道全部文章', s: '不限篇數' }, { t: '更多工具', s: '更多每日使用次數' }],
+        btn: '免費註冊／登入', href: '#pricing/need/art.dm.n', btnCls: 'qactgo' };
+    }
     if (a.mode === 'none') {
       return { kind: 'lock', kick: tierName(a.tier) + '・精選文章', title: '這篇文章的全文需要 Plus 以上',
         sub: '目前的身分只能看標題與分類，摘要與內文不會顯示。', lh: '這些方案可以讀全文',
@@ -1497,7 +1528,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     });
     paintHide(root);
     const isPre = !!NW[S.cat];
-    const card = $('#artCard', root); if (card) { card.classList.toggle('pre', isPre); card.dataset.cat = S.cat; card.dataset.kind = techKind() ? S.kind : ''; }
+    const card = $('#artCard', root); if (card) { card.classList.toggle('pre', isPre); card.dataset.cat = S.cat; card.dataset.kind = techKind() ? S.kind : ''; if (dmGuest(S.cat)) card.dataset.dm = '1'; else delete card.dataset.dm; }
     paintKind(root); paintStage(root);
     const hb = $('.howbtn', card || root); if (hb) { hb.dataset.how = isPre ? NW[S.cat].how : 'artlist'; hb.dataset.ttl = isPre ? NW[S.cat].t + '怎麼看' : '精選文章怎麼看'; hb.setAttribute('aria-label', hb.dataset.ttl); }
     if (isPre) { paintPre(root); return; }
@@ -2628,6 +2659,11 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
   function chBanner(d, cat, meta) {
     if (!(meta && meta.unl) || !PRIV[cat] || isAdminUser()) return '';
     const nm = esc(catT(cat));
+    if (dmGuest(cat)) {
+      const lim = dmLim(), used = dmRead().length;
+      const q = Number.isFinite(lim) ? `訪客每天可讀 ${lim} 篇（今天已讀 ${Math.min(used, lim)} 篇），` : '';
+      return `<div class="artchl ok" id="artChl" data-st="dm"><span>可以逛「${nm}」其他文章：${q}<b>免費註冊後不限篇數。</b></span><a class="btn" href="#articles/${cat}" id="artChlGo">看${nm}全部文章</a></div>`;
+    }
     if (canPriv(cat)) return `<div class="artchl ok" id="artChl" data-st="ok"><span>已解鎖「${nm}」全部文章</span><a class="btn" href="#articles/${cat}" id="artChlGo">看${nm}全部文章</a></div>`;
     if (!memberOn()) return `<div class="artchl" id="artChl" data-st="guest"><span>這是「${nm}」的單篇分享，只能看這一篇。<b>註冊並追蹤頻道，即可看全部文章。</b></span><button type="button" class="btn" id="artChlLogin">登入／註冊</button></div>`;
     return `<div class="artchl" id="artChl" data-st="nogate"><span>已登入，但這台裝置還沒解鎖「${nm}」全部文章。追蹤頻道、留言關鍵字後，從私訊的連結再開一次就會解鎖。</span></div>`;
@@ -2743,8 +2779,11 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     }
     const meta0 = idx ? idx.list.find((a) => a.id === id) : null;
     /* 隱藏分頁的文章（科技透明圈）：不在 index.json，但有直接連結就打開（不看額度、不記點閱、不列同類別）；清單裡找不到才去讀 */
-    const unl = meta0 ? null : await loadUnlisted(id);
+    const hitK = meta0 ? '' : Object.keys(PRIV).find((k) => new RegExp('^\\d{4}-\\d{2}-\\d{2}-' + k + '-').test(id)) || '';
+    const unl = meta0 ? null : hitK && dmOver(hitK, id) ? { quota: true, id, cat: hitK } : await loadUnlisted(id);
     if (gone()) return;
+    if (unl && unl.quota) return dmLocked(root, id, unl.cat);
+    const dmCnt = !!(unl && dmGuest(unl.cat || 'tech') && !dmFree(unl.cat || 'tech', id));
     const meta = meta0 || (unl ? { id, cat: unl.cat || 'tech', title: unl.title, date: unl.date, open: true, unl: true } : null);
     const notFound = () => {
       S.curData = null; S.sig = sigOf(access());
@@ -2800,9 +2839,25 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     lockMedia(root);
     /* 12-02 Andy：「這是在觀測流量那邊統計，觀眾不用看到」→ 逐時圖從文章頁拿掉，移到 #admin/traffic（mountHourly） */
     adminCopyBtns(root);
+    if (dmCnt) dmWrite(dmRead().concat(id));   // 12-04 私訊訪客：讀到全文才算一篇（本機那份；伺服器另記）
     if (unl) unlAdd(unl.cat || 'tech', id, false);   // 用連結讀到的單篇，記在這台裝置（之後登入了仍看得到這篇）
     if (!unl) recordOpen(d.id, true);   // 隱藏分頁的文章不記點閱（不進統計、不進管理區報表）
     document.title = d.title + '｜精選文章';
+  }
+  /* 2026-12-04 私訊訪客今天的篇數用完：單篇頁換成註冊卡（沿用 lockedHTML＋qcard 的 .qcard；按鈕直接開登入／註冊）。
+     標題只用頻道清單上已公開的那一行（清單本來就給私訊訪客看），內文不放進 DOM。 */
+  function dmLocked(root, id, k) {
+    const a = S.tech && Array.isArray(S.tech.list) ? S.tech.list.find((x) => x.id === id) : null;
+    const meta = { id, cat: k, title: a ? a.title : catT(k) + '文章', date: a ? a.date : '' };
+    const lim = dmLim(), acc = { mode: 'dm', lim: Number.isFinite(lim) ? lim : 0, used: dmRead().length, ids: [], tier: 'guest' };
+    S.curData = null; S.sig = sigOf(acc);
+    disposeCharts(root);
+    root.innerHTML = lockedHTML(meta, acc, id);
+    hydrate(root, {});
+    const pp = $('#artPost', root); if (pp) pp.dataset.dm = 'quota';
+    const go = $('#artLock .qc-go', root);
+    if (go) { go.id = 'artDmReg'; go.onclick = (e) => { try { if (window.TwAccount && TwAccount.login) { e.preventDefault(); TwAccount.login(); } } catch (er) { /* 帳號功能沒開：照連結去訂閱頁 */ } }; }
+    document.title = meta.title + '｜精選文章';
   }
   /* 沒授權的單篇頁：版型跟 postHTML 的頭部一致（返回、麵包屑、分類徽章、日期、標題、相關族群），內文處換成升級提示卡。
      不放副標、摘要、標籤、區塊、站內連結、資料來源 —— 那些都是內文。Plus 額度用完時，下面列出「已解鎖的文章」讓他重讀。 */

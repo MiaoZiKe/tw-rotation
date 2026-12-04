@@ -14,6 +14,14 @@
 - 權限：`explore.combo.custom`（每面向條件數）訪客 0／註冊 3（待 Andy 拍板）／Plus、Pro 不限；公告 f-20261204-explore-combo。
 - 驗收：pytest 新增 tests/test_explore_combo_1204.py（4 項）；既有失敗同前（ligu 留言、影片佇列、tc_autopost、缺 yfinance）；新段「選股組合篩選」＋`--only 選股策略`（1005、可調參數）＋桌機守門1008 全綠（桌機基準 tests/desktop_baseline 只新增 explore #slCombo 一筆）。
 - 已知限制：1H／4H 價格未還原且只有約兩個月（長週期指標顯示「K 棒不足」）；週／月／季／年最後一根是進行中的 K；組合設定只存本機（沒有登入同步 API）；手機版選股策略本來不開放，未做手機規則。
+## 2026-12-04 私訊連結訪客放行（⑤子聊天室；Andy：「若他是訪客，由私訊連結點入，還是可以看到其他文章和其他功能，但就是會限制文章數量」）
+- **做法**：訪客帶有效私訊憑證（?tc= 比對成功、記在這台裝置 tw.chunl）→ 精選文章出現頻道分頁與清單、可逛其他文章；其他功能照訪客原本權限（plan_presets guest 其他值沒動，桌機原本就全開，手機仍是文章模式）。
+  頻道單篇全文每天最多 **3 篇**（新功能鍵 `art.dm.n`：訪客 3、註冊／Plus／Pro 999；私訊連的那篇、這台讀過的、同一篇同一天重看不算），第 4 篇換成註冊卡（lockedHTML＋qcard，按鈕直接開 TwAccount.login）。
+  前端本機 `tw.dm.reads`；伺服器 `/v1/articles/file` 帶憑證沒登入讀單篇時用訪客編號（X-Tw-Guest）＋IP 週鹽雜湊計數（dmUse，超過回 402 quota），清單帶憑證不再要求登入；紀錄 3 天刪。
+  art.ch.tech／art.ch.tech.text 遮罩加 `:not([data-dm="1"])`（私訊訪客的清單不吃這兩鍵）。公告 `f-20261204-dm-guest`。
+- **⚠ 數字待 Andy 拍板**：原本訪客「頻道文章」沒有每日篇數（只能讀私訊那一篇、art.read.n 訪客 0 是累計），3 是比照訪客其他新鍵的量級。伺服器範本若沒寫值就用 3；改值在 #admin/perm。
+- **誠實寫**：頻道單篇本來就設計成拿到直接連結任何人可讀（IG／Threads 公開貼文連過來），不帶憑證直接打單篇網址不受這個上限。
+- **這批只驗了**：Worker node（hidden_articles 新增私訊訪客每日上限測試、anti_freeload、quota；tc-dm worker 新增 withUtm 測試）全過；pytest 2368 過／5 紅（ligu 留言 2、影片佇列 1、tc_autopost 佇列 1、exrights 真實資料 1，皆與本批無關）；`_preview.py` 過；`_uitest` 私訊訪客進站（新，1440＋390）、頻道解鎖1116（訪客預期改成新規則）、精選文章分頁1016、精選文章分級1016、會員與自選五分頁、文章模式1126、科技透明圈文章入口、桌機守門1008 皆 0；手機導流1110、科技透明圈文章1115 各 4 紅＝乾淨 main 同紅（舊段落與內容不同步）。
 
 ## 2026-12-04 選股策略補「待補欄位」＋註冊會員可自訂 2 張（金融專家）
 - **欄位**（explore.json 新 13 欄，口徑見 DECISIONS「2026-12-04 選股策略待補欄位口徑」）：pb、debt、f_days、ft_days、b400、b400_wk、big_wk、ssr、short_bal、exd、pun、ntc、bb_ago；

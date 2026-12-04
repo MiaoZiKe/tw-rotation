@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import worker, { verifySig, handle } from "../worker.js";
+import worker, { verifySig, handle, withUtm } from "../worker.js";
 
 const CFG = JSON.parse(readFileSync(new URL("../../../social/tc/dm_config.json", import.meta.url)));
 
@@ -106,4 +106,14 @@ test("follow_gate=false：不查追蹤，留言後直接私回開頭句＋重點
   assert.match(s.sent()[0].message.text, /^謝謝留言！重點整理在下面，想看後續可以追蹤 @tc_ig[\s\S]*58～69K/);
   assert.ok(!s.calls.some((c) => c.u.includes("/u9?")));
   assert.ok(!s.sent().some((b) => /還沒看到你追蹤/.test(b.message.text)));
+});
+
+// 12-04 私訊訪客放行：私訊連結模板的 utm 仍要生效（12-02 做的 withUtm）；跟 ?tc= 共存、不重複加、不碰別的網域
+test("withUtm：私訊連結補 utm_source=ig&utm_medium=dm", () => {
+  const t = "完整解說：https://liguligu-puipui.com/#article/2026-11-15-tech-2nm";
+  assert.equal(withUtm(t), "完整解說：https://liguligu-puipui.com/?utm_source=ig&utm_medium=dm#article/2026-11-15-tech-2nm");
+  assert.equal(withUtm("https://liguligu-puipui.com/?tc=abcd1234#article/x"), "https://liguligu-puipui.com/?tc=abcd1234&utm_source=ig&utm_medium=dm#article/x");
+  assert.equal(withUtm(withUtm(t)), withUtm(t));
+  assert.equal(withUtm("https://liguligu-puipui.com/?utm_source=th"), "https://liguligu-puipui.com/?utm_source=th");
+  assert.equal(withUtm("https://example.com/"), "https://example.com/");
 });

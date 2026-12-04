@@ -134,11 +134,11 @@
     Object.assign(box('art.cat.know', 'articles', '比比知識（單篇）', ['#artPost[data-cat="know"]'], '「比比知識」類別的文章內文（關掉：只有這一類的單篇蓋需開通卡，其他類別照常）'), { route: /^#article\//, qunit: '篇', hideKey: 'know' }),
     /* 2026-11-16 頻道解鎖（Andy：「有註冊且有追蹤頻道則可以看該頻道的所有文章」）：科技透明圈的「全部文章」清單頁。
        單篇用連結本來就能讀，這個鍵管的是「註冊會員從私訊連結解鎖後，看頻道全部文章」。訪客預設關（也沒有解鎖路徑）；體驗額度由 Andy 在「編輯：新會員體驗」設。 */
-    Object.assign(box('art.ch.tech', 'articles', '科技透明圈全部文章（頻道清單）', ['#artCard[data-cat="tech"]'], '科技透明圈頻道的全部文章清單：註冊會員從 IG 私訊連結解鎖後可看（單篇連結不受這個鍵管）；每日次數＝每天進幾次'),
+    Object.assign(box('art.ch.tech', 'articles', '科技透明圈全部文章（頻道清單）', ['#artCard[data-cat="tech"]:not([data-dm="1"])'], '科技透明圈頻道的全部文章清單：註冊會員從 IG 私訊連結解鎖後可看（單篇連結不受這個鍵管）；每日次數＝每天進幾次'),
       { route: /^#articles\/tech/, qunit: '看', hideKey: 'tech' }),
     /* 2026-12-01 Andy：「科技透明圈精選內容要多一個文章入口，和影片分開放」「文章需要按照類別分」→ tech 分頁的「文章」子入口（#articles/tech/text）。
        新功能鍵（CLAUDE.md 11-02）：訪客關、註冊會員以上開；體驗額度不預設，由 Andy 在「編輯：新會員體驗」設。 */
-    Object.assign(box('art.ch.tech.text', 'articles', '科技透明圈：文章入口（依類別）', ['#artCard[data-cat="tech"][data-kind="text"]'], '科技透明圈頻道的「文章」子入口：純文字長文（私訊完整文章等），依七大主群分類篩選；每日次數＝每天進幾次'),
+    Object.assign(box('art.ch.tech.text', 'articles', '科技透明圈：文章入口（依類別）', ['#artCard[data-cat="tech"][data-kind="text"]:not([data-dm="1"])'], '科技透明圈頻道的「文章」子入口：純文字長文（私訊完整文章等），依七大主群分類篩選；每日次數＝每天進幾次'),
       { route: /^#articles\/tech\/text/, qunit: '看', hideKey: 'tech' }),
     // ---- 資金流向
     /* ★ 2026-11-30 規劃（docs/site_plan/20261130_開放與收費規劃.md）：進階功能訪客每天 1 次、註冊會員每天 5 次（第 2 次起冷啟動卡叫訪客免費註冊）；範本 lims 有寫就以範本為準，Andy 在 #admin/perm 可改 */ 
@@ -572,6 +572,14 @@
   LIST.push(Object.assign(pickF('art.read.n', 'articles', '精選文章可讀全文篇數（累計）', '篇', 999, [0, 1, 3, 5, 10, 20, 50, 999], 0, 0,
     '精選文章全文最多可讀幾篇（所有分類合計、累計不歸零、同一篇重讀不重算）。0＝只看標題與分類；超過的文章只顯示標題與升級提示。擁有者／管理員不受限'),
     { defBy: { guest: 0, free: 0, plus: 5 } }));
+  /* ★ 2026-12-04 IG 私訊訪客（Andy：「若他是訪客，由私訊連結點入，還是可以看到其他文章和其他功能，但就是會限制文章數量」）：
+     訪客帶有效私訊憑證（?tc= 比對成功、記在這台裝置）→ 可逛頻道清單與其他文章，頻道單篇全文每天最多 N 篇（同一篇同一天重看不重算、私訊連的那篇不算）。
+     超過 → 單篇頁換成註冊卡。伺服器（workers/account-api/articles.js dmUse）用訪客編號＋IP 雜湊同步計數，前端本機也記一份（沒會員 API 時照擋）。
+     art.ch.tech／art.ch.tech.text 的遮罩選擇器加 :not([data-dm="1"])：私訊訪客的頻道清單不吃這兩個鍵（訪客範本仍是關，沒憑證的訪客照舊看不到）。
+     defBy：訪客 3（數字待 Andy 拍板）；註冊會員以上不適用（登入後照會員規則）＝999 不限。 */
+  LIST.push(Object.assign(pickF('art.dm.n', 'articles', 'IG 私訊訪客每日可讀頻道文章篇數', '篇', 999, [0, 1, 3, 5, 10, 20, 999], 3, 999,
+    '從 IG 私訊連結進站、還沒登入的訪客，每天可讀幾篇頻道文章全文（同一篇同一天重看不重算；私訊連的那一篇不算）。超過顯示註冊卡；登入會員不受這個上限'),
+    { defBy: { guest: 3, free: 999 } }));
   LIST.forEach(function (f) { if (SUB_OF[f.id]) f.sub = SUB_OF[f.id]; });
   function bySub(k) { return LIST.filter(function (f) { return (f.sub || []).indexOf(k) >= 0; }).map(function (f) { return f.id; }); }
 

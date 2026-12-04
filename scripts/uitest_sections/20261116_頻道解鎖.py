@@ -73,14 +73,14 @@ def t_chunlock_1116(b, base, code):
         open_(pg, base + "?tc=" + _CU_CODE + "#article/" + _CU_ID)
         ok(f"★ [{T}（{W}）] 訪客：私訊連結打得開那一篇", "兩奈米" in pg.inner_text("#artPost .artttl"), "")
         ok(f"[{T}（{W}）] 訪客：網址的 ?tc= 憑證被拿掉（不留在書籤）", "tc=" not in pg.evaluate("() => location.href"), pg.evaluate("() => location.href"))
-        ok(f"★ [{T}（{W}）] 訪客：文章上方有「註冊並追蹤頻道，即可看全部文章」提示＋登入／註冊鈕", pg.evaluate(chl) == "guest" and "註冊並追蹤" in pg.inner_text("#artChl") and pg.locator("#artChlLogin").count() == 1, pg.evaluate(chl))
+        # 12-04 Andy 改規則（私訊訪客進站）：訪客有憑證也能逛頻道其他文章（每天限篇數），提示改成 dm、沒有登入鈕；細節見 20261204_私訊訪客進站.py
+        ok(f"★ [{T}（{W}）] 訪客：文章上方提示「可以逛其他文章」（12-04 私訊訪客放行）", pg.evaluate(chl) == "dm" and "其他文章" in pg.inner_text("#artChl"), pg.evaluate(chl))
         ok(f"[{T}（{W}）] 訪客：沒有橫向捲軸", pg.evaluate("() => document.documentElement.scrollWidth - innerWidth") <= 1)
-        pg.locator("#artChlLogin").scroll_into_view_if_needed(); pg.click("#artChlLogin"); pg.wait_for_timeout(800)
-        ok(f"★ [{T}（{W}）] 訪客：按「登入／註冊」→ 跳出登入視窗", pg.evaluate("() => !!document.querySelector('[role=dialog], .acctdlg, #acctDlg, .tw-dlg')"), "")
         open_(pg, base + "#articles")
-        ok(f"★ [{T}（{W}）] 訪客：回清單，分頁列仍沒有「科技透明圈」（要註冊才看得到）", not pg.evaluate(tabvis), "")
+        wait_until(pg, tabvis, 8000)
+        ok(f"★ [{T}（{W}）] 訪客（有憑證）：回清單，分頁列出現「科技透明圈」（12-04 起）", pg.evaluate(tabvis), "")
         pg.goto(base + "#articles/tech", wait_until="domcontentloaded"); pg.wait_for_timeout(1800)
-        ok(f"[{T}（{W}）] 訪客：直接打 #articles/tech → 導回 #articles", pg.evaluate("() => location.hash") == "#articles", pg.evaluate("() => location.hash"))
+        ok(f"[{T}（{W}）] 訪客（有憑證）：直接打 #articles/tech 停在頻道清單（12-04 起）", pg.evaluate("() => location.hash") == "#articles/tech", pg.evaluate("() => location.hash"))
         # ── D 訪客先解鎖，之後才登入（同一台裝置）→ 自動生效
         saved = pg.evaluate("() => localStorage.getItem('tw.chunl')")
         c.add_init_script("try{localStorage.setItem('tw.acct.tok','tok-dora@example.com');localStorage.setItem('tw.chunl'," + _cu_json.dumps(saved) + ")}catch(e){}")   # 之後才登入：補一支在清權杖那支之後跑的 init；只對「之後開的新分頁」生效
