@@ -1,8 +1,8 @@
 ---
 channel: tc
 status: draft
-scheduled_at: 2027-01-22T18:00+08:00
-weekday: 五
+scheduled_at:
+weekday:
 platforms: ig, threads
 media: video
 video: tech-system-compare.mp4
@@ -13,7 +13,7 @@ hook_type: 問句＋對照
 # 頻道②「科技透明圈」：影片「組一台筆電和組一櫃 AI 伺服器，差在哪？（系統廠收尾）」
 
 - 依據：Andy 2026-12-04「開人平行寫 S-03 到 S-07」；清單 `docs/marketing/channels/tc/topic_list_ic_upstream_system_20261204.md` 第三節 S-07（回扣 S-01；片中標「我們的整理」）、第四節不可主張事項。
-- 排程：2027-01-22（五）18:00，②主對話第四棒 12-04 排定（`TZ=Asia/Taipei date -d 2027-01-22 +%A`＝Friday，#20、#95）。
+- 排程：**不排日期**（12-04 接手室依上級指示清空 scheduled_at，由第五棒依 12-05 起 17:00／18:00 逐日輪流統一排）；資料夾名的 20270122 是舊排程留下的代號，dm_config 已引用，暫不改名。
 - 狀態：**念稿＋文案＋分鏡已寫，法遵有條件通過、4 條必改已照改**；未配音、未渲染、未發文；影片、cover.jpg 都還沒有，不准排程（#37）。
 - 念稿：script.md（267 字，含停頓 4.05 字／秒約 65.9 秒）；分鏡：storyboard.md（照 plan v7 步調）。
 - 區隔：本集只做筆電 vs AI 伺服器對照；S-01 分工、S-02 參考設計、S-03～S-05 三層組裝與整櫃測試、S-06 地點、11/20 櫃內組成都不重講。
@@ -21,6 +21,11 @@ hook_type: 問句＋對照
 - 比喻（#97）：成衣（同版型大量裁）＝筆電；訂製西裝（基本版型＋量身改）＝AI 伺服器；對應點寫在 script.md。
 - 留言關鍵字：訂製西裝（念稿與文案一致，#79）。dm_config 已登記代號 system_compare（post_keywords、IG 私訊、Threads 回覆，先放 legal_pending）；私訊完整文章草稿 `site/articles/tech/2027-01-22-tech-system-compare.json`（status draft，網站不顯示；已登記 index.json），文章待法遵審，上線時改 published、影片渲染後補 mp4 區塊（#117、#27）。
 - 不寫：見 script.md 末段。
+
+## 12-04 接手室影片製作校正
+- 分鏡換鏡起點改對齊念稿關鍵字：原 4b 輝達卡比念到「輝達」早 2.4 秒、3c 公司卡早 1.4 秒（#45 cue ±0.3），已改；補鏡內事件（每 2～4 秒一個）、物理動態、擬真細節、LOGO 來源、開頭規則對照（storyboard.md 2～2.4 節）。
+- 念稿 267 字不動（plan v7 目標約 262 字，差 5 字、含停頓 4.05 字／秒仍在 3.95～4.15）；事實與用字沒改，法遵不需重審。
+- 私訊文章（精選文新標準）由「私訊文章 S-03～S-07」聊天室負責，本室不動 `site/articles/`。
 
 ## 法遵（legal-compliance）
 - 2026-12-04 legal-compliance（非製作者）審：**有條件通過**，全文見 legal_review.md。不是法律意見。
