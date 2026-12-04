@@ -613,5 +613,22 @@
     "link": "https://www.threads.com/@talk_01010909/post/DgfI841oN28"
    }
   }
+ },
+ "20261204_rentshare": {
+  "ig": {
+   "id": "18001126230103421",
+   "link": "https://www.instagram.com/p/Dgg2oVNFRCO/",
+   "at": "2026-12-04T12:31:48+08:00"
+  },
+  "at": "2026-12-04T12:31:48+08:00",
+  "threads": {
+   "id": "18115449479182888",
+   "link": "https://www.threads.com/@talk_01010909/post/Dgg2tmLEacm",
+   "at": "2026-12-04T12:31:48+08:00",
+   "reply": {
+    "id": "18081552791732604",
+    "link": "https://www.threads.com/@talk_01010909/post/Dgg2u2eEQ69"
+   }
+  }
  }
 }
