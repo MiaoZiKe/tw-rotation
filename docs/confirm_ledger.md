@@ -603,3 +603,17 @@ Andy 原話：「後來訂閱才可以使用 基於這些數據 去分析的結�
 | CEO 待辦5：v2 README 未改成 V | 色票配置仍寫 N／F／M、對比最差 5.00（plan 寫 5.39） | v2/README.md 4、9～10、16 行 | 11-04 16:10 |
 | CEO 待辦6：visual.md 仍禁人形 | 第 150～151、331、358 行禁「人形、低頭獨坐」，沒有一節記錄 v3 改有人版的規則；有人版姿勢多為低頭滑手機 | visual.md | 11-04 16:10 |
 | 待 Andy 確認 | 頻道名＋LOGO（美術推 4B，策略推「薪水追不上」→1B）；有人版用法；看 v3 compare_post1～4.png | logo_gen2000/contact_sheet.png、v3/compare_post*.png | 待決定 |
+
+## 2026-12-04 12-04 15:57 選股策略可調參數第三、四批稽核（監察委員；cf9b186c8、3f22a06d1 皆在 origin/main，Pages 部署 success：runs/47275111886、runs/47289310140；線上畫面是推算）
+| 項目 | 結果 | 證據 | 起始 |
+|---|---|---|---|
+| 原話(1) 基本／籌碼／消息面補欄位 | 有做：股價淨值比、負債比、外資連買、外資＋投信同買、400 張大戶比與連增、千張連增、券資比、融券餘額、距除權息、處置、注意次數、庫藏股都在「＋新增條件」 | site/strategy_params.js 168～193 行 | 已核 |
+| 原話(2)(3) 每面向下方一個「一起設定」區塊＋時間週期 | 有做：四面向都有「自訂組合篩選」、全部同時成立才入選；技術面可選 1 小時／4 小時／日／週／月／季／年 | site/strategy_combo.js、strategy_params.js 301～311 行 | 已核 |
+| **CEO 待辦1（做錯）：沒有 RSI 黃金交叉** | Andy 例子明講「KD、RSI 也要金色交叉」；只有 KD 黃金交叉、均線交叉，RSI 只有「高於／低於」；說明文字把例子換成「RSI ≤ 70」 | strategy_params.js 88 行（rsi 只有門檻）、145 行 TECH_ORDER 無 RSI 交叉；strategy_combo.js 161 行 | 12-04 |
+| CEO 待辦2：MACD 黃金交叉 | 同理順手補（DIF 上穿 MACD），目前只有 osc_pos 類門檻 | strategy_params.js macd | 12-04 |
+| CEO 待辦3：plan_presets 註解過期 | 第 31 行仍寫「註冊會員 1」，實際值已是 2（369 行） | site/plan_presets.js 31 行 | 12-04 |
+| 功能鍵與四方案 | explore.params.n 訪客0／註冊2／Plus999／Pro999；explore.combo.custom 訪客0／註冊3／Plus999／Pro999；體驗未預設 | features.js 492～493、plan_presets.js 199～706 | 已核 |
+| 公告、法遵、驗收 | 公告兩則在 notices/features.json；結果區有「依公開資料計算、非推薦名次，不構成投資建議」；uitest 段有真操作（下拉選條件、改週期、填數字、刪除、清除、家數變化斷言、15 分反灰斷言） | strategy_combo.js 160 行；scripts/uitest_sections/20261204_選股組合篩選.py | 已核 |
+| 待 Andy 確認1 | 自訂組合篩選「註冊會員 3 條」是否 OK | 管理頁權限 explore.combo.custom | 12-04 07:27 |
+| 待 Andy 確認2 | 15 分反灰（全市場沒有歷史分 K）是否接受；1 小時／4 小時只有約兩個月、未還原 | <https://liguligu-puipui.com/#explore/tech> 下方「自訂組合篩選」 | 12-04 07:27 |
+| 待 Andy 確認3 | 400 張以上大戶＝集保 12～15 級口徑 | 籌碼面「＋新增條件」 | 12-04 05:35 |
