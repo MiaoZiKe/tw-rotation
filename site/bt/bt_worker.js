@@ -1,8 +1,52 @@
-/* 回測 Worker 原型：用 Cache API 載入分片、解碼、跑一輪，回報進度事件與各階段毫秒。不接畫面。
- * 訊息：{progress:{loaded,total,file,fromCache,bytes}}（載入中，每片一次）；最後一則是結果物件。 */
-importScripts('bt_core.js');
+/* 回測 Worker。兩種訊息：
+ *  ① 舊的效能量測（scripts/bt_bench.py 在用）：{base, years} → 進度事件 {progress} 與最後的量測結果。
+ *  ② 前端回測：{cmd:'run', id, base, spec, period, cfg} → {id, progress}（載入中）、{id, result}（完成）或 {id, error}；
+ *     {cmd:'check', id, conds} → {id, result:{status,blocked,ok}}（條件能不能回測，反灰用）。
+ * 已載入的分片解碼後留在 Worker 裡（key＝資料日＋檔名清單），連按「回測」不會重載、重解碼。 */
+importScripts('bt_core.js', 'bt_engine.js', 'bt_cond.js', 'bt_run.js');
+var CACHE = { key: null, dec: null, bench: undefined };
+
+function benchOnce(base) {
+  if (CACHE.bench !== undefined) return Promise.resolve(CACHE.bench);
+  return self.BtCore.loadBench(base).then(function (b) { CACHE.bench = b; return b; });
+}
+
+function runCmd(m) {
+  var t0 = performance.now(), base = m.base || '../data/bt/', hits = 0;
+  return self.BtCore.loadManifest(base).then(function (man) {
+    // 先用資料日推出期間，才知道要載哪幾年（起始年再往前 1 年當指標暖機）
+    var per = self.BtRun.resolvePeriod([man.asof], m.period);
+    var minYear = Math.min.apply(null, man.shards.map(function (s) { return s.year; }));
+    var fromYear = Math.max(minYear, +per.start.slice(0, 4) - 1);
+    var want = self.BtCore.pickShards(man, 0, fromYear), key = man.asof + '|' + want.map(function (s) { return s.file + s.raw_kb; }).join(',');
+    var p = CACHE.key === key ? Promise.resolve(CACHE.dec) : self.BtCore.loadFiles(base, man, want, function (pg) {
+      if (pg.fromCache) hits++; self.postMessage({ id: m.id, progress: pg });
+    }).then(function (shards) {
+      var dec = self.BtCore.decode(shards); CACHE.key = key; CACHE.dec = dec; return dec;
+    });
+    return Promise.all([p, benchOnce(base)]).then(function (x) {
+      var dec = x[0], t1 = performance.now(), cfg = {}, k;
+      for (k in (m.cfg || {})) cfg[k] = m.cfg[k];
+      // 載入的第一個分片就是整份面板最早的一年 → 暖機要滿 1 年；否則（從更晚的年份開始載）已多留 1 年，不必再查
+      if (fromYear === minYear) cfg.dataFrom = self.BtRun.addYears(dec.dates[0], 1);
+      var res = self.BtRun.runStrategy(dec, m.spec, m.period, cfg, x[1]);
+      res.timing = { load_ms: Math.round(t1 - t0), run_ms: Math.round(performance.now() - t1), cache_hits: hits, shards: want.length,
+        codes: Object.keys(dec.codes).length, days: dec.dates.length, asof: man.asof };
+      return res;
+    });
+  });
+}
+
 self.onmessage = function (ev) {
-  var m = ev.data, t0 = performance.now(), T = {}, hits = 0, rawBytes = 0;
+  var m = ev.data;
+  if (m.cmd === 'check') { self.postMessage({ id: m.id, result: self.BtCond.checkAll(m.conds) }); return; }
+  if (m.cmd === 'run') {
+    runCmd(m).then(function (r) { self.postMessage({ id: m.id, result: r }); })
+      .catch(function (e) { self.postMessage({ id: m.id, error: String(e && e.message || e) }); });
+    return;
+  }
+  // ① 舊的效能量測
+  var t0 = performance.now(), T = {}, hits = 0, rawBytes = 0;
   self.BtCore.loadShards(m.base || '../data/bt/', m.years, function (p) {
     if (p.fromCache) hits++; rawBytes += p.bytes; self.postMessage({ progress: p });
   }).then(function (shards) {

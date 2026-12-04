@@ -92,36 +92,50 @@
 
   /** 載入分片：Cache API 快取（同一檔不重載）＋進度事件。
    *  onProgress({loaded, total, file, fromCache, bytes})；base＝分片資料夾網址；years＝回測年數（另載 1 年暖機）。
+   *  opts.fromYear：改成「從這一年起全載」（指定起訖日用；呼叫端自己把起始年減 1 當暖機）。
+   *  上下半年切開的分片（bt_px_2026h1／h2）靠 manifest 的 year＋half 排序，這裡不用特別處理。
    *  在沒有 caches 的環境（node、無痕）自動退回一般 fetch，不會壞。 */
-  function loadShards(base, years, onProgress) {
+  function loadManifest(base) {
+    return fetch(base + 'bt_manifest.json', { cache: 'no-store' }).then(function (r) { return r.json(); });
+  }
+  function pickShards(man, years, fromYear) {
+    var last = Math.max.apply(null, man.shards.map(function (s) { return s.year; }));
+    var from = fromYear != null ? fromYear : last - years;
+    return man.shards.filter(function (s) { return s.year >= from; }).sort(function (a, b) { return a.year - b.year || a.half - b.half; });
+  }
+  function loadFiles(base, man, want, onProgress) {
     var cacheName = 'tw-bt-v1';
     var open = (typeof caches !== 'undefined') ? caches.open(cacheName).catch(function () { return null; }) : Promise.resolve(null);
     return open.then(function (cache) {
-      return fetch(base + 'bt_manifest.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (man) {
-        var last = Math.max.apply(null, man.shards.map(function (s) { return s.year; }));
-        var want = man.shards.filter(function (s) { return s.year > last - years - 1; })
-          .sort(function (a, b) { return a.year - b.year || a.half - b.half; });
-        var done = 0;
-        return Promise.all(want.map(function (s) {
-          // 檔名不含版本，所以用「資料日＋大小」當快取鍵：每天重算後 raw_kb 或 dates 變了就會重載
-          var url = base + s.file, key = url + '?v=' + man.asof + '-' + s.raw_kb;
-          var hit = cache ? cache.match(key).catch(function () { return null; }) : Promise.resolve(null);
-          return hit.then(function (res) {
-            var cached = !!res;
-            return (res ? Promise.resolve(res) : fetch(url).then(function (r) {
-              if (!cache) return r;
-              // 等 put 寫完再往下：不然頁面／Worker 一關，還沒寫完的快取就被丟掉（Actions 量測 5 年只命中 1／11）
-              return cache.put(key, r.clone()).catch(function () { /* 快取失敗不影響載入 */ }).then(function () { return r; });
-            })).then(function (r) { return r.text(); }).then(function (t) {
-              done++; if (onProgress) onProgress({ loaded: done, total: want.length, file: s.file, fromCache: cached, bytes: t.length });
-              return JSON.parse(t);
-            });
+      var done = 0;
+      return Promise.all(want.map(function (s) {
+        // 檔名不含版本，所以用「資料日＋大小」當快取鍵：每天重算後 raw_kb 或 dates 變了就會重載
+        var url = base + s.file, key = url + '?v=' + man.asof + '-' + s.raw_kb;
+        var hit = cache ? cache.match(key).catch(function () { return null; }) : Promise.resolve(null);
+        return hit.then(function (res) {
+          var cached = !!res;
+          return (res ? Promise.resolve(res) : fetch(url).then(function (r) {
+            if (!cache) return r;
+            // 等 put 寫完再往下：不然頁面／Worker 一關，還沒寫完的快取就被丟掉（Actions 量測 5 年只命中 1／11）
+            return cache.put(key, r.clone()).catch(function () { /* 快取失敗不影響載入 */ }).then(function () { return r; });
+          })).then(function (r) { return r.text(); }).then(function (t) {
+            done++; if (onProgress) onProgress({ loaded: done, total: want.length, file: s.file, fromCache: cached, bytes: t.length });
+            return JSON.parse(t);
           });
-        }));
-      });
+        });
+      }));
     });
   }
+  function loadShards(base, years, onProgress, opts) {
+    return loadManifest(base).then(function (man) {
+      return loadFiles(base, man, pickShards(man, years, opts && opts.fromYear), onProgress);
+    });
+  }
+  /** 0050 還原收盤（對比用）；缺檔回 null，不擋回測 */
+  function loadBench(base) {
+    return fetch(base + 'bt_bench.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
 
-  root.BtCore = { decode: decode, run: run, loadShards: loadShards };
+  root.BtCore = { decode: decode, run: run, loadShards: loadShards, loadManifest: loadManifest, pickShards: pickShards, loadFiles: loadFiles, loadBench: loadBench };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.BtCore;
 })(typeof self !== 'undefined' ? self : this);

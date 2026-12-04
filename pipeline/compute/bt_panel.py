@@ -35,6 +35,7 @@ LIMIT_UP, LIMIT_DN = 1.099, 0.901   # 鎖死判斷：開盤相對參考價的倍
 SCALE = 1000               # 價 ×1000 取整（12-05 起；×100 取整會讓 JS 與 Python 的價格有可見差異）
 TV_UNIT = 1e6              # 近 20 日均成交值以「百萬元」取整存入分片（組合選股排序用）
 SHARD_MAX_GZ = 3 * 1024 * 1024
+SHARD_SPLIT_GZ = 2 * 1024 * 1024   # 單年壓縮後超過 2MB 就切上下半年：2020／2026 已逼近 3MB（實測約 2.9～3.0MB），再長一點就破上限
 
 # 旗標位元（寫進分片的 f 陣列）
 F_LOCK_UP, F_LOCK_DN, F_ANOM, F_NOROW, F_LIQ = 1, 2, 4, 8, 16
@@ -170,6 +171,8 @@ def write_shards(p: Panel, out_dir: Path, years: list[int] | None = None) -> lis
     """寫分片並回傳 [{file, years, raw_kb, gz_kb, codes}]；任何一片壓縮後超過 3MB 會 log 警告（不中斷）。"""
     out_dir.mkdir(parents=True, exist_ok=True)
     ys = years or sorted({int(str(d)[:4]) for d in p.dates})
+    for old in out_dir.glob("bt_px_*.json"):      # 切法每天可能不同（整年↔上下半年），舊檔留著前端會雙載、日期重疊
+        old.unlink()
     info = []
     for y in ys:
         pay = shard_payload(p, y)
@@ -177,8 +180,8 @@ def write_shards(p: Panel, out_dir: Path, years: list[int] | None = None) -> lis
             continue
         t = json.dumps(pay, separators=(",", ":"))
         parts = [(0, pay, t)]
-        if len(gzip.compress(t.encode(), 6)) > SHARD_MAX_GZ:
-            log.warning("回測分片 %d 壓縮後超過 3MB，改半年分片", y)
+        if len(gzip.compress(t.encode(), 6)) > SHARD_SPLIT_GZ:
+            log.info("回測分片 %d 壓縮後超過 %d KB，改半年分片", y, SHARD_SPLIT_GZ // 1024)
             parts = []
             for half in (1, 2):
                 ph = shard_payload(p, y, half)
@@ -196,6 +199,15 @@ def write_shards(p: Panel, out_dir: Path, years: list[int] | None = None) -> lis
     return info
 
 
+def write_bench(series: pd.Series, out_dir: Path, code: str = "0050") -> None:
+    """基準（0050 還原收盤，total 口徑）：日期＋收盤。面板排除 ETF，所以另存一個小檔給「對比 0050」用。"""
+    s = series.dropna().sort_index()
+    s = s[s.index >= "2019-01-01"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "bt_bench.json").write_text(json.dumps({"v": 1, "code": code, "dates": [str(d) for d in s.index],
+                                                       "c": [round(float(x), 4) for x in s.to_numpy()]}, separators=(",", ":")), encoding="utf-8")
+
+
 def build_from_lake(start: str = "2020-01-01", out_dir: Path | None = None) -> list[dict]:
     """從資料湖組面板並寫分片（build_payload 與手動驗證共用）。"""
     from .. import config
@@ -205,7 +217,11 @@ def build_from_lake(start: str = "2020-01-01", out_dir: Path | None = None) -> l
     actions = fundamental.corporate_actions(price, store.read("dividend_results"), store.read("dividend_events"))
     adj = fundamental.adjust_prices(price, actions, mode="total")
     p = build_panel(price, adj, start=start)
-    return write_shards(p, out_dir or (config.SITE_DATA / "bt"))
+    out = out_dir or (config.SITE_DATA / "bt")
+    b50 = adj[adj["code"].astype(str) == "0050"]
+    if not b50.empty:
+        write_bench(pd.Series(b50["close"].to_numpy(), index=b50["date"].astype(str).str.slice(0, 10).to_numpy()), out)
+    return write_shards(p, out)
 
 
 def panel_from_shards(shards: list[dict]) -> Panel:
@@ -222,6 +238,7 @@ def panel_from_shards(shards: list[dict]) -> Panel:
     N = len(codes)
     O, H, L, C = (np.full((D, N), np.nan) for _ in range(4))
     TV = np.zeros((D, N))
+    VOL = np.zeros((D, N))
     F = np.full((D, N), F_NOROW, dtype=np.int64)
     for si, sh in enumerate(shards):
         sc = sh["scale"]
@@ -233,6 +250,7 @@ def panel_from_shards(shards: list[dict]) -> Panel:
             sl = slice(b, b + n)
             F[sl, j] = f
             TV[sl, j] = np.array(e["t"], dtype=np.int64) * TV_UNIT
+            VOL[sl, j] = np.array(e["v"], dtype=np.float64)       # 張；與 JS decode 的 a.v 同一批數字
             C[sl, j] = np.where(ok, c / sc, np.nan)
             O[sl, j] = np.where(ok, (c + np.array(e["o"], dtype=np.int64)) / sc, np.nan)
             H[sl, j] = np.where(ok, (c + np.array(e["h"], dtype=np.int64)) / sc, np.nan)
@@ -241,6 +259,6 @@ def panel_from_shards(shards: list[dict]) -> Panel:
     def df(a):
         return pd.DataFrame(a, index=dates, columns=codes)
     valid = (F & F_NOROW) == 0
-    return Panel(open=df(O), high=df(H), low=df(L), close=df(C), volume=df(np.where(valid, np.nan, np.nan)),
+    return Panel(open=df(O), high=df(H), low=df(L), close=df(C), volume=df(VOL),
                  tv20=df(TV), valid=df(valid), lock_up=df((F & F_LOCK_UP) > 0), lock_dn=df((F & F_LOCK_DN) > 0),
                  anom=df((F & F_ANOM) > 0), liq=df((F & F_LIQ) > 0))
