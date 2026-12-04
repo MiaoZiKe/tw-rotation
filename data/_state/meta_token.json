@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T02:37:16+00:00",
+  "updated_at": "2026-12-02T23:28:27+00:00",
   "mode": "check",
   "platforms": {
     "threads": {
@@ -8,7 +8,7 @@
       "last_ok_at": "2026-11-29T10:41:36+00:00",
       "expires_at": "2027-01-28T10:41:36+00:00",
       "status": "check-ok",
-      "days_left": 55.3
+      "days_left": 56.5
     },
     "ig": {
       "source": "auto",
@@ -16,7 +16,7 @@
       "last_ok_at": "2026-11-29T10:41:36+00:00",
       "expires_at": "2027-01-28T10:41:36+00:00",
       "status": "check-ok",
-      "days_left": 55.3
+      "days_left": 56.5
     },
     "tc_threads": {
       "source": "original",
@@ -40,12 +40,12 @@
       "last_ok_at": "2026-11-29T10:41:36+00:00",
       "expires_at": "2027-01-27T12:33:15+00:00",
       "status": "check-ok",
-      "days_left": 54.4
+      "days_left": 55.5
     },
     "healing_ig": {
       "source": "original",
       "ok": true,
-      "last_ok_at": "2026-12-04T02:37:16+00:00",
+      "last_ok_at": "2026-12-02T23:28:27+00:00",
       "expires_at": null,
       "fb": true,
       "via": "assigned_instagram_accounts（@talk_01010909）",
@@ -60,7 +60,7 @@
       "last_ok_at": "2026-11-29T10:41:36+00:00",
       "expires_at": "2027-01-28T10:41:36+00:00",
       "status": "check-ok",
-      "days_left": 55.3
+      "days_left": 56.5
     },
     "tech_ig": {
       "source": "auto",
@@ -68,7 +68,7 @@
       "last_ok_at": "2026-11-29T10:41:36+00:00",
       "expires_at": "2027-01-28T10:41:36+00:00",
       "status": "check-ok",
-      "days_left": 55.3
+      "days_left": 56.5
     },
     "caffaine_threads": {
       "source": "auto",
@@ -76,12 +76,12 @@
       "last_ok_at": "2026-11-29T10:41:36+00:00",
       "expires_at": "2027-01-28T10:41:36+00:00",
       "status": "check-ok",
-      "days_left": 55.3
+      "days_left": 56.5
     },
     "caffaine_ig": {
       "source": "original",
       "ok": true,
-      "last_ok_at": "2026-12-04T02:37:16+00:00",
+      "last_ok_at": "2026-12-02T23:28:27+00:00",
       "expires_at": null,
       "fb": true,
       "via": "assigned_instagram_accounts（@caffaine.ai）",
