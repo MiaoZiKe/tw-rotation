@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-05T05:44:17+08:00",
+  "checked_at": "2026-12-05T03:31:29+08:00",
   "today": "2026-12-05",
   "expected_price_date": "2026-12-04",
   "is_trading_day": false,
   "summary": {
     "fail": 0,
-    "pending": 2,
-    "ok": 3,
+    "pending": 3,
+    "ok": 2,
     "skip": 3,
     "disabled": 0
   },
@@ -140,16 +140,12 @@
     {
       "id": "healing",
       "name": "頻道④談晴說礙（核准稿到時間就要發）",
-      "status": "ok",
+      "status": "pending",
       "gates": {
         "run": {
-          "ok": true,
-          "why": "healing_post 今天有成功執行 3 次",
-          "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47428904425",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47425872827",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47424828441"
-          ],
+          "ok": false,
+          "why": "healing_post 窗口內沒有成功的執行（找到 0 次）",
+          "evidence": [],
           "busy": false,
           "hard": false
         },
@@ -253,9 +249,9 @@
           "ok": true,
           "why": "pages.yml 今天有成功執行 42 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47428083030",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47427980939",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47425934356"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47393768155",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47391148554",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47354119953"
           ],
           "busy": false,
           "hard": false
