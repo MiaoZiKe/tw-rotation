@@ -1,8 +1,8 @@
 ---
 channel: tc
 status: draft
-scheduled_at: 2027-01-18T18:00+08:00
-weekday: 一
+scheduled_at: 2027-01-19T18:00+08:00
+weekday: 二
 platforms: ig, threads
 media: video
 video: tech-system-l6.mp4
@@ -95,3 +95,16 @@ hook_type: 問句＋反差
 - 註：7fbdb3800 法遵複看依搜尋摘要把 AMAX 改成「排在 L6 之後」；點開原頁後原文確有「missing components such as CPU, memory, hard drives」，文章出處標題與資料信心已改回並註明已點開，需法遵再看一次。
 
 - 12-04 夜 法遵複看裁定照改：文章「我們的整理」段拿掉家具比喻（與乙案幕 6 一致）；6933 AMAX-KY 公司卡＋LOGO 已於 6a4d48702 補上，重送法遵。
+
+## 成片與封面（2026-12-05，S-03 準系統子室；Andy 親看核准）
+- **Andy 核准**：原話「核准 OK 了 目前這影片OK 麻煩通知主控 進行下一步製作」。②主控定稿＝Andy 親看的版本，不換後來的 cue 微調版。
+- 排程改 2027-01-19（二）18:00（②主控 12-05 指示；`TZ=Asia/Taipei date -d 2027-01-19 +%A`＝Tuesday）。資料夾名與網站文章網址仍是 2027-01-18，未改（改名牽動 site 文章 JSON、index.json、dm_config，交上級決定）。
+- 影片 `tech-system-l6.mp4`：來源 AI-Mp4 分支 ci/voiced/l6-take1-fast commit 0ca431b 的 out-preview/tech-system-l6-voiced-preview.mp4；63.9 秒、1080×1920、30fps、H.264＋AAC；md5 1fb70b28c34966df45bb560887267a21。
+  - 配音：Gemini TTS Iapetus（男聲）第 1 抽原音（Andy 評 90 分、②科技頻道聲音標竿），f0 中位 142 Hz，聽感為男生。
+  - 後處理（零額度，未重抽）：壓 AI 配音後段金屬嗡聲（1913／3343／3802／4274／4298／4778／5203–5355 Hz 陷波、4.3 kHz 寬幅 −4 dB、deesser），atempo 1.05（Andy「速度稍微調快」），片尾招牌音 −6 dB（Andy 反映後段爆音）。
+  - 量測：含停頓字速 4.11 字／秒（v7 3.95–4.15）；audio-check 數位靜音／斷音／死寂起音 0；fa 整篇信心 0.901。
+  - **Andy 核准豁免（②主控登記）**：開場問句約在 8.3 秒（規定 ≤4 秒）、總長 63.9 秒（AI-Mp4 規範 70–100 秒）、「記憶體」的「憶」讀音。
+  - 已知小項（Andy 看過核准，不改）：加速後 s3「機殼」距上一提示 1.47 秒（<1.5）、s5 輝達公司卡 2.43 秒（<2.5）。
+- 封面 `cover.jpg`：照前例抽成片第 40 幀（1080×1920）；人工看過，kicker「接上集：參考設計」、大標「AI 伺服器先裝什麼？」、3D 畫面、資訊卡、字幕、來源行、頁尾互不重疊，無溢出、無缺字方框。
+- 網站用小檔（site/media/tech/…）尚未做，比照前例需另壓，交上級。
+- **status 維持 draft**：法遵未結——①6933 AMAX-KY 公司卡＋LOGO（6a4d48702）重送法遵未回 ②AMAX 出處改回「已點開」後需法遵再看一次 ③技嘉術語頁、技嘉 G894-SD1-AAX5（站方 403）、微星 S2206-02（可能下架）發文前需用一般瀏覽器點開 ④文章 JSON 與 dm_config 的 legal_pending 待文章上線後拿掉。四項結清後改 approved。
