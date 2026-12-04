@@ -127,7 +127,7 @@
         const c = b.c; if (c.length < p.n + 1) return null;
         const w = c.slice(-(p.n + 1)), r = []; for (let i = 1; i < w.length; i++) r.push(w[i] / w[i - 1] - 1);
         const m = mean(r), sd = Math.sqrt(r.reduce((s, x) => s + (x - m) ** 2, 0) / (r.length - 1));
-        const v = sd * Math.sqrt(252) * 100; return { v, txt: `${n1(v)}%` };
+        const v = sd * Math.sqrt(b.ppy || 252) * 100; return { v, txt: `${n1(v)}%` };
       } },
     new_high: { name: '創 N 日新高', params: [NUM('n', 60, 2, 250, 1)],
       tpl: ['收盤創 ', { k: 'n' }, ' 日新高'],
@@ -235,6 +235,8 @@
   }
   const PL = { n: '週期', m1: '平滑 1', m2: '平滑 2', k: '天數', a: '短均線週期', b: '長均線週期', f: '快線週期', s: '慢線週期', g: '訊號線週期', kx: 'K 上限' };
   function validate(c) {
+    if (c.t === 's') return validateS(c);
+    if (c.tf && c.tf !== 'D') { if (!TFS[c.tf]) return '週期錯誤'; if (!TFS[c.tf].file) return `${TFS[c.tf].label}：${TFS[c.tf].off}`; }
     if (c.t === 'f') {
       const f = FIELDS[c.f]; if (!f) return '未知欄位';
       if (f.bool) return '';
@@ -262,6 +264,7 @@
 
   /* ---------------- 文字（標籤／門檻） ---------------- */
   function parts(c) {
+    if (c.t === 's') return partsS(c);
     if (c.t === 'f') {
       const f = FIELDS[c.f];
       if (f.bool) return { label: f.label, th: '' };
@@ -280,35 +283,66 @@
       else s = String(c.p[q.k]);
       label += (tk.pre || '') + s + (tk.post || '');
     });
-    return { label: label.trim(), th: th.trim() };
+    label = label.trim(); th = th.trim();
+    if (c.tf && c.tf !== 'D' && TFS[c.tf]) {
+      /* 週期不是日：「近 3 日內」改成「近 3 週內」、「今日量」改成「本期量」，前面註明週期（組合篩選用） */
+      const u = TFS[c.tf].unit.replace('根 4 小時', '個 4 小時');
+      label = `${TFS[c.tf].label}線・` + label.replace('今日量', '本期量').replace(/日/g, u);
+      th = th.replace(/日/g, u);
+    }
+    return { label, th };
   }
-  const condText = (c) => { const p = parts(c); return p.th ? `${p.label} ${p.th}` : p.label; };
+  const condText = (c) => { const p = c.t === 's' ? partsS(c) : parts(c); return p.th ? `${p.label} ${p.th}` : p.label; };
 
-  /* ---------------- 日 K（tech_bars.json） ---------------- */
-  const B = { state: 'idle', rows: null, dec: {}, asof: '', p: null };
-  function decode(row) {
+  /* ---------------- K 線（日：tech_bars.json；其他週期：tech_bars_<w|m|q|y|h1|h4>.json，選到才載） ----------------
+     ★ 2026-12-04 自訂組合篩選（Andy：「可以設定哪個時間週期 15min 1H 4H 1D 1W 1M 1Season 1Y」）。
+     週／月／季／年由 build_payload 用同一份還原日 K 重採樣；1H／4H 由資料湖全市場 60 分 K 合併（4 根併 1 根）；
+     15 分：全市場沒有歷史 K（只有 456 檔的 tape_5m 成交快照，沒有 OHLC）→ 列出但反灰，不假裝。 */
+  const TFS = {
+    M15: { label: '15 分', unit: '根', ppy: 0, off: '分 K 全市場資料尚未建置' },
+    H1: { label: '1 小時', unit: '小時', ppy: 1260, file: 'tech_bars_h1', note: '資料湖的 60 分 K，約兩個月、未還原' },
+    H4: { label: '4 小時', unit: '根 4 小時', ppy: 315, file: 'tech_bars_h4', note: '60 分 K 連續 4 根併 1 根，約兩個月' },
+    D: { label: '日', unit: '日', ppy: 252, file: 'tech_bars' },
+    W: { label: '週', unit: '週', ppy: 52, file: 'tech_bars_w' },
+    M: { label: '月', unit: '月', ppy: 12, file: 'tech_bars_m' },
+    Q: { label: '季', unit: '季', ppy: 4, file: 'tech_bars_q' },
+    Y: { label: '年', unit: '年', ppy: 1, file: 'tech_bars_y' },
+  };
+  const TF_ORDER = ['M15', 'H1', 'H4', 'D', 'W', 'M', 'Q', 'Y'];
+  const BT = {};       // 週期 → { state, rows, dec, asof, p, nc, nh, med }
+  TF_ORDER.forEach((k) => { BT[k] = { state: TFS[k].file ? 'idle' : 'off', rows: null, dec: {}, asof: '', p: null, nc: 0, nh: 0, med: 0 }; });
+  const B = BT.D;
+  function decode(row, tf) {
     const code = row[0], c0 = row[1], dc = row[2], dh = row[3], dl = row[4], v = row[5];
     const c = [c0 / 100]; let a = c0;
     for (let i = 0; i < dc.length; i++) { a += dc[i]; c.push(Math.round(a) / 100); }
     const n = dh.length, c80 = c.slice(-n);
-    return { code, c, c80, h: c80.map((x, i) => x + dh[i] / 100), l: c80.map((x, i) => x + dl[i] / 100), v: v && v.length ? v : null, cache: {} };
+    return { code, tf: tf || 'D', ppy: TFS[tf || 'D'].ppy, c, c80, h: c80.map((x, i) => x + dh[i] / 100), l: c80.map((x, i) => x + dl[i] / 100), v: v && v.length ? v : null, cache: {} };
   }
-  function loadBars(app) {
-    if (B.p) return B.p;
-    B.state = 'loading';
-    const get = app && app.load ? app.load('tech_bars') : Promise.resolve(null);
-    B.p = Promise.resolve(get).then((d) => {
+  function loadTf(app, tf) {
+    tf = tf || 'D'; const t = BT[tf];
+    if (!t || t.state === 'off') return Promise.resolve();
+    if (t.p) return t.p;
+    t.state = 'loading';
+    const get = app && app.load ? app.load(TFS[tf].file) : Promise.resolve(null);
+    t.p = Promise.resolve(get).then((d) => {
       if (d && Array.isArray(d.rows) && d.rows.length) {
-        B.rows = {}; d.rows.forEach((r) => { B.rows[r[0]] = r; }); B.asof = d.asof || ''; B.state = 'ok';
-      } else B.state = 'fail';
-    }).catch(() => { B.state = 'fail'; });
-    return B.p;
+        t.rows = {}; d.rows.forEach((r) => { t.rows[r[0]] = r; }); t.asof = d.asof || ''; t.nc = d.n_close || 0; t.nh = d.n_hl || 0;
+        const ls = d.rows.map((r) => r[2].length + 1).sort((x, y) => x - y); t.med = ls[Math.floor(ls.length / 2)] || 0;
+        t.state = 'ok';
+      } else t.state = 'fail';
+    }).catch(() => { t.state = 'fail'; });
+    return t.p;
   }
-  const barsOk = () => B.state === 'ok';
-  const barsOf = (code) => {
-    if (!B.rows || !B.rows[code]) return null;
-    return B.dec[code] || (B.dec[code] = decode(B.rows[code]));
+  const loadBars = (app) => loadTf(app, 'D');
+  const barsOk = (tf) => BT[tf || 'D'].state === 'ok';
+  const barsOf = (code, tf) => {
+    const t = BT[tf || 'D'];
+    if (!t.rows || !t.rows[code]) return null;
+    return t.dec[code] || (t.dec[code] = decode(t.rows[code], tf || 'D'));
   };
+  /* 這個週期「最多可用多長的參數」：多數股票的 K 棒數（med）與檔內上限（nc／nh）。給畫面提示用 */
+  const tfInfo = (tf) => { const t = BT[tf || 'D']; return { state: t.state, med: t.med, nc: t.nc, nh: t.nh, asof: t.asof }; };
 
   /* ---------------- 算一條條件 ---------------- */
   /* 回 {label, txt, thTxt, pass, skip?}；取不到值（資料不足）＝不符合，不猜（跟 explore.js 舊版 check() 同原則） */
@@ -322,9 +356,10 @@
       if (f.bool) return { label: f.label, val: v, txt: ok(v) ? f.fmt(v) : na, thTxt: '', pass: ok(v) && v >= 1 };
       return { label: f.label, val: v, txt: ok(v) ? f.fmt(v) : na, thTxt: pt.th, pass: ok(v) && OPS[c.op](+v, c.v) };
     }
-    const d = TYPES[c.t], b = barsOf(r.code);
+    if (c.t === 's') return evalS(c, r);
+    const d = TYPES[c.t], tf = c.tf || 'D', b = barsOf(r.code, tf);
     let out = null; if (b) { try { out = d.calc(b, c.p); } catch (e) { out = null; } }
-    if (!out) return { label: pt.label, txt: '無資料', thTxt: pt.th, pass: false };
+    if (!out) return { label: pt.label, txt: !barsOk(tf) ? (BT[tf].state === 'loading' ? '載入中' : '週期資料未載入') : (b ? 'K 棒不足' : '無此週期資料'), thTxt: pt.th, pass: false };
     if (d.v) return { label: pt.label, val: out.v, txt: out.txt, thTxt: pt.th, pass: ok(out.v) && OPS[c.op](out.v, c.v) };
     return { label: pt.label, txt: out.txt, thTxt: '', pass: !!out.pass };
   }
@@ -332,6 +367,138 @@
   function metric(code, t, p) {
     const b = barsOf(code), d = TYPES[t]; if (!b || !d) return null;
     try { const o = d.calc(b, Object.assign(T_(t).p, p || {})); return o ? o.v : null; } catch (e) { return null; }
+  }
+
+
+  /* ---------------- 期間欄位（自訂組合篩選：基本／籌碼／消息面的「期間」） ----------------
+     歷史來自 site/data/combo_hist.json（build_payload 逐檔從已組好的 page 與切片抽，序列 舊→新）。
+     mode：win＝近 N 期「每期都達標」或「平均達標」；sum＝近 N 日合計；chg＝N 日變化率 %；chgpp＝N 週變化（百分點）；
+           cnt＝近 N 日則數（hist 內 3 格 7／30／90 日）；fut＝未來 N 日內有（距會議日／除權息日 0～N 天）。
+     per：[值, 顯示名, 不可用原因（有就反灰）]。期間不夠長的個股＝「資料不足」，不拿短的湊數。 */
+  const H = { state: 'idle', by: null, p: null, asof: '', newsFrom: '', mopsFrom: '' };
+  function loadHist(app) {
+    if (H.p) return H.p;
+    H.state = 'loading';
+    const get = app && app.load ? app.load('combo_hist') : Promise.resolve(null);
+    H.p = Promise.resolve(get).then((d) => {
+      if (d && Array.isArray(d.rows) && d.rows.length) {
+        H.by = {}; d.rows.forEach((row) => { const o = {}; d.cols.forEach((k, i) => { o[k] = row[i]; }); H.by[o.code] = o; });
+        H.asof = d.asof || ''; H.newsFrom = d.news_from || ''; H.mopsFrom = d.mops_from || ''; H.state = 'ok';
+      } else H.state = 'fail';
+    }).catch(() => { H.state = 'fail'; });
+    return H.p;
+  }
+  const yrs = (a) => a.map((n) => [n, `近 ${n} 年`]);
+  const days = (a) => a.map((n) => [n, `近 ${n} 日`]);
+  const SF = {
+    /* 基本面 */
+    roey: { cat: 'fund', label: 'ROE（逐年）', ser: 'roey', mode: 'win', per: yrs([1, 3, 5]), v: VSP(10, -50, 100, 0.5, '%'), fmt: FMT.pct, freq: '年（年報）' },
+    epsy: { cat: 'fund', label: '年度 EPS', ser: 'epsy', mode: 'win', per: yrs([1, 3, 5]), v: VSP(0, -50, 500, 0.5, ' 元', '>'), fmt: (v) => `${n1(v, 2)} 元`, freq: '年（年報）' },
+    gmq: { cat: 'fund', label: '毛利率（單季）', ser: 'gmq', mode: 'win', per: [[1, '最新一季'], [4, '近四季'], [12, '近三年（12 季）'], [20, '近五年（20 季）']], v: VSP(20, -100, 100, 0.5, '%'), fmt: FMT.pct, freq: '季', skip: (r) => r.fin },
+    epsq: { cat: 'fund', label: '單季 EPS', ser: 'epsq', mode: 'win', per: [[1, '最新一季'], [4, '近四季'], [12, '近三年（12 季）'], [20, '近五年（20 季）']], v: VSP(0, -50, 100, 0.1, ' 元', '>'), fmt: (v) => `${n1(v, 2)} 元`, freq: '季' },
+    ryy: { cat: 'fund', label: '月營收年增', ser: 'ryy', mode: 'win', per: [[1, '最新 1 個月'], [3, '近 3 個月'], [6, '近 6 個月'], [12, '近 12 個月'], [36, '近 3 年（36 個月）'], [60, '近 5 年（60 個月）']], v: VSP(0, -100, 1000, 1, '%', '>'), fmt: FMT.pct, freq: '月' },
+    dyy: { cat: 'fund', label: '現金殖利率（逐年）', ser: 'dyy', mode: 'win', per: yrs([1, 3, 5]), v: VSP(4, 0, 30, 0.1, '%'), fmt: FMT.pct2, freq: '年' },
+    dcy: { cat: 'fund', label: '每股現金股利（逐年）', ser: 'dcy', mode: 'win', per: yrs([1, 3, 5]), v: VSP(0, 0, 500, 0.1, ' 元', '>'), fmt: (v) => `${n1(v, 2)} 元`, freq: '年' },
+    /* 籌碼面 */
+    fi: { cat: 'chip', label: '外資買賣超合計', ser: 'fi', mode: 'sum', per: days([1, 5, 10, 20, 60]), v: VSP(1000, -1000000, 1000000, 100, ' 張'), fmt: FMT.lot, freq: '日' },
+    tr: { cat: 'chip', label: '投信買賣超合計', ser: 'tr', mode: 'sum', per: days([1, 5, 10, 20, 60]), v: VSP(100, -1000000, 1000000, 50, ' 張'), fmt: FMT.lot, freq: '日' },
+    tt: { cat: 'chip', label: '三大法人買賣超合計', ser: 'tt', mode: 'sum', per: days([1, 5, 10, 20, 60]), v: VSP(1000, -1000000, 1000000, 100, ' 張'), fmt: FMT.lot, freq: '日' },
+    mb: { cat: 'chip', label: '融資餘額變化', ser: 'mb', mode: 'chg', per: days([1, 5, 10, 20, 60]), v: VSP(-5, -100, 1000, 1, '%', '<='), fmt: FMT.sgpct, freq: '日', min: 100 },
+    sb: { cat: 'chip', label: '融券餘額變化', ser: 'sb', mode: 'chg', per: days([1, 5, 10, 20, 60]), v: VSP(20, -100, 1000, 1, '%'), fmt: FMT.sgpct, freq: '日', min: 100 },
+    bg: { cat: 'chip', label: '千張大戶持股比變化', ser: 'bg', mode: 'chgpp', per: [[1, '近 1 週'], [2, '近 2 週'], [4, '近 4 週'], [8, '近 8 週']], v: VSP(0.3, -20, 20, 0.1, ' 個百分點'), fmt: FMT.pp, freq: '週' },
+    b4: { cat: 'chip', label: '400 張大戶持股比變化', ser: 'b4', mode: 'chgpp', per: [[1, '近 1 週'], [2, '近 2 週'], [4, '近 4 週'], [8, '近 8 週']], v: VSP(0.3, -20, 20, 0.1, ' 個百分點'), fmt: FMT.pp, freq: '週' },
+    /* 消息面 */
+    nw: { cat: 'news', label: '新聞則數', ser: 'nw', mode: 'cnt', per: [[7, '近 7 日', 0], [30, '近 30 日', 1], [90, '近 90 日', 2]], v: VSP(3, 0, 500, 1, ' 則'), fmt: FMT.cnt, freq: '日', from: 'newsFrom' },
+    mp: { cat: 'news', label: '重大訊息則數', ser: 'mp', mode: 'cnt', per: [[7, '近 7 日', 0], [30, '近 30 日', 1], [90, '近 90 日', 2]], v: VSP(1, 0, 500, 1, ' 則'), fmt: FMT.cnt, freq: '日', from: 'mopsFrom' },
+    bbn: { cat: 'news', label: '庫藏股相關重訊則數', ser: 'bbn', mode: 'cnt', per: [[7, '近 7 日', 0], [30, '近 30 日', 1], [90, '近 90 日', 2]], v: VSP(1, 0, 50, 1, ' 則'), fmt: FMT.cnt, freq: '日', from: 'mopsFrom' },
+    cff: { cat: 'news', label: '法說會（已公告）', ser: 'confd', mode: 'fut', per: [[7, '未來 7 日內'], [30, '未來 30 日內'], [60, '未來 60 日內', '法說會只收已公告、會議日在 30 天內的']], fmt: (v) => `距會議日 ${v} 天`, freq: '日', bool: true },
+    exf: { cat: 'news', label: '除權息（已公告）', ser: 'exd', mode: 'fut', per: [[7, '未來 7 日內'], [30, '未來 30 日內'], [60, '未來 60 日內']], fmt: (v) => `距除權息 ${v} 天`, freq: '日', bool: true },
+  };
+  const SF_ORDER = {
+    fund: ['roey', 'epsy', 'gmq', 'epsq', 'ryy', 'dyy', 'dcy'],
+    chip: ['fi', 'tr', 'tt', 'mb', 'sb', 'bg', 'b4'],
+    news: ['nw', 'mp', 'bbn', 'cff', 'exf'],
+  };
+  /* 期間不可用的原因（空字串＝可用）：資料來源本身沒有那麼長，就照實反灰 */
+  function perWhy(f, p) {
+    if (p[2]) return p[2];
+    if (f.from && H.state === 'ok' && H[f.from] && H.asof) {
+      const have = Math.round((Date.parse(H.asof) - Date.parse(H[f.from])) / 864e5) + 1;
+      if (have < p[0]) return `資料只從 ${H[f.from]} 起（約 ${have} 天）`;
+    }
+    return '';
+  }
+  function validateS(c) {
+    const f = SF[c.f]; if (!f) return '未知欄位';
+    const p = f.per.find((x) => x[0] === c.per); if (!p) return '期間錯誤';
+    const w = perWhy(f, p); if (w) return w;
+    if (f.bool) return '';
+    if (!OPS[c.op]) return '比較方式錯誤';
+    if (f.mode === 'win' && c.agg !== 'all' && c.agg !== 'avg') return '達標方式錯誤';
+    return chkNum({ label: '門檻', min: f.v.min, max: f.v.max, step: f.v.step }, c.v);
+  }
+  const perName = (f, n) => (f.per.find((x) => x[0] === n) || [0, ''])[1];
+  function labelS(c) { const f = SF[c.f]; return `${f.label}（${perName(f, c.per)}${f.mode === 'win' && c.per > 1 ? (c.agg === 'avg' ? '平均' : '每期') : ''}）`; }
+  function partsS(c) {
+    const f = SF[c.f]; if (f.bool) return { label: `${f.label}・${perName(f, c.per)}`, th: '' };
+    return { label: labelS(c), th: `${OPT[c.op]} ${f.fmt(c.v)}` };
+  }
+  function evalS(c, r) {
+    const f = SF[c.f], pt = partsS(c), nm = pt.label;
+    if (f.skip && f.skip(r)) return { label: nm, txt: '金融業無此項，略過', thTxt: '', pass: true, skip: true };
+    const no = (t) => ({ label: nm, txt: t, thTxt: pt.th, pass: false });
+    if (f.mode === 'fut') {
+      const d = r[f.ser === 'confd' ? 'confd' : 'exd'];
+      if (!ok(d)) return no(f.ser === 'exd' && !r.exOk ? '無資料' : '近期沒有已公告的');
+      return { label: nm, val: d, txt: f.fmt(d), thTxt: '', pass: d >= 0 && d <= c.per };
+    }
+    const h = H.by && H.by[r.code];
+    if (!h) return no(H.state === 'loading' ? '載入中' : '無資料');
+    const s = h[f.ser], n = c.per, T = OPS[c.op];
+    if (f.mode === 'cnt') {
+      const i = f.per.find((x) => x[0] === n)[2], v = s && s[i];
+      return ok(v) ? { label: nm, val: v, txt: f.fmt(v), thTxt: pt.th, pass: T(v, c.v) } : no('無資料');
+    }
+    if (!Array.isArray(s) || !s.length) return no('無資料');
+    if (f.mode === 'sum') {
+      if (s.length < n) return no('資料不足');
+      const v = s.slice(-n).reduce((a, x) => a + x, 0);
+      return { label: nm, val: v, txt: f.fmt(v), thTxt: pt.th, pass: T(v, c.v) };
+    }
+    if (f.mode === 'chg' || f.mode === 'chgpp') {
+      if (s.length < n + 1) return no('資料不足');
+      const a = s[s.length - 1], b0 = s[s.length - 1 - n];
+      if (!ok(a) || !ok(b0)) return no('無資料');
+      if (f.mode === 'chg') { if (b0 < (f.min || 0)) return no('基期太小'); const v = (a / b0 - 1) * 100; return { label: nm, val: v, txt: f.fmt(v), thTxt: pt.th, pass: T(v, c.v) }; }
+      const v = a - b0; return { label: nm, val: v, txt: f.fmt(v), thTxt: pt.th, pass: T(v, c.v) };
+    }
+    /* win */
+    if (s.length < n) return no(`只有 ${s.length} ${f.freq.charAt(0) === '月' ? '個月' : f.freq.charAt(0)}資料`);
+    const w = s.slice(-n);
+    if (w.some((x) => !ok(x))) return no('有缺值');
+    if (c.agg === 'avg' && n > 1) { const v = w.reduce((a, x) => a + x, 0) / n; return { label: nm, val: v, txt: `平均 ${f.fmt(v)}`, thTxt: pt.th, pass: T(v, c.v) }; }
+    const pass = w.every((x) => T(x, c.v));
+    return { label: nm, val: w[w.length - 1], txt: n === 1 ? f.fmt(w[0]) : w.slice(-6).map((x) => n1(x, f.fmt === FMT.pct2 || f.v.step < 1 ? 1 : 0)).join('／') + (n > 6 ? '…' : ''), thTxt: pt.th, pass };
+  }
+  const newS = (id) => { const f = SF[id], c = { t: 's', f: id, per: f.per.find((x) => !x[2])[0], op: f.bool ? '>=' : f.v.op, v: f.bool ? 1 : f.v.def }; if (f.mode === 'win') c.agg = 'all'; return c; };
+
+  /* ---------------- 組合篩選的儲存（每個面向一份，localStorage tw.explore.combo.v1） ---------------- */
+  const CKEY = 'tw.explore.combo.v1';
+  function loadCombo() {
+    let o = null; try { o = JSON.parse(localStorage.getItem(CKEY) || 'null'); } catch (e) { o = null; }
+    const out = {};
+    ['tech', 'fund', 'chip', 'news'].forEach((cat) => {
+      const a = o && o.v === 1 && o.faces && o.faces[cat];
+      if (!Array.isArray(a) || a.length > 12) return;
+      const good = a.filter((c) => { try { return c && (c.t === 's' ? SF[c.f] : (c.t === 'f' ? FIELDS[c.f] : TYPES[c.t])) && !validate(c); } catch (e) { return false; } });
+      if (good.length) out[cat] = good;
+    });
+    return out;
+  }
+  function saveCombo(st) { try { localStorage.setItem(CKEY, JSON.stringify({ v: 1, faces: st })); } catch (e) { /* 無痕等 */ } }
+  function newComboCond(cat, id) {
+    if (cat === 'tech') { const c = T_(id); c.tf = 'D'; return c; }
+    return SF[id] ? newS(id) : newCond(cat, id);
   }
 
   /* ---------------- 儲存（localStorage；登入同步目前沒有通用的使用者偏好 API，見 HANDOFF） ---------------- */
@@ -357,5 +524,7 @@
   }
 
   window.TwStrat = { TYPES, TECH_ORDER, FIELDS, FIELD_ORDER, DEF, MA_STD, OPT, validate, parts, condText, evalCond, metric,
-    loadBars, barsOk, barsOf, barsState: () => B.state, barsAsof: () => B.asof, load, save, same, clone, newCond, KEY };
+    loadBars, barsOk, barsOf, barsState: () => B.state, barsAsof: () => B.asof, load, save, same, clone, newCond, KEY,
+    TFS, TF_ORDER, loadTf, tfInfo, tfState: (tf) => BT[tf].state, SF, SF_ORDER, perWhy, perName, loadHist, histState: () => H.state,
+    histInfo: () => ({ asof: H.asof, newsFrom: H.newsFrom, mopsFrom: H.mopsFrom }), loadCombo, saveCombo, newComboCond, CKEY };
 })();

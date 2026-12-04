@@ -1318,6 +1318,14 @@ def candidates(price: pd.DataFrame, valuation: pd.DataFrame,
         log.warning("選股策略待補欄位前置表失敗（只影響這幾欄顯示無資料）：%s", exc)
         _ex_pb, _ex_debt, _ex_exd, _ex_risk = {}, {}, {}, {}
     tech_bars_rows: list[list] = []        # 選股策略技術面可調參數（compute/explore.bars_row）
+    # ★ 2026-12-04 自訂組合篩選：技術面其他週期（週／月／季／年／1 小時／4 小時）與其他三面向的期間歷史
+    tf_rows: dict[str, list[list]] = {k_: [] for k_ in explore.TF_SPEC}
+    hist_rows: list[list] = []
+    try:
+        _ex_equity = explore.equity_by_year((deep or {}).get("balance"), latest)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("年度權益表失敗（年度 ROE 會是無資料）：%s", exc)
+        _ex_equity = {}
     explore_rows: list[list] = []          # 選股探索頁（compute/explore.py）：迴圈裡順手抽，不多抓資料
 
     # ★ 分 K 一律**只讀資料湖、不打 Yahoo**（DECISIONS #155 / #156）。
@@ -1602,8 +1610,28 @@ def candidates(price: pd.DataFrame, valuation: pd.DataFrame,
                                    volume=(ind["volume"] if "volume" in ind else None), turnover=g["turnover"])
             if _br:
                 tech_bars_rows.append(_br)
+                # 同一批股票的其他週期：只讀記憶體裡的還原日 K／已讀進來的 60 分 K，不多抓、不寫湖
+                _dts = ind["date"] if "date" in ind else g["date"].reset_index(drop=True)
+                for _tf in ("W", "M", "Q", "Y"):
+                    _r_ = explore.resample_row(code, _tf, dates=_dts, close=ind["close"], high=ind["high"],
+                                               low=ind["low"], volume=(ind["volume"] if "volume" in ind else None))
+                    if _r_:
+                        tf_rows[_tf].append(_r_)
+                for _tf in ("H1", "H4"):
+                    _r_ = explore.m60_row(code, _tf, m60_by.get(code))
+                    if _r_:
+                        tf_rows[_tf].append(_r_)
         except Exception as exc:  # noqa: BLE001
             log.debug("%s tech_bars 失敗：%s", code, exc)
+        # 自訂組合篩選：基本／籌碼／消息面的「期間」歷史（只讀上面已組好的 page 與已切好的切片）
+        try:
+            hist_rows.append(explore.hist_row(
+                code, profit=page.get("profit"), revenue=page.get("revenue"), dividends=page.get("dividends"),
+                equity=_ex_equity.get(code), inst=insth_by.get(code), margin=mgn_by.get(code),
+                shareholding=shw_by.get(code), news_dates=news_dates_by_code.get(code),
+                mops=mops_all_by_code.get(code), latest=str(latest), this_year=int(str(latest)[:4])))
+        except Exception as exc:  # noqa: BLE001
+            log.debug("%s combo_hist 失敗：%s", code, exc)
         # 整頁過一次 _clean：任何漏網的 NaN 都會讓瀏覽器 JSON.parse 直接失敗
         (stock_dir / f"{code}.json").write_text(json.dumps(_clean(page), ensure_ascii=False),
                                                 encoding="utf-8")
@@ -1796,6 +1824,19 @@ def candidates(price: pd.DataFrame, valuation: pd.DataFrame,
     _tb.write_text(json.dumps(_clean(explore.bars_payload(tech_bars_rows, latest)), ensure_ascii=False,
                               separators=(",", ":")), encoding="utf-8")
     log.info("寫出 %s（%.1f KB，%d 檔）", _tb.name, _tb.stat().st_size / 1024, len(tech_bars_rows))
+    # 其他週期 K 與期間歷史：各自一個檔，使用者選到才 lazy 載（見 site/strategy_combo.js）
+    _keep = {r_[0] for r_ in tech_bars_rows}
+    for _tf, (_fn, _nc, _nh) in explore.TF_SPEC.items():
+        _p = config.SITE_DATA / f"{_fn}.json"
+        _p.write_text(json.dumps(_clean(explore.tf_payload([r_ for r_ in tf_rows[_tf] if r_[0] in _keep], latest, _tf)),
+                                 ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        log.info("寫出 %s（%.1f KB，%d 檔）", _p.name, _p.stat().st_size / 1024, len(tf_rows[_tf]))
+    _hp = config.SITE_DATA / "combo_hist.json"
+    _nf = min((str(d_)[:10] for ds_ in news_dates_by_code.values() for d_ in ds_ if d_), default="")
+    _mf = min((str(r_.get("date"))[:10] for rs_ in mops_all_by_code.values() for r_ in rs_ if r_.get("date")), default="")
+    _hp.write_text(json.dumps(_clean(explore.hist_payload([r_ for r_ in hist_rows if r_[0] in _keep], latest, _nf, _mf)),
+                              ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    log.info("寫出 %s（%.1f KB，%d 檔）", _hp.name, _hp.stat().st_size / 1024, len(hist_rows))
     ud = flow.updown_distribution(index, LIMIT_PCT)
     if not ud["check"]["ok"]:
         # 不可能發生（all 是三組逐列加出來的），真的發生代表程式被改壞 —— 寫 log，不擋整個 payload

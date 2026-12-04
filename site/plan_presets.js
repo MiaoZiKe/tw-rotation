@@ -29,6 +29,7 @@
    · ★ 2026-10-10（網頁手機同步稽核 7-3）：新鍵 stock.holdings（ETF 個股頁「成分股」分頁）四個方案都寫 true＝跟 features.js 的 def 一樣，只是把對應補齊，不改任何人看得到的東西。
    · ★ 2026-10-10（Andy：「選股策略」和「AI 分析」「開放 但需要限制次數」——回答 docs/launch_checklist_1009.md 第 30 行 B 類分級二選一）：
      ★ 2026-12-04 新功能鍵 explore.params.n（選股策略可自訂參數的卡數）：訪客 0、註冊會員 1、Plus／Pro 999（不限）；體驗額度不預設。
+     ★ 2026-12-04 新功能鍵 explore.combo.custom（選股策略「自訂組合篩選」每個面向最多幾條條件）：訪客 0（可看區塊與說明、不能加）、註冊 3（待 Andy 拍板）、Plus／Pro 999；體驗額度不預設。
        同日 Andy 拍板「選股策略可調參數，註冊會員改成 2 張」→ 註冊會員 1 → 2（features.js defBy free 同步）。
      註冊會員選股策略完整名單 explore.list.n 20 → 999（不再截前 20 檔，B 類內容不靠付費解鎖）；次數照舊限制：選股策略頁每日 5 次、篩選 5 次、AI 分析每日 3 次。
      Plus／Pro 文案拿掉「完整名單」當賣點，改寫「不限次數」（付費差在次數，不差在內容）。訪客照舊：AI 不開放、名單前 5 檔。
@@ -194,6 +195,7 @@ window.TW_PLAN_PRESETS = {
     "mkt.grp.pick": 5,
     "explore.list.n": 5,
     "explore.params.n": 0,
+    "explore.combo.custom": 0,
     "mkt.cand.n": 3,
     "etf.returns.n": 0,
     "art.read.n": 0,
@@ -362,6 +364,7 @@ window.TW_PLAN_PRESETS = {
     "mkt.grp.pick": 10,
     "explore.list.n": 999,
     "explore.params.n": 2,
+    "explore.combo.custom": 3,
     "mkt.cand.n": 10,
     "etf.returns.n": 3,
     "art.read.n": 0,
@@ -544,6 +547,7 @@ window.TW_PLAN_PRESETS = {
     "mkt.grp.pick": 30,
     "explore.list.n": 999,
     "explore.params.n": 999,
+    "explore.combo.custom": 999,
     "mkt.cand.n": 999,
     "etf.returns.n": 8,
     "art.read.n": 5,
@@ -694,6 +698,7 @@ window.TW_PLAN_PRESETS = {
     "mkt.grp.pick": 999,
     "explore.list.n": 999,
     "explore.params.n": 999,
+    "explore.combo.custom": 999,
     "mkt.cand.n": 999,
     "etf.returns.n": 20,
     "art.read.n": 999,

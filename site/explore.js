@@ -328,7 +328,8 @@
       <div class="sl-head"><h2>選股策略：四個面向的條件篩選 ${LEGAL}</h2></div>
       <div class="nbsw sl-chips" id="slChips" role="tablist" aria-label="策略分類"></div>
       <div class="nbbody sl-nb"><div class="sl-tags" id="slTags"></div>
-      <div class="sl-wall" id="slGrid"></div></div>`;
+      <div class="sl-wall" id="slGrid"></div>
+      <section class="sl-combo" id="slCombo" aria-label="自訂組合篩選"></section></div>`;
     root.onclick = onClick;
     if (!ST.ddDoc) { ST.ddDoc = true; document.addEventListener('pointerdown', (e) => { if (ST.dd && !e.target.closest('.sl-ddw')) { ST.dd = false; paintChips(); } }, true); }
   }
@@ -401,7 +402,13 @@
       await ensureBars();
       if (ST.cat !== 'tech' || !$('#slGrid')) return;
     }
-    paintGrid(); paintChips();
+    paintGrid(); paintChips(); mountCombo();
+  }
+  /* ★ 2026-12-04 每個面向卡片牆下方的「自訂組合篩選」區塊（site/strategy_combo.js）：條件＋期間全部一起設定 */
+  function mountCombo() {
+    if (!window.TwCombo || !$('#slCombo')) return;
+    window.TwCombo.mount({ cat: () => ST.cat, App, R: () => R, logo, spark, chgCls, chgTxt, upgrade, condsOf,
+      strategies: (c) => S_.filter((s) => s.cat === c) });
   }
   function paintCard(id) {
     const el = $(`.sl-card[data-sid="${id}"]`); if (!el) return;
@@ -682,7 +689,7 @@
     const want = CBY[sub] ? sub : (document.documentElement.classList.contains('l4') ? 'fund' : ST.cat);
     if (want !== ST.cat) { ST.cat = want; ST.tags = []; ST.dd = false; }
     closePop(); shellWall(root); paintChips();
-    if (ST.cat === 'tech') { paintWall(); } else paintGrid();
+    if (ST.cat === 'tech') { paintWall(); } else { paintGrid(); mountCombo(); }
   }
   let SHOW_SEQ = 0;
   window.TwExplore = {

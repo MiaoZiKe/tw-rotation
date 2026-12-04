@@ -468,3 +468,177 @@ def bars_row(code: str, *, close: pd.Series, high: pd.Series, low: pd.Series,
 def bars_payload(rows: list[list], asof: str) -> dict:
     return {"v": 1, "asof": asof, "cols": BARS_COLS, "n_close": BARS_N_CLOSE, "n_hl": BARS_N_HL,
             "rows": [r for r in rows if r]}
+
+
+# ---------------------------------------------------------------------------
+# ★ 2026-12-04 選股策略「自訂組合篩選」（Andy：「技術面除了 20MA 以上、KD、RSI 也要金色交叉，還可以設定時間週期
+#   15min 1H 4H 1D 1W 1M 1Season 1Y」；「依據我的概念做其他面出來」）
+#   做法：日 K 照舊（tech_bars.json）；週／月／季／年由「同一份還原日 K」重採樣；1 小時／4 小時由資料湖已有的全市場
+#   60 分 K 現場合併；15 分全市場沒有歷史（只有 456 檔的 tape_5m 成交快照，無 OHLC）→ 前端灰掉。
+#   不多抓任何資料、不寫資料湖；輸出格式與 tech_bars 相同（c0＋差分），前端同一支 decode 就能用。
+# ---------------------------------------------------------------------------
+TF_SPEC = {      # 週期代號 → (檔名, 收盤根數上限, 高低量根數上限)
+    "W": ("tech_bars_w", 260, 40), "M": ("tech_bars_m", 120, 36), "Q": ("tech_bars_q", 60, 24), "Y": ("tech_bars_y", 20, 20),
+    "H1": ("tech_bars_h1", 240, 120), "H4": ("tech_bars_h4", 120, 60),
+}
+
+
+def _pack_bars(code: str, c: pd.Series, h: pd.Series, lo: pd.Series, v: pd.Series | None,
+               n_close: int, n_hl: int, min_close: int = 2) -> list | None:
+    """把一組（已按時間排序、同索引）的收盤／最高／最低／量打成 tech_bars 的一列 [code, c0, dc, dh, dl, v]。"""
+    c = pd.to_numeric(c, errors="coerce").dropna().tail(n_close)
+    if len(c) < min_close:
+        return None
+    ci = [int(round(float(x) * 100)) for x in c]
+    dc = [ci[i] - ci[i - 1] for i in range(1, len(ci))]
+    n = min(n_hl, len(c))
+    cc = c.tail(n)
+    hh = pd.to_numeric(h, errors="coerce").reindex(cc.index)
+    ll = pd.to_numeric(lo, errors="coerce").reindex(cc.index)
+    dh = [int(round((float(a) - float(b)) * 100)) if pd.notna(a) else 0 for a, b in zip(hh, cc)]
+    dl = [int(round((float(a) - float(b)) * 100)) if pd.notna(a) else 0 for a, b in zip(ll, cc)]
+    if v is not None:
+        vv = pd.to_numeric(v, errors="coerce").reindex(cc.index).fillna(0)
+        vol = [int(round(float(x) / 1000)) for x in vv]
+    else:
+        vol = []
+    return [str(code), ci[0], dc, dh, dl, vol]
+
+
+def resample_row(code: str, tf: str, *, dates: pd.Series, close: pd.Series, high: pd.Series, low: pd.Series,
+                 volume: pd.Series | None) -> list | None:
+    """日 K → 週（W）／月（M）／季（Q）／年（Y）K：收＝期末收、高＝期內最高、低＝期內最低、量＝期內合計。
+    最後一根是「進行中」的這週／月／季／年（還沒收完），跟看盤軟體一致。"""
+    n_close, n_hl = TF_SPEC[tf][1], TF_SPEC[tf][2]
+    d = pd.DataFrame({"high": pd.to_numeric(high, errors="coerce"), "low": pd.to_numeric(low, errors="coerce"),
+                      "close": pd.to_numeric(close, errors="coerce")})
+    d["volume"] = pd.to_numeric(volume, errors="coerce") if volume is not None else 0.0
+    d.index = pd.to_datetime(pd.Series(dates).astype(str).str[:10].values, errors="coerce")
+    d = d[d.index.notna() & d["close"].notna()]
+    if d.empty:
+        return None
+    per = d.index.to_period({"W": "W", "M": "M", "Q": "Q", "Y": "Y"}[tf])
+    g = d.groupby(per)
+    agg = pd.DataFrame({"close": g["close"].last(), "high": g["high"].max(), "low": g["low"].min(), "volume": g["volume"].sum()})
+    return _pack_bars(code, agg["close"], agg["high"], agg["low"], agg["volume"] if volume is not None else None,
+                      n_close, n_hl)
+
+
+def m60_row(code: str, tf: str, bars: pd.DataFrame | None) -> list | None:
+    """資料湖的 60 分 K → 1 小時（H1，原樣）或 4 小時（H4，連續 4 根併 1 根，跟個股頁 industry.js 同做法，
+    從最新一根往回數，所以最新一根一定是完整的 4 根）。60 分 K 是當時的實際價（未還原），只有約兩個月，
+    所以長週期指標會「K 棒不足」。"""
+    if bars is None or bars.empty or not {"close", "high", "low"} <= set(bars.columns):
+        return None
+    n_close, n_hl = TF_SPEC[tf][1], TF_SPEC[tf][2]
+    b = bars.reset_index(drop=True)
+    vol = b["volume"] if "volume" in b else None
+    if tf == "H1":
+        return _pack_bars(code, b["close"], b["high"], b["low"], vol, n_close, n_hl)
+    n = (len(b) // 4) * 4
+    if n < 8:
+        return None
+    b = b.iloc[len(b) - n:].reset_index(drop=True)
+    grp = b.index // 4
+    g = b.groupby(grp)
+    v4 = g["volume"].sum() if vol is not None else None
+    return _pack_bars(code, g["close"].last(), g["high"].max(), g["low"].min(), v4, n_close, n_hl)
+
+
+def tf_payload(rows: list[list], asof: str, tf: str) -> dict:
+    return {"v": 1, "tf": tf, "asof": asof, "cols": BARS_COLS, "n_close": TF_SPEC[tf][1], "n_hl": TF_SPEC[tf][2],
+            "rows": [r for r in rows if r]}
+
+
+# ---------------------------------------------------------------------------
+# ★ 其他三面向「期間」要的歷史（site/data/combo_hist.json，lazy 載入）
+#   欄位口徑：全部由 build_payload 逐檔迴圈已組好的 page（profit／revenue／dividends）與已切好的
+#   inst／margin／shareholding／news／mops 切片取，不多讀湖。序列一律 舊→新。
+# ---------------------------------------------------------------------------
+HIST_COLS = ["code", "roey", "epsy", "gmq", "epsq", "ryy", "dyy", "dcy",
+             "fi", "tr", "tt", "mb", "sb", "bg", "b4", "nw", "mp", "bbn"]
+HIST_DAYS = 60
+
+
+def _tail_list(vals, n: int, nd: int | None = 1) -> list:
+    out = []
+    for x in list(vals)[-n:]:
+        r = _r(x, nd) if nd is not None else x
+        out.append(r)
+    return out
+
+
+def equity_by_year(balance_q: pd.DataFrame | None, latest: str) -> dict:
+    """代號 → {年度: 該年度最後一季的母公司權益}，只收法定可用日 ≤ 最新交易日的。年度 ROE 的分母。"""
+    if balance_q is None or not isinstance(balance_q, pd.DataFrame) or balance_q.empty:
+        return {}
+    b = balance_q.copy()
+    if "announce_date" in b:
+        b = b[b["announce_date"].astype(str).str[:10] <= str(latest)[:10]]
+    b["y"] = pd.to_numeric(b["year"], errors="coerce")
+    b["q"] = pd.to_numeric(b["quarter"], errors="coerce")
+    b = b.dropna(subset=["y", "q"])
+    b = b[b["q"] == 4]
+    out: dict = {}
+    for c, y, e in zip(b["code"].astype(str), b["y"], pd.to_numeric(b["equity_parent"], errors="coerce")):
+        if pd.notna(e) and e > 0:
+            out.setdefault(c, {})[int(y)] = float(e)
+    return out
+
+
+def hist_row(code: str, *, profit: dict | None, revenue: dict | None, dividends: dict | None,
+             equity: dict | None, inst: pd.DataFrame | None, margin: pd.DataFrame | None,
+             shareholding: pd.DataFrame | None, news_dates=None, mops: list | None = None,
+             latest: str = "", this_year: int = 0) -> list:
+    """一檔一列（順序照 HIST_COLS）。取不到的序列給空陣列（前端顯示「無資料」，不補 0）。"""
+    # --- 基本面（年度／季度／月度序列）---
+    roey, epsy = [], []
+    for y in (profit or {}).get("yearly") or []:
+        if not isinstance(y, dict) or y.get("partial") or y.get("quarters") != 4:
+            continue
+        yr, ni = y.get("year"), y.get("net_income")
+        eq = (equity or {}).get(int(yr)) if yr is not None else None
+        roey.append(_r(float(ni) / eq * 100, 1) if (ni is not None and eq) else None)
+        epsy.append(_r(y.get("eps"), 2))
+    qs = (profit or {}).get("quarters") or []
+    gmq = _tail_list([q[2] for q in qs if len(q) > 5], 20, 1)
+    epsq = _tail_list([q[5] for q in qs if len(q) > 5], 20, 2)
+    ryy = _tail_list([m[2] for m in ((revenue or {}).get("monthly") or []) if len(m) > 2], 60, 1)
+    dyy, dcy = [], []
+    for y in (dividends or {}).get("by_year") or []:
+        if not isinstance(y, dict) or y.get("partial") or y.get("year") is None or int(y["year"]) >= this_year:
+            continue
+        dyy.append(_r(y.get("cash_yield"), 2))
+        dcy.append(_r(y.get("cash"), 2))
+    # --- 籌碼面（日序列，張）---
+    fi = tr = tt = []
+    if inst is not None and isinstance(inst, pd.DataFrame) and not inst.empty:
+        d = inst.drop_duplicates("date", keep="last").sort_values("date").tail(HIST_DAYS)
+
+        def lots(col):
+            return [int(round(float(x) / 1000)) for x in pd.to_numeric(d[col], errors="coerce").fillna(0)] if col in d else []
+        fi, tr, tt = lots("foreign_total"), lots("trust"), lots("inst_total")
+    mb = sb = []
+    if margin is not None and isinstance(margin, pd.DataFrame) and not margin.empty:
+        d = margin.drop_duplicates("date", keep="last").sort_values("date").tail(HIST_DAYS + 1)
+        mb = [None if pd.isna(x) else int(round(float(x))) for x in pd.to_numeric(d.get("margin_balance"), errors="coerce")] \
+            if "margin_balance" in d else []
+        sb = [None if pd.isna(x) else int(round(float(x))) for x in pd.to_numeric(d.get("short_balance"), errors="coerce")] \
+            if "short_balance" in d else []
+    bg, b4 = [], []
+    if shareholding is not None and isinstance(shareholding, pd.DataFrame) and not shareholding.empty and "level" in shareholding:
+        bg = [_r(x, 2) for x in _level_pct(shareholding, (15,))["pct"].tail(9)]
+        b4 = [_r(x, 2) for x in _level_pct(shareholding, (12, 13, 14, 15))["pct"].tail(9)]
+    # --- 消息面（近 7／30／90 日則數；日曆天，含今天）---
+    def cnt3(dates):
+        ago = _days_ago(dates, latest) if latest else []
+        return [sum(1 for a in ago if a < w) for w in (7, 30, 90)]
+    nw = cnt3(news_dates or [])
+    mp = cnt3([r.get("date") for r in (mops or [])])
+    bbn = cnt3([r.get("date") for r in (mops or []) if any(w in str(r.get("subject") or "") for w in BB_WORDS)])
+    return [str(code), roey, epsy, gmq, epsq, ryy, dyy, dcy, fi, tr, tt, mb, sb, bg, b4, nw, mp, bbn]
+
+
+def hist_payload(rows: list[list], asof: str, news_from: str = "", mops_from: str = "") -> dict:
+    return {"v": 1, "asof": asof, "cols": HIST_COLS, "news_from": news_from, "mops_from": mops_from,
+            "rows": [r for r in rows if r]}
