@@ -531,7 +531,7 @@
   text-decoration:none;font-size:var(--fs-sm);white-space:nowrap}
 .artlinks a::after{content:"›";color:var(--cyan)}
 .artlinks a:hover{border-color:var(--cyan)}
-.artimgs .aigw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:720px}.artimgs .aig{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink-2);font-size:12px;min-width:0}.artimgs .aig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:1px solid var(--line,rgba(127,127,127,.25));display:block}.artimgs .aign{font-size:12px;color:var(--ink-2);margin-top:6px}.artxl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.artxl .lbl{font-size:13px;color:var(--ink-2);margin-right:4px}.artxl a{color:var(--cyan);font-size:14px;padding:4px 10px;border:1px solid var(--line,rgba(127,127,127,.3));border-radius:6px;text-decoration:none}.artsrc{margin:0;padding-left:1.4em;font-size:14px;line-height:1.7;color:var(--ink-2)}
+.artimgs .aigw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:720px}.artimgs .aig{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink-2);font-size:12px;min-width:0}.artimgs .aig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:1px solid var(--line,rgba(127,127,127,.25));display:block}.artimgs.obj .aigw{grid-template-columns:repeat(var(--n,2),minmax(0,1fr));max-width:760px;gap:12px}.artimgs.obj .aig{color:var(--ink);font-size:var(--fs-sm);line-height:1.6;gap:6px}.artimgs.obj .aig img{aspect-ratio:4/3;object-fit:contain;padding:6px;box-sizing:border-box;background:color-mix(in srgb,var(--cyan) 8%,var(--panel));border-radius:12px}@media (max-width:640px){.artimgs.obj .aigw{grid-template-columns:minmax(0,1fr)}}.artimgs .aign{font-size:12px;color:var(--ink-2);margin-top:6px}.artxl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.artxl .lbl{font-size:13px;color:var(--ink-2);margin-right:4px}.artxl a{color:var(--cyan);font-size:14px;padding:4px 10px;border:1px solid var(--line,rgba(127,127,127,.3));border-radius:6px;text-decoration:none}.artsrc{margin:0;padding-left:1.4em;font-size:14px;line-height:1.7;color:var(--ink-2)}
 .artsrc li{margin:4px 0;overflow-wrap:anywhere}
 .artsrc a{color:var(--cyan)}
 .artmore{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--sp-2)}
@@ -575,6 +575,9 @@
 .artsteps .sti>span{display:block;font-size:var(--fs-sm);color:var(--ink-2);line-height:1.6;overflow-wrap:anywhere}
 .artsteps .sta{position:absolute;top:27px;left:calc(50% + 36px);width:calc(100% + var(--g) - 72px);height:2px;background:color-mix(in srgb,var(--pc) 60%,var(--ink-3));border-radius:1px}
 .artsteps .sta::after{content:"";position:absolute;right:-1px;top:-4px;border-left:7px solid color-mix(in srgb,var(--pc) 60%,var(--ink-3));border-top:5px solid transparent;border-bottom:5px solid transparent}
+.artsteps .sti.hasimg .stc.im{width:100%;height:108px;border-radius:12px;padding:4px}
+.artsteps .stc.im img{width:100%;height:100%;object-fit:contain;display:block}
+.artsteps .sti.hasimg .sta{top:54px;left:calc(100% + 4px);width:calc(var(--g) - 8px)}
 /* compare 對照卡：2～4 欄，欄頂色條依 tone；結論固定貼在每欄底部（各欄結論同一條水平線） */
 .artcmp .cmg{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-2)}
 .artcmp .cmc{position:relative;min-width:0;display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-4) var(--sp-3) var(--sp-3);border:1px solid color-mix(in srgb,var(--tn) 40%,var(--line));
@@ -658,6 +661,9 @@
   .artsteps .sti>b{align-self:end;padding-top:6px}
   .artsteps .sta{top:60px;left:27px;width:2px;height:calc(100% - 64px + 22px)}
   .artsteps .sta::after{right:auto;left:-4px;top:auto;bottom:-1px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid color-mix(in srgb,var(--pc) 60%,var(--ink-3));border-bottom:0}
+  .artsteps .sti.hasimg{grid-template-columns:120px minmax(0,1fr)}
+  .artsteps .sti.hasimg .stc.im{height:90px}
+  .artsteps .sti.hasimg .sta{top:96px;left:59px;width:2px;height:calc(100% - 100px + 22px)}
   .artcmp .cmg{grid-template-columns:minmax(0,1fr)!important}
 }
 `
@@ -895,13 +901,21 @@
      （scripts/strip_hidden_articles.py），一律改向會員 Worker /v1/articles/file 要：伺服器依當下的隱藏名單＋站主身分決定給不給，
      所以 F12、直接打網址都拿不到隱藏的內容；站主帶權杖照拿。p＝不含 .json 的路徑（index、posts/<id>、tech/index…）。
      沒設會員 API（本機、驗收）或舊版 Worker 沒這條路由 → 退回讀靜態檔（正式站那些檔已不存在，退回也只會 404）。 */
-  const artFile = (p) => {
+  const artFile = (p, o) => {
     const A = window.TwAccount, cfg = window.TW_ACCOUNT_OVERRIDE || window.TW_ACCOUNT;
     const stat = () => fetchJson('articles/' + p.split('/').map(encodeURIComponent).join('/') + '.json');
     if (!(cfg && cfg.api) || !A || typeof A.call !== 'function') return stat();
     const ready = A.on && A.on() ? Promise.resolve() : new Promise((res) => { const t = setTimeout(res, 3000); window.addEventListener('tw:account-config', () => { clearTimeout(t); res(); }, { once: true }); });
-    const tc = (unlRead()[p.split('/')[0]] || {}).tc;
-    return ready.then(() => A.call('/v1/articles/file', Object.assign({ path: p }, typeof tc === 'string' && tc ? { tc } : {}))).then((j) => {
+    const tc = o && o.noTc ? '' : (unlRead()[p.split('/')[0]] || {}).tc;
+    let gid = ''; try { gid = localStorage.getItem('tw.gid') || ''; } catch (e) { /* 私密視窗 */ }
+    const hd = tc && /^g1\.[\w-]{22}\.[\w-]{22}$/.test(gid) ? { 'X-Tw-Guest': gid } : undefined;   // 12-04 私訊訪客每日篇數：伺服器用訪客編號計
+    return ready.then(() => A.call('/v1/articles/file', Object.assign({ path: p }, typeof tc === 'string' && tc ? { tc } : {}), hd)).then((j) => {
+      const dm = j && j.dm;
+      if (dm && typeof dm === 'object') {
+        if (typeof dm.g === 'string' && /^g1\.[\w-]{22}\.[\w-]{22}$/.test(dm.g)) { try { localStorage.setItem('tw.gid', dm.g); } catch (e) { /* 私密視窗 */ } }
+        if (Array.isArray(dm.used)) dmWrite(dmRead().concat(dm.used));
+      }
+      if (j && j.error === 'quota') { const e = new Error('quota'); e.quota = true; throw e; }   // 12-04 私訊訪客今天額滿：不退回靜態檔
       if (j && j.ok && j.data && typeof j.data === 'object') return j.data;
       if (j && j._s === 404 && j.error === 'not_found') throw new Error('404');   // 隱藏或沒有這個檔：不退回靜態檔
       return stat();
@@ -932,7 +946,23 @@
      「公開」記在伺服器的隱藏名單裡，用 'show'+key 當標記（例 showtech；Worker 的鍵格式 a-z 2～20 字剛好吃得下，不用改 Worker）。
      沒有標記＝隱藏（讀不到、被清空都回到隱藏，不會意外公開）。 */
   const privOpen = (k) => !!PRIV[k] && !!(S.hid && S.hid.has('show' + k));
-  const canPriv = (k) => !!PRIV[k] && (privOpen(k) || isAdminUser() || (memberOn() && chUnlocked(k)));
+  /* 2026-12-04 私訊訪客放行（Andy：「若他是訪客，由私訊連結點入，還是可以看到其他文章和其他功能，但就是會限制文章數量」）：
+     以前要「已登入＋憑證」才看得到頻道清單；現在訪客有憑證也看得到清單、可逛其他文章，但頻道單篇全文每天最多 dmLim() 篇（功能鍵 art.dm.n）。
+     計數兩層：本機 tw.dm.reads（沒會員 API 時也擋）＋伺服器 /v1/articles/file 用訪客編號＋IP 雜湊計（Worker 回 402 quota＝今天額滿）。
+     不算的：私訊連的那一篇、這台裝置讀過的（unlRead().arts）、同一篇同一天重看。登入後照會員規則（不限）。 */
+  const canPriv = (k) => !!PRIV[k] && (privOpen(k) || isAdminUser() || chUnlocked(k));
+  const dmGuest = (k) => !!PRIV[k] && chUnlocked(k) && !memberOn() && !isAdminUser();
+  const DM_KEY = 'tw.dm.reads';
+  const dmDay = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);   // 台北日期（換日就歸零）
+  function dmLim() {
+    try { const v = ((window.TwPerm && TwPerm.state && TwPerm.state().feats) || {})['art.dm.n']; if (Number.isInteger(v)) return v >= 999 ? Infinity : Math.max(0, v); } catch (e) { /* 照預設 */ }
+    try { const F = window.TwFeatures, f = F && F.byId && F.byId('art.dm.n'), d = f && F.defOf ? F.defOf(f, 'guest') : 3; return Number.isInteger(d) ? (d >= 999 ? Infinity : d) : 3; } catch (e) { return 3; }
+  }
+  const dmRead = () => { try { const o = JSON.parse(localStorage.getItem(DM_KEY) || 'null'); return o && o.d === dmDay() && Array.isArray(o.ids) ? o.ids.filter(okId) : []; } catch (e) { return []; } };
+  const dmWrite = (ids) => { try { localStorage.setItem(DM_KEY, JSON.stringify({ d: dmDay(), ids: [...new Set(ids)].filter(okId).slice(-50) })); } catch (e) { /* 私密視窗 */ } };
+  const dmFree = (k, id) => { const e = unlRead()[k]; return !!(e && Array.isArray(e.arts) && e.arts.includes(id)); };
+  /* 這一篇此刻要不要擋（只問本機；伺服器另外再擋一次）*/
+  const dmOver = (k, id) => dmGuest(k) && !dmFree(k, id) && !dmRead().includes(id) && dmRead().length >= dmLim();
   async function sha256Hex(t) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
     return [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -1027,9 +1057,10 @@
     if (!S.unl[id]) {
       const ks = Object.keys(PRIV), hit = ks.find((k) => new RegExp('^\\d{4}-\\d{2}-\\d{2}-' + k + '-').test(id));
       const order = hit ? [hit].concat(ks.filter((k) => k !== hit)) : ks;
-      const tryK = (i) => (i >= order.length ? Promise.resolve(null) : artFile(order[i] + '/' + id)
-        .then((d) => (d && d.title && Array.isArray(d.blocks) ? Object.assign({}, d, { id, cat: order[i] }) : tryK(i + 1))).catch(() => tryK(i + 1)));
-      S.unl[id] = tryK(0).then((d) => { if (!d) delete S.unl[id]; return d; });
+      const tryK = (i) => (i >= order.length ? Promise.resolve(null) : artFile(order[i] + '/' + id, { noTc: dmFree(order[i], id) })
+        .then((d) => (d && d.title && Array.isArray(d.blocks) ? Object.assign({}, d, { id, cat: order[i] }) : tryK(i + 1)))
+        .catch((e) => (e && e.quota ? { quota: true, id, cat: order[i] } : tryK(i + 1))));
+      S.unl[id] = tryK(0).then((d) => { if (!d || d.quota) delete S.unl[id]; return d; });   // 額滿不快取：登入後要能重讀
     }
     return S.unl[id];
   }
@@ -1256,6 +1287,12 @@
   /* 沒授權時單篇頁內文處放的升級提示卡（沿用 qcard.js 的 .qcard 款式）*/
   function lockOpts(a) {
     const n = plusN();
+    if (a.mode === 'dm') {
+      return { kind: 'lock', kick: '訪客・IG 私訊專屬', title: '今天可讀的 ' + a.lim + ' 篇已讀完',
+        sub: '從 IG 私訊連結進站的訪客，每天可讀 ' + a.lim + ' 篇頻道文章全文，明天自動恢復。免費註冊並登入，就能看頻道全部文章。', lh: '免費註冊後',
+        items: [{ t: '頻道全部文章', s: '不限篇數' }, { t: '更多工具', s: '更多每日使用次數' }],
+        btn: '免費註冊／登入', href: '#pricing/need/art.dm.n', btnCls: 'qactgo' };
+    }
     if (a.mode === 'none') {
       return { kind: 'lock', kick: tierName(a.tier) + '・精選文章', title: '這篇文章的全文需要 Plus 以上',
         sub: '目前的身分只能看標題與分類，摘要與內文不會顯示。', lh: '這些方案可以讀全文',
@@ -1497,7 +1534,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     });
     paintHide(root);
     const isPre = !!NW[S.cat];
-    const card = $('#artCard', root); if (card) { card.classList.toggle('pre', isPre); card.dataset.cat = S.cat; card.dataset.kind = techKind() ? S.kind : ''; }
+    const card = $('#artCard', root); if (card) { card.classList.toggle('pre', isPre); card.dataset.cat = S.cat; card.dataset.kind = techKind() ? S.kind : ''; if (dmGuest(S.cat)) card.dataset.dm = '1'; else delete card.dataset.dm; }
     paintKind(root); paintStage(root);
     const hb = $('.howbtn', card || root); if (hb) { hb.dataset.how = isPre ? NW[S.cat].how : 'artlist'; hb.dataset.ttl = isPre ? NW[S.cat].t + '怎麼看' : '精選文章怎麼看'; hb.setAttribute('aria-label', hb.dataset.ttl); }
     if (isPre) { paintPre(root); return; }
@@ -1834,6 +1871,8 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   };
+  /* 12-04 steps 步驟可帶實物插圖 item.img（站內 articles/<小寫>/img/…/<檔>.svg|webp|png|jpg）：有圖就把圓形小圖示換成該物件的插圖；沒帶 img 的步驟輸出與原本完全相同 */
+  const okStepImg = (v) => typeof v === 'string' && /^articles\/[a-z]{2,20}\/img\/(?:[a-z0-9_-]{1,30}\/)?[\w.-]{1,120}\.(svg|webp|png|jpg|jpeg)$/.test(v);
   const stepIc = (k) => (STEP_IC[k] ? `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${STEP_IC[k]}</svg>` : '');
   /* steps 編號流程圖：{t:'steps', title, note, items:[{label, text, icon}]}（2～8 步）。
      這張圖回答「這件事是怎麼一步一步走到下一環的」：由左到右照順序讀，每步顏色不同、圓圈右上是第幾步。 */
@@ -1842,7 +1881,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     const its = (Array.isArray(b.items) ? b.items : []).filter((x) => x && x.label).slice(0, 8);
     if (!its.length) return '';
     return `<figure class="artfig artsteps" data-bi="${bi}">${b.title ? `<figcaption class="fh">${esc(b.title)}</figcaption>` : ''}
-      <ol class="stp" style="--n:${its.length}">${its.map((x, i) => `<li class="sti pc${(i % NPAL) + 1}" data-sic="${esc(STEP_IC[x.icon] ? x.icon : '')}"><div class="stc">${stepIc(x.icon) || `<b style="font-family:var(--mono);font-size:20px">${i + 1}</b>`}<em>${i + 1}</em></div>`
+      <ol class="stp" style="--n:${its.length}">${its.map((x, i) => `<li class="sti pc${(i % NPAL) + 1}${okStepImg(x.img) ? ' hasimg' : ''}" data-sic="${esc(STEP_IC[x.icon] ? x.icon : '')}"><div class="stc${okStepImg(x.img) ? ' im' : ''}">${okStepImg(x.img) ? `<img src="${esc(x.img)}" alt="${esc(x.alt || x.label)}" loading="lazy" decoding="async">` : (stepIc(x.icon) || `<b style="font-family:var(--mono);font-size:20px">${i + 1}</b>`)}<em>${i + 1}</em></div>`
         + `<b>${esc(x.label)}</b>${x.text ? `<span>${esc(x.text)}</span>` : ''}${i < its.length - 1 ? '<i class="sta" aria-hidden="true"></i>' : ''}</li>`).join('')}</ol>${figFoot(b)}</figure>`;
   }
   /* compare 對照卡：{t:'compare', title, note, cols:[{label, tone:'neutral|accent|warn|good', points:[…], verdict}]}（2～4 欄）。
@@ -2212,9 +2251,9 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
       /* 2026-11-15 頻道貼文存檔（談晴說礙等）：{t:'img', items:[{src:'articles/<頻道>/img/<檔名>.jpg', alt, cap?}], title?, note?}
          只收站內 articles/<小寫英文>/img/ 底下的 jpg／png／webp，JSON 字串進不了任意網址。 */
       case 'img': {
-        const its = (Array.isArray(b.items) ? b.items : []).filter((x) => x && /^articles\/[a-z]{2,20}\/img\/[\w.-]{1,120}\.(jpg|jpeg|png|webp)$/.test(String(x.src || '')));
+        const its = (Array.isArray(b.items) ? b.items : []).filter((x) => x && /^articles\/[a-z]{2,20}\/img\/(?:[a-z0-9_-]{1,30}\/)?[\w.-]{1,120}\.(jpg|jpeg|png|webp|svg)$/.test(String(x.src || '')));
         if (!its.length) return '';
-        return `<figure class="artfig artimgs" data-bi="${bi}">${b.title ? `<figcaption class="fh">${esc(b.title)}</figcaption>` : ''}<div class="aigw">${its.map((x, i) => `<a href="${esc(x.src)}" target="_blank" rel="noopener" class="aig"><img src="${esc(x.src)}" alt="${esc(x.alt || `第 ${i + 1} 張`)}" loading="lazy" decoding="async"><span>${esc(x.cap || `${i + 1}／${its.length}`)}</span></a>`).join('')}</div>${b.note ? `<div class="aign">${esc(b.note)}</div>` : ''}</figure>`;
+        return `<figure class="artfig artimgs${b.layout === 'obj' ? ' obj' : ''}" data-bi="${bi}">${b.title ? `<figcaption class="fh">${esc(b.title)}</figcaption>` : ''}<div class="aigw"${b.layout === 'obj' ? ` style="--n:${Math.min(its.length, 3)}"` : ''}>${its.map((x, i) => `<a href="${esc(x.src)}" target="_blank" rel="noopener" class="aig"><img src="${esc(x.src)}" alt="${esc(x.alt || `第 ${i + 1} 張`)}" loading="lazy" decoding="async"><span>${esc(x.cap || `${i + 1}／${its.length}`)}</span></a>`).join('')}</div>${b.note ? `<div class="aign">${esc(b.note)}</div>` : ''}</figure>`;
       }
       /* 外部連結清單（例如本篇在 IG／Threads 的公開網址）：{t:'links', title?, items:[{label, url}]}，只收 http(s) */
       case 'links': {
@@ -2628,6 +2667,11 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
   function chBanner(d, cat, meta) {
     if (!(meta && meta.unl) || !PRIV[cat] || isAdminUser()) return '';
     const nm = esc(catT(cat));
+    if (dmGuest(cat)) {
+      const lim = dmLim(), used = dmRead().length;
+      const q = Number.isFinite(lim) ? `訪客每天可讀 ${lim} 篇（今天已讀 ${Math.min(used, lim)} 篇），` : '';
+      return `<div class="artchl ok" id="artChl" data-st="dm"><span>可以逛「${nm}」其他文章：${q}<b>免費註冊後不限篇數。</b></span><a class="btn" href="#articles/${cat}" id="artChlGo">看${nm}全部文章</a></div>`;
+    }
     if (canPriv(cat)) return `<div class="artchl ok" id="artChl" data-st="ok"><span>已解鎖「${nm}」全部文章</span><a class="btn" href="#articles/${cat}" id="artChlGo">看${nm}全部文章</a></div>`;
     if (!memberOn()) return `<div class="artchl" id="artChl" data-st="guest"><span>這是「${nm}」的單篇分享，只能看這一篇。<b>註冊並追蹤頻道，即可看全部文章。</b></span><button type="button" class="btn" id="artChlLogin">登入／註冊</button></div>`;
     return `<div class="artchl" id="artChl" data-st="nogate"><span>已登入，但這台裝置還沒解鎖「${nm}」全部文章。追蹤頻道、留言關鍵字後，從私訊的連結再開一次就會解鎖。</span></div>`;
@@ -2743,8 +2787,11 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     }
     const meta0 = idx ? idx.list.find((a) => a.id === id) : null;
     /* 隱藏分頁的文章（科技透明圈）：不在 index.json，但有直接連結就打開（不看額度、不記點閱、不列同類別）；清單裡找不到才去讀 */
-    const unl = meta0 ? null : await loadUnlisted(id);
+    const hitK = meta0 ? '' : Object.keys(PRIV).find((k) => new RegExp('^\\d{4}-\\d{2}-\\d{2}-' + k + '-').test(id)) || '';
+    const unl = meta0 ? null : hitK && dmOver(hitK, id) ? { quota: true, id, cat: hitK } : await loadUnlisted(id);
     if (gone()) return;
+    if (unl && unl.quota) return dmLocked(root, id, unl.cat);
+    const dmCnt = !!(unl && dmGuest(unl.cat || 'tech') && !dmFree(unl.cat || 'tech', id));
     const meta = meta0 || (unl ? { id, cat: unl.cat || 'tech', title: unl.title, date: unl.date, open: true, unl: true } : null);
     const notFound = () => {
       S.curData = null; S.sig = sigOf(access());
@@ -2800,9 +2847,25 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     lockMedia(root);
     /* 12-02 Andy：「這是在觀測流量那邊統計，觀眾不用看到」→ 逐時圖從文章頁拿掉，移到 #admin/traffic（mountHourly） */
     adminCopyBtns(root);
+    if (dmCnt) dmWrite(dmRead().concat(id));   // 12-04 私訊訪客：讀到全文才算一篇（本機那份；伺服器另記）
     if (unl) unlAdd(unl.cat || 'tech', id, false);   // 用連結讀到的單篇，記在這台裝置（之後登入了仍看得到這篇）
     if (!unl) recordOpen(d.id, true);   // 隱藏分頁的文章不記點閱（不進統計、不進管理區報表）
     document.title = d.title + '｜精選文章';
+  }
+  /* 2026-12-04 私訊訪客今天的篇數用完：單篇頁換成註冊卡（沿用 lockedHTML＋qcard 的 .qcard；按鈕直接開登入／註冊）。
+     標題只用頻道清單上已公開的那一行（清單本來就給私訊訪客看），內文不放進 DOM。 */
+  function dmLocked(root, id, k) {
+    const a = S.tech && Array.isArray(S.tech.list) ? S.tech.list.find((x) => x.id === id) : null;
+    const meta = { id, cat: k, title: a ? a.title : catT(k) + '文章', date: a ? a.date : '' };
+    const lim = dmLim(), acc = { mode: 'dm', lim: Number.isFinite(lim) ? lim : 0, used: dmRead().length, ids: [], tier: 'guest' };
+    S.curData = null; S.sig = sigOf(acc);
+    disposeCharts(root);
+    root.innerHTML = lockedHTML(meta, acc, id);
+    hydrate(root, {});
+    const pp = $('#artPost', root); if (pp) pp.dataset.dm = 'quota';
+    const go = $('#artLock .qc-go', root);
+    if (go) { go.id = 'artDmReg'; go.onclick = (e) => { try { if (window.TwAccount && TwAccount.login) { e.preventDefault(); TwAccount.login(); } } catch (er) { /* 帳號功能沒開：照連結去訂閱頁 */ } }; }
+    document.title = meta.title + '｜精選文章';
   }
   /* 沒授權的單篇頁：版型跟 postHTML 的頭部一致（返回、麵包屑、分類徽章、日期、標題、相關族群），內文處換成升級提示卡。
      不放副標、摘要、標籤、區塊、站內連結、資料來源 —— 那些都是內文。Plus 額度用完時，下面列出「已解鎖的文章」讓他重讀。 */
