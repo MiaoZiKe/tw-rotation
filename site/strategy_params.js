@@ -315,9 +315,8 @@
   /* ---------------- K 線（日：tech_bars.json；其他週期：tech_bars_<w|m|q|y|h1|h4>.json，選到才載） ----------------
      ★ 2026-12-04 自訂組合篩選（Andy：「可以設定哪個時間週期 15min 1H 4H 1D 1W 1M 1Season 1Y」）。
      週／月／季／年由 build_payload 用同一份還原日 K 重採樣；1H／4H 由資料湖全市場 60 分 K 合併（4 根併 1 根）；
-     15 分：全市場沒有歷史 K（只有 456 檔的 tape_5m 成交快照，沒有 OHLC）→ 列出但反灰，不假裝。 */
+     15 分：Andy 12-04「15K 不用」→ 不列。 */
   const TFS = {
-    M15: { label: '15 分', unit: '根', ppy: 0, off: '分 K 全市場資料尚未建置' },
     H1: { label: '1 小時', unit: '小時', ppy: 1260, file: 'tech_bars_h1', note: '資料湖的 60 分 K，約兩個月、未還原' },
     H4: { label: '4 小時', unit: '根 4 小時', ppy: 315, file: 'tech_bars_h4', note: '60 分 K 連續 4 根併 1 根，約兩個月' },
     D: { label: '日', unit: '日', ppy: 252, file: 'tech_bars' },
@@ -326,7 +325,7 @@
     Q: { label: '季', unit: '季', ppy: 4, file: 'tech_bars_q' },
     Y: { label: '年', unit: '年', ppy: 1, file: 'tech_bars_y' },
   };
-  const TF_ORDER = ['M15', 'H1', 'H4', 'D', 'W', 'M', 'Q', 'Y'];
+  const TF_ORDER = ['H1', 'H4', 'D', 'W', 'M', 'Q', 'Y'];
   const BT = {};       // 週期 → { state, rows, dec, asof, p, nc, nh, med }
   TF_ORDER.forEach((k) => { BT[k] = { state: TFS[k].file ? 'idle' : 'off', rows: null, dec: {}, asof: '', p: null, nc: 0, nh: 0, med: 0 }; });
   const B = BT.D;

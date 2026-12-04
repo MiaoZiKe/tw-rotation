@@ -53,9 +53,7 @@ def t_strat_combo_1204(b, base, code):
     card1 = pg.evaluate("() => document.querySelector('#cbChips .cb-card[data-i=\"0\"]').innerText")
     ok(f"{T} 字卡寫「站上 MA20｜日」並顯示剩幾家（{n1}）、結果表有名單", n1 and n1 > 50 and "MA20" in card1 and "日" in card1 and "剩" in card1 and pg.locator("#cbRes .cb-t tbody tr").count() >= 10, card1)
     tfs = pg.evaluate("() => [...document.querySelectorAll('#cbPop .cb-tf option')].map(o => [o.value, o.disabled, o.textContent])")
-    m15 = [t for t in tfs if t[0] == "M15"]
-    ok(f"{T} 編輯小視窗週期下拉有 15 分／1 小時／4 小時／日／週／月／季／年；15 分反灰並寫明原因", [t[0] for t in tfs] == ["M15", "H1", "H4", "D", "W", "M", "Q", "Y"]
-       and m15 and m15[0][1] and "尚未建置" in m15[0][2], tfs)
+    ok(f"{T} 編輯小視窗週期下拉有 1 小時／4 小時／日／週／月／季／年（15 分依 Andy 12-04 拿掉）", [t[0] for t in tfs] == ["H1", "H4", "D", "W", "M", "Q", "Y"], tfs)
     pg.click("#cbDone"); pg.wait_for_timeout(300)
     ok(f"{T} 按「完成」→ 編輯小視窗收起", pg.evaluate("() => document.querySelector('#cbPop').hidden"), None)
 
