@@ -32,34 +32,28 @@
    "t": "kpi",
    "items": [
     {
-     "label": "MGX 可組出的伺服器",
+     "label": "MGX 組合",
      "value": "100 多",
      "unit": "種",
      "note": "輝達自己的說法"
     },
     {
-     "label": "每塊 HGX 主板的繪圖晶片",
+     "label": "每塊 HGX 的 GPU",
      "value": "8",
      "unit": "顆",
      "note": "輝達 HGX 產品頁"
     },
     {
-     "label": "MGX 公布時列出的採用廠商",
+     "label": "首批採用廠商",
      "value": "6",
      "unit": "家",
      "note": "公布當時的計畫"
     },
     {
-     "label": "其中台灣公司或旗下品牌",
+     "label": "其中台灣",
      "value": "5",
      "unit": "家",
      "note": "華擎、華碩、技嘉、和碩、雲達"
-    },
-    {
-     "label": "MGX 公布",
-     "value": "2023",
-     "unit": "年",
-     "note": "台北電腦展"
     }
    ]
   },
@@ -162,21 +156,21 @@
      "tone": "neutral"
     },
     {
-     "label": "八顆晶片主板（HGX）",
-     "sub": "輝達提供，整塊送到系統廠",
-     "w": 0.72,
+     "label": "HGX 主板",
+     "sub": "八顆晶片主板，輝達提供、整塊送到系統廠",
+     "w": 0.9,
      "tone": "accent"
     },
     {
-     "label": "高速通道（NVLink）",
-     "sub": "把八顆繪圖晶片連在一起",
-     "w": 0.5,
+     "label": "高速通道",
+     "sub": "NVLink，把八顆繪圖晶片連在一起",
+     "w": 0.8,
      "tone": "accent"
     },
     {
-     "label": "八顆繪圖晶片",
-     "sub": "Blackwell、Blackwell Ultra、Rubin 等世代",
-     "w": 0.34,
+     "label": "8 顆 GPU",
+     "sub": "繪圖晶片，Blackwell、Blackwell Ultra、Rubin 等世代",
+     "w": 0.7,
      "tone": "accent"
     }
    ],
@@ -242,16 +236,69 @@
   },
   {
    "t": "flow",
-   "title": "從輝達的藍圖到系統廠的伺服器",
+   "title": "模組化參考設計公布時列出的六家採用廠商",
    "columns": [
     {
-     "label": "輝達的參考藍圖",
+     "label": "廠商 → 對應台股",
      "nodes": [
       {
-       "id": "r1",
-       "label": "模組化參考設計（MGX）",
-       "sub": "2023 公布"
+       "id": "s1",
+       "label": "ASRock Rack",
+       "sub": "華擎旗下",
+       "codes": [
+        "3515"
+       ]
       },
+      {
+       "id": "s2",
+       "label": "華碩",
+       "sub": "台灣公司",
+       "codes": [
+        "2357"
+       ]
+      },
+      {
+       "id": "s3",
+       "label": "技嘉",
+       "sub": "台灣公司",
+       "codes": [
+        "2376"
+       ]
+      },
+      {
+       "id": "s4",
+       "label": "和碩",
+       "sub": "台灣公司",
+       "codes": [
+        "4938"
+       ]
+      },
+      {
+       "id": "s5",
+       "label": "雲達（QCT）",
+       "sub": "廣達旗下",
+       "codes": [
+        "2382"
+       ]
+      },
+      {
+       "id": "s6",
+       "label": "美超微",
+       "sub": "美國公司，見下方公司卡"
+      }
+     ]
+    }
+   ],
+   "note": "是 2023 年公布當時的計畫，不代表各家實際出貨。",
+   "source": "輝達新聞稿；Neowin；雲達官網；DIGITIMES"
+  },
+  {
+   "t": "flow",
+   "title": "八顆晶片主板 → 台灣系統廠的公開產品",
+   "columns": [
+    {
+     "label": "輝達提供",
+     "nodes": [
       {
        "id": "r2",
        "label": "八顆晶片主板（HGX）",
@@ -260,53 +307,7 @@
      ]
     },
     {
-     "label": "公布時列出的採用廠商",
-     "nodes": [
-      {
-       "id": "s1",
-       "label": "ASRock Rack（華擎旗下）",
-       "codes": [
-        "3515"
-       ]
-      },
-      {
-       "id": "s2",
-       "label": "華碩",
-       "codes": [
-        "2357"
-       ]
-      },
-      {
-       "id": "s3",
-       "label": "技嘉",
-       "codes": [
-        "2376"
-       ]
-      },
-      {
-       "id": "s4",
-       "label": "和碩",
-       "codes": [
-        "4938"
-       ]
-      },
-      {
-       "id": "s5",
-       "label": "雲達（廣達旗下）",
-       "codes": [
-        "2382"
-       ]
-      },
-      {
-       "id": "s6",
-       "label": "美超微",
-       "sub": "美國公司（見下方公司卡）",
-       "codes": []
-      }
-     ]
-    },
-    {
-     "label": "公開的八顆晶片主板產品",
+     "label": "系統廠的伺服器",
      "nodes": [
       {
        "id": "p1",
@@ -319,7 +320,7 @@
       {
        "id": "p2",
        "label": "技嘉（Giga Computing）",
-       "sub": "採用 HGX B300 的伺服器",
+       "sub": "採用 HGX B300",
        "codes": [
         "2376"
        ]
@@ -327,8 +328,17 @@
      ]
     }
    ],
-   "note": "中間一欄是 2023 年公布當時的計畫，不代表各家實際出貨。",
-   "source": "輝達新聞稿；Neowin；華碩伺服器官網；技嘉（Giga Computing）新聞稿；雲達、華擎官網"
+   "edges": [
+    [
+     "r2",
+     "p1"
+    ],
+    [
+     "r2",
+     "p2"
+    ]
+   ],
+   "source": "華碩伺服器官網；技嘉（Giga Computing）新聞稿"
   },
   {
    "t": "stocks",
