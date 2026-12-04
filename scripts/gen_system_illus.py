@@ -368,8 +368,75 @@ def chassis():
     for i in range(6): fw += lq(120, 11 + i * 16.8, 7, 14, 12, '#2a3142', '#171b26', .4)
     put(0, 112, 170, 8, fw, 0)
 
+# ---------------------------------------------------------------- 2027-01-19 S-04 追加：準系統（L6，有主機板、電源、風扇，處理器插槽空著）
+def barebone():
+    w, d, h = 170, 120, 26
+    s = shadow(0, 0, w, d) + box(0, 0, 0, w, d, 3, '#47536b')
+    sc.cur = 1; add(s)
+    put(0, 0, 6, d, box(0, 0, 3, 6, d, h - 3, '#8d9bb0', .8), 3)
+    put(0, 0, w, 6, box(0, 0, 3, w, 6, h - 3, '#8d9bb0', .8), 3)
+    for i in range(2):
+        y = 10 + i * 34
+        put(w - 46, y, 40, 30, box(w - 46, y, 3, 40, 30, 18, '#6c7a92', .8) + rq(w - 6, y + 3, 6, 24, 9, '#2a3142') + ''.join(rq(w - 6, y + 5 + j * 4, 7, 2, 7, '#566580') for j in range(5)), 3)
+    put(10, 12, 90, 66, box(10, 12, 3, 90, 66, 2, PCB, .6), 3)
+    for i in range(2):   # 空的處理器插槽：亮色外框＋金色針腳格，上面什麼都沒裝
+        x = 20 + i * 42
+        sk = tq(x, 24, 32, 34, 5.05, '#e6ebf2', '#5d6a80', .8) + tq(x + 3, 27, 26, 28, 5.1, '#2f3748', None)
+        sk += ''.join(circ(x + 6 + (j % 7) * 3.4, 30 + (j // 7) * 3.4, 5.2, .7, GOLD) for j in range(49))
+        sk += line3((x + 32, 24, 5.2), (x + 32, 58, 5.2), '#c5cfdd', 1.6) + line3((x + 32, 24, 5.2), (x + 38, 21, 9), '#c5cfdd', 1.6)   # 拉桿打開
+        sc.items.append((101 + i, sk))
+    for i in range(4): sc.items.append((101, tq(14 + i * 22, 17, 18, 3, 5.05, '#e6ebf2', '#5d6a80', .5) + tq(15 + i * 22, 18, 16, 1, 5.1, '#2f3748')))   # 空的記憶體插槽（只有槽、沒插條）
+    for i in range(4):
+        x = 12 + i * 38
+        put(x, 78, 32, 22, box(x, 80, 3, 32, 22, 16, '#2a3142', .8) + fan(x + 16, 91, 19.1, 9.5, '#4f8fe6'), 3)
+    fw = box(0, d - 8, 0, w, 8, h, '#9aa7ba', .9) + lq(d, 8, 5, 100, 16, '#6b788e', '#434d60', .5)
+    for i in range(6): fw += lq(d, 11 + i * 16.4, 7, 14, 12, '#3b4456', '#171b26', .4)   # 前方硬碟槽空著
+    fw += lq(d, 118, 15, 3, 3, '#6b7a92') + lq(d, 124, 15, 3, 3, '#6b7a92')
+    put(0, d - 8, w, 8, fw, 0)
+
+# ---------------------------------------------------------------- 記憶體條（兩條）
+def memory():
+    for i in range(2):
+        y = i * 26
+        m = box(0, y, 0, 150, 6, 34, PCB, .8)
+        m += ''.join(lq(y + 6, 8 + j * 17.5, 9, 12, 16, '#232a3a', '#11151d', .4) for j in range(8))
+        m += ''.join(lq(y + 6, 4 + j * 4.7, 0.5, 2.6, 5, GOLD) for j in range(31))
+        m += lq(y + 6, 70, 0, 4, 6, '#2a3142')
+        put(0, y, 150, 6, m, i)
+    sc.cur = -1; add(shadow(0, 0, 150, 32, 4))
+
+# ---------------------------------------------------------------- 固態硬碟（2.5 吋盒裝＋M.2 條）
+def ssd():
+    sc.cur = -1; add(shadow(0, 0, 118, 90, 5))
+    d = box(0, 0, 0, 80, 90, 10, '#9aa7ba', .9) + tq(8, 10, 64, 70, 10.1, '#b8c3d3', '#6b788e', .5)
+    d += lq(90, 6, 2, 24, 6, '#2a3142') + ''.join(lq(90, 8 + j * 3, 3, 1.6, 4, GOLD) for j in range(7))
+    put(0, 0, 80, 90, d, 0)
+    m = box(96, 6, 0, 22, 84, 2, PCB, .7)
+    m += ''.join(box(99, 14 + j * 20, 2, 16, 15, 2.4, '#232a3a', .4) for j in range(3))
+    m += ''.join(lq(90, 98 + j * 2.4, 0, 1.4, 2, GOLD) for j in range(7))
+    put(96, 6, 22, 84, m, 1)
+
+# ---------------------------------------------------------------- 多櫃叢集（三櫃並排＋上方走線）
+def cluster():
+    w, d, h = 60, 70, 120
+    sc.cur = -1; add(shadow(0, 0, 3 * w + 20, d, 6))
+    for k in range(3):
+        x = k * (w + 10)
+        r = box(x, 0, 0, w, d, h, '#59677f', .9)
+        for i in range(9):
+            z = 10 + i * 11.4
+            r += lq(d, x + 5, z, w - 10, 9, '#b4bfd0', '#3a4457', .5)
+            r += ''.join(lq(d, x + 8 + j * 7, z + 2, 5, 5, '#2a3142') for j in range(5))
+            r += lq(d, x + w - 13, z + 3, 2.6, 2.6, GRN)
+        put(x, 0, w, d, r, 0)
+    tray = box(0, 20, h + 6, 3 * w + 20, 14, 4, '#e0b043', .7)
+    for k in range(3):
+        x = k * (w + 10) + w / 2
+        tray += pline([(x, 27, h + 6), (x, 27, h)], '#4f8fe6', 2.4)
+    sc.items.append((6000, tray))
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for n, fn in [('chip', chip), ('gpu', gpu), ('cpu', cpu), ('nic', nic), ('board', board), ('hgx', hgx), ('server', server), ('chassis', chassis), ('rack', rack), ('factory', factory), ('test', test), ('parcel', parcel), ('parts', parts)]:
+    for n, fn in [('chip', chip), ('gpu', gpu), ('cpu', cpu), ('nic', nic), ('board', board), ('hgx', hgx), ('server', server), ('chassis', chassis), ('rack', rack), ('factory', factory), ('test', test), ('parcel', parcel), ('parts', parts), ('barebone', barebone), ('memory', memory), ('ssd', ssd), ('cluster', cluster)]:
         build(n, fn)
 if __name__ == '__main__': main()
