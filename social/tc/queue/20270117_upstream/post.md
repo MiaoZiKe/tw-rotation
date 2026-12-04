@@ -1,17 +1,18 @@
 ---
 channel: tc
-status: draft
+status: approved
 scheduled_at: 2027-01-23T18:00+08:00
 weekday: 六
 platforms: ig, threads
 media: video
 video: tech-upstream.mp4
 images: cover.jpg
-title: 科技透明圈影片：上游總覽：晶片設計公司有哪幾類（tech-upstream v6）
+title: 科技透明圈影片：上游總覽：晶片設計公司有哪幾類（tech-upstream v7）
 hook_type: 問句（獨立開場，lessons #104）
 ---
 # 頻道②「科技透明圈」：影片「上游總覽：晶片設計公司有哪幾類」
 
+- **2026-12-05 v7 定版（Andy 親口「照發」，第 12 段右緣記憶體站被切也照發）**：成片換成 AI-Mp4 `ci/voiced/take3-final` a3bfd85 `out-preview/tech-upstream-voiced-preview.mp4`（120.30 秒、1080×1920、H.264＋AAC，md5 2060577ffde0c2b14bcb6372911ae8aa）；pace-check 全過、card-overlap 正確字型 0 錯 0 警告（2bf3662）；封面取成片第 40 幀。status 改 approved，排 2027-01-23（六）18:00。
 - 2026-12-04 約 19:50 複核：系統廠改 S-01 1/17～S-05 1/21、S-07 1/22（S-06 待排），最後一集之後第一個空日＝2027-01-23（六）18:00（相差 49 天），日期不變；若 S-06 排入 1/23 之前，本支再往後順延到第一個空日。
 - 核准紀錄：Andy 2026-11-30 核准上游總覽發文排程（v5 成片已 PASS）；法遵複審結果見下方「法遵」。
 - 成片來源：ai-mp4 素材分支 renders/series2 的 renders/tech-upstream.v5.mp4（104.5 秒、1080×1920，md5 39604fbff62ade85c459021745a2222f；Andy 11-30 PASS）；封面取成片第 40 幀。
