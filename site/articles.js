@@ -639,7 +639,7 @@
 .artstk.neo .h .lg.tx{width:60px;font-size:var(--fs-body,14px)}
 .artstk.neo .t{gap:2px}
 .artstk.neo .t b{font-size:var(--fs-sm)}
-.artstk.neo .t span{font-size:var(--fs-h3,16px);font-weight:700;line-height:1.3}
+.artstk.neo .t span{font-size:var(--fs-h3,16px);font-weight:700;line-height:1.3;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 .artstk.neo .bz{font-size:var(--fs-body,14px);font-weight:600;line-height:1.55;white-space:normal;overflow:visible;text-overflow:clip}
 .artstk.neo .w{font-size:var(--fs-sm);line-height:1.6;color:var(--ink-2);white-space:normal;overflow:visible;text-overflow:clip;padding-top:var(--sp-2);border-top:1px solid var(--line)}
 @media (max-width:820px){.artflow .fl{column-gap:32px}}
