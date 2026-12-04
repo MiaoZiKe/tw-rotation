@@ -32,7 +32,9 @@
       "since": "2026-12-05T01:33+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
-        "②Reels": "session_018gakVStpka2R5jhEr9tQY9",
+        "②Reels（S-01 收尾）": "session_018gakVStpka2R5jhEr9tQY9",
+        "②影片 S-02 參考設計": "session_018gakVUyvedzMPEoCCHKytf",
+        "②影片 S-03 準系統": "session_018gakVRDizm7qND1uJfAXc6",
         "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH"
       },
       "triggers": {
@@ -44,7 +46,8 @@
         "session_018gakVRfRKsx69Ua57XuLBm",
         "session_018gakVRxi9Y6SJ72XNT5zrz",
         "session_018gakVTjKYJQPQXVGG4Uvzy"
-      ]
+      ],
+      "video_rooms_rule": "2026-12-05 Andy：一個影片主題一個子聊天室，Andy 核准後封存；同時製作室最多 3 個；依序開 S-04→S-07；TTS 由②主控統一配給"
     },
     "④頻道主控": {
       "session_id": "session_018gakVSazCxy5eCvMambUf9",
