@@ -14,9 +14,9 @@ AI 伺服器像訂製西裝：先有基本版型，再照身材修改。以輝�
 【第 1 則留言】
 —
 出處（查證截至 2026/12/04）：
-・2025 全年筆電出貨：廣達 4,650 萬台、仁寶 2,800 萬台＝聯合新聞網（中央社，引公司公布）、工商時報 2026/01/10 報導
-・原廠設計製造（ODM）的分工＝口袋證券學堂〈ODM 概念股是什麼〉、uptogo 商業模式說明
-・參考設計：先有基本架構、再選配，可組出 100 多款＝輝達 2023/05/29 Computex 新聞稿、輝達 MGX 產品頁
-・AI 伺服器整櫃出貨（L11）＝聯合新聞網英業達 L11 機櫃報導、數位時代〈AI伺服器是什麼〉
+・2025 全年筆電出貨：廣達 4,650 萬台、仁寶 2,800 萬台＝經濟日報轉載中央社（引公司公布）https://money.udn.com/money/story/5607/9253477、工商時報 2026/01/10 https://www.ctee.com.tw/news/20260110700047-430502
+・原廠設計製造（ODM）的分工＝口袋證券學堂〈ODM概念股是什麼〉https://www.pocket.tw/school/articles/7627/、uptogo〈代工產業的升級與轉型〉https://uptogo.com.tw/?p=457962
+・參考設計：先有基本架構、再選配，可組出 100 多款＝輝達 2023/05/29 Computex 新聞稿 https://nvidianews.nvidia.com/news/nvidia-mgx-server-specification、輝達 MGX 產品頁 https://www.nvidia.com/en-us/data-center/products/mgx/
+・AI 伺服器整櫃出貨（L11）＝聯合新聞網英業達 L11 機櫃報導 https://udn.com/news/story/7240/9277817、數位時代〈AI伺服器是什麼〉https://www.bnext.com.tw/article/80345/ai-server--electronic-odm
 ・成衣、訂製西裝是我們的比喻；「筆電拚量、AI 伺服器拚量身」是我們的整理
 影片為示意動畫，非特定機型或廠商產品；商標屬各公司所有。

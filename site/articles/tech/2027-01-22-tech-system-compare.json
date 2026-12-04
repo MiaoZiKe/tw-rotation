@@ -120,23 +120,57 @@
  "sources": [
   {
    "title": "2025 全年筆電出貨：廣達 4,650 萬台、仁寶 2,800 萬台",
-   "publisher": "經濟日報轉載中央社（money.udn.com/money/story/5607/9253477、9255755）；工商時報 2026/01/10",
-   "date": "查證日 2026-12-04"
+   "publisher": "經濟日報轉載中央社（一）",
+   "date": "查證日 2026-12-04",
+   "url": "https://money.udn.com/money/story/5607/9253477"
+  },
+  {
+   "title": "2025 全年筆電出貨：廣達 4,650 萬台、仁寶 2,800 萬台",
+   "publisher": "經濟日報轉載中央社（二）",
+   "date": "查證日 2026-12-04",
+   "url": "https://money.udn.com/money/story/5607/9255755"
+  },
+  {
+   "title": "2025 全年筆電出貨：廣達 4,650 萬台、仁寶 2,800 萬台",
+   "publisher": "工商時報 2026/01/10",
+   "date": "查證日 2026-12-04",
+   "url": "https://www.ctee.com.tw/news/20260110700047-430502"
   },
   {
    "title": "原廠設計製造、代工生產的分工",
-   "publisher": "口袋證券學堂〈ODM 概念股是什麼〉；uptogo 商業模式說明",
-   "date": "查證日 2026-12-04"
+   "publisher": "口袋證券學堂〈ODM概念股是什麼〉",
+   "date": "查證日 2026-12-04",
+   "url": "https://www.pocket.tw/school/articles/7627/"
+  },
+  {
+   "title": "原廠設計製造、代工生產的分工",
+   "publisher": "uptogo〈代工產業的升級與轉型〉",
+   "date": "查證日 2026-12-04",
+   "url": "https://uptogo.com.tw/?p=457962"
   },
   {
    "title": "模組化參考設計（MGX）：基本架構＋選配，100 多款",
-   "publisher": "輝達 2023 年 Computex 新聞稿；輝達 MGX 產品頁",
-   "date": "查證日 2026-12-04"
+   "publisher": "輝達 2023 年 Computex 新聞稿",
+   "date": "查證日 2026-12-04",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-mgx-server-specification"
+  },
+  {
+   "title": "模組化參考設計（MGX）：基本架構＋選配，100 多款",
+   "publisher": "輝達 MGX 產品頁",
+   "date": "查證日 2026-12-04",
+   "url": "https://www.nvidia.com/en-us/data-center/products/mgx/"
   },
   {
    "title": "AI 伺服器整櫃出貨（L11）",
-   "publisher": "聯合新聞網英業達 L11 機櫃報導（udn.com/news/story/7240/9277817）；數位時代〈AI伺服器是什麼〉",
-   "date": "查證日 2026-12-04（發文前 2027-01 再確認網址）"
+   "publisher": "聯合新聞網英業達 L11 機櫃報導",
+   "date": "查證日 2026-12-04（發文前 2027-01 再確認網址）",
+   "url": "https://udn.com/news/story/7240/9277817"
+  },
+  {
+   "title": "AI 伺服器整櫃出貨（L11）",
+   "publisher": "數位時代〈AI伺服器是什麼〉",
+   "date": "查證日 2026-12-04（發文前 2027-01 再確認網址）",
+   "url": "https://www.bnext.com.tw/article/80345/ai-server--electronic-odm"
   }
  ],
  "confidence": "中高：出貨數為公司公布、兩家媒體一致（高）；參考設計為輝達官方（高，「100 多款」為公司說法）；整櫃出貨為媒體報導（中高）；成衣與訂製西裝的對照為我們的整理（中）",

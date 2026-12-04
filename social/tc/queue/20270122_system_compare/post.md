@@ -1,8 +1,8 @@
 ---
 channel: tc
 status: draft
-scheduled_at:
-weekday:
+scheduled_at: 2027-01-22T18:00+08:00
+weekday: 五
 platforms: ig, threads
 media: video
 video: tech-system-compare.mp4
@@ -13,7 +13,7 @@ hook_type: 問句＋對照
 # 頻道②「科技透明圈」：影片「組一台筆電和組一櫃 AI 伺服器，差在哪？（系統廠收尾）」
 
 - 依據：Andy 2026-12-04「開人平行寫 S-03 到 S-07」；清單 `docs/marketing/channels/tc/topic_list_ic_upstream_system_20261204.md` 第三節 S-07（回扣 S-01；片中標「我們的整理」）、第四節不可主張事項。
-- 排程：**scheduled_at、weekday 留空，由頻道②主對話排**（清單第三節排程表為 1/16～1/22 每天 18:00，S-07 對應 1/22；資料夾名稱暫用 20270122，排程定案若不同再改名）。
+- 排程：2027-01-22（五）18:00，②主對話第四棒 12-04 排定（`TZ=Asia/Taipei date -d 2027-01-22 +%A`＝Friday，#20、#95）。
 - 狀態：**念稿＋文案＋分鏡已寫，法遵有條件通過、4 條必改已照改**；未配音、未渲染、未發文；影片、cover.jpg 都還沒有，不准排程（#37）。
 - 念稿：script.md（267 字，含停頓 4.05 字／秒約 65.9 秒）；分鏡：storyboard.md（照 plan v7 步調）。
 - 區隔：本集只做筆電 vs AI 伺服器對照；S-01 分工、S-02 參考設計、S-03～S-05 三層組裝與整櫃測試、S-06 地點、11/20 櫃內組成都不重講。
