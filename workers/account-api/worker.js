@@ -121,7 +121,17 @@ export default {
   async fetch(req, env) {
     /* 全部轉給同一個 Durable Object —— 單一實例＝強一致，也讓「權杖簽章金鑰」只存在一個地方。*/
     const id = env.HUB.idFromName('hub');
-    return env.HUB.get(id).fetch(req);
+    /* 2026-12-05 1101 事故：Durable Object 丟例外（例：免費方案每日額度用完）時，不讓整支 Worker 變成 Cloudflare 1101 白頁，
+       改回 503 JSON（帶 CORS ＋錯誤原因前 200 字，不含任何金鑰），前端照「伺服器暫時不能用」處理，也看得到根因。*/
+    try {
+      return await env.HUB.get(id).fetch(req);
+    } catch (e) {
+      const h = new Headers({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'retry-after': '300' });
+      const o = req.headers.get('Origin');
+      const allow = String(env.ALLOWED_ORIGINS || '').split(/[\s,]+/).filter(Boolean);
+      if (o && allow.includes(o)) { h.set('Access-Control-Allow-Origin', o); h.set('Vary', 'Origin'); }
+      return new Response(JSON.stringify({ error: 'hub_unavailable', detail: String((e && e.message) || e).slice(0, 200) }), { status: 503, headers: h });
+    }
   },
   /* 2026-10-09 cron trigger（wrangler.toml [triggers]）：每天清一次過期的「七天保證比對碼」（benefit_hash，保存 365 天）。
      用一個外面打不到的主機名（internal.cron）把請求丟進同一個 Durable Object，那邊只做刪除過期資料這一件事。*/
