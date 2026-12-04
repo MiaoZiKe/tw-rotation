@@ -61,6 +61,8 @@
 | 4938 | 和碩 | 4938.svg | https://commons.wikimedia.org/wiki/File:Pegatron_logo.svg | 共享資源；官網 pegatroncorp.com 本環境連不上（proxy 403） |
 | 3515 | 華擎 | 3515.png | https://commons.wikimedia.org/wiki/File:ASRock_Logo.svg | 共享資源；原檔 SVG 下載被限流，改用 Wikimedia 由原檔轉出的 600×104 PNG（thumb.php），未重畫、未改色 |
 | SMCI | 美超微 | SMCI.svg | https://commons.wikimedia.org/wiki/File:Super_Micro_Computer_Logo.svg | 共享資源；官網 supermicro.com 本環境連不上（proxy 403） |
+| 2368 | 金像電 | 2368.png | 公司官網圖示（站內個股頁同一張，`pipeline/sources/logos.py` 從官網首頁抓取，`data/logos/2368.png`，64px） | 2026-12-04 主機板文章用；官網與共享資源本環境連不上，沿用站內既有官網圖示，未重畫、未改色 |
+| 4958 | 臻鼎-KY | 4958.png | 公司官網圖示（同上，`data/logos/4958.png`，64px） | 同上 |
 
 ## 沒有 logo
 3413 京鼎：官網（foxsemicon.com 各語系首頁）導覽列只放文字「京鼎集團」、沒有 logo 圖檔，沒放。
