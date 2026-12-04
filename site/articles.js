@@ -1008,7 +1008,7 @@
   const dmDay = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);   // 台北日期（換日就歸零）
   function dmLim() {
     try { const v = ((window.TwPerm && TwPerm.state && TwPerm.state().feats) || {})['art.dm.n']; if (Number.isInteger(v)) return v >= 999 ? Infinity : Math.max(0, v); } catch (e) { /* 照預設 */ }
-    try { const F = window.TwFeatures, f = F && F.byId && F.byId('art.dm.n'), d = f && F.defOf ? F.defOf(f, 'guest') : 5; return Number.isInteger(d) ? (d >= 999 ? Infinity : d) : 5; } catch (e) { return 3; }
+    try { const F = window.TwFeatures, f = F && F.byId && F.byId('art.dm.n'), d = f && F.defOf ? F.defOf(f, 'guest') : 5; return Number.isInteger(d) ? (d >= 999 ? Infinity : d) : 5; } catch (e) { return 5; }
   }
   const dmRead = () => { try { const o = JSON.parse(localStorage.getItem(DM_KEY) || 'null'); return o && o.d === dmDay() && Array.isArray(o.ids) ? o.ids.filter(okId) : []; } catch (e) { return []; } };
   const dmWrite = (ids) => { try { localStorage.setItem(DM_KEY, JSON.stringify({ d: dmDay(), ids: [...new Set(ids)].filter(okId).slice(-50) })); } catch (e) { /* 私密視窗 */ } };
