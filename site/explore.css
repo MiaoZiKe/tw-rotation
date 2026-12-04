@@ -145,3 +145,41 @@
 #v-explore .sl-ddf{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
 #v-explore .sl-ddf button{font:inherit;font-size:12.5px;height:28px;padding:0 12px;border-radius:7px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink);cursor:pointer}
 #v-explore .sl-head h2{flex-wrap:nowrap;min-width:0}#v-explore .sl-head .xp-legal{min-width:0;flex:1 1 auto}
+
+/* ★ 2026-12-04 可調參數（Andy：「針對單一項目做數值上調整…讓 User 更客製化」）
+   「調整參數」齒輪鈕跟 .sl-i／.sl-more 同規格（26px 圓鈕）；調整面板沿用浮層（掛在 body 下，所以不能用 #v-explore 前綴），卡片高度不變 */
+#v-explore .sl-gear{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);
+  background:var(--panel-2);color:var(--ink-2);cursor:pointer;padding:0}
+#v-explore .sl-gear:hover,#v-explore .sl-gear.on,#v-explore .sl-gear.cus{border-color:var(--xp-acc);color:var(--xp-acc)}
+#v-explore .sl-gear:disabled{opacity:.4;cursor:not-allowed;border-color:var(--line-2);color:var(--ink-3)}
+#v-explore .sl-cus,.sl-pop .sl-cus{display:inline;font-size:11px;line-height:inherit;padding:0 6px;border-radius:999px;border:1px solid var(--xp-acc);color:var(--xp-acc);font-weight:600;vertical-align:1px}
+#v-explore .sl-pnote{font-size:12px;color:var(--ink-3);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-explore .sl-loading{display:block;padding:40px 4px}
+#v-explore .sl-cusnote{color:var(--ink-2)}
+.sl-pop-params{width:min(680px,calc(100vw - 16px));max-height:min(78vh,640px)}
+.sl-pop .sl-phint{margin:0 0 8px;font-size:12px;color:var(--ink-3)}
+.sl-pop .sl-pr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:8px 0;border-top:1px solid var(--line)}
+.sl-pop .sl-pr.bad{background:rgba(255,91,110,.06)}
+.sl-pop .sl-pt{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.sl-pop .sl-pl{color:var(--ink);font-size:13px}
+.sl-pop .sl-pfix{color:var(--ink-2);font-size:13px}
+.sl-pop .sl-pin,.sl-pop .sl-psel{font:inherit;font-size:13px;height:30px;box-sizing:border-box;border-radius:7px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink);padding:0 6px}
+.sl-pop .sl-pin{width:64px;text-align:right;font-family:var(--mono,monospace)}
+.sl-pop .sl-pin.sl-pv{width:76px}
+.sl-pop .sl-pin.bad{border-color:var(--rise,#ff5b6e)}
+.sl-pop .sl-pop-op{width:52px}
+.sl-pop .sl-pdel{flex:none;width:28px;height:28px;border-radius:7px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink-2);cursor:pointer;font-size:16px;line-height:1;padding:0}
+.sl-pop .sl-pdel:hover:not(:disabled){color:var(--rise,#ff5b6e);border-color:var(--rise,#ff5b6e)}
+.sl-pop .sl-pdel:disabled{opacity:.35;cursor:not-allowed}
+.sl-pop .sl-perr{flex-basis:100%;font-size:12px;color:var(--rise,#ff5b6e);min-height:0}
+.sl-pop .sl-perr:empty{display:none}
+.sl-pop .sl-ns{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}
+.sl-pop .sl-chp{font:inherit;font-size:12.5px;height:28px;padding:0 9px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink-2);cursor:pointer}
+.sl-pop .sl-chp.on{border-color:var(--xp-acc);color:var(--xp-acc);font-weight:700}
+.sl-pop .sl-nsadd{width:70px}
+.sl-pop .sl-nsbtn,.sl-pop .sl-prst{font:inherit;font-size:12.5px;height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink);cursor:pointer}
+.sl-pop .sl-prst:disabled{opacity:.4;cursor:not-allowed}
+.sl-pop .sl-pfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.sl-pop .sl-pcnt{margin-left:auto;font-size:13px;color:var(--ink-2)}
+.sl-pop .sl-pcnt b{font:700 15px var(--mono,monospace);color:var(--xp-acc)}
+.sl-pop .sl-pleg{margin:8px 0 0;font-size:11.5px;color:var(--ink-3)}

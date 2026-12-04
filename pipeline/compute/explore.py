@@ -204,3 +204,56 @@ def stock_row(code: str, *, close: pd.Series, ma20, ma60, turnover: pd.Series,
 
 def payload(rows: list[list], asof: str) -> dict:
     return {"v": 1, "asof": asof, "cols": COLS, "rows": rows}
+
+
+# ---------------------------------------------------------------------------
+# ★ 2026-12-04 選股策略「技術面可調參數」要的日 K（site/data/tech_bars.json）
+#   Andy：「技術面需要多 KD RSI MACD 均線可以新增 5 10 20 30 60 240…上面的數值都可以做調整」。
+#   使用者改了 MA／KD／RSI 的週期，前端就得自己用日 K 重算，所以要一份全市場（過濾後）的 K 線。
+#   只讀 build_payload 逐檔迴圈裡已經算好的 `ind`／`g`，不多抓任何資料。
+#   體積：收盤 ×100 取整後差分、高低用「相對收盤的差」、成交量用張，cols/rows 格式（不是每檔一個 dict）。
+# ---------------------------------------------------------------------------
+BARS_COLS = ["code", "c0", "dc", "dh", "dl", "v"]
+BARS_N_CLOSE = 260      # 最近 260 根還原收盤（MA240 至少要 240 根，多給 20 根讓「近 k 日內交叉」算得出來）
+BARS_N_HL = 80          # 最近 80 根最高／最低／成交量（KD、布林、量比、創新高都夠用）
+BARS_MIN_TV = 10_000_000  # 近 20 日平均成交值下限（元）＝ 1,000 萬元，跟前端 MIN_TV 同口徑
+
+
+def bars_row(code: str, *, close: pd.Series, high: pd.Series, low: pd.Series,
+             volume: pd.Series | None, turnover: pd.Series) -> list | None:
+    """一檔一列 [code, c0, dc[], dh[], dl[], v[]]；不合格（ETF、冷門股、資料太短）回 None。
+
+    · c0＝第一根收盤 ×100 取整；dc＝之後每根相對前一根的差（×100 取整的差分，還原時累加即可）。
+    · dh／dl＝最近 80 根「最高／最低 − 收盤」×100 取整（最高 ≥ 收盤 → dh ≥ 0；最低 ≤ 收盤 → dl ≤ 0）。
+    · v＝最近 80 根成交量（張＝股數 ÷ 1000，四捨五入）；沒有成交量欄就給空陣列（前端量比類條件取不到值＝不符合）。
+    """
+    if not code or str(code).startswith("00"):          # ETF（代號 00 開頭）不收，口徑同 explore.js
+        return None
+    tv = pd.to_numeric(turnover, errors="coerce").dropna().tail(20)
+    if len(tv) < 20 or float(tv.mean()) < BARS_MIN_TV:
+        return None
+    c = pd.to_numeric(close, errors="coerce").dropna().tail(BARS_N_CLOSE)
+    if len(c) < 30:
+        return None
+    ci = [int(round(float(x) * 100)) for x in c]
+    dc = [ci[i] - ci[i - 1] for i in range(1, len(ci))]
+    n = min(BARS_N_HL, len(c))
+    cc = c.tail(n)
+    h = pd.to_numeric(high, errors="coerce").reindex(cc.index)
+    lo = pd.to_numeric(low, errors="coerce").reindex(cc.index)
+    dh, dl = [], []
+    for i, (cv, hv, lv) in enumerate(zip(cc, h, lo)):
+        # 缺最高／最低就用收盤本身（差 0），不讓一個缺值讓整檔掉出去
+        dh.append(int(round((float(hv) - float(cv)) * 100)) if pd.notna(hv) else 0)
+        dl.append(int(round((float(lv) - float(cv)) * 100)) if pd.notna(lv) else 0)
+    if volume is not None:
+        vv = pd.to_numeric(volume, errors="coerce").reindex(cc.index).fillna(0)
+        v = [int(round(float(x) / 1000)) for x in vv]
+    else:
+        v = []
+    return [str(code), ci[0], dc, dh, dl, v]
+
+
+def bars_payload(rows: list[list], asof: str) -> dict:
+    return {"v": 1, "asof": asof, "cols": BARS_COLS, "n_close": BARS_N_CLOSE, "n_hl": BARS_N_HL,
+            "rows": [r for r in rows if r]}

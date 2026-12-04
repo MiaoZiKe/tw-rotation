@@ -1305,6 +1305,7 @@ def candidates(price: pd.DataFrame, valuation: pd.DataFrame,
     hist_dir.mkdir(parents=True, exist_ok=True)
     hist_stat = {"codes": 0, "files": 0, "bars": 0}
     hist_pages: dict[str, int] = {}        # 代號 → 這一檔有幾段（給前端的目錄檔）
+    tech_bars_rows: list[list] = []        # 選股策略技術面可調參數（compute/explore.bars_row）
     explore_rows: list[list] = []          # 選股探索頁（compute/explore.py）：迴圈裡順手抽，不多抓資料
 
     # ★ 分 K 一律**只讀資料湖、不打 Yahoo**（DECISIONS #155 / #156）。
@@ -1582,6 +1583,14 @@ def candidates(price: pd.DataFrame, valuation: pd.DataFrame,
                 news_dates=news_dates_by_code.get(code), mops=mops_all_by_code.get(code), latest=str(latest)))
         except Exception as exc:  # noqa: BLE001
             log.debug("%s 選股探索欄位失敗：%s", code, exc)
+        # 技術面可調參數的日 K（只讀 ind／g，不多抓；不合格的回 None 不收）
+        try:
+            _br = explore.bars_row(code, close=ind["close"], high=ind["high"], low=ind["low"],
+                                   volume=(ind["volume"] if "volume" in ind else None), turnover=g["turnover"])
+            if _br:
+                tech_bars_rows.append(_br)
+        except Exception as exc:  # noqa: BLE001
+            log.debug("%s tech_bars 失敗：%s", code, exc)
         # 整頁過一次 _clean：任何漏網的 NaN 都會讓瀏覽器 JSON.parse 直接失敗
         (stock_dir / f"{code}.json").write_text(json.dumps(_clean(page), ensure_ascii=False),
                                                 encoding="utf-8")
@@ -1765,6 +1774,11 @@ def candidates(price: pd.DataFrame, valuation: pd.DataFrame,
                 it["inst"] = int(round(float(v) / 1000))
     _write("stocks", index)
     _write("explore", explore.payload(explore_rows, latest))
+    # tech_bars 是整數陣列為主的大檔：用緊湊分隔符（不留逗號後空白），體積約少 2 成（目標壓縮前 ≤ 2.5MB）
+    _tb = config.SITE_DATA / "tech_bars.json"
+    _tb.write_text(json.dumps(_clean(explore.bars_payload(tech_bars_rows, latest)), ensure_ascii=False,
+                              separators=(",", ":")), encoding="utf-8")
+    log.info("寫出 %s（%.1f KB，%d 檔）", _tb.name, _tb.stat().st_size / 1024, len(tech_bars_rows))
     ud = flow.updown_distribution(index, LIMIT_PCT)
     if not ud["check"]["ok"]:
         # 不可能發生（all 是三組逐列加出來的），真的發生代表程式被改壞 —— 寫 log，不擋整個 payload

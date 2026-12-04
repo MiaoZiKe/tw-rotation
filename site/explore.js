@@ -24,6 +24,7 @@
   const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const App = () => window.App || {};
+  const TS = () => window.TwStrat;
   const ok = (v) => v != null && isFinite(v);
   const n1 = (v, d) => (ok(v) ? Number(v).toFixed(d == null ? 1 : d) : '—');
   const MIN_TV = 10;          // 近 20 日平均成交值下限（百萬元）
@@ -85,95 +86,81 @@
   const days = (v) => `${ok(v) ? Math.round(v) : '—'} 天`;
   const S_ = [
     { id: 'quality', name: '高獲利品質', cat: 'fund', en: 'Quality Earners', zh: '高獲利品質：ROE 與毛利率都高', tags: ['ROE', '毛利率'],
-      conds: [['ROE（近四季）', (r) => r.roe, '>=', 15, pct], ['毛利率（近四季）', (r) => r.gm, '>=', 20, pct, (r) => r.fin]],
       key: ['ROE', (r) => r.roe, pct], src: ['fin', 'calc'],
       how: 'ROE＝近四季稅後淨利 ÷ 平均股東權益；毛利率＝近四季毛利 ÷ 營收。金融業沒有毛利率，只看 ROE。',
       care: '景氣循環股在高峰時 ROE 最漂亮；借很多錢的公司 ROE 也會被墊高。' },
     { id: 'margin', name: '毛利率領先', cat: 'fund', en: 'Margin Leaders', zh: '毛利率領先：產品有議價力', tags: ['毛利率', '獲利'],
-      conds: [['毛利率（近四季）', (r) => r.gm, '>=', 40, pct], ['近四季有獲利', (r) => (r.loss ? 0 : (r.eps != null ? 1 : null)), '>=', 1, (v) => (v ? '是' : '否')]],
       key: ['毛利率', (r) => r.gm, pct], src: ['fin', 'calc'],
       how: '毛利率＝近四季毛利 ÷ 近四季營收；獲利＝近四季 EPS 合計 > 0。',
       care: '不同產業的正常毛利率差很多（軟體、IC 設計天生高），最好跟同業比。' },
     { id: 'below', name: '本益比在自身歷史低檔', cat: 'fund', en: 'Below Own History', zh: '本益比在自身歷史低檔：落在自身 5 年第 30 百分位以下', tags: ['本益比', '歷史比較'], need: 'ex',
-      conds: [['本益比歷史位置（0＝自身歷史最低）', (r) => r.pepct, '<=', 30, (v) => `第 ${n1(v, 0)} 百分位`], ['本益比（有獲利）', (r) => r.pe, '>', 0, (v) => `${n1(v)} 倍`]],
       key: ['本益比位置', (r) => r.pepct, (v) => `P${n1(v, 0)}`], src: ['per', 'fin', 'calc'],
       how: '把目前本益比放進「這家公司自己近 5 年各季本益比」裡排位置（至少 8 季才算）。不跨族群比（不同產業本益比天生不同）。',
       care: '本益比低於自己過去，可能反映市場預期未來獲利下滑。' },
     { id: 'value', name: '低本益比且真的有賺', cat: 'fund', en: 'Low P/E, Real Profits', zh: '低本益比且真的有賺', tags: ['本益比', 'ROE'],
-      conds: [['本益比', (r) => r.pe, '<=', 12, (v) => `${n1(v)} 倍`, null, 0], ['ROE（近四季）', (r) => r.roe, '>=', 10, pct]],
       key: ['本益比', (r) => r.pe, (v) => `${n1(v)} 倍`], src: ['per', 'fin', 'calc'],
       how: '本益比＝收盤價 ÷ 近四季 EPS（虧損公司沒有本益比，不會入選）；再要求 ROE ≥ 10%，排除本益比低但 ROE 不到 10% 的。',
       care: '金融、航運、原物料等景氣股本益比常年偏低，低不一定代表被低估。' },
     { id: 'accel', name: '營收加速', cat: 'fund', en: 'Revenue Accelerators', zh: '營收加速：月營收連續年增', tags: ['營收', '年增'],
-      conds: [['月營收連續年增', (r) => r.rs, '>=', 3, (v) => `${ok(v) ? v : '—'} 個月`], ['最新一月營收年增', (r) => r.ry, '>=', 10, pct]],
       key: ['營收年增', (r) => r.ry, (v) => `${v >= 0 ? '+' : ''}${n1(v)}%`], src: ['rev', 'calc'],
       how: '年增率＝當月營收 ÷ 去年同月營收 − 1；連續月數＝年增率連續為正的月份數。跟去年同月比可以避開淡旺季。',
       care: '去年同期如果特別差（基期低），年增率會看起來很漂亮。' },
     { id: 'record', name: '月營收創新高', cat: 'fund', en: 'Record-High Sales', zh: '月營收創歷史新高', tags: ['營收', '創新高'],
-      conds: [['最新月營收創歷史新高', (r) => (r.rec ? 1 : 0), '>=', 1, (v) => (v ? '是' : '否')], ['最新一月營收年增', (r) => r.ry, '>', 0, pct]],
       key: ['營收年增', (r) => r.ry, (v) => `${v >= 0 ? '+' : ''}${n1(v)}%`], src: ['rev', 'calc'],
       how: '最新公布的月營收高於這家公司過去每一個月的營收，而且比去年同月成長。',
       care: '月營收創高不等於獲利創高：毛利可能在下滑。' },
     { id: 'accum', name: '法人連續買超', cat: 'chip', en: 'Institutional Accumulation', zh: '三大法人連續淨買超', tags: ['三大法人', '連續買超'], need: 'inst',
-      conds: [['三大法人合計連續淨買超', (r) => r.bd, '>=', 5, days]],
       key: ['連買', (r) => r.bd, (v) => `${v} 天`], src: ['inst', 'calc'],
       how: '外資＋投信＋自營商每日買賣超相加，從最近一個交易日往回數連續為正的天數；今天一轉賣就歸零。',
       care: '法人也會看錯；外資有時只是被動調整指數成分。' },
     { id: 'trust', name: '投信連續買超', cat: 'chip', en: 'Fund Manager Favorites', zh: '投信連續買超', tags: ['投信', '連續買超'], need: 'streak',
-      conds: [['投信連續買超', (r) => r.td, '>=', 3, days]],
       key: ['投信連買', (r) => r.td, (v) => `${v} 天`], src: ['inst', 'calc'],
       how: '只看投信（國內基金）每日買賣超，從最近一個交易日往回數連續為正的天數。只列連買天數前 60 名。',
       care: '投信季底常有「作帳」買盤，季初可能反手。' },
     { id: 'steady', name: '穩健上升', cat: 'tech', en: 'Steady Uptrend', zh: '穩健上升：低波動且站上均線', tags: ['低波動', '均線'], need: 'ex',
       conds: [['60 日年化波動度', (r) => r.vol, '<=', 30, pct], ['收盤站上 20 日均線', (r) => r.a20, '>=', 1, (v) => (v ? '是' : '否')], ['收盤站上 60 日均線', (r) => r.a60, '>=', 1, (v) => (v ? '是' : '否')]],
-      key: ['波動度', (r) => r.vol, pct], src: ['price', 'tech', 'calc'],
+      key: ['波動度', (r) => r.vol, pct], kb: ['波動度', (r) => TS().metric(r.code, 'vola', { n: 60 }), pct], src: ['price', 'tech', 'calc'],
       how: '波動度＝近 60 日日報酬標準差 × √252（年化）；均線用還原後日 K 收盤價。',
       care: '穩不代表會漲，可能只是盤整；財報或消息可能讓它突然大動。' },
     { id: 'macd', name: '均線多頭排列', cat: 'tech', en: 'Bullish MA Alignment', zh: '均線多頭排列＋MACD 柱翻正', tags: ['均線', 'MACD'], need: 'cand',
       conds: [['均線多頭排列（5>20>60）', (r) => r.align, '>=', 1, (v) => (v === 1 ? '是' : '否')], ['MACD 柱（OSC）', (r) => r.osc, '>', 0, (v) => n1(v, 2)], ['RSI(14) 未過熱', (r) => r.rsi, '<=', 70, (v) => n1(v)]],
-      key: ['OSC', (r) => r.osc, (v) => `${v >= 0 ? '+' : ''}${n1(v, 2)}`], src: ['price', 'tech'],
+      key: ['OSC', (r) => r.osc, (v) => `${v >= 0 ? '+' : ''}${n1(v, 2)}`], kb: ['OSC', (r) => TS().metric(r.code, 'macd', { mode: 'osc_pos' }), (v) => `${v >= 0 ? '+' : ''}${n1(v, 2)}`], src: ['price', 'tech'],
       how: '只涵蓋技術面候選池（依成交值與技術分數篩出的數百檔），不是全市場。OSC＝DIF − MACD。',
       care: '技術訊號會反覆；多頭排列常出現在已經漲一段之後。' },
     { id: 'lead', name: '60 日漲幅領先', cat: 'tech', en: '60-Day Leaders', zh: '近 60 日漲幅領先且仍站上均線', tags: ['報酬', '趨勢'], need: 'ex',
       conds: [['近 60 日漲跌', (r) => r.ret, '>=', 20, pct], ['收盤站上 20 日均線', (r) => r.a20, '>=', 1, (v) => (v ? '是' : '否')]],
-      key: ['60 日', (r) => r.ret, (v) => `${v >= 0 ? '+' : ''}${n1(v)}%`], src: ['price', 'calc'],
+      key: ['60 日', (r) => r.ret, (v) => `${v >= 0 ? '+' : ''}${n1(v)}%`], kb: ['60 日', (r) => TS().metric(r.code, 'ret_n', { n: 60 }), (v) => `${v >= 0 ? '+' : ''}${n1(v)}%`], src: ['price', 'calc'],
       how: '近 60 日漲跌＝今天收盤 ÷ 60 個交易日前收盤 − 1（還原權息）。',
       care: '已經漲多的股票波動也大，回檔幅度常常很深。' },
     { id: 'volup', name: '帶量上漲', cat: 'tech', en: 'Volume Surge', zh: '帶量上漲：成交量放大且收紅', tags: ['成交量', '價格'], need: 'cand',
       conds: [['量比（今日量 ÷ 5 日均量）', (r) => r.vr, '>=', 2, (v) => `${n1(v)} 倍`], ['今日漲跌', (r) => r.chg, '>', 0, pct]],
-      key: ['量比', (r) => r.vr, (v) => `${n1(v)}x`], src: ['price', 'tech'],
+      key: ['量比', (r) => r.vr, (v) => `${n1(v)}x`], kb: ['量比', (r) => TS().metric(r.code, 'vol_ratio', { n: 5 }), (v) => `${n1(v)}x`], src: ['price', 'tech'],
       how: '只涵蓋技術面候選池（不是全市場）。量比＝今日成交量 ÷ 近 5 日平均量。',
       care: '爆量可能是主力出貨或消息面一次性反應，隔天常見反轉。' },
     { id: 'divcon', name: '穩定配息', cat: 'fund', en: 'Dividend Consistency', zh: '穩定配息：殖利率不低且連年配現金', tags: ['殖利率', '配息年數'], need: 'ex',
-      conds: [['近 12 個月現金殖利率', (r) => r.dy, '>=', 4, (v) => `${n1(v, 2)}%`], ['連續配現金股利', (r) => r.dv, '>=', 5, (v) => `${ok(v) ? v : '—'} 年`]],
       key: ['殖利率', (r) => r.dy, (v) => `${n1(v, 2)}%`], src: ['div', 'price', 'calc'],
       how: '殖利率＝近 12 個月現金股利 ÷ 目前股價；連續年數從去年往回數（今年還沒過完不算）。',
       care: '股價大跌也會讓殖利率變高；配息後要填息才算真的賺到。' },
 
     /* ---------- 籌碼面（第四版新增） ---------- */
     { id: 'whale', name: '千張大戶週增', cat: 'chip', en: 'Whale Accumulation', zh: '千張大戶持股比例比上週增加', tags: ['集保', '大戶'], need: 'ex',
-      conds: [['千張大戶持股比例週變化', (r) => r.bw, '>=', 0.5, (v) => `${v >= 0 ? '+' : ''}${n1(v, 2)} 個百分點`], ['千張大戶持股比例', (r) => r.big, '>=', 10, pct]],
       key: ['週增', (r) => r.bw, (v) => `+${n1(v, 2)}pp`], src: ['tdcc', 'calc'],
       how: '集保每週公布一次股權分散表；「千張大戶」＝持有 1,000 張以上的股東合計持股比例。週變化＝最新一週 − 上一週（百分點）。另外要求大戶比例 ≥ 10%，排除大戶本來就極少、一點變動就被放大的股票。',
       care: '集保只看「持有人」不看「是誰」：可能是公司派、也可能是 ETF 申購；每週一次，比股價慢一週。' },
     { id: 'settle', name: '籌碼沉澱', cat: 'chip', en: 'Margin Unwinding', zh: '融資減少＋股價上漲', tags: ['融資', '散戶'], need: 'ex',
-      conds: [['融資餘額 5 日變化', (r) => r.mg5, '<=', -5, pct], ['股價 5 日漲跌', (r) => r.r5, '>', 0, pct]],
       key: ['融資 5 日', (r) => r.mg5, (v) => `${n1(v)}%`], src: ['mgn', 'price', 'calc'],
       how: '融資餘額 5 日變化＝今天融資餘額 ÷ 5 個交易日前 − 1（融資餘額不足 100 張的不算，分母太小會亂跳）；股價 5 日漲跌用還原收盤價。融資退場、股價卻往上，代表籌碼從散戶手上移到其他人手上。',
       care: '融資減少也可能是被斷頭（股價先大跌）；要搭配股價一起看，所以才要求 5 日是上漲。' },
     /* ---------- 消息面（第四版新增：只用站上已經合法取得的新聞列表、重大訊息與題材熱度） ---------- */
     { id: 'buzz', name: '新聞則數激增', cat: 'news', en: 'News Spike', zh: '近 7 日被新聞提到的次數暴增', tags: ['新聞', '關注度'], need: 'ex',
-      conds: [['近 7 日新聞則數', (r) => r.n7, '>=', 3, (v) => `${ok(v) ? v : '—'} 則`], ['相對前 4 週平均（倍）', (r) => r.nr, '>=', 2, (v) => `${n1(v)} 倍`]],
       key: ['7 日新聞', (r) => r.n7, (v) => `${v} 則`], src: ['news', 'calc'],
       how: '數「標題或內文標到這個股票代號」的新聞則數。基準＝之前 28 天的平均每 7 日則數（基準低於 0.5 則以 0.5 計，避免從 0 變 1 就算無限倍）。只算鉅亨、TechNews、經濟日報這幾個來源，不是全網。',
       care: '新聞多不代表好消息：利空、處分、意外也會讓則數暴增。點進個股頁看新聞標題再判斷。' },
     { id: 'conf', name: '近期法說會', cat: 'news', en: 'Upcoming Investor Conference', zh: '已公告法說會、會議日在近期', tags: ['重大訊息', '法說會'], need: 'ex',
-      conds: [['已公告法說會（會議日）', (r) => (r.conf ? 1 : 0), '>=', 1, (v, r) => (v ? '有' : '無')], ['距會議日（負數＝已開完）', (r) => r.confd, '<=', 30, (v) => `${ok(v) ? v : '—'} 天`]],
       key: ['法說日', (r) => (r.conf ? 1 : null), (v, r) => (r && r.conf ? r.conf.slice(5).replace('-', '/') : '—')], src: ['mops', 'calc'],
       how: '從公開資訊觀測站重大訊息裡找主旨含「法人說明會」或「法說會」的公告，取公告寫的會議日；會議日落在今天前 7 天到後 30 天內才列入（剛開完的一週也算，因為市場還在消化）。',
       care: '法說會是「資訊揭露的時間點」，不是好壞訊號；會前常有預期行情、會後可能反向。' },
     { id: 'themeup', name: '題材升溫', cat: 'news', en: 'Theme Heating Up', zh: '所屬題材熱度高且資金佔比上升', tags: ['題材', '熱度'], need: 'theme',
-      conds: [['所屬題材熱度（0–100）', (r) => r.thh, '>=', 60, (v) => `${n1(v, 0)} 分`], ['題材資金佔比：今日 − 5 日平均', (r) => r.thu, '>', 0, (v) => `${v >= 0 ? '+' : ''}${n1(v, 2)} 個百分點`]],
       key: ['題材熱度', (r) => r.thh, (v) => `${n1(v, 0)} 分`], src: ['theme', 'news', 'price'],
       how: '只看本站題材熱度頁的題材成分股。熱度＝資金佔比變化、佔比排名、法人 5 日淨買、新聞提及量的加權百分位（0–100）；再要求題材今天的資金佔比高於 5 日平均（正在升溫，不是退燒中）。一檔屬於多個題材時取符合條件中熱度最高的那個。',
       care: '題材熱度是族群層級的訊號，不代表裡面每一檔都同步受惠；成分由人工維護，可能漏列。' },
@@ -182,10 +169,11 @@
   const ORDER = ['record', 'accel', 'quality', 'margin', 'value', 'below', 'divcon', 'lead', 'macd', 'steady', 'volup', 'trust', 'accum', 'whale', 'settle', 'buzz', 'conf', 'themeup'];
   S_.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   const SBY = {}; S_.forEach((s) => { SBY[s.id] = s; });
-  const OPS = { '>=': (a, b) => a >= b, '<=': (a, b) => a <= b, '>': (a, b) => a > b };
 
   /* ---------------- 狀態與資料 ---------------- */
   const ST = { cat: 'fund', tags: [], dd: false, open: {}, info: {} };
+  /* ★ 2026-12-04 可調參數：PRM.cards[策略 id]＝使用者改過的條件（沒改的卡不存，用預設）；存 localStorage（TwStrat.KEY） */
+  const PRM = { cards: {} };
   const HAVE = { ex: false, cand: false, streak: false, inst: false, theme: false };
   let R = [], RBY = {}, built = false;
 
@@ -237,32 +225,62 @@
       });
     });
     R = rows; RBY = {}; rows.forEach((r) => { RBY[r.code] = r; });
+    try { PRM.cards = TS().load().cards; } catch (e) { PRM.cards = {}; }
+    memo = {};
   }
 
-  const usable = (s) => !s.need || HAVE[s.need];
-  /* 逐條檢查：回傳 [{label, val, txt, th, pass}]；有任何一條取不到值就算不符合（不猜） */
-  function check(s, r) {
-    return s.conds.map(([label, get, op, th, fmt, skipIf]) => {
-      if (skipIf && skipIf(r)) return { label, txt: '金融業無此項，略過', thTxt: '', pass: true, skip: true };
+  /* ★ 技術面用日 K（tech_bars.json）現算；沒載到就退回改版前的寫死算法（候選池／explore.json 欄位）並在畫面標示 */
+  const useBars = (s) => s.cat === 'tech' && TS().barsOk();
+  const usable = (s) => (useBars(s) ? true : (!s.need || HAVE[s.need]));
+  const condsOf = (s) => PRM.cards[s.id] || TS().DEF[s.id];
+  const isCustom = (s) => !!PRM.cards[s.id];
+  const OPS = { '>=': (a, b) => a >= b, '<=': (a, b) => a <= b, '>': (a, b) => a > b };
+  /* 退回用的舊算法：只有技術面四張（有 s.conds 寫死的門檻）；其餘面向一律走通用條件 */
+  function legacyCheck(s, r) {
+    return s.conds.map(([label, get, op, th, fmt]) => {
       let v = null; try { v = get(r); } catch (e) { v = null; }
-      const pass = ok(v) && OPS[op](+v, th);
-      const thTxt = `${op === '>=' ? '≥' : op === '<=' ? '≤' : '>'} ${fmt(th)}`;
-      return { label, val: v, txt: ok(v) ? fmt(v) : '無資料', thTxt, pass };
+      return { label, val: v, txt: ok(v) ? fmt(v) : '無資料', thTxt: `${op === '>=' ? '≥' : op === '<=' ? '≤' : '>'} ${fmt(th)}`, pass: ok(v) && OPS[op](+v, th) };
     });
   }
+  /* 逐條檢查：回傳 [{label, val, txt, thTxt, pass}]；有任何一條取不到值就算不符合（不猜） */
+  function check(s, r) {
+    if (s.cat === 'tech' && !useBars(s)) return legacyCheck(s, r);
+    return condsOf(s).map((c) => TS().evalCond(c, r));
+  }
   const passAll = (s, r) => check(s, r).every((c) => c.pass);
-  const memo = {};
+  let memo = {};
   function matches(s) {
     if (memo[s.id]) return memo[s.id];
-    const out = usable(s) ? R.filter((r) => { try { return passAll(s, r); } catch (e) { return false; } }).sort((a, b) => b.tv - a.tv) : [];
+    /* 技術面宇集＝ tech_bars 裡有日 K 的股票；其餘面向＝全部 R */
+    const pool = useBars(s) ? R.filter((r) => TS().barsOf(r.code)) : R;
+    const out = usable(s) ? pool.filter((r) => { try { return passAll(s, r); } catch (e) { return false; } }).sort((a, b) => b.tv - a.tv) : [];
     memo[s.id] = out; return out;
   }
+  /* ---------- 權限：explore.params.n（可自訂參數的策略卡數）----------
+     「自訂」＝這張卡的條件跟預設不一樣；還原預設不佔額度。超過上限＝「調整參數」鈕反灰＋標題下一行小字（不跳卡）。 */
+  const GEAR = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>';
+  const capN = () => (window.TwQuota ? window.TwQuota.pick('explore.params.n') : Infinity);
+  const nCustom = () => Object.keys(PRM.cards).length;
+  function gearWhy(s) {
+    if (s.cat === 'tech' && !useBars(s)) return '技術面日 K 資料還沒載入，暫時不能調整參數';
+    const c = capN();
+    if (c !== Infinity && !isCustom(s) && nCustom() >= c) return c === 0 ? '目前方案不能自訂策略參數' : `已自訂 ${nCustom()} 張卡，達目前方案上限`;
+    return '';
+  }
+  const paramNote = () => {
+    const c = capN(); if (c === Infinity) return '';
+    return c === 0 ? '調整策略參數：註冊後可自訂 1 張策略卡' : `已自訂 ${nCustom()}／${c} 張策略卡・Plus 以上不限張數`;
+  };
+  const keyOf = (s) => (useBars(s) && s.kb ? s.kb : s.key);
   const reasonLine = (c) => `${c.label} ${c.txt}${c.skip ? '' : ` ${c.thTxt}`} ${c.pass ? '✓' : '✗'}`;
   const chgCls = (v) => (v > 0 ? 'up' : v < 0 ? 'dn' : '');
   const chgTxt = (v) => (ok(v) ? `${v > 0 ? '+' : ''}${n1(v, 2)}%` : '—');
   const spark = (code, w, h) => `<span class="spkw" data-spk="${esc(code)}" data-w="${w}" data-h="${h}">${App().sparkSVG ? App().sparkSVG(code, { w, h }) : ''}</span>`;
   const logo = (r, sz) => (App().logo ? App().logo(r.code, r.name, sz) : '');
-  const condTxt = (s) => s.conds.map(([label, , op, th, fmt]) => `${label} ${op === '>=' ? '≥' : op === '<=' ? '≤' : '>'} ${fmt(th)}`).join('，且 ');
+  const LEG_OP = { '>=': '≥', '<=': '≤', '>': '>' };
+  const condTxt = (s) => (s.cat === 'tech' && !useBars(s)
+    ? s.conds.map(([label, , op, th, fmt]) => `${label} ${LEG_OP[op]} ${fmt(th)}`).join('，且 ')
+    : condsOf(s).map(TS().condText).join('，且 '));
   /* 浮層用的精簡版（Andy 10-05：「"?"內標示篩選條件即可，不用說太多」）：只留條件；出處收在標題旁 ⓘ（openPop 那裡）。
      完整的計算方式／門檻留在「完整名單」頁（infoHTML）。 */
   function infoBrief(s) {
@@ -271,7 +289,8 @@
   }
   function infoHTML(s) {
     return `<div class="sl-info" data-info="${s.id}">
-      <p><b>篩選條件：</b>${esc(condTxt(s))}。</p>
+      <p><b>篩選條件：</b>${esc(condTxt(s))}。${isCustom(s) ? ' <span class="sl-cus">已自訂</span>' : ''}</p>
+      ${isCustom(s) ? `<p class="sl-cusnote">這是你自訂的條件；預設是「${esc(TS().DEF[s.id].map(TS().condText).join('，且 '))}」。到策略卡片牆按齒輪可以調整或還原預設。</p>` : ''}
       <p><b>計算方式：</b>${esc(s.how)}</p>
       <p><b>共同門檻：</b>排除 ETF，以及近 20 日平均成交值低於 1,000 萬元的冷門股（成交太少，價格不可靠）。</p>
       <p class="sl-care"><b>要小心：</b>${esc(s.care)}</p></div>`;
@@ -306,10 +325,10 @@
     const lab = ST.tags.length ? (ST.tags.length <= 2 ? ST.tags.join('、') : `${ST.tags.slice(0, 2).join('、')} 等 ${ST.tags.length} 個`) : '不限';
     $('#slTags').innerHTML = `<span class="sl-tl">子標籤</span><span class="sl-ddw"><button type="button" class="sl-dd${ST.tags.length ? ' on' : ''}" id="slTagDd" aria-haspopup="listbox" aria-expanded="${ST.dd}" title="${esc(lab)}">${esc(lab)} ▾</button>`
       + (ST.dd ? `<div class="sl-ddm" id="slTagMenu" role="listbox" aria-multiselectable="true"><div class="sl-ddl">${tags.map((t) => `<label class="sl-tag${ST.tags.includes(t) ? ' on' : ''}"><input type="checkbox" data-tag="${esc(t)}" ${ST.tags.includes(t) ? 'checked' : ''}>${esc(t)}</label>`).join('')}</div>`
-        + `<div class="sl-ddf"><button type="button" class="sl-ddclr" ${ST.tags.length ? '' : 'disabled'}>清除</button><button type="button" class="sl-ddok">完成</button></div></div>` : '') + '</span>';
+        + `<div class="sl-ddf"><button type="button" class="sl-ddclr" ${ST.tags.length ? '' : 'disabled'}>清除</button><button type="button" class="sl-ddok">完成</button></div></div>` : '') + '</span>' + (paramNote() ? `<span class="sl-pnote" id="slPNote" role="note">${esc(paramNote())}</span>` : '');
   }
   function rowHTML(s, r, i) {
-    const k = s.key, kv = k[1](r), open = ST.open[s.id] === r.code;
+    const k = keyOf(s), kv = k[1](r), open = ST.open[s.id] === r.code;
     return `<div class="sl-row${open ? ' open' : ''}" data-sid="${s.id}" data-code="${esc(r.code)}">
       <button type="button" class="sl-rbtn" aria-expanded="${open}" title="${esc(check(s, r).map(reasonLine).join('\n'))}">
         <span class="sl-rank">${i + 1}</span>${logo(r, 26)}
@@ -329,11 +348,12 @@
     return `<article class="sl-card" data-sid="${s.id}" data-cat="${s.cat}">
       <header class="sl-ch">
         <span class="sl-ici sl-c-${s.cat}">${icon(s.cat)}</span>
-        <div class="sl-tt" title="${esc(s.zh)}"><h3 class="sl-zh">${esc(s.name)}</h3><div class="sl-en">${esc(s.en)}</div></div>
+        <div class="sl-tt" title="${esc(s.zh)}"><h3 class="sl-zh">${esc(s.name)}</h3><div class="sl-en">${esc(s.en)}${isCustom(s) ? ' <span class="sl-cus">已自訂</span>' : ''}</div></div>
+        <button type="button" class="sl-gear${ST.pm === s.id ? ' on' : ''}${isCustom(s) ? ' cus' : ''}" data-g="${s.id}" aria-label="調整參數" aria-expanded="${ST.pm === s.id}" title="${esc(gearWhy(s) || '調整參數：改條件的數字，或新增條件')}"${gearWhy(s) ? ' disabled' : ''}>${GEAR}</button>
         <button type="button" class="sl-i${ST.info[s.id] ? ' on' : ''}" data-i="${s.id}" aria-expanded="${!!ST.info[s.id]}" aria-label="篩選條件">i</button>
         <a class="sl-more" href="#explore/${s.id}" aria-label="看 ${esc(s.name)} 完整名單">›</a>
       </header>
-      <div class="sl-meta">${can ? `符合 <em class="sl-n">${m.length}</em> 家・依成交值排序，非推薦名次` : '尚無資料'}</div>
+      <div class="sl-meta">${can ? `符合 <em class="sl-n">${m.length}</em> 家・${s.cat === 'tech' && !useBars(s) ? '日 K 未載入，用預設口徑' : '依成交值排序，非推薦名次'}` : '尚無資料'}</div>
       <div class="sl-rows">${can && m.length ? m.slice(0, 3).map((r, i) => rowHTML(s, r, i)).join('') + '<div class="sl-row sl-blank" aria-hidden="true"></div>'.repeat(Math.max(0, 3 - m.length))
         : `<div class="sl-none">${can ? '目前沒有符合的公司' : ''}</div>`}</div>
     </article>`;
@@ -352,6 +372,18 @@
     }).join('');
     upgrade($('#slGrid'));
   }
+  /* 技術面：使用者進這個分頁才 lazy 載入日 K（tech_bars.json）；載完才畫，避免先畫舊口徑再跳成新口徑。載不到就用舊算法並標示 */
+  async function ensureBars() {
+    if (TS().barsState() === 'idle' || TS().barsState() === 'loading') { await TS().loadBars(App()); memo = {}; }
+  }
+  async function paintWall() {
+    if (ST.cat === 'tech' && TS().barsState() !== 'ok' && TS().barsState() !== 'fail') {
+      const g = $('#slGrid'); if (g) g.innerHTML = '<div class="sl-none sl-loading">技術面日 K 載入中…</div>';
+      await ensureBars();
+      if (ST.cat !== 'tech' || !$('#slGrid')) return;
+    }
+    paintGrid(); paintChips();
+  }
   function paintCard(id) {
     const el = $(`.sl-card[data-sid="${id}"]`); if (!el) return;
     const t = document.createElement('div'); t.innerHTML = cardHTML(SBY[id]);
@@ -368,9 +400,9 @@
      改成貼在按鈕旁的浮層（position:fixed，掛在 body 下），卡片高度永遠不動。點外面、Esc、換頁都會關；捲動時跟著按鈕重新定位。 */
   function closePop() {
     const p = $('#slPop'); if (p) p.remove();
-    ST.open = {}; ST.info = {};
+    ST.open = {}; ST.info = {}; ST.pm = null; WK.s = null;
     $$('#v-explore .sl-row.open').forEach((el) => el.classList.remove('open'));
-    $$('#v-explore .sl-rbtn[aria-expanded="true"],#v-explore .sl-i.on').forEach((el) => { el.setAttribute('aria-expanded', 'false'); el.classList.remove('on'); });
+    $$('#v-explore .sl-rbtn[aria-expanded="true"],#v-explore .sl-i.on,#v-explore .sl-gear.on').forEach((el) => { el.setAttribute('aria-expanded', 'false'); el.classList.remove('on'); });
   }
   function openPop(anchor, html, kind) {
     closePop();
@@ -379,6 +411,7 @@
     p.innerHTML = `<button type="button" class="sl-pop-x" aria-label="關閉">×</button>${html}`;
     document.body.appendChild(p);
     POP.anchor = anchor; placePop();
+    return p;
   }
   const POP = { anchor: null };
   /* 浮層跟著按鈕走：捲動時重新定位，而不是關掉（Playwright／使用者點按鈕前的自動捲動也會發 scroll，
@@ -393,12 +426,160 @@
   }
   document.addEventListener('click', (e) => {
     if (!$('#slPop')) return;
-    if (e.target.closest('.sl-pop-x') || (!e.target.closest('#slPop') && !e.target.closest('.sl-rbtn,.sl-i'))) closePop();
+    /* 浮層內的按鈕（新增／刪除／切均線）會重畫浮層，按下去的那顆在事件冒泡到 document 時已經脫離 DOM，closest 找不到 #slPop
+       → 用事件發生當下的路徑（composedPath）判斷「點在浮層裡」，不然一按就被當成點外面而關掉 */
+    const inPop = (e.composedPath ? e.composedPath() : []).some((n) => n && n.id === 'slPop');
+    if (e.target.closest('.sl-pop-x') || (!inPop && !e.target.closest('#slPop') && !e.target.closest('.sl-rbtn,.sl-i,.sl-gear'))) closePop();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePop(); });
   window.addEventListener('scroll', placePop, { passive: true });
   window.addEventListener('resize', placePop);
   window.addEventListener('hashchange', closePop);
+
+  /* ---------------- 浮層：調整參數 ----------------
+     沿用 openPop 的浮層（position:fixed 掛在 body 下）：卡片高度不變（Andy：「版面都要固定大小」）。
+     WK＝正在編輯的草稿；每一條條件都通過 TwStrat.validate 才寫進 PRM（超出範圍的輸入擋下並在那一列提示，不套用）。
+     數字輸入 300ms debounce 後重算名單與「符合 N 家」；下拉、新增、刪除、還原預設立刻重算。 */
+  const WK = { s: null, conds: [] };
+  const MAX_CONDS = 10;
+  const optH = (opts, cur) => opts.map(([v, t]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  function tokenHTML(c, i) {
+    const T = TS();
+    if (c.t === 'f') {
+      const f = T.FIELDS[c.f];
+      if (f.bool) return `<span class="sl-pl">${esc(f.label)}</span><span class="sl-pfix">＝ ${f.label === '已公告法說會（會議日）' ? '有' : '是'}</span>`;
+      return `<span class="sl-pl">${esc(f.label)}</span>${opSel(i, c.op)}${vInp(i, c.v, f.v)}`;
+    }
+    const d = T.TYPES[c.t];
+    return d.tpl.map((tk) => {
+      if (typeof tk === 'string') return `<span class="sl-pl">${esc(tk)}</span>`;
+      if (tk.op) return opSel(i, c.op);
+      if (tk.v) return vInp(i, c.v, d.v);
+      if (tk.when && !tk.when(c.p)) return '';
+      const q = d.params.find((x) => x.k === tk.k);
+      const pre = tk.pre ? `<span class="sl-pl">${esc(tk.pre)}</span>` : '', post = tk.post ? `<span class="sl-pl">${esc(tk.post)}</span>` : '';
+      if (q.kind === 'sel') return `${pre}<select class="sl-psel" data-i="${i}" data-k="${q.k}" aria-label="${esc(q.k)}">${optH(q.opts, c.p[q.k])}</select>${post}`;
+      if (q.kind === 'ns') {
+        const have = c.p.ns, all = [...new Set([...T.MA_STD, ...have])].sort((x, y) => x - y);
+        return `<span class="sl-ns" data-i="${i}">${all.map((n) => `<button type="button" class="sl-chp${have.includes(n) ? ' on' : ''}" data-nsto="${i}" data-n="${n}" aria-pressed="${have.includes(n)}">MA${n}</button>`).join('')}`
+          + `<input type="number" class="sl-pin sl-nsadd" data-nsin="${i}" min="2" max="250" step="1" placeholder="自訂" aria-label="自訂均線週期"><button type="button" class="sl-nsbtn" data-nsadd="${i}">加入</button></span>`;
+      }
+      return `${pre}<input type="number" class="sl-pin" inputmode="decimal" data-i="${i}" data-k="${q.k}" value="${c.p[q.k]}" min="${q.min}" max="${q.max}" step="${q.step}" aria-label="${esc(PARAM_LBL[q.k] || q.k)}">${post}`;
+    }).join('');
+  }
+  const PARAM_LBL = { n: '週期', m1: '平滑 1', m2: '平滑 2', k: '天數', a: '短均線週期', b: '長均線週期', f: '快線週期', s: '慢線週期', g: '訊號線週期', kx: 'K 上限' };
+  const opSel = (i, op) => `<select class="sl-psel sl-pop-op" data-i="${i}" data-op="1" aria-label="比較">${['>=', '<=', '>', '<'].map((o) => `<option value="${o}"${o === op ? ' selected' : ''}>${TS().OPT[o]}</option>`).join('')}</select>`;
+  const vInp = (i, v, sp) => `<input type="number" class="sl-pin sl-pv" inputmode="decimal" data-i="${i}" data-v="1" value="${v}" min="${sp.min}" max="${sp.max}" step="${sp.step}" aria-label="門檻"><span class="sl-pl">${esc((sp.unit || '').trim())}</span>`;
+  function paramsHTML(s) {
+    const T = TS(), list = s.cat === 'tech' ? T.TECH_ORDER.map((id) => [id, T.TYPES[id].name]) : T.FIELD_ORDER[s.cat].map((id) => [id, T.FIELDS[id].label]);
+    const n = WK.conds.length;
+    return `<div class="sl-wt">調整參數：${esc(s.name)}${isCustom(s) ? ' <span class="sl-cus">已自訂</span>' : ''}</div>
+      <p class="sl-phint">每一條都要成立才入選。數字改完 0.3 秒後自動重算；超出範圍會擋下並提示。</p>
+      <div class="sl-prows" id="slPRows">${WK.conds.map((c, i) => `<div class="sl-pr" data-i="${i}"><div class="sl-pt">${tokenHTML(c, i)}</div>
+        <button type="button" class="sl-pdel" data-del="${i}" aria-label="刪除這條條件" title="刪除這條條件"${n <= 1 ? ' disabled' : ''}>×</button>
+        <div class="sl-perr" role="alert"></div></div>`).join('')}</div>
+      <div class="sl-pfoot"><select class="sl-psel" id="slAdd" aria-label="新增條件"${n >= MAX_CONDS ? ' disabled' : ''}><option value="">＋ 新增條件</option>${list.map(([id, t]) => `<option value="${id}">${esc(t)}</option>`).join('')}</select>
+        <button type="button" class="sl-prst" id="slReset"${isCustom(s) ? '' : ' disabled'}>還原預設</button>
+        <span class="sl-pcnt" id="slPCnt" role="status"></span></div>
+      <p class="sl-pleg">依公開資料計算的篩選結果，非推薦名次，不構成投資建議。</p>`;
+  }
+  function pcnt() {
+    const s = WK.s, el = $('#slPCnt'); if (!s || !el) return;
+    el.innerHTML = `符合 <b>${matches(s).length}</b> 家`;
+  }
+  function openParams(btn, id) {
+    const was = ST.pm === id; closePop(); if (was) return;
+    const s = SBY[id]; if (!s || gearWhy(s)) return;
+    WK.s = s; WK.conds = TS().clone(condsOf(s)); ST.pm = id;
+    btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true');
+    const p = openPop(btn, '', 'params');
+    ST.pm = id; WK.s = s; btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true');      // openPop 開頭的 closePop 會清掉，這裡補回
+    p.addEventListener('input', onPInput); p.addEventListener('change', onPChange); p.addEventListener('click', onPClick);
+    fillParams();
+  }
+  function fillParams() {
+    const p = $('#slPop'); if (!p || !WK.s) return;
+    p.innerHTML = `<button type="button" class="sl-pop-x" aria-label="關閉">×</button>${paramsHTML(WK.s)}`;
+    pcnt(); placePop();
+  }
+  /* 檢查草稿；全部合格才寫進 PRM。回傳是否寫入 */
+  function commitParams(rowErr) {
+    const s = WK.s; if (!s) return false;
+    let bad = false;
+    WK.conds.forEach((c, i) => {
+      const e = TS().validate(c), row = $(`#slPRows .sl-pr[data-i="${i}"]`); if (!row) return;
+      $('.sl-perr', row).textContent = e; row.classList.toggle('bad', !!e); if (e) bad = true;
+    });
+    if (bad) return false;
+    const wasCus = isCustom(s), def = TS().DEF[s.id];
+    if (TS().same(WK.conds, def)) delete PRM.cards[s.id];
+    else {
+      if (!wasCus) { const c = capN(); if (c !== Infinity && nCustom() >= c) { const n = $('#slPop .sl-phint'); if (n) n.textContent = '已達目前方案可自訂的卡數上限，這張卡沒辦法再改。'; return false; } }
+      PRM.cards[s.id] = TS().clone(WK.conds);
+    }
+    TS().save(PRM); delete memo[s.id];
+    const nowCus = isCustom(s);
+    if (wasCus !== nowCus) { repaintAll(); } else { paintCard(s.id); const g = $(`.sl-card[data-sid="${s.id}"] .sl-gear`); if (g) { g.classList.add('on'); g.setAttribute('aria-expanded', 'true'); POP.anchor = g; } }
+    pcnt(); placePop();
+    const rs = $('#slReset'); if (rs) rs.disabled = !isCustom(s);
+    const hd = $('#slPop .sl-wt'); if (hd) hd.innerHTML = `調整參數：${esc(s.name)}${isCustom(s) ? ' <span class="sl-cus">已自訂</span>' : ''}`;
+    return true;
+  }
+  /* 自訂狀態改變（變成自訂／回預設）→ 其他卡的「調整參數」鈕可能要反灰或恢復、標題列小字也要改：整面重畫並把浮層錨點接回 */
+  function repaintAll() {
+    paintGrid(); paintChips();
+    const g = ST.pm ? $(`.sl-card[data-sid="${ST.pm}"] .sl-gear`) : null;
+    if (g) { g.classList.add('on'); g.setAttribute('aria-expanded', 'true'); POP.anchor = g; }
+  }
+  let pTimer = 0;
+  function onPInput(e) {
+    const el = e.target.closest('input.sl-pin'); if (!el || el.matches('.sl-nsadd')) return;
+    const c = WK.conds[+el.dataset.i]; if (!c) return;
+    const v = el.value === '' ? NaN : Number(el.value);
+    if (el.dataset.v) c.v = v; else c.p[el.dataset.k] = v;
+    // 先即時顯示錯誤（超出範圍要擋），合格才 debounce 套用
+    const row = el.closest('.sl-pr'), err = TS().validate(c);
+    $('.sl-perr', row).textContent = err; row.classList.toggle('bad', !!err); el.classList.toggle('bad', !!err);
+    clearTimeout(pTimer); if (!err) pTimer = setTimeout(() => commitParams(), 300);
+  }
+  function onPChange(e) {
+    const el = e.target;
+    if (el.id === 'slAdd') {
+      if (!el.value || WK.conds.length >= MAX_CONDS) return;
+      WK.conds.push(TS().newCond(WK.s.cat, el.value)); fillParams(); commitParams(); return;
+    }
+    if (el.matches('select.sl-psel')) {
+      const c = WK.conds[+el.dataset.i]; if (!c) return;
+      if (el.dataset.op) c.op = el.value; else c.p[el.dataset.k] = el.value;
+      fillParams(); commitParams();
+    }
+  }
+  function onPClick(e) {
+    const d = e.target.closest('.sl-pdel');
+    if (d && !d.disabled) { WK.conds.splice(+d.dataset.del, 1); fillParams(); commitParams(); return; }
+    const t = e.target.closest('.sl-chp');
+    if (t) {
+      const c = WK.conds[+t.dataset.nsto], n = +t.dataset.n, a = c.p.ns, k = a.indexOf(n);
+      if (k >= 0) a.splice(k, 1); else a.push(n);
+      a.sort((x, y) => x - y); fillParams(); commitParams(); return;
+    }
+    const ad = e.target.closest('.sl-nsbtn');
+    if (ad) {
+      const i = +ad.dataset.nsadd, inp = $(`.sl-nsadd[data-nsin="${i}"]`), n = Number(inp.value), c = WK.conds[i];
+      const row = ad.closest('.sl-pr'), err = $('.sl-perr', row);
+      if (!Number.isInteger(n) || n < 2 || n > 250) { err.textContent = '均線週期要是 2 到 250 的整數'; row.classList.add('bad'); return; }
+      if (c.p.ns.includes(n)) { err.textContent = '這條均線已經選了'; row.classList.add('bad'); return; }
+      if (c.p.ns.length >= 6) { err.textContent = '最多選 6 條均線'; row.classList.add('bad'); return; }
+      c.p.ns.push(n); c.p.ns.sort((x, y) => x - y); fillParams(); commitParams(); return;
+    }
+    if (e.target.closest('#slReset')) {
+      const s = WK.s, was = isCustom(s); WK.conds = TS().clone(TS().DEF[s.id]);
+      delete PRM.cards[s.id]; TS().save(PRM); delete memo[s.id];
+      if (was) repaintAll(); else paintCard(s.id);
+      const g = $(`.sl-card[data-sid="${s.id}"] .sl-gear`); if (g) { g.classList.add('on'); g.setAttribute('aria-expanded', 'true'); POP.anchor = g; }
+      fillParams();
+    }
+  }
 
   /* ---------------- 畫面：完整名單頁（#explore/<id>） ---------------- */
   const FULL = { n: 100 };
@@ -409,21 +590,21 @@
     const capN = window.TwQuota ? window.TwQuota.pick('explore.list.n') : Infinity;
     const shown = Math.min(FULL.n, capN);
     const rows = m.slice(0, shown).map((r, i) => {
-      const cs = check(s, r), kv = s.key[1](r), ot = others(r);
+      const cs = check(s, r), kv = keyOf(s)[1](r), ot = others(r);
       return `<tr data-code="${esc(r.code)}"><td class="num">${i + 1}</td>
         <td><a href="#stock/${esc(r.code)}" class="sl-tlink">${logo(r, 20)}<b>${esc(r.name)}</b> <small>${esc(r.code)}</small></a><div class="sl-grp">${esc(r.group)}</div></td>
         <td class="num">${n1(r.close, r.close >= 100 ? 1 : 2)}<div class="${chgCls(r.chg)}">${chgTxt(r.chg)}</div></td>
         <td>${spark(r.code, 72, 24)}</td>
-        <td class="num"><b>${ok(kv) ? esc(s.key[2](kv, r)) : '—'}</b></td>
+        <td class="num"><b>${ok(kv) ? esc(keyOf(s)[2](kv, r)) : '—'}</b></td>
         <td class="sl-rsn">${cs.map((c) => `<span class="${c.pass ? 'y' : 'n'}">${esc(reasonLine(c))}</span>`).join('')}</td>
         <td class="sl-oth">${ot.length ? ot.map((x) => `<span>${esc(x)}</span>`).join('') : '—'}</td></tr>`;
     }).join('');
     root.innerHTML = `${LEGAL}
       <div class="sl-fhead"><a href="#explore/${s.cat}" class="sl-back">‹ 選股策略</a>
-        <h2><span class="sl-ici sl-c-${s.cat}">${icon(s.cat)}</span>${esc(s.name)} <small>${esc(s.zh)}・${esc(s.en)}</small></h2></div>
+        <h2><span class="sl-ici sl-c-${s.cat}">${icon(s.cat)}</span>${esc(s.name)}${isCustom(s) ? ' <span class="sl-cus">已自訂</span>' : ''} <small>${esc(s.zh)}・${esc(s.en)}</small></h2></div>
       <div class="card sl-finfo"><h3>篩選條件 ${srcI(srcOf(s))}</h3>${infoHTML(s)}</div>
       <div class="card sl-ftbl"><h3>${can ? `符合的公司 <em class="sl-n" id="slFullN">${m.length}</em> 家 <small>依近 20 日平均成交值排序（流動性），不是好壞名次</small>` : '尚無資料'}</h3>
-        ${can && m.length ? `<div class="sl-tw"><table class="sl-table" id="slTbl"><thead><tr><th>#</th><th>公司</th><th>現價／漲跌</th><th>走勢</th><th>${esc(s.key[0])}</th><th>為什麼入選（實際值／門檻）</th><th>也符合</th></tr></thead><tbody>${rows}</tbody></table></div>
+        ${can && m.length ? `<div class="sl-tw"><table class="sl-table" id="slTbl"><thead><tr><th>#</th><th>公司</th><th>現價／漲跌</th><th>走勢</th><th>${esc(keyOf(s)[0])}</th><th>為什麼入選（實際值／門檻）</th><th>也符合</th></tr></thead><tbody>${rows}</tbody></table></div>
         ${m.length > capN ? `<div class="sl-cap" id="slCap" role="note">目前方案只顯示前 ${capN} 家（共 ${m.length} 家）<button type="button" class="sl-all" id="slCapGo">看更多 →</button></div>`
           : m.length > FULL.n ? `<button type="button" class="sl-all" id="slAll">顯示全部 ${m.length} 家</button>` : ''}` : (can ? '<div class="sl-none">今天沒有公司同時符合全部條件。</div>' : '')}</div>`;
     root.onclick = onClick;
@@ -432,7 +613,7 @@
 
   /* ---------------- 互動 ---------------- */
   function onClick(e) {
-    const ch = e.target.closest('.sl-chip'); if (ch) { ST.cat = ch.dataset.cat; ST.tags = []; ST.dd = false; paintChips(); paintGrid(); return; }
+    const ch = e.target.closest('.sl-chip'); if (ch) { ST.cat = ch.dataset.cat; ST.tags = []; ST.dd = false; closePop(); paintChips(); paintWall(); return; }
     if (e.target.closest('#slTagDd')) { ST.dd = !ST.dd; paintChips(); return; }
     const tg = e.target.closest('input[data-tag]');
     if (tg) {
@@ -445,6 +626,7 @@
     if (e.target.closest('.sl-ddok')) { ST.dd = false; paintChips(); return; }
     if (e.target.closest('#slTagMenu')) return;
     if (ST.dd) { ST.dd = false; paintChips(); }
+    const gb = e.target.closest('.sl-gear'); if (gb) { openParams(gb, gb.dataset.g); return; }
     const ib = e.target.closest('.sl-i'); if (ib) {
       const id = ib.dataset.i, was = ST.info[id]; closePop(); if (was) return;
       ST.info[id] = true; ib.classList.add('on'); ib.setAttribute('aria-expanded', 'true');
@@ -470,19 +652,26 @@
     if (!built) return render(sub);
     const root = $('#v-explore'); if (!root) return;
     FULL.n = 100;
-    if (SBY[sub]) { ST.cat = SBY[sub].cat; paintFull(root, SBY[sub]); window.scrollTo(0, 0); return; }
+    const seq = ++SHOW_SEQ;
+    if (SBY[sub]) {
+      ST.cat = SBY[sub].cat;
+      if (ST.cat === 'tech' && TS().barsState() !== 'ok' && TS().barsState() !== 'fail') { root.innerHTML = '<div class="card"><div class="empty">技術面日 K 載入中…</div></div>'; return ensureBars().then(() => { if (seq === SHOW_SEQ && location.hash.split('/')[1] === sub) { paintFull(root, SBY[sub]); window.scrollTo(0, 0); } }); }
+      paintFull(root, SBY[sub]); window.scrollTo(0, 0); return;
+    }
     /* ★ 2026-10-10（Andy：「選股策略 分頁改成像 ETF 側邊欄位一樣 變成子分頁」）：#explore/<面向> 決定面向（電腦版側欄子項就是這四個網址）；
        換面向時子標籤清空（跟點頁內分頁一樣）。#explore 不帶面向：電腦版＝基本面（側欄亮基本面，畫面要一致）；手機維持原本記在記憶體的面向。 */
     const want = CBY[sub] ? sub : (document.documentElement.classList.contains('l4') ? 'fund' : ST.cat);
     if (want !== ST.cat) { ST.cat = want; ST.tags = []; ST.dd = false; }
-    closePop(); shellWall(root); paintChips(); paintGrid();
+    closePop(); shellWall(root); paintChips();
+    if (ST.cat === 'tech') { paintWall(); } else paintGrid();
   }
+  let SHOW_SEQ = 0;
   window.TwExplore = {
     render, show, S: S_, SRC,
     /* 網址第二段 → 側欄要亮哪個面向（app.js route() 用）：面向本身、或完整名單頁的策略所屬面向；其餘＝基本面 */
     catOf: (sub) => (CBY[sub] ? sub : SBY[sub] ? SBY[sub].cat : 'fund'),
     /* 給 _uitest.py 對帳用：每個策略的符合清單（依成交值排序）與可用與否 */
-    debug: () => ({ n: R.length, have: Object.assign({}, HAVE), cat: ST.cat,
+    debug: () => ({ n: R.length, have: Object.assign({}, HAVE), cat: ST.cat, bars: TS().barsState(), custom: Object.keys(PRM.cards),
       hits: Object.fromEntries(S_.map((s) => [s.id, matches(s).map((r) => r.code)])),
       usable: Object.fromEntries(S_.map((s) => [s.id, usable(s)])) }),
   };

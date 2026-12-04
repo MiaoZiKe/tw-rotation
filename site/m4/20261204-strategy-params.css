@@ -1,0 +1,10 @@
+/* 2026-12-04 選股策略可調參數（Andy：讓 User 更客製化）手機版：調整面板貼底全寬、每一條條件上下排、輸入框字 ≥ 14px 免得 iOS 放大。
+   只限 ≤640 的 m4（html.m4），桌機不動。浮層是 position:fixed 掛在 body 下，所以選擇器不能用 #v-explore 前綴。 */
+@media (max-width:640px){
+  :root.m4 .sl-pop-params{width:calc(100vw - 16px);max-height:76vh}
+  :root.m4 .sl-pop .sl-pin,:root.m4 .sl-pop .sl-psel{font-size:14px;height:34px}
+  :root.m4 .sl-pop .sl-chp,:root.m4 .sl-pop .sl-nsbtn,:root.m4 .sl-pop .sl-prst{font-size:13px;height:32px}
+  :root.m4 .sl-pop .sl-pdel{width:34px;height:34px}
+  :root.m4 .sl-pop .sl-pcnt{flex-basis:100%;margin-left:0}
+  :root.m4 #v-explore .sl-pnote{white-space:normal;flex-basis:100%}
+}

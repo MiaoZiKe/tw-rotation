@@ -7,6 +7,16 @@
 
 - 2026-11-16 頻道③ CaffAIne 第一支 Reels（AI 代理：看、做、檢查，ai-mp4 caffaine-agent-loop）：Andy 11-16 決定不發。佇列資料夾沒有推進 main、隱藏文章沒做、dm_config.json 沒動（留言私訊維持關閉）。⚠ 待清：影片已推到 `media/caffaine/20261116_agent_loop` 分支，但工作流 `clean` 只清佇列裡發過的資料夾、清不到它，這個 session 刪分支被代理擋（HTTP 403）；之後有權限的 session 執行 `git push origin --delete media/caffaine/20261116_agent_loop`（social-ops-lead）。
 
+## 2026-12-04 選股策略卡可調參數（Andy：「針對單一項目做數值上調整…讓 User 更客製化」）
+- **做法**：新檔 `site/strategy_params.js`（條件模型＝{t,p,op,v}、技術面 13 種類型用 `KInd` 現算、基本面／籌碼面／消息面 22 個欄位可挑、參數範圍檢查、localStorage 存取）；
+  `explore.js` 每張卡標題列加「調整參數」齒輪（浮層，卡片高度不變）、改過的卡標「已自訂」、完整名單頁「篩選條件」顯示目前自訂條件。
+- **資料**：`pipeline/compute/explore.py` 新增 `bars_row()`／`bars_payload()`，`build_payload` 逐檔迴圈順手產 `site/data/tech_bars.json`
+  （非 ETF、近 20 日均成交值 ≥ 1,000 萬；260 根還原收盤差分＋80 根高低／量）；前端進「技術面」才 lazy 載入，載不到退回舊算法並在卡上標「日 K 未載入，用預設口徑」。
+  日 K 只有 80 根高低量 → KD 週期上限 30、量比上限 60；收盤 260 根 → 均線／RSI／MACD 到 250。
+- **權限**：功能鍵 `explore.params.n`（可自訂參數的策略卡數，單位張）：訪客 0、註冊 1、Plus／Pro 999；超過上限鈕反灰＋標題列一行小字；還原預設不佔額度。公告 `f-20261204-explore-params`。
+- ⚠️ **伺服器同步待做**：專案目前沒有通用的「使用者偏好」雲端 API（navdrag 的 `/v1/nav/order` 是站主全站排序、不是個人偏好），所以自訂只存本機 localStorage（鍵 `tw.explore.params.v1`），換裝置不會跟著走。要做需 Worker 加個人偏好端點。
+- **這批只驗了**：pytest `test_explore_1005`（含新 bars_row 三條）、`_uitest` 選股策略可調參數（新）、桌機守門1008、選股相關既有段（見回報）。
+
 ## 2026-12-02 備援站瘦身（效率規劃師）
 - 備援站（GitHub Pages）不含 preview/：含預覽的部署包 5.1GB（預覽 3.1GB）、artifact 4.13GB，超過 Pages 上限 1GB，f50626d79／454d068ba 兩輪各空等 65 分鐘。pages.yml 現在只給 upload-pages-artifact 一份去掉 preview/ 的 pages_site（超過 900MB 再去 media 的 mp4）；主站 Cloudflare、預覽專案仍用原 site/。deploy-pages 逾時 20 分→5 分，重試保留一次。預覽只在 liguligu-puipui.com/preview/<名稱>/。
 

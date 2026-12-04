@@ -123,3 +123,37 @@ def test_stock_row_length_matches_cols():
                             latest="2026-10-05")
     assert len(row) == len(explore.COLS)
     assert row[explore.COLS.index("ret5")] is not None
+
+
+# ---------------- 2026-12-04 技術面可調參數的日 K（tech_bars.json）----------------
+def _bars_inputs(n=300, price=100.0, tv=2e7, vol=2_000_000):
+    idx = pd.RangeIndex(n)
+    close = pd.Series([price + i * 0.5 for i in range(n)], index=idx)
+    return dict(close=close, high=close + 1.25, low=close - 0.75,
+                volume=pd.Series([vol] * n, index=idx), turnover=pd.Series([tv] * n, index=idx))
+
+
+def test_bars_row_roundtrip_and_lengths():
+    row = explore.bars_row("2330", **_bars_inputs())
+    code, c0, dc, dh, dl, v = row
+    assert code == "2330" and len(dc) == explore.BARS_N_CLOSE - 1 and len(dh) == len(dl) == len(v) == explore.BARS_N_HL
+    # 差分累加要還原回「最近 260 根收盤 ×100」
+    full = [c0]
+    for d in dc:
+        full.append(full[-1] + d)
+    assert full[-1] == int(round((100 + 299 * 0.5) * 100)) and len(full) == explore.BARS_N_CLOSE
+    assert set(dh) == {125} and set(dl) == {-75}       # 高低用相對收盤的差
+    assert set(v) == {2000}                            # 股 → 張
+
+
+def test_bars_row_filters_etf_cold_and_short():
+    assert explore.bars_row("0050", **_bars_inputs()) is None            # ETF（00 開頭）
+    assert explore.bars_row("2330", **_bars_inputs(tv=5e6)) is None      # 近 20 日均成交值 < 1,000 萬
+    assert explore.bars_row("2330", **_bars_inputs(n=20)) is None        # 資料太短
+    row = explore.bars_row("2330", **{**_bars_inputs(), "volume": None})
+    assert row[5] == []                                                  # 沒成交量欄不整檔丟掉
+
+
+def test_bars_payload_drops_none():
+    p = explore.bars_payload([explore.bars_row("2330", **_bars_inputs()), None], "2026-12-04")
+    assert p["cols"] == explore.BARS_COLS and len(p["rows"]) == 1
