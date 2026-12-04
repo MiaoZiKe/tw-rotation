@@ -578,7 +578,7 @@
      超過 → 單篇頁換成註冊卡。伺服器（workers/account-api/articles.js dmUse）用訪客編號＋IP 雜湊同步計數，前端本機也記一份（沒會員 API 時照擋）。
      art.ch.tech／art.ch.tech.text 的遮罩選擇器加 :not([data-dm="1"])：私訊訪客的頻道清單不吃這兩個鍵（訪客範本仍是關，沒憑證的訪客照舊看不到）。
      defBy：訪客 3（數字待 Andy 拍板）；註冊會員以上不適用（登入後照會員規則）＝999 不限。 */
-  LIST.push(Object.assign(pickF('art.dm.n', 'articles', 'IG 私訊訪客每日可讀頻道文章篇數', '篇', 999, [0, 1, 3, 5, 10, 20, 999], 3, 999,
+  LIST.push(Object.assign(pickF('art.dm.n', 'articles', 'IG 私訊訪客每日可讀頻道文章篇數', '篇', 999, [0, 1, 3, 5, 10, 20, 999], 5, 999,
     '從 IG 私訊連結進站、還沒登入的訪客，每天可讀幾篇頻道文章全文（同一篇同一天重看不重算；私訊連的那一篇不算）。超過顯示註冊卡；登入會員不受這個上限'),
     { defBy: { guest: 3, free: 999 } }));
   LIST.forEach(function (f) { if (SUB_OF[f.id]) f.sub = SUB_OF[f.id]; });

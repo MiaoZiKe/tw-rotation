@@ -452,8 +452,8 @@ export function installArticles(Hub, EXPORT_TABLES) {
     'events.total': { guest: 5, free: Infinity, plus: Infinity, other: Infinity },
     'art.read.n': { guest: 0, free: 0, plus: 5, other: Infinity },
     /* 2026-12-04 IG 私訊訪客每日可讀篇數（Andy：「若他是訪客，由私訊連結點入，還是可以看到其他文章和其他功能，但就是會限制文章數量」）；
-       只用在「帶有效私訊憑證 tc、沒登入」讀頻道單篇（/v1/articles/file）。訪客 3 篇＝跟訪客其他新鍵同一個量級，數字待 Andy 拍板（features.js art.dm.n） */
-    'art.dm.n': { guest: 3, free: Infinity, plus: Infinity, other: Infinity },
+       只用在「帶有效私訊憑證 tc、沒登入」讀頻道單篇（/v1/articles/file）。訪客 5 篇＝Andy 12-05 拍板（features.js art.dm.n） */
+    'art.dm.n': { guest: 5, free: Infinity, plus: Infinity, other: Infinity },
   };
   const TOT_KEY_RE = /^[A-Za-z0-9_.-]{1,40}$/;
   const IP_MULT = 4, IP_NEW_GUESTS = 3, GUEST_KEEP_DAYS = 180, IP_KEEP_DAYS = 8, WEEK_MS = 7 * 86400e3;
