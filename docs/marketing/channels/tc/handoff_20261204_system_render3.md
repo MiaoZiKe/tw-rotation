@@ -1,0 +1,16 @@
+# 系統廠渲染第三棒交接（2026-12-04，session_018gakVSb7eMWCS5gnTf2UaP）
+
+上級：頻道②主對話 session_018gakVTjKYJQPQXVGG4Uvzy（若已交棒，看 main 本資料夾最新 handoff_*.md）。前一棒：handoff_20261204_system_render2.md。
+
+## 已完成（12-04 台北約 16:30）
+- 上游 v7 第二棒 session_018gakVTaXhk89kMVnRvFm41 已同步參數（AI-Mp4 claude/tech-upstream-v7 d4732de，`videos/tech-upstream/v7-pron/sample-s7/params.md`）。
+- 系統廠今日唯一 1 次額度已用：S-01 幕4 整句試聽（正式念稿真句，方案 B「第一類」）＋正式後處理。成品在 AI-Mp4 claude/tech-system-overview **848a8e1** `videos/tech-system-overview/v7-pron/sample-s4/`（params.md 有完整量測）。
+- 量測：f0 中位 137.1、IQR 59.0、重心 1522 Hz（基準約 118／51／0.8–1.4 kHz）；單句 f0 偏高屬預期，看整支。
+- 字速：發聲區段 4.08 字／秒，比規劃段內 4.65 慢約 12%；推估整支含停頓約 3.61，過不了 v7 關卡 3.95（atempo 1.05 也只 3.80）。與上游同一風險，等上游整支第 1 抽實測再定對策。
+- 人耳短檔：`s4-clip-第一類.wav`、`s4-clip-廣達仁寶.wav`，已交上級轉 Andy。
+
+## 待辦（明天，台北 16:00 額度重置後；每日總量 ≤7，上游優先）
+1. 先看上游整支第 1 抽字速結論，再決定系統廠提示詞／hold 對策。
+2. AI-Mp4 兩集 `script.json` 旁白還是「種」舊字，配音前照 tw-rotation `script.md` 方案 B 改。
+3. 兩集試配（pron-trial 系統廠版）；Andy 點頭讀音短檔前不跑整支。
+4. 全程：畫面定版不動（S-01 全過、S-02 8d30b78），status draft，不發文、不改排程。
