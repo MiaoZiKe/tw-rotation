@@ -357,3 +357,54 @@
   #v-explore .xp-faces{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   #v-explore .xp-fb{height:40px}
 }
+
+/* ===== 2026-12-05 策略選股 v2 第 D 批：回測區塊（site/explore_bt.js） =====
+   原則：欄寬固定不被內容撐開；股票名稱單行省略、不壓到右欄；表格外層自己橫滑（不撐破頁面）。 */
+#v-explore .xp-bt-on{border-style:solid;padding:var(--sp-3)}
+#v-explore .xb-hd{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:36px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-align:left;font-size:14px}
+#v-explore .xb-hd b{font-size:15px}
+#v-explore .xb-hd span{flex:1;min-width:0;font-size:12px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-explore .xb-hd i{font-style:normal;font-size:12px;color:var(--cyan)}
+#v-explore .xb-body{margin-top:var(--sp-2)}
+#v-explore .xb-body[hidden]{display:none}
+#v-explore .xb-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-2);font-size:13px;color:var(--ink-2)}
+#v-explore .xb-l{font-weight:700;min-width:36px}
+#v-explore .xb-p{height:32px;padding:0 var(--sp-3);border:1px solid var(--line-2);border-radius:999px;background:var(--panel-2);color:var(--ink);font-size:13px;cursor:pointer}
+#v-explore .xb-p.on{border-color:var(--cyan);color:var(--cyan);font-weight:700}
+#v-explore .xb-p[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+#v-explore .xb-in{height:32px;padding:0 var(--sp-2);border:1px solid var(--line-2);border-radius:8px;background:var(--panel);color:var(--ink);font-size:13px;max-width:100%}
+#v-explore .xb-n{width:64px}
+#v-explore .xb-f{display:inline-flex;align-items:center;gap:var(--sp-1)}
+#v-explore .xb-run{height:36px;min-width:88px;padding:0 var(--sp-4);border:1px solid var(--cyan);border-radius:8px;background:var(--cyan);color:var(--bg,#0b1020);font-size:14px;font-weight:700;cursor:pointer}
+#v-explore .xb-run[aria-disabled="true"]{opacity:.4;cursor:not-allowed;background:var(--panel-2);color:var(--ink-3);border-color:var(--line-2)}
+#v-explore .xb-why{flex:1;min-width:0;font-size:12px;color:var(--ink-3)}
+#v-explore .xb-blk{margin:0 0 var(--sp-2);padding:var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-5,20px);border:1px solid var(--amber);border-radius:8px;font-size:12.5px;color:var(--ink-2)}
+#v-explore .xb-blk b{color:var(--amber)}
+#v-explore .cb-card.xb-no{opacity:.5;filter:grayscale(.7)}
+#v-explore .xb-prog{position:relative;height:22px;border-radius:8px;background:var(--panel-2);overflow:hidden;margin:var(--sp-2) 0}
+#v-explore .xb-prog i{position:absolute;left:0;top:0;bottom:0;background:var(--cyan);opacity:.35;transition:width .2s}
+#v-explore .xb-prog span{position:relative;display:block;line-height:22px;padding:0 var(--sp-2);font-size:12px}
+#v-explore .xb-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-2);margin:var(--sp-2) 0}
+#v-explore .xb-c{padding:var(--sp-2) var(--sp-3);border:1px solid var(--line-2);border-radius:10px;background:var(--panel);min-width:0}
+#v-explore .xb-c small{display:block;font-size:11.5px;color:var(--ink-3)}
+#v-explore .xb-c b{display:block;font-size:20px;line-height:1.3;font-variant-numeric:tabular-nums}
+#v-explore .xb-c em{display:block;font-style:normal;font-size:11.5px;color:var(--ink-3);overflow-wrap:anywhere}
+#v-explore .xb-c.low{border-color:var(--rise)}
+#v-explore .xb-c.low em{color:var(--rise);font-weight:700}
+#v-explore .xb-warn,#v-explore .xb-hint,#v-explore .xb-err{margin:var(--sp-2) 0;font-size:12.5px;color:var(--ink-3)}
+#v-explore .xb-err{color:var(--rise)}
+#v-explore .xb-cv{width:100%;height:300px}
+#v-explore .xb-h{margin:var(--sp-3) 0 var(--sp-2);font-size:14px}
+#v-explore .xb-tw{overflow-x:auto;border:1px solid var(--line-2);border-radius:10px}
+#v-explore .xb-tbl{width:100%;min-width:560px;table-layout:fixed;border-collapse:collapse;font-size:13px}
+#v-explore .xb-tbl th{padding:var(--sp-2);text-align:right;font-size:12px;color:var(--ink-3);font-weight:600;border-bottom:1px solid var(--line-2)}
+#v-explore .xb-tbl th:first-child,#v-explore .xb-tbl td:first-child{text-align:left}
+#v-explore .xb-tbl th:nth-child(1){width:26%}#v-explore .xb-tbl th:nth-child(2),#v-explore .xb-tbl th:nth-child(3){width:17%}#v-explore .xb-tbl th:nth-child(4){width:15%}#v-explore .xb-tbl th:nth-child(5){width:9%}#v-explore .xb-tbl th:nth-child(6){width:16%}
+#v-explore .xb-tbl td{padding:var(--sp-2);border-bottom:1px solid var(--line);text-align:right;vertical-align:top;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+#v-explore .xb-tbl td small{display:block;font-size:11.5px;color:var(--ink-3)}
+#v-explore .xb-nm a{color:var(--ink);text-decoration:none}
+#v-explore .xb-nm small{display:inline}
+#v-explore .xb-tbl td.xb-rs{font-size:12px;color:var(--ink-2)}
+#v-explore .xb-tbl tr.xb-skip td{opacity:.5}
+#v-explore .xb-more{display:block;margin:var(--sp-2) auto 0;height:34px;padding:0 var(--sp-4);border:1px solid var(--line-2);border-radius:8px;background:var(--panel-2);color:var(--cyan);font-size:13px;cursor:pointer}
+#v-explore .xb-cnt,#v-explore .xb-note{margin:var(--sp-2) 0 0;font-size:12px;color:var(--ink-3)}

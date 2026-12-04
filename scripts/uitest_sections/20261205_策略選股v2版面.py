@@ -187,10 +187,9 @@ def t_strat_v2_1205(b, base, code):
     ok(f"{T} 跨面向：再加基本面「ROE」→ 字卡標面向 {c4['tags']}、兩個面向鈕各顯示已選 1 條", c4["chips"] == 2 and c4["tags"] == ["技術", "基本"] and sum("已選1條" in x for x in c4["fb"]) == 2, c4)
     # 版面順序：面向 → 指標 → 條件字卡 → 回測版位 → 結果表
     ly = pg.evaluate("""() => { const t = (s) => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().top) : -1; };
-      return { faces: t('#xpFaces'), inds: t('#xpInds'), chips: t('#cbChips'), bt: t('#xpBt'), set: t('#xpBtSet'), perf: t('#xpBtPerf'), k: t('#xpBtK'), dd: t('#xpBtDD'), tr: t('#xpBtTr'), res: t('#cbRes'),
-               btx: document.querySelector('#xpBt').innerText.replace(/\\s+/g, ' ') }; }""")
-    ok(f"{T} 版位順序：面向 {ly['faces']} < 指標 {ly['inds']} < 條件字卡 {ly['chips']} < 回測設定 {ly['set']} < 績效 {ly['perf']} < K 線 {ly['k']} < 回撤 {ly['dd']} < 逐筆 {ly['tr']} < 篩選結果 {ly['res']}；回測區只放佔位、寫「即將開放」",
-       0 < ly["faces"] < ly["inds"] < ly["chips"] < ly["set"] < ly["perf"] < ly["k"] < ly["dd"] < ly["tr"] < ly["res"] and "即將開放" in ly["btx"] and not __import__("re").search(r"\d+(\.\d+)?%", ly["btx"]), ly)
+      return { faces: t('#xpFaces'), inds: t('#xpInds'), chips: t('#cbChips'), bt: t('#xpBt'), set: t('#xbSet'), res: t('#cbRes') }; }""")
+    ok(f"{T} 版位順序：面向 {ly['faces']} < 指標 {ly['inds']} < 條件字卡 {ly['chips']} < 回測區 {ly['bt']}（設定列 {ly['set']}）< 篩選結果 {ly['res']}（第 D 批起回測區是真的設定列，不再是佔位框）",
+       0 < ly["faces"] < ly["inds"] < ly["chips"] < ly["bt"] <= ly["set"] < ly["res"], ly)
     if shot:
         pg.screenshot(path=_tv2_os.path.join(shot, "v2A_my_light.png"))
     # 重新整理後還在、同一個頁籤

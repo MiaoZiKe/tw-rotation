@@ -423,15 +423,17 @@
       <div class="xp-inds" id="xpInds" aria-label="${esc((FACES.find((x) => x[0] === f) || [])[1] || '')}指標">${faceList(f).map(([id, t]) => `<button type="button" class="xp-ind" data-ind="${esc(id)}"${lim ? ' disabled' : ''} title="${esc(lim ? '條件數已達上限' : `加入條件：${t}`)}">＋ ${esc(t.replace('（可選期間）', ''))}</button>`).join('')}</div>`;
   }
   function paintFaces() { const el = $('#xpFacesW'); if (el) el.innerHTML = facesHTML(); }
-  /* 回測版位（第 E 批接內容）：只放佔位框，不放假數字 */
-  const BT_SLOTS = [['xpBtSet', '回測設定列', '期間 1 年／3 年／5 年／指定日期、進出場規則、成本'], ['xpBtPerf', '績效摘要卡', '勝率（含樣本數）、年化報酬、最大回撤、獲利因子'],
-    ['xpBtK', 'K 線', '選中股票的日 K，標示進場與出場'], ['xpBtDD', '回撤曲線', '在 K 線正下方，跟 K 線同一條時間軸'], ['xpBtTr', '逐筆交易表', '進場日、出場日、單筆漲幅、年化、回撤']];
-  const btHTML = () => `<div class="xp-bt" id="xpBt" aria-label="回測版位（即將開放）"><div class="xp-bth"><b>回測</b><span>即將開放</span></div><div class="xp-bts">${BT_SLOTS.map(([id, t, d]) => `<div class="xp-bs1" id="${id}" title="${esc(d)}"><b>${esc(t)}</b><small>${esc(d)}</small></div>`).join('')}</div></div>`;
+  /* 回測區塊（第 D 批）：內容在 site/explore_bt.js（TwXBt）；沒載入時退回舊佔位框，免得整頁壞掉 */
+  let NMAP = null, NMAP_N = -1;
+  const nameOf = (code) => { if (!NMAP || NMAP_N !== R.length) { NMAP = {}; R.forEach((r) => { NMAP[r.code] = r.name; }); NMAP_N = R.length; } return NMAP[code] || ''; };
+  const btCtx = () => ({ tabId: () => ST.tab || '', conds: () => (window.TwCombo ? window.TwCombo.conds(tabKey()) : []), nameOf });
+  const btHTML = () => (window.TwXBt ? window.TwXBt.html(btCtx()) : '<div class="xp-bt" id="xpBt" aria-label="回測"><div class="xp-bth"><b>回測</b><span>載入中</span></div></div>');
   async function paintMy() {
     const body = $('#xpBody'); if (!body) return;
     body.innerHTML = `<div class="xp-my"><div class="xp-faces-w" id="xpFacesW"></div><section class="sl-combo" id="slCombo" aria-label="我的策略條件"></section></div>`;
     if (window.TwCombo) window.TwCombo.mount(comboCtx());
     paintFaces();
+    if (window.TwXBt) window.TwXBt.mount();
   }
 
   function rowHTML(s, r, i) {
@@ -471,7 +473,7 @@
   }
   /* ★ 2026-12-04 組合篩選區塊（site/strategy_combo.js）。v2：每個「我的策略」頁籤一份條件，cat＝'tab:<id>' */
   const comboCtx = () => ({ asof: () => ASOF, cat: () => (ST.tab ? tabKey() : 'all'), App, R: () => R, logo, spark, chgCls, chgTxt, upgrade, condsOf,
-    strategies: () => S_, tabGet: (id) => XT().get(id), tabSave: (id) => { const t = XT().get(id); if (t) XT().setConds(id, t.conds); paintFaces(); paintTabs(); },
+    strategies: () => S_, tabGet: (id) => XT().get(id), tabSave: (id) => { const t = XT().get(id); if (t) XT().setConds(id, t.conds); paintFaces(); paintTabs(); if (window.TwXBt) window.TwXBt.refresh(); },
     tabName: (id) => { const t = XT().get(id); return t ? t.name : '我的策略'; }, mid: btHTML });
   /* 名單變動通知：不進選股頁也能比對（combo 開著通知時，網站載入後在背景呼叫） */
   async function bootCheck() { try { if (!R.length) await loadAll(); window.TwCombo.checkAll(comboCtx()); } catch (e) { /* 略 */ } }
