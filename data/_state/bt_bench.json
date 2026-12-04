@@ -1,53 +1,81 @@
 {
  "v": 1,
- "generated": "2026-12-04T17:34:47Z",
+ "generated": "2026-12-04T18:03:27Z",
  "runs": [
   {
+   "presets": null,
    "years": 1,
    "start": "2025-12-04",
    "end": "2026-12-04",
    "shards": [
     {
-     "file": "bt_px_2023.json",
+     "file": "bt_px_2023h1.json",
      "year": 2023,
-     "half": 0,
-     "raw_kb": 7442,
-     "gz_kb": 2508,
-     "codes": 1549,
-     "days": 239
+     "half": 1,
+     "raw_kb": 4260,
+     "gz_kb": 1411,
+     "codes": 1389,
+     "days": 113
     },
     {
-     "file": "bt_px_2024.json",
+     "file": "bt_px_2023h2.json",
+     "year": 2023,
+     "half": 2,
+     "raw_kb": 4913,
+     "gz_kb": 1626,
+     "codes": 1431,
+     "days": 126
+    },
+    {
+     "file": "bt_px_2024h1.json",
      "year": 2024,
-     "half": 0,
-     "raw_kb": 8360,
-     "gz_kb": 2827,
-     "codes": 1686,
-     "days": 242
+     "half": 1,
+     "raw_kb": 5013,
+     "gz_kb": 1666,
+     "codes": 1546,
+     "days": 117
     },
     {
-     "file": "bt_px_2025.json",
+     "file": "bt_px_2024h2.json",
+     "year": 2024,
+     "half": 2,
+     "raw_kb": 5432,
+     "gz_kb": 1816,
+     "codes": 1570,
+     "days": 125
+    },
+    {
+     "file": "bt_px_2025h1.json",
      "year": 2025,
-     "half": 0,
-     "raw_kb": 7780,
-     "gz_kb": 2623,
-     "codes": 1541,
-     "days": 243
+     "half": 1,
+     "raw_kb": 4544,
+     "gz_kb": 1519,
+     "codes": 1410,
+     "days": 116
+    },
+    {
+     "file": "bt_px_2025h2.json",
+     "year": 2025,
+     "half": 2,
+     "raw_kb": 4947,
+     "gz_kb": 1633,
+     "codes": 1392,
+     "days": 127
     },
     {
      "file": "bt_px_2026.json",
      "year": 2026,
      "half": 0,
-     "raw_kb": 7428,
-     "gz_kb": 2451,
+     "raw_kb": 9700,
+     "gz_kb": 3065,
      "codes": 1526,
      "days": 223
     }
    ],
    "python_sec": {
-    "adjust_prices": 13.0,
-    "panel": 7.1,
-    "write_shards": 11.7,
+    "adjust_prices": 10.3,
+    "panel": 5.6,
+    "write_shards": 20.3,
     "conditions": 0.2,
     "backtest": 0.4
    },
@@ -79,14 +107,14 @@
    "python_closed": 8777,
    "node": {
     "parse_ms": 89,
-    "decode_ms": 27,
-    "compute_ms": 42,
+    "decode_ms": 43,
+    "compute_ms": 32,
     "start": "2025-12-04",
     "result": {
-     "signals": 8926,
-     "trades": 8793,
+     "signals": 8928,
+     "trades": 8795,
      "wins": 2944,
-     "avgNet": -0.005639601473238443,
+     "avgNet": -0.005654621046332531,
      "limitUpMiss": 86,
      "anomalyExcluded": 0
     }
@@ -94,120 +122,168 @@
    "browser": [
     {
      "years": 1,
-     "shards": 2,
-     "rawBytes": 15573097,
+     "shards": 3,
+     "cacheHits": 0,
+     "rawBytes": 19651344,
      "codes": 1660,
      "days": 466,
      "start": "2025-12-04",
      "ms": {
-      "fetch": 75.80000000004657,
-      "parse": 41.09999999997672,
-      "decode": 27.400000000023283,
-      "compute": 49.40000000002328,
-      "total": 193.70000000006985
+      "load": 140.59999999997672,
+      "decode": 40.29999999998836,
+      "compute": 30.70000000001164,
+      "total": 211.59999999997672
      },
      "result": {
-      "signals": 8926,
-      "trades": 8793,
+      "signals": 8928,
+      "trades": 8795,
       "wins": 2944,
-      "avgNet": -0.005639601473238443,
+      "avgNet": -0.005654621046332531,
       "limitUpMiss": 86,
       "anomalyExcluded": 0
      },
-     "cpu_throttle": 1
+     "cpu_throttle": 1,
+     "progress_events": 3
     },
     {
      "years": 1,
-     "shards": 2,
-     "rawBytes": 15573097,
+     "shards": 3,
+     "cacheHits": 3,
+     "rawBytes": 19651344,
      "codes": 1660,
      "days": 466,
      "start": "2025-12-04",
      "ms": {
-      "fetch": 68.40000000002328,
-      "parse": 44.5,
-      "decode": 29.900000000023283,
-      "compute": 41.79999999993015,
-      "total": 184.59999999997672
+      "load": 88.69999999995343,
+      "decode": 51.800000000046566,
+      "compute": 30.099999999976717,
+      "total": 170.59999999997672
      },
      "result": {
-      "signals": 8926,
-      "trades": 8793,
+      "signals": 8928,
+      "trades": 8795,
       "wins": 2944,
-      "avgNet": -0.005639601473238443,
+      "avgNet": -0.005654621046332531,
       "limitUpMiss": 86,
       "anomalyExcluded": 0
      },
-     "cpu_throttle": 4
+     "cpu_throttle": 4,
+     "progress_events": 3
     }
    ]
   },
   {
+   "presets": null,
    "years": 3,
    "start": "2023-12-04",
    "end": "2026-12-04",
    "shards": [
     {
-     "file": "bt_px_2021.json",
+     "file": "bt_px_2021h1.json",
      "year": 2021,
-     "half": 0,
-     "raw_kb": 7504,
-     "gz_kb": 2577,
-     "codes": 1517,
-     "days": 244
+     "half": 1,
+     "raw_kb": 4461,
+     "gz_kb": 1528,
+     "codes": 1390,
+     "days": 116
     },
     {
-     "file": "bt_px_2022.json",
+     "file": "bt_px_2021h2.json",
+     "year": 2021,
+     "half": 2,
+     "raw_kb": 4795,
+     "gz_kb": 1634,
+     "codes": 1373,
+     "days": 128
+    },
+    {
+     "file": "bt_px_2022h1.json",
      "year": 2022,
-     "half": 0,
-     "raw_kb": 7158,
-     "gz_kb": 2435,
-     "codes": 1452,
-     "days": 246
+     "half": 1,
+     "raw_kb": 4213,
+     "gz_kb": 1407,
+     "codes": 1319,
+     "days": 117
     },
     {
-     "file": "bt_px_2023.json",
+     "file": "bt_px_2022h2.json",
+     "year": 2022,
+     "half": 2,
+     "raw_kb": 4474,
+     "gz_kb": 1506,
+     "codes": 1280,
+     "days": 129
+    },
+    {
+     "file": "bt_px_2023h1.json",
      "year": 2023,
-     "half": 0,
-     "raw_kb": 7479,
-     "gz_kb": 2518,
-     "codes": 1556,
-     "days": 239
+     "half": 1,
+     "raw_kb": 4317,
+     "gz_kb": 1432,
+     "codes": 1404,
+     "days": 113
     },
     {
-     "file": "bt_px_2024.json",
+     "file": "bt_px_2023h2.json",
+     "year": 2023,
+     "half": 2,
+     "raw_kb": 4913,
+     "gz_kb": 1626,
+     "codes": 1431,
+     "days": 126
+    },
+    {
+     "file": "bt_px_2024h1.json",
      "year": 2024,
-     "half": 0,
-     "raw_kb": 8360,
-     "gz_kb": 2827,
-     "codes": 1686,
-     "days": 242
+     "half": 1,
+     "raw_kb": 5013,
+     "gz_kb": 1666,
+     "codes": 1546,
+     "days": 117
     },
     {
-     "file": "bt_px_2025.json",
+     "file": "bt_px_2024h2.json",
+     "year": 2024,
+     "half": 2,
+     "raw_kb": 5432,
+     "gz_kb": 1816,
+     "codes": 1570,
+     "days": 125
+    },
+    {
+     "file": "bt_px_2025h1.json",
      "year": 2025,
-     "half": 0,
-     "raw_kb": 7780,
-     "gz_kb": 2623,
-     "codes": 1541,
-     "days": 243
+     "half": 1,
+     "raw_kb": 4544,
+     "gz_kb": 1519,
+     "codes": 1410,
+     "days": 116
+    },
+    {
+     "file": "bt_px_2025h2.json",
+     "year": 2025,
+     "half": 2,
+     "raw_kb": 4947,
+     "gz_kb": 1633,
+     "codes": 1392,
+     "days": 127
     },
     {
      "file": "bt_px_2026.json",
      "year": 2026,
      "half": 0,
-     "raw_kb": 7428,
-     "gz_kb": 2451,
+     "raw_kb": 9700,
+     "gz_kb": 3065,
      "codes": 1526,
      "days": 223
     }
    ],
    "python_sec": {
-    "adjust_prices": 11.6,
-    "panel": 9.1,
-    "write_shards": 20.6,
-    "conditions": 0.3,
-    "backtest": 1.3
+    "adjust_prices": 14.1,
+    "panel": 12.4,
+    "write_shards": 69.0,
+    "conditions": 0.5,
+    "backtest": 2.1
    },
    "python_summary": {
     "n_closed": 25977,
@@ -236,67 +312,69 @@
    "python_trades": 25997,
    "python_closed": 25977,
    "node": {
-    "parse_ms": 186,
-    "decode_ms": 97,
-    "compute_ms": 87,
+    "parse_ms": 263,
+    "decode_ms": 112,
+    "compute_ms": 96,
     "start": "2023-12-04",
     "result": {
-     "signals": 26263,
-     "trades": 26082,
-     "wins": 8142,
-     "avgNet": -0.0064078676095534115,
-     "limitUpMiss": 131,
+     "signals": 26257,
+     "trades": 26077,
+     "wins": 8140,
+     "avgNet": -0.006415338056629885,
+     "limitUpMiss": 130,
      "anomalyExcluded": 0
     }
    },
    "browser": [
     {
      "years": 3,
-     "shards": 4,
-     "rawBytes": 31791831,
+     "shards": 7,
+     "cacheHits": 0,
+     "rawBytes": 39797864,
      "codes": 1872,
      "days": 947,
      "start": "2023-12-04",
      "ms": {
-      "fetch": 182.90000000002328,
-      "parse": 93.19999999995343,
-      "decode": 81.80000000004657,
-      "compute": 73.80000000004657,
-      "total": 431.70000000006985
+      "load": 381.69999999995343,
+      "decode": 98.90000000002328,
+      "compute": 84,
+      "total": 564.5999999999767
      },
      "result": {
-      "signals": 26263,
-      "trades": 26082,
-      "wins": 8142,
-      "avgNet": -0.0064078676095534115,
-      "limitUpMiss": 131,
+      "signals": 26257,
+      "trades": 26077,
+      "wins": 8140,
+      "avgNet": -0.006415338056629885,
+      "limitUpMiss": 130,
       "anomalyExcluded": 0
      },
-     "cpu_throttle": 1
+     "cpu_throttle": 1,
+     "progress_events": 7
     },
     {
      "years": 3,
-     "shards": 4,
-     "rawBytes": 31791831,
+     "shards": 7,
+     "cacheHits": 6,
+     "rawBytes": 39797864,
      "codes": 1872,
      "days": 947,
      "start": "2023-12-04",
      "ms": {
-      "fetch": 169.40000000002328,
-      "parse": 103.29999999993015,
-      "decode": 95.40000000002328,
-      "compute": 86.69999999995343,
-      "total": 454.79999999993015
+      "load": 277.4000000000233,
+      "decode": 112.20000000006985,
+      "compute": 88.5,
+      "total": 478.10000000009313
      },
      "result": {
-      "signals": 26263,
-      "trades": 26082,
-      "wins": 8142,
-      "avgNet": -0.0064078676095534115,
-      "limitUpMiss": 131,
+      "signals": 26257,
+      "trades": 26077,
+      "wins": 8140,
+      "avgNet": -0.006415338056629885,
+      "limitUpMiss": 130,
       "anomalyExcluded": 0
      },
-     "cpu_throttle": 4
+     "cpu_throttle": 4,
+     "progress_events": 7
     }
    ]
   },
@@ -309,8 +387,8 @@
      "file": "bt_px_2019.json",
      "year": 2019,
      "half": 0,
-     "raw_kb": 5481,
-     "gz_kb": 1833,
+     "raw_kb": 7224,
+     "gz_kb": 2331,
      "codes": 1183,
      "days": 242
     },
@@ -318,72 +396,117 @@
      "file": "bt_px_2020.json",
      "year": 2020,
      "half": 0,
-     "raw_kb": 6641,
-     "gz_kb": 2276,
+     "raw_kb": 8752,
+     "gz_kb": 2921,
      "codes": 1372,
      "days": 245
     },
     {
-     "file": "bt_px_2021.json",
+     "file": "bt_px_2021h1.json",
      "year": 2021,
-     "half": 0,
-     "raw_kb": 7522,
-     "gz_kb": 2581,
-     "codes": 1520,
-     "days": 244
+     "half": 1,
+     "raw_kb": 4495,
+     "gz_kb": 1543,
+     "codes": 1395,
+     "days": 116
     },
     {
-     "file": "bt_px_2022.json",
+     "file": "bt_px_2021h2.json",
+     "year": 2021,
+     "half": 2,
+     "raw_kb": 4795,
+     "gz_kb": 1634,
+     "codes": 1373,
+     "days": 128
+    },
+    {
+     "file": "bt_px_2022h1.json",
      "year": 2022,
-     "half": 0,
-     "raw_kb": 7158,
-     "gz_kb": 2435,
-     "codes": 1452,
-     "days": 246
+     "half": 1,
+     "raw_kb": 4213,
+     "gz_kb": 1407,
+     "codes": 1319,
+     "days": 117
     },
     {
-     "file": "bt_px_2023.json",
+     "file": "bt_px_2022h2.json",
+     "year": 2022,
+     "half": 2,
+     "raw_kb": 4474,
+     "gz_kb": 1506,
+     "codes": 1280,
+     "days": 129
+    },
+    {
+     "file": "bt_px_2023h1.json",
      "year": 2023,
-     "half": 0,
-     "raw_kb": 7479,
-     "gz_kb": 2518,
-     "codes": 1556,
-     "days": 239
+     "half": 1,
+     "raw_kb": 4317,
+     "gz_kb": 1432,
+     "codes": 1404,
+     "days": 113
     },
     {
-     "file": "bt_px_2024.json",
+     "file": "bt_px_2023h2.json",
+     "year": 2023,
+     "half": 2,
+     "raw_kb": 4913,
+     "gz_kb": 1626,
+     "codes": 1431,
+     "days": 126
+    },
+    {
+     "file": "bt_px_2024h1.json",
      "year": 2024,
-     "half": 0,
-     "raw_kb": 8360,
-     "gz_kb": 2827,
-     "codes": 1686,
-     "days": 242
+     "half": 1,
+     "raw_kb": 5013,
+     "gz_kb": 1666,
+     "codes": 1546,
+     "days": 117
     },
     {
-     "file": "bt_px_2025.json",
+     "file": "bt_px_2024h2.json",
+     "year": 2024,
+     "half": 2,
+     "raw_kb": 5432,
+     "gz_kb": 1816,
+     "codes": 1570,
+     "days": 125
+    },
+    {
+     "file": "bt_px_2025h1.json",
      "year": 2025,
-     "half": 0,
-     "raw_kb": 7780,
-     "gz_kb": 2623,
-     "codes": 1541,
-     "days": 243
+     "half": 1,
+     "raw_kb": 4544,
+     "gz_kb": 1519,
+     "codes": 1410,
+     "days": 116
+    },
+    {
+     "file": "bt_px_2025h2.json",
+     "year": 2025,
+     "half": 2,
+     "raw_kb": 4947,
+     "gz_kb": 1633,
+     "codes": 1392,
+     "days": 127
     },
     {
      "file": "bt_px_2026.json",
      "year": 2026,
      "half": 0,
-     "raw_kb": 7428,
-     "gz_kb": 2451,
+     "raw_kb": 9700,
+     "gz_kb": 3065,
      "codes": 1526,
      "days": 223
     }
    ],
    "python_sec": {
-    "adjust_prices": 12.8,
-    "panel": 11.6,
-    "write_shards": 22.6,
-    "conditions": 0.4,
-    "backtest": 1.7
+    "adjust_prices": 15.4,
+    "panel": 15.1,
+    "write_shards": 57.3,
+    "conditions": 0.5,
+    "backtest": 2.3
    },
    "python_summary": {
     "n_closed": 42205,
@@ -412,67 +535,69 @@
    "python_trades": 42225,
    "python_closed": 42205,
    "node": {
-    "parse_ms": 242,
-    "decode_ms": 97,
-    "compute_ms": 126,
+    "parse_ms": 364,
+    "decode_ms": 150,
+    "compute_ms": 139,
     "start": "2021-12-06",
     "result": {
-     "signals": 42564,
-     "trades": 42356,
-     "wins": 13074,
-     "avgNet": -0.006332728716697495,
-     "limitUpMiss": 156,
+     "signals": 42554,
+     "trades": 42348,
+     "wins": 13079,
+     "avgNet": -0.00634307904188534,
+     "limitUpMiss": 154,
      "anomalyExcluded": 0
     }
    },
    "browser": [
     {
      "years": 5,
-     "shards": 6,
-     "rawBytes": 46823913,
+     "shards": 11,
+     "cacheHits": 0,
+     "rawBytes": 58206153,
      "codes": 1943,
      "days": 1437,
      "start": "2021-12-06",
      "ms": {
-      "fetch": 200.10000000009313,
-      "parse": 132.79999999993015,
-      "decode": 76.20000000006985,
-      "compute": 97.09999999997672,
-      "total": 506.20000000006985
+      "load": 537.1000000000931,
+      "decode": 130.0999999998603,
+      "compute": 119.30000000004657,
+      "total": 786.6000000000931
      },
      "result": {
-      "signals": 42564,
-      "trades": 42356,
-      "wins": 13074,
-      "avgNet": -0.006332728716697495,
-      "limitUpMiss": 156,
+      "signals": 42554,
+      "trades": 42348,
+      "wins": 13079,
+      "avgNet": -0.00634307904188534,
+      "limitUpMiss": 154,
       "anomalyExcluded": 0
      },
-     "cpu_throttle": 1
+     "cpu_throttle": 1,
+     "progress_events": 11
     },
     {
      "years": 5,
-     "shards": 6,
-     "rawBytes": 46823913,
+     "shards": 11,
+     "cacheHits": 1,
+     "rawBytes": 58206153,
      "codes": 1943,
      "days": 1437,
      "start": "2021-12-06",
      "ms": {
-      "fetch": 188.59999999997672,
-      "parse": 148.59999999997672,
-      "decode": 77.5,
-      "compute": 107.80000000004657,
-      "total": 522.5
+      "load": 550.2999999998137,
+      "decode": 120.60000000009313,
+      "compute": 125.39999999990687,
+      "total": 796.2999999998137
      },
      "result": {
-      "signals": 42564,
-      "trades": 42356,
-      "wins": 13074,
-      "avgNet": -0.006332728716697495,
-      "limitUpMiss": 156,
+      "signals": 42554,
+      "trades": 42348,
+      "wins": 13079,
+      "avgNet": -0.00634307904188534,
+      "limitUpMiss": 154,
       "anomalyExcluded": 0
      },
-     "cpu_throttle": 4
+     "cpu_throttle": 4,
+     "progress_events": 11
     }
    ]
   }
