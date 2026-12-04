@@ -1,8 +1,8 @@
 ---
 channel: tc
 status: draft
-scheduled_at: 2027-01-19T18:00+08:00
-weekday: 二
+scheduled_at: 2027-01-20T17:00+08:00
+weekday: 三
 platforms: ig, threads
 media: video
 video: tech-system-l10.mp4
