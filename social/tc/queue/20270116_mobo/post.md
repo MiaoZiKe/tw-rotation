@@ -1,8 +1,8 @@
 ---
 channel: tc
 status: draft
-scheduled_at: 2099-12-31T18:00+08:00
-weekday: 四
+scheduled_at: 2027-02-02T18:00+08:00
+weekday: 二
 platforms: ig, threads
 media: video
 video: tech-mobo.mp4
@@ -18,6 +18,7 @@ hook_type: 問句（接上一支）
 - 排程：2027-01-16（六）17:00（`TZ=Asia/Taipei date -d 2027-01-16 +%A` 算出），時間照 lessons 第 95 條固定 18:00。
 - 2026-12-04 改時段：Andy「從明天開始，單日17:00、單日18:00 交錯」（lessons #124）→ 本支 17:00（與 12-05 相差 42 天）。
 - 2026-12-04 移出 1/16：Andy「1/16 那兩支幫我重排日期」；依 lessons #112（11-30「主機板不用做」「他是另一個主題」）與 topic_list_ic_upstream_system_20261204.md，1/16 歸系統廠 S-01 總覽，本片移出主線，scheduled_at 改 2099-12-31 佔位（不會發），status 維持 draft；Andy 給日期才排回。
+- 2026-12-04 排回：Andy「主機板那支排到 2/2」→ 2027-02-02（二）18:00（與 12-05 相差 59 天＝奇數，lessons #124；星期用 `TZ=Asia/Taipei date -d 2027-02-02 +%A`＝Tuesday）。接在 IC 上游主線（1/24～2/1）之後；資料夾名稱與文章網址 2027-01-16-tech-mobo 先不改。status 仍 draft，Andy 核准才發。
 - 封面：取成片第 40 幀（片頭問句大字＋片名卡），縮圖看過無重疊；封面字照成片（script.json cover 欄）。
 - 鏈：上一支 3-12 銅箔與玻纖布（未順延 1/14、順延後 1/15，片尾已預告「AI 伺服器主機板，為什麼越疊越多層」），下一支 上游總覽 tech-upstream（1/17）；系列 3 收尾。
 - 內容依 ai-mp4 assets/tech-mobo/video/script.json 的旁白與每幕 sources；數字只用旁白已有、有出處的（估算有標）。
