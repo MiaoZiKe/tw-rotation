@@ -13,21 +13,21 @@
     {
      "name": "台積電",
      "code": "2330",
-     "src": "data/logos/2330.png",
-     "scale": 2.71,
+     "src": "data/logos/hd/2330_commons2.png",
+     "scale": 0.25,
      "src_px": [
-      64,
-      48
+      960,
+      242
      ]
     },
     {
      "name": "智邦",
      "code": "2345",
-     "src": "data/logos/2345.png",
-     "scale": 2.03,
+     "src": "data/logos/hd/2345_commons0.png",
+     "scale": 0.25,
      "src_px": [
-      64,
-      64
+      960,
+      214
      ]
     }
    ],
@@ -43,31 +43,31 @@
     {
      "name": "華泰",
      "code": "2329",
-     "src": "data/logos/2329.png",
-     "scale": 2.03,
+     "src": "data/logos/hd/2329_official.png",
+     "scale": 0.72,
      "src_px": [
-      64,
-      64
+      180,
+      180
      ]
     },
     {
      "name": "瑞昱",
      "code": "2379",
-     "src": "data/logos/2379.png",
-     "scale": 4.0,
+     "src": "data/logos/hd/2379_commons0.png",
+     "scale": 0.25,
      "src_px": [
-      60,
-      13
+      959,
+      191
      ]
     },
     {
      "name": "廣達",
      "code": "2382",
-     "src": "data/logos/2382.png",
-     "scale": 3.33,
+     "src": "data/logos/hd/2382_commons1.png",
+     "scale": 0.25,
      "src_px": [
-      64,
-      39
+      960,
+      272
      ]
     }
    ],
@@ -84,11 +84,11 @@
     {
      "name": "台積電",
      "code": "2330",
-     "src": "data/logos/2330.png",
-     "scale": 2.71,
+     "src": "data/logos/hd/2330_commons2.png",
+     "scale": 0.25,
      "src_px": [
-      64,
-      48
+      960,
+      242
      ]
     }
    ],
@@ -103,31 +103,31 @@
     {
      "name": "台積電",
      "code": "2330",
-     "src": "data/logos/2330.png",
-     "scale": 2.62,
+     "src": "data/logos/hd/2330_commons2.png",
+     "scale": 0.17,
      "src_px": [
-      64,
-      48
+      960,
+      242
      ]
     },
     {
      "name": "廣達",
      "code": "2382",
-     "src": "data/logos/2382.png",
-     "scale": 2.62,
+     "src": "data/logos/hd/2382_commons1.png",
+     "scale": 0.17,
      "src_px": [
-      64,
-      39
+      960,
+      272
      ]
     },
     {
      "name": "聯發科",
      "code": "2454",
-     "src": "data/logos/2454.png",
-     "scale": 2.03,
+     "src": "data/logos/hd/2454_commons1.png",
+     "scale": 0.17,
      "src_px": [
-      64,
-      64
+      960,
+      114
      ]
     },
     {
@@ -169,11 +169,11 @@
     {
      "name": "祥碩",
      "code": "5269",
-     "src": "data/logos/5269.png",
-     "scale": 2.5,
+     "src": "data/logos/hd/5269_commons0.png",
+     "scale": 0.28,
      "src_px": [
-      56,
-      52
+      862,
+      202
      ]
     }
    ],
@@ -188,21 +188,21 @@
     {
      "name": "光聖",
      "code": "6442",
-     "src": "data/logos/6442.png",
-     "scale": 2.03,
+     "src": "data/logos/hd/6442_official.png",
+     "scale": 1.81,
      "src_px": [
-      64,
-      64
+      72,
+      72
      ]
     },
     {
      "name": "漢唐",
      "code": "2404",
-     "src": "data/logos/2404.png",
-     "scale": 3.75,
+     "src": "data/logos/hd/2404_official.png",
+     "scale": 0.55,
      "src_px": [
-      64,
-      15
+      435,
+      100
      ]
     }
    ],
@@ -238,11 +238,11 @@
     {
      "name": "台積電",
      "code": "2330",
-     "src": "data/logos/2330.png",
-     "scale": 2.71,
+     "src": "data/logos/hd/2330_commons2.png",
+     "scale": 0.25,
      "src_px": [
-      64,
-      48
+      960,
+      242
      ]
     }
    ],
@@ -257,11 +257,11 @@
     {
      "name": "台積電",
      "code": "2330",
-     "src": "data/logos/2330.png",
-     "scale": 2.71,
+     "src": "data/logos/hd/2330_commons2.png",
+     "scale": 0.25,
      "src_px": [
-      64,
-      48
+      960,
+      242
      ]
     }
    ],
@@ -274,11 +274,11 @@
     {
      "name": "台積電",
      "code": "2330",
-     "src": "data/logos/2330.png",
-     "scale": 2.71,
+     "src": "data/logos/hd/2330_commons2.png",
+     "scale": 0.25,
      "src_px": [
-      64,
-      48
+      960,
+      242
      ]
     }
    ],
@@ -317,11 +317,11 @@
     {
      "name": "台積電",
      "code": "2330",
-     "src": "data/logos/2330.png",
-     "scale": 2.71,
+     "src": "data/logos/hd/2330_commons2.png",
+     "scale": 0.25,
      "src_px": [
-      64,
-      48
+      960,
+      242
      ]
     }
    ],
@@ -394,11 +394,11 @@
     {
      "name": "台積電",
      "code": "2330",
-     "src": "data/logos/2330.png",
-     "scale": 2.71,
+     "src": "data/logos/hd/2330_commons2.png",
+     "scale": 0.25,
      "src_px": [
-      64,
-      48
+      960,
+      242
      ]
     }
    ],
@@ -413,11 +413,11 @@
     {
      "name": "瑞昱",
      "code": "2379",
-     "src": "data/logos/2379.png",
-     "scale": 4.0,
+     "src": "data/logos/hd/2379_commons0.png",
+     "scale": 0.25,
      "src_px": [
-      60,
-      13
+      959,
+      191
      ]
     }
    ],
