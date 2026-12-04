@@ -29,7 +29,10 @@
   let CTX = null;
   const $ = (s, r) => (r || document).querySelector(s);
 
-  const cap = () => (window.TwQuota ? window.TwQuota.pick('explore.combo.custom') : Infinity);
+  /* 為什麼不用 TwQuota.pick：pick 在「連不到會員伺服器（src＝default）」時回不限，訪客就能新增條件；
+     total.limit 走 pickClosed（沒資料照訪客算），擁有者／會員系統沒開（本機）仍是不限 */
+  const qlim = (id) => { const Q = window.TwQuota; return !Q ? Infinity : Q.total && Q.total.limit ? Q.total.limit(id) : Q.pick(id); };
+  const cap = () => qlim('explore.combo.custom');
   const conds = (cat) => { if (!ST.st) ST.st = TS().loadCombo(); return ST.st[cat] || (ST.st[cat] = []); };
   /* 條件上限＝四個面向「所有條件加總」（Andy 12-04：註冊 4／Plus 12／Pro 不限）；ST.st 還沒載入時先載 */
   const total = () => { conds('tech'); return Object.keys(ST.st).reduce((n, k) => n + ST.st[k].length, 0); };
@@ -42,7 +45,7 @@
   let NF = null;
   const nf = () => { if (!NF) { try { const o = JSON.parse(localStorage.getItem(NKEY) || 'null'); NF = o && o.v === 1 && o.faces && typeof o.faces === 'object' ? o.faces : {}; } catch (e) { NF = {}; } } return NF; };
   const nsave = () => { try { localStorage.setItem(NKEY, JSON.stringify({ v: 1, faces: nf() })); } catch (e) { /* 無痕等 */ } };
-  const ncap = () => (window.TwQuota ? window.TwQuota.pick('explore.combo.notify') : Infinity);
+  const ncap = () => qlim('explore.combo.notify');
   const nOn = (cat) => !!(nf()[cat] && nf()[cat].on) && ncap() > 0;
   const nCount = () => Object.keys(nf()).filter((k) => nf()[k] && nf()[k].on).length;
   function ready(cat) {
