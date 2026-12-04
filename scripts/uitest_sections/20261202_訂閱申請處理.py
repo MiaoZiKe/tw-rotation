@@ -86,7 +86,7 @@ def t_subreq_1202(b, base, code):
         ok(f"[{T}] 訂閱列維持「標為已開通」", len(st["sub"]) == 1 and "標為已開通" in st["sub"][0]["btn"], st["sub"])
         ok(f"[{T}] 冷啟動期預約備註加註「（已開放訂閱）」", any("冷啟動期預約" in r["t"] and "（已開放訂閱）" in r["t"] for r in rsv_bob), [r["t"] for r in rsv_bob])
         tst = [r for r in st["rsv"] if r["test"]]
-        ok(f"[{T}] andy 自己的預約標「測試（管理者帳號）」、不能勾選寄信", len(tst) == 1 and "測試（管理者帳號）" in tst[0]["t"] and not tst[0]["pick"], tst)
+        ok(f"[{T}] andy 自己的預約標「測試（站主帳號）」、不能勾選寄信", len(tst) == 1 and "測試（站主帳號）" in tst[0]["t"] and not tst[0]["pick"], tst)
         ok(f"[{T}] 全選列寫「未通知的預約（1 位）」（同一人兩種預約算 1 位）", "（1 位）" in st["all"], st["all"])
         ad.locator("#rqTable").locator("xpath=ancestor::div[contains(@class,'card')][1]").screenshot(path=f"{_SR_SHOT}/subreq_1202_before.png")
 

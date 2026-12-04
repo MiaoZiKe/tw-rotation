@@ -71,7 +71,7 @@ def t_subreq_1204(b, base, code):
         ok(f"{T}：andy 把 bob 加成管理者（非站主）", add.get("_s") == 200, add)
         long_note = "[預約早鳥] 付費開放時享終身折扣，非訂閱申請、不扣款，這是一段很長很長的備註用來把表格撐寬看按鈕欄會不會被擠出卡片外框"
         rs = [call(ad, "/v1/subscribe/request", {"plan": "plus", "period": "month", "note": "[預約早鳥] andy 自己測"}),
-              call(pb, "/v1/subscribe/request", {"type": "refund", "plan": "plus", "period": "month", "note": "申請退款"}),
+              call(pb, "/v1/subscribe/request", {"plan": "plus", "period": "month", "note": "要發票"}),
               call(pb, "/v1/subscribe/request", {"plan": "plus", "period": "year", "note": long_note})]
         ok(f"{T}：andy 送預約、bob（管理者）送退款＋長備註預約", all(r.get("_s") == 200 for r in rs), rs)
 
@@ -80,8 +80,8 @@ def t_subreq_1204(b, base, code):
         st = ad.evaluate("""() => { const card = document.getElementById('rqTable').closest('.card'), rows = [...document.querySelectorAll('#rqTable tbody tr[data-id]')];
           return { h3: card.querySelector('h3').innerText, rows: rows.map(r => ({ t: r.innerText, test: r.dataset.test === '1', type: r.dataset.type,
             st: r.children[8].innerText.trim(), btn: [...r.querySelectorAll('button')].map(b => b.textContent.trim()) })) }; }""")
-        bob_ref = [r for r in st["rows"] if r["type"] == "refund"]
-        ok(f"★ [{T}] 非站主管理者（bob）的申請退款不被標測試、有「標為測試」按鈕", len(bob_ref) == 1 and not bob_ref[0]["test"] and "測試" not in bob_ref[0]["st"] and "標為測試" in bob_ref[0]["btn"], bob_ref)
+        bob_ref = [r for r in st["rows"] if r["type"] == "subscribe" and "要發票" in r["t"]]
+        ok(f"★ [{T}] 非站主管理者（bob）的訂閱申請不被標測試、有「標為測試」按鈕", len(bob_ref) == 1 and not bob_ref[0]["test"] and "測試" not in bob_ref[0]["st"] and "標為測試" in bob_ref[0]["btn"], bob_ref)
         mine = [r for r in st["rows"] if r["test"]]
         ok(f"★ [{T}] 站主自己的申請自動算測試、狀態欄顯示「測試」不是「待處理」、仍有「取消測試」按鈕", len(mine) == 1 and mine[0]["st"] == "測試" and "取消測試" in mine[0]["btn"], mine)
         pend = sum(1 for r in st["rows"] if r["st"] == "待處理")
@@ -92,7 +92,8 @@ def t_subreq_1204(b, base, code):
             ad.wait_for_timeout(300)
             return ad.evaluate("""() => { const card = document.getElementById('rqTable').closest('.card'), cr = card.getBoundingClientRect();
               const bad = [...card.querySelectorAll('#rqTable td.rqact button')].filter(b => { const r = b.getBoundingClientRect(); return r.right > cr.right - 1 || r.left < cr.left; }).map(b => b.textContent);
-              return { bad, scroll: card.scrollWidth > card.clientWidth + 1, n: card.querySelectorAll('#rqTable td.rqact button').length }; }""")
+              const ths = [...document.querySelectorAll('#rqTable thead th')].map(t => Math.round(t.getBoundingClientRect().width));
+              return { bad, scroll: card.scrollWidth > card.clientWidth + 1, n: card.querySelectorAll('#rqTable td.rqact button').length, cw: Math.round(cr.width), tw: Math.round(document.getElementById('rqTable').getBoundingClientRect().width), ths }; }""")
         for w in (1440, 1280):
             o = no_overflow(w)
             ok(f"★ [{T}] {w} 寬：按鈕欄全在卡片內、卡片不出橫向捲軸", o["n"] >= 6 and not o["bad"] and not o["scroll"], o)
@@ -102,9 +103,9 @@ def t_subreq_1204(b, base, code):
         ad.click("#rqTable tr[data-test] button.rqtestb")
         n3 = wait_until(ad, "() => /未處理 3）/.test(document.getElementById('rqTable').closest('.card').querySelector('h3').innerText) && !document.querySelector('#rqTable tr[data-test]') ? 1 : 0", 8000)
         ok(f"[{T}] 站主申請按「取消測試」→ 計入未處理（2→3）", bool(n3))
-        ad.click("#rqTable tr[data-type=refund] button.rqtestb")
-        n4 = wait_until(ad, "() => { const r = document.querySelector('#rqTable tr[data-type=refund]'); return /未處理 2）/.test(document.getElementById('rqTable').closest('.card').querySelector('h3').innerText) && r && r.dataset.test === '1' && r.children[8].innerText.trim() === '測試' ? 1 : 0; }", 8000)
-        ok(f"★ [{T}] bob 退款按「標為測試」→ 狀態「測試」、未處理 3→2", bool(n4))
+        ad.click("#rqTable tr[data-kind2=subscribe] button.rqtestb")
+        n4 = wait_until(ad, "() => { const r = document.querySelector('#rqTable tr[data-kind2=subscribe]'); return /未處理 2）/.test(document.getElementById('rqTable').closest('.card').querySelector('h3').innerText) && r && r.dataset.test === '1' && r.children[8].innerText.trim() === '測試' ? 1 : 0; }", 8000)
+        ok(f"★ [{T}] bob 訂閱申請按「標為測試」→ 狀態「測試」、未處理 3→2", bool(n4))
         ok(f"[{T}] 沒有 JS 錯誤", not errs, errs[:3])
     finally:
         for c in ctxs:

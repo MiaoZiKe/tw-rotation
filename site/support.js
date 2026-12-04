@@ -148,9 +148,11 @@
 #v-subadm .rqmail label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 #v-subadm td.rqact{width:104px;min-width:104px}
 #v-subadm td.rqact button{display:block;width:100%;margin:0 0 4px;height:auto;min-height:26px;padding:3px 6px;white-space:normal;line-height:1.25;text-align:center}
-#v-subadm #rqTable td:nth-child(8){min-width:120px}
+#v-subadm #rqTable td{white-space:normal}
+#v-subadm #rqTable td:nth-child(5),#v-subadm #rqTable td:nth-child(6),#v-subadm #rqTable td:nth-child(9),#v-subadm #rqTable td:nth-child(2){white-space:nowrap;overflow-wrap:normal}
+#v-subadm #rqTable td:nth-child(8){min-width:120px;max-width:280px}
 #v-subadm .card:has(#rqTable){overflow-x:auto}
-@media (max-width:820px){#v-subadm td.rqact{width:auto;min-width:0}#v-subadm td.rqact button{display:inline-block;width:auto;margin:2px 4px 2px 0}#v-subadm #rqTable td:nth-child(8){min-width:0}}
+@media (max-width:820px){#v-subadm td.rqact{width:auto;min-width:0}#v-subadm td.rqact button{display:inline-block;width:auto;margin:2px 4px 2px 0}#v-subadm #rqTable td:nth-child(8){min-width:0;max-width:none}}
 #v-subadm .st.rqtest{background:var(--panel);border:1px dashed var(--line-2);color:var(--muted)}
 #v-subadm .rqopen{font-weight:600;color:var(--accent,var(--ink))}
 #v-subadm button.rqn{margin-left:4px;padding:0 6px;height:20px;border-radius:9px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;cursor:pointer}
