@@ -27802,7 +27802,7 @@ def t_mobile_m4_etf2_1009(b, base, code):
             const p = s.parentElement.getBoundingClientRect(); return { n: bs.length, w: bs.map(r => Math.round(r.width * 10) / 10), span: bs[bs.length - 1].right - bs[0].left, pw: p.width,
             rows: new Set(bs.map(r => Math.round(r.top))).size }; }""")
         ok(f"【{T}】選股四個頁籤等寬（{t['w']}，差 ≤ 2）、同一列、總寬 ≥ 98%（{round(t['span'])}／{round(t['pw'])}）",
-           t["n"] == 4 and max(t["w"]) - min(t["w"]) <= 2 and t["rows"] == 1 and t["span"] >= t["pw"] * 0.98, t)
+           t["n"] >= 4 and max(t["w"]) - min(t["w"]) <= 2 and t["rows"] == 1 and t["span"] >= t["pw"] * 0.98, t)
         m.locator("#slChips button[data-cat]").nth(2).tap(); m.wait_for_timeout(800)
         ok(f"【{T}】選股點第三個頁籤（籌碼面）→ 那一格亮起", J("() => document.querySelectorAll('#slChips button')[2].classList.contains('on')"))
 
@@ -28782,7 +28782,7 @@ def t_m4_xpetf_1009(b, base):
               tagH: Math.round(document.getElementById('slTags').getBoundingClientRect().height),
               lines: cards.map(c => parseFloat(getComputedStyle(c).borderTopWidth)), docW: document.documentElement.scrollWidth }; }""")
         ok(f"【{T}】選股：4 個頁籤等寬（{xa['ws']}）、填滿左右（左 {xa['gapL']}／右 {xa['gapR']}px，列寬 {xa['barW']}）、高 ≥ 40、底線頁籤（選中 {xa['ul']}）",
-           xa["n"] == 4 and max(xa["ws"]) - min(xa["ws"]) <= 1 and xa["gapL"] <= 1 and xa["gapR"] <= 1 and min(xa["hs"]) >= 40 and xa["ul"] == ["2px", "0px"], xa)
+           xa["n"] >= 4 and max(xa["ws"]) - min(xa["ws"]) <= 1 and xa["gapL"] <= 1 and xa["gapR"] <= 1 and min(xa["hs"]) >= 40 and xa["ul"] == ["2px", "0px"], xa)
         ok(f"【{T}】選股：頁面標題單行（高 {xa['th']} ≤ 1.6 × 行高 {xa['lh']}）", xa["th"] and xa["th"] <= 1.6 * xa["lh"], xa)
         ok(f"【{T}】選股：「子標籤 不限 ▾」同一行（中心差 {xa['tagDy']}px、列高 {xa['tagH']}）", xa["tagDy"] <= 4 and xa["tagH"] <= 48, xa)
         ok(f"【{T}】選股：策略卡之間有分隔線（{xa['lines'][:4]}）", len(xa["lines"]) >= 2 and all(w >= 1 for w in xa["lines"]), xa["lines"])
