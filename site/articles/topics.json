@@ -1,6 +1,116 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "topics": [
+  {
+   "id": "n_tw_drop1080_1204",
+   "cat": "news",
+   "title": "台股跌千點：盤中高低差逾 1,500 點為何",
+   "why": "12/04 加權指數開 42,348.64、高 42,466.63、收 40,963.46，跌 1,079.63 點，高低差約 1,529 點（本站 market_daily／intl_daily，盤後以證交所為準）；12/03 外資才買超約 77 萬張（本站 inst_daily），讀者會問前一天買、今天為何殺這麼兇，賣壓從哪個族群出來",
+   "score": 5,
+   "format_hint": "兩者",
+   "added": "2026-12-04",
+   "site_links": [
+    "#overview",
+    "#flow"
+   ]
+  },
+  {
+   "id": "n_machine_tool_5d_1204",
+   "cat": "news",
+   "title": "工具機族群一週漲 25%：資金為何湧向機械股",
+   "why": "11/27→12/04 成交值加權：CNC 工具機 +25.30%、工業消費連接器 +26.03%、工業自動化 +21.31%，同期壽險金控 -5.80%（本站資料湖，12/04 為盤中價）；讀者會問傳產機械為何突然變熱門、是哪個題材在帶，原因發稿前以兩個新聞來源查證",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-04",
+   "site_links": [
+    "#industry/group/machine_tool",
+    "#industry/group/factory_automation"
+   ]
+  },
+  {
+   "id": "n_googl_7pct_1204",
+   "cat": "news",
+   "title": "Alphabet 漲逾 7%：AI 股反彈靠什麼撐",
+   "why": "12/01 美股 Alphabet 漲逾 7%、費半漲 2.7%，帶動 11 月大跌後的 AI 股反彈（Reuters 經 The Star、The Standard 12/01）；讀者會問這是跌深反彈還是資金回頭，指數漲幅兩來源數字不一致，發稿前以收盤資料重核",
+   "score": 3,
+   "format_hint": "貼文",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "i_glassfiber_price_1204",
+   "cat": "intro",
+   "title": "玻纖布報價怎麼傳：電子紗、布廠到 CCL 的漲價鏈",
+   "why": "11/27→12/04 玻纖布族群成交值加權 +20.72%、CCL +23.26%、銅箔 +22.27%（本站資料湖）；既有 i_ccl_material 講材料分工，這篇改講報價怎麼一路傳到 CCL 與板廠、誰先調價誰後調，只講環節不排受惠",
+   "score": 5,
+   "format_hint": "文章",
+   "added": "2026-12-04",
+   "site_links": [
+    "#industry/group/glass_fiber",
+    "#industry/group/ccl",
+    "#industry/group/copper_foil"
+   ]
+  },
+  {
+   "id": "i_pcb_consumables_1204",
+   "cat": "intro",
+   "title": "PCB 耗材鏈：鑽針、銅球到化學藥水怎麼供貨",
+   "why": "PCB 硬板 5 日 +9.19%、IC 載板 +13.45%（本站資料湖 11/27→12/04）；高階板層數與鑽孔數變多，讀者會問除了板廠還有哪些耗材環節跟著動，站上尚無耗材鏈題，供應鏈圖用 flow 區塊",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-04",
+   "site_links": [
+    "#industry/group/pcb_rigid",
+    "#industry/group/ic_substrate"
+   ]
+  },
+  {
+   "id": "i_cyber_service_1204",
+   "cat": "intro",
+   "title": "資安服務鏈：代理、整合商到託管 SOC 怎麼分工",
+   "why": "資安防護族群 11/27→12/04 成交值加權 +40.70%，是本站族群漲幅第一（本站資料湖）；既有 i_cyber_security 講端點、網路、雲端產品分層，這篇改講服務怎麼送到企業：原廠、代理、系統整合到 24 小時託管監控各做什麼",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-04",
+   "site_links": [
+    "#industry/group/cyber_security"
+   ]
+  },
+  {
+   "id": "k_pfc_psu_1204",
+   "cat": "know",
+   "title": "PFC 是什麼？伺服器電源進來的第一關在做什麼",
+   "why": "文章＋3D 圖：用 three3d 的 server_psu（PSU 拆開到晶片核心電壓，#industry/group/server_psu）指出 PFC 段位置；既有 k_vrm_power 講降壓、k_psu_efficiency 講效率等級，這篇講交流電進來先校正功率因數；電源供應器族群 5 日 +7.67%",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-04",
+   "site_links": [
+    "#industry/group/server_psu"
+   ]
+  },
+  {
+   "id": "k_pcb_plating_1204",
+   "cat": "know",
+   "title": "PCB 電鍍是什麼？孔壁那層銅怎麼長上去",
+   "why": "文章＋3D 圖：用 three3d 的 pcb_rigid（多層板剖面與四種孔，#industry/group/pcb_rigid）放大孔壁鍍銅；既有 k_back_drill、k_microvia 講鑽孔，這篇補上鑽完之後怎麼讓孔導電，可與今日 PCB 耗材鏈題互連",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-04",
+   "site_links": [
+    "#industry/group/pcb_rigid"
+   ]
+  },
+  {
+   "id": "k_tft_pixel_1204",
+   "cat": "know",
+   "title": "TFT 是什麼？面板每個畫素背後的小開關",
+   "why": "文章＋3D 圖：用 three3d 的 panel（TFT-LCD 拆成十三層，#industry/group/panel）指出 TFT 陣列層；既有 k_tft_panel 講整片疊層，這篇只講一個畫素的開關怎麼控制亮暗；面板族群 5 日外資買超約 5.1 萬張（本站 inst_daily）",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-04",
+   "site_links": [
+    "#industry/group/panel"
+   ]
+  },
   {
    "id": "n_yen161_1203",
    "cat": "news",
