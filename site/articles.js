@@ -531,7 +531,7 @@
   text-decoration:none;font-size:var(--fs-sm);white-space:nowrap}
 .artlinks a::after{content:"›";color:var(--cyan)}
 .artlinks a:hover{border-color:var(--cyan)}
-.artimgs .aigw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:720px}.artimgs .aig{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink-2);font-size:12px;min-width:0}.artimgs .aig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:1px solid var(--line,rgba(127,127,127,.25));display:block}.artimgs .aign{font-size:12px;color:var(--ink-2);margin-top:6px}.artxl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.artxl .lbl{font-size:13px;color:var(--ink-2);margin-right:4px}.artxl a{color:var(--cyan);font-size:14px;padding:4px 10px;border:1px solid var(--line,rgba(127,127,127,.3));border-radius:6px;text-decoration:none}.artsrc{margin:0;padding-left:1.4em;font-size:14px;line-height:1.7;color:var(--ink-2)}
+.artimgs .aigw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:720px}.artimgs .aig{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink-2);font-size:12px;min-width:0}.artimgs .aig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:1px solid var(--line,rgba(127,127,127,.25));display:block}.artimgs.obj .aigw{grid-template-columns:repeat(var(--n,2),minmax(0,1fr));max-width:760px;gap:12px}.artimgs.obj .aig{color:var(--ink);font-size:var(--fs-sm);line-height:1.6;gap:6px}.artimgs.obj .aig img{aspect-ratio:4/3;object-fit:contain;padding:6px;box-sizing:border-box;background:color-mix(in srgb,var(--cyan) 8%,var(--panel));border-radius:12px}@media (max-width:640px){.artimgs.obj .aigw{grid-template-columns:minmax(0,1fr)}}.artimgs .aign{font-size:12px;color:var(--ink-2);margin-top:6px}.artxl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.artxl .lbl{font-size:13px;color:var(--ink-2);margin-right:4px}.artxl a{color:var(--cyan);font-size:14px;padding:4px 10px;border:1px solid var(--line,rgba(127,127,127,.3));border-radius:6px;text-decoration:none}.artsrc{margin:0;padding-left:1.4em;font-size:14px;line-height:1.7;color:var(--ink-2)}
 .artsrc li{margin:4px 0;overflow-wrap:anywhere}
 .artsrc a{color:var(--cyan)}
 .artmore{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--sp-2)}
@@ -575,6 +575,9 @@
 .artsteps .sti>span{display:block;font-size:var(--fs-sm);color:var(--ink-2);line-height:1.6;overflow-wrap:anywhere}
 .artsteps .sta{position:absolute;top:27px;left:calc(50% + 36px);width:calc(100% + var(--g) - 72px);height:2px;background:color-mix(in srgb,var(--pc) 60%,var(--ink-3));border-radius:1px}
 .artsteps .sta::after{content:"";position:absolute;right:-1px;top:-4px;border-left:7px solid color-mix(in srgb,var(--pc) 60%,var(--ink-3));border-top:5px solid transparent;border-bottom:5px solid transparent}
+.artsteps .sti.hasimg .stc.im{width:100%;height:108px;border-radius:12px;padding:4px}
+.artsteps .stc.im img{width:100%;height:100%;object-fit:contain;display:block}
+.artsteps .sti.hasimg .sta{top:54px;left:calc(100% + 4px);width:calc(var(--g) - 8px)}
 /* compare 對照卡：2～4 欄，欄頂色條依 tone；結論固定貼在每欄底部（各欄結論同一條水平線） */
 .artcmp .cmg{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-2)}
 .artcmp .cmc{position:relative;min-width:0;display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-4) var(--sp-3) var(--sp-3);border:1px solid color-mix(in srgb,var(--tn) 40%,var(--line));
@@ -658,6 +661,9 @@
   .artsteps .sti>b{align-self:end;padding-top:6px}
   .artsteps .sta{top:60px;left:27px;width:2px;height:calc(100% - 64px + 22px)}
   .artsteps .sta::after{right:auto;left:-4px;top:auto;bottom:-1px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid color-mix(in srgb,var(--pc) 60%,var(--ink-3));border-bottom:0}
+  .artsteps .sti.hasimg{grid-template-columns:120px minmax(0,1fr)}
+  .artsteps .sti.hasimg .stc.im{height:90px}
+  .artsteps .sti.hasimg .sta{top:96px;left:59px;width:2px;height:calc(100% - 100px + 22px)}
   .artcmp .cmg{grid-template-columns:minmax(0,1fr)!important}
 }
 `
@@ -1865,6 +1871,8 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   };
+  /* 12-04 steps 步驟可帶實物插圖 item.img（站內 articles/<小寫>/img/…/<檔>.svg|webp|png|jpg）：有圖就把圓形小圖示換成該物件的插圖；沒帶 img 的步驟輸出與原本完全相同 */
+  const okStepImg = (v) => typeof v === 'string' && /^articles\/[a-z]{2,20}\/img\/(?:[a-z0-9_-]{1,30}\/)?[\w.-]{1,120}\.(svg|webp|png|jpg|jpeg)$/.test(v);
   const stepIc = (k) => (STEP_IC[k] ? `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${STEP_IC[k]}</svg>` : '');
   /* steps 編號流程圖：{t:'steps', title, note, items:[{label, text, icon}]}（2～8 步）。
      這張圖回答「這件事是怎麼一步一步走到下一環的」：由左到右照順序讀，每步顏色不同、圓圈右上是第幾步。 */
@@ -1873,7 +1881,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     const its = (Array.isArray(b.items) ? b.items : []).filter((x) => x && x.label).slice(0, 8);
     if (!its.length) return '';
     return `<figure class="artfig artsteps" data-bi="${bi}">${b.title ? `<figcaption class="fh">${esc(b.title)}</figcaption>` : ''}
-      <ol class="stp" style="--n:${its.length}">${its.map((x, i) => `<li class="sti pc${(i % NPAL) + 1}" data-sic="${esc(STEP_IC[x.icon] ? x.icon : '')}"><div class="stc">${stepIc(x.icon) || `<b style="font-family:var(--mono);font-size:20px">${i + 1}</b>`}<em>${i + 1}</em></div>`
+      <ol class="stp" style="--n:${its.length}">${its.map((x, i) => `<li class="sti pc${(i % NPAL) + 1}${okStepImg(x.img) ? ' hasimg' : ''}" data-sic="${esc(STEP_IC[x.icon] ? x.icon : '')}"><div class="stc${okStepImg(x.img) ? ' im' : ''}">${okStepImg(x.img) ? `<img src="${esc(x.img)}" alt="${esc(x.alt || x.label)}" loading="lazy" decoding="async">` : (stepIc(x.icon) || `<b style="font-family:var(--mono);font-size:20px">${i + 1}</b>`)}<em>${i + 1}</em></div>`
         + `<b>${esc(x.label)}</b>${x.text ? `<span>${esc(x.text)}</span>` : ''}${i < its.length - 1 ? '<i class="sta" aria-hidden="true"></i>' : ''}</li>`).join('')}</ol>${figFoot(b)}</figure>`;
   }
   /* compare 對照卡：{t:'compare', title, note, cols:[{label, tone:'neutral|accent|warn|good', points:[…], verdict}]}（2～4 欄）。
@@ -2243,9 +2251,9 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
       /* 2026-11-15 頻道貼文存檔（談晴說礙等）：{t:'img', items:[{src:'articles/<頻道>/img/<檔名>.jpg', alt, cap?}], title?, note?}
          只收站內 articles/<小寫英文>/img/ 底下的 jpg／png／webp，JSON 字串進不了任意網址。 */
       case 'img': {
-        const its = (Array.isArray(b.items) ? b.items : []).filter((x) => x && /^articles\/[a-z]{2,20}\/img\/[\w.-]{1,120}\.(jpg|jpeg|png|webp)$/.test(String(x.src || '')));
+        const its = (Array.isArray(b.items) ? b.items : []).filter((x) => x && /^articles\/[a-z]{2,20}\/img\/(?:[a-z0-9_-]{1,30}\/)?[\w.-]{1,120}\.(jpg|jpeg|png|webp|svg)$/.test(String(x.src || '')));
         if (!its.length) return '';
-        return `<figure class="artfig artimgs" data-bi="${bi}">${b.title ? `<figcaption class="fh">${esc(b.title)}</figcaption>` : ''}<div class="aigw">${its.map((x, i) => `<a href="${esc(x.src)}" target="_blank" rel="noopener" class="aig"><img src="${esc(x.src)}" alt="${esc(x.alt || `第 ${i + 1} 張`)}" loading="lazy" decoding="async"><span>${esc(x.cap || `${i + 1}／${its.length}`)}</span></a>`).join('')}</div>${b.note ? `<div class="aign">${esc(b.note)}</div>` : ''}</figure>`;
+        return `<figure class="artfig artimgs${b.layout === 'obj' ? ' obj' : ''}" data-bi="${bi}">${b.title ? `<figcaption class="fh">${esc(b.title)}</figcaption>` : ''}<div class="aigw"${b.layout === 'obj' ? ` style="--n:${Math.min(its.length, 3)}"` : ''}>${its.map((x, i) => `<a href="${esc(x.src)}" target="_blank" rel="noopener" class="aig"><img src="${esc(x.src)}" alt="${esc(x.alt || `第 ${i + 1} 張`)}" loading="lazy" decoding="async"><span>${esc(x.cap || `${i + 1}／${its.length}`)}</span></a>`).join('')}</div>${b.note ? `<div class="aign">${esc(b.note)}</div>` : ''}</figure>`;
       }
       /* 外部連結清單（例如本篇在 IG／Threads 的公開網址）：{t:'links', title?, items:[{label, url}]}，只收 http(s) */
       case 'links': {
