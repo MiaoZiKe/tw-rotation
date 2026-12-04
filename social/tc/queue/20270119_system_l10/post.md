@@ -42,3 +42,10 @@ hook_type: 問句＋反差
   3. 測試流程圖：開機驗證 → 零件偵測 → 韌體版本檢查 → 網路與儲存測試 → 燒機與壓力測試 → 單台出貨或送 L11（標「可能包含，依廠商與專案而異」）。
   4. 比喻對照圖：交屋前建商通電試開關插座 ↔ 伺服器開機逐項測試。
   5. 三家分層定義對照表：技嘉／AMAX／Equus 對 L10 的寫法差異（取自已查出處，不加數字）。
+
+## 私訊文章出處網址查核表（2026-12-04，依 scratchpad review/url_check_s03_s04.md 的 S-04 段）
+| 網址 | 狀態 | 備註 |
+|---|---|---|
+| https://www.gigabyte.com/glossary/server-manufacturing-levels | 第二來源對照（/id/、/za/） | 四層、L10 定義、單獨出貨或進 L11、五項測試（may include）相符；頁面未明寫五項測試屬 L10；五類零件清單未驗到 |
+| https://www.amax.com/server-manufacturing-levels-defined | 第二來源對照（amax.com/?p=3144、medium 轉載） | 相符：Level 10＝Full Server Assembly and Testing |
+| https://channel.equuscs.com/services/integration/ | 第二來源對照（?p=9122） | 不符：Equus 的 Level 10 只有「測試」，組裝在前幾層（文章已改寫） |
