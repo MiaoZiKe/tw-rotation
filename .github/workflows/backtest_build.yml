@@ -32,6 +32,8 @@ jobs:
           pip install -r requirements.txt
           pip install playwright
           python -m playwright install --with-deps chromium
+      - name: 小樣本測試（含 Python／JS 逐筆對帳）
+        run: python -m pytest tests/test_backtest.py tests/test_backtest_parity.py -q
       - name: 產分片、跑引擎、量 node 與瀏覽器 Worker
         run: python scripts/bt_bench.py --years ${{ matrix.years }} --out part_${{ matrix.years }}.json
       - uses: actions/upload-artifact@v4
@@ -65,7 +67,7 @@ jobs:
       - name: commit（只有這個小 JSON）
         run: |
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
-          git add data/_state/bt_bench.json
+          git add data/_state/bt_bench.json data/_state/bt_presets.json
           git diff --cached --quiet && exit 0
           git commit -m "回測第 0 批量測結果（bt_bench.json）"
           for i in 1 2 3; do

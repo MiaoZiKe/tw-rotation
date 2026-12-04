@@ -424,7 +424,7 @@ def test_shard_roundtrip_decodes_to_panel_prices():
     e = pay["codes"]["1101"]
     c = np.cumsum(e["c"]) / pay["scale"]
     assert c[0] == 101 and len(e["c"]) == 12
-    assert (np.array(e["o"]) / 100 + c)[0] == 100 and (np.array(e["h"]) / 100 + c)[0] == 102
+    assert (np.array(e["o"]) / pay["scale"] + c)[0] == 100 and (np.array(e["h"]) / pay["scale"] + c)[0] == 102
     assert pay["dates"] == DATES
 
 
@@ -436,3 +436,61 @@ def test_defaults_follow_andy_1205_and_max_pos_range():
         with pytest.raises(BT.BacktestRefused):
             BT.BTConfig(start="x", max_pos=bad)
     BT.BTConfig(start="x", max_pos=3), BT.BTConfig(start="x", max_pos=30)
+
+
+# ------------------------------------------------------------ 示範策略（bt_presets）
+def test_kd_matches_hand_calc_and_golden_cross():
+    n = 14
+    hi = pd.DataFrame({"x": [10.0] * n})
+    lo = pd.DataFrame({"x": [10.0] * n})
+    cl = pd.DataFrame({"x": [10.0] * n})
+    k, d = ST.kd(hi, lo, cl)
+    assert k.iloc[:8].isna().all().all() and k.iloc[8, 0] == pytest.approx(50.0) and d.iloc[8, 0] == pytest.approx(50.0)   # 高低相同 RSV＝50，初始 50 不動
+    # 最後一天收在 9 日高點：RSV=100 → K=2/3*50+100/3=66.67, D=2/3*50+66.67/3=55.56
+    hi2, lo2, cl2 = hi.copy() * 1.0, hi.copy() * 0.8, hi.copy() * 0.9      # 高10 低8 收9 → RSV 恆 50
+    hi2.iloc[-1], cl2.iloc[-1] = 12.0, 12.0
+    k2, d2 = ST.kd(hi2, lo2, cl2)
+    assert k2.iloc[-1, 0] == pytest.approx(2 / 3 * 50 + 100 / 3) and d2.iloc[-1, 0] == pytest.approx(2 / 3 * 50 + (2 / 3 * 50 + 100 / 3) / 3)
+    assert k2.iloc[-1, 0] > d2.iloc[-1, 0] and k2.iloc[-2, 0] <= d2.iloc[-2, 0] + 1e-9
+
+
+def test_revenue_events_streak_and_available_day():
+    from pipeline.compute import bt_presets as PR
+    months = pd.period_range("2024-01", "2025-06", freq="M")
+    rev = pd.DataFrame({"ym": [str(m) for m in months], "code": "1101",
+                        "revenue": [100.0] * 12 + [120, 130, 140, 90, 150, 160],
+                        "announce_date": [f"{(m + 1).year}-{(m + 1).month:02d}-08" for m in months]})
+    ev = PR.revenue_events(rev).sort_values("avail").reset_index(drop=True)
+    first = ev.iloc[0]
+    assert first["avail"] == "2025-04-10" and first["value"] == pytest.approx(0.2)      # 2025-03 的年增連 3 月最小值；公告 04-08 早於 04-10 → 用 04-10
+    assert ev[ev.avail == "2025-05-10"].value.iloc[0] < 0                              # 4 月營收年增 -10% → 連 3 月被打斷
+
+
+def test_roe_events_use_legal_available_day_and_require_four_consecutive_quarters():
+    from pipeline.compute import bt_presets as PR
+    q = [(2024, 1), (2024, 2), (2024, 3), (2024, 4), (2025, 1)]
+    fin = pd.DataFrame({"code": "1101", "year": [a for a, _ in q], "quarter": [b for _, b in q],
+                        "net_income": [10.0, 10, 10, 10, 20], "announce_date": ["2024-05-02", "2024-08-01", "2024-11-01", "2025-03-20", "2025-05-02"]})
+    bal = pd.DataFrame({"code": "1101", "year": [a for a, _ in q], "quarter": [b for _, b in q], "equity_parent": 200.0,
+                        "announce_date": fin["announce_date"]})
+    ev = PR.roe_events(fin, bal).sort_values("avail").reset_index(drop=True)
+    assert list(ev.avail) == ["2025-03-31", "2025-05-15"]       # 公告日早於法定期限一律用法定期限
+    assert ev.value.iloc[0] == pytest.approx(40 / 200) and ev.value.iloc[1] == pytest.approx(50 / 200)
+
+
+def test_presets_build_runs_and_refuses_when_history_too_short():
+    import sys
+    sys.path.insert(0, str(__import__("pathlib").Path(__file__).parent))
+    from test_backtest_parity import synth_panel
+    from pipeline.compute import bt_presets as PR
+    p = synth_panel(days=330)
+    lake = {"rev": pd.DataFrame(columns=["ym", "code", "revenue", "announce_date"]),
+            "fin": pd.DataFrame(columns=["code", "year", "quarter", "net_income", "announce_date"]),
+            "bal": pd.DataFrame(columns=["code", "year", "quarter", "equity_parent", "announce_date"]),
+            "inst": pd.DataFrame({"date": [str(d) for d in p.dates] * 2, "code": ["1101"] * len(p.dates) + ["1102"] * len(p.dates),
+                                  "foreign": [1.0] * (2 * len(p.dates))})}
+    out = PR.build(p, p.close["1101"], lake)
+    ids = [x["id"] for x in out["presets"]]
+    assert ids[-1] == "news_unavailable" and out["presets"][-1]["available"] is False and "2026-09" in out["presets"][-1]["reason"]
+    run = out["presets"][3]["runs"]
+    assert "refused" in run["3"] and "refused" in run["5"]       # 資料不夠長：拒絕而不是縮短期間

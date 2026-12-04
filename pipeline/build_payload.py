@@ -375,7 +375,13 @@ def build() -> None:
     if not os.environ.get("SKIP_BT"):
         try:
             from .compute import bt_panel
-            bt_panel.write_shards(bt_panel.build_panel(price, price_adj, start="2020-01-01"), config.SITE_DATA / "bt")
+            _bp = bt_panel.build_panel(price, price_adj, start="2020-01-01")
+            bt_panel.write_shards(_bp, config.SITE_DATA / "bt")
+            # 示範策略 1／3／5 年摘要（結果照實記錄、不調參；規則見 compute/bt_presets.py）
+            from .compute import bt_presets
+            _x50 = price_adj[price_adj["code"].astype(str) == "0050"]
+            _b50 = pd.Series(_x50["close"].to_numpy(), index=_x50["date"].astype(str).str.slice(0, 10).to_numpy())
+            bt_presets.write(bt_presets.build(_bp, _b50), config.SITE_DATA / "bt" / "bt_presets.json")
         except Exception as exc:  # noqa: BLE001
             log.warning("回測面板產出失敗（只影響尚未上線的回測頁）：%s", exc)
 

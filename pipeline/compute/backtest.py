@@ -89,7 +89,7 @@ def net_return(entry_raw: float, exit_raw: float, cfg: BTConfig) -> dict[str, fl
 def _simulate_code(j: int, a: dict, cfg: BTConfig, t0: int, t1: int, stats: dict) -> list[dict]:
     O, H, L, C = a["o"][:, j], a["h"][:, j], a["l"][:, j], a["c"][:, j]
     valid, lup, ldn, anom = a["valid"][:, j], a["lup"][:, j], a["ldn"][:, j], a["anom"][:, j]
-    cond, tv = a["cond"][:, j], a["tv"][:, j]
+    cond, tv, xc, liq = a["cond"][:, j], a["tv"][:, j], a["xcond"][:, j], a["liq"][:, j]
     T = len(O)
     vidx = np.flatnonzero(valid)
     if len(vidx) == 0:
@@ -105,7 +105,7 @@ def _simulate_code(j: int, a: dict, cfg: BTConfig, t0: int, t1: int, stats: dict
     for t in np.flatnonzero(edge):
         if t < busy_until:
             continue                       # 還在持有中，訊號不重複進場
-        if not valid[t] or not (tv[t] >= cfg.min_tv):
+        if not valid[t] or not liq[t]:
             stats["illiquid"] += 1
             continue
         e = t + 1
@@ -157,7 +157,7 @@ def _simulate_code(j: int, a: dict, cfg: BTConfig, t0: int, t1: int, stats: dict
                 break
             if pend is None:
                 held = d - e + 1
-                if cfg.exit_on_cond and not cond[d]:
+                if cfg.exit_on_cond and xc[d]:
                     pend, pend_sig = "cond", d
                 elif cfg.fixed_days and held >= cfg.fixed_days:
                     pend, pend_sig = "fixed", d
@@ -254,9 +254,11 @@ def _mdd(eq: pd.Series) -> dict[str, Any]:
 
 
 # ------------------------------------------------------------------ 主流程
-def run_backtest(panel: Panel, cond: pd.DataFrame, cfg: BTConfig, bench: pd.Series | None = None) -> BTResult:
+def run_backtest(panel: Panel, cond: pd.DataFrame, cfg: BTConfig, bench: pd.Series | None = None,
+                 exit_cond: pd.DataFrame | None = None) -> BTResult:
     """panel：還原價面板；cond：與 panel 同形的布林矩陣（日期 × 代號，AND 後的條件組合）。
 
+    exit_cond：出場訊號矩陣（True＝收盤後觸發、隔日開盤出）；不給＝「進場條件不成立」就出場。
     bench：基準（例 0050 還原收盤）；用來算同期買進持有與每筆交易當時的大盤區間報酬。
     """
     dates = [str(d) for d in panel.dates]
@@ -270,6 +272,7 @@ def run_backtest(panel: Panel, cond: pd.DataFrame, cfg: BTConfig, bench: pd.Seri
     if t1 - t0 < 2:
         raise BacktestRefused("回測期間太短")
     cond = cond.reindex(index=panel.dates, columns=panel.codes).fillna(False).astype(bool)
+    xcond = (~cond) if exit_cond is None else exit_cond.reindex(index=panel.dates, columns=panel.codes).fillna(False).astype(bool)
     codes = [str(c) for c in panel.codes]
     nonetf = np.array([not c.startswith("00") for c in codes])
     # 下市判斷用「完整面板」：最後一筆成交列距面板最後一天超過 5 個交易日＝下市（不是停牌）
@@ -284,6 +287,8 @@ def run_backtest(panel: Panel, cond: pd.DataFrame, cfg: BTConfig, bench: pd.Seri
         "lup": panel.lock_up.to_numpy(bool)[sl], "ldn": panel.lock_dn.to_numpy(bool)[sl],
         "anom": panel.anom.to_numpy(bool)[sl], "cond": (cond.to_numpy(bool) & nonetf[None, :])[sl],
         "tv": panel.tv20.to_numpy(float)[sl],
+        "xcond": xcond.to_numpy(bool)[sl],
+        "liq": (panel.liq.to_numpy(bool) if panel.liq is not None else (panel.tv20.to_numpy(float) >= cfg.min_tv))[sl],
     }
     stats = {"illiquid": 0, "no_fill_window": 0, "limit_up_miss": 0, "anomaly_excluded": 0}
     rows: list[dict] = []

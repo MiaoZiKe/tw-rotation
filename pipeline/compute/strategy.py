@@ -178,14 +178,52 @@ def _cond_vol_ratio_gt(p: Panel, c: dict) -> pd.DataFrame:
 
 
 def _cond_asof_gt(p: Panel, c: dict) -> pd.DataFrame:
-    """基本面／籌碼序列條件：c["events"]＝DataFrame(code, avail, value)，已含可用日。"""
+    """基本面序列條件：c["events"]＝DataFrame(code, avail, value)，已含可用日；op＝">"（預設）或 ">="。"""
     m = asof_matrix(c["events"], p.dates, p.codes)
-    return m > float(c["v"])
+    return m >= float(c["v"]) if c.get("op") == ">=" else m > float(c["v"])
+
+
+def _cond_matrix(p: Panel, c: dict) -> pd.DataFrame:
+    """已算好的日期 × 代號 布林矩陣（籌碼面等「當日盤後公布、當日收盤後可用」的條件由呼叫端對齊後傳入）。"""
+    return c["m"].reindex(index=p.dates, columns=p.codes).fillna(False).astype(bool)
+
+
+def kd(high: pd.DataFrame, low: pd.DataFrame, close: pd.DataFrame, n: int = 9) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """KD 9,3,3，K、D 初始 50（RSV＝(收−N 日低)/(N 日高−N 日低)×100；K＝2/3 前K＋1/3 RSV；D＝2/3 前D＋1/3 K）。
+    停牌日以前一日數值延續（不更新）；不足 N 根為 NaN；高低相同時 RSV 取 50。"""
+    hh, ll, cc = high.ffill(), low.ffill(), close.ffill()
+    hi, lo = hh.rolling(n, min_periods=n).max(), ll.rolling(n, min_periods=n).min()
+    rsv = ((cc - lo) / (hi - lo).replace(0, np.nan) * 100).where(hi.notna())
+    rsv = rsv.where((hi - lo) != 0, 50.0).where(hi.notna())
+    R = rsv.to_numpy()
+    K = np.full(R.shape, np.nan)
+    D = np.full(R.shape, np.nan)
+    k = np.full(R.shape[1], 50.0)
+    d = np.full(R.shape[1], 50.0)
+    for i in range(R.shape[0]):
+        ok = ~np.isnan(R[i])
+        k = np.where(ok, 2 / 3 * k + 1 / 3 * R[i], k)
+        d = np.where(ok, 2 / 3 * d + 1 / 3 * k, d)
+        K[i] = np.where(ok, k, np.nan)
+        D[i] = np.where(ok, d, np.nan)
+    return pd.DataFrame(K, index=close.index, columns=close.columns), pd.DataFrame(D, index=close.index, columns=close.columns)
+
+
+def _cond_kd_cross_up(p: Panel, c: dict) -> pd.DataFrame:
+    """KD 黃金交叉：今日 K>D 且前一個有效日 K≤D（事件日當天為 True）。"""
+    k, d = kd(p.high, p.low, p.close)
+    return (k > d) & (k.shift(1) <= d.shift(1))
+
+
+def _cond_close_lt_ma(p: Panel, c: dict) -> pd.DataFrame:
+    n = int(c["n"])
+    return p.close < sma(p.close, n)
 
 
 CONDITIONS: dict[str, Callable[[Panel, dict], pd.DataFrame]] = {
     "close_gt_ma": _cond_close_gt_ma, "ma_up": _cond_ma_up, "new_high": _cond_new_high,
     "rsi_gt": _cond_rsi_gt, "rsi_lt": _cond_rsi_lt, "vol_ratio_gt": _cond_vol_ratio_gt, "asof_gt": _cond_asof_gt,
+    "matrix": _cond_matrix, "kd_cross_up": _cond_kd_cross_up, "close_lt_ma": _cond_close_lt_ma,
 }
 
 

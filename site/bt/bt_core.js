@@ -21,12 +21,12 @@
         var e = sh.codes[code], n = e.c.length, a = codes[code];
         if (!a) {
           a = codes[code] = { o: new Float64Array(D).fill(NaN), h: new Float64Array(D).fill(NaN), l: new Float64Array(D).fill(NaN),
-            c: new Float64Array(D).fill(NaN), v: new Float64Array(D), f: new Uint8Array(D).fill(F_NOROW) };
+            c: new Float64Array(D).fill(NaN), v: new Float64Array(D), t: new Float64Array(D), f: new Uint8Array(D).fill(F_NOROW) };
         }
         var c = 0, base = off[si] + e.i;
         for (var k = 0; k < n; k++) {
           c += e.c[k]; var d = base + k, f = e.f[k];
-          a.f[d] = f; a.v[d] = e.v[k];
+          a.f[d] = f; a.v[d] = e.v[k]; a.t[d] = e.t ? e.t[k] : 0;
           if (f & F_NOROW) continue;
           a.c[d] = c / sc; a.o[d] = (c + e.o[k]) / sc; a.h[d] = (c + e.h[k]) / sc; a.l[d] = (c + e.l[k]) / sc;
         }
@@ -90,6 +90,37 @@
     return { signals: sigs, trades: trades, wins: wins, avgNet: closed ? sumNet / closed : 0, limitUpMiss: limitMiss, anomalyExcluded: anom };
   }
 
-  root.BtCore = { decode: decode, run: run };
+  /** 載入分片：Cache API 快取（同一檔不重載）＋進度事件。
+   *  onProgress({loaded, total, file, fromCache, bytes})；base＝分片資料夾網址；years＝回測年數（另載 1 年暖機）。
+   *  在沒有 caches 的環境（node、無痕）自動退回一般 fetch，不會壞。 */
+  function loadShards(base, years, onProgress) {
+    var cacheName = 'tw-bt-v1';
+    var open = (typeof caches !== 'undefined') ? caches.open(cacheName).catch(function () { return null; }) : Promise.resolve(null);
+    return open.then(function (cache) {
+      return fetch(base + 'bt_manifest.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (man) {
+        var last = Math.max.apply(null, man.shards.map(function (s) { return s.year; }));
+        var want = man.shards.filter(function (s) { return s.year > last - years - 1; })
+          .sort(function (a, b) { return a.year - b.year || a.half - b.half; });
+        var done = 0;
+        return Promise.all(want.map(function (s) {
+          // 檔名不含版本，所以用「資料日＋大小」當快取鍵：每天重算後 raw_kb 或 dates 變了就會重載
+          var url = base + s.file, key = url + '?v=' + man.asof + '-' + s.raw_kb;
+          var hit = cache ? cache.match(key).catch(function () { return null; }) : Promise.resolve(null);
+          return hit.then(function (res) {
+            var cached = !!res;
+            return (res ? Promise.resolve(res) : fetch(url).then(function (r) {
+              if (cache) { try { cache.put(key, r.clone()); } catch (e) { /* 快取失敗不影響載入 */ } }
+              return r;
+            })).then(function (r) { return r.text(); }).then(function (t) {
+              done++; if (onProgress) onProgress({ loaded: done, total: want.length, file: s.file, fromCache: cached, bytes: t.length });
+              return JSON.parse(t);
+            });
+          });
+        }));
+      });
+    });
+  }
+
+  root.BtCore = { decode: decode, run: run, loadShards: loadShards };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.BtCore;
 })(typeof self !== 'undefined' ? self : this);

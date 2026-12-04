@@ -43,7 +43,17 @@ def py_part(years: int) -> tuple[dict, object]:
     s = r.summary
     keep = {k: s.get(k) for k in ("n_closed", "n_open", "win_rate", "avg_ret", "median_ret", "payoff", "cum_ret", "annual",
                                   "mdd", "bench_cum", "bench_mdd", "excess", "utilization", "avg_hold", "sample_note")}
-    return {"years": years, "start": cut, "end": str(p.dates[-1]), "shards": info,
+    presets = None
+    if years == 5:      # 示範策略 1／3／5 年摘要只在 5 年那台算一次（面板最長）
+        from pipeline.compute import bt_presets
+        t = time.time()
+        bench = adj[adj.code == "0050"].set_index("date")["close"]
+        presets = bt_presets.build(p, bench)
+        bt_presets.write(presets, config.SITE_DATA / "bt" / "bt_presets.json")
+        presets = json.loads((config.SITE_DATA / "bt" / "bt_presets.json").read_text(encoding="utf-8"))   # 轉成純 JSON 型別
+        log_t = round(time.time() - t, 1)
+        print("presets sec", log_t)
+    return {"presets": presets, "years": years, "start": cut, "end": str(p.dates[-1]), "shards": info,
             "python_sec": {"adjust_prices": round(t_adj, 1), "panel": round(t_panel, 1), "write_shards": round(t_write, 1),
                            "conditions": round(t_cond, 1), "backtest": round(t_bt, 1)},
             "python_summary": keep, "python_stats": r.stats, "python_trades": int(len(r.trades)),
@@ -81,14 +91,16 @@ def browser_part(years: int) -> list[dict]:
     out = []
     with sync_playwright() as pw:
         b = pw.chromium.launch()
+        ctx = b.new_context()          # 同一個 context：第二輪會吃到 Cache API 快取（驗證快取真的有用）
         for cpu in (1, 4):
-            pg = b.new_page()
+            pg = ctx.new_page()
             cdp = pg.context.new_cdp_session(pg)
             cdp.send("Emulation.setCPUThrottlingRate", {"rate": cpu})
             pg.goto(f"http://127.0.0.1:{srv.server_port}/bt/bt_perf.html?years={years}")
             pg.wait_for_function("window.__bt !== null", timeout=300_000)
             r = pg.evaluate("window.__bt")
             r["cpu_throttle"] = cpu
+            r["progress_events"] = len(pg.evaluate("window.__progress"))
             out.append(r)
             pg.close()
         b.close()
@@ -120,13 +132,29 @@ def main() -> None:
     a = ap.parse_args()
     if a.merge:
         parts = [json.loads(f.read_text()) for f in sorted(Path(a.merge).rglob("part_*.json"))]
+        pre = next((r.pop("presets") for r in parts if r.get("presets")), None)
+        if pre:
+            Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+            (Path(a.out).parent / "bt_presets.json").write_text(json.dumps(pre, ensure_ascii=False, indent=1), encoding="utf-8")
+            for it in pre["presets"]:
+                for y, rr in (it.get("runs") or {}).items():
+                    if "refused" in rr:
+                        print(f"PRESET {it['id']} {y}年 拒絕：{rr['refused']}")
+                        continue
+                    f = lambda v, p=1: "—" if v is None else f"{v * 100:.{p}f}%"  # noqa: E731
+                    print(f"PRESET {it['id']} {y}年 n={rr['n_closed']}(+{rr['n_open']}持有) 勝率={f(rr['win_rate'])} 年化={f(rr['annual'])} "
+                          f"MDD={f(rr['mdd'])} PF={rr['profit_factor'] and round(rr['profit_factor'], 2)} 累積={f(rr['cum_ret'])} "
+                          f"0050累積={f(rr.get('bench_cum'))} 超額={f(rr.get('excess'))} 組合筆數={rr['n_portfolio']}")
+        big = [(s["file"], s["gz_kb"]) for r in parts for s in r["shards"] if s["gz_kb"] > 3072]
+        split = sorted({s["file"] for r in parts for s in r["shards"] if s.get("half")})
+        print(f"半年切片觸發：{split}；超過 3MB 的分片：{big}")
         res = {"v": 1, "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "runs": parts,
                "live_pages": live_sizes(a.live)}
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         for r in parts:
             print(f"{r['years']}年 shards={[s['gz_kb'] for s in r['shards']]}KB py={r['python_sec']} node={r['node']} "
-                  f"browser={[ (b['cpu_throttle'], round(b['ms']['total'])) for b in r['browser']]} "
+                  f"browser={[ (b['cpu_throttle'], round(b['ms']['total']), 'hits', b['cacheHits'], 'prog', b['progress_events']) for b in r['browser']]} "
                   f"py_closed={r['python_closed']} js_closed={r['node']['result']['trades']}")
         return
     r, _ = py_part(a.years)

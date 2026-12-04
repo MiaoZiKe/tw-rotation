@@ -32,7 +32,8 @@ log = logging.getLogger(__name__)
 MIN_TV = 1e7                 # 近 20 日平均成交值門檻（元），沿用前端 MIN_TV
 ANOM_LO, ANOM_HI = 0.62, 1.6  # 還原後單日變動超出此範圍＝還原失敗（swing_b_m2 同口徑）
 LIMIT_UP, LIMIT_DN = 1.099, 0.901   # 鎖死判斷：開盤相對參考價的倍數（規格 §1.2）
-SCALE = 100
+SCALE = 1000               # 價 ×1000 取整（12-05 起；×100 取整會讓 JS 與 Python 的價格有可見差異）
+TV_UNIT = 1e6              # 近 20 日均成交值以「百萬元」取整存入分片（組合選股排序用）
 SHARD_MAX_GZ = 3 * 1024 * 1024
 
 # 旗標位元（寫進分片的 f 陣列）
@@ -52,6 +53,7 @@ class Panel:
     lock_up: pd.DataFrame
     lock_dn: pd.DataFrame
     anom: pd.DataFrame
+    liq: pd.DataFrame | None = None   # 逐日流動性旗標；有值時引擎用它（分片還原的面板），沒有就用 tv20 ≥ min_tv
 
     @property
     def dates(self) -> pd.Index:
@@ -139,7 +141,8 @@ def _enc_code(p: Panel, j: int, i0: int, i1: int) -> dict | None:
          + p.anom.iloc[sl, j].to_numpy().astype(int) * F_ANOM
          + (~ok).astype(int) * F_NOROW + liq.astype(int) * F_LIQ)
     dc = np.diff(ci, prepend=0)
-    return {"i": first, "c": dc.tolist(), "o": oi.tolist(), "h": hi.tolist(), "l": li.tolist(),
+    tq = np.where(ok, np.rint(np.nan_to_num(p.tv20.iloc[sl, j].to_numpy()) / TV_UNIT), 0).astype(np.int64)
+    return {"i": first, "c": dc.tolist(), "t": tq.tolist(), "o": oi.tolist(), "h": hi.tolist(), "l": li.tolist(),
             "v": vol.tolist(), "f": f.tolist(), "_liq": bool(liq.any())}
 
 
@@ -188,7 +191,7 @@ def write_shards(p: Panel, out_dir: Path, years: list[int] | None = None) -> lis
             info.append({"file": name, "year": y, "half": half, "raw_kb": round(len(th) / 1024), "gz_kb": round(gz / 1024),
                          "codes": len(ph["codes"]), "days": len(ph["dates"])})
             log.info("寫出 %s（%d KB，壓縮後 %d KB，%d 檔）", name, info[-1]["raw_kb"], info[-1]["gz_kb"], len(ph["codes"]))
-    (out_dir / "bt_manifest.json").write_text(json.dumps({"v": 1, "scale": SCALE, "shards": info}, separators=(",", ":")),
+    (out_dir / "bt_manifest.json").write_text(json.dumps({"v": 1, "scale": SCALE, "asof": str(p.dates[-1]) if len(p.dates) else "", "shards": info}, separators=(",", ":")),
                                               encoding="utf-8")
     return info
 
@@ -203,3 +206,41 @@ def build_from_lake(start: str = "2020-01-01", out_dir: Path | None = None) -> l
     adj = fundamental.adjust_prices(price, actions, mode="total")
     p = build_panel(price, adj, start=start)
     return write_shards(p, out_dir or (config.SITE_DATA / "bt"))
+
+
+def panel_from_shards(shards: list[dict]) -> Panel:
+    """把分片（依日期由舊到新）還原成 Panel。JS 端 bt_core.js 的 decode 做同樣的事，所以兩邊吃到的是同一批數字
+    （價格＝整數 ÷ scale，兩邊都是 IEEE 雙精度除法，位元相同），Python／JS 引擎對帳才能做到差異 0。"""
+    dates: list[str] = []
+    off = []
+    for sh in shards:
+        off.append(len(dates))
+        dates += sh["dates"]
+    D = len(dates)
+    codes = sorted({c for sh in shards for c in sh["codes"]})
+    cidx = {c: i for i, c in enumerate(codes)}
+    N = len(codes)
+    O, H, L, C = (np.full((D, N), np.nan) for _ in range(4))
+    TV = np.zeros((D, N))
+    F = np.full((D, N), F_NOROW, dtype=np.int64)
+    for si, sh in enumerate(shards):
+        sc = sh["scale"]
+        for code, e in sh["codes"].items():
+            j, n, b = cidx[code], len(e["c"]), off[si] + e["i"]
+            c = np.cumsum(np.array(e["c"], dtype=np.int64))
+            f = np.array(e["f"], dtype=np.int64)
+            ok = (f & F_NOROW) == 0
+            sl = slice(b, b + n)
+            F[sl, j] = f
+            TV[sl, j] = np.array(e["t"], dtype=np.int64) * TV_UNIT
+            C[sl, j] = np.where(ok, c / sc, np.nan)
+            O[sl, j] = np.where(ok, (c + np.array(e["o"], dtype=np.int64)) / sc, np.nan)
+            H[sl, j] = np.where(ok, (c + np.array(e["h"], dtype=np.int64)) / sc, np.nan)
+            L[sl, j] = np.where(ok, (c + np.array(e["l"], dtype=np.int64)) / sc, np.nan)
+
+    def df(a):
+        return pd.DataFrame(a, index=dates, columns=codes)
+    valid = (F & F_NOROW) == 0
+    return Panel(open=df(O), high=df(H), low=df(L), close=df(C), volume=df(np.where(valid, np.nan, np.nan)),
+                 tv20=df(TV), valid=df(valid), lock_up=df((F & F_LOCK_UP) > 0), lock_dn=df((F & F_LOCK_DN) > 0),
+                 anom=df((F & F_ANOM) > 0), liq=df((F & F_LIQ) > 0))
