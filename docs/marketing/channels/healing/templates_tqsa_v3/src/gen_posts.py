@@ -22,15 +22,24 @@ def T(x, y, t, fs=30, w=400, col="var(--w-sub)", anchor="middle"):
     return '<text x="%.1f" y="%.1f" text-anchor="%s" style="%s;font-size:%dpx;font-weight:%d;color:%s" fill="currentColor">%s</text>' % (x, y, anchor, SVGTXT, fs, w, col, html.escape(t))
 HL = at("var(--w-lamp)", 2.2, "var(--w-lamp)", op=.9)          # 重點長條（晴光橘）
 
-def sc_hbars(items, vmax, H, ticks=None, tickfmt="%g", hi=(), ref=None, reflab="", lw=230, bh=None):
+def sc_hbars(items, vmax, H, ticks=None, tickfmt="%g", hi=(), ref=None, reflab="", lw=230, bh=None, x1=740):
     """橫條圖（等比例，0 起算）：items=[(標籤, 數值, 數值文字)]；hi＝要用晴光橘的列；ref＝直向虛線參考值。"""
-    n = len(items); x0 = lw; x1 = 740; top = 70 if ref is not None else 20; bot = H - (70 if ticks else 20)
+    n = len(items); x0 = lw; top = 70 if ref is not None else 20; bot = H - (70 if ticks else 20)
     rowh = (bot - top) / n; bh = bh or min(76, rowh * .52)
     sx = lambda v: x0 + (x1 - x0) * v / vmax
     o = ""
     if ticks:
         for t in ticks:
-            o += Ln(sx(t), top - 10, sx(t), bot, at("none", 1.2, op=.25, dash="3 7")) + T(sx(t), bot + 46, tickfmt(t) if callable(tickfmt) else tickfmt % t, 30)
+            # 格線逐列分段：該列數值標籤會被穿過的那一段不畫
+            ys = [top - 10]
+            for i, (lab, v, vt) in enumerate(items):
+                cy = top + rowh * (i + .5); lx = sx(v) + 16
+                if lx - 6 <= sx(t) <= lx + 24 * len(vt) + 8:
+                    ys += [cy - rowh / 2, cy + rowh / 2]
+            ys.append(bot)
+            for a, b in zip(ys[0::2], ys[1::2]):
+                o += Ln(sx(t), a, sx(t), b, at("none", 1.2, op=.25, dash="3 7"))
+            o += T(sx(t), bot + 46, tickfmt(t) if callable(tickfmt) else tickfmt % t, 30)
     for i, (lab, v, vt) in enumerate(items):
         cy = top + rowh * (i + .5)
         o += T(x0 - 22, cy + 11, lab, 32, 400, "var(--w-text)", "end")
@@ -814,13 +823,13 @@ def sc_punch(H=560):
 def sc_agenom(H=760):
     """12/9 封面：五個年齡組薪資中位數年增（1–7 月，0 起算、等比例直條）＋ CPI 前 7 月平均 1.81% 虛線；未滿 25 歲晴光橘。"""
     items = [("未滿25歲", 2.44, "2.44%", False), ("25–29歲", 3.18, "3.18%", False), ("30–39歲", 3.29, "3.29%", False), ("40–49歲", 2.97, "2.97%", False), ("50–64歲", 2.29, "2.29%", False)]
-    return T(86, 51, "薪資中位數年增", 30, 700, "var(--w-text)", "start") + sc_vbars(items, 4, H, ref=1.81, reflab="CPI 1.81%", hi=(0,))
+    return T(86, 51, "薪資中位數年增（1–7 月）", 30, 700, "var(--w-text)", "start") + sc_vbars(items, 4, H, ref=1.81, reflab="CPI 1.81%", hi=(0,))
 
-def sc_agereal(H=600):
+def sc_agereal(H=680):
     """12/9 第 2 頁：扣掉 CPI 前 7 月平均 1.81% 後的實質年增（自算，(1+薪資年增)/(1+1.81%)−1）：0.62、1.35、1.45、1.14、0.47。"""
     items = [("未滿25歲", 0.62, "0.62%"), ("25–29歲", 1.35, "1.35%"), ("30–39歲", 1.45, "1.45%"), ("40–49歲", 1.14, "1.14%"), ("50–64歲", 0.47, "0.47%")]
     o = T(86, 40, "扣掉物價後的年增（自算）", 30, 700, "var(--w-text)", "start")
-    return o + '<g transform="translate(0,56)">' + sc_hbars(items, 2, H - 56, ticks=[0, 1, 2], tickfmt="%d%%", hi=(0,), lw=200) + "</g>"
+    return o + '<g transform="translate(0,56)">' + sc_hbars(items, 2, H - 56, ticks=[0, 1, 2], tickfmt="%d%%", hi=(0,), lw=200, x1=800) + "</g>"
 
 def sc_peel(H=560):
     """12/9 第 3 頁：未滿 25 歲中位數 29,825 元、年增 2.44%（去年同期約 29,115）→ 每月多約 710 元；CPI 1.81% 約吃 527 元，剩約 183 元（自算示意）。
@@ -829,7 +838,7 @@ def sc_peel(H=560):
     o = T(444, 50, "每月多約 710 元（自算）", 38, 700, "var(--w-text)")
     w1 = L * 527 / 710
     o += R(x0, 84, w1, 80, 6, F3) + R(x0 + w1, 84, L - w1, 80, 6, HL)
-    o += T(x0 + w1 / 2, 206, "物價約吃 527", 32, 700, "var(--w-text)") + T(x0 + w1 + (L - w1) / 2, 206, "剩約 183", 32, 700, "var(--w-text)")
+    o += T(x0 + w1 / 2, 206, "物價約吃 527 元", 32, 700, "var(--w-text)") + T(x0 + w1 + (L - w1) / 2, 206, "剩約 183 元", 32, 700, "var(--w-text)")
     for i in range(71):
         r, c = divmod(i, 18)
         o += C(x0 + 22 + c * 42, 290 + r * 46, 15, HL if i >= 53 else F3)
@@ -1066,10 +1075,10 @@ POSTS = {
  "20261209_agecpi": {
   "src": "資料：主計總處薪資統計2026/1-7月、CPI",
   "pages": [
-   {"title": ["未滿25歲薪資漲2.44%", "扣掉物價剩0.62%"], "scene": lambda: (sc_agenom(), 760)},
+   {"title": ["未滿25歲年增2.44%", "扣物價後僅0.62%"], "scene": lambda: (sc_agenom(), 760)},
    {"title": "資料從哪來", "body": ["主計總處 2026 年 1–7 月薪資，", "扣掉同期 CPI 平均 1.81%。"],
-    "scene": lambda: (sc_agereal(), 600)},
-   {"title": "數字背後", "body": ["中位數 29,825，每月多約 710，", "物價吃 527，剩約 183（自算）。"], "ask": "上次加薪，扣完剩多少？",
+    "scene": lambda: (sc_agereal(), 680)},
+   {"title": "數字背後", "body": ["中位數 29,825，每月多約 710 元，", "物價吃 527 元，剩約 183 元（自算）。"], "ask": "上次加薪，扣完剩多少？",
     "scene": lambda: (sc_peel(), 560)},
   ]}
 }
