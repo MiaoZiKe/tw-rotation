@@ -1,6 +1,6 @@
 # 系統廠渲染第三棒交接（2026-12-04，session_018gakVSb7eMWCS5gnTf2UaP）
 
-上級：頻道②主對話 session_018gakVTjKYJQPQXVGG4Uvzy（若已交棒，看 main 本資料夾最新 handoff_*.md）。前一棒：handoff_20261204_system_render2.md。
+上級：頻道②主對話第四棒 session_018gakVRM6219hfw8Kw1c8MQ（12-04 16:21 起；前任 …VTjKYJQPQXVGG4Uvzy）。前一棒：handoff_20261204_system_render2.md。
 
 ## 已完成（12-04 台北約 16:30）
 - 上游 v7 第二棒 session_018gakVTaXhk89kMVnRvFm41 已同步參數（AI-Mp4 claude/tech-upstream-v7 d4732de，`videos/tech-upstream/v7-pron/sample-s7/params.md`）。
@@ -11,6 +11,6 @@
 
 ## 待辦（明天，台北 16:00 額度重置後；每日總量 ≤7，上游優先）
 1. 先看上游整支第 1 抽字速結論，再決定系統廠提示詞／hold 對策。
-2. AI-Mp4 兩集 `script.json` 旁白還是「種」舊字，配音前照 tw-rotation `script.md` 方案 B 改。
+2. （已完成 12-04）兩集念稿「種」改方案 B：S-01 062e510、S-02 5432e2a（genscript.py、script.json、_tts.txt）。S-01 比喻卡標題同步改「第一類／第二類」；S-02 畫面標籤「100 多種組合（輝達說法）」照 script.md 保留。storyboard／timeline／tts-manifest 仍是舊字，重配時由流程重產。
 3. 兩集試配（pron-trial 系統廠版）；Andy 點頭讀音短檔前不跑整支。
 4. 全程：畫面定版不動（S-01 全過、S-02 8d30b78），status draft，不發文、不改排程。
