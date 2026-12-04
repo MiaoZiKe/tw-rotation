@@ -24,8 +24,8 @@
   mg5 融資餘額 5 個交易日變化 %（5 日前餘額 < 100 張不算）｜ssr 券資比＝融券餘額÷融資餘額×100（融資餘額 ≤ 0 不算）｜sbal 融券餘額（張）
   r5 股價 5 日漲跌（用技術面的 ret_n 同一套算）
   ry 月營收年增（2 月用 1+2 月合併，同 fundamental.revenue_momentum 的 yoy_adj）｜rs 連續年增月數｜rec 當月營收創「截至當月」歷史新高｜rm 月增
-  gm 最新一季毛利率｜eps_pos 近四季合計 EPS > 0（四季要連續，否則算不出來）｜debt 負債比（最近一季）｜roe 近四季淨利 ÷ 同季母公司權益
-  （ROE 的可用日取損益表與資產負債表兩者較晚）。
+  gm 最新一季毛利率｜eps_pos 近四季合計 EPS > 0（四季要連續，否則算不出來）｜debt 負債比（最近一季）｜roe 近四季淨利 ÷ 母公司權益（兩邊各取當時最新一季，同 fundamental.valuation；
+  事件日為任一邊新資料的可用日）。
 不能回測（反灰附原因）：集保大戶（只累積約 12 週）、新聞／重訊／法說／處置注意（2026-09 起）、題材熱度（當日快照）、
   估值與股利（pe／pepct／pb／dy／dv，G 批自算）、除權息已公告（exd，G 批）。
 """
@@ -199,7 +199,7 @@ def fin_rows(fin: pd.DataFrame, bal: pd.DataFrame | None) -> dict[str, dict[str,
         ni = pd.to_numeric(g["net_income"], errors="coerce").tolist()
         gp = pd.to_numeric(g["gross_profit"], errors="coerce").tolist()
         rv = pd.to_numeric(g["revenue"], errors="coerce").tolist()
-        inc, roe = [], []
+        inc, n4s = [], []
         for i in range(len(q)):
             a_inc = avail_date(qtr_legal(yr[i], qt[i]), ann[i])
             gm = float(gp[i] / rv[i] * 100) if (_isn(gp[i]) and _isn(rv[i]) and rv[i]) else NAN
@@ -211,9 +211,7 @@ def fin_rows(fin: pd.DataFrame, bal: pd.DataFrame | None) -> dict[str, dict[str,
                 n4 = float(sum(ns)) if all(_isn(x) for x in ns) else NAN
             ep = NAN if not _isn(e4) else (0 if float(np.round(e4, 6)) <= 0 else 1)
             inc.append({"p": q[i], "a": a_inc, "gm": gm, "ep": ep})
-            b_ = bq.get((code, q[i]))
-            if b_ is not None and _isn(n4) and _isn(b_[1]) and b_[1] > 0:
-                roe.append({"p": q[i], "a": max(a_inc, b_[2]), "roe": float(n4 / b_[1] * 100)})
+            n4s.append((a_inc, q[i], n4))
         bal_rows = []
         for qi, (ta, eq, a_b) in bq_by.get(code, {}).items():
             v = NAN
@@ -221,7 +219,23 @@ def fin_rows(fin: pd.DataFrame, bal: pd.DataFrame | None) -> dict[str, dict[str,
                 v = float((1 - eq / ta) * 100)
                 v = v if 0 <= v <= 100 else NAN        # 同 explore.debt_ratios：算出 < 0 或 > 100 是資料異常，不給
             bal_rows.append({"p": qi, "a": a_b, "debt": v})
-        out[code] = {"inc": inc, "bal": bal_rows, "roe": roe}
+        out[code] = {"inc": inc, "bal": bal_rows, "roe": _roe_rows(n4s, bq_by.get(code, {}))}
+    return out
+
+
+def _roe_rows(n4s: list, bals: dict) -> list[dict]:
+    """ROE 序列：與今日名單 fundamental.valuation 同口徑＝「當時最新一季的近四季淨利」÷「當時最新一季的母公司權益」，
+    兩邊各取 as-of 最新、不要求同一季（2026-12-05 金融專家核可；原本硬配同季，與今日名單分母不同）。
+    事件日＝任一邊新資料的可用日；每個事件日各自取可用日 ≤ 該日、期別最大者；近四季不連續或權益 ≤ 0 就是 NaN（不沿用舊值）。
+    p 用事件序號（可用日遞增），引擎 as-of 取 p 最大者＝最新事件。"""
+    ev = sorted({a for a, _, _ in n4s} | {v[2] for v in bals.values()})
+    out = []
+    for k, e in enumerate(ev):
+        inc = [(q, n4) for a, q, n4 in n4s if a <= e]
+        bl = [(q, v[1]) for q, v in bals.items() if v[2] <= e]
+        n4 = max(inc)[1] if inc else NAN
+        eq = max(bl)[1] if bl else NAN
+        out.append({"p": k, "a": e, "roe": float(n4 / eq * 100) if (_isn(n4) and _isn(eq) and eq > 0) else NAN})
     return out
 
 

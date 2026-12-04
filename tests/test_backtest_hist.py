@@ -275,8 +275,8 @@ def test_fin_fields_hand_computed():
     assert inc[q(2024, 1)]["gm"] == pytest.approx(10.0)
     assert np.isnan(inc[q(2024, 3)]["ep"])                 # 不到四季
     assert inc[q(2024, 4)]["ep"] == 1 and inc[q(2025, 1)]["gm"] == pytest.approx(25.0)
-    roe = {r["p"]: r for r in rows["roe"]}
-    assert q(2024, 3) not in roe and roe[q(2024, 4)]["roe"] == pytest.approx(4e8 / 400.0 * 100)
+    roe = {r["a"]: r["roe"] for r in rows["roe"]}                    # ROE 以可用日為鍵（事件序列，p 只是序號）
+    assert np.isnan(roe[legal_q(2024, 3)]) and roe[legal_q(2024, 4)] == pytest.approx(4e8 / 400.0 * 100)
     debt = {r["p"]: r for r in rows["bal"]}
     assert debt[q(2024, 1)]["debt"] == pytest.approx(60.0)       # (1 − 400/1000) × 100
 
@@ -298,7 +298,7 @@ def test_debt_ratio_range_and_nonpositive_equity():
     debt = {r["p"]: r["debt"] for r in BH.fin_rows(fin, bal)["9999"]["bal"]}
     assert np.isnan(debt[2024 * 4 + 1]) and np.isnan(debt[2024 * 4 + 2]) and debt[2024 * 4 + 3] == pytest.approx(60.0)
     roe_rows = BH.fin_rows(fin.assign(), bal.assign(equity_parent=-5.0))["9999"]["roe"]
-    assert roe_rows == []                          # 權益 ≤ 0 不給 ROE
+    assert roe_rows and all(np.isnan(r["roe"]) for r in roe_rows)       # 權益 ≤ 0 不給 ROE（NaN，不沿用舊值）
 
 
 def _daily_hist(world, inst=None, margin=None):
@@ -655,3 +655,17 @@ def test_conditions_only_see_rows_available_on_that_day(world):
                 exp = np.nan if s["ry"][best[2]] is None else float(s["ry"][best[2]])
             got = BH.f_values(h, "ry", code)[d]
             assert (np.isnan(exp) and np.isnan(got)) or got == pytest.approx(exp), (code, d)
+
+
+def test_roe_uses_latest_equity_not_same_quarter():
+    """ROE 分母＝當時最新一季權益（同今日名單 fundamental.valuation），不是跟淨利同一季。
+    情境：2024Q4 損益表晚到（公告日 2025-04-20），資產負債表 2024Q4 照法定 3/31 就有；
+    4/1～4/19 近四季淨利還是 Q3 那組（可用日 11/14），分母卻已是 Q4 權益 800。"""
+    fin, bal = _fin_frame("9999", [10.0] * 4, announce={(2024, 4): "2025-04-20"})
+    bal.loc[bal["quarter"] == 4, "equity_parent"] = 800.0
+    bal["announce_date"] = [legal_q(2024, k) for k in (1, 2, 3, 4)]
+    rows = BH.fin_rows(fin, bal)["9999"]["roe"]
+    roe = {r["a"]: r["roe"] for r in rows}
+    assert roe["2024-11-14"] != roe["2024-11-14"]                                    # 只有 3 季損益 → NaN
+    assert roe["2025-03-31"] != roe["2025-03-31"]                                    # Q4 損益還沒公告，近四季仍不全
+    assert roe["2025-04-20"] == pytest.approx(4e8 / 800.0 * 100)                     # 損益到齊：分母是最新（Q4）權益
