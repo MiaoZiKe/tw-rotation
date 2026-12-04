@@ -1,0 +1,15 @@
+# 系統廠渲染第二棒交接（2026-12-04，session_018gakVUDQjeqbCX7fFzd1h8）
+
+上級：頻道②主對話 session_018gakVTjKYJQPQXVGG4Uvzy（前任 …VRHWTYdD9RxnbBLDL7 已滿）。AI-Mp4 權限 Andy 12-04 在本聊天室同意。
+
+## 已完成
+- 配音前規劃：本分支 claude/tc-system-voice-plan-v7 `plan_v7_system_20261204.md`（2f356c37 依上級審查改完；ad5c456d 兩集 script.md 旁白 5 個「種」改方案 B，script.md 為準）。待上級派人複審整份，審過才准重配。
+- S-01（AI-Mp4 claude/tech-system-overview）：四份複審全過（機構 8.1／8.0、物理 8.3）。重配重排時必修 f1745「出廠」標籤右移約 20px。
+- S-02（AI-Mp4 claude/tech-system-refdesign）：第三版 6a52df1；機構 r3 通過 8.3／8.0（02245fd）；物理 r3 通過 8.1（1fc0775），必改 1 項：1675 幀托盤電源畫面內淡入。
+
+## 進行中
+- 子 agent 修 S-02 1675 幀（起點移畫面外）＋1299 幀「散熱」引線，逐幀抽 1673～1678。
+
+## 待辦
+- 規劃審過後：16:00（配音額度重置）後照規劃 §5.1 先剪易錯讀音句給 Andy 聽 → Andy 點頭才整支配音 → cue 重排 → 每 0.5 秒全解析度抽格 → GitHub Actions 渲染 → art-director 審。
+- 全程：不推 main、status draft、不改 scheduled_at、不發文。
