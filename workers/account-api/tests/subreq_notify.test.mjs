@@ -113,4 +113,22 @@ test('測試申請：標為測試 → 不算新單未讀、不進每日檢查；
   /* 取消測試 → 回到未讀 */
   await pj(hub, '/v1/admin/feedback/test', { t: andy, ids: [id], test: false });
   assert.equal((await pj(hub, '/v1/admin/neworders/unread', { t: andy })).j.subreq, 1);
+  /* 12-04：擁有者自己的申請也能按「不算測試」蓋過自動判定，再按「標為測試」回來 */
+  const mid = mine.id;
+  await pj(hub, '/v1/admin/feedback/test', { t: andy, ids: [mid], test: false });
+  let me2 = (await reqs(hub, andy)).find((r) => r.id === mid);
+  assert.equal(me2.test, false); assert.equal(me2.testAuto, false);
+  await pj(hub, '/v1/admin/feedback/test', { t: andy, ids: [mid], test: true });
+  me2 = (await reqs(hub, andy)).find((r) => r.id === mid);
+  assert.equal(me2.test, true); assert.equal(me2.testAuto, false);
+});
+
+test('12-04 後加的管理者（非擁有者）送的申請不自動算測試', async () => {
+  const { hub, bob, andy } = await setup();
+  const bobEmail = 'bob@example.com';
+  assert.equal((await pj(hub, '/v1/admin/admins/add', { t: andy, email: bobEmail })).s, 200);
+  await pj(hub, '/v1/subscribe/request', { t: bob, type: 'refund', plan: 'plus', period: 'month', note: '退款' }); clock += 1000;
+  const r = (await reqs(hub, andy)).find((x) => x.email === bobEmail);
+  assert.equal(r.test, false); assert.equal(r.testAuto, false);
+  assert.equal((await pj(hub, '/v1/admin/neworders/unread', { t: andy })).j.subreq, 1);
 });

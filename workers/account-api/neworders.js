@@ -24,7 +24,7 @@ export function installNewOrders(Hub) {
   const tpe = (ms) => new Date(ms + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
   /* ============================================================ 12-02 訂閱申請處理（Andy 20:56「處理」）
      · sub_requests 多兩欄：test（管理者按「標為測試」＝1）、notified_at（寄過「已開放訂閱」通知的時間）
-     · 測試申請＝test=1，或申請人 email 在 ADMIN_EMAILS（管理者自己按的一律當測試，不必在公開程式碼寫任何 email）
+     · 測試申請＝test=1，或申請人 email 在 ADMIN_EMAILS 擁有者（12-04 起不含後加的管理者；test=-1＝管理者標為不是測試，蓋過自動判定）
        → 不算未處理、不進新單通知（ndUnread／ndCheck／送出當下的站主信都排除）
      · 預約（classifyRequest==='reserve'）的處理狀態是 notified（已通知），不是 done（已開通） */
   Hub.prototype.rqInit = function () {
@@ -34,7 +34,10 @@ export function installNewOrders(Hub) {
     for (const [c, t] of [['test', 'INTEGER'], ['notified_at', 'INTEGER'], ['close_reason', 'TEXT'], ['closed_at', 'INTEGER'], ['closed_by', 'TEXT']]) if (!cols.has(c)) this.q(`ALTER TABLE sub_requests ADD COLUMN ${c} ${t}`);
     this._rqOk = true;
   };
-  Hub.prototype.rqIsTest = function (r) { return !!(r && (Number(r.test) === 1 || this.admins().includes(String(r.email || '').toLowerCase()))); };
+  /* 12-04 Andy「這邊請修復」：自動算測試只認擁有者（ADMIN_EMAILS），不含 #admin/admins 後加的管理者（他們也可能是真客人）；
+     test：1＝管理者標為測試、-1＝管理者明確標為「不是測試」（蓋過自動判定）、0／空＝依自動判定 */
+  Hub.prototype.rqAuto = function (email) { return this.owners().includes(String(email || '').toLowerCase()); };
+  Hub.prototype.rqIsTest = function (r) { if (!r) return false; const t = Number(r.test) || 0; return t === 1 || (t !== -1 && this.rqAuto(r.email)); };
   Hub.prototype.ndCheck = function (now) {
     this.billInit();
     let wm = Number(this.kv(WM_KEY)) || 0;
@@ -162,13 +165,13 @@ export function installNewOrders(Hub) {
       this.rqInit(); this.payInit();
       const ids = (Array.isArray(b.ids) ? b.ids : [b.id]).map(String).filter(Boolean).slice(0, 200);
       if (!ids.length) return this.json(req, { error: 'bad_ids' }, 400);
-      const on = b.test ? 1 : 0, by = String(v.user.email || '').toLowerCase();
+      const on = b.test ? 1 : -1, by = String(v.user.email || '').toLowerCase();
       let n = 0;
       for (const id of ids) {
         const r = this.q('SELECT id, email, type, test FROM sub_requests WHERE id = ?', id)[0]; if (!r) continue;
         if ((Number(r.test) || 0) === on) continue;
         this.q('UPDATE sub_requests SET test = ? WHERE id = ?', on, id); n++;
-        this.payAudit('', 'req_test', by, on ? '' : 'test', on ? 'test' : '', { req: id, type: r.type || 'subscribe', email: r.email });
+        this.payAudit('', 'req_test', by, on === 1 ? '' : 'test', on === 1 ? 'test' : 'not_test', { req: id, type: r.type || 'subscribe', email: r.email });
       }
       return this.json(req, { ok: true, changed: n });
     },
@@ -241,9 +244,8 @@ export function installNewOrders(Hub) {
     try {
       this.rqInit();
       const m = {}; this.q('SELECT id, email, note, type, test, notified_at, closed_at, closed_by FROM sub_requests').forEach((r) => { m[r.id] = r; });
-      const adm = new Set(this.admins());
-      j.requests = (j.requests || []).map((r) => { const x = m[r.id] || {}; const auto = adm.has(String(x.email || r.email || '').toLowerCase());
-        return { ...r, kind: classifyRequest({ ...r, ...x }), test: Number(x.test) === 1 || auto, testAuto: auto && Number(x.test) !== 1, notifiedAt: x.notified_at || 0, closedAt: x.closed_at || 0, closedBy: x.closed_by || '' }; });
+      j.requests = (j.requests || []).map((r) => { const x = m[r.id] || {}; const t = Number(x.test) || 0; const auto = t === 0 && this.rqAuto(x.email || r.email);
+        return { ...r, kind: classifyRequest({ ...r, ...x }), test: t === 1 || auto, testAuto: auto, notifiedAt: x.notified_at || 0, closedAt: x.closed_at || 0, closedBy: x.closed_by || '' }; });
     } catch (e) { /* 欄位補不上就照舊回 */ }
     return this.json(req, j);
   };
