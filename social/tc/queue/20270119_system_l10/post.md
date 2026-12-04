@@ -49,3 +49,13 @@ hook_type: 問句＋反差
 | https://www.gigabyte.com/glossary/server-manufacturing-levels | 第二來源對照（/id/、/za/） | 四層、L10 定義、單獨出貨或進 L11、五項測試（may include）相符；頁面未明寫五項測試屬 L10；五類零件清單未驗到 |
 | https://www.amax.com/server-manufacturing-levels-defined | 第二來源對照（amax.com/?p=3144、medium 轉載） | 相符：Level 10＝Full Server Assembly and Testing |
 | https://channel.equuscs.com/services/integration/ | 第二來源對照（?p=9122） | 不符：Equus 的 Level 10 只有「測試」，組裝在前幾層（文章已改寫） |
+
+### 12-04 夜 白名單開通後逐一點開（第二棒接手）
+| 網址 | 狀態 | 原頁怎麼寫 | 處理 |
+|---|---|---|---|
+| https://channel.equuscs.com/services/integration/ | **已點開** | LEVEL 6 主機板入機殼並通電測試；LEVEL 7「CPU & RAM」含繪圖卡；LEVEL 8 儲存；LEVEL 9 網路卡；LEVEL 10 標題「Testing」，內文「Full assembly of server chassis with full system and component-level testing, OS/Firmware, and software integration, delivered as a fully-integrated server solution」 | ⚠️ **原寫「Level 10 只有測試、組裝在前幾層」不對**：L10 內文也含整機組裝。已改為「L10 標題寫測試、內容同樣是整機組裝與全系統測試；處理器、記憶體、繪圖卡放 Level 7（AMAX 放 Level 9）」，對照表結論、註腳、出處標題同步改 |
+| https://www.amax.com/server-manufacturing-levels-defined | **已點開** | Level 10：Full Server Assembly and Testing（含作業系統與軟體整合） | 相符；AMAX 改為 6933 AMAX-KY 上市公司卡（見 S-03 post.md 同日更正） |
+| https://www.gigabyte.com/glossary/server-manufacturing-levels | 打不開（站方 403） | — | 發文前需用一般瀏覽器點開 |
+
+- 第 37 行「AMAX 查無台股代號」更正：AMAX 屬台灣上市 6933 AMAX-KY 集團（證交所公開資料），已補公司卡與 LOGO；Equus 仍為非上市。IG、Threads、念稿的 L10 寫法「各家寫法與範圍不完全相同」仍成立，不用改。
+- legal_article.md 第 24 點的待核項目，結果以本表為準。

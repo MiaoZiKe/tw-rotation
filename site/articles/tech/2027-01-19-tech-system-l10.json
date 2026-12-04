@@ -166,15 +166,15 @@
      "label": "Equus 官網",
      "tone": "warn",
      "points": [
-      "用自己的分層：Level 10 是「測試」",
-      "組裝放在前幾層",
+      "Level 10 標題寫「測試」，內容同樣是整機組裝、全系統測試與軟體整合",
+      "前面幾層順序不同：處理器、記憶體、繪圖卡放在 Level 7（AMAX 放 Level 9）",
       "網址：https://channel.equuscs.com/services/integration/"
      ],
-     "verdict": "同樣叫 L10，範圍和技嘉、AMAX 不同"
+     "verdict": "L10 都指整機完成，但前面幾層的編號切法不同"
     }
    ],
    "source": "技嘉官網術語頁；AMAX 官網；Equus 官網",
-   "note": "同一個「L10」，三家寫的範圍不一樣；看到編號要回頭看是哪一家的說明。"
+   "note": "三家都把整機完成放在 L10，但中間幾層的編號切法不一樣；看到編號要回頭看是哪一家的說明。"
   },
   {
    "t": "stocks",
@@ -189,11 +189,12 @@
      "logo": "articles/logos/2376.svg"
     },
     {
-     "code": "AMAX",
-     "name": "AMAX",
-     "mkt": "未上市",
-     "biz": "非上市公司，無股票代號。",
-     "why": "官網分層說明，本文輔助出處。"
+     "code": "6933",
+     "name": "AMAX-KY",
+     "mkt": "TWSE",
+     "biz": "AI 高效能運算、液冷整機櫃與伺服器解決方案（台灣上市，2023-11-08 掛牌）。",
+     "why": "官網分層說明（Level 10＝整機組裝與測試），本文輔助出處。",
+     "logo": "articles/logos/6933.png"
     },
     {
      "code": "EQUUS",
@@ -485,18 +486,18 @@
   },
   {
    "title": "伺服器製造層級說明（Level 10＝整機組裝與測試）",
-   "publisher": "AMAX",
+   "publisher": "AMAX（AMAX-KY 6933 集團）",
    "date": "查證日 2026-12-04",
    "url": "https://www.amax.com/server-manufacturing-levels-defined"
   },
   {
-   "title": "伺服器整合服務說明（Equus 自己的分層：Level 10 是測試，組裝在前幾層）",
+   "title": "伺服器整合服務說明（Level 10 標題為測試，內容含整機組裝與全系統測試；處理器與記憶體排在 Level 7）",
    "publisher": "Equus",
    "date": "查證日 2026-12-04",
    "url": "https://channel.equuscs.com/services/integration/"
   }
  ],
- "confidence": "中高：分層與測試項目為技嘉官網術語頁（高，但原文為「可能包含」、範圍依廠商與專案而異）；AMAX、Equus 為輔助來源（中，兩家分層定義與技嘉不同）；裝配順序、燒機時數、各廠分工本文不寫",
+ "confidence": "中高：分層與測試項目為技嘉官網術語頁（高，但原文為「可能包含」、範圍依廠商與專案而異）；AMAX、Equus 為輔助來源（高：12-04 已點開原頁；兩家中間層編號與技嘉不同）；裝配順序、燒機時數、各廠分工本文不寫",
  "status": "published",
  "video": "tech-system-l10（科技透明圈每日短影片）"
 }
