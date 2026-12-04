@@ -22,3 +22,10 @@ genscript.py →（silent-timeline）→ 配音 `NODE_USE_ENV_PROXY=1 bash scrip
 ## 上游總覽 v6 現況（12-04）
 - ai-mp4：`claude/tech-upstream-v6`（cdaff97），成片 `renders/tech-upstream.v6.mp4`（Actions run 47249284549；109.73 秒、3292 幀）。
 - tw-rotation：`claude/tc-upstream-v6`，排程 2027-01-23 18:00，status draft，待 art-director 審片與 Andy 看片 PASS。
+
+## v7 重配（Andy 12-04 退件 v6）待接手
+- 退件：「義隆」仍念成「以」龍；「種」不標準；步調太快、畫面切太快；外商要念名；配之前先規劃審閱。lessons 第 123 條。
+- 規劃：ai-mp4 `videos/tech-upstream/plan-v7.md`（分支 claude/tech-upstream-v6，95ecbdc），審閱結論 `plan-v7-review.md`（reviewer 審中）。新關卡 `scripts/three/tone-check.py`、試配 `scripts/three/pron-trial.sh`、`tts-subst.json` toneWatch。
+- 卡點：gemini-2.5-flash-preview-tts 當日額度被 v6 九抽用完（429），台北 16:00 重置。重置後在 ai-mp4 根目錄跑 `NODE_USE_ENV_PROXY=1 bash scripts/three/pron-trial.sh tech-upstream`，結果填 plan-v7.md 第 2.3 節，勝出短句（renders/v7-pron/trial/）先傳 Andy 聽。
+- 注意：同一替身字每抽聲調不同，只換字擋不住 → 整支配音每抽都跑 tone-check，不過就重抽（上限照規劃）；不要用迴圈連抽覆蓋。
+- 之後：整支配音（步調照 plan-v7 第 3 節）→ render-chunks → art-director 每 0.5 秒逐幀審 → 換 queue mp4／cover → Andy 看片 PASS 才 approved（排程 2027-01-23 18:00）。
