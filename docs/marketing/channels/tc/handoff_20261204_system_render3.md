@@ -14,3 +14,9 @@
 2. （已完成 12-04）兩集念稿「種」改方案 B：S-01 062e510、S-02 5432e2a（genscript.py、script.json、_tts.txt）。S-01 比喻卡標題同步改「第一類／第二類」；S-02 畫面標籤「100 多種組合（輝達說法）」照 script.md 保留（兩項第四棒 12-04 16:23 裁定同意；重配重排渲染後要截 S-01 比喻卡給第四棒）。storyboard／timeline／tts-manifest 仍是舊字，重配時由流程重產。
 3. 兩集試配（pron-trial 系統廠版）；Andy 點頭讀音短檔前不跑整支。
 4. 全程：畫面定版不動（S-01 全過、S-02 8d30b78），status draft，不發文、不改排程。
+
+## 12-04 17:45 自查補做（第五棒要求對照 video_rules／lessons）
+- 樣本補逐字對齊：60／60、信心 0.956；低分「一」「寫」「替」已切人耳短檔（AI-Mp4 S-01 分支 sample-s4/，最新 commit 見 ls-remote）。
+- 音高 137 Hz 超出聲音第 1 條 112～126：整支一律走 tts-pitch-take／tts-gate-take 門檻。
+- 明天試配已備好：AI-Mp4 claude/tech-system-refdesign 1e60af3 `videos/tech-system-refdesign/v7-pron/`（cand-r1／r2、toneWatch-system.json、README 執行步驟，2 次請求）。
+- 外商念名比對（規劃第 4 節）：S-01 畫面公司名＝廣達、仁寶、鴻海，S-02＝輝達、華碩、技嘉，全都有念；MGX／HGX 為英文縮寫只放標籤不念（聲音第 18 條）；無 Grace、英特爾、超微、蘋果。外商卡 ≥2.5 秒待重配後 pace-check。
