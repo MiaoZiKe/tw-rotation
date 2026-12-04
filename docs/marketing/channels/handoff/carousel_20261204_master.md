@@ -12,3 +12,12 @@
 - 12/9 退修由我的子 agent 做：第3頁補「元」、第2頁虛線與標籤、封面口徑。
 - 保底排程綁我：中午輪播 trig_017EjR3f8mmGYQM7WaJBkinz、留言補跑 trig_01UEKPG1hFpKKWLpFPZhHU4L，每晚發文保底與週日討論待確認綁定。
 - 本機字型：缺 Noto CJK，用 /root/.fonts 的 Noto TC 頂替（換容器要重裝，見 carousel_20261204.md）；git pull 很慢請背景跑；src/tmp 暫存不提交。
+
+## 更新（12-05 台北，前文 25 萬，請總主控換新）
+- Andy 放行：四篇輪播 meta 已 approved（總主控 5bb0cbb5b），排 12/7～12/10 各 12:27；已把四篇各 3 頁圖附檔傳給 Andy。
+- Andy 規定：「所有子頻道 好了就放上來給我預覽」；「以後有完整旁白 就連同影片一起組好放給我預覽」（已寫進 plan_202611_影片為主.md 末段，已通知 Reels 室）。新成品一出就 SendUserFile 附檔並回報總主控一行。
+- 子室：④輪播 session_018gakVSeGeaPadgM3Qkm52L（前文將滿，已停工，12/11 不做）；④Reels session_018gakVR17iSx7TZ57vJE3Ji（待 12/5 20:27 確認 20261205v_bonus posted 後回報）。
+- 待辦：12/7 起中午輪播發出後回報連結；每晚保底、週日討論排程是否綁定新主控要確認；Andy「發不完就先暫停」＝存量發完即停。
+
+## 交接完成（12-05 台北）
+新④頻道主控 session_018gakVSegDHFfZ7wiJzysMT 接手；④4 個排程已由總主控改綁新室。子室 id 不變（輪播 session_018gakVSeGeaPadgM3Qkm52L 停工、Reels session_018gakVR17iSx7TZ57vJE3Ji 暫停）。新增規定：配音一支只配一次、偏差用後製校、不重抽，音高門檻由 Reels 室恢復製作時量測後寫入 plan 影片規範末段。本室無未推改動。

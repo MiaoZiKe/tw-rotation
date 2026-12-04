@@ -36,6 +36,20 @@ jobs:
         run: python -m pytest tests/test_backtest.py tests/test_backtest_parity.py -q
       - name: 產分片、跑引擎、量 node 與瀏覽器 Worker
         run: python scripts/bt_bench.py --years ${{ matrix.years }} --out part_${{ matrix.years }}.json
+      - name: 驗證分片大小、基準檔，並用真實資料走前端同一條路徑跑 1／3／5 年（只在 5 年那一路跑，已含全部分片）
+        if: matrix.years == 5
+        run: |
+          python -c "from pipeline.compute import bt_panel; bt_panel.build_from_lake(start='2020-01-01')"
+          python - <<'PY'
+          import json, gzip, pathlib
+          d = pathlib.Path('site/data/bt'); man = json.loads((d / 'bt_manifest.json').read_text())
+          big = [(s['file'], s['gz_kb']) for s in man['shards'] if s['gz_kb'] > 2048]
+          print('分片：', [(s['file'], s['gz_kb']) for s in man['shards']])
+          assert not big, f'有分片壓縮後超過 2MB 門檻（應已切上下半年）：{big}'
+          assert (d / 'bt_bench.json').exists(), '沒有 bt_bench.json（對比 0050 用）'
+          PY
+          node tests/fixtures/bt_parity/run_real.js site/data/bt
+          python tests/fixtures/bt_parity/worker_smoke.py
       - uses: actions/upload-artifact@v4
         with:
           name: bt-part-${{ matrix.years }}

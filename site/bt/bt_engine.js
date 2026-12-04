@@ -1,3 +1,32 @@
+/* ============================ 給前端的使用說明（README） ============================
+ * 檔案：bt_api.js（主執行緒入口）→ bt_worker.js（Worker）→ bt_core.js 載入解碼、bt_cond.js 條件、bt_engine.js 引擎、bt_run.js 組結果。
+ * 前端只需要載入 site/bt/bt_api.js（用 <script src>）；其餘由 Worker importScripts。
+ *
+ *   TwBt.run({ spec, period, cfg }, { onProgress }) → Promise<result>
+ *     spec   ＝ { conds: [ { t, p:{參數}, op, v, tf } ... ] }   與 site/strategy_params.js 的條件物件同形（所有條件 AND）
+ *              t：ma_pos ma_align ma_cross k_level kd_cross rsi rsi_cross macd macd_cross boll vol_ratio ret_n vola new_high bias（技術面 15 種）
+ *              tf：'D' 日（預設）／'W' 週／'M' 月／'Q' 季／'Y' 年（只用已收完的 K 棒）；'H1'、'H4' 反灰
+ *              op／v：數值型條件（k_level rsi vol_ratio ret_n vola bias）的比較與門檻
+ *     period ＝ { years: 1 | 3 | 5 }（預設 1）或 { start:'YYYY-MM-DD', end:'YYYY-MM-DD' }（end 可省略＝最新）
+ *     cfg    ＝ 進出場與成本（全可省略）：exitOnCond（條件轉不成立隔日開盤出，預設 true）、fixedDays、stop／take（0.08＝8%）、
+ *              maxHold（預設 60）、maxPos（同時持有檔數 3～30，預設 10；null＝不限）、feeDiscount（6 折填 0.6）、slip（預設 0.001）
+ *     onProgress ＝ function({loaded,total,file,fromCache,bytes})，載入分片時每片一次
+ *   TwBt.check(conds) → Promise<{ok, status:[{ok,reason}], blocked:[{index,reason}]}>：哪些條件要反灰、原因（不載資料，很快）
+ *
+ * 結果 result：
+ *   result.ok === false → result.refused 是要顯示給使用者的原因（條件不能回測、資料不夠暖機、期間太短…），其餘欄位沒有
+ *   result.summary：{ win_rate（樣本<10 為 null）, win_rate_raw, n_closed（勝率的樣本數，一定要並排顯示）, sample_note（'樣本不足'｜'樣本偏少…'｜''）,
+ *                    annual（期間<180 天為 null）, cum_ret, mdd, mdd_peak, mdd_trough, profit_factor, payoff, avg_ret, median_ret,
+ *                    avg_hold, avg_mae, avg_gross, cost_drag（每筆平均被成本吃掉多少）, n_open, n_portfolio（實際進組合的筆數）, utilization,
+ *                    bench_cum／bench_annual／bench_mdd／excess（對比 0050 還原價買進持有；缺資料時沒有這幾欄）, period_days, worst5[] }
+ *   result.trades[]：逐筆（全部訊號，不受持股上限影響）{ code, signal_date, entry_date, exit_date, entry_px, exit_px（含滑價）, gross, net（已扣成本）,
+ *                    hold_days, reason（cond｜stop｜take｜fixed｜maxhold｜delist｜open_end）, status（closed｜open）, mae, mfe, in_portfolio }
+ *   result.byCode：{ 代號: { n, wins, sum_net, idx:[trades 的索引] } }  → 點清單某檔看進出場
+ *   result.series：{ dates, equity（起始 100）, drawdown（≤0 的比例）, bench_equity, bench_drawdown }（淨值與回撤，K 線下方回撤圖用）
+ *   result.stats／condInfo／timing／period／notes：排除筆數（漲停買不到、還原異常…）、每個條件有幾檔股票算得出來（0＝K 棒不足）、耗時、實際起訖、固定提醒文字
+ * 規則與成本（紅線）：訊號收盤後產生、隔日開盤成交；手續費 0.1425%×折數、證交稅 0.3%、滑價單邊 0.1%；勝率一律與賺賠比、獲利因子、MDD、樣本數並列。
+ * 改這個檔或 bt_cond.js，要同步改 pipeline/compute/backtest.py／bt_cond.py 並跑 tests/test_backtest_parity.py。
+ * ====================================================================================== */
 /* 回測引擎（JS，與 pipeline/compute/backtest.py 逐行對應）。
  * 輸入：decode() 的結果＋逐檔進出場條件（0/1 陣列）＋設定。輸出：逐筆交易、組合淨值、摘要。
  * 規則（與 Python 相同，改任何一邊都要同步並重跑 tests/test_backtest_parity.py）：
