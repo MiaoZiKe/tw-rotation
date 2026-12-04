@@ -14,7 +14,7 @@
 <!-- 網頁版號（Andy 2026-09-16：「每次說有更新，但打開來跟原本一樣，網頁需要新增版號」）。
      部署前由 scripts/stamp_assets.py 換成「commit 前 7 碼|建置時間(台北)」；
      本機開發時維持 dev。前端讀這裡，畫在右上角與頂端橫幅，讓「換版了沒」用看的就知道。 -->
-<meta name="tw:build" content="dev|">
+<meta name="tw:build" content="2026-12-05（local）|06:08">
 <!-- commit 短碼另外放：版號改成「日期＋第幾版」之後，短碼移到徽章的連結與 tooltip -->
 <meta name="tw:commit" content="">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,14 +25,14 @@
      整頁載入的那一刻，在所有程式讀 localStorage 之前把「圖表檢視設定」類的鍵清掉。
      一定要排在所有 script 最前面（預覽版的 preview_boot.js 除外，它會插得更早、先把 localStorage 換成加前綴的殼）。
      主題、自選、登入、手繪線這些不清 —— 分類與理由寫在 viewreset.js 開頭。 -->
-<script src="viewreset.js"></script>
+<script src="viewreset.js?v=20261204220818"></script>
 <!-- ★ 2026-10-16（Andy：「登入後會一直卡住這畫面，協助自動跳主畫面」）：App 內建瀏覽器關不掉登入小視窗時，Worker 會整頁換回網站並帶 #twn=<一次性代碼>。
      在路由開始之前把代碼收進 sessionStorage、網址換成 #overview，account.js 開機時照「整頁跳轉回來」的流程去 /auth/redeem 換權杖。 -->
 <script>(function(){try{var m=/^#twn=([A-Za-z0-9_-]{22,64})$/.exec(location.hash||'');if(!m)return;sessionStorage.setItem('tw.acct.n',m[1]);history.replaceState(null,'',location.pathname+location.search+'#overview');}catch(e){}})();</script>
 <!-- ★ 2026-10-06 即時僅管理者（Andy：「所有的即時功能，只有在我這帳號才會出現，其他帳號都隱藏」，DECISIONS #326）：
      唯一的閘門。要在 <body> 之前跑：<html> 先掛好 live-on（只有管理者），訪客第一幀就看不到任何即時 UI，不會先閃一下。
      它讀登入快取（跟 account.js 同一份 localStorage），所以排在 viewreset.js 後面就好（viewreset 不清登入）。 -->
-<script src="livegate.js"></script>
+<script src="livegate.js?v=20261204220818"></script>
 <!-- 主題要在畫面畫出來之前就決定，不然每次開頁都會先閃一下另一個顏色。
      ★ 2026-10-18（Andy：「幫我將頁面Default 為 亮色 晚上12:00-05:00 為黑色 網頁手機版都是」，DECISIONS #360）：
      · 沒有手動選過＝自動：看瀏覽者本機時鐘，00:00～04:59 深色、其餘淺色（觀眾在台灣，本機時間＝台北時間）。
@@ -5575,86 +5575,87 @@ h3 .howbtn.pop{font-family:inherit}
 @media (min-width:641px){#skChartCard>#skAi{display:none!important}}
 </style>
 <!-- 設計 v4 的骨架＋三套主題變數（docs/design_v4/01_設計系統.md）。放在內嵌樣式之後才蓋得過（<head> 那段 script 一定會掛 data-theme4）。 -->
-<link rel="stylesheet" href="theme4.css">
-<link rel="stylesheet" href="theme5c.css">
+<link rel="stylesheet" href="theme4.css?v=20261204220818">
+<link rel="stylesheet" href="theme5c.css?v=20261204220818">
 <!-- 版面 v2 結構（左側導覽、頁首、本頁功能跳轉列、手機頁名與線條圖示）。只排版、不寫任何色值，顏色全部吃上面 theme4.css 的變數，所以放在它後面。 -->
-<link rel="stylesheet" href="layout4.css">
-<link rel="stylesheet" href="flowcheck.css"><link rel="stylesheet" href="flowcheck3.css"><link rel="stylesheet" href="flowcheck4.css"><!-- 2026-10-30 流向驗證頁 #flowcheck（手機規則在 m4/20261030-flowcheck.css） -->
-<link rel="stylesheet" href="fearcard.css"><!-- 2026-11-06 總覽恐慌指數卡（site/fearcard.js） -->
-<link rel="stylesheet" href="riskflag.css"><!-- 2026-11-09 風險警示牌：注意股／處置股（site/riskflag.js；手機規則在 m4/20261109-riskflag.css） -->
-<link rel="stylesheet" href="peerval.css"><!-- 2026-11-09 族群同業估值位階（site/peerval.js；手機規則在 m4/20261109-peerval.css） -->
-<link rel="stylesheet" href="mobile4.css">
+<link rel="stylesheet" href="layout4.css?v=20261204220818">
+<link rel="stylesheet" href="flowcheck.css?v=20261204220818"><link rel="stylesheet" href="flowcheck3.css?v=20261204220818"><link rel="stylesheet" href="flowcheck4.css?v=20261204220818"><!-- 2026-10-30 流向驗證頁 #flowcheck（手機規則在 m4/20261030-flowcheck.css） -->
+<link rel="stylesheet" href="fearcard.css?v=20261204220818"><!-- 2026-11-06 總覽恐慌指數卡（site/fearcard.js） -->
+<link rel="stylesheet" href="riskflag.css?v=20261204220818"><!-- 2026-11-09 風險警示牌：注意股／處置股（site/riskflag.js；手機規則在 m4/20261109-riskflag.css） -->
+<link rel="stylesheet" href="peerval.css?v=20261204220818"><!-- 2026-11-09 族群同業估值位階（site/peerval.js；手機規則在 m4/20261109-peerval.css） -->
+<link rel="stylesheet" href="mobile4.css?v=20261204220818">
 <!-- m4:css 開始（scripts/m4_css_links.py 依 site/m4/*.css 檔名排序產生，不要手改；合併撞到這段就重跑那支） -->
-<link rel="stylesheet" href="m4/20261016-01-card-frame.css">
-<link rel="stylesheet" href="m4/20261016-02-3d-noselect.css">
-<link rel="stylesheet" href="m4/20261016-03-trust-scatter.css">
-<link rel="stylesheet" href="m4/20261016-04-etf-combo.css">
-<link rel="stylesheet" href="m4/20261016-05-etf-amt.css">
-<link rel="stylesheet" href="m4/20261016-06-chain.css">
-<link rel="stylesheet" href="m4/20261016b-fix.css">
-<link rel="stylesheet" href="m4/20261016c-artnav.css">
-<link rel="stylesheet" href="m4/20261016d-kinfo.css">
-<link rel="stylesheet" href="m4/20261016e-opaque.css">
-<link rel="stylesheet" href="m4/20261016f-artsched-v2.css">
-<link rel="stylesheet" href="m4/20261017-jobstage.css">
-<link rel="stylesheet" href="m4/20261019-ntbell.css">
-<link rel="stylesheet" href="m4/20261019-stock-link.css">
-<link rel="stylesheet" href="m4/20261020-futpages.css">
-<link rel="stylesheet" href="m4/20261020-instmode.css">
-<link rel="stylesheet" href="m4/20261020-insttoday.css">
-<link rel="stylesheet" href="m4/20261020-margin-fut.css">
-<link rel="stylesheet" href="m4/20261020-market-r3.css">
-<link rel="stylesheet" href="m4/20261024-siph-chain.css">
-<link rel="stylesheet" href="m4/20261025-tc.css">
-<link rel="stylesheet" href="m4/20261026-premarket-tab.css">
-<link rel="stylesheet" href="m4/20261026-tc-charts.css">
-<link rel="stylesheet" href="m4/20261027-articles-tabs6.css">
-<link rel="stylesheet" href="m4/20261027-tc-logo-fit.css">
-<link rel="stylesheet" href="m4/20261028-articles-news-align.css">
-<link rel="stylesheet" href="m4/20261028-lab.css">
-<link rel="stylesheet" href="m4/20261028-tc-delete.css">
-<link rel="stylesheet" href="m4/20261028-tc-fab-gap.css">
-<link rel="stylesheet" href="m4/20261028-tc-pay-compact.css">
-<link rel="stylesheet" href="m4/20261029-lab-futures.css">
-<link rel="stylesheet" href="m4/20261029-lab-std.css">
-<link rel="stylesheet" href="m4/20261030-flowcheck.css">
-<link rel="stylesheet" href="m4/20261030-lab-ux.css">
-<link rel="stylesheet" href="m4/20261031-etf-tabcolor.css">
-<link rel="stylesheet" href="m4/20261031-lab-final.css">
-<link rel="stylesheet" href="m4/20261031-tc-search.css">
-<link rel="stylesheet" href="m4/20261101-flowcheck3.css">
-<link rel="stylesheet" href="m4/20261101-flowcheck4.css">
-<link rel="stylesheet" href="m4/20261101-promo.css">
-<link rel="stylesheet" href="m4/20261101-searchclear.css">
-<link rel="stylesheet" href="m4/20261101-survey.css">
-<link rel="stylesheet" href="m4/20261102-consent-strip.css">
-<link rel="stylesheet" href="m4/20261102-diagram-rows.css">
-<link rel="stylesheet" href="m4/20261102-flowcheck-admin.css">
-<link rel="stylesheet" href="m4/20261102-ind-audit.css">
-<link rel="stylesheet" href="m4/20261102-relgraph.css">
-<link rel="stylesheet" href="m4/20261102-topbar-quota.css">
-<link rel="stylesheet" href="m4/20261104-channels.css">
-<link rel="stylesheet" href="m4/20261106-fearcard.css">
-<link rel="stylesheet" href="m4/20261109-channel-scores.css">
-<link rel="stylesheet" href="m4/20261109-eventstudy.css">
-<link rel="stylesheet" href="m4/20261109-peerval.css">
-<link rel="stylesheet" href="m4/20261109-portfolio.css">
-<link rel="stylesheet" href="m4/20261109-riskflag.css">
-<link rel="stylesheet" href="m4/20261109-sharecard.css">
-<link rel="stylesheet" href="m4/20261110-restart.css">
-<link rel="stylesheet" href="m4/20261111-修訂值.css">
-<link rel="stylesheet" href="m4/20261115-articles-tabs7.css">
-<link rel="stylesheet" href="m4/20261115-channel-logo.css">
-<link rel="stylesheet" href="m4/20261116-文章影片.css">
-<link rel="stylesheet" href="m4/20261202-nwbtn.css">
-<link rel="stylesheet" href="m4/20261202-tc-ig.css">
-<link rel="stylesheet" href="m4/20261202-topbar-right.css">
-<link rel="stylesheet" href="m4/20261202-站主頂欄.css">
-<link rel="stylesheet" href="m4/20261204-strategy-params.css">
+<link rel="stylesheet" href="m4/20261016-01-card-frame.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261016-02-3d-noselect.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261016-03-trust-scatter.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261016-04-etf-combo.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261016-05-etf-amt.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261016-06-chain.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261016b-fix.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261016c-artnav.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261016d-kinfo.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261016e-opaque.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261016f-artsched-v2.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261017-jobstage.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261019-ntbell.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261019-stock-link.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261020-futpages.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261020-instmode.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261020-insttoday.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261020-margin-fut.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261020-market-r3.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261024-siph-chain.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261025-tc.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261026-premarket-tab.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261026-tc-charts.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261027-articles-tabs6.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261027-tc-logo-fit.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261028-articles-news-align.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261028-lab.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261028-tc-delete.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261028-tc-fab-gap.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261028-tc-pay-compact.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261029-lab-futures.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261029-lab-std.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261030-flowcheck.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261030-lab-ux.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261031-etf-tabcolor.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261031-lab-final.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261031-tc-search.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261101-flowcheck3.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261101-flowcheck4.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261101-promo.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261101-searchclear.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261101-survey.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261102-consent-strip.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261102-diagram-rows.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261102-flowcheck-admin.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261102-ind-audit.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261102-relgraph.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261102-topbar-quota.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261104-channels.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261106-fearcard.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261109-channel-scores.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261109-eventstudy.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261109-peerval.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261109-portfolio.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261109-riskflag.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261109-sharecard.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261110-restart.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261111-修訂值.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261115-articles-tabs7.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261115-channel-logo.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261116-文章影片.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261202-nwbtn.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261202-tc-ig.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261202-topbar-right.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261202-站主頂欄.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261204-strategy-params.css?v=20261204220818">
+<link rel="stylesheet" href="m4/20261205-etf-修復.css?v=20261204220818">
 <!-- m4:css 結束 -->
 <!-- ★ 2026-10-03 一屏看完（DECISIONS #308，fit.css／fit.js）：每張圖表卡完整落在一屏可視高度內，只動桌機（≥821）的卡高與圖高。 -->
-<link rel="stylesheet" href="fit.css">
-<link rel="stylesheet" href="explore.css">
+<link rel="stylesheet" href="fit.css?v=20261204220818">
+<link rel="stylesheet" href="explore.css?v=20261204220818">
 </head>
 <body>
 <header class="topbar">
@@ -6147,59 +6148,59 @@ h3 .howbtn.pop{font-family:inherit}
 <!-- drawtools.js 要排在 chart.js 前面：KChart.enableDrawing() 與 KUtil.DRAW_* 都從它拿（DECISIONS #289） -->
 <script src="vendor/echarts.min.js"></script>
 <script src="vendor/lightweight-charts.js"></script>
-<script src="protect.js"></script><!-- 2026-10-16 全站防複製＋浮水印「哩股哩股」（Andy：「所有分頁 圖表 內容，且不可被複製，都需要浮水印」）：要在兩個圖表庫之後、chart.js／app.js 之前，才包得到 echarts.init 與 createChart -->
-<script src="timegrid.js"></script><!-- 時間軸垂直分隔線的共用邏輯（DECISIONS #337）：要在 chart.js 與 app.js 之前 -->
-<script src="drawtools.js"></script>
-<script src="chart.js"></script>
+<script src="protect.js?v=20261204220818"></script><!-- 2026-10-16 全站防複製＋浮水印「哩股哩股」（Andy：「所有分頁 圖表 內容，且不可被複製，都需要浮水印」）：要在兩個圖表庫之後、chart.js／app.js 之前，才包得到 echarts.init 與 createChart -->
+<script src="timegrid.js?v=20261204220818"></script><!-- 時間軸垂直分隔線的共用邏輯（DECISIONS #337）：要在 chart.js 與 app.js 之前 -->
+<script src="drawtools.js?v=20261204220818"></script>
+<script src="chart.js?v=20261204220818"></script>
 <!-- ★ 2026-10-04 首頁瘦身（第二階段）：剖析圖（diagrams.js＋dg/*）、3D（three3d.js、themes3d.js）、產業／個股頁（industry.js）
      合計約 3.8MB，總覽首屏一支都用不到，改成「用到才載入」：route() 進 #industry／#stock／#heatmap、題材剖析圖、自選展開 K 線前
      先 await TwLazy.load('ind'|'thm')（期間顯示「載入中」骨架）。清單寫在 <template> 裡而不是 JS 裡，
      是為了讓 stamp_assets.py 照樣掃到 src= 加版本戳（template 裡的 script 不會執行）；順序＝執行順序（async=false）：
      diagrams.js 一定在 dg/* 與 themes3d.js 之前、dg/* 一定在 industry.js 之前（它讀 DiagramSlots）。 -->
 <template id="lazy-ind">
-<script src="diagrams.js"></script>
-<script src="dg/pcb_rigid.js"></script>
-<script src="dg/ic_substrate.js"></script>
-<script src="dg/ai_adv_packaging.js"></script>
-<script src="dg/liquid_cooling.js"></script>
-<script src="dg/air_cooling.js"></script>
-<script src="dg/panel.js"></script>
-<script src="dg/switch_wireless.js"></script>
-<script src="dg/server_psu.js"></script>
-<script src="dg/ai_interconnect.js"></script>
-<script src="dg/power_inductor.js"></script>
-<script src="dg/wide_bandgap.js"></script>
-<script src="dg/petrochemical.js"></script>
-<script src="dg/heavy_electric.js"></script>
-<script src="dg/foundry.js"></script>
-<script src="dg/silicon_wafer.js"></script>
-<script src="dg/hbm.js"></script>
-<script src="dg/memory_module.js"></script>
-<script src="dg/motion_control.js"></script>
-<script src="dg/machine_tool.js"></script>
-<script src="dg/alum_cap.js"></script>
-<script src="dg/circuit_protection.js"></script>
-<script src="dg/cyber_security.js"></script>
-<script src="dg/cloud_msp.js"></script>
-<script src="dg/saas.js"></script>
-<script src="dg/ecommerce.js"></script>
-<script src="dg/bank.js"></script>
-<script src="dg/life_fhc.js"></script>
-<script src="dg/securities_fhc.js"></script>
-<script src="dg/siph_cpo.js"></script>
-<script src="three3d.js"></script>
-<script src="bigsmall.js"></script>
-<script src="eventstudy.js"></script>
-<script src="industry.js"></script>
+<script src="diagrams.js?v=20261204220818"></script>
+<script src="dg/pcb_rigid.js?v=20261204220818"></script>
+<script src="dg/ic_substrate.js?v=20261204220818"></script>
+<script src="dg/ai_adv_packaging.js?v=20261204220818"></script>
+<script src="dg/liquid_cooling.js?v=20261204220818"></script>
+<script src="dg/air_cooling.js?v=20261204220818"></script>
+<script src="dg/panel.js?v=20261204220818"></script>
+<script src="dg/switch_wireless.js?v=20261204220818"></script>
+<script src="dg/server_psu.js?v=20261204220818"></script>
+<script src="dg/ai_interconnect.js?v=20261204220818"></script>
+<script src="dg/power_inductor.js?v=20261204220818"></script>
+<script src="dg/wide_bandgap.js?v=20261204220818"></script>
+<script src="dg/petrochemical.js?v=20261204220818"></script>
+<script src="dg/heavy_electric.js?v=20261204220818"></script>
+<script src="dg/foundry.js?v=20261204220818"></script>
+<script src="dg/silicon_wafer.js?v=20261204220818"></script>
+<script src="dg/hbm.js?v=20261204220818"></script>
+<script src="dg/memory_module.js?v=20261204220818"></script>
+<script src="dg/motion_control.js?v=20261204220818"></script>
+<script src="dg/machine_tool.js?v=20261204220818"></script>
+<script src="dg/alum_cap.js?v=20261204220818"></script>
+<script src="dg/circuit_protection.js?v=20261204220818"></script>
+<script src="dg/cyber_security.js?v=20261204220818"></script>
+<script src="dg/cloud_msp.js?v=20261204220818"></script>
+<script src="dg/saas.js?v=20261204220818"></script>
+<script src="dg/ecommerce.js?v=20261204220818"></script>
+<script src="dg/bank.js?v=20261204220818"></script>
+<script src="dg/life_fhc.js?v=20261204220818"></script>
+<script src="dg/securities_fhc.js?v=20261204220818"></script>
+<script src="dg/siph_cpo.js?v=20261204220818"></script>
+<script src="three3d.js?v=20261204220818"></script>
+<script src="bigsmall.js?v=20261204220818"></script>
+<script src="eventstudy.js?v=20261204220818"></script>
+<script src="industry.js?v=20261204220818"></script>
 </template>
 <!-- 10-19 文章內嵌 3D（articles.js scene 區塊）：只要 three3d.js，不必拖整包產業頁（industry.js＋dg/*）。
      同一個 src → TwLazy 的快取跟 lazy-ind 共用，之後進產業頁不會再抓一次。 -->
 <template id="lazy-r3d">
-<script src="three3d.js"></script>
+<script src="three3d.js?v=20261204220818"></script>
 </template>
 <template id="lazy-thm">
-<script src="diagrams.js"></script>
-<script src="themes3d.js"></script>
+<script src="diagrams.js?v=20261204220818"></script>
+<script src="themes3d.js?v=20261204220818"></script>
 </template>
 <script>
 /* 用到才載入（見上面的 template）。同一支只抓一次；失敗的那支下次會重抓。 */
@@ -6225,112 +6226,112 @@ return {load:load,ready:ready,srcs:srcs};})();
      supply_chain.yaml 裡沒有 financial 這條鏈，所以這三張一個 data-seg 都沒掛（各自的檔頭有寫）。 -->
 <!-- 積木（docs/feature_modules.md §4.1）：一塊一支檔，擋掉任何一支整站照常（原則三）。
      呼叫端都在執行期才讀 window.<積木>，順序只要在 industry.js／app.js 之前就好。 -->
-<script src="blocks/broker_views.js"></script>
-<script src="blocks/stock_signal.js"></script>
-<script src="blocks/stock_ai.js"></script>
+<script src="blocks/broker_views.js?v=20261204220818"></script>
+<script src="blocks/stock_signal.js?v=20261204220818"></script>
+<script src="blocks/stock_ai.js?v=20261204220818"></script>
 <!-- 積木清單：app.js 的手機分段表（MIA_PAGER）由它產生，所以一定要在 app.js 之前。 -->
-<script src="modules.js"></script>
+<script src="modules.js?v=20261204220818"></script>
 <!-- ★ 2026-09-28 卡片標題小圖示（Andy：「每個標題都新增小圖示，增加互動性，且需要對應配色」）。
      自己掛 MutationObserver，標題晚畫也補得到；規則在 docs/design_title_icons.md。 -->
-<script src="icons.js"></script>
-<script src="livek.js"></script>
+<script src="icons.js?v=20261204220818"></script>
+<script src="livek.js?v=20261204220818"></script>
 <!-- ★ 2026-09-24 設計系統 v2 第 6 批：頁尾免責聲明、法律頁、同意橫幅、平台導覽。
      開關在 legal_config.js（條款空格填完＋enabled:true 才啟用橫幅）。必須在 app.js 之前：
      route() 第一次跑的時候就要問得到 window.TwLegal。 -->
-<script src="legal_config.js"></script>
+<script src="legal_config.js?v=20261204220818"></script>
 <!-- ★ 2026-11-10 冷啟動總開關（Andy 11-10 核可）：價格／結帳／升級字樣一鍵切換，開賣只改 coldstart_config.js 的 enabled；備援網址 github.io 永遠冷啟動。 -->
-<script src="coldstart_config.js"></script>
-<script src="legal.js"></script>
+<script src="coldstart_config.js?v=20261204220818"></script>
+<script src="legal.js?v=20261204220818"></script>
 <!-- ★ 2026-09-27 會員登入／自選五分頁／使用統計（DECISIONS #270）。account_config.js 的 api 是空的（repo 裡永遠是空的，部署時依 Secret 覆寫）就只剩本機自選清單，
      不連任何外部服務。必須在 app.js 之前：route() 第一次跑就要問得到 window.TwAccount（#admin）；mobile3.js 要用 window.TwWatch。 -->
-<script src="watchlists.js"></script>
-<script src="account_config.js"></script>
-<script src="ownertools.js"></script><!-- 2026-11-01 站主工具：錄影模式（隱藏名稱），只有站主；account.js 之前 -->
-<script src="account.js"></script>
-<script src="owner_preview.js"></script><!-- 2026-12-02 站主身分預覽＋次數模擬：要緊接 account.js（包住 TwAccount.user／call，其他模組之前） -->
-<script src="datagw.js"></script><!-- 付費資料閘道（docs/datagw_plan.md）；沒設定時完全不動作 -->
+<script src="watchlists.js?v=20261204220818"></script>
+<script src="account_config.js?v=20261204220818"></script>
+<script src="ownertools.js?v=20261204220818"></script><!-- 2026-11-01 站主工具：錄影模式（隱藏名稱），只有站主；account.js 之前 -->
+<script src="account.js?v=20261204220818"></script>
+<script src="owner_preview.js?v=20261204220818"></script><!-- 2026-12-02 站主身分預覽＋次數模擬：要緊接 account.js（包住 TwAccount.user／call，其他模組之前） -->
+<script src="datagw.js?v=20261204220818"></script><!-- 付費資料閘道（docs/datagw_plan.md）；沒設定時完全不動作 -->
 <!-- ★ 2026-10-02 會員功能權限（DECISIONS #288）：features.js＝功能清單（資料）、perm.js＝依「我」的權限蓋鎖頭。
      要在 account.js 之後（perm.js 問 TwAccount 我是誰）；會員功能沒設定時全部照預設＝全開，不連任何地方。 -->
-<script src="features.js"></script>
-<script src="plan_presets.js"></script><!-- 2026-10-07 建議方案（#admin/perm「套用建議方案」讀；資料而已，不自動生效）-->
+<script src="features.js?v=20261204220818"></script>
+<script src="plan_presets.js?v=20261204220818"></script><!-- 2026-10-07 建議方案（#admin/perm「套用建議方案」讀；資料而已，不自動生效）-->
 <!-- ★ 2026-10-06 分頁拖曳排序（全站自動掛載，見檔頭）：要在各頁分頁列畫出來之前就開始觀察 -->
-<script src="tabdrag.js"></script>
+<script src="tabdrag.js?v=20261204220818"></script>
 <!-- 2026-10-07 額度／開通共用卡片（perm.js、quota.js、watchlists.js 都用它，要在 perm.js 之前）-->
-<script src="qcard.js"></script>
-<script src="perm.js"></script>
+<script src="qcard.js?v=20261204220818"></script>
+<script src="perm.js?v=20261204220818"></script>
 <!-- ★ 2026-10-05（sub-v1）訂閱頁＋方案徽章（pricing.js，含共用小工具 TwSub，要排第一）、每日瀏覽次數（quota.js）、
      右下角客服與意見反饋（support.js）、通知中心（notices.js）。要在 perm.js 之後（讀 TwPerm）、app.js 之前（登記 TwSubRoutes）。 -->
-<script src="pricing.js"></script>
-<script src="quota.js"></script>
-<script src="grants.js"></script><!-- 2026-10-09 體驗額度（被鎖功能的「體驗剩 N 次／繼續看」、總覽活動橫幅、活動辦法；沒有活動時不插任何節點） -->
-<script src="support.js"></script>
-<script src="bibi.js"></script><!-- 2026-10-11 比比：情境待機（假日／週末／深夜／盤中漲跌／分頁）＋環狀互動選單；接手 support.js 的 #supFab -->
-<script src="notices.js"></script>
-<script src="mnotice.js"></script><!-- 2026-11-09 會員通知：站主發給你的體驗／方案升級，登入時跳小視窗＋併進鈴鐺（/v1/notices/mine；舊後端 404 安靜略過） -->
-<script src="billing.js"></script><!-- 2026-10-09 取消訂閱／申請退款＋七天保證防呆（桌機與手機帳號選單共用；選單收著時不插任何節點）-->
-<script src="invite.js"></script><!-- 2026-11-01 邀請好友碼＋Pro 許願（帳號選單一項＋對話框；後端沒開就整個不顯示）-->
-<script src="acctm4.js"></script><!-- 2026-10-09 手機（html.m4）帳號選單：身分徽章、通知、額度上限、客服開關、刪除帳號；桌機不插任何節點 -->
-<script src="admingw.js"></script><!-- 管理區：付費資料異常 #admin/gw（docs/datagw_plan.md 第三階段） -->
-<script src="admin_grants.js"></script>
-<script src="checkout.js"></script><!-- 2026-10-11 結帳（綠界／銀行轉帳）、我的訂單 #orders、轉帳到期提醒；沒登入時不插任何節點 -->
-<script src="admin_survey.js"></script><!-- 2026-11-01 管理區：問卷與願望 #admin/survey（問卷結果、文字意見、願望清單、CSV） -->
-<script src="admin_pay.js"></script><script src="neworders.js"></script><!-- 2026-12-01 新單通知：站主開站跳「有 N 筆新單未讀」、付款與訂單／訂閱申請未讀標記 --><!-- 2026-10-11 管理區：付款與訂單 #admin/pay（訂單、會員訂閱、退款、收款帳號設定、CSV） --><!-- 2026-10-09 管理區：體驗額度 #admin/grants（活動清單、新增／編輯、查會員用量） -->
+<script src="pricing.js?v=20261204220818"></script>
+<script src="quota.js?v=20261204220818"></script>
+<script src="grants.js?v=20261204220818"></script><!-- 2026-10-09 體驗額度（被鎖功能的「體驗剩 N 次／繼續看」、總覽活動橫幅、活動辦法；沒有活動時不插任何節點） -->
+<script src="support.js?v=20261204220818"></script>
+<script src="bibi.js?v=20261204220818"></script><!-- 2026-10-11 比比：情境待機（假日／週末／深夜／盤中漲跌／分頁）＋環狀互動選單；接手 support.js 的 #supFab -->
+<script src="notices.js?v=20261204220818"></script>
+<script src="mnotice.js?v=20261204220818"></script><!-- 2026-11-09 會員通知：站主發給你的體驗／方案升級，登入時跳小視窗＋併進鈴鐺（/v1/notices/mine；舊後端 404 安靜略過） -->
+<script src="billing.js?v=20261204220818"></script><!-- 2026-10-09 取消訂閱／申請退款＋七天保證防呆（桌機與手機帳號選單共用；選單收著時不插任何節點）-->
+<script src="invite.js?v=20261204220818"></script><!-- 2026-11-01 邀請好友碼＋Pro 許願（帳號選單一項＋對話框；後端沒開就整個不顯示）-->
+<script src="acctm4.js?v=20261204220818"></script><!-- 2026-10-09 手機（html.m4）帳號選單：身分徽章、通知、額度上限、客服開關、刪除帳號；桌機不插任何節點 -->
+<script src="admingw.js?v=20261204220818"></script><!-- 管理區：付費資料異常 #admin/gw（docs/datagw_plan.md 第三階段） -->
+<script src="admin_grants.js?v=20261204220818"></script>
+<script src="checkout.js?v=20261204220818"></script><!-- 2026-10-11 結帳（綠界／銀行轉帳）、我的訂單 #orders、轉帳到期提醒；沒登入時不插任何節點 -->
+<script src="admin_survey.js?v=20261204220818"></script><!-- 2026-11-01 管理區：問卷與願望 #admin/survey（問卷結果、文字意見、願望清單、CSV） -->
+<script src="admin_pay.js?v=20261204220818"></script><script src="neworders.js?v=20261204220818"></script><!-- 2026-12-01 新單通知：站主開站跳「有 N 筆新單未讀」、付款與訂單／訂閱申請未讀標記 --><!-- 2026-10-11 管理區：付款與訂單 #admin/pay（訂單、會員訂閱、退款、收款帳號設定、CSV） --><!-- 2026-10-09 管理區：體驗額度 #admin/grants（活動清單、新增／編輯、查會員用量） -->
 <!-- 資金分流樹拓撲版（桌機 > 820px）：app.js 的 renderSankey() 會呼叫 window.FlowTopo，所以要在它之前 -->
-<script src="fit.js"></script>
-<script src="flowtopo.js"></script>
+<script src="fit.js?v=20261204220818"></script>
+<script src="flowtopo.js?v=20261204220818"></script>
 <!-- 2026-10-06 全站共用的下拉多選（window.TwMS）：選項多的篩選一律用它，不准膠囊牆（docs/style_guide.md 五）；app.js 會叫它，所以放在前面 -->
-<script src="multiselect.js"></script>
-<script src="searchclear.js"></script><!-- 2026-11-01 全站搜尋框「清除」× 共用小工具（自動掛在 input[type=search]、#q、#cgSearch） -->
-<script src="tape.js"></script>
-<script src="flowcheck.js"></script><script src="flowcheck3.js"></script><script src="flowcheck4.js"></script><!-- 2026-10-30 流向驗證頁（#flowcheck）：輪盤／資金樹／熱力圖與族群走勢、成分股走勢同步 -->
-<link rel="stylesheet" href="advdec.css"><script src="advdec.js"></script><!-- 2026-11-06 漲跌家數卡的族群字卡檢視（要早於 app.js：renderUpDown 會呼叫 AdvDec） -->
-<script src="fearcard.js"></script><!-- 2026-11-06 總覽摘要卡「恐慌指數」（台指選擇權隱含波動率・本站自算＋美股 VIX）；app.js 的 renderOvSummary 會叫它，所以放在前面 -->
-<script src="riskflag.js"></script><!-- 2026-11-09 風險警示牌（P-1107-02）：個股頁注意／處置警示條、自選角標、族群頁計數；資料 data/risk_flags.json -->
-<script src="peerval.js"></script><!-- 2026-11-09 族群同業估值位階（P-1107-04）：族群頁位階表 #pvCard、個股頁小卡 #pvStock；資料 data/peer_val.json -->
-<script src="site_mode.js"></script><!-- 2026-11-26 全站只開放文章模式（開關在檔內 articlesOnly） -->
-<script src="app.js"></script>
-<script src="theme4.js"></script>
+<script src="multiselect.js?v=20261204220818"></script>
+<script src="searchclear.js?v=20261204220818"></script><!-- 2026-11-01 全站搜尋框「清除」× 共用小工具（自動掛在 input[type=search]、#q、#cgSearch） -->
+<script src="tape.js?v=20261204220818"></script>
+<script src="flowcheck.js?v=20261204220818"></script><script src="flowcheck3.js?v=20261204220818"></script><script src="flowcheck4.js?v=20261204220818"></script><!-- 2026-10-30 流向驗證頁（#flowcheck）：輪盤／資金樹／熱力圖與族群走勢、成分股走勢同步 -->
+<link rel="stylesheet" href="advdec.css?v=20261204220818"><script src="advdec.js?v=20261204220818"></script><!-- 2026-11-06 漲跌家數卡的族群字卡檢視（要早於 app.js：renderUpDown 會呼叫 AdvDec） -->
+<script src="fearcard.js?v=20261204220818"></script><!-- 2026-11-06 總覽摘要卡「恐慌指數」（台指選擇權隱含波動率・本站自算＋美股 VIX）；app.js 的 renderOvSummary 會叫它，所以放在前面 -->
+<script src="riskflag.js?v=20261204220818"></script><!-- 2026-11-09 風險警示牌（P-1107-02）：個股頁注意／處置警示條、自選角標、族群頁計數；資料 data/risk_flags.json -->
+<script src="peerval.js?v=20261204220818"></script><!-- 2026-11-09 族群同業估值位階（P-1107-04）：族群頁位階表 #pvCard、個股頁小卡 #pvStock；資料 data/peer_val.json -->
+<script src="site_mode.js?v=20261204220818"></script><!-- 2026-11-26 全站只開放文章模式（開關在檔內 articlesOnly） -->
+<script src="app.js?v=20261204220818"></script>
+<script src="theme4.js?v=20261204220818"></script>
 <!-- ★ 2026-09-28 自選分頁（#watch）的整頁畫面；資料層是上面的 watchlists.js -->
-<script src="watchpage.js"></script>
-<script src="digest.js"></script><!-- 2026-10-27 自選日報＋自設提醒（讀 data/digest.json；通知併進 notices.js 的鈴鐺；只列事實、不評分） -->
-<script src="strategy_params.js"></script><!-- 2026-12-04 選股策略可調參數：條件模型與技術面指標（用 chart.js 的 KInd） -->
-<script src="strategy_combo.js"></script><!-- 2026-12-04 選股策略「自訂組合篩選」區塊（條件＋時間週期／期間一起設定） -->
-<script src="explore.js"></script>
-<script src="calgrid.js"></script>
-<script src="rangepick.js"></script>
-<script src="etfpage.js"></script>
-<script src="futpages.js"></script><!-- 2026-10-20 市場明細：台指期三大法人未平倉、微台指散戶多空比 -->
-<script src="earnings.js"></script>
-<script src="portfolio.js"></script><!-- 2026-11-09 我的持股曝險（#portfolio）：持股只存 localStorage，不送後端 -->
-<script src="artillus.js"></script><!-- 2026-10-16 精選文章的具象插圖（CoWoS 剖面、AI 機櫃）：{"t":"illus"} 區塊的 SVG 幾何與錨點；版面與引線在 articles.js -->
-<script src="tc/logos.js"></script><script src="tc/tc.js"></script><!-- 2026-10-25 科技透明圈 -->
-<script src="channels/channels.js"></script><!-- 2026-11-04 頻道規劃（管理者限定） -->
-<script src="lab/engine.js"></script><script src="lab/kview.js"></script><script src="lab/lab.js"></script><script src="lab/replay.js"></script><script src="lab/events.js"></script><script src="lab/futures.js"></script><script src="lab/expr.js"></script><script src="lab/standard_defs.js"></script><script src="lab/custom.js"></script><script src="lab/ux.js"></script><!-- 2026-10-28 交易練習室 -->
-<script src="articles.js"></script><!-- 2026-10-14 精選文章（列表／單篇）＋管理區 #admin/articles；資料在 site/articles/（不在 site/data/）-->
-<script src="artsched.js"></script><!-- 2026-10-16 產貼文頻率設定（第 2 版：日期→整點時段→類別篇數→加入排程清單→啟用）：由 articles.js 掛進 #admin/articles「文章主題」分頁最下面（僅管理者） -->
-<script src="market3.js"></script>
-<script src="marketfut.js"></script><!-- 2026-10-20 市場明細：融資餘額／外資期貨口數／期貨多空比 -->
-<script src="margindash.js"></script><!-- 2026-11-06 信用交易：全市場信用風險（官方儀表板）人工登錄 -->
-<script src="tasks.js"></script>
-<script src="live.js"></script>
-<script src="snap.js"></script>
+<script src="watchpage.js?v=20261204220818"></script>
+<script src="digest.js?v=20261204220818"></script><!-- 2026-10-27 自選日報＋自設提醒（讀 data/digest.json；通知併進 notices.js 的鈴鐺；只列事實、不評分） -->
+<script src="strategy_params.js?v=20261204220818"></script><!-- 2026-12-04 選股策略可調參數：條件模型與技術面指標（用 chart.js 的 KInd） -->
+<script src="strategy_combo.js?v=20261204220818"></script><!-- 2026-12-04 選股策略「自訂組合篩選」區塊（條件＋時間週期／期間一起設定） -->
+<script src="explore.js?v=20261204220818"></script>
+<script src="calgrid.js?v=20261204220818"></script>
+<script src="rangepick.js?v=20261204220818"></script>
+<script src="etfpage.js?v=20261204220818"></script>
+<script src="futpages.js?v=20261204220818"></script><!-- 2026-10-20 市場明細：台指期三大法人未平倉、微台指散戶多空比 -->
+<script src="earnings.js?v=20261204220818"></script>
+<script src="portfolio.js?v=20261204220818"></script><!-- 2026-11-09 我的持股曝險（#portfolio）：持股只存 localStorage，不送後端 -->
+<script src="artillus.js?v=20261204220818"></script><!-- 2026-10-16 精選文章的具象插圖（CoWoS 剖面、AI 機櫃）：{"t":"illus"} 區塊的 SVG 幾何與錨點；版面與引線在 articles.js -->
+<script src="tc/logos.js?v=20261204220818"></script><script src="tc/tc.js?v=20261204220818"></script><!-- 2026-10-25 科技透明圈 -->
+<script src="channels/channels.js?v=20261204220818"></script><!-- 2026-11-04 頻道規劃（管理者限定） -->
+<script src="lab/engine.js?v=20261204220818"></script><script src="lab/kview.js?v=20261204220818"></script><script src="lab/lab.js?v=20261204220818"></script><script src="lab/replay.js?v=20261204220818"></script><script src="lab/events.js?v=20261204220818"></script><script src="lab/futures.js?v=20261204220818"></script><script src="lab/expr.js?v=20261204220818"></script><script src="lab/standard_defs.js?v=20261204220818"></script><script src="lab/custom.js?v=20261204220818"></script><script src="lab/ux.js?v=20261204220818"></script><!-- 2026-10-28 交易練習室 -->
+<script src="articles.js?v=20261204220818"></script><!-- 2026-10-14 精選文章（列表／單篇）＋管理區 #admin/articles；資料在 site/articles/（不在 site/data/）-->
+<script src="artsched.js?v=20261204220818"></script><!-- 2026-10-16 產貼文頻率設定（第 2 版：日期→整點時段→類別篇數→加入排程清單→啟用）：由 articles.js 掛進 #admin/articles「文章主題」分頁最下面（僅管理者） -->
+<script src="market3.js?v=20261204220818"></script>
+<script src="marketfut.js?v=20261204220818"></script><!-- 2026-10-20 市場明細：融資餘額／外資期貨口數／期貨多空比 -->
+<script src="margindash.js?v=20261204220818"></script><!-- 2026-11-06 信用交易：全市場信用風險（官方儀表板）人工登錄 -->
+<script src="tasks.js?v=20261204220818"></script>
+<script src="live.js?v=20261204220818"></script>
+<script src="snap.js?v=20261204220818"></script>
 <!-- ★ 手機版 v3（docs/mobile_v3_spec.md）：只在 ≤640px 動作，桌機整支不插任何節點 -->
-<script src="mobile3.js"></script>
+<script src="mobile3.js?v=20261204220818"></script>
 <!-- ★ 2026-10-02 版面 v2 結構（DECISIONS #291）：頁首、本頁功能跳轉列、導覽收合、手機頂欄頁名。
      只讀畫面、只加導覽節點，不碰路由與資料；放最後：要等 theme4.js 插好「外觀」鈕、account.js 掛好帳號列。 -->
-<script src="layout4.js"></script>
+<script src="layout4.js?v=20261204220818"></script>
 <!-- 2026-10-29 側欄小眼睛：管理者一鍵隱藏／顯示分頁（site/navhide.js；伺服器 /v1/nav/hidden）；要在 layout4.js 之後（它建 .l4grp／.l4subtab），mobile4.js 前後皆可 -->
-<script src="navhide.js"></script>
-<script src="navdrag.js"></script><!-- 2026-11-10 側欄排序（站主拖曳、存伺服器、所有人生效） -->
+<script src="navhide.js?v=20261204220818"></script>
+<script src="navdrag.js?v=20261204220818"></script><!-- 2026-11-10 側欄排序（站主拖曳、存伺服器、所有人生效） -->
 <!-- ★ 2026-10-08 手機 v2：漢堡鈕＋側欄抽屜（分組照 layout4.js 的 TwL4Nav）；只在 ≤640 作用 -->
-<script src="mobile4.js"></script>
+<script src="mobile4.js?v=20261204220818"></script>
 <!-- ★ 2026-10-07 逐步導覽（spotlight tour，window.TwTour）：要在 layout4.js 之後 —— 「導覽」鈕掛在它畫的頁首頁名旁邊 -->
-<script src="tour.js"></script>
-<link rel="stylesheet" href="survey.css"><script src="survey.js"></script><!-- 2026-11-01 新會員體驗到期前問卷（登入＋後端說有資格＋在首頁才跳；稍後再說 24 小時） -->
+<script src="tour.js?v=20261204220818"></script>
+<link rel="stylesheet" href="survey.css?v=20261204220818"><script src="survey.js?v=20261204220818"></script><!-- 2026-11-01 新會員體驗到期前問卷（登入＋後端說有資格＋在首頁才跳；稍後再說 24 小時） -->
 <!-- 2026-11-01 新會員體驗活動訊息框（煙火）：登入且在體驗期內的會員在首頁看到，關閉就不再出現；要在 grants.js／account.js 之後 -->
-<link rel="stylesheet" href="promo_welcome.css">
-<script src="promo_welcome.js"></script>
-<link rel="stylesheet" href="sharecard.css"><script src="sharecard.js"></script><!-- 2026-11-09 P-1107-05 一鍵分享圖卡（總覽／資金流向／族群頁／恐慌指數的標題列「分享圖卡」鈕；網址帶 ?src=card） -->
+<link rel="stylesheet" href="promo_welcome.css?v=20261204220818">
+<script src="promo_welcome.js?v=20261204220818"></script>
+<link rel="stylesheet" href="sharecard.css?v=20261204220818"><script src="sharecard.js?v=20261204220818"></script><!-- 2026-11-09 P-1107-05 一鍵分享圖卡（總覽／資金流向／族群頁／恐慌指數的標題列「分享圖卡」鈕；網址帶 ?src=card） -->
 <div class="zoomov" id="zoomOv" hidden>
   <div class="zh"><b id="zoomTitle"></b><div class="chainchips" id="zoomChips"></div>
     <button class="btn small" id="zoomClose">關閉 ✕</button></div>
