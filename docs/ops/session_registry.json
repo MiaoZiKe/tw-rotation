@@ -28,7 +28,7 @@
       ]
     },
     "②頻道主控": {
-      "session_id": "session_018gakVSPUfREWu2VaFJjtaV",
+      "session_id": "session_018gakVS5QiwrCgbYo9YpDgU",
       "since": "2026-12-05T01:33+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
@@ -38,9 +38,9 @@
         "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH"
       },
       "triggers": {
-        "trig_01E6gMPA2fjnFr3PBGPBNd3T": "②發文監工 17:47／18:47／22:47",
-        "trig_018CEMCztZSRVifBj5WhZ2KC": "②到點補發 18:07",
-        "trig_017Si2Q7LKCNKxH9AHT67HBp": "②每週一檢討會 10:07"
+        "trig_011apDJo9Bn6f7AHFhsAvHby": "②發文監工 17:47／18:47／22:47",
+        "trig_014FApeJ5UMnmJqzqad6Y9vj": "②到點補發 18:07",
+        "trig_01LfFe3pVaYagz2syGx5nARR": "②每週一檢討會 10:07"
       },
       "previous": [
         "session_018gakVRfRKsx69Ua57XuLBm",
@@ -50,7 +50,7 @@
       "video_rooms_rule": "2026-12-05 Andy：一個影片主題一個子聊天室，Andy 核准後封存；同時製作室最多 3 個；依序開 S-04→S-07；TTS 由②主控統一配給"
     },
     "④頻道主控": {
-      "session_id": "session_018gakVSazCxy5eCvMambUf9",
+      "session_id": "session_018gakVSegDHFfZ7wiJzysMT",
       "since": "2026-12-05T01:33+08:00",
       "scope": "④談晴說礙全部；底下自開④Reels、④輪播兩個子聊天室",
       "children": {
@@ -58,10 +58,10 @@
         "④輪播": "session_018gakVSeGeaPadgM3Qkm52L"
       },
       "triggers": {
-        "trig_017EjR3f8mmGYQM7WaJBkinz": "④中午輪播保底 12:41",
-        "trig_01UEKPG1hFpKKWLpFPZhHU4L": "④留言回覆補跑 21:13／23:13",
-        "trig_01TsRdkxJYhenRZtnKyQy8Zb": "④每晚發文保底 20:41",
-        "trig_019KKnV29QMbtqeCVf4R5i63": "④每週日討論 15:41"
+        "trig_01VE3d5st5bANJibQgwZGcLT": "④中午輪播保底 12:41",
+        "trig_01CgfiiYXwyWzXrdw9Cch5B1": "④留言回覆補跑 21:13／23:13",
+        "trig_019xcasRiCCxfxkTf6Vnk7EX": "④每晚發文保底 20:41",
+        "trig_015ChhEqAECZmuUFSCsEfKAP": "④每週日討論 15:41"
       },
       "previous": [
         "session_018gakVSZVAL6vzC3eMoeAT9",
@@ -84,6 +84,14 @@
     "trig_01HqEjhrimueWDNEmkiUCc5o",
     "trig_01YEYiTeGyc3Q3ANd6HYbtZr",
     "trig_01VYorpk9KsAen6EK5vU5ZjL",
-    "trig_01StwKMc7ZhrGg9y6QNcQHUc"
-  ]
+    "trig_01StwKMc7ZhrGg9y6QNcQHUc",
+    "trig_01E6gMPA2fjnFr3PBGPBNd3T",
+    "trig_018CEMCztZSRVifBj5WhZ2KC",
+    "trig_017Si2Q7LKCNKxH9AHT67HBp",
+    "trig_017EjR3f8mmGYQM7WaJBkinz",
+    "trig_01UEKPG1hFpKKWLpFPZhHU4L",
+    "trig_01TsRdkxJYhenRZtnKyQy8Zb",
+    "trig_019KKnV29QMbtqeCVf4R5i63"
+  ],
+  "note_20261205_rotation": "12-05 04:15 Andy「照原規定換」：②、④頻道主控換第二棒，排程新建改綁、舊排程停用；前棒 VSPUf、VSazC 交接後封存。"
 }
