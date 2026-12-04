@@ -340,7 +340,7 @@
      "mkt": "TWSE",
      "biz": "電腦、伺服器等產品的品牌與製造。",
      "why": "伺服器官網有 ESC-NB8-E11，採用 HGX B200；也在 MGX 公布時的採用名單上。",
-     "logo": "articles/logos/2357.png"
+     "logo": "articles/logos/2357.svg"
     },
     {
      "code": "2376",
@@ -348,7 +348,7 @@
      "mkt": "TWSE",
      "biz": "主機板、顯示卡、伺服器等產品。",
      "why": "子公司 Giga Computing 發布採用 HGX B300 的伺服器；也在 MGX 採用名單上。",
-     "logo": "articles/logos/2376.png"
+     "logo": "articles/logos/2376.svg"
     },
     {
      "code": "4938",
@@ -356,7 +356,7 @@
      "mkt": "TWSE",
      "biz": "電子產品設計與製造服務。",
      "why": "MGX 公布時新聞稿列出的採用廠商。",
-     "logo": "articles/logos/4938.png"
+     "logo": "articles/logos/4938.svg"
     },
     {
      "code": "2382",
@@ -388,7 +388,7 @@
      "mkt": "NASDAQ",
      "biz": "美國伺服器與儲存系統公司。",
      "why": "MGX 公布時新聞稿列出的採用廠商。",
-     "logo": "articles/logos/SMCI.png"
+     "logo": "articles/logos/SMCI.svg"
     }
    ]
   },

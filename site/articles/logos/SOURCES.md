@@ -54,7 +54,15 @@
 | 0981 | 中芯國際 | 0981.svg | https://commons.wikimedia.org/wiki/File:SMIC_logo.svg | 共享資源（官網 logo 放在 CDN 被擋） |
 | 4901 | 富士軟片 | 4901.svg | https://commons.wikimedia.org/wiki/File:Fujifilm_logo.svg | 共享資源（官網連不上） |
 | KLAC | 科磊 | KLAC.png | https://commons.wikimedia.org/wiki/File:KLA_Corp._logo.svg | 共享資源；原檔 SVG 下載被限流，改用 Wikimedia 由原檔轉出的 960×214 PNG（thumb.php），未重畫、未改色（同 ai-mp4 videos/tech-kla/assets.md） |
+| 2317 | 鴻海 | 2317.svg | https://commons.wikimedia.org/wiki/File:Foxconn_logo.svg | 共享資源；藍色 FOXCONN 字標（12-04 補，原 11-23 被 429 擋） |
+| 2324 | 仁寶 | 2324.png | https://commons.wikimedia.org/wiki/File:Compal_logo.svg | 共享資源；原檔 SVG 下載被限流，改用 Wikimedia 由原檔轉出的 600×322 PNG（thumb.php），未重畫、未改色；官網 compal.com 本環境連不上（proxy 403） |
+| 2357 | 華碩 | 2357.svg | https://commons.wikimedia.org/wiki/File:ASUS_Logo.svg | 共享資源；官網 asus.com 本環境連不上（proxy 403） |
+| 2376 | 技嘉 | 2376.svg | https://commons.wikimedia.org/wiki/File:Gigabyte_Technology_Logo.svg | 共享資源，Public domain（同 data/logos/tc/ATTRIBUTION.md）；官網連不上 |
+| 4938 | 和碩 | 4938.svg | https://commons.wikimedia.org/wiki/File:Pegatron_logo.svg | 共享資源；官網 pegatroncorp.com 本環境連不上（proxy 403） |
+| 3515 | 華擎 | 3515.png | https://commons.wikimedia.org/wiki/File:ASRock_Logo.svg | 共享資源；原檔 SVG 下載被限流，改用 Wikimedia 由原檔轉出的 600×104 PNG（thumb.php），未重畫、未改色 |
+| SMCI | 美超微 | SMCI.svg | https://commons.wikimedia.org/wiki/File:Super_Micro_Computer_Logo.svg | 共享資源；官網 supermicro.com 本環境連不上（proxy 403） |
 
 ## 沒有 logo
 3413 京鼎：官網（foxsemicon.com 各語系首頁）導覽列只放文字「京鼎集團」、沒有 logo 圖檔，沒放。
-2026-11-23 科技文章補強時取不到（本環境連官網被擋 403、共享資源 429 或沒有檔），暫用文字卡，待環境允許連官網後補：2317 鴻海、6640 均華、3711 日月光投控、AMKR 安靠、042700 韓美半導體、0522 ASMPT、6274 新川、3017 奇鋐、2059 川湖、6805 富世達、3529 力旺、6361 荏原、KLAC、7735、6501 日立、6959 兆捷。取不到的原因：1. 官網擋機器人或首頁無 logo 檔（日月光 3711 403、安靠 AMKR 逾時、奇鋐 3017／富世達 6805 Incapsula 擋、川湖 2059 逾時、力旺 3529 403、荏原 6361 403、日立先端科技 6501 403、KLA 機器人驗證頁、韓美 042700 首頁引用的 logo2.png 回 404）；2. logo 檔放在 CDN 被擋（ASMPT 0522 的 d2o7emhzwey5ns.cloudfront.net、鴻海 2317 的 image.honhai.com、迪恩士 7735 的 hdjp-corporateweb-files.screen.co.jp，proxy 連線失敗）；3. 維基共享資源持續回 429（鴻海 Foxconn_logo.svg、ASMPT Asmpt_logo_2022.svg、日立先端科技 Hitachi_High-Tech.png 等）或查無檔案。
+2026-11-23 科技文章補強時取不到（本環境連官網被擋 403、共享資源 429 或沒有檔），暫用文字卡，待環境允許連官網後補：6640 均華、3711 日月光投控、AMKR 安靠、042700 韓美半導體、0522 ASMPT、6274 新川、3017 奇鋐、2059 川湖、6805 富世達、3529 力旺、6361 荏原、KLAC、7735、6501 日立、6959 兆捷。取不到的原因：1. 官網擋機器人或首頁無 logo 檔（日月光 3711 403、安靠 AMKR 逾時、奇鋐 3017／富世達 6805 Incapsula 擋、川湖 2059 逾時、力旺 3529 403、荏原 6361 403、日立先端科技 6501 403、KLA 機器人驗證頁、韓美 042700 首頁引用的 logo2.png 回 404）；2. logo 檔放在 CDN 被擋（ASMPT 0522 的 d2o7emhzwey5ns.cloudfront.net、迪恩士 7735 的 hdjp-corporateweb-files.screen.co.jp，proxy 連線失敗）；3. 維基共享資源持續回 429（ASMPT Asmpt_logo_2022.svg、日立先端科技 Hitachi_High-Tech.png 等）或查無檔案。
+鴻海 2317 已於 2026-12-04 改用共享資源 Foxconn_logo.svg 補上（見上表）。
