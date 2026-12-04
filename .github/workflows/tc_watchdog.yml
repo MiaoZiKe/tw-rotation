@@ -1,0 +1,139 @@
+name: 頻道② 科技透明圈 發文監工
+# 2026-12-04 Andy：「記得 能給Github Action 就放上去做，避免浪費Token」（lessons #126）
+# 取代兩個 Claude 排程：「科技透明圈發文監工」（17:47／18:47／22:47）與「到點補發」（17:07）。
+# - 掃 social/tc/queue/*/post.md：approved 且到點 → 沒有 tc_post 在跑就觸發 tc_post.yml（dry_run=false），等跑完再查一次。
+# - 補發後仍沒發、近 3 天 posted 缺 IG／Threads 網址、明天的稿時段／星期不符 lessons #124 或還沒核准 → 開 issue（同標題不重開）。
+# - 全部正常 → 安靜結束，不通知。
+# - 手動觸發預設 dry_run：觸發 tc_post 也只用 dry_run=true、不開 issue，只印出會做什麼。
+on:
+  push:
+    branches: [claude/tc-watchdog-test]
+  schedule:
+    # 台北 17:07、17:47、18:07、18:47（＝UTC 09／10 點）與 22:47（UTC 14:47）
+    - cron: "7,47 9,10 * * *"
+    - cron: "47 14 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "試跑（true＝不真的發、不開 issue；false＝照排程一樣做）"
+        type: boolean
+        default: true
+      test_dispatch:
+        description: "試跑時即使沒有到點稿，也觸發一次 tc_post（dry_run=true）驗證觸發與等待流程"
+        type: boolean
+        default: false
+      now:
+        description: "測試用：假裝現在時間（例如 2026-12-05T17:10+08:00）；留空＝現在"
+        type: string
+        default: ""
+permissions:
+  contents: read
+  actions: write   # 觸發 tc_post.yml、查執行狀態
+  issues: write    # 失敗才開 issue
+concurrency:
+  group: tc-watchdog
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      LIVE: ${{ github.event_name == 'schedule' || format('{0}', inputs.dry_run) == 'false' }}
+      TEST_DISPATCH: ${{ format('{0}', inputs.test_dispatch) == 'true' }}
+      IN_NOW: ${{ inputs.now }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 掃佇列（只讀）
+        id: scan
+        run: |
+          args=""
+          case "$IN_NOW" in '') ;; *[!0-9T:+-]*) echo "now 格式不合法"; exit 1 ;; *) args="--now $IN_NOW" ;; esac
+          python scripts/tc_watchdog.py $args
+      - name: 到點未發 → 觸發 tc_post.yml 並等它跑完
+        id: kick
+        if: steps.scan.outputs.due == '1' || (env.LIVE != 'true' && env.TEST_DISPATCH == 'true')
+        run: |
+          DRY=true; [ "$LIVE" = "true" ] && DRY=false
+          echo "到點未發：${{ steps.scan.outputs.due_ids }}（tc_post dry_run=$DRY）"
+          RID=$(gh run list -R "$REPO" -w tc_post.yml --limit 20 --json databaseId,status \
+                  -q '[.[]|select(.status!="completed")][0].databaseId // empty' || true)
+          if [ -n "$RID" ]; then
+            echo "tc_post 已有執行中的 #$RID，不重複觸發，等它跑完"
+          else
+            START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            gh workflow run tc_post.yml -R "$REPO" --ref main -f dry_run=$DRY
+            for i in $(seq 1 20); do
+              sleep 6
+              RID=$(gh run list -R "$REPO" -w tc_post.yml -e workflow_dispatch --limit 10 --json databaseId,createdAt \
+                      -q "[.[]|select(.createdAt >= \"$START\")][0].databaseId // empty" || true)
+              [ -n "$RID" ] && break
+            done
+            [ -n "$RID" ] || { echo "觸發後找不到 tc_post 執行"; echo "kick_fail=觸發 tc_post 後 2 分鐘內找不到執行" >> "$GITHUB_OUTPUT"; exit 0; }
+            echo "已觸發 tc_post #$RID"
+          fi
+          echo "rid=$RID" >> "$GITHUB_OUTPUT"
+          for i in $(seq 1 120); do
+            ST=$(gh run view "$RID" -R "$REPO" --json status,conclusion -q '.status + " " + (.conclusion // "")' || echo "?")
+            case "$ST" in completed*) break ;; esac
+            sleep 15
+          done
+          echo "tc_post #$RID：$ST（${{ github.server_url }}/$REPO/actions/runs/$RID）"
+          echo "result=$ST" >> "$GITHUB_OUTPUT"
+      - name: 補發後再查一次
+        id: rescan
+        if: steps.kick.outcome == 'success'
+        run: |
+          git pull -q origin main || true
+          args=""
+          case "$IN_NOW" in '') ;; *) args="--now $IN_NOW" ;; esac
+          python scripts/tc_watchdog.py $args
+      - name: 有問題才開 issue（成功不打擾）
+        if: always()
+        env:
+          KICK_FAIL: ${{ steps.kick.outputs.kick_fail }}
+          RID: ${{ steps.kick.outputs.rid }}
+          RESULT: ${{ steps.kick.outputs.result }}
+          STILL_DUE: ${{ steps.rescan.outputs.due_ids }}
+          PROBLEMS: ${{ steps.rescan.outputs.problems || steps.scan.outputs.problems }}
+          TMR: ${{ steps.scan.outputs.tomorrow }}
+          TMR_PROBLEMS: ${{ steps.scan.outputs.tomorrow_problems }}
+        run: |
+          open_issue() {  # $1 標題 $2 內文；同標題已開著就不重開
+            if [ "$LIVE" != "true" ]; then echo "［試跑，不開 issue］$1"; echo "$2"; return 0; fi
+            N=$(gh issue list -R "$REPO" --state open --search "in:title \"$1\"" --json number,title \
+                  -q "[.[]|select(.title==\"$1\")][0].number // empty" || true)
+            if [ -n "$N" ]; then echo "已有 issue #$N（$1），不重複開"; return 0; fi
+            gh issue create -R "$REPO" --title "$1" --body "$2" || echo "::warning::開 issue 失敗"
+          }
+          ok=1
+          if [ -n "$KICK_FAIL" ] || [ -n "$STILL_DUE" ]; then
+            ok=0
+            open_issue "⚠️ 頻道② 科技透明圈監工：到點補發後仍沒發出" "到點未發：${STILL_DUE:-（觸發失敗）}
+          ${KICK_FAIL}
+          tc_post：${RESULT}（${{ github.server_url }}/${REPO}/actions/runs/${RID}）
+          監工這次執行：${RUN_URL}
+          處理方式：docs/marketing/channels/tc/autopost.md「沒發出怎麼辦」；修好後手動跑 tc_post.yml（dry_run=false）。"
+          fi
+          if [ -n "$PROBLEMS" ]; then
+            ok=0
+            open_issue "⚠️ 頻道② 科技透明圈監工：已發稿件缺網址或失敗" "${PROBLEMS}
+
+          監工這次執行：${RUN_URL}"
+          fi
+          if [ -n "$TMR_PROBLEMS" ]; then
+            ok=0
+            open_issue "⚠️ 頻道② 科技透明圈：明天（${TMR}）的稿要處理" "${TMR_PROBLEMS}
+
+          規則：lessons #124，與 2026-12-05 相差天數偶數＝17:00、奇數＝18:00；weekday 用程式算（scripts/tc_watchdog.py）。
+          監工這次執行：${RUN_URL}"
+          fi
+          [ "$ok" = "1" ] && echo "✅ 全部正常，不通知"
+          exit 0
