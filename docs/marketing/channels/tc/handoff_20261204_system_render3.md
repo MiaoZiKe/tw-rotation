@@ -41,3 +41,9 @@
 - 12-04 17:40 上游第二棒回：查清 Andy 原話（句間或含換幕）前，系統廠先照原 tail 1.2／TECH_HOLD 1.05 不動；新值與第 1 抽字速之後一起傳。
 - 12-04 17:43 上游查清：tech-andy-fixes 第 39 條「旁白間無聲 ≤1 秒」含換幕。建議值（待第五棒核可）：TECH_HOLD 0.80（tail 0.95）、ALIGN_GAP_MAX 1.0、ALIGN_SILENCE_MAX 1.0、pace-check v7 tail 0.85–1.00，字速 3.95–4.15 不變。系統廠核可後照同組改。
 - 上游整支兩抽：f0 112.3／121.5（低於 126–136 不合格，已停抽等裁定）；第 2 抽含停頓 4.135 字／秒（tail 1.0）→ **整支並沒有單句試聽那麼慢**，系統廠「慢 12%」推估不成立的機率高；反而整支 f0 偏低，與單句偏高相反。
+
+## 第五棒 12-04 17:47 裁定（已寫進 plan_v7_system 開頭覆蓋註記）
+- 停頓採上游乙案：TECH_HOLD 0.80、tail 0.95、ALIGN_GAP_MAX 1.0、ALIGN_SILENCE_MAX 1.0、pace-check tail 0.85–1.00、字速 3.95–4.15。
+- Andy 新指示「能給 GitHub Action 就放上去做，避免浪費 Token」：配音後處理、量測、tone-check、渲染、測試一律走 Actions，聊天室只觸發、讀結果。**下一棒第一件事**：查 AI-Mp4 現有 workflow（render 分段那支）能否加配音後處理＋measure.py＋fa.py＋tone-check 的工作，沒有就照 render_pipeline.md 架一支；本棒今天的量測是在容器跑的（Andy 指示之前）。
+- 上游改由第三棒 session_018gakVRfRKsx69Ua57XuLBm 接手，數值同步找它。
+- 本聊天室前文已近 25 萬 token，明天額度恢復前交棒；接手者讀本檔即可。

@@ -5,6 +5,9 @@
 念稿來源：`social/tc/queue/20270116_system_overview/script.md`、`social/tc/queue/20270117_system_refdesign/script.md`。
 狀態：**只規劃、未配音**（配音模型額度台北 16:00 重置）。**審過才整支配音。**
 
+
+> **12-04 17:47 第五棒裁定覆蓋第 1、2 節停頓數值**（上游乙案；依據 ai-mp4 docs/channels/tech-andy-fixes.md 第 39 條「旁白間無聲 ≤1 秒」含換幕）：TECH_HOLD **0.80**、換幕 tail **0.95**（取代 1.2）、ALIGN_GAP_MAX **1.0**、ALIGN_SILENCE_MAX **1.0**、pace-check v7 tail **0.85–1.00**；字速 3.95–4.15、atempo ≤1.05 不變。第 2 節各幕起點秒以 tail 0.95 重算（每次換幕少 0.25 秒：S-01 總長約 62.95、S-02 約 63.2 秒），重配後以實量為準。音高門檻採 lessons #96 126–136 Hz。Andy 12-04：後處理、量測、tone-check、渲染、測試一律走 GitHub Actions，聊天室只觸發讀結果。
+
 ## 1. 步調（單一定義：換幕停頓 tail；取代第 47 條上緣，數值同 plan-v7 §3.2）
 
 | 項目 | v6／第 47 條 | v7 | 改哪裡 |
