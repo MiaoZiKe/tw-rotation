@@ -12,24 +12,74 @@
 (function () {
   'use strict';
   const TS = () => window.TwStrat;
+  const faceOf = (c) => TS().faceOf(c);
+  const SHORT = { tech: '技術', fund: '基本', chip: '籌碼', news: '消息' };
   const ok = (v) => v != null && isFinite(v);
   const esc = (x) => String(x == null ? '' : x).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const n1 = (v, d) => (ok(v) ? Number(v).toFixed(d == null ? 1 : d) : '—');
   const MAXC = 12, SHOW0 = 15, SHOW_STEP = 30, SHOW_MAX = 300;
-  const NAME = { tech: '技術面', fund: '基本面', chip: '籌碼面', news: '消息面' };
+  const NAME = { all: '全部', tech: '技術面', fund: '基本面', chip: '籌碼面', news: '消息面' };
   /* 沒有「期間」可選的既有欄位，固定顯示它的更新頻率（口徑照該欄位本身，不假裝可以改） */
   const FREQ = { roe: '最新（近四季・季）', gm: '最新（近四季・季）', eps_pos: '最新（近四季・季）', pepct: '最新（日）', pe: '最新（日）', ry: '最新（月）', rs: '最新（月）',
     rec: '最新（月）', dy: '最新（近 12 個月）', dv: '最新（年）', pb: '最新（日）', debt: '最新（季）', bd: '目前連續（日）', td: '目前連續（日）', fd: '目前連續（日）',
     ftd: '目前連續（日）', big: '最新（週）', bw: '近 1 週', bigw: '目前連續（週）', b400: '最新（週）', b400w: '目前連續（週）', mg5: '近 5 日', ssr: '最新（日）',
     sbal: '最新（日）', r5: '近 5 日', n7: '近 7 日', nr: '近 7 日 ÷ 前 4 週', conf: '已公告', confd: '已公告', thh: '最新（日）', thu: '今日 − 5 日平均',
     exd: '已公告', npun: '最新（日）', ntc: '近 5 個交易日', bb: '近 90 日' };
-  const ST = { shown: {}, tok: 0, st: null };
+  const ST = { shown: {}, tok: 0, st: null, edit: -1 };
   let CTX = null;
   const $ = (s, r) => (r || document).querySelector(s);
 
   const cap = () => (window.TwQuota ? window.TwQuota.pick('explore.combo.custom') : Infinity);
   const conds = (cat) => { if (!ST.st) ST.st = TS().loadCombo(); return ST.st[cat] || (ST.st[cat] = []); };
-  const persist = () => { const o = {}; Object.keys(ST.st).forEach((k) => { if (ST.st[k].length) o[k] = ST.st[k]; }); TS().saveCombo(o); };
+  /* 條件上限＝四個面向「所有條件加總」（Andy 12-04：註冊 4／Plus 12／Pro 不限）；ST.st 還沒載入時先載 */
+  const total = () => { conds('tech'); return Object.keys(ST.st).reduce((n, k) => n + ST.st[k].length, 0); };
+  const persist = () => {
+    const cc = CTX && CTX.cat && CTX.cat();
+    if (cc && nf()[cc] && nf()[cc].on) { nf()[cc].codes = null; nf()[cc].asof = (CTX.asof && CTX.asof()) || ''; nsave(); }   // 條件改了＝名單比對基準重來，避免誤通知
+ const o = {}; Object.keys(ST.st).forEach((k) => { if (ST.st[k].length) o[k] = ST.st[k]; }); TS().saveCombo(o); };
+  /* ---------------- 名單變動通知（本機版：鈴鐺走 TwNotices.pushLocal，沒有伺服器推播） ---------------- */
+  const NKEY = 'tw.explore.combo.notify.v1';
+  let NF = null;
+  const nf = () => { if (!NF) { try { const o = JSON.parse(localStorage.getItem(NKEY) || 'null'); NF = o && o.v === 1 && o.faces && typeof o.faces === 'object' ? o.faces : {}; } catch (e) { NF = {}; } } return NF; };
+  const nsave = () => { try { localStorage.setItem(NKEY, JSON.stringify({ v: 1, faces: nf() })); } catch (e) { /* 無痕等 */ } };
+  const ncap = () => (window.TwQuota ? window.TwQuota.pick('explore.combo.notify') : Infinity);
+  const nOn = (cat) => !!(nf()[cat] && nf()[cat].on) && ncap() > 0;
+  const nCount = () => Object.keys(nf()).filter((k) => nf()[k] && nf()[k].on).length;
+  function ready(cat) {
+    const T = TS();
+    return conds(cat).every((c) => (c.t === 's' ? T.histState() === 'ok' : c.t === 'f' ? true : T.tfState(c.tf || 'D') === 'ok')) && (!hasTech(cat) || T.tfState('D') === 'ok');
+  }
+  function snapshot(cat, o) {
+    const f = nf()[cat]; if (!f || !f.on || f.codes || !ready(cat)) return;
+    f.codes = o.rows.map((x) => x.r.code); f.asof = (CTX.asof && CTX.asof()) || ''; nsave();
+    const el = $('#cbNtNote'); if (el) el.textContent = ntNote(cat);
+  }
+  const ntNote = (cat) => {
+    const f = nf()[cat];
+    if (ncap() <= 0) return '註冊後可開啟名單變動通知';
+    if (!conds(cat).length) return '先加一條條件才能開';
+    if (!f || !f.on) return '開啟後，載入到新一日資料時會比對名單，有新進／移出就通知（鈴鐺；瀏覽器允許的話再跳系統通知）';
+    return f.codes ? `已記下目前 ${f.codes.length} 家（資料日 ${f.asof || '—'}），下次載入到新一日資料時比對` : '正在記下目前名單…';
+  };
+  /* 載入新一日資料時：每個開著通知的面向用同一組條件重算，跟上次存的名單比，有新進／移出就推鈴鐺 */
+  async function checkNotify(cat) {
+    const f = nf()[cat]; const asof = (CTX.asof && CTX.asof()) || '';
+    if (!f || !f.on || !f.codes || !asof || f.asof === asof || !conds(cat).length) return;
+    await ensure(cat); if (!ready(cat)) return;
+    const o = run(cat), now = o.rows.map((x) => x.r.code), old = new Set(f.codes), cur = new Set(now);
+    const add = now.filter((c) => !old.has(c)), rm = f.codes.filter((c) => !cur.has(c));
+    f.codes = now; f.asof = asof; nsave();
+    if (!add.length && !rm.length) return;
+    const R = CTX.R(), nm = (c) => { const r = R.find((x) => x.code === c); return r ? r.name : c; };
+    const lst = (a) => `${a.slice(0, 3).map(nm).join('、')}${a.length > 3 ? '…' : ''}`;
+    const parts = []; if (add.length) parts.push(`新進 ${add.length} 家（${lst(add)}）`); if (rm.length) parts.push(`移出 ${rm.length} 家${add.length ? '' : `（${lst(rm)}）`}`);
+    if (window.TwNotices && window.TwNotices.pushLocal) {
+      window.TwNotices.pushLocal({ id: `d-${asof.replace(/-/g, '')}-combo-${cat}`, title: `${NAME[cat]}自訂組合：${parts.join('，')}`,
+        body: `你設定的條件重算後，符合名單有變動（資料日 ${asof}）。\n新進：${add.map(nm).join('、') || '無'}\n移出：${rm.map(nm).join('、') || '無'}\n依公開資料計算的名單變動，非推薦名次，不構成投資建議。\n[回到${NAME[cat]}自訂組合](#explore/${cat}/custom)` });
+    }
+  }
+  function checkAll(ctx) { if (ctx) CTX = ctx; ['all', 'fund', 'tech', 'chip', 'news'].forEach((c) => { checkNotify(c).catch(() => {}); }); }
+
 
   /* ---------------- 一列條件的畫面 ---------------- */
   const optH = (opts, cur) => opts.map(([v, t, off]) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}${off ? ' disabled' : ''}>${esc(t)}</option>`).join('');
@@ -83,13 +133,27 @@
     if (f.bool) return `<span class="cb-nm">${esc(f.label)}</span>${per}<span class="cb-l">＝ 是／有</span>`;
     return `<span class="cb-nm">${esc(f.label)}</span>${per}${opSel(i, c.op)}${vInp(i, c.v, f.v)}`;
   }
-  function rowHTML(c, i, cat) {
+  /* 就地編輯小視窗的內容：沿用同一套參數／比較／門檻／週期（期間）控件，data-i 對應第幾條 */
+  function popHTML(c, i, cat) {
+    cat = faceOf(c);
     const body = cat === 'tech' ? `<span class="cb-nm">${esc(TS().TYPES[c.t].name)}</span>${techTokens(c, i)}${tfSel(c, i)}` : fieldTokens(c, i);
     const note = cat === 'tech' ? tfNote(c) : '';
     return `<div class="cb-r" data-i="${i}"><span class="cb-no">${i + 1}</span><div class="cb-rt">${body}</div>
-      <button type="button" class="cb-del" data-del="${i}" aria-label="刪除第 ${i + 1} 條條件" title="刪除這條條件">×</button>
-      <div class="cb-err" role="alert"></div>${note ? `<div class="cb-note">${esc(note)}</div>` : ''}</div>`;
+      <div class="cb-err" role="alert"></div>${note ? `<div class="cb-note">${esc(note)}</div>` : ''}</div>
+      <div class="cb-pf"><span>改完即時重算</span><button type="button" class="cb-btn" id="cbDone">完成</button></div>`;
   }
+  const NUMS = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫';
+  function cardText(c) {
+    const T = TS(), p = c.t === 's' ? null : T.parts(c);
+    let t = T.condText(c).replace(/^[^・]{1,3}線・/, '');
+    if (c.t !== 's' && c.t !== 'f' && c.tf && c.tf !== 'D') t += `｜${T.TFS[c.tf].label}`;
+    else if (c.t !== 's' && c.t !== 'f') t += '｜日';
+    return p || c.t === 's' || c.t === 'f' ? t : t;
+  }
+  const addOptionsHTML = (cat) => {
+    if (cat !== 'all') return addOptions(cat).map(([id, t]) => `<option value="${id}">${esc(t)}</option>`).join('');
+    return ['fund', 'tech', 'chip', 'news'].map((f) => `<optgroup label="${NAME[f]}">${addOptions(f).map(([id, t]) => `<option value="${f}:${id}">${esc(t)}</option>`).join('')}</optgroup>`).join('');
+  };
   const addOptions = (cat) => {
     const T = TS(), L = [];
     if (cat === 'tech') T.TECH_ORDER.forEach((id) => L.push([id, T.TYPES[id].name]));
@@ -104,13 +168,15 @@
   async function ensure(cat) {
     const T = TS(), app = CTX.App(), need = [];
     const seen = new Set();
+    if (hasTech(cat)) seen.add('D');
     conds(cat).forEach((c) => { if (c.t === 's') seen.add('hist'); else if (c.t !== 'f') seen.add(c.tf || 'D'); });
     seen.forEach((k) => need.push(k === 'hist' ? T.loadHist(app) : T.loadTf(app, k)));
     if (need.length) await Promise.all(need);
   }
+  const hasTech = (cat) => cat === 'tech' || (cat === 'all' && conds(cat).some((c) => faceOf(c) === 'tech'));
   function run(cat) {
     const T = TS(), cs = conds(cat), R = CTX.R();
-    const pool = cat === 'tech' ? R.filter((r) => T.barsOf(r.code, 'D')) : R;
+    const pool = hasTech(cat) ? R.filter((r) => T.barsOf(r.code, 'D')) : R;
     const out = { pool: pool.length, steps: [], rows: [] };
     if (!cs.length) return out;
     const res = pool.map((r) => ({ r, ev: cs.map((c) => { try { return T.evalCond(c, r); } catch (e) { return { label: '', txt: '算不出來', thTxt: '', pass: false }; } }) }));
@@ -124,7 +190,7 @@
   /* ---------------- 畫面 ---------------- */
   function tableHTML(cat, o, cs) {
     const k = ST.shown[cat] || SHOW0, rows = o.rows.slice(0, k);
-    if (!o.rows.length) return '<div class="cb-none">目前沒有同時符合所有條件的公司。放寬其中一條，或看上面「累計家數」是從哪一條掉光的。</div>';
+    if (!o.rows.length) return '<div class="cb-none">目前沒有同時符合所有條件的公司。放寬其中一條，或看上面字卡的家數是從哪一條掉光的。</div>';
     const th = cs.map((c) => `<th scope="col" title="${esc(condHead(c))}">${esc(condHead(c))}</th>`).join('');
     const tr = rows.map(({ r, ev }, i) => `<tr data-code="${esc(r.code)}"><td class="cb-rk">${i + 1}</td>
       <td class="cb-co"><a href="#stock/${esc(r.code)}" class="cb-lk">${CTX.logo(r, 24)}<span class="cb-cn"><b>${esc(r.name)}</b><small>${esc(r.code)}</small></span></a></td>
@@ -135,46 +201,70 @@
     return `<div class="cb-tw"><table class="cb-t"><thead><tr><th>#</th><th>公司</th><th>現價／漲跌</th><th>走勢</th>${th}</tr></thead><tbody>${tr}</tbody></table></div>
       <div class="cb-tf2"><span>顯示 ${rows.length}／${o.rows.length} 家，依近 20 日平均成交值排序（不是推薦名次）</span>${more}</div>`;
   }
-  function paintResult(cat) {
-    const box = $('#cbRes'); if (!box) return;
-    const cs = conds(cat);
-    if (!cs.length) { box.innerHTML = '<div class="cb-empty" id="cbEmpty">還沒有條件。按上面「＋新增條件」選一個開始；所有條件會一起算，同時成立才入選。</div>'; return; }
-    const o = run(cat);
-    const fun = [`<li class="cb-f0"><span>全部</span><b data-n="${o.pool}">${o.pool.toLocaleString('en-US')}</b></li>`]
-      .concat(o.steps.map((n, i) => `<li><span title="${esc(condHead(cs[i]))}">${i + 1}. ${esc(condHead(cs[i]).slice(0, 22))}</span><b data-n="${n}">${n.toLocaleString('en-US')}</b></li>`));
-    box.innerHTML = `<div class="cb-sum" role="status">符合 <em id="cbCnt" data-n="${o.rows.length}">${o.rows.length.toLocaleString('en-US')}</em> 家
-        <small>（累計家數：每多加一條就是在上一條的結果裡再篩）</small></div>
-      <ol class="cb-fun" id="cbFun">${fun.join('')}</ol>${tableHTML(cat, o, cs)}`;
-    CTX.upgrade(box);
+  /* 字卡列：「全部 N 家」起點＋每條條件一張字卡（顯示篩到這一條還剩幾家，右上角 ✕ 刪除）；累計家數就在字卡上，不另排一列 */
+  function chipsHTML(cat, o, cs) {
+    const first = `<div class="cb-card cb-c0"><span class="cb-ct">全部</span><em data-n="${o.pool}">${o.pool.toLocaleString('en-US')} 家</em></div>`;
+    return first + cs.map((c, i) => `<div class="cb-card${ST.edit === i ? ' on' : ''}" data-i="${i}">
+      <button type="button" class="cb-cbody" data-edit="${i}" aria-expanded="${ST.edit === i}" title="點一下修改參數：${esc(condHead(c))}">
+        <span class="cb-ct"><i>${NUMS[i] || i + 1}</i>${cat === 'all' ? `<u class="cb-fc cb-fc-${faceOf(c)}">${SHORT[faceOf(c)]}</u>` : ''}${esc(cardText(c))}</span><em data-n="${o.steps[i] != null ? o.steps[i] : 0}">剩 ${(o.steps[i] || 0).toLocaleString('en-US')} 家</em></button>
+      <button type="button" class="cb-x" data-del="${i}" aria-label="刪除第 ${i + 1} 條條件" title="刪除這條條件">✕</button></div>`).join('');
   }
   function capNote(cat) {
-    const c = cap(), n = conds(cat).length;
+    const c = cap(), n = total();
     if (c === Infinity) return '';
-    return c === 0 ? '目前方案只能看這個區塊與說明；註冊後可以組合 3 條條件' : `已用 ${n}／${c} 條・Plus 以上不限條數`;
+    return c === 0 ? '目前方案只能看這個區塊與說明；註冊後可以組合 4 條條件（四個面向合計）' : `已用 ${n}／上限 ${c} 條（四個面向合計）・Pro 不限條數`;
+  }
+  /* 只更新字卡列與結果表（不動編輯小視窗，打字時不會掉焦點） */
+  function paintView(cat) {
+    const cs = conds(cat), o = run(cat);
+    snapshot(cat, o);
+    const ch = $('#cbChips'); if (ch) ch.innerHTML = chipsHTML(cat, o, cs);
+    const box = $('#cbRes'); if (!box) return;
+    if (!cs.length) { box.innerHTML = '<div class="cb-empty" id="cbEmpty">還沒有條件。按上面「＋新增條件」選一個，會出現一張字卡，點字卡就能改參數與時間週期；所有條件一起算，同時成立才入選。</div>'; return; }
+    box.innerHTML = `<div class="cb-sum" role="status">符合 <em id="cbCnt" data-n="${o.rows.length}">${o.rows.length.toLocaleString('en-US')}</em> 家
+        <small>（字卡上的家數是每多加一條，在上一條結果裡再篩）</small></div>${tableHTML(cat, o, cs)}`;
+    CTX.upgrade(box);
+  }
+  function placePop() {
+    const root = $('#slCombo'), pop = $('#cbPop'), card = ST.edit >= 0 ? $(`.cb-card[data-i="${ST.edit}"]`) : null;
+    if (!pop || !root || !card) return;
+    const rr = root.getBoundingClientRect(), cr = card.getBoundingClientRect(), w = pop.offsetWidth;
+    pop.style.left = `${Math.max(0, Math.min(cr.left - rr.left, rr.width - w))}px`;
+    pop.style.top = `${cr.bottom - rr.top + 6}px`;
+  }
+  function paintPop(cat) {
+    const pop = $('#cbPop'); if (!pop) return;
+    const c = ST.edit >= 0 ? conds(cat)[ST.edit] : null;
+    if (!c) { pop.hidden = true; pop.innerHTML = ''; ST.edit = -1; return; }
+    pop.innerHTML = popHTML(c, ST.edit, cat); pop.hidden = false; placePop();
   }
   function paintAll(cat) {
     const root = $('#slCombo'); if (!root) return;
-    const cs = conds(cat), c = cap(), full = c !== Infinity && cs.length >= c, lim = full || cs.length >= MAXC;
+    const cs = conds(cat), c = cap(), full = c !== Infinity && total() >= c, lim = full || cs.length >= MAXC;
     const strat = CTX.strategies(cat);
     root.innerHTML = `<div class="cb-head"><h3>自訂組合篩選：${esc(NAME[cat])}</h3>
         <small class="cb-legal">依公開資料計算、非推薦名次，不構成投資建議</small></div>
-      <p class="cb-hint">${cat === 'tech' ? '上面的卡片是一張一張看；這裡讓你把多個條件一起設定、全部同時成立才入選，而且每個條件可以選自己的時間週期（日／週／月／季／年／1 小時／4 小時）。例如「站上 MA20（日）」＋「KD 黃金交叉（週）」＋「RSI ≤ 70（日）」。'
-        : '上面的卡片是一張一張看；這裡讓你把多個條件一起設定、全部同時成立才入選，而且每個條件可以選「期間」（例如 ROE 近 5 年每年都 ≥ 10%、外資近 20 日買超 ≥ 1,000 張）。沒有期間可選的欄位會固定顯示它的更新頻率。'}</p>
-      <div class="cb-rows" id="cbRows">${cs.map((x, i) => rowHTML(x, i, cat)).join('')}</div>
       <div class="cb-foot">
-        <select class="cb-sel" id="cbAdd" aria-label="新增條件"${lim ? ' disabled' : ''}><option value="">＋ 新增條件</option>${addOptions(cat).map(([id, t]) => `<option value="${id}">${esc(t)}</option>`).join('')}</select>
-        <select class="cb-sel" id="cbFrom" aria-label="從策略卡帶入"${c === 0 ? ' disabled' : ''}><option value="">從策略卡帶入…</option>${strat.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select>
+        <select class="cb-sel" id="cbAdd" aria-label="新增條件"${lim ? ' disabled' : ''}><option value="">＋ 新增條件</option>${addOptionsHTML(cat)}</select>
+        <select class="cb-sel" id="cbFrom" aria-label="從策略卡帶入"${c === 0 ? ' disabled' : ''}><option value="">從策略卡帶入…</option>${strat.map((s) => `<option value="${s.id}">${cat === 'all' ? esc(SHORT[s.cat]) + '・' : ''}${esc(s.name)}</option>`).join('')}</select>
         <button type="button" class="cb-btn" id="cbClear"${cs.length ? '' : ' disabled'}>全部清除</button>
+        <label class="cb-nt${ncap() <= 0 || !cs.length ? ' off' : ''}"><input type="checkbox" id="cbNotify"${nOn(cat) ? ' checked' : ''}${ncap() <= 0 || !cs.length ? ' disabled' : ''}> 符合名單有變動時通知我</label>
         <span class="cb-cap" id="cbCap" role="note">${esc(lim && !full ? `最多 ${MAXC} 條條件` : capNote(cat))}</span></div>
+      <div class="cb-ntn" id="cbNtNote" role="note">${esc(ntNote(cat))}</div>
+      <p class="cb-hint">${cat === 'all' ? '跨面向混搭：下拉依面向分組，把基本、技術、籌碼、消息的條件放在一起，全部同時成立才入選（例如「站上 MA20（日）」＋「ROE 近 5 年每年 ≥ 10%」＋「外資近 20 日買超」＋「非處置股」）。新增後下面出現字卡（左上角標面向），點字卡修改參數、時間週期或期間。' : cat === 'tech' ? '所有條件一起設定、同時成立才入選，每個條件自己選時間週期（日／週／月／季／年／1 小時／4 小時）。例如「站上 MA20（日）」＋「KD 黃金交叉（週）」＋「RSI 黃金交叉（日）」。新增後下面出現字卡，點字卡修改參數。'
+        : '所有條件一起設定、同時成立才入選，每個條件自己選「期間」（例如 ROE 近 5 年每年都 ≥ 10%、外資近 20 日買超 ≥ 1,000 張）。新增後下面出現字卡，點字卡修改參數；沒有期間可選的欄位固定顯示更新頻率。'}</p>
+      <div class="cb-chips" id="cbChips"></div>
+      <div id="cbPop" class="cb-pop" role="dialog" aria-label="編輯條件" hidden></div>
       <div id="cbRes" class="cb-res"></div>`;
-    paintResult(cat);
+    paintView(cat); paintPop(cat);
   }
-  /* 載入需要的資料 → 重算名單（資料還沒到之前先畫一次，條件格顯示「載入中」，不留空白） */
+  /* 載入需要的資料 → 重算（資料還沒到之前先畫一次，條件格顯示「載入中」，不留空白） */
   async function refresh(cat) {
-    const tok = ++ST.tok; paintResult(cat);
+    const tok = ++ST.tok; paintView(cat);
     try { await ensure(cat); } catch (e) { /* 單一檔載不到 → 該條顯示未載入 */ }
     if (tok !== ST.tok || CTX.cat() !== cat) return;
-    paintAll(cat);
+    paintView(cat);
+    const pop = $('#cbPop'); if (pop && !pop.hidden && ST.edit >= 0) { const c = conds(cat)[ST.edit], n = $('.cb-note', pop); if (c && n) n.textContent = tfNote(c); }
   }
 
   /* ---------------- 互動 ---------------- */
@@ -187,20 +277,31 @@
     if (el.dataset.v) c.v = v; else c.p[el.dataset.k] = v;
     const row = el.closest('.cb-r'), err = TS().validate(c);
     errOf(row, err); el.classList.toggle('bad', !!err);
-    clearTimeout(timer); if (!err) timer = setTimeout(() => { persist(); paintResult(cat); }, 300);
+    clearTimeout(timer); if (!err) timer = setTimeout(() => { persist(); paintView(cat); placePop(); }, 300);
   }
+  function closeEdit(cat) { if (ST.edit < 0) return; ST.edit = -1; paintPop(cat || CTX.cat()); const ch = $('#cbChips'); if (ch) $$('.cb-card.on', ch).forEach((x) => { x.classList.remove('on'); const b = $('.cb-cbody', x); if (b) b.setAttribute('aria-expanded', 'false'); }); }
+  const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   function onChange(e) {
     const el = e.target, cat = CTX.cat(), cs = conds(cat);
     if (el.id === 'cbAdd') {
       if (!el.value) return;
-      const c = cap(); if ((c !== Infinity && cs.length >= c) || cs.length >= MAXC) { el.value = ''; return; }
-      cs.push(TS().newComboCond(cat, el.value)); persist(); refresh(cat); paintAll(cat); return;
+      const c = cap(); if ((c !== Infinity && total() >= c) || cs.length >= MAXC) { el.value = ''; return; }
+      cs.push(cat === 'all' ? TS().newComboCond(...el.value.split(':')) : TS().newComboCond(cat, el.value)); ST.edit = cs.length - 1; persist(); paintAll(cat); refresh(cat); return;   // 新增＝直接多一張字卡並自動打開編輯小視窗
+    }
+    if (el.id === 'cbNotify') {
+      if (el.checked) {
+        if (nCount() >= ncap() && !nOn(cat)) { el.checked = false; return; }
+        nf()[cat] = { on: true, asof: (CTX.asof && CTX.asof()) || '', codes: null };
+        try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) { /* 不支援就只有鈴鐺 */ }
+        nsave(); paintView(cat);
+      } else { nf()[cat] = { on: false, asof: '', codes: null }; nsave(); }
+      const n = $('#cbNtNote'); if (n) n.textContent = ntNote(cat); return;
     }
     if (el.id === 'cbFrom') {
       const s = CTX.strategies(cat).find((x) => x.id === el.value); if (!s) return;
-      const room = Math.min(cap(), MAXC) - cs.length;
-      TS().clone(CTX.condsOf(s)).slice(0, Math.max(0, room)).forEach((x) => { if (cat === 'tech') x.tf = 'D'; cs.push(x); });
-      persist(); refresh(cat); paintAll(cat); return;
+      const room = Math.min(cap() === Infinity ? MAXC : cap() - total(), MAXC - cs.length);
+      TS().clone(CTX.condsOf(s)).slice(0, Math.max(0, room)).forEach((x) => { if (x.t !== 'f' && x.t !== 's') x.tf = 'D'; cs.push(x); });
+      ST.edit = -1; persist(); paintAll(cat); refresh(cat); return;
     }
     const c = cs[+el.dataset.i]; if (!c || !el.matches('select.cb-sel')) return;
     if (el.dataset.op) c.op = el.value;
@@ -210,19 +311,22 @@
     else if (el.dataset.k) c.p[el.dataset.k] = el.value;
     const err = TS().validate(c); persist();
     if (err && !(el.dataset.tf)) { errOf(el.closest('.cb-r'), err); return; }
-    refresh(cat); paintAll(cat);
+    paintPop(cat); refresh(cat);
   }
   function onClick(e) {
     const cat = CTX.cat(), cs = conds(cat);
-    const d = e.target.closest('.cb-del');
-    if (d) { cs.splice(+d.dataset.del, 1); persist(); paintAll(cat); return; }
-    if (e.target.closest('#cbClear')) { cs.length = 0; persist(); paintAll(cat); return; }
-    if (e.target.closest('#cbMore')) { ST.shown[cat] = Math.min(SHOW_MAX, (ST.shown[cat] || SHOW0) + SHOW_STEP); paintResult(cat); return; }
+    const d = e.target.closest('.cb-x');
+    if (d) { cs.splice(+d.dataset.del, 1); ST.edit = -1; persist(); paintAll(cat); return; }
+    const ed = e.target.closest('.cb-cbody');
+    if (ed) { const i = +ed.dataset.edit; ST.edit = ST.edit === i ? -1 : i; paintView(cat); paintPop(cat); return; }
+    if (e.target.closest('#cbDone')) { closeEdit(cat); paintView(cat); return; }
+    if (e.target.closest('#cbClear')) { cs.length = 0; ST.edit = -1; persist(); paintAll(cat); return; }
+    if (e.target.closest('#cbMore')) { ST.shown[cat] = Math.min(SHOW_MAX, (ST.shown[cat] || SHOW0) + SHOW_STEP); paintView(cat); return; }
     const t = e.target.closest('.cb-chp');
     if (t) {
       const c = cs[+t.dataset.nsto], n = +t.dataset.n, a = c.p.ns, k = a.indexOf(n);
       if (k >= 0) a.splice(k, 1); else a.push(n);
-      a.sort((x, y) => x - y); persist(); paintAll(cat); return;
+      a.sort((x, y) => x - y); persist(); paintPop(cat); paintView(cat); return;
     }
     const ad = e.target.closest('[data-nsadd]');
     if (ad) {
@@ -230,7 +334,7 @@
       if (!Number.isInteger(n) || n < 2 || n > 250) return errOf(row, '均線週期要是 2 到 250 的整數');
       if (c.p.ns.includes(n)) return errOf(row, '這條均線已經選了');
       if (c.p.ns.length >= 6) return errOf(row, '最多選 6 條均線');
-      c.p.ns.push(n); c.p.ns.sort((x, y) => x - y); persist(); paintAll(cat);
+      c.p.ns.push(n); c.p.ns.sort((x, y) => x - y); persist(); paintPop(cat); paintView(cat);
     }
   }
 
@@ -241,8 +345,17 @@
       root.dataset.bound = '1';
       root.addEventListener('input', onInput); root.addEventListener('change', onChange); root.addEventListener('click', onClick);
     }
+    if (!ST.doc) {
+      ST.doc = true;
+      /* 點外面、按 Esc 收起編輯小視窗 */
+      document.addEventListener('pointerdown', (e) => { if (ST.edit >= 0 && !e.target.closest('#cbPop') && !e.target.closest('.cb-cbody') && $('#cbPop')) closeEdit(); }, true);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ST.edit >= 0 && $('#cbPop')) closeEdit(); });
+      window.addEventListener('resize', placePop);
+    }
     const cat = ctx.cat();
-    paintAll(cat); refresh(cat);
+    ST.edit = -1; paintAll(cat); refresh(cat); checkAll();
   }
-  window.TwCombo = { mount, conds: (cat) => conds(cat), run, cap };
+  /* 開著通知的面向：網站載入約 5 秒後在背景載入選股資料並比對（不必先進選股頁） */
+  setTimeout(() => { try { if (Object.keys(nf()).some((k) => nf()[k] && nf()[k].on) && window.TwExplore && window.TwExplore.bootCheck) window.TwExplore.bootCheck(); } catch (e) { /* 略 */ } }, 5000);
+  window.TwCombo = { checkAll, mount, conds: (cat) => conds(cat), run, cap };
 })();

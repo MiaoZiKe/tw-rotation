@@ -44,11 +44,26 @@
     const st = window.TwPerm && window.TwPerm.state ? window.TwPerm.state() : null;
     return !!(st && st.plan && st.plan !== 'free');
   }
+  /* ★ 2026-12-04 本機通知（TwNotices.pushLocal）：選股策略「自訂組合篩選」名單有新進／移出時，由瀏覽器自己組出來塞進鈴鐺（不經 Worker，
+     跟 digest.js 的個人通知同一種做法）。同一個 id（每面向每天一則）重推＝覆蓋內容並重新變成未讀；使用者在瀏覽器允許過通知才再跳系統通知。 */
+  const K_LOC = 'tw.nt.local.v1';
+  function locList() { try { const a = JSON.parse(ls.get(K_LOC) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function pushLocal(n) {
+    if (!n || !isStatic(n.id) || !n.title) return false;
+    const a = locList().filter((x) => x.id !== n.id);
+    a.unshift({ id: n.id, kind: 'alert', title: String(n.title).slice(0, 80), body: String(n.body || ''), aud: 'all', start: Date.now(), end: 0, pinned: false, stat: true });
+    ls.set(K_LOC, JSON.stringify(a.slice(0, 30)));
+    const set = localRead(); if (set.delete(n.id)) saveLocal(set);
+    repaint();
+    try { if (window.Notification && Notification.permission === 'granted') new Notification(n.title, { body: String(n.body || '').split('\n')[0] }); } catch (e) { /* 不支援就只有鈴鐺 */ }
+    return true;
+  }
   function L() {
     const ids = new Set(S.list.map((n) => n.id));
     /* 自選日報／自設提醒（site/digest.js）：依「我的自選與條件」在瀏覽器裡組出來的個人通知，不經 Worker */
     let mine = []; try { mine = window.TwDigest && window.TwDigest.notes ? window.TwDigest.notes() : []; } catch (e) { mine = []; }
     try { if (window.TwMemberNotes) mine = window.TwMemberNotes.notes().concat(mine); } catch (e) { /* 略 */ }
+    mine = locList().concat(mine);   // 本機通知（選股「自訂組合」名單變動等，pushLocal 寫入）
     return S.list.concat(F.list.filter((n) => audOk(n) && !ids.has(n.id))).concat(mine.filter((n) => !ids.has(n.id)))
       .map((n, i) => [n, i]).sort((a, b) => (b[0].pinned ? 1 : 0) - (a[0].pinned ? 1 : 0) || (b[0].start || 0) - (a[0].start || 0) || a[1] - b[1]).map((x) => x[0]);
   }
@@ -392,7 +407,7 @@
   window.addEventListener('tw:mnotice', () => repaint());   // mnotice.js 抓到／標了會員通知   // digest.js 組好新通知了
   window.addEventListener('tw:perm', () => { if (F.list.some((n) => n.aud === 'paid')) repaint(); });   // 方案變了 → aud:paid 的那幾則要不要出現
   setInterval(() => { if (!document.hidden) fetchList(); }, 10 * 60 * 1000);
-  window.TwNotices = { refresh: () => fetchList(true), open: () => toggleDrop(true), unread: () => unread().length, list: () => L(), renderNoticesAdmin };
+  window.TwNotices = { pushLocal, refresh: () => fetchList(true), open: () => toggleDrop(true), unread: () => unread().length, list: () => L(), renderNoticesAdmin };
   function boot() { loadFeats(); const a = A(); if (a && a.on()) { paintBell(); fetchList(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

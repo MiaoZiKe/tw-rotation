@@ -3322,10 +3322,7 @@
     } else if (head === 'channels' && document.documentElement.classList.contains('l4')) {
       /* 2026-11-04 頻道規劃：側欄六個子項（總覽／①②③／LINE＋Email／檢討指標）；不帶或打錯＝總覽，不 replace 網址 */
       l4sub = 'chn-' + (['ch1', 'ch2', 'ch3', 'ch4', 'funnel', 'review', 'scores'].includes(rest[0]) ? rest[0] : 'overview');
-    } else if (head === 'explore' && document.documentElement.classList.contains('l4')) {
-      /* 選股策略：#explore/<面向>（fund／tech／chip／news）；不帶＝基本面；#explore/<策略 id>（完整名單頁）亮那個策略所屬的面向。 */
-      const xc = window.TwExplore && window.TwExplore.catOf ? window.TwExplore.catOf(rest[0]) : (['fund', 'tech', 'chip', 'news'].includes(rest[0]) ? rest[0] : 'fund');
-      l4sub = 'xp-' + xc;
+    /* ★ 2026-12-04（Andy：「技術 籌碼 消息 基本 都合併 策略選股」）：選股策略側欄不再有四個子項，改成一個「策略選股」；面向與「系統預設／自訂」都在頁內分頁（#explore/<面向>[/custom]），所以不設 data-l4sub。 */
     }
     /* 2026-10-16 Andy：「精選文章已經裡面有分頁，側邊子分頁就拿掉」→ 精選文章沒有側欄子項，不再掛 data-l4sub（母項照一般頁實心反白）；
        類別由 articles.js 讀 #articles/<類別> 自己決定。 */
@@ -3450,12 +3447,12 @@
     // 自選分頁：第一次進來整頁畫；之後每次回來重畫一次（別頁按 ☆ 改過清單、或換過主題）
     if (view === 'watch' && rendered.watch && window.TwWatchPage) window.TwWatchPage.paint();
     // 選股探索（2026-10-05，site/explore.js）：第一次整頁畫；之後換題目（#explore/<id>）只重畫圖與名單，不重載資料
-    if (view === 'explore' && rendered.explore && window.TwExplore) { window.TwExplore.show(rest[0]); setTimeout(resizeVisibleCharts, 30); return; }
+    if (view === 'explore' && rendered.explore && window.TwExplore) { window.TwExplore.show(rest[0], rest[1]); setTimeout(resizeVisibleCharts, 30); return; }
     // v8：ETF 三個子分頁（#etf/cal｜list｜inc）：已經畫過就只切子頁，不重畫整頁（狀態保留）
     if (view === 'etf' && rendered.etf && window.TwEtfPage && window.TwEtfPage.show) { window.TwEtfPage.show(rest[0]); setTimeout(resizeVisibleCharts, 30); return; }
     if (!rendered[view]) { rendered[view] = true; await ({ overview: renderOverview, flow: renderFlow, market: renderMarket, season: renderSeason, tasks: renderTasks, delivery: renderDelivery,
       watch: () => { if (window.TwWatchPage) window.TwWatchPage.render(); },
-      explore: () => (window.TwExplore ? window.TwExplore.render(rest[0]) : null),
+      explore: () => (window.TwExplore ? window.TwExplore.render(rest[0], rest[1]) : null),
       etf: () => (window.TwEtfPage ? window.TwEtfPage.render(rest[0]) : null),
       portfolio: () => (window.TwPortfolio ? window.TwPortfolio.render() : null),
       earnings: () => (window.TwEarnings ? window.TwEarnings.render() : null) })[view](); }

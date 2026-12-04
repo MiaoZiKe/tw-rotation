@@ -101,6 +101,24 @@
         else { const up = p.mode === 'dif_up', j = within(DF, p.k, (i) => (up ? DF[i - 1] <= DE[i - 1] && DF[i] > DE[i] : DF[i - 1] >= DE[i - 1] && DF[i] < DE[i])); pass = j >= 0; txt = `${crossTxt(j, p.k)}（DIF ${sg(last(DF), 2)}／MACD ${sg(last(DE), 2)}）`; }
         return { pass, txt, v: o };
       } },
+    rsi_cross: { name: 'RSI 黃金／死亡交叉', params: [NUM('a', 6, 2, 30, 1), SEL('dir', 'golden', [['golden', '黃金交叉'], ['dead', '死亡交叉']]), NUM('b', 12, 2, 30, 1), NUM('k', 3, 1, 30, 1)],
+      tpl: ['RSI（', { k: 'a' }, '）', { k: 'dir' }, ' RSI（', { k: 'b' }, '），近 ', { k: 'k' }, ' 日內'],
+      check(p) { return p.a === p.b ? '兩條 RSI 的週期不能一樣' : (p.a > p.b ? '短 RSI 的週期要小於長 RSI' : ''); },
+      calc(b, p) {
+        const A = rsiOf(b, p.a), B = rsiOf(b, p.b);
+        if (!ok(last(A)) || !ok(last(B))) return null;
+        const dif = (i) => A[i] - B[i];
+        const j = within(A, p.k, (i) => ok(A[i - 1]) && ok(B[i - 1]) && ok(A[i]) && ok(B[i]) && (p.dir === 'dead' ? dif(i - 1) >= 0 && dif(i) < 0 : dif(i - 1) <= 0 && dif(i) > 0));
+        return { pass: j >= 0, txt: `${crossTxt(j, p.k)}（RSI${p.a} ${n1(last(A))}／RSI${p.b} ${n1(last(B))}）` };
+      } },
+    macd_cross: { name: 'MACD 黃金交叉', params: [NUM('f', 12, 2, 60, 1), NUM('s', 26, 3, 120, 1), NUM('g', 9, 2, 30, 1), NUM('k', 3, 1, 30, 1)],
+      tpl: ['MACD（', { k: 'f' }, ',', { k: 's' }, ',', { k: 'g' }, '）DIF 上穿 MACD，近 ', { k: 'k' }, ' 日內'],
+      check(p) { return p.f >= p.s ? '快線週期要小於慢線週期' : ''; },
+      calc(b, p) {
+        const m = macdOf(b, p), DF = m.dif, DE = m.dea; if (!ok(last(DF)) || !ok(last(DE))) return null;
+        const j = within(DF, p.k, (i) => ok(DF[i - 1]) && ok(DE[i - 1]) && DF[i - 1] <= DE[i - 1] && DF[i] > DE[i]);
+        return { pass: j >= 0, txt: `${crossTxt(j, p.k)}（DIF ${sg(last(DF), 2)}／MACD ${sg(last(DE), 2)}）` };
+      } },
     boll: { name: '布林通道突破', params: [NUM('n', 20, 2, 120, 1), NUM('k', 2, 0.5, 4, 0.1), SEL('mode', 'up', [['up', '突破上軌'], ['down', '跌破下軌']])],
       tpl: ['收盤', { k: 'mode' }, '布林（', { k: 'n' }, ',', { k: 'k' }, '）'],
       calc(b, p) {
@@ -142,7 +160,7 @@
         const v = (L / m - 1) * 100; return { v, txt: `${sg(v)}%` };
       } },
   };
-  const TECH_ORDER = ['ma_pos', 'ma_align', 'ma_cross', 'k_level', 'kd_cross', 'rsi', 'macd', 'boll', 'vol_ratio', 'ret_n', 'vola', 'new_high', 'bias'];
+  const TECH_ORDER = ['ma_pos', 'ma_align', 'ma_cross', 'k_level', 'kd_cross', 'rsi', 'rsi_cross', 'macd', 'macd_cross', 'boll', 'vol_ratio', 'ret_n', 'vola', 'new_high', 'bias'];
 
   /* ---------------- 其餘三面向：欄位清單（explore.js loadAll() 的 rows 已經有） ---------------- */
   const FD = (label, cat, get, vs, fmt, extra) => Object.assign({ label, cat, get, v: vs, fmt }, extra || {});
@@ -484,18 +502,31 @@
 
   /* ---------------- 組合篩選的儲存（每個面向一份，localStorage tw.explore.combo.v1） ---------------- */
   const CKEY = 'tw.explore.combo.v1';
+  const AKEY = 'tw.explore.combo.all.v1';   // 「全部」分頁跨面向組合另存一份
+  const faceOf = (c) => (c.t === 's' ? SF[c.f].cat : c.t === 'f' ? FIELDS[c.f].cat : 'tech');
+  function goodList(a) {
+    if (!Array.isArray(a) || a.length > 12) return [];
+    return a.filter((c) => { try { return c && (c.t === 's' ? SF[c.f] : (c.t === 'f' ? FIELDS[c.f] : TYPES[c.t])) && !validate(c); } catch (e) { return false; } });
+  }
   function loadCombo() {
-    let o = null; try { o = JSON.parse(localStorage.getItem(CKEY) || 'null'); } catch (e) { o = null; }
     const out = {};
+    let o = null; try { o = JSON.parse(localStorage.getItem(CKEY) || 'null'); } catch (e) { o = null; }
     ['tech', 'fund', 'chip', 'news'].forEach((cat) => {
-      const a = o && o.v === 1 && o.faces && o.faces[cat];
-      if (!Array.isArray(a) || a.length > 12) return;
-      const good = a.filter((c) => { try { return c && (c.t === 's' ? SF[c.f] : (c.t === 'f' ? FIELDS[c.f] : TYPES[c.t])) && !validate(c); } catch (e) { return false; } });
+      const good = o && o.v === 1 && o.faces ? goodList(o.faces[cat]) : [];
       if (good.length) out[cat] = good;
     });
+    let al = null; try { al = JSON.parse(localStorage.getItem(AKEY) || 'null'); } catch (e) { al = null; }
+    const g = al && al.v === 1 ? goodList(al.conds) : [];
+    if (g.length) out.all = g;
     return out;
   }
-  function saveCombo(st) { try { localStorage.setItem(CKEY, JSON.stringify({ v: 1, faces: st })); } catch (e) { /* 無痕等 */ } }
+  function saveCombo(st) {
+    try {
+      const faces = {}; Object.keys(st).forEach((k) => { if (k !== 'all') faces[k] = st[k]; });
+      localStorage.setItem(CKEY, JSON.stringify({ v: 1, faces }));
+      localStorage.setItem(AKEY, JSON.stringify({ v: 1, conds: st.all || [] }));
+    } catch (e) { /* 無痕等 */ }
+  }
   function newComboCond(cat, id) {
     if (cat === 'tech') { const c = T_(id); c.tf = 'D'; return c; }
     return SF[id] ? newS(id) : newCond(cat, id);
@@ -526,5 +557,5 @@
   window.TwStrat = { TYPES, TECH_ORDER, FIELDS, FIELD_ORDER, DEF, MA_STD, OPT, validate, parts, condText, evalCond, metric,
     loadBars, barsOk, barsOf, barsState: () => B.state, barsAsof: () => B.asof, load, save, same, clone, newCond, KEY,
     TFS, TF_ORDER, loadTf, tfInfo, tfState: (tf) => BT[tf].state, SF, SF_ORDER, perWhy, perName, loadHist, histState: () => H.state,
-    histInfo: () => ({ asof: H.asof, newsFrom: H.newsFrom, mopsFrom: H.mopsFrom }), loadCombo, saveCombo, newComboCond, CKEY };
+    histInfo: () => ({ asof: H.asof, newsFrom: H.newsFrom, mopsFrom: H.mopsFrom }), loadCombo, saveCombo, newComboCond, faceOf, CKEY, AKEY };
 })();

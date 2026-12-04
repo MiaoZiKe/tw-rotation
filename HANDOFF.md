@@ -7,6 +7,14 @@
 
 - 2026-11-16 頻道③ CaffAIne 第一支 Reels（AI 代理：看、做、檢查，ai-mp4 caffaine-agent-loop）：Andy 11-16 決定不發。佇列資料夾沒有推進 main、隱藏文章沒做、dm_config.json 沒動（留言私訊維持關閉）。⚠ 待清：影片已推到 `media/caffaine/20261116_agent_loop` 分支，但工作流 `clean` 只清佇列裡發過的資料夾、清不到它，這個 session 刪分支被代理擋（HTTP 403）；之後有權限的 session 執行 `git push origin --delete media/caffaine/20261116_agent_loop`（social-ops-lead）。
 
+## 2026-12-04 晚 策略選股改版（UI 專家；Andy 16:00～16:10 追加）
+- 側欄「選股策略」四個子項合併成母項一格「策略選股」（SUBS.explore 移除、母項原位不動，順序存伺服器的規則沒碰）；頁內第一層分頁 全部｜基本面｜技術面｜籌碼面｜消息面，每個再分「系統預設」（策略卡牆）｜「自訂」（組合篩選）；網址 #explore/<all|面向>[/custom]，預設（#explore）＝全部，舊網址、完整名單頁不變。手機只多一顆「全部」分頁。
+- 自訂分頁：工具列（＋新增條件／從策略卡帶入／全部清除／通知開關）→ 字卡（顯示篩到這一條剩幾家、✕ 刪除）→ 點字卡就地編輯小視窗（新增自動開窗）→ 結果表。「全部」自訂跨面向混搭（下拉依面向分組、字卡標面向），另存 tw.explore.combo.all.v1。
+- 新條件：RSI 黃金／死亡交叉（預設 6 穿 12、近 3 根）、MACD 黃金交叉；單卡「＋新增條件」同步有。
+- 權限：explore.combo.custom 四個分頁條件加總：訪客 0／註冊 4／Plus 12／Pro 999（Andy 拍板）；explore.combo.notify 訪客 0／其餘 5。
+- 通知（本機版）：notices.js 新增 TwNotices.pushLocal（寫 localStorage tw.nt.local.v1，併入鈴鐺，允許瀏覽器通知再跳系統通知）；名單比對存 tw.explore.combo.notify.v1，網站載入約 5 秒後背景比對（TwExplore.bootCheck）。**沒有伺服器推播**：沒開網站就不會通知。
+- 舊 uitest 同步改：側欄子分頁1010（xp 子項→母項）、選股策略1005（加「全部」）、390 手機晶片 4→5；桌機基準只動 explore。
+
 ## 2026-12-04 選股策略「自訂組合篩選」區塊（UI 專家；Andy：「不同面下方新增一個區塊，所有設定一起設定…可選時間週期」「依據我的概念做其他面」）
 - 每個面向卡片牆下方（直接展開，非浮層）：條件清單（條件＋參數＋比較＋門檻＋**時間週期／期間**下拉＋刪除）、＋新增條件、從策略卡帶入、全部清除；全部 AND；底下「累計家數」條＋結果表（每條條件一欄 ✓✗，成交值排序、非推薦名次，可展開更多、公司可點進個股頁）。既有單卡「調整參數」未動。檔案：`site/strategy_combo.js`（新）、`strategy_params.js`（多週期 K、期間欄位 SF、組合儲存）、`explore.js`（mountCombo）、`explore.css`。存 localStorage `tw.explore.combo.v1`（每面向一份）。
 - 技術面週期：日／週／月／季／年（build_payload 逐檔用記憶體裡的還原日 K 重採樣，`compute/explore.resample_row`）、1 小時／4 小時（資料湖全市場 60 分 K，4 根併 1 根，`m60_row`，1,033 檔、約兩個月、未還原）；檔：`tech_bars_w/m/q/y/h1/h4.json`（選到才載；w+m+q+y≈4.0MB 壓縮前）。**15 分：全市場沒有歷史 K**（只有 456 檔 tape_5m 成交快照、無 OHLC）→ 下拉反灰「分 K 全市場資料尚未建置」；補法＝新增全市場 15 分 K 的收集（Yahoo 15m 只留 60 天、每日 2,300 檔×1 請求，需另開資料表與排程，約等於 intraday_60m 的成本），沒有自己去抓。

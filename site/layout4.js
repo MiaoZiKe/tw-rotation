@@ -59,7 +59,7 @@
     industry: { grp: '族群與個股', t: '產業地圖', d: '每條產業鏈的強弱與上下游：先挑產業鏈，再看族群與零件，最後點個股看 K 線與基本面。' },
     stock: { grp: '族群與個股', t: '個股', d: 'K 線與多週期技術面、營收與獲利、籌碼與除權息 —— 決定「什麼時候進場」與「現在貴不貴」。' },
     market: { grp: '族群與個股', t: '市場明細', d: '完整名單：漲跌分佈、站上均線、法人動向與各項排行，可以排序篩選，找出符合條件的個股。' },
-    explore: { grp: '族群與個股', t: '選股策略', d: 'Strategy Lab：每張卡是一組公開條件（獲利、估值、成長、技術、法人、股利、動能），列出前 3 檔；點一列看入選原因，點 i 看條件與資料出處。' },
+    explore: { grp: '族群與個股', t: '策略選股', d: 'Strategy Lab：每張卡是一組公開條件（獲利、估值、成長、技術、法人、股利、動能），列出前 3 檔；點一列看入選原因，點 i 看條件與資料出處。' },
     season: { grp: '歷史規律', t: '週期統計', d: '每個族群在各月份的歷史表現：勝率、報酬中位數與超額報酬，看現在是不是它的旺季。' },
     etf: { grp: '族群與個股', t: 'ETF', d: 'ETF 分類、殖利率、配息行事曆與長期報酬比較（價格與含息分開算）—— 純資料整理，不構成投資建議。' },
     portfolio: { grp: '專案', t: '我的持股', d: '輸入你的持股，看錢集中在哪幾個族群，以及那些族群近 5、20 日的資金占比與輪動狀態；持股只存在這台裝置，不上傳。' },
@@ -115,12 +115,7 @@
       { k: 'chn-review', h: '#channels/review', t: '檢討指標', s: '檢討', ic: 'target' },
       { k: 'chn-scores', h: '#channels/scores', t: '貼文成績表', s: '成績', ic: 'bars' },
     ],
-    explore: [
-      { k: 'xp-fund', h: '#explore/fund', t: '基本面', s: '基本', ic: 'bars' },
-      { k: 'xp-tech', h: '#explore/tech', t: '技術面', s: '技術', ic: 'pulse' },
-      { k: 'xp-chip', h: '#explore/chip', t: '籌碼面', s: '籌碼', ic: 'users' },
-      { k: 'xp-news', h: '#explore/news', t: '消息面', s: '消息', ic: 'news' },
-    ],
+    /* 2026-12-04：選股策略的四個子項（xp-fund…）合併成母項一格「策略選股」，面向與系統預設／自訂改在頁內分頁；母項位置不動、其他項目順序不動。 */
   };
   SUBS.market.push({ k: 'mkt-fut', h: '#market/fut', t: '期貨籌碼', s: '期貨', ic: 'landmark' });   // 2026-10-20 futpages.js
   const DESK_ONLY = ['market', 'explore', 'channels'];   // 只有電腦版側欄有子項；手機抽屜（mobile4.js 讀 TwL4Nav.SUBS）不給

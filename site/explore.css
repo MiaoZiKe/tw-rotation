@@ -185,7 +185,7 @@
 .sl-pop .sl-pleg{margin:8px 0 0;font-size:11.5px;color:var(--ink-3)}
 
 /* ★ 2026-12-04 自訂組合篩選區塊（site/strategy_combo.js）：直接展開在卡片牆下方，不是浮層；手機版選股策略本來不開放，這裡不另做手機規則 */
-#v-explore .sl-combo{margin-top:22px;padding:16px 18px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel)}
+#v-explore .sl-combo{position:relative;margin:0 0 18px;padding:16px 18px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel)}
 #v-explore .cb-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
 #v-explore .cb-head h3{margin:0;font-size:17px}
 #v-explore .cb-legal{font-size:12px;color:var(--ink-3)}
@@ -242,3 +242,34 @@
 #v-explore td.cb-v.y .mk{color:var(--ok,#18b27a)}
 #v-explore td.cb-v.n .mk{color:var(--rise,#ff5b6e)}
 #v-explore .cb-tf2{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px;font-size:12px;color:var(--ink-3)}
+
+/* 字卡版（Andy 12-04 16:00：新增條件放最上方、下方出現字卡、點字卡就地改參數）：區塊移到每個面向最上方 */
+#v-explore .cb-foot{margin:8px 0 6px;padding-top:0;border-top:0}
+#v-explore .cb-hint{margin:0 0 10px;font-size:12.5px}
+#v-explore .cb-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#v-explore .cb-card{position:relative;display:inline-flex;align-items:stretch;max-width:100%;border:1px solid var(--line-2);border-radius:12px;background:var(--panel-2)}
+#v-explore .cb-card.cb-c0{padding:8px 14px;align-items:center;gap:8px;background:transparent;border-style:dashed}
+#v-explore .cb-card.on,#v-explore .cb-card:hover{border-color:var(--xp-acc)}
+#v-explore .cb-cbody{font:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 34px 8px 12px;border:0;background:none;color:var(--ink);cursor:pointer;text-align:left;max-width:360px;min-width:0}
+#v-explore .cb-ct{font-size:13px;font-weight:600;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#v-explore .cb-ct i{font-style:normal;color:var(--xp-acc);margin-right:5px}
+#v-explore .cb-card em{font:600 12px var(--mono,monospace);color:var(--ink-2);font-style:normal}
+#v-explore .cb-c0 em{color:var(--ink)}
+#v-explore .cb-x{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:none;color:var(--ink-3);cursor:pointer;font-size:12px;line-height:1;padding:0}
+#v-explore .cb-x:hover{color:var(--rise,#ff5b6e);background:rgba(255,91,110,.1)}
+#v-explore .cb-pop{position:absolute;z-index:30;width:min(720px,calc(100% - 4px));padding:12px 14px;border:1px solid var(--xp-acc);border-radius:12px;background:var(--panel);box-shadow:0 10px 32px rgba(0,0,0,.18)}
+#v-explore .cb-pop[hidden]{display:none}
+#v-explore .cb-pop .cb-r{border-top:0;padding:0}
+#v-explore .cb-pf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+
+/* ★ 2026-12-04 第二層分頁（系統預設｜自訂）與名單變動通知開關 */
+#v-explore .sl-sub{display:flex;gap:8px;margin:2px 0 12px;flex-wrap:wrap}
+#v-explore .sl-sb{font:inherit;font-size:14px;font-weight:600;padding:7px 16px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink-2);cursor:pointer}
+#v-explore .sl-sb small{font-weight:400;font-size:12px;color:var(--ink-3);margin-left:4px}
+#v-explore .sl-sb.on{border-color:var(--xp-acc);color:var(--xp-acc);background:color-mix(in srgb,var(--xp-acc) 10%,var(--panel))}
+#v-explore .sl-sb:hover:not(.on){border-color:var(--xp-acc)}
+#v-explore .cb-nt{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);cursor:pointer}
+#v-explore .cb-nt.off{opacity:.55;cursor:not-allowed}
+#v-explore .cb-ntn{margin:0 0 8px;font-size:12px;color:var(--ink-3)}
+#v-explore .cb-fc{font-style:normal;text-decoration:none;font-size:11px;font-weight:700;padding:0 6px;margin-right:5px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);vertical-align:1px}
+#v-explore .cb-fc-tech{color:#2f7de1;border-color:#2f7de1}#v-explore .cb-fc-fund{color:#18a05e;border-color:#18a05e}#v-explore .cb-fc-chip{color:#c26b00;border-color:#c26b00}#v-explore .cb-fc-news{color:#8a4fd1;border-color:#8a4fd1}

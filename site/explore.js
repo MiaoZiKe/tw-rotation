@@ -64,6 +64,7 @@
      動能（60 日漲幅、帶量上漲）併入技術面；消息面是新的一類。第 4 欄是區段標題下那行「這一區在回答什麼」。 */
   /* ★ 2026-10-06（Andy：「全部分頁拿掉」）：只留四個面向，預設基本面；重新整理一律回基本面（不讀 localStorage）。 */
   const CATS = [
+    ['all', 'All', '全部', '四個面向的策略一次看完；自訂分頁可以跨面向混搭條件'],
     ['fund', 'Fundamentals', '基本面', '公司本身賺不賺、成長快不快、價格貴不貴、配息穩不穩'],
     ['tech', 'Technicals', '技術面', '股價走勢與成交量：趨勢有沒有站穩、量有沒有跟上'],
     ['chip', 'Positioning', '籌碼面', '誰在買：法人、千張大戶、融資散戶的部位怎麼變'],
@@ -187,11 +188,11 @@
   const SBY = {}; S_.forEach((s) => { SBY[s.id] = s; });
 
   /* ---------------- 狀態與資料 ---------------- */
-  const ST = { cat: 'fund', tags: [], dd: false, open: {}, info: {} };
+  const ST = { sub: 'sys', cat: 'fund', tags: [], dd: false, open: {}, info: {} };
   /* ★ 2026-12-04 可調參數：PRM.cards[策略 id]＝使用者改過的條件（沒改的卡不存，用預設）；存 localStorage（TwStrat.KEY） */
   const PRM = { cards: {} };
   const HAVE = { ex: false, cand: false, streak: false, inst: false, theme: false };
-  let R = [], RBY = {}, built = false;
+  let R = [], RBY = {}, built = false, ASOF = '';
 
   async function loadAll() {
     const A = App();
@@ -208,7 +209,7 @@
         if (!cur || score > cur.score) thBy[m.code] = { score, heat: t.heat, up, name: t.name };
       });
     });
-    const day0 = (ex && ex.asof) || '';
+    const day0 = (ex && ex.asof) || ''; ASOF = day0;
     const dd = (a, b) => (a && b ? Math.round((Date.parse(a) - Date.parse(b)) / 864e5) : null);
     HAVE.cand = Array.isArray(cand) && cand.length > 0;
     HAVE.streak = !!(streak && Array.isArray(streak.trust));
@@ -327,22 +328,30 @@
     root.innerHTML = `
       <div class="sl-head"><h2>選股策略：四個面向的條件篩選 ${LEGAL}</h2></div>
       <div class="nbsw sl-chips" id="slChips" role="tablist" aria-label="策略分類"></div>
-      <div class="nbbody sl-nb"><div class="sl-tags" id="slTags"></div>
-      <div class="sl-wall" id="slGrid"></div>
-      <section class="sl-combo" id="slCombo" aria-label="自訂組合篩選"></section></div>`;
+      <div class="sl-sub" id="slSub" role="tablist" aria-label="系統預設或自訂"></div>
+      <div class="nbbody sl-nb">${ST.sub === 'custom' ? '<section class="sl-combo" id="slCombo" aria-label="自訂組合篩選"></section>'
+        : '<div class="sl-tags" id="slTags"></div><div class="sl-wall" id="slGrid"></div>'}</div>`;
     root.onclick = onClick;
     if (!ST.ddDoc) { ST.ddDoc = true; document.addEventListener('pointerdown', (e) => { if (ST.dd && !e.target.closest('.sl-ddw')) { ST.dd = false; paintChips(); } }, true); }
   }
+  /* ★ 2026-12-04 第二層分頁（Andy：每個面向再有兩個分頁，一個系統預設、一個自訂）：網址 #explore/<面向>[/custom]，重新整理停在原處 */
+  function paintSub() {
+    const el = $('#slSub'); if (!el) return;
+    el.innerHTML = [['sys', '系統預設'], ['custom', '自訂']].map(([k, t]) => `<button type="button" class="sl-sb${ST.sub === k ? ' on' : ''}" data-sub="${k}" role="tab" aria-selected="${ST.sub === k}">${t}${k === 'custom' ? ' <small>自己組條件</small>' : ' <small>系統整理的策略卡</small>'}</button>`).join('');
+  }
+  const hashOf = (cat, sub) => `#explore/${cat}${sub === 'custom' ? '/custom' : ''}`;
   function paintChips() {
+    paintSub();
     if (!$('#slChips')) { ST.dd = false; return; }   // 2026-10-08：子標籤選單開著就換頁，document 的 pointerdown 還會叫到這裡 —— 卡片牆已經不在，不畫（以前丟 TypeError）
-    const cnt = (c) => S_.filter((s) => s.cat === c).length;
+    const cnt = (c) => (c === 'all' ? S_.length : S_.filter((s) => s.cat === c).length);
     $('#slChips').innerHTML = CATS.map(([k, en, zh]) => `<button type="button" class="sl-chip${ST.cat === k ? ' on' : ''}" data-cat="${k}" role="tab" aria-selected="${ST.cat === k}" title="${esc(en)}">${esc(zh)} <em>${cnt(k)}</em></button>`).join('');
-    const tags = [...new Set(S_.filter((s) => s.cat === ST.cat).flatMap((s) => s.tags))];
+    const tags = [...new Set(S_.filter((s) => ST.cat === 'all' || s.cat === ST.cat).flatMap((s) => s.tags))];
     /* 分類＝資料夾分頁（沿用產業地圖的 .nbsw，Andy 10-05「上方的標籤改用分頁…統一」）；
        子標籤＝一顆下拉多選（Andy 10-05「子標籤用下拉式清單篩選」）：只列目前分頁的子標籤，勾選即篩、可清除，按鈕一行不換行。
        多選是「任一符合」—— 勾越多張卡越多，跟一般電商篩選一致。 */
     ST.tags = ST.tags.filter((t) => tags.includes(t));
     const lab = ST.tags.length ? (ST.tags.length <= 2 ? ST.tags.join('、') : `${ST.tags.slice(0, 2).join('、')} 等 ${ST.tags.length} 個`) : '不限';
+    if (!$('#slTags')) return;
     $('#slTags').innerHTML = `<span class="sl-tl">子標籤</span><span class="sl-ddw"><button type="button" class="sl-dd${ST.tags.length ? ' on' : ''}" id="slTagDd" aria-haspopup="listbox" aria-expanded="${ST.dd}" title="${esc(lab)}">${esc(lab)} ▾</button>`
       + (ST.dd ? `<div class="sl-ddm" id="slTagMenu" role="listbox" aria-multiselectable="true"><div class="sl-ddl">${tags.map((t) => `<label class="sl-tag${ST.tags.includes(t) ? ' on' : ''}"><input type="checkbox" data-tag="${esc(t)}" ${ST.tags.includes(t) ? 'checked' : ''}>${esc(t)}</label>`).join('')}</div>`
         + `<div class="sl-ddf"><button type="button" class="sl-ddclr" ${ST.tags.length ? '' : 'disabled'}>清除</button><button type="button" class="sl-ddok">完成</button></div></div>` : '') + '</span>' + (paramNote() ? `<span class="sl-pnote" id="slPNote" role="note">${esc(paramNote())}</span>` : '');
@@ -381,7 +390,7 @@
   /* ★ 第四版：卡片牆依四大面向分區 —— 每區一個區段標題（名稱＋這區在回答什麼＋幾個策略）＋該區卡片（三欄、同寬同高）。
      點晶片只留那一區；「全部」就四區依序排。某區被子標籤篩到 0 張就整區不畫（不留空標題）。 */
   function paintGrid() {
-    const cats = [CBY[ST.cat] || CATS[0]];
+    const cats = ST.cat === 'all' ? CATS.filter((c) => c[0] !== 'all') : [CBY[ST.cat] || CATS[1]];
     $('#slGrid').innerHTML = cats.map(([k, en, zh, q]) => {
       const list = S_.filter((s) => s.cat === k && (!ST.tags.length || ST.tags.some((t) => s.tags.includes(t))));
       if (!list.length) return '';
@@ -397,19 +406,23 @@
     if (TS().barsState() === 'idle' || TS().barsState() === 'loading') { await TS().loadBars(App()); memo = {}; }
   }
   async function paintWall() {
-    if (ST.cat === 'tech' && TS().barsState() !== 'ok' && TS().barsState() !== 'fail') {
+    if (ST.sub === 'custom') { paintChips(); mountCombo(); return; }
+    if ((ST.cat === 'tech' || ST.cat === 'all') && TS().barsState() !== 'ok' && TS().barsState() !== 'fail') {
       const g = $('#slGrid'); if (g) g.innerHTML = '<div class="sl-none sl-loading">技術面日 K 載入中…</div>';
       await ensureBars();
-      if (ST.cat !== 'tech' || !$('#slGrid')) return;
+      if (!$('#slGrid')) return;
     }
-    paintGrid(); paintChips(); mountCombo();
+    paintGrid(); paintChips();
   }
   /* ★ 2026-12-04 每個面向卡片牆下方的「自訂組合篩選」區塊（site/strategy_combo.js）：條件＋期間全部一起設定 */
+  const comboCtx = () => ({ asof: () => ASOF, cat: () => ST.cat, App, R: () => R, logo, spark, chgCls, chgTxt, upgrade, condsOf,
+    strategies: (c) => S_.filter((s) => c === 'all' || s.cat === c) });
   function mountCombo() {
     if (!window.TwCombo || !$('#slCombo')) return;
-    window.TwCombo.mount({ cat: () => ST.cat, App, R: () => R, logo, spark, chgCls, chgTxt, upgrade, condsOf,
-      strategies: (c) => S_.filter((s) => s.cat === c) });
+    window.TwCombo.mount(comboCtx());
   }
+  /* 名單變動通知：不進選股頁也能比對（combo 開著通知時，網站載入後在背景呼叫） */
+  async function bootCheck() { try { if (!R.length) await loadAll(); window.TwCombo.checkAll(comboCtx()); } catch (e) { /* 略 */ } }
   function paintCard(id) {
     const el = $(`.sl-card[data-sid="${id}"]`); if (!el) return;
     const t = document.createElement('div'); t.innerHTML = cardHTML(SBY[id]);
@@ -639,7 +652,8 @@
 
   /* ---------------- 互動 ---------------- */
   function onClick(e) {
-    const ch = e.target.closest('.sl-chip'); if (ch) { ST.cat = ch.dataset.cat; ST.tags = []; ST.dd = false; closePop(); paintChips(); paintWall(); return; }
+    const ch = e.target.closest('.sl-chip'); if (ch) { closePop(); location.hash = hashOf(ch.dataset.cat, ST.sub); return; }
+    const sb = e.target.closest('.sl-sb'); if (sb) { closePop(); location.hash = hashOf(ST.cat, sb.dataset.sub); return; }
     if (e.target.closest('#slTagDd')) { ST.dd = !ST.dd; paintChips(); return; }
     const tg = e.target.closest('input[data-tag]');
     if (tg) {
@@ -668,14 +682,14 @@
     const all = e.target.closest('#slAll'); if (all) { FULL.n = 1e9; const s = SBY[(location.hash.split('/')[1] || '')]; if (s) paintFull($('#v-explore'), s); }
   }
 
-  async function render(sub) {
+  async function render(sub, sub2) {
     const root = $('#v-explore'); if (!root) return;
     root.innerHTML = '<div class="card"><div class="empty">選股策略載入中…</div></div>';
     try { await loadAll(); } catch (e) { root.innerHTML = '<div class="card"><div class="empty">資料載入失敗，請重新整理</div></div>'; return; }
-    built = true; show(sub);
+    built = true; show(sub, sub2);
   }
-  function show(sub) {
-    if (!built) return render(sub);
+  function show(sub, sub2) {
+    if (!built) return render(sub, sub2);
     const root = $('#v-explore'); if (!root) return;
     FULL.n = 100;
     const seq = ++SHOW_SEQ;
@@ -686,14 +700,15 @@
     }
     /* ★ 2026-10-10（Andy：「選股策略 分頁改成像 ETF 側邊欄位一樣 變成子分頁」）：#explore/<面向> 決定面向（電腦版側欄子項就是這四個網址）；
        換面向時子標籤清空（跟點頁內分頁一樣）。#explore 不帶面向：電腦版＝基本面（側欄亮基本面，畫面要一致）；手機維持原本記在記憶體的面向。 */
-    const want = CBY[sub] ? sub : (document.documentElement.classList.contains('l4') ? 'fund' : ST.cat);
+    const want = CBY[sub] ? sub : (document.documentElement.classList.contains('l4') ? 'all' : ST.cat);
     if (want !== ST.cat) { ST.cat = want; ST.tags = []; ST.dd = false; }
+    ST.sub = CBY[sub] && sub2 === 'custom' ? 'custom' : 'sys';
     closePop(); shellWall(root); paintChips();
-    if (ST.cat === 'tech') { paintWall(); } else { paintGrid(); mountCombo(); }
+    if (ST.sub === 'custom') { paintWall(); } else if (ST.cat === 'tech' || ST.cat === 'all') { paintWall(); } else paintGrid();
   }
   let SHOW_SEQ = 0;
   window.TwExplore = {
-    render, show, S: S_, SRC,
+    render, show, bootCheck, S: S_, SRC,
     /* 網址第二段 → 側欄要亮哪個面向（app.js route() 用）：面向本身、或完整名單頁的策略所屬面向；其餘＝基本面 */
     catOf: (sub) => (CBY[sub] ? sub : SBY[sub] ? SBY[sub].cat : 'fund'),
     /* 給 _uitest.py 對帳用：每個策略的符合清單（依成交值排序）與可用與否 */

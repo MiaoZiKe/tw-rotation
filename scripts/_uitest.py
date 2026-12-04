@@ -788,8 +788,8 @@ def t_sidesub_1010(b, base):
            wait_until(pg, "() => document.documentElement.classList.contains('l4') && document.querySelector('#tabs .l4subtab[data-parent=\"etf\"]')", 10000))
         mk, xp, etf = pg.evaluate(SIDE, "market"), pg.evaluate(SIDE, "explore"), pg.evaluate(SIDE, "etf")
         ok(f"★【{T}】市場明細底下 6 個子項：漲跌家數｜三大法人｜站上均線｜今日關注｜信用交易｜期貨籌碼", [x["t"] for x in mk] == [t for _, t in MK], [x["t"] for x in mk])
-        ok(f"★【{T}】選股策略底下 4 個子項：基本面｜技術面｜籌碼面｜消息面", [x["t"] for x in xp] == [t for _, t in XP], [x["t"] for x in xp])
-        ok(f"【{T}】10 個子項預設都看得見（第一次進站、沒收過）", len(mk + xp) == 10 and all(x["vis"] for x in mk + xp), mk + xp)
+        ok(f"★【{T}】2026-12-04 選股策略四個子項合併成一個「策略選股」：側欄沒有 xp- 子項、母項文字「策略選股」", len(xp) == 0 and pg.evaluate("() => document.querySelector('#tabs .tab[data-view=\"explore\"]').textContent.trim()") == "策略選股", xp)
+        ok(f"【{T}】6 個子項預設都看得見（第一次進站、沒收過）", len(mk + xp) == 6 and all(x["vis"] for x in mk + xp), mk + xp)
         ref = etf[0] if etf else {}
         same = bool(ref) and all(x["x"] == ref.get("x") and x["pl"] == ref.get("pl") and x["fs"] == ref.get("fs") and x["ic"] == ref.get("ic") and x["ic"] > 0 for x in mk + xp)
         ok(f"★【{T}】縮排、字級、圖示大小跟 ETF 子項一模一樣（每格都有自己的圖示）", same, [ref, mk[0] if mk else None, xp[0] if xp else None])
@@ -797,8 +797,8 @@ def t_sidesub_1010(b, base):
         order = pg.evaluate("""() => [...document.querySelectorAll('#tabs > .tab, #tabs > .l4subtab')].filter(e => e.getClientRects().length)
             .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top).map(e => e.dataset.view || e.dataset.l4sub || e.id)""")
         i = order.index("market") if "market" in order else -1
-        ok(f"【{T}】側欄順序：市場明細 → 4 子項 → 選股策略 → 4 子項 → ETF",
-           i >= 0 and order[i:i + 13] == ["market", "mkt-updown", "mkt-inst", "mkt-ma", "mkt-cand", "mkt-credit", "mkt-fut", "explore", "xp-fund", "xp-tech", "xp-chip", "xp-news", "etf"],
+        ok(f"【{T}】側欄順序：市場明細 → 6 子項 → 策略選股（原位、後面沒有 xp 子項）→ 其他項目順序不變",
+           i >= 0 and order[i:i + 8] == ["market", "mkt-updown", "mkt-inst", "mkt-ma", "mkt-cand", "mkt-credit", "mkt-fut", "explore"] and not str(order[i + 8] if len(order) > i + 8 else "").startswith("xp-"),
            order[i:i + 11] if i >= 0 else order)
         # ① 市場明細：逐一點側欄子項
         seen = {}
@@ -821,39 +821,44 @@ def t_sidesub_1010(b, base):
             click(pg, '#tabs .l4subtab[data-l4sub="mkt-updown"]', 1200)
             z = pg.evaluate("() => (document.querySelector('#mktTabs button.on') || {dataset: {}}).dataset.i")
             ok(f"★【{T}】mktReset 照舊：漲跌家數切到第 2 個名單 → 側欄換頁再回來，回到第 1 個", a == "1" and z == "0", (a, z))
-        # ② 選股策略：逐一點側欄子項
+        # ② 策略選股：點側欄母項 → 預設「全部」；頁內第一層分頁逐一切換
         cards = {}
+        click(pg, '#tabs .tab[data-view="explore"]', 600)
+        wait_until(pg, "() => /^#explore/.test(location.hash) && document.querySelector('#slGrid .sl-card')", 15000)
+        d = pg.evaluate(ST)
+        ok(f"★【{T}】點側欄「策略選股」→ 預設開「全部」（#explore、四個面向區段）、頁內第一層分頁看得到", d["chipOn"] == "all" and d["secs"] == ["fund", "tech", "chip", "news"] and d["chips"], d)
         for k, t in XP:
-            click(pg, f'#tabs .l4subtab[data-l4sub="xp-{k}"]', 300)
+            click(pg, f'#slChips .sl-chip[data-cat="{k}"]', 300)
             wait_until(pg, f"() => location.hash === '#explore/{k}' && [...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat).join() === '{k}'", 15000)
             pg.wait_for_timeout(300)
             d = pg.evaluate(ST); cards[k] = d["cards"]
-            ok(f"★【{T}】點側欄「{t}」→ 網址 #explore/{k}、策略卡換成「{t}」那一區", d["hash"] == f"#explore/{k}" and d["secs"] == [k] and d["chipOn"] == k and bool(d["cards"]), d)
-            ok(f"★【{T}】「{t}」亮起（只亮這一格）、頁首補「{t}」、頁內面向分頁收起", d["ons"] == [f"xp-{k}"] and d["sub1"] == t and not d["chips"], d)
+            ok(f"★【{T}】點頁內分頁「{t}」→ 網址 #explore/{k}、策略卡換成「{t}」那一區", d["hash"] == f"#explore/{k}" and d["secs"] == [k] and d["chipOn"] == k and bool(d["cards"]), d)
         ok(f"【{T}】四個面向的策略卡各不相同", len(set(cards.values())) == 4, cards)
         # 完整名單頁 → 亮所屬面向；從名單頁點側欄別的面向 → 回卡片牆
-        click(pg, '#tabs .l4subtab[data-l4sub="xp-fund"]', 600)
+        pg.goto(f"{base}#explore/fund", wait_until="networkidle"); pg.wait_for_timeout(800)
         click(pg, '.sl-card[data-sid="quality"] .sl-more', 300)
         wait_until(pg, "() => location.hash === '#explore/quality' && document.querySelector('#slTbl tbody tr')", 10000)
         d = pg.evaluate(ST)
-        ok(f"【{T}】進完整名單頁（#explore/quality）：側欄亮它所屬的「基本面」", d["ons"] == ["xp-fund"], d)
+        ok(f"【{T}】進完整名單頁（#explore/quality）：母項「策略選股」亮著", pg.evaluate("() => !!document.querySelector('#tabs .tab.on[data-view=\"explore\"]')"), d)
         bk = pg.evaluate("() => (document.querySelector('.sl-back') || {}).getAttribute ? document.querySelector('.sl-back').getAttribute('href') : ''")
         ok(f"【{T}】名單頁「‹ 選股策略」回到所屬面向（#explore/fund）", bk == "#explore/fund", bk)
-        click(pg, '#tabs .l4subtab[data-l4sub="xp-tech"]', 300)
+        pg.goto(f"{base}#explore/tech", wait_until="networkidle")
         wait_until(pg, "() => location.hash === '#explore/tech' && document.querySelector('#slGrid .sl-sec')", 10000)
         d = pg.evaluate(ST)
-        ok(f"【{T}】從完整名單頁點側欄「技術面」→ 回到策略卡牆的技術面", d["secs"] == ["tech"], d)
+        ok(f"【{T}】從完整名單頁回到策略卡牆的技術面", d["secs"] == ["tech"], d)
         # ③ 直接開網址：群組展開、亮對的那格
-        for h, key in (("#market/ma", "mkt-ma"), ("#explore/news", "xp-news"), ("#explore", "xp-fund"), ("#market", "mkt-updown"), ("#explore/quality", "xp-fund")):
+        for h, key in (("#market/ma", "mkt-ma"), ("#explore/news", "explore"), ("#explore", "explore"), ("#market", "mkt-updown"), ("#explore/quality", "explore")):
             p2 = c.new_page(); p2.on("pageerror", lambda e: errs.append(str(e)))
             p2.goto(f"{base}{h}", wait_until="networkidle")
-            wait_until(p2, "() => document.querySelector('#tabs .l4subtab.on')", 10000); p2.wait_for_timeout(800)
+            wait_until(p2, "() => document.querySelector('#tabs .l4subtab.on, #tabs .tab.on[data-view=\"explore\"]')", 10000); p2.wait_for_timeout(800)
             d = p2.evaluate(ST)
-            par = "market" if key.startswith("mkt") else "explore"
-            vis = all(x["vis"] for x in p2.evaluate(SIDE, par))
-            ok(f"★【{T}】直接開 {h}：{'市場明細' if par == 'market' else '選股策略'}群組展開、亮「{key}」", d["ons"] == [key] and vis, d)
+            if key == "explore":
+                ok(f"★【{T}】直接開 {h}：母項「策略選股」亮著、沒有子項亮", bool(p2.evaluate("() => !!document.querySelector('#tabs .tab.on[data-view=\"explore\"]')")) and d["ons"] == [], d)
+            else:
+                vis = all(x["vis"] for x in p2.evaluate(SIDE, "market"))
+                ok(f"★【{T}】直接開 {h}：市場明細群組展開、亮「{key}」", d["ons"] == [key] and vis, d)
             if h == "#explore":
-                ok(f"【{T}】直接開 #explore（舊網址）→ 預設基本面", d["secs"] == ["fund"] and d["chipOn"] == "fund", d)
+                ok(f"【{T}】直接開 #explore（舊網址）→ 預設「全部」", d["chipOn"] == "all", d)
             p2.close()
         # ④ ▾ 收起／展開（跟 ETF 同一個狀態機）
         # 量之前滑鼠移到內容區、等轉場結束：滑鼠停在母分頁上會吃到 :hover 的字色，量出來的是「滑過」不是「選中」
@@ -882,10 +887,10 @@ def t_sidesub_1010(b, base):
         mm = pg.evaluate("""() => [...document.querySelectorAll('#tabs .l4subtab[data-parent="market"], #tabs .l4subtab[data-parent="explore"]')].map(b => ({
             lbl: !!b.querySelector('.lbl').getClientRects().length && b.querySelector('.lbl').getBoundingClientRect().width > 0,
             ic: !!b.querySelector('svg.ic').getClientRects().length, title: b.title }))""")
-        ok(f"★【{T}】收成圖示列（mini）：10 個子項只剩圖示、滑過有 title（同 ETF）", mini and len(mm) == 10 and all(x["ic"] and not x["lbl"] and "・" in x["title"] for x in mm), mm)
-        click(pg, '#tabs .l4subtab[data-l4sub="xp-chip"]', 300)
-        okm = wait_until(pg, "() => location.hash === '#explore/chip' && [...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat).join() === 'chip'", 10000)
-        ok(f"★【{T}】mini 時點「籌碼面」圖示 → 真的換到籌碼面、那格亮", bool(okm) and pg.evaluate(ST)["ons"] == ["xp-chip"], pg.evaluate(ST))
+        ok(f"★【{T}】收成圖示列（mini）：6 個子項只剩圖示、滑過有 title（同 ETF）", mini and len(mm) == 6 and all(x["ic"] and not x["lbl"] and "・" in x["title"] for x in mm), mm)
+        click(pg, '#tabs .tab[data-view="explore"]', 400)
+        okm = wait_until(pg, "() => /^#explore/.test(location.hash) && document.querySelector('#slGrid .sl-sec')", 10000)
+        ok(f"★【{T}】mini 時點「策略選股」圖示 → 真的換頁", bool(okm), pg.evaluate(ST))
         click(pg, '#tabs .l4subtab[data-l4sub="mkt-cand"]', 300)
         okm = wait_until(pg, "() => location.hash === '#market/cand' && ((document.getElementById('mktTitle') || {}).textContent || '').includes('今日關注')", 10000)
         ok(f"【{T}】mini 時點「今日關注」圖示 → 真的換頁", bool(okm), pg.evaluate(ST))
@@ -912,11 +917,11 @@ def t_sidesub_1010(b, base):
         ok(f"【{T} 390】手機點頁內「三大法人」→ 照舊換頁", q.evaluate("location.hash") == "#market/inst"
            and q.evaluate("(document.querySelector('#mktSeg2 button.on') || {dataset: {}}).dataset.k") == "inst")
         q.goto(f"{base}#explore", wait_until="networkidle")
-        wait_until(q, "() => document.querySelectorAll('#slChips button').length === 4", 10000); q.wait_for_timeout(600)
+        wait_until(q, "() => document.querySelectorAll('#slChips button').length === 5", 10000); q.wait_for_timeout(600)
         vis = q.evaluate("() => [...document.querySelectorAll('#slChips button')].filter(b => b.getClientRects().length).length")
         q.locator("#slChips button[data-cat=chip]").tap(); q.wait_for_timeout(600)
-        ok(f"【{T} 390】手機選股：頁內四個面向照舊看得見、點「籌碼面」照舊切換",
-           vis == 4 and q.evaluate("[...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat).join()") == "chip", vis)
+        ok(f"【{T} 390】手機選股：頁內分頁（全部＋四個面向）看得見、點「籌碼面」照舊切換",
+           vis == 5 and q.evaluate("[...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat).join()") == "chip", vis)
         sx = q.evaluate("() => document.documentElement.scrollWidth - innerWidth")
         ok(f"【{T} 390】手機沒有橫向捲軸", sx <= 1, sx)
         ok(f"【{T} 390】手機沒有 JS 錯誤", not errs2, errs2[:3])
@@ -25318,15 +25323,15 @@ def t_explore_1005(pg, base):
     # ★ 2026-10-06（Andy：「全部分頁拿掉」）：分頁只剩四個面向、預設基本面、重新整理回基本面
     dz = pg.evaluate("""() => ({chips: [...document.querySelectorAll('.sl-chip')].map(b => b.dataset.cat),
         on: [...document.querySelectorAll('.sl-chip.on')].map(b => b.dataset.cat), secs: [...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat)})""")
-    ok(f"[{tag}] 沒有「全部」分頁：只剩基本面｜技術面｜籌碼面｜消息面（集合）", sorted(dz["chips"]) == sorted(["fund", "tech", "chip", "news"]), dz)
-    ok(f"[{tag}] 預設選中基本面、只畫基本面那一區", dz["on"] == ["fund"] and dz["secs"] == ["fund"], dz)
+    ok(f"[{tag}] 第一層分頁＝全部｜基本面｜技術面｜籌碼面｜消息面（2026-12-04 Andy 加「全部」放最前面）", dz["chips"] == ["all", "fund", "tech", "chip", "news"], dz)
+    ok(f"[{tag}] 預設選中「全部」、四個面向的區段都畫（系統預設）", dz["on"] == ["all"] and dz["secs"] == ["fund", "tech", "chip", "news"], dz)
     click(pg, '.sl-chip[data-cat="tech"]', 0); pg.wait_for_timeout(200)
     mid = pg.evaluate("() => [...document.querySelectorAll('.sl-chip.on')].map(b => b.dataset.cat)")
     # ★ 2026-10-10 改前→改後（Andy：「選股策略 分頁改成像 ETF 側邊欄位一樣 變成子分頁」）：面向進了網址（#explore/tech，同 ETF 的 #etf/inc），
     #   重新整理「同一個網址」留在那個面向（跟 ETF 一樣）；不帶面向的 #explore 重新整理一律回基本面（10-06 規矩：不讀 localStorage）。
     pg.goto(base + "#explore"); pg.reload(); wait_until(pg, "() => document.querySelectorAll('#slGrid .sl-card').length >= 5", 15000)
     dz2 = pg.evaluate("() => [...document.querySelectorAll('.sl-chip.on')].map(b => b.dataset.cat)")
-    ok(f"[{tag}] 切到技術面真的切了；#explore 重新整理回到預設基本面", mid == ["tech"] and dz2 == ["fund"], [mid, dz2])
+    ok(f"[{tag}] 切到技術面真的切了；#explore 重新整理回到預設「全部」", mid == ["tech"] and dz2 == ["all"], [mid, dz2])
     info = []
     for k in ("fund", "tech", "chip", "news"):
         click(pg, f'.sl-chip[data-cat="{k}"]', 0); pg.wait_for_timeout(200)
@@ -25386,7 +25391,7 @@ def t_explore_1005(pg, base):
     ok(f"[{tag}] 切到技術面 → 子標籤下拉換成技術面的（有均線、沒有 ROE）", "均線" in tg_t and "ROE" not in tg_t, tg_t)
     # ★ 第四版（Andy：「需要分成以下大族群：基本面、技術面、籌碼面、消息面」）
     chips = pg.evaluate("() => [...document.querySelectorAll('.sl-chip')].map(b => [b.dataset.cat, b.firstChild.textContent.trim(), +b.querySelector('em').textContent])")
-    ok(f"[{tag}] 晶片＝基本面｜技術面｜籌碼面｜消息面（沒有全部）", sorted(c[1] for c in chips) == sorted(["基本面", "技術面", "籌碼面", "消息面"]), chips)
+    ok(f"[{tag}] 晶片＝全部｜基本面｜技術面｜籌碼面｜消息面", [c[1] for c in chips] == ["全部", "基本面", "技術面", "籌碼面", "消息面"], chips)
     secs = []
     for k in ("fund", "tech", "chip", "news"):
         click(pg, f'.sl-chip[data-cat="{k}"]', 0); pg.wait_for_timeout(200)
@@ -70600,7 +70605,7 @@ def t_web_sync_1010(b, base, code):
     wait_until(pg, "() => document.documentElement.classList.contains('l4') && !!document.querySelector('.l4subtab[data-l4sub=\"etf-cal\"]')", 20000)
     SUB = "() => [location.hash, document.documentElement.getAttribute('data-l4sub'), (document.querySelector('.l4subtab.on') || {}).dataset ? document.querySelector('.l4subtab.on').dataset.l4sub : null]"
     for v, other, want in (("etf", "#etf/inc", "etf-cal"), ("flow", "#flow/sankey", "flow-rotation"), ("heatmap", "#heatmap/theme", "heat-industry"),
-                           ("market", "#market/ma", "mkt-updown"), ("explore", "#explore/chip", "xp-fund")):
+                           ("market", "#market/ma", "mkt-updown")):
         pg.evaluate("h => { location.hash = h; }", other); pg.wait_for_timeout(1300)
         pg.evaluate("() => { location.hash = '#overview'; }"); pg.wait_for_timeout(900)
         pg.locator(f'#tabs .tab[data-view="{v}"]').click(); pg.wait_for_timeout(1400)
