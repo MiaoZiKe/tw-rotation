@@ -18,3 +18,6 @@
 - Andy 規定：「所有子頻道 好了就放上來給我預覽」；「以後有完整旁白 就連同影片一起組好放給我預覽」（已寫進 plan_202611_影片為主.md 末段，已通知 Reels 室）。新成品一出就 SendUserFile 附檔並回報總主控一行。
 - 子室：④輪播 session_018gakVSeGeaPadgM3Qkm52L（前文將滿，已停工，12/11 不做）；④Reels session_018gakVR17iSx7TZ57vJE3Ji（待 12/5 20:27 確認 20261205v_bonus posted 後回報）。
 - 待辦：12/7 起中午輪播發出後回報連結；每晚保底、週日討論排程是否綁定新主控要確認；Andy「發不完就先暫停」＝存量發完即停。
+
+## 交接完成（12-05 台北）
+新④頻道主控 session_018gakVSegDHFfZ7wiJzysMT 接手；④4 個排程已由總主控改綁新室。子室 id 不變（輪播 session_018gakVSeGeaPadgM3Qkm52L 停工、Reels session_018gakVR17iSx7TZ57vJE3Ji 暫停）。新增規定：配音一支只配一次、偏差用後製校、不重抽，音高門檻由 Reels 室恢復製作時量測後寫入 plan 影片規範末段。本室無未推改動。
