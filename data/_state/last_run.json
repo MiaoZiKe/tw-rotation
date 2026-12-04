@@ -3,7 +3,7 @@
     "twse.price_daily": {
       "ok": true,
       "rows": 1342,
-      "seconds": 0.6
+      "seconds": 1.5
     },
     "price_daily": {
       "stored": 0
@@ -11,7 +11,7 @@
     "twse.valuation": {
       "ok": true,
       "rows": 1087,
-      "seconds": 0.0
+      "seconds": 0.2
     },
     "valuation_daily": {
       "stored": 0
@@ -19,7 +19,7 @@
     "twse.index": {
       "ok": true,
       "rows": 266,
-      "seconds": 0.0
+      "seconds": 0.2
     },
     "index_daily": {
       "stored": 0
@@ -27,7 +27,7 @@
     "twse.market": {
       "ok": true,
       "rows": 3,
-      "seconds": 0.0
+      "seconds": 0.2
     },
     "market_daily": {
       "stored": 0
@@ -35,7 +35,7 @@
     "tpex.price_daily": {
       "ok": true,
       "rows": 1016,
-      "seconds": 36.9
+      "seconds": 11.6
     },
     "mis.date_check": {
       "mis_date": "2026-12-04",
@@ -59,20 +59,18 @@
       "period": "8d",
       "lake_last": "2026-12-04T13:00:00+08:00",
       "got_codes": 2041,
-      "rows": 146
+      "rows": 0
     },
     "yahoo.intraday_60m": {
       "ok": true,
-      "rows": 146,
-      "seconds": 112.3
-    },
-    "intraday_60m": {
-      "stored": 146
+      "rows": 0,
+      "seconds": 138.3,
+      "skipped": "Yahoo 回 2041 檔、都已在湖裡（湖最後一根 2026-12-04T13:00:00+08:00），沒有新的 60 分 K"
     },
     "yahoo.index_intraday": {
       "ok": true,
       "rows": 0,
-      "seconds": 0.5,
+      "seconds": 0.8,
       "skipped": "Yahoo 回 138 列、都已在湖裡，沒有新的 60／15 分 K"
     },
     "tape.collect": {
@@ -92,31 +90,31 @@
     "mis.index_minute": {
       "ok": true,
       "rows": 840,
-      "seconds": 1.2
+      "seconds": 3.6
     },
     "index_intraday": {
       "stored": 0
     },
     "news.collect": {
       "ok": true,
-      "rows": 133,
-      "seconds": 2.0
+      "rows": 131,
+      "seconds": 2.8
     },
     "news": {
-      "stored": 39
+      "stored": 18
     },
     "news.broker_views": {
       "ok": true,
-      "rows": 3,
+      "rows": 5,
       "seconds": 0.0
     },
     "broker_views": {
-      "stored": 0
+      "stored": 2
     },
     "mops.material_news": {
       "ok": true,
       "rows": 89,
-      "seconds": 0.7
+      "seconds": 2.3
     },
     "material_news": {
       "stored": 0
@@ -124,7 +122,7 @@
     "risk.punish": {
       "ok": true,
       "rows": 14,
-      "seconds": 5.6
+      "seconds": 1.6
     },
     "risk_punish": {
       "stored": 0
@@ -132,7 +130,7 @@
     "risk.notice": {
       "ok": true,
       "rows": 32,
-      "seconds": 0.2
+      "seconds": 1.6
     },
     "risk_notice": {
       "stored": 0
@@ -140,15 +138,15 @@
     "finmind.index_ohlc": {
       "ok": true,
       "rows": 58,
-      "seconds": 0.6
+      "seconds": 0.7
     },
     "index_ohlc": {
-      "stored": 1
+      "stored": 0
     },
     "finmind.futures_ohlc": {
       "ok": true,
       "rows": 58,
-      "seconds": 0.3
+      "seconds": 0.5
     },
     "finmind.market_institutional": {
       "ok": true,
@@ -156,10 +154,7 @@
       "seconds": 0.2
     },
     "inst_market_daily": {
-      "stored": 1
-    },
-    "inst_market_first": {
-      "stored": 1
+      "stored": 0
     },
     "margin_total": {
       "stored": 0
@@ -169,14 +164,14 @@
       "rows": 8
     },
     "fut_inst": {
-      "stored": 9
+      "stored": 0
     },
     "mktfut.fut_inst": {
       "ok": true,
       "rows": 81
     },
     "fut_oi": {
-      "stored": 3
+      "stored": 0
     },
     "mktfut.fut_oi": {
       "ok": true,
@@ -184,11 +179,9 @@
     },
     "optivx.daily": {
       "ok": true,
-      "rows": 1,
-      "seconds": 0.7
-    },
-    "opt_ivx": {
-      "stored": 1
+      "rows": 0,
+      "seconds": 0.0,
+      "skipped": "湖裡已到 2026-12-04（今天 2026-12-04），窗內已處理過，不用再抓"
     },
     "margin_total_otc": {
       "stored": 0
@@ -226,9 +219,9 @@
       "2026-12-04"
     ]
   },
-  "started_at": "2026-12-04T07:36:14.885471+00:00",
-  "finished_at": "2026-12-04T07:55:38.762159+00:00",
-  "duration_seconds": 1163.9,
+  "started_at": "2026-12-04T08:09:29.334180+00:00",
+  "finished_at": "2026-12-04T08:32:22.033358+00:00",
+  "duration_seconds": 1372.7,
   "trade_date": "2026-12-03",
   "complete": true,
   "freshness": {
@@ -279,7 +272,7 @@
     "warn_labels": []
   },
   "warn": [],
-  "finmind_budget_left": 435,
+  "finmind_budget_left": 436,
   "tables": [
     {
       "table": "price_daily",
@@ -353,7 +346,7 @@
     },
     {
       "table": "paper/ledger",
-      "rows": 194,
+      "rows": 199,
       "latest": "2026-12-04"
     },
     {
@@ -363,8 +356,8 @@
     },
     {
       "table": "paper/e2sat_holdings",
-      "rows": 241,
-      "latest": "2026-12-03"
+      "rows": 248,
+      "latest": "2026-12-04"
     },
     {
       "table": "paper/swing_signals",
@@ -428,12 +421,12 @@
     },
     {
       "table": "news",
-      "rows": 16492,
+      "rows": 16510,
       "latest": "2026-12-04"
     },
     {
       "table": "broker_views",
-      "rows": 436,
+      "rows": 438,
       "latest": "2026-12-04"
     },
     {
