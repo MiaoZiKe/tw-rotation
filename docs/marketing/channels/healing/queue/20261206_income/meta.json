@@ -5,7 +5,9 @@
     "ig",
     "threads"
   ],
-  "status": "draft",
-  "publish_at": "2026-12-06T12:27+08:00",
-  "note": "2026-11-27 總編輯（Andy 11-27 核准 12/1～12/7 主題清單）。版型同 11/11～12/4 已確認規格。產圖：templates_tqsa_v3/src/gen_posts.py；佐證 sources.md；審查 ai_review.md；分數 scores.md。 2026-11-27 Andy「做到周5即可」：12/5 起暫停，不排程（成品保留）"
+  "status": "approved",
+  "publish_at": "2026-12-10T12:27+08:00",
+  "note": "2026-11-27 總編輯（Andy 11-27 核准 12/1～12/7 主題清單）。版型同 11/11～12/4 已確認規格。產圖：templates_tqsa_v3/src/gen_posts.py；佐證 sources.md；審查 ai_review.md；分數 scores.md。 2026-11-27 Andy「做到周5即可」：12/5 起暫停，不排程（成品保留）｜2026-12-05 02:40 總主控：Andy「四篇都放行」，status 改 approved，發文日改 2026-12-10。",
+  "await_andy": false,
+  "andy_ok": "2026-12-05 Andy 在總主控親口：「四篇都放行」"
 }
