@@ -1,0 +1,8 @@
+{
+  "title": "未滿25歲薪資漲2.44%，扣掉物價剩0.62%（說明型 3 張，晝版）",
+  "hook_type": "數據",
+  "platforms": ["ig", "threads"],
+  "status": "draft",
+  "publish_at": "2026-12-09T12:27+08:00",
+  "note": "2026-12-04 總編輯。12/9 輪播（plan_202611_影片為主 2-2）；切面＝分年齡薪資中位數年增 vs 同期 CPI 1.81%，避開 12/5 rentcpi、12/7 房租 vs 月薪；分年齡最新已公布期為 1–7 月（12/10 才公布新一期）。status 維持 draft，待主控處理。產圖 gen_posts.py；佐證 sources.md；審查 ai_review.md。"
+}
