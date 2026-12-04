@@ -251,7 +251,7 @@
 | `docs/articles/topic_research_1014.md` | 精選文章製作：fast_path、production_guide、visual_playbook、illus_style 等 | 2026-11-23 |
 | `docs/articles/visual_playbook.md` | 精選文章製作：fast_path、production_guide、visual_playbook、illus_style 等 | 2026-11-23 |
 
-## F-2. 頻道②科技透明圈（17 份）
+## F-2. 頻道②科技透明圈（22 份）
 
 | 路徑（tw-rotation／main） | 管什麼 | 最後更新 |
 |---|---|---|
@@ -272,6 +272,11 @@
 | `docs/marketing/channels/video_logic.md` | 影片邏輯 | 2026-11-23 |
 | `docs/marketing/channels/video_in_articles.md` | 文章內嵌影片規則 | 2026-11-23 |
 | `docs/tech_articles.md` | 科技透明圈文章（隱藏分頁）怎麼新增一篇 | 2026-11-25 |
+| `docs/tc_cards_spec.md` | 科技透明圈字卡規格（12-04 字卡加強） | 2026-12-04 |
+| `docs/marketing/channels/tc/article_prompts_system_ic.md` | 私訊主題文章提示詞（22 篇照抄版） | 2026-12-04 |
+| `docs/marketing/channels/tc/article_review.md` | 私訊精選文章固定三方審核流程（lessons #125） | 2026-12-04 |
+| `docs/marketing/channels/tc/meta_autoreply_table.md` | Meta 後台自動回覆提示詞表（24 個主題） | 2026-12-04 |
+| `docs/marketing/channels/tc/schedule_1700_1800_ab.md` | 17:00／18:00 單雙日交錯排程表（lessons #124） | 2026-12-04 |
 | `docs/marketing/channels/tc/video_rules.md` | ②影片規範摘要（tech-andy-fixes 第 1～20 條；原文在 ai-mp4 分支） | 2026-11-26 |
 | `docs/marketing/channels/render_pipeline.md` | 渲染流程（render-chunks）、容器硬碟與成片存放、ai-mp4 分支地圖 | 2026-11-26 |
 

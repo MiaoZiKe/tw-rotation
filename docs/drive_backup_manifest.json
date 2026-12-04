@@ -3,12 +3,12 @@
   "folder": "1rIT3-MXx8HdD0f7QKsejSISs6zs6SidL",
   "files": {
     "00_總索引_SYSTEM_PLAYBOOK.md": {
-      "id": "1xkptyL1tM0N84YB3I1Osn14FSlDurvRD",
-      "sha256": "d700e65eb6d74c1ed8f580cdeeb3f9868ddc91b56fd87ba8a1057d8b11f344f3"
+      "id": "16SI3bfHE2ARoVU9r-LYNu7rcsOFQli2V",
+      "sha256": "86574c736f5feff17e6bd6a5553940caefce28f750cf1d7b29131abec67a80ca"
     },
     "A_入口與總規則.md": {
-      "id": "1C_8RpPRcDiIkeIQqgQetezmZPC3HgJAi",
-      "sha256": "90906e0937b05cb9a21c021af284c278baa37e192efefd445f8dcce0217696f5"
+      "id": "1zJWnPJbAKji50sfEAw8LIHR0dHgQsET1",
+      "sha256": "53e482b85c6e28f499e1219f0df9332a8f5ddd868cb994bcd1a875d4e2ea6fcb"
     },
     "B_網站系統與資料管線.md": {
       "id": "1zaqreDmonhy2EjOncykzQqLJ5OdfkPIk",
@@ -19,8 +19,8 @@
       "sha256": "4187b8890cac65131ba3674c9fd92937c9278dbe3d553ffbd28b1678b84d89f4"
     },
     "D_專家 Agent 與技能.md": {
-      "id": "1SfIkk-PUzF5A0_o3TTEnCbfnaVpY2sGM",
-      "sha256": "da21cd474f9fdb2c6940e99584803822db83a4d65f0d54fd051576e02eac78f6"
+      "id": "1rxeVREdKkYYy3W8AbLolOvex723UC3Sl",
+      "sha256": "d465c9fed13a5c78b7d84621a2fc05921824ffc7e52f8af1dd1f8faa656e9760"
     },
     "E_社群發文.md": {
       "id": "1VVSsG6rRrxbs4E5IC8bjjX4fKi79zuUA",
@@ -31,8 +31,8 @@
       "sha256": "e41eef30ef2de5db0e779a6475d12a9810dd489c8f8edd87468e80089e52ac40"
     },
     "F-2_頻道②科技透明圈.md": {
-      "id": "1-Z2ugtkF-yf0FlqL0n4Iivl1Z-zvPSoo",
-      "sha256": "c80e5283776242a1811fbc2f6846ebccd2ff2af15c59b667a933e0bccaebe31c"
+      "id": "1QxFZMwSSqFjVnEMYAqqCF-qK3usv92DG",
+      "sha256": "91fbd4621195730e204d0c1e2d254321cd45c60abf42c6333366b61ef44843ff"
     },
     "F-3_頻道③CaffAIne.md": {
       "id": "1wyaIMfdOyu-FlHs1cJzTYWQoBnF9yuRz",
@@ -89,10 +89,6 @@
     "1QtTIiQUOV4_7DL226Kb9JHm20MdCWsOW": "E_社群發文_至1130.md",
     "1-tAotUFxE8J1-oIoBINEqUSS4lvzbHBl": "F-2_頻道②科技透明圈_至1130.md",
     "1axAXlwKySFE5rOZb757ChkzekWAG__Du": "H_組織與對話管理_至1130.md",
-    "1YI0QAJ4rkvXIZNskPr3GFHUDrKbSWsQ6": "F-2_頻道②科技透明圈_至1201.md",
-    "1-Qz4Xux1GuIYOtt4G15XNIggepG87xsb": "00_總索引_SYSTEM_PLAYBOOK_至1203.md",
-    "17dATLrw19g_4151n1ZXFy-u98jftL5O5": "A_入口與總規則_至1203.md",
-    "1MJNL1zp4iq_0VOphjgQ0yIvLZ-mETkeS": "I_影片製作_ai-mp4_科技透明圈分支_至1203.md",
-    "1xfjrum08hGgGWVygiFRz2yVP6FnVEjZg": "I_影片製作_ai-mp4_main_至1203.md"
+    "1YI0QAJ4rkvXIZNskPr3GFHUDrKbSWsQ6": "F-2_頻道②科技透明圈_至1201.md"
   }
 }
