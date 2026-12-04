@@ -19,8 +19,7 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch()
         for W in (402, 360):
-            ctx = b.new_context(**dict(U.MOBILE_VP, viewport={"width": W, "height": 874}))
-            ctx.add_init_script("try{ localStorage.setItem('tw.live.on','0'); localStorage.setItem('tw.tourDone','1'); }catch(e){}")
+            ctx = U._p12_ctx(b, plan="plus", width=W, touch=True)
             m = ctx.new_page()
             m.route("**/fonts.googleapis.com/**", lambda r: r.abort())
             cdp = ctx.new_cdp_session(m)
