@@ -1,5 +1,10 @@
 # HANDOFF.md — 目前進度（接手先讀這份）
 
+## 2026-12-05 清晨 會員 Worker 1101 事故（⑤緊急維修子聊天室）
+- **根因（實測）**：Durable Objects 免費方案「每日寫入列數」用完 → 物件建構式建表時丟例外 → 整支 Worker 回 1101（登入、會員、文章全文全掛）。外層攔截後的實際訊息：`Exceeded allowed rows written in Durable Objects free tier.`。跟 art.dm.n 那兩行改動無關；額度每天 UTC 00:00（台北 08:00）重置。
+- **已做**：64dd2122 外層攔例外回 503 JSON（帶原因＋CORS，不再 1101）；df97f846 presence 同分頁 10 分鐘只寫一次（原本每分鐘每分頁寫一次，最大宗）、建構式寫入失敗不整支掛（/health 帶 degraded）、部署驗活遇 degraded 判紅不准假綠；新增手動診斷流程 account-worker-diag.yml。art.dm.n guest:5 保留。
+- **未解／待辦**：①08:00 後確認恢復；②其餘寫入大戶（usage／ev2 計數每次心跳、每 10 分鐘 pay-sweep、每小時 alarm 清理）還可再省，應派 resource-auditor 估每日寫入量；③根本解是 Workers 付費方案（每月 5 美元，寫入額度大幅提高）——付款要 Andy 點頭。
+
 ## 2026-12-05 策略回測第 0／1 批後端（策略與回測專家）：pipeline/compute/{bt_panel,strategy,backtest}.py＋tests/test_backtest.py（37 項）＋site/bt/（Worker 原型，不接畫面）＋scripts/bt_bench.py＋.github/workflows/backtest_build.yml（手動觸發，結論在 data/_state/bt_bench.json）；build_payload 會產 site/data/bt/bt_px_<年>.json（SKIP_BT=1 略過）；滑價預設 0.1%、最多 10 檔可調 3～30（Andy 12-05）；第 2 批（12-05）：JS 引擎 site/bt/bt_engine.js 與 Python 逐筆對帳差異 0（tests/test_backtest_parity.py）、示範策略 pipeline/compute/bt_presets.py → site/data/bt/bt_presets.json（結果照實、不調參）、分片 Cache API＋進度事件、分片改價×1000＋含 20 日均成交值；下一批＝前端頁（frontend-ui）。
 
 - 2026-11-14 週報優化（效率規劃師）：mis.price_snapshot／yahoo.index_intraday／yahoo.intraday_60m 收盤後「來源有回、只是湖裡都已有」改宣告 skipped，不再每晚記連續失敗 1；Yahoo 完全沒回、盤中回空、mis 拿不到交易日仍算失敗。tests/test_skipped_after_close_1114.py（12 項）；daily 白名單 pytest 1525 過。只動 pipeline/ 與 tests/，沒碰 site/，未跑 _uitest。待決定：remote 有 60 條 preview/* 分支（58 條 5 天以上沒動），每次部署的「分支預覽」步驟平均 241 秒，見週報。
