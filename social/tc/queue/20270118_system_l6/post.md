@@ -93,3 +93,5 @@ hook_type: 問句＋反差
 - 仍擋的網域：www.gigabyte.com（站方 403）、tw-store.msi.com、www.msi.com（站方驗證牆）、www.amax.tw、openapi.twse.com.tw、mops.twse.com.tw 接口、docs.nvidia.com（代理不通）。
 
 - 註：7fbdb3800 法遵複看依搜尋摘要把 AMAX 改成「排在 L6 之後」；點開原頁後原文確有「missing components such as CPU, memory, hard drives」，文章出處標題與資料信心已改回並註明已點開，需法遵再看一次。
+
+- 12-04 夜 法遵複看裁定照改：文章「我們的整理」段拿掉家具比喻（與乙案幕 6 一致）；6933 AMAX-KY 公司卡＋LOGO 已於 6a4d48702 補上，重送法遵。
