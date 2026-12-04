@@ -6249,3 +6249,5 @@ agent 改了 13 處，我合併後又補上漏掉的 2 處（`t_mlcc` 的回歸�
 - 驗收：`流量觀測修繕1202` 0 問題。容器缺 pyarrow，pytest 117 個讀 Parquet 測項失敗（環境，非本批）、`_preview.py` 與 `桌機守門1008` 本機無資料跑不了，待有資料的 session 補跑。
 
 - 12-02 23:59 部署加速（cefd633d3）：pages.yml checkout 改 sparse＋blob:none（只抓 site pipeline data scripts workers，部署步驟要讀新目錄須加進清單）→ checkout 4.5 分→1.6～1.9 分；workflow_dispatch 也可同日沿用 JSON，但 daily.yml 派的（-f data_update=true）照舊要完全命中，另加「快取產出後 daily.yml 又跑完一輪就重算」新鮮度檢查。實測兩輪（push、手動派）皆 12～13 分、兩站 ✅；這兩輪都是完全命中，dispatch 的同日沿用分支尚待自然觸發時看 Step Summary 判定行。只改工作流程，未跑 pytest／_uitest。
+
+- 12-04 ⑤網站：#admin/feedback 訂閱申請區修復（f05dc095）：按鈕欄直排不溢出、自動測試只認站主（ADMIN_EMAILS，不含後加管理者）、test=-1 可蓋過自動判定、測試列狀態顯示「測試」。只驗了：訂閱申請修復1204（新）、訂閱申請處理1202、新單通知1201、客服與反饋1007（2 項既有 mailto）、桌機守門1008；Worker 測試 193 過。細節見 docs/site_plan/20261202_付費系統統整.md「12-04」段。
