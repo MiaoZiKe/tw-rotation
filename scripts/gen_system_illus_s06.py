@@ -44,13 +44,17 @@ def _inner(name):
 
 
 def _badge(x, y, n):
-    return ('<circle cx="%d" cy="%d" r="13" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>'
-            '<text x="%d" y="%d" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#ffffff">%d</text>' % (x, y, x, y + 5, n))
+    # 圓圈編號：半徑 20、字級 26（viewBox 單位），手機縮到 390 寬時仍看得清楚
+    return ('<circle cx="%d" cy="%d" r="20" fill="#1f6feb" stroke="#ffffff" stroke-width="3"/>'
+            '<text x="%d" y="%d" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" fill="#ffffff">%d</text>' % (x, y, x, y + 9, n))
 
 
-def compose(name, names, pos, size, badges=True):
-    body = ''.join('<svg x="%d" y="%d" width="240" height="180" viewBox="0 0 240 180">%s</svg>' % (x, y, _inner(n)) for (x, y), n in zip(pos, names))
-    if badges: body += ''.join(_badge(x + 20, y + 20, i + 1) for i, (x, y) in enumerate(pos))
+def compose(name, names, pos, size, scale=1.0, badges=True, badge_at=None):
+    """把幾張 240×180 的插圖排進同一張圖；scale 放大每個物件（插圖本身四周有留白，放大後可略為貼邊）。"""
+    w, h = round(240 * scale), round(180 * scale)
+    body = ''.join('<svg x="%d" y="%d" width="%d" height="%d" viewBox="0 0 240 180">%s</svg>' % (x, y, w, h, _inner(n)) for (x, y), n in zip(pos, names))
+    bp = badge_at or [(max(x + 30, 24), max(y + 30, 24)) for (x, y) in pos]   # 預設放物件左上角；擠到別的物件時另給位置
+    if badges: body += ''.join(_badge(bx, by, i + 1) for i, (bx, by) in enumerate(bp))
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img">'
            '<style>*{vector-effect:non-scaling-stroke}</style>%s</svg>' % (size[0], size[1], size[0], size[1], body))
     open(os.path.join(g.OUT, name + '.svg'), 'w', encoding='utf-8').write(svg); print(name, len(svg))
@@ -59,9 +63,11 @@ def compose(name, names, pos, size, badges=True):
 def main():
     g.build('s06-superchip', superchip)
     # 三地各做哪一層：1 工廠（台灣，新產品導入）、2 整櫃（墨西哥）、3 運算模組（德州）
-    compose('s06-sites', ['factory', 'rack', 's06-superchip'], [(0, 0), (240, 0), (120, 180)], (480, 360))
-    # 台灣：1 工廠、2 零組件料架
-    compose('s06-tw', ['factory', 'parts'], [(0, 0), (240, 0)], (480, 180))
+    # 物件放大 1.12 倍（四周留白相疊、實際圖形不重疊），編號圈不壓到物件
+    compose('s06-sites', ['factory', 'rack', 's06-superchip'], [(-12, -8), (222, -8), (105, 164)], (480, 360), scale=1.12)
+    # 台灣：1 工廠、2 零組件料架；畫布改 4:3（480×360），和其他組圖同比例，上下留白放進 SVG
+    compose('s06-tw', ['factory', 'parts'], [(-24, 40), (200, 112)], (480, 360), scale=1.2,
+            badge_at=[(24, 70), (300, 86)])   # 物件錯開放大 1.2 倍；編號 2 放料架上方空白處，不壓工廠
 
 
 if __name__ == '__main__': main()
