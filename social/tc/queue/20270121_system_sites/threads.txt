@@ -17,9 +17,19 @@
 —
 出處（查證截至 2026/12/04）：
 ・緯創：新產品先在台灣導入試做；董事長說明赴美三點（台灣土地與電力有限、真正的市場在美國、美墨關稅關係不穩）＝商業週刊（林憲銘談赴美三點）、數位時代、聯合報 2026/07 緯創高層受訪報導、中央社 2025/08 報導
+  https://www.businessweekly.com.tw/business/blog/3022037
+  https://www.bnext.com.tw/article/91589/wistron-us-ai-factory-eight-questions
+  https://udn.com/news/story/7240/9647485
 ・新一代機櫃零組件在台灣匯集＝輝達官方部落格（台灣生態系與 AI 基礎設施）
+  https://blogs.nvidia.com/blog/taiwan-ecosystem-ai-infrastructure
 ・鴻海在墨西哥瓜達拉哈拉一帶組裝輝達 GB200 NVL72 整櫃伺服器＝路透 2024/10 報導、墨西哥 Expansión 2025/04/07 報導；整櫃規格＝輝達 GB200 NVL72 產品頁
+  https://expansion.mx/tecnologia/2025/04/07/foxconn-ya-hace-data-centers-de-nvidia-en-mexico
+  https://www.nvidia.com/en-us/data-center/gb200-nvl72/
 ・輝達宣布與鴻海（休士頓）、緯創在德州設廠生產 AI 超級電腦＝輝達官方部落格 2025/04/14、Tom's Hardware、The Register
+  https://blogs.nvidia.com/blog/nvidia-manufacture-american-made-ai-supercomputers-us/
+  https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-aims-to-build-usd500-billion-worth-of-ai-servers-in-the-usa-by-2029
 ・緯創德州沃斯堡新廠 2026/07 開幕、生產輝達 GB300 超級晶片模組＝輝達官方部落格 2026/07、聯合報、中央社 2026/07/22
+  https://blogs.nvidia.com/blog/wistron-manufacturing-texas/
+  https://udn.com/news/story/7240/9644304
 ・分店與食譜是我們的比喻；「看海外廠開了沒、做哪一層」是我們的整理
 影片為示意動畫，非特定機型或廠商產品；商標屬各公司所有。

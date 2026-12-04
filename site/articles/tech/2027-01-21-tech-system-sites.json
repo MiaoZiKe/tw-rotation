@@ -141,32 +141,86 @@
   {
    "title": "台灣：新產品導入留台灣；赴美三點",
    "publisher": "聯合報（udn.com/news/story/7240/9647485）；商業週刊（businessweekly.com.tw/business/blog/3022037）；數位時代（bnext.com.tw/article/91589）；中央社 2025/08/27",
-   "date": "查證日 2026-12-04"
+   "date": "查證日 2026-12-04",
+   "url": "https://udn.com/news/story/7240/9647485"
+  },
+  {
+   "title": "台灣：新產品導入留台灣；赴美三點（商業週刊）",
+   "publisher": "商業週刊",
+   "date": "查證日 2026-12-04",
+   "url": "https://www.businessweekly.com.tw/business/blog/3022037"
+  },
+  {
+   "title": "台灣：新產品導入留台灣；赴美三點（數位時代）",
+   "publisher": "數位時代",
+   "date": "查證日 2026-12-04",
+   "url": "https://www.bnext.com.tw/article/91589/wistron-us-ai-factory-eight-questions"
+  },
+  {
+   "title": "台灣：新產品導入留台灣；赴美三點（中央社）",
+   "publisher": "中央社",
+   "date": "查證日 2026-12-04",
+   "url": "https://www.cna.com.tw/news/afe/202508270049.aspx"
   },
   {
    "title": "新一代 MGX 機櫃零組件在台灣匯集",
    "publisher": "輝達官方部落格（台灣生態系與 AI 基礎設施）",
-   "date": "查證日 2026-12-04"
+   "date": "查證日 2026-12-04",
+   "url": "https://blogs.nvidia.com/blog/taiwan-ecosystem-ai-infrastructure"
   },
   {
    "title": "鴻海墨西哥瓜達拉哈拉一帶組裝 GB200 NVL72",
    "publisher": "路透（2024/10）；Expansión（2025/04/07）",
-   "date": "查證日 2026-12-04"
+   "date": "查證日 2026-12-04",
+   "url": "https://expansion.mx/tecnologia/2025/04/07/foxconn-ya-hace-data-centers-de-nvidia-en-mexico"
   },
   {
    "title": "GB200 NVL72 規格：一櫃 72 顆 Blackwell 繪圖晶片、36 顆 Grace 處理器",
    "publisher": "輝達 GB200 NVL72 產品頁",
-   "date": "查證日 2026-12-04"
+   "date": "查證日 2026-12-04",
+   "url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
   },
   {
    "title": "輝達宣布在美國生產 AI 超級電腦（鴻海休士頓、緯創德州）",
    "publisher": "輝達官方部落格 2025/04/14；Tom's Hardware；The Register",
-   "date": "查證日 2026-12-04"
+   "date": "查證日 2026-12-04",
+   "url": "https://blogs.nvidia.com/blog/nvidia-manufacture-american-made-ai-supercomputers-us/"
+  },
+  {
+   "title": "輝達宣布在美國生產 AI 超級電腦（鴻海休士頓、緯創德州）（Tom's Hardware）",
+   "publisher": "Tom's Hardware",
+   "date": "查證日 2026-12-04",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-aims-to-build-usd500-billion-worth-of-ai-servers-in-the-usa-by-2029"
+  },
+  {
+   "title": "輝達宣布在美國生產 AI 超級電腦（鴻海休士頓、緯創德州）（The Register）",
+   "publisher": "The Register",
+   "date": "查證日 2026-12-04",
+   "url": "https://www.theregister.com/2025/04/15/nvidia_made_in_america/"
   },
   {
    "title": "緯創德州沃斯堡新廠 2026/07 開幕、生產 GB300 超級晶片模組",
    "publisher": "輝達官方部落格〈Built in Fort Worth〉；聯合報（udn.com/news/story/7240/9644304）；中央社 Focus Taiwan 2026/07/22；工商時報 2026/07/22",
-   "date": "查證日 2026-12-04"
+   "date": "查證日 2026-12-04",
+   "url": "https://blogs.nvidia.com/blog/wistron-manufacturing-texas/"
+  },
+  {
+   "title": "緯創德州沃斯堡新廠 2026/07 開幕、生產 GB300 超級晶片模組（聯合報）",
+   "publisher": "聯合報",
+   "date": "查證日 2026-12-04",
+   "url": "https://udn.com/news/story/7240/9644304"
+  },
+  {
+   "title": "緯創德州沃斯堡新廠 2026/07 開幕、生產 GB300 超級晶片模組（中央社 Focus Taiwan）",
+   "publisher": "中央社 Focus Taiwan",
+   "date": "查證日 2026-12-04",
+   "url": "https://focustaiwan.tw/business/202607220005"
+  },
+  {
+   "title": "緯創德州沃斯堡新廠 2026/07 開幕、生產 GB300 超級晶片模組（工商時報）",
+   "publisher": "工商時報",
+   "date": "查證日 2026-12-04",
+   "url": "https://www.ctee.com.tw/news/20260722700435-430502"
   }
  ],
  "confidence": "中高：德州宣布與緯創沃斯堡開幕為輝達官方與多家媒體（高）；鴻海墨西哥為路透與墨西哥媒體（中高）；台灣導入試做與赴美原因為緯創高層受訪報導（中，發文前人工核對原文）；產能、金額、分工本文不寫",

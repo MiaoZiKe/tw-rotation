@@ -14,10 +14,10 @@
 |---|---|---|---|---|
 | 1 鉤子 | 台灣做的 AI 伺服器，都在台灣組好嗎？其實組裝線已分到台灣、墨西哥、德州等地。 | 33 | 封面問句：AI 伺服器都在台灣組？｜地圖三點：台灣、墨西哥、德州 | 見幕 3～5 |
 | 2 比喻 | 像餐廳在不同城市開分店：新菜先在本店試做，配方定了各地照著做，每家負責的菜不一定一樣。 | 39 | 本店試做→各地分店 | 我們的比喻 |
-| 3 台灣 | 伺服器也是這樣：緯創說新產品先在台灣導入試做；輝達也說新機櫃的零組件在台灣匯集。 | 37 | 新產品導入（緯創說法）｜機櫃零組件在台灣匯集（輝達說法） | 緯創高層受訪（聯合報 udn.com/news/story/7240/9647485）；輝達部落格〈Taiwan ecosystem AI infrastructure〉（新一代 MGX 機櫃元件在台灣多個廠區匯集） |
-| 4 墨西哥 | 墨西哥這站，鴻海在瓜達拉哈拉一帶，組裝輝達的整櫃伺服器。 | 25 | 墨西哥・瓜達拉哈拉一帶｜鴻海｜GB200 NVL72 整櫃 | 路透 2024-10（鴻海在瓜達拉哈拉建 GB200 生產設施，引述官方消息）；輝達 GB200 NVL72 產品頁（整櫃規格）；Expansión 2025-04-07（GB200 NVL72 伺服器在墨西哥由鴻海組裝、已開始生產） |
-| 5 德州 | 德州這站，輝達二〇二五年宣布與鴻海、緯創在德州設廠；緯創沃斯堡新廠二〇二六年七月開幕，做輝達運算模組。 | 46 | 2025/04 輝達宣布：鴻海休士頓、緯創德州｜緯創沃斯堡 2026/07 開幕｜GB300 超級晶片模組 | 輝達部落格 2025-04-14（美國製造 AI 超級電腦）、Tom's Hardware、The Register；輝達部落格〈Built in Fort Worth〉2026-07、聯合報 udn.com/news/story/7240/9644304、中央社 Focus Taiwan 2026-07-22 |
-| 6 原因 | 為什麼去美國？緯創董事長說：台灣土地電力有限、真正的市場在美國，還有美墨關稅風險。 | 36 | 緯創董事長說的三點（限緯創） | 商業週刊 businessweekly.com.tw/business/blog/3022037（三點並列）；聯合報 udn.com/news/story/7240/9647485；中央社 2025-08-27（電力、水力、土地資源有限） |
+| 3 台灣 | 伺服器也是這樣：緯創說新產品先在台灣導入試做；輝達也說新機櫃的零組件在台灣匯集。 | 37 | 新產品導入（緯創說法）｜機櫃零組件在台灣匯集（輝達說法） | 緯創高層受訪（聯合報 https://udn.com/news/story/7240/9647485）；輝達部落格（新一代 MGX 機櫃元件在台灣多個廠區匯集）https://blogs.nvidia.com/blog/taiwan-ecosystem-ai-infrastructure |
+| 4 墨西哥 | 墨西哥這站，鴻海在瓜達拉哈拉一帶，組裝輝達的整櫃伺服器。 | 25 | 墨西哥・瓜達拉哈拉一帶｜鴻海｜GB200 NVL72 整櫃 | 路透 2024-10（鴻海在瓜達拉哈拉建 GB200 生產設施，引述官方消息）；輝達 GB200 NVL72 產品頁（整櫃規格）https://www.nvidia.com/en-us/data-center/gb200-nvl72/；Expansión 2025-04-07 https://expansion.mx/tecnologia/2025/04/07/foxconn-ya-hace-data-centers-de-nvidia-en-mexico（GB200 NVL72 伺服器在墨西哥由鴻海組裝、已開始生產） |
+| 5 德州 | 德州這站，輝達二〇二五年宣布與鴻海、緯創在德州設廠；緯創沃斯堡新廠二〇二六年七月開幕，做輝達運算模組。 | 46 | 2025/04 輝達宣布：鴻海休士頓、緯創德州｜緯創沃斯堡 2026/07 開幕｜GB300 超級晶片模組 | 輝達部落格 2025-04-14（美國製造 AI 超級電腦）https://blogs.nvidia.com/blog/nvidia-manufacture-american-made-ai-supercomputers-us/、Tom's Hardware https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-aims-to-build-usd500-billion-worth-of-ai-servers-in-the-usa-by-2029、The Register https://www.theregister.com/2025/04/15/nvidia_made_in_america/；輝達部落格〈Built in Fort Worth〉2026-07 https://blogs.nvidia.com/blog/wistron-manufacturing-texas/、聯合報 https://udn.com/news/story/7240/9644304、中央社 Focus Taiwan 2026-07-22 https://focustaiwan.tw/business/202607220005 |
+| 6 原因 | 為什麼去美國？緯創董事長說：台灣土地電力有限、真正的市場在美國，還有美墨關稅風險。 | 36 | 緯創董事長說的三點（限緯創） | 商業週刊 https://www.businessweekly.com.tw/business/blog/3022037（三點並列）；數位時代 https://www.bnext.com.tw/article/91589/wistron-us-ai-factory-eight-questions；聯合報 https://udn.com/news/story/7240/9647485；中央社 2025-08-27 https://www.cna.com.tw/news/afe/202508270049.aspx（電力、水力、土地資源有限） |
 | 7 對你＋預告 | 所以看到系統廠新聞，留意海外廠開了沒、做哪一層。下一集：組筆電和組一櫃伺服器，差在哪。 | 37 | 看新聞留意兩件事：開了沒、做哪一層｜下一集：筆電 vs AI 伺服器 | 我們的整理 |
 | 8 收尾 | 留言「組裝地點」，我把完整解說傳給你。 | 15 | 留言「組裝地點」 | — |
 
