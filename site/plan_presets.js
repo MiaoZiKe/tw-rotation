@@ -204,7 +204,7 @@ window.TW_PLAN_PRESETS = {
     "mkt.cand.n": 3,
     "etf.returns.n": 0,
     "art.read.n": 0,
-    "art.dm.n": 3,
+    "art.dm.n": 5,
     "etf.cashflow": false,
     "etf.inc.params": false,
     "etf.cmp": false,

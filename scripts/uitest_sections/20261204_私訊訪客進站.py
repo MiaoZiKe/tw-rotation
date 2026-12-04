@@ -4,7 +4,7 @@
 # flake8: noqa
 # Andy 12-04：「需要修改我科技頻道私訊的連結，若他是訪客，由私訊連結點入，還是可以看到其他文章和其他功能，但就是會限制文章數量」。
 # 真的操作（訪客、沒登入，1440 與 390）：帶私訊碼進站讀那一篇 → 點側欄去總覽（畫面真的換）→ 回精選文章看得到「科技透明圈」分頁與清單 →
-# 連讀頻道其他文章 3 篇（訪客預設 art.dm.n＝3，私訊連的那篇不算）→ 第 4 篇出現註冊卡、內文不在 DOM → 按卡上的鈕跳登入視窗。
+# 連讀頻道其他文章 5 篇（訪客預設 art.dm.n＝5，私訊連的那篇不算）→ 第 6 篇出現註冊卡、內文不在 DOM → 按卡上的鈕跳登入視窗。
 # 測試碼是假的（只在這支用），真碼不進 repo；伺服器那層計數由 workers/account-api/tests/hidden_articles.test.mjs 驗。
 import hashlib as _dm_hash
 import json as _dm_json
@@ -12,7 +12,7 @@ import re as _dm_re
 
 _DM_API = "https://acct1204.example.test"
 _DM_ID = "2026-11-15-tech-2nm"
-_DM_MORE = ["2026-11-16-tech-euv", "2026-11-17-tech-offer", "2026-11-17-tech-yield", "2026-11-18-tech-packaging"]
+_DM_MORE = ["2026-11-16-tech-euv", "2026-11-17-tech-offer", "2026-11-17-tech-yield", "2026-11-18-tech-packaging", "2026-11-19-tech-hbm", "2026-11-21-tech-cooling"]
 _DM_CODE = "dmtest1204"
 
 
@@ -67,10 +67,10 @@ def t_dm_guest_1204(b, base, code):
     body_n = "() => document.querySelectorAll('#artBody > *').length"
     for W in (1440, 390):
         c, pg = ctx(W)
-        # ① 帶私訊碼進站：讀得到那一篇、提示改成「可以逛其他文章＋每天 3 篇」
+        # ① 帶私訊碼進站：讀得到那一篇、提示改成「可以逛其他文章＋每天 5 篇」
         open_(pg, base + "?tc=" + _DM_CODE + "&utm_source=ig&utm_medium=dm#article/" + _DM_ID)
         ok(f"★ [{T}（{W}）] 訪客帶私訊碼：讀得到私訊那一篇（有內文）", "兩奈米" in pg.inner_text("#artPost .artttl") and pg.evaluate(body_n) > 0, pg.inner_text("#artPost .artttl")[:30])
-        ok(f"★ [{T}（{W}）] 訪客帶私訊碼：提示「可以逛其他文章、每天可讀 3 篇」＋看全部文章鈕", pg.evaluate(chl) == "dm" and "每天可讀 3 篇" in pg.inner_text("#artChl") and pg.locator("#artChlGo").count() == 1,
+        ok(f"★ [{T}（{W}）] 訪客帶私訊碼：提示「可以逛其他文章、每天可讀 5 篇」＋看全部文章鈕", pg.evaluate(chl) == "dm" and "每天可讀 5 篇" in pg.inner_text("#artChl") and pg.locator("#artChlGo").count() == 1,
            pg.evaluate("() => (document.getElementById('artChl')||{}).innerText || ''"))
         # ② 去其他頁（不被鎖在那一篇）：桌機點側欄總覽；手機只開文章（phoneArticlesOnly），改點側欄的精選文章
         if W > 640:
@@ -87,15 +87,15 @@ def t_dm_guest_1204(b, base, code):
         wait_until(pg, "() => document.querySelectorAll('#artList .artc').length > 3", 12000)
         ok(f"★ [{T}（{W}）] 訪客點「科技透明圈」→ 清單列出頻道文章、沒被遮罩", pg.evaluate("() => location.hash").startswith("#articles/tech") and pg.evaluate("() => document.querySelectorAll('#artList .artc').length") > 3
            and pg.evaluate("() => !document.querySelector('#artCard .qcov, #artCard[data-qlock], #artCard .qcard')"), pg.evaluate("() => location.hash"))
-        # ④ 連讀 3 篇其他文章：都讀得到；第 4 篇註冊卡
-        for i, aid in enumerate(_DM_MORE[:3]):
+        # ④ 連讀 5 篇其他文章：都讀得到；第 6 篇註冊卡
+        for i, aid in enumerate(_DM_MORE[:5]):
             open_(pg, base + "#article/" + aid)
             ok(f"[{T}（{W}）] 訪客讀第 {i + 1} 篇其他文章（{aid}）：有內文", pg.evaluate(body_n) > 0 and not pg.evaluate("() => !!document.getElementById('artLock')"), aid)
-        ok(f"[{T}（{W}）] 本機記了今天讀 3 篇（私訊那篇不算）", len(pg.evaluate("() => (JSON.parse(localStorage.getItem('tw.dm.reads')||'{}').ids)||[]")) == 3,
+        ok(f"[{T}（{W}）] 本機記了今天讀 5 篇（私訊那篇不算）", len(pg.evaluate("() => (JSON.parse(localStorage.getItem('tw.dm.reads')||'{}').ids)||[]")) == 5,
            pg.evaluate("() => localStorage.getItem('tw.dm.reads')"))
-        open_(pg, base + "#article/" + _DM_MORE[3], "() => !!document.querySelector('#artPost')")
+        open_(pg, base + "#article/" + _DM_MORE[5], "() => !!document.querySelector('#artPost')")
         wait_until(pg, "() => !!document.querySelector('#artLock .qcard')", 8000)
-        ok(f"★ [{T}（{W}）] 第 4 篇：出現註冊卡（今天可讀的 3 篇已讀完）、內文不在畫面", pg.evaluate("() => !!document.querySelector('#artLock .qcard')") and "已讀完" in pg.inner_text("#artLock")
+        ok(f"★ [{T}（{W}）] 第 6 篇：出現註冊卡（今天可讀的 5 篇已讀完）、內文不在畫面", pg.evaluate("() => !!document.querySelector('#artLock .qcard')") and "已讀完" in pg.inner_text("#artLock")
            and not pg.evaluate("() => !!document.getElementById('artBody')"), pg.evaluate("() => (document.getElementById('artLock')||{}).innerText || ''")[:80])
         ok(f"[{T}（{W}）] 註冊卡沒有橫向捲軸", pg.evaluate("() => document.documentElement.scrollWidth - innerWidth") <= 1)
         if W == 1440:

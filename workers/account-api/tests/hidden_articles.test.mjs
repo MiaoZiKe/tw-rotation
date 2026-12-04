@@ -136,24 +136,26 @@ test('Worker 的 PRIV_KEYS 與 site/articles.js 的 PRIV 表一致（加頻道�
   assert.deepEqual(wk.slice().sort(), sk.slice().sort());
 });
 
-/* 2026-12-04 私訊訪客放行：帶憑證沒登入 → 清單給、單篇每天限 art.dm.n 篇（預設 3），第 4 篇 402；同一篇重看不算；登入會員不限；隔天歸零 */
+/* 2026-12-04 私訊訪客放行：帶憑證沒登入 → 清單給、單篇每天限 art.dm.n 篇（預設 5），第 6 篇 402；同一篇重看不算；登入會員不限；隔天歸零 */
 test('私訊訪客：每日篇數上限＋註冊會員不限＋隔天歸零', async () => {
   const { hub } = makeHub(env);
-  for (let i = 0; i < 5; i++) FILES['ligu/2026-11-16-ligu-d' + i] = { title: '哩股丁' + i, blocks: [] };
+  for (let i = 0; i < 8; i++) FILES['ligu/2026-11-16-ligu-d' + i] = { title: '哩股丁' + i, blocks: [] };
   const gpj = async (body, g) => { const r = await hub.fetch(new Request(API + '/v1/articles/file', { method: 'POST', headers: Object.assign({ Origin: ORIGIN, 'content-type': 'text/plain' }, g ? { 'X-Tw-Guest': g } : {}), body: JSON.stringify(body) })); return { s: r.status, j: await r.json() }; };
   const r1 = await gpj({ tc: TC, path: 'ligu/2026-11-16-ligu-d0' });
-  assert.equal(r1.s, 200); assert.equal(r1.j.dm.limit, 3); assert.deepEqual(r1.j.dm.used, ['2026-11-16-ligu-d0']);
+  assert.equal(r1.s, 200); assert.equal(r1.j.dm.limit, 5); assert.deepEqual(r1.j.dm.used, ['2026-11-16-ligu-d0']);
   const g = r1.j.dm.g; assert.match(g, /^g1\./, '第一次發訪客編號');
   assert.equal((await gpj({ tc: TC, path: 'ligu/2026-11-16-ligu-d0' }, g)).j.dm.used.length, 1, '同一篇重看不重算');
   assert.equal((await gpj({ tc: TC, path: 'ligu/2026-11-16-ligu-d1' }, g)).s, 200);
   assert.equal((await gpj({ tc: TC, path: 'ligu/2026-11-16-ligu-d2' }, g)).s, 200);
-  const over = await gpj({ tc: TC, path: 'ligu/2026-11-16-ligu-d3' }, g);
+  assert.equal((await gpj({ tc: TC, path: 'ligu/2026-11-16-ligu-d3' }, g)).s, 200);
+  assert.equal((await gpj({ tc: TC, path: 'ligu/2026-11-16-ligu-d4' }, g)).s, 200);
+  const over = await gpj({ tc: TC, path: 'ligu/2026-11-16-ligu-d5' }, g);
   assert.equal(over.s, 402); assert.equal(over.j.error, 'quota'); assert.equal(over.j.data, undefined, '超過不給全文');
   assert.equal((await gpj({ tc: TC, path: 'ligu/2026-11-16-ligu-d0' }, g)).s, 200, '今天讀過的仍可重讀');
   const bob = await login(hub, 'bob@example.com');
-  const m = await gpj({ t: bob, tc: TC, path: 'ligu/2026-11-16-ligu-d4' }, g);
+  const m = await gpj({ t: bob, tc: TC, path: 'ligu/2026-11-16-ligu-d6' }, g);
   assert.equal(m.s, 200); assert.equal(m.j.dm, undefined, '登入會員不計篇數');
   clock += 86400e3;
-  assert.equal((await gpj({ tc: TC, path: 'ligu/2026-11-16-ligu-d3' }, g)).s, 200, '隔天歸零');
+  assert.equal((await gpj({ tc: TC, path: 'ligu/2026-11-16-ligu-d5' }, g)).s, 200, '隔天歸零');
   assert.equal((await gpj({ tc: 'wrong-code', path: 'ligu/2026-11-16-ligu-d4' }, g)).j.dm, undefined, '錯的憑證＝一般單篇連結，不計');
 });

@@ -1,0 +1,22 @@
+【主文】
+🔍 AI 伺服器先裝什麼？
+
+上集說，輝達先畫好藍圖，系統廠照圖選配。AI 伺服器出廠前，最先裝進去的是處理器嗎？其實不是，先裝的是機殼、電源和風扇。
+
+像蓋毛胚屋：格局和水電先做好，家具還沒搬進來，要住人還早；格局水電之後很難改，家具可以等屋主挑。伺服器的第一層也是這樣：機殼、電源、風扇和主板都裝好，像格局水電；處理器和記憶體像家具，還沒裝。
+
+這一層叫準系統（L6），裝好通常會先做基本測試；不過這是常見分法，各家切法不同。有些 AI 伺服器機型，規格就搭載輝達的繪圖晶片基板。
+
+為什麼先停在這？我們的整理：處理器和記憶體的規格，可以等買方決定，先不裝才好改。
+
+下一集，第二層：把處理器和記憶體裝進去，變成開機就能用的整台。
+
+留言「準系統」，我把完整解說回覆給你
+
+【第 1 則留言】
+出處（查證截至 2026/12/04）：
+・L6 組成、未裝處理器記憶體硬碟、各家定義不同、L10＝技嘉 https://www.gigabyte.com/glossary/server-manufacturing-levels、微星 https://tw-store.msi.com/collections/made-to-order/products/s2206-02
+・準系統與基本測試＝科技新報 https://technews.tw/2025/06/09/chatgpt-brain/、鉅亨網 https://news.cnyes.com/news/id/6342847
+・搭載 HGX B200＝技嘉 https://www.gigabyte.com/tw/Enterprise/GPU-Server/G894-SD1-AAX5、美超微 https://www.supermicro.com/zh_tw/products/system/gpu/8u/sys-822gs-nbrt
+・毛胚屋是我們的比喻；規格等買方決定是我們的整理
+影片為示意動畫，非特定機型或廠商產品；商標屬各公司所有。

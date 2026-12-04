@@ -1,0 +1,32 @@
+name: 會員 Worker 診斷（抓執行期錯誤）
+
+# 2026-12-05 會員 Worker 回 1101 時用：開 wrangler tail 錄 40 秒，同時打 /health 幾次，把真正的例外訊息印在 log。
+# 只讀，不部署、不改任何設定。手動觸發。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 錄 tail 並打 /health
+        working-directory: workers/account-api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          (timeout 45 npx --yes wrangler@3 tail tw-account --format json > /tmp/tail.json 2>/tmp/tail.err) &
+          sleep 15
+          for i in 1 2 3; do curl -s -o /dev/null -w "health HTTP %{http_code}\n" https://tw-account.kcq01010909.workers.dev/health; sleep 3; done
+          wait || true
+          echo "=== 例外與記錄 ==="
+          grep -o -E '"(name|message|outcome)":"[^"]{0,400}"' /tmp/tail.json | sort | uniq -c | head -40 || true
+          echo "=== tail stderr ==="
+          tail -20 /tmp/tail.err || true
