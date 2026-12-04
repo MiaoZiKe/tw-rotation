@@ -13,4 +13,4 @@
 - 退修後尚未獨立複審，本棒自查，待獨立複審。
 
 ## 獨立審查
-- 尚未做：本棒不再開 agent，待主控派 art-director 審並在 scores.md 打分；未審查前維持 status draft。
+- 2026-12-04 已複審：7.4／10，通過；2 項必改（第 2 頁格線穿過 0.62% 標籤、第 3 頁補「元」）、4 項建議改，詳見 review_art_director.md；status 仍維持 draft。
