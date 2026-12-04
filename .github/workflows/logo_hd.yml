@@ -1,0 +1,34 @@
+name: 高解析 LOGO（輪播內頁用）
+on:
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: "股票代號，逗號分隔（空白＝預設十家）"
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: logo-hd
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests pillow cairosvg
+      - name: 抓圖
+        env:
+          CODES: ${{ github.event.inputs.codes }}
+        run: python scripts/tc/logo_hd_fetch.py "$CODES"
+      - name: 提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add data/logos/hd
+          git diff --cached --quiet && exit 0
+          git commit -m "高解析 LOGO：輪播內頁用（logo_hd.yml 自動）"
+          for i in 1 2 3 4; do git pull --rebase --autostash -q && git push && break; sleep $((i*5)); done
