@@ -18,7 +18,7 @@ hook_type: 問句＋反差
 - 念稿：script.md（268 字，v7 步調約 66.2 秒）；分鏡：storyboard.md。
 - 區隔：11/20 伺服器片已講每層托盤 4 顆繪圖晶片＋2 顆處理器（裝了什麼）；本集只講這一層裝上哪些零件、裝完測什麼、測完去哪，不重講數量。
 - 比喻（#97）：新房子交屋前通電、每個開關插座試一遍；對應點寫在 script.md。
-- 留言關鍵字：開機測試（片尾念稿與文案一致，#79；dm_config 未有此字）。→ 回覆隱藏文章 https://liguligu-puipui.com/#article/2027-01-19-tech-system-l10。12-04 已補（上級第四棒指示）：私訊完整文章草稿 `site/articles/tech/2027-01-19-tech-system-l10.json`（已登記 `site/articles/tech/index.json`）；dm_config 登記 post_keywords.system_l10＝「開機測試」、ig_dm.contents、threads_reply.texts，代號放 legal_pending（文章法遵審過、上線後再拿掉）。影片渲染後補 mp4、cover 區塊（#27）。
+- 留言關鍵字：開機測試（片尾念稿與文案一致，#79；dm_config 未有此字）。→ 回覆隱藏文章 https://liguligu-puipui.com/#article/2027-01-19-tech-system-l10。12-04 已補（上級第四棒指示）：私訊完整文章草稿 `site/articles/tech/2027-01-19-tech-system-l10.json`（已登記 `site/articles/tech/index.json`）；dm_config 登記 post_keywords.system_l10＝「開機測試」、ig_dm.contents、threads_reply.texts，代號放 legal_pending（文章法遵 12-04 有條件通過、必改已改，見 legal_article.md；上線後再拿掉）。影片渲染後補 mp4、cover 區塊（#27）。
 - 不寫：見 script.md「不寫的」；不點名任何公司（本集無公司名，故無 LOGO 需求，#116 不適用）；無股票代號、無比比。
 
 ## 法遵（legal-compliance，2026-12-04）
