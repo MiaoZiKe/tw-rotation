@@ -108,7 +108,7 @@ def t_strat_bt_1205(b, base, code):
     xp_open(pg, base, "tech", new=True)
     xp_add(pg, "tech:ma_pos")
     wait_until(pg, "() => !!document.querySelector('#xbSet [data-yr=\"3\"]')", 20000)
-    pg.click("#xbSet [data-yr=\"3\"]"); pg.wait_for_timeout(300)
+    pg.evaluate("() => document.querySelector('#xbSet [data-yr=\"3\"]').click()"); pg.wait_for_timeout(300)   # aria-disabled 的鈕 Playwright 不肯點，用真的 click 事件
     lk = pg.evaluate("() => ({ dis: document.querySelector('#xbSet [data-yr=\"3\"]').getAttribute('aria-disabled'), on: [...document.querySelectorAll('#xbSet [data-yr].on')].map(e => e.textContent.trim()), why: document.querySelector('#xbWhy').innerText })")
     _bt_ok(f"{T} 註冊會員期間上限 1 年：「3 年」鈕鎖住、按了仍停在 1 年、旁邊寫原因「{lk['why'][:20]}」", lk["dis"] == "true" and lk["on"] == ["1 年"] and "上限 1 年" in lk["why"], lk)
     pg.close(); c.close()
