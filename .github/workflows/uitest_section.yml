@@ -35,6 +35,9 @@ jobs:
   uitest:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # 截圖模式要把 PNG 推到 shots/run-<id> 分支（容器的代理擋掉 artifact 下載網域，只能走 git）；一般驗收不會用到寫入
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -98,6 +101,14 @@ jobs:
           print('::error title=uitest 結果::'+msg.replace('%','%25').replace('\r','').replace('\n','%0A'))
           PY
           exit $RC
+      - name: 截圖推到 shots/run-<id> 分支（只有截圖模式）
+        if: ${{ always() && github.event.inputs.script != '' }}
+        run: |
+          [ -d shots_out ] || exit 0
+          D=$(mktemp -d); cp shots_out/* "$D"/; cp uitest.log "$D"/ 2>/dev/null || true
+          cd "$D"; git init -q; git config user.name "uitest-bot"; git config user.email "bot@users.noreply.github.com"
+          git checkout -q -b "shots/run-${{ github.run_id }}"; git add -A; git commit -qm "截圖 run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "shots/run-${{ github.run_id }}"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
