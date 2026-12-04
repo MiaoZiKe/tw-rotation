@@ -164,10 +164,10 @@
     },
     {
      "label": "Equus 官網",
-     "tone": "warn",
+     "tone": "neutral",
      "points": [
       "Level 10 標題寫「測試」，內容同樣是整機組裝、全系統測試與軟體整合",
-      "前面幾層順序不同：處理器、記憶體、繪圖卡放在 Level 7（AMAX 放 Level 9）",
+      "前面幾層順序不同：處理器、記憶體、繪圖卡放在 Level 7（AMAX 把處理器、記憶體放在 Level 9）",
       "網址：https://channel.equuscs.com/services/integration/"
      ],
      "verdict": "L10 都指整機完成，但前面幾層的編號切法不同"
@@ -192,7 +192,7 @@
      "code": "6933",
      "name": "AMAX-KY",
      "mkt": "TWSE",
-     "biz": "AI 高效能運算、液冷整機櫃與伺服器解決方案（台灣上市，2023-11-08 掛牌）。",
+     "biz": "AI 高效能運算、液冷整機櫃與伺服器解決方案（財經網站公司資料）；台灣上市，2023-11-08 掛牌（證交所公開資料）。",
      "why": "官網分層說明（Level 10＝整機組裝與測試），本文輔助出處。",
      "logo": "articles/logos/6933.png"
     },
