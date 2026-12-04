@@ -46,7 +46,7 @@ def _bt_detail(pg, T):
         _bt_ok(f"{T} 單檔明細：逐筆表有可點的股票", False, code)
         return
     # 優先挑交易筆數 ≥ 2 的檔，標記數＝交易數才不是巧合
-    code2 = pg.evaluate("() => { const r = Object.entries(document.querySelector('#xbRes') ? window.TwXBt._state().res.byCode : {}).sort((a, b) => b[1].idx.length - a[1].idx.length)[0]; return r ? r[0] : ''; }")
+    code2 = pg.evaluate("() => { const bc = window.TwXBt._state().res.byCode, vis = new Set([...document.querySelectorAll('#xbTbl tbody tr .xb-pick')].map(x => x.dataset.pick)); const r = Object.entries(bc).filter(e => vis.has(e[0])).sort((a, b) => b[1].idx.length - a[1].idx.length)[0]; return r ? r[0] : ''; }")
     code = code2 or code
     pg.evaluate("(c) => { const b = [...document.querySelectorAll('#xbTbl tbody tr .xb-pick')].find(x => x.dataset.pick === c); if (b) b.scrollIntoView({block: 'center'}); }", code)
     pg.click(f'#xbTbl tbody tr .xb-pick[data-pick="{code}"]')
@@ -205,7 +205,7 @@ def t_strat_bt_1205(b, base, code):
     if mr["err"] or not mr["rows"]:
         _bt_ok(f"{T} 手機 390：回測有結果可點（{mr['err']}）", False, mr)
     else:
-        mcode = pg.evaluate("() => TwXBt._state().res.trades.length ? Object.entries(TwXBt._state().res.byCode).sort((a, b) => b[1].idx.length - a[1].idx.length)[0][0] : ''")
+        mcode = pg.evaluate("() => { const bc = TwXBt._state().res.byCode, vis = new Set([...document.querySelectorAll('#xbTbl tbody tr .xb-pick')].map(x => x.dataset.pick)); const r = Object.entries(bc).filter(e => vis.has(e[0])).sort((a, b) => b[1].idx.length - a[1].idx.length)[0]; return r ? r[0] : ''; }")
         pg.evaluate("(c) => { const b = [...document.querySelectorAll('#xbTbl tbody tr .xb-pick')].find(x => x.dataset.pick === c); if (b) b.scrollIntoView({block: 'center'}); }", mcode)
         pg.tap(f'#xbTbl tbody tr .xb-pick[data-pick="{mcode}"]')
         wait_until(pg, "() => { const s = document.querySelector('#xbDSt'); return !!s && /根日 K|沒有這檔/.test(s.innerText); }", 60000)
