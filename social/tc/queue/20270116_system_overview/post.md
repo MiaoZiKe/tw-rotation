@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: draft
+status: approved
 scheduled_at: 2027-01-17T18:00+08:00
 weekday: 日
 platforms: ig, threads
@@ -10,6 +10,8 @@ images: cover.jpg
 title: 科技透明圈影片：晶片做好後，誰把它組成手機和筆電？（系統廠總覽，S-01）
 hook_type: 反差＋問句（獨立開場，lessons #104）
 ---
+
+- **2026-12-05 S-01 定版（Andy 親口「這核准 這分數8.5分」）**：成片 AI-Mp4 `ci/voiced/s01-take3-r3` 23200c1 `out-preview/tech-system-overview-voiced-preview.mp4`（70.5 秒、1080×1920、配音第 3 抽＋語速 1.03 倍，md5 292cde770ffbbbc815bd31a8ae66ad1a）；pace-check v7 與 tech-checks 七項 0 錯；封面取第 40 幀。status 改 approved，排 2027-01-17（日）18:00。發文前仍需完成「廣達早期業務」原文查核（S-01 室處理中）。
 # 頻道②「科技透明圈」：影片「晶片做好後，誰把它組成手機和筆電？（系統廠總覽）」
 
 - 2026-12-04 約 19:50 延一天：Andy 選「1」，1/16 改發主機板片，系統廠整串往後延一天 → 本支 2027-01-17（日）18:00（與 12-05 相差 43 天；星期 `TZ=Asia/Taipei date` 驗算）。資料夾名與網站文章代號 2027-01-16-tech-system-overview 照上游總覽慣例不改名（改名會牽動私訊網址與驗收段），只改文章 date。
