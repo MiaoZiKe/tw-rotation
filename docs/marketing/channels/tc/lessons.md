@@ -281,3 +281,12 @@
   4. **更詳細**：每段除了結論，要寫「怎麼運作／一步一步怎麼走／哪裡像比喻」；事實只用已過法遵的出處，新增事實附來源網址並送 legal-compliance。
   5. **固定三方審核**：每篇私訊文章交件前，art-director（版面與圖表）＋finance-content-editor（內容與詳細度）＋legal-compliance（法遵）三方都審過、結論寫進 docs/marketing/channels/tc/article_review.md 才可上線；流程全文見該檔。
   6. **圖示要像該物件（12-04 追加）**：Andy 原話「圖式的鰾是不夠好 太單調 最好可以針對該物件生成對應物件」。步驟圖、流程圖的通用線條小圖示不算配圖；講到晶片、主機板、伺服器、機櫃、工廠等實體，要放該物件的對應插圖（生成圖或站上 illus／scene 剖析圖），生成圖先過 art-director。
+
+## 126. 能給 GitHub Actions 做的就放上去做，聊天室只觸發、讀結果（2026-12-04）
+- Andy 原話（12-04）：「記得 能給Github Action 就放上去做，避免浪費Token」。
+- 問題：發文監工、到點補發原本是 Claude 排程（每次喚醒聊天室、讀佇列、查 log），每天燒 token 做的是可以寫成程式的固定檢查。
+- 以後（可檢查）：
+  1. **渲染、配音後處理、量測、重疊檢查、tone-check、pytest／_uitest 等可程式化工作一律丟 GitHub Actions，聊天室只觸發、讀結果。**
+  2. 發文監工＋到點補發已改成 `.github/workflows/tc_watchdog.yml`（腳本 `scripts/tc_watchdog.py`）：台北 17:07／17:47／18:07／18:47／22:47 掃佇列，approved 到點沒發就觸發 tc_post.yml 並等跑完；補發後仍沒發、posted 缺 IG／Threads 網址、明天的稿時段（#124 公式）／星期／核准狀態不對 → 開 issue；全部正常不通知。舊的兩個 Claude 排程經 Andy 同意後刪除。
+  3. 新增排程類工作先問「這能不能寫成 workflow」，能就寫成 workflow，`cancel-in-progress` 不設 true。
+- 附記：#124 範例「12-31 18:00、1/1 17:00」是筆誤，依公式（與 12-05 相差 26、27 天）應為 12-31 17:00、1/1 18:00；佇列與排程表本來就是對的，監工以公式為準。
