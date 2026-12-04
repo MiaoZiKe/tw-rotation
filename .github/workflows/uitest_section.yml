@@ -1,0 +1,76 @@
+# 指定分支跑 _uitest 指定段落（12-05 起：容器沒有完整 site/data 跑不了 uitest，改丟 Actions；Andy 11-25「重運算一律丟 Actions」）
+# site/data 從 pages.yml 的前端 JSON 快取還原（只讀，不寫回快取），不重算 build_payload。
+# 用法：gh api -X POST repos/MiaoZiKe/tw-rotation/actions/workflows/uitest_section.yml/dispatches -f ref=main \
+#         -f 'inputs[target]=preview/explore-v2' -f 'inputs[only]=手機v2選股ETF'
+name: 指定段落驗收
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 要驗的分支或 commit
+        required: true
+        default: main
+      only:
+        description: _uitest --only（子字串比對）
+        required: false
+        default: ""
+      sections:
+        description: _uitest --sections（可空）
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uitest-${{ github.event.inputs.target }}-${{ github.event.inputs.only }}
+  cancel-in-progress: false
+
+jobs:
+  uitest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.target }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt playwright && python -m playwright install --with-deps chromium
+      - name: 還原前端 JSON（pages.yml 快取，最近一份）
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            site/data
+            .payload_meta
+          key: payload-v2-none
+          restore-keys: |
+            payload-v2-
+      - name: 檢查 site/data
+        run: |
+          echo "快取命中：${{ steps.cache.outputs.cache-matched-key }}"
+          test -f site/data/stocks.json || { echo "⚠️ 沒有 site/data，無法驗收"; exit 1; }
+          echo "site/data $(du -sh site/data | cut -f1)"
+      - name: 跑段落
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+          SECTIONS: ${{ github.event.inputs.sections }}
+        run: |
+          ARGS=""
+          [ -n "$ONLY" ] && ARGS="$ARGS --only $ONLY"
+          [ -n "$SECTIONS" ] && ARGS="$ARGS --sections $SECTIONS"
+          python scripts/_uitest.py $ARGS --json uitest_result.json 2>&1 | tee uitest.log | tail -200
+          exit ${PIPESTATUS[0]}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uitest-${{ github.run_id }}
+          path: |
+            uitest.log
+            uitest_result.json
+            scripts/_uitest_shots/**
+          if-no-files-found: ignore
