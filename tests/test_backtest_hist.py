@@ -6,6 +6,8 @@
   2. 逐日欄位的定義（連買天數、融資 5 日變化、券資比、月營收連續年增／創高、近四季合計、ROE…）用手算數字驗。
   3. 無前視：砍掉最後一段日期重算，砍點之前的條件必須一樣；把「可用日在砍點之後」的資料全部亂改，砍點之前的條件也必須一樣。
   4. Python 與 node（網頁端）對每一種新條件逐格對帳條件矩陣、逐筆對帳交易；反灰條件的原因逐字相同。
+  5. G 批：自算估值（pe／pb／dy／dv）與除權息已公告（exd）的手算、可用日邊界、EPS ≤ 0 不符合、用未還原收盤、無前視；
+     前後兩段分開看（split）手算與 Python↔node 對帳。
 需要 node 的測試在沒有 node 時跳過（Actions 與本機都有）。
 """
 from __future__ import annotations
@@ -79,11 +81,25 @@ def synth_lake(dates, codes, seed=5):
                 eps = float(rng.normal(1.0, 1.2)) if code != "2330" else 3.0
                 fin.append((y, q, code, legal_q(y, q), r, r * rng.uniform(0.15, 0.45), eps * 1e8, round(eps, 2)))
                 ta = 1e10 * rng.uniform(0.5, 2)
-                bal.append((y, q, code, legal_q(y, q), ta, ta * rng.uniform(0.3, 0.9)))
+                bal.append((y, q, code, legal_q(y, q), ta, ta * rng.uniform(0.3, 0.9), float(rng.uniform(5, 60))))
     rev = pd.DataFrame(rev, columns=["ym", "code", "revenue", "announce_date", "revenue_last_year"])
     fin = pd.DataFrame(fin, columns=["year", "quarter", "code", "announce_date", "revenue", "gross_profit", "net_income", "eps"])
-    bal = pd.DataFrame(bal, columns=["year", "quarter", "code", "announce_date", "total_assets", "equity_parent"])
-    return {"inst": inst, "margin": mg, "rev": rev, "fin": fin, "bal": bal}
+    bal = pd.DataFrame(bal, columns=["year", "quarter", "code", "announce_date", "total_assets", "equity_parent", "bps"])
+    # 股利公告：每年 5/30 公告、7/15 除息（現金）；1103 在 2024 沒配（打斷連續年數）、2330 年年配兩次；5009 沒有任何股利；另有一筆公告日缺值與一筆股票股利
+    dv = []
+    for code in codes:
+        if code == "5009":
+            continue
+        for y in range(2021, 2027):
+            if code == "1103" and y == 2024:
+                continue
+            dv.append((code, f"{y - 1912}年", "cash", float(rng.uniform(0.5, 3)), f"{y}-05-30", f"{y}-07-15"))
+            if code == "2330":
+                dv.append((code, f"{y - 1912}年下半年", "cash", float(rng.uniform(0.5, 1.5)), f"{y}-10-20", f"{y}-12-10"))
+    dv.append(("1101", "113年", "stock", 0.5, "2024-05-30", "2024-07-15"))
+    dv.append(("1102", "113年上半年", "cash", 1.0, None, "2024-03-12"))
+    dv = pd.DataFrame(dv, columns=["code", "period", "kind", "amount", "announce_date", "ex_date"])
+    return {"inst": inst, "margin": mg, "rev": rev, "fin": fin, "bal": bal, "div": dv}
 
 
 def load_parts(d: Path):
@@ -92,7 +108,7 @@ def load_parts(d: Path):
     parts = {}
     for ds, v in hist.items():
         files = [json.loads((d / s["file"]).read_text()) for s in v["shards"]]
-        parts[ds] = files if ds in ("inst", "margin") else files[0]
+        parts[ds] = files if ds in ("inst", "margin", "val") else files[0]
     return parts, {ds: v["from"] for ds, v in hist.items()}, man
 
 
@@ -117,6 +133,7 @@ def world(tmp_path_factory):
     dates = [str(d) for d in raw.dates]
     codes = [c for c in raw.codes if c != "0050"]
     lake = synth_lake(dates, codes)
+    lake["raw_close"] = raw.close * 1.0        # 未還原收盤（合成資料的價格就是真實股價）
     d = tmp_path_factory.mktemp("hist")
     BP.write_shards(raw, d)
     BH.write_hist(raw, d, froms={"inst": "2012-01-02", "margin": "2021-01-04"}, **lake)
@@ -367,7 +384,7 @@ def test_margin_fields_hand_computed(world):
 # ====================================================================== 3. 檔案與分片
 def test_write_hist_manifest_and_shards(world):
     man, d = world["man"], world["dir"]
-    assert man["shards"] and set(man["hist"]) == {"inst", "margin", "rev", "fin"}
+    assert man["shards"] and set(man["hist"]) == {"inst", "margin", "rev", "fin", "val"}
     assert man["hist"]["margin"]["from"] == "2021-01-04" and man["hist"]["inst"]["from"] == "2012-01-02"
     for ds, v in man["hist"].items():
         for s in v["shards"]:
@@ -407,9 +424,9 @@ def test_payload_values_are_exact_json_roundtrip(world):
 
 
 # ====================================================================== 4. 反灰與拒絕
-GRAY_FIELDS = ["big", "bw", "bigw", "b400", "b400w", "n7", "nr", "bb", "conf", "confd", "thh", "thu", "exd", "npun", "ntc",
-               "pe", "pepct", "pb", "dy", "dv"]
-ALL_NEW = ["bd", "td", "fd", "ftd", "mg5", "ssr", "sbal", "r5", "ry", "rs", "rec", "rm", "gm", "eps_pos", "debt", "roe"]
+GRAY_FIELDS = ["big", "bw", "bigw", "b400", "b400w", "n7", "nr", "bb", "conf", "confd", "thh", "thu", "npun", "ntc", "pepct"]
+VAL_FIELDS = ["pe", "pb", "dy", "dv", "exd"]
+ALL_NEW = ["bd", "td", "fd", "ftd", "mg5", "ssr", "sbal", "r5", "ry", "rs", "rec", "rm", "gm", "eps_pos", "debt", "roe"] + VAL_FIELDS
 
 
 @pytest.mark.parametrize("f", GRAY_FIELDS)
@@ -421,7 +438,7 @@ def test_gray_fields_blocked_with_reason(f):
 def test_gray_reasons_say_when_data_starts():
     assert "2026-09" in BC.check(_c("big"))[1] and "12 週" in BC.check(_c("b400w"))[1]
     assert "2026-09" in BC.check(_c("n7"))[1] and "2026-10" in BC.check(_c("ntc"))[1]
-    assert "G 批" in BC.check(_c("pe"))[1] and "G 批" in BC.check(_c("exd"))[1]
+    assert "本益比" in BC.check(_c("pepct"))[1]
 
 
 @pytest.mark.parametrize("f", ALL_NEW)
@@ -477,12 +494,19 @@ CASES = [
     ("組合 營收年增＋外資連買", [_c("ry", ">=", 10), _c("fd", ">=", 2)]),
     ("組合 技術週MA5＋毛利率＋融資降", [_tc("ma_pos", "W", n=5), _c("gm", ">=", 25), _c("mg5", "<=", 0)]),
     ("組合 獲利＋roe＋日RSI", [_c("eps_pos", ">=", 1), _c("roe", ">=", 5), _tc("rsi", op=">", v=45, n=14)]),
+    ("pe 本益比<=20", [_c("pe", "<=", 20)]),
+    ("pb 淨值比<=6", [_c("pb", "<=", 6)]),
+    ("dy 殖利率>=3", [_c("dy", ">=", 3)]),
+    ("dv 連續配息>=2年", [_c("dv", ">=", 2)]),
+    ("exd 除權息<=30天", [_c("exd", "<=", 30)]),
+    ("組合 低本益比＋殖利率＋外資連買", [_c("pe", "<=", 25), _c("dy", ">=", 2), _c("fd", ">=", 1)]),
+    ("組合 營收年增＋淨值比＋技術面", [_c("ry", ">=", 5), _c("pb", "<=", 10), _tc("ma_pos", n=10)]),
 ]
 CHECKS = [_c(f, ">=", 1) for f in GRAY_FIELDS + ALL_NEW] + [
     {"t": "f", "f": "roe", "op": ">=", "v": None}, {"t": "f", "f": "roe", "op": "=>", "v": 1}, {"t": "f", "f": "不存在", "op": ">=", "v": 1},
     {"t": "f", "p": {}}, {"t": "zzz", "p": {}}]
 NEEDS = [[_c("bd")], [_c("r5")], [_c("ry"), _c("gm"), _c("fd")], [_tc("rsi", op=">", v=1, n=14), _c("mg5"), _c("ssr")], []]
-VALS = [(f, c) for f in ("bd", "td", "fd", "ftd", "mg5", "ssr", "sbal", "ry", "rs", "rec", "rm", "gm", "eps_pos", "debt", "roe")
+VALS = [(f, c) for f in ("bd", "td", "fd", "ftd", "mg5", "ssr", "sbal", "ry", "rs", "rec", "rm", "gm", "eps_pos", "debt", "roe", "pe", "pb", "dy", "dv", "exd")
         for c in ("1101", "1102", "1103", "2330", "5009")]
 
 
@@ -499,6 +523,9 @@ def parity(world, tmp_path_factory):
         {"spec": {"conds": [_c("roe", ">=", 5)]}, "period": {"start": "2023-03-01"}, "cfg": {}, "noHist": True},   # 沒載歷史面板
         {"spec": {"conds": [_c("big", ">=", 5)]}, "period": {"start": "2023-03-01"}, "cfg": {}},                # 反灰
         {"spec": {"conds": [_tc("ma_pos", n=10)]}, "period": {"start": "2023-03-01"}, "cfg": {}, "noHist": True},  # 純技術面不受影響
+        {"spec": {"conds": [_c("ry", ">=", 15), _c("fd", ">=", 2)]}, "period": {"start": "2023-03-01"}, "cfg": {}},           # 前後兩段（長期間，年化可比）
+        {"spec": {"conds": [_c("pe", "<=", 25), _c("dy", ">=", 1)]}, "period": {"start": "2023-03-01", "end": "2025-06-30"}, "cfg": {}},
+        {"spec": {"conds": [_c("fd", ">=", 2)]}, "period": {"start": "2026-01-02"}, "cfg": {}},                                 # 短期間（不足 180 天，年化不比較）
     ]
     cover = [{"needs": ["margin"], "start": "2020-06-01"}, {"needs": ["inst", "margin"], "start": "2023-06-01"}, {"needs": ["inst", "rev"], "start": "2012-01-01"}]
     (d / "in.json").write_text(json.dumps({
@@ -624,14 +651,22 @@ def test_no_lookahead_future_data_perturbed(world, tmp_path):
     L["rev"].loc[m, "revenue"] = rng.uniform(1e6, 1e10, int(m.sum()))
     for k in ("fin", "bal"):
         m = L[k]["announce_date"] > X
-        for c in [c for c in ("revenue", "gross_profit", "net_income", "eps", "total_assets", "equity_parent") if c in L[k]]:
-            L[k].loc[m, c] = rng.uniform(-1e9, 1e10, int(m.sum())) if c != "eps" else rng.normal(0, 3, int(m.sum()))
+        for c in [c for c in ("revenue", "gross_profit", "net_income", "eps", "total_assets", "equity_parent", "bps") if c in L[k]]:
+            L[k].loc[m, c] = rng.uniform(-1e9, 1e10, int(m.sum())) if c not in ("eps", "bps") else rng.normal(0, 3, int(m.sum()))
+    m = L["div"]["announce_date"].fillna("0000") > X          # 股利公告：公告日在砍點後的整筆亂改；除息日在砍點後的金額也亂改
+    L["div"].loc[m, "amount"] = rng.uniform(0.1, 9, int(m.sum()))
+    L["div"].loc[m, "ex_date"] = [f"{X[:4]}-{(k % 12) + 1:02d}-{(k % 27) + 1:02d}" if f"{X[:4]}-{(k % 12) + 1:02d}" > X[:7] else "2030-01-02" for k in range(int(m.sum()))]
+    m2 = L["div"]["ex_date"].fillna("0000") > X
+    L["div"].loc[m2, "amount"] = rng.uniform(0.1, 9, int(m2.sum()))
+    rcl = L["raw_close"].copy()
+    rcl.loc[[d for d in rcl.index if d > X]] = rcl.loc[[d for d in rcl.index if d > X]] * rng.uniform(0.3, 3, (len([d for d in rcl.index if d > X]), rcl.shape[1]))
+    L["raw_close"] = rcl
     BP.write_shards(world["raw"], tmp_path)
     BH.write_hist(world["raw"], tmp_path, froms=world["froms"], **L)
     parts2, froms2, _ = load_parts(tmp_path)
     h2 = BH.Hist(p.dates, parts2, froms2)
     T = dates.index(X)
-    fields = ["bd", "td", "fd", "ftd", "mg5", "ssr", "sbal", "ry", "rs", "rec", "rm", "gm", "eps_pos", "debt", "roe"]
+    fields = ["bd", "td", "fd", "ftd", "mg5", "ssr", "sbal", "ry", "rs", "rec", "rm", "gm", "eps_pos", "debt", "roe"] + VAL_FIELDS
     changed_after = 0
     for f in fields:
         for code in ("1101", "1102", "1103", "2330", "3008"):
@@ -669,3 +704,242 @@ def test_roe_uses_latest_equity_not_same_quarter():
     assert roe["2024-11-14"] != roe["2024-11-14"]                                    # 只有 3 季損益 → NaN
     assert roe["2025-03-31"] != roe["2025-03-31"]                                    # Q4 損益還沒公告，近四季仍不全
     assert roe["2025-04-20"] == pytest.approx(4e8 / 800.0 * 100)                     # 損益到齊：分母是最新（Q4）權益
+
+
+# ====================================================================== 7. G 批：自算估值與除權息（手算、可用日邊界）
+def _val_hist(world, px=100.0, fin=None, bal=None, div=None, raw_close=None):
+    """用世界面板的日期軸、1101 一檔：未還原收盤固定 px（可另給 raw_close），回傳（寬表, Hist）。"""
+    p = world["p"]
+    rc = raw_close if raw_close is not None else (p.close * 0 + px)
+    fr = BH.fin_rows(fin, bal) if fin is not None else {}
+    wide = BH.val_wide(p, rc, fr, div if div is not None else pd.DataFrame(columns=["code", "kind", "amount", "announce_date", "ex_date"]))
+    parts = {"val": [x for x in (BH.daily_payload("val", wide, world["raw"], int(y)) for y in sorted({str(d)[:4] for d in p.dates})) if x]}
+    return wide, BH.Hist(p.dates, parts, {})
+
+
+def _ev(kind, amount, ann, ex, code="1101"):
+    return dict(code=code, period="x", kind=kind, amount=amount, announce_date=ann, ex_date=ex)
+
+
+def _eps_frames(eps_list, code="1101", y0=2024, bps=None):
+    fin, bal = _fin_frame(code, [10.0] * len(eps_list), y0=y0)
+    fin["eps"] = eps_list
+    if bps is not None:
+        bal["bps"] = bps
+    return fin, bal
+
+
+def test_pe_hand_computed_and_legal_boundary(world):
+    """2024 四季 EPS 各 1（合計 4）→ 年報法定可用日 2025-03-31 當天 PE ＝ 100 ÷ 4 ＝ 25，前一個交易日算不出來；
+    2025Q1 EPS −10 → 近四季合計 −7 ≤ 0：5/15 起 PE 不給（不是 0、不沿用舊值）。"""
+    fin, bal = _eps_frames([1.0, 1.0, 1.0, 1.0, -10.0])
+    wide, h = _val_hist(world, fin=fin, bal=bal)
+    pe = BH.f_values(h, "pe", "1101")
+    ix = lambda d: h.idx[d]  # noqa: E731
+    assert np.isnan(pe[ix("2025-03-28")])                               # Q4 季底已過、但年報要到 3/31 才可用
+    assert pe[ix("2025-03-31")] == pytest.approx(25.0)
+    assert pe[ix("2025-05-14")] == pytest.approx(25.0)                   # Q1 5/15 才可用，前一天仍是舊的近四季
+    assert np.isnan(pe[ix("2025-05-15")]) and np.isnan(pe[ix("2025-06-02")])   # EPS ≤ 0 → 算不出來
+    assert wide["pe"].loc["2025-03-31", "1101"] == pytest.approx(25.0)
+
+
+def test_pe_nonpositive_eps_never_matches(world):
+    """EPS ≤ 0（含浮點殘差 0.1＋(−0.3)＋0.2）：任何門檻（含 >= 0）都不符合；條件狀態是「算不出來」不是「不成立」。"""
+    fin, bal = _eps_frames([0.1, -0.3, 0.2, 0.0, 0.5])
+    _, h = _val_hist(world, fin=fin, bal=bal)
+    d = h.idx["2025-04-15"]                                              # 近四季 = 0.1−0.3+0.2+0.0 ≈ 0 → 不給
+    assert np.isnan(BH.f_values(h, "pe", "1101")[d])
+    valid = [True] * h.D
+    for op, v in ((">=", 0), ("<=", 1000), (">", 0), ("<", 99999)):
+        assert BH.f_state(h, {"f": "pe", "op": op, "v": v}, "1101", valid)[d] == -1
+    m, _ = BC.evaluate({"conds": [_c("pe", "<=", 1000)]}, world["p"], h)
+    assert not m["1101"].iloc[d]
+
+
+def test_pe_uses_raw_close_not_adjusted(world):
+    """價格要用未還原收盤：給一份和還原價完全不同的 raw_close，PE 必須等於 raw ÷ EPS，與 p.close 無關。"""
+    fin, bal = _eps_frames([2.0, 2.0, 2.0, 2.0])
+    raw = world["p"].close * 0 + 80.0
+    assert not np.allclose(world["p"].close["1101"].dropna(), 80.0)
+    _, h = _val_hist(world, fin=fin, bal=bal, raw_close=raw)
+    assert BH.f_values(h, "pe", "1101")[h.idx["2025-04-01"]] == pytest.approx(80.0 / 8.0)
+
+
+def test_pb_hand_computed_and_boundary(world):
+    fin, bal = _eps_frames([1.0] * 3, bps=[20.0, 25.0, -5.0])
+    _, h = _val_hist(world, px=100.0, fin=fin, bal=bal)
+    pb = BH.f_values(h, "pb", "1101")
+    assert np.isnan(pb[h.idx["2024-05-14"]]) and pb[h.idx["2024-05-15"]] == pytest.approx(5.0)
+    assert pb[h.idx["2024-08-13"]] == pytest.approx(5.0) and pb[h.idx["2024-08-14"]] == pytest.approx(4.0)
+    assert np.isnan(pb[h.idx["2024-11-14"]])                              # BPS ≤ 0 → 不給
+
+
+def test_pb_falls_back_to_equity_over_shares(world):
+    fin, bal = _eps_frames([1.0] * 2)
+    bal["shares"] = [10.0, 10.0]
+    bal["equity_parent"] = [400.0, 500.0]
+    _, h = _val_hist(world, px=100.0, fin=fin, bal=bal)
+    assert BH.f_values(h, "pb", "1101")[h.idx["2024-05-15"]] == pytest.approx(100.0 / 40.0)
+
+
+def test_dy_window_and_effective_day(world):
+    """近 365 天、已除息才計入：7/10 配 2、12/20 配 3。除息前一天是 0（沒配是明確的 0）；滿一年那天舊的那筆掉出視窗。"""
+    div = pd.DataFrame([_ev("cash", 2.0, "2024-06-20", "2024-07-10"), _ev("cash", 3.0, "2024-11-20", "2024-12-20"),
+                        _ev("stock", 1.0, "2024-06-20", "2024-07-10")])
+    fin, bal = _eps_frames([1.0] * 4)
+    _, h = _val_hist(world, px=100.0, div=div, fin=fin, bal=bal)
+    dy = BH.f_values(h, "dy", "1101")
+    ix = lambda d: h.idx[d]  # noqa: E731
+    assert dy[ix("2024-07-09")] == 0.0 and dy[ix("2024-07-10")] == pytest.approx(2.0)      # 股票股利不算現金殖利率
+    assert dy[ix("2024-12-19")] == pytest.approx(2.0) and dy[ix("2024-12-20")] == pytest.approx(5.0)
+    assert dy[ix("2025-07-09")] == pytest.approx(5.0)                                       # 2024-07-10 仍在視窗內
+    assert dy[ix("2025-07-10")] == pytest.approx(3.0)                                       # 滿 365 天：掉出視窗
+    assert dy[ix("2025-12-19")] == pytest.approx(3.0) and dy[ix("2025-12-22")] == 0.0
+
+
+def test_dy_not_counted_before_announced(world):
+    """資料異常：除息日 7/10 但公告日 7/22（先除息後公告）→ 公告前不知道金額，公告日起才計入。"""
+    div = pd.DataFrame([_ev("cash", 2.0, "2024-07-22", "2024-07-10")])
+    _, h = _val_hist(world, px=100.0, div=div)
+    dy = BH.f_values(h, "dy", "1101")
+    assert dy[h.idx["2024-07-19"]] == 0.0 and dy[h.idx["2024-07-22"]] == pytest.approx(2.0)
+
+
+def test_dv_streak_counts_prior_years_only(world):
+    """2021～2023 年年配、2024 沒配：2023 年任何一天看到 2（2021、2022；今年不算）、2024 年看到 3、2025 年看到 0（去年沒配就停）。
+    早於資料湖最早一年（2021）的年份不知道，不往下數。"""
+    div = pd.DataFrame([_ev("cash", 1.0, f"{y}-05-01", f"{y}-07-01") for y in (2021, 2022, 2023)])
+    _, h = _val_hist(world, px=100.0, div=div)
+    dv = BH.f_values(h, "dv", "1101")
+    assert dv[h.idx["2023-03-01"]] == 2 and dv[h.idx["2023-12-29"]] == 2
+    assert dv[h.idx["2024-01-02"]] == 3 and dv[h.idx["2024-12-30"]] == 3
+    assert dv[h.idx["2025-01-02"]] == 0
+    div2 = pd.DataFrame([_ev("cash", 1.0, f"{y}-05-01", f"{y}-07-01") for y in (2021, 2023)])
+    _, h2 = _val_hist(world, px=100.0, div=div2)
+    assert BH.f_values(h2, "dv", "1101")[h2.idx["2024-06-03"]] == 1                         # 2022 沒配 → 只算到 2023
+
+
+def test_exd_announced_only_and_zero_on_exday(world):
+    div = pd.DataFrame([_ev("cash", 1.0, "2024-05-20", "2024-06-10"),
+                        _ev("stock", 0.5, "2024-05-20", "2024-08-12"),            # 較遠的一筆：取最近的
+                        _ev("cash", 1.0, None, "2024-09-02"),                      # 公告日缺值：不用（無法證明當時已知）
+                        _ev("cash", 1.0, "2024-10-21", "2024-10-14")])             # 公告日晚於除息日：不用
+    _, h = _val_hist(world, div=div)
+    e = BH.f_values(h, "exd", "1101")
+    ix = lambda d: h.idx[d]  # noqa: E731
+    assert np.isnan(e[ix("2024-05-17")])                                              # 公告前一天：未來除權息還沒公告，看不到
+    assert e[ix("2024-05-20")] == 21 and e[ix("2024-06-07")] == 3 and e[ix("2024-06-10")] == 0
+    assert e[ix("2024-06-11")] == (pd.Timestamp("2024-08-12") - pd.Timestamp("2024-06-11")).days     # 除息過了 → 換下一筆
+    assert e[ix("2024-08-12")] == 0 and np.isnan(e[ix("2024-08-13")])
+    assert np.isnan(e[ix("2024-09-02")]) and np.isnan(e[ix("2024-10-14")])
+
+
+def test_val_manifest_from_and_shard_cleanup(world, tmp_path):
+    (tmp_path / "bt_val_2099.json").write_text("{}")
+    BP.write_shards(world["raw"], tmp_path)
+    BH.write_hist(world["raw"], tmp_path, froms=world["froms"], **world["lake"])
+    man = json.loads((tmp_path / "bt_manifest.json").read_text())
+    assert man["hist"]["val"]["from"] and not (tmp_path / "bt_val_2099.json").exists()
+    assert all((tmp_path / s["file"]).exists() for s in man["hist"]["val"]["shards"])
+    # 少了股利表 → 不產 val（前端會因為「資料集沒載入」拒絕，不當作通過）
+    lake2 = {k: v for k, v in world["lake"].items() if k != "div"}
+    BH.write_hist(world["raw"], tmp_path, froms=world["froms"], **lake2)
+    assert "val" not in json.loads((tmp_path / "bt_manifest.json").read_text())["hist"]
+
+
+def test_val_needs_and_refusal_without_dataset(world):
+    assert BC.needs([_c("pe"), _c("exd")]) == {"val"}
+    h = BH.Hist(world["p"].dates, {k: v for k, v in world["parts"].items() if k != "val"}, {})
+    with pytest.raises(ValueError, match="估值與股利"):
+        BC.evaluate({"conds": [_c("dy", ">=", 3)]}, world["p"], h)
+
+
+# ====================================================================== 8. G 批：前後兩段分開看
+def _seg_case(n=60, rets=None, initial=100.0, trades=None):
+    """合成淨值（每天報酬 rets）與已完成交易，回傳 (allt, eq)。"""
+    idx = [d.strftime("%Y-%m-%d") for d in pd.bdate_range("2024-01-02", periods=n)]
+    eq = pd.Series(initial * np.cumprod(1 + np.array(rets if rets is not None else [0.001] * n)), index=idx)
+    rows = [dict(code="1101", entry_date=idx[i], exit_date=idx[min(i + 3, n - 1)], status="closed", net=nt) for i, nt in (trades or [])]
+    return pd.DataFrame(rows, columns=["code", "entry_date", "exit_date", "status", "net"]), eq
+
+
+def test_split_hand_computed():
+    n = 60
+    trades = [(i, 0.02 if i % 4 == 0 else -0.01) for i in range(0, 56, 6)]          # 10 筆（前段 7、後段 3）
+    allt, eq = _seg_case(n, trades=trades)
+    s = BT.split_segments(allt, eq, BT.BTConfig(start="2024-01-02"))
+    k = 60 * 2 // 3
+    assert s["cut"] == eq.index[k] and s["frac"] == [2, 3]
+    assert s["first"]["start"] == eq.index[0] and s["first"]["end"] == eq.index[k - 1] and s["second"]["start"] == eq.index[k - 1]
+    assert s["first"]["cum_ret"] == pytest.approx(eq.iloc[k - 1] / 100.0 - 1)
+    assert s["second"]["cum_ret"] == pytest.approx(eq.iloc[-1] / eq.iloc[k - 1] - 1)
+    assert (1 + s["first"]["cum_ret"]) * (1 + s["second"]["cum_ret"]) == pytest.approx(eq.iloc[-1] / 100.0)   # 兩段相乘＝整段
+    assert s["first"]["n_closed"] == len([i for i, _ in trades if i < k]) and s["second"]["n_closed"] == len([i for i, _ in trades if i >= k])
+    assert s["first"]["n_closed"] + s["second"]["n_closed"] == len(trades)
+    assert s["first"]["win_rate"] is None and s["second"]["win_rate"] is None     # 每段不到 10 筆 → 不給勝率
+    assert s["thin"] and s["first"]["mdd"] == 0.0                                   # 單調上升：無回撤
+    assert s["comparable"] is False and s["warn"] is False and "180" in s["note"]  # 期間 < 180 天：不比較年化
+
+
+def test_split_mdd_and_win_rate():
+    rets = [0.01] * 20 + [-0.05, -0.05] + [0.0] * 38
+    trades = [(i, 0.03 if i < 12 else -0.02) for i in range(0, 20)] + [(i, 0.01) for i in range(41, 59)]
+    allt, eq = _seg_case(60, rets, trades=trades)
+    s = BT.split_segments(allt, eq, BT.BTConfig(start="2024-01-02"))
+    assert s["first"]["mdd"] == pytest.approx(0.95 * 0.95 - 1)
+    assert s["second"]["mdd"] == 0.0
+    assert s["first"]["n_closed"] == 20 and s["first"]["win_rate"] == pytest.approx(12 / 20)
+    assert s["second"]["n_closed"] == 18 and s["second"]["win_rate"] == 1.0         # 18 筆全勝 = 勝率 1（樣本數一起給）
+
+
+def test_split_warn_when_annual_gap_over_20pp():
+    n = 600
+    k = n * 2 // 3
+    rets = [0.0009] * k + [-0.0006] * (n - k)                                          # 前段年化約 +25%、後段約 −14%
+    allt, eq = _seg_case(n, rets)
+    s = BT.split_segments(allt, eq, BT.BTConfig(start="2024-01-02"))
+    assert s["comparable"] and s["warn"] and s["gap"] > 0.20 and "20 個百分點" in s["note"]
+    allt2, eq2 = _seg_case(n, [0.0005] * n)                                            # 兩段一樣 → 不警示
+    s2 = BT.split_segments(allt2, eq2, BT.BTConfig(start="2024-01-02"))
+    assert s2["comparable"] and not s2["warn"] and s2["gap"] < 0.02 and s2["note"] == ""
+
+
+def test_split_none_when_too_short_and_summary_carries_it(world):
+    allt, eq = _seg_case(3)
+    assert BT.split_segments(allt, eq, BT.BTConfig(start="2024-01-02")) is None
+    p = world["p"]
+    m, _ = BC.evaluate({"conds": [_c("fd", ">=", 2)]}, p, world["h"])
+    r = BT.run_backtest(p, m, BT.BTConfig(start="2023-03-01"))
+    sp = r.summary["split"]
+    assert sp["first"]["n_closed"] + sp["second"]["n_closed"] == r.summary["n_closed"]
+    assert sp["first"]["end"] < sp["cut"] <= sp["second"]["end"]
+
+
+@needs_node
+def test_split_and_val_api_identical_python_node(parity, world):
+    """前端入口（runStrategy）的 summary.split 與 Python run_backtest 逐欄相同；含年化可比、年化不比較（短期間）兩種。"""
+    _, js, _ = parity
+    p, h = world["p"], world["h"]
+    cases = [(5, [_c("ry", ">=", 15), _c("fd", ">=", 2)], "2023-03-01", None),
+             (6, [_c("pe", "<=", 25), _c("dy", ">=", 1)], "2023-03-01", "2025-06-30"),
+             (7, [_c("fd", ">=", 2)], "2026-01-02", None)]
+    seen_comparable = seen_short = False
+    for i, conds, start, end in cases:
+        a = js["api"][i]
+        assert a["ok"], a.get("refused")
+        m, _ = BC.evaluate({"conds": conds}, p, h)
+        r = BT.run_backtest(p, m, BT.BTConfig(start=start, end=end))
+        ps, js_s = r.summary["split"], a["summary"]["split"]
+        assert (ps is None) == (js_s is None)
+        if ps is None:
+            continue
+        for k in ("cut", "frac", "comparable", "warn", "thin", "note"):
+            assert ps[k] == js_s[k], (i, k)
+        assert (ps["gap"] is None) == (js_s["gap"] is None) and (ps["gap"] is None or ps["gap"] == pytest.approx(js_s["gap"], abs=1e-12))
+        for seg in ("first", "second"):
+            for k, v in ps[seg].items():
+                w = js_s[seg][k]
+                assert (v is None) == (w is None) and (v is None or v == pytest.approx(w, abs=1e-12, rel=1e-12)), (i, seg, k, v, w)
+        seen_comparable |= bool(ps["comparable"])
+        seen_short |= not ps["comparable"]
+    assert seen_comparable and seen_short, "兩種情形都要出現，對帳才不是空轉"

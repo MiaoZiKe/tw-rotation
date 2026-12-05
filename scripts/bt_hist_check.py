@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 from pipeline.compute import bt_hist as H  # noqa: E402
 
 CODES = ["2330", "2317", "2454", "2882", "1301", "2603", "3008", "6505"]
-FIELDS = ["bd", "td", "fd", "ftd", "mg5", "ssr", "sbal", "ry", "rs", "rec", "rm", "gm", "eps_pos", "debt", "roe"]
+FIELDS = ["bd", "td", "fd", "ftd", "mg5", "ssr", "sbal", "ry", "rs", "rec", "rm", "gm", "eps_pos", "debt", "roe", "pe", "pb", "dy", "dv", "exd"]
 
 
 def note(msg: str) -> None:
@@ -38,7 +38,7 @@ def main() -> int:
     man = json.loads((d / "bt_manifest.json").read_text(encoding="utf-8"))
     hist = man.get("hist") or {}
     bad = 0
-    if set(hist) != {"inst", "margin", "rev", "fin"}:
+    if set(hist) != {"inst", "margin", "rev", "fin", "val"}:
         note(f"× 歷史面板資料集不齊：{sorted(hist)}")
         return 1
     rows = []
@@ -58,12 +58,23 @@ def main() -> int:
     parts, froms = {}, {}
     for ds, v in hist.items():
         files = [json.loads((d / s["file"]).read_text(encoding="utf-8")) for s in sorted(v["shards"], key=lambda s: (s["year"], s["half"]))]
-        parts[ds] = files if ds in ("inst", "margin") else files[0]
+        parts[ds] = files if ds in ("inst", "margin", "val") else files[0]
         froms[ds] = v["from"]
     h = H.Hist(dates, parts, froms)
-    cov = {"inst": set(h.seg["inst"]), "margin": set(h.seg["margin"]), "rev": set(h.ser["rev"]), "fin_inc": set(h.ser["inc"]),
+    cov = {"inst": set(h.seg["inst"]), "margin": set(h.seg["margin"]), "val": set(h.seg["val"]), "rev": set(h.ser["rev"]), "fin_inc": set(h.ser["inc"]),
            "fin_bal": set(h.ser["bal"]), "fin_roe": set(h.ser["roe"])}
     note("覆蓋率（價量面板宇宙 %d 檔）：" % len(uni) + "｜".join(f"{k} {len(v & uni)} 檔（{len(v & uni) / max(len(uni), 1):.0%}）" for k, v in cov.items()))
+    # 自算估值的合理性（不是對帳）：台積電最新一天的本益比／淨值比／殖利率應落在常識範圍，離譜就代表口徑或單位錯了
+    last = len(dates) - 1
+    sane = []
+    for c in ("2330", "2317", "2882"):
+        v = {f: H.f_values(h, f, c)[last] for f in ("pe", "pb", "dy", "dv", "exd")}
+        sane.append(f"{c} 最新 pe={v['pe']:.1f} pb={v['pb']:.2f} dy={v['dy']:.2f}% dv={v['dv']} exd={v['exd']}" if v["pe"] == v["pe"] and v["pb"] == v["pb"]
+                    else f"{c} 最新 pe/pb 算不出來 {v}")
+        if not (v["pe"] == v["pe"] and 3 < v["pe"] < 80 and v["pb"] == v["pb"] and 0.3 < v["pb"] < 20 and 0 <= v["dy"] < 15):
+            bad += 1
+            note(f"× 自算估值不在常識範圍：{sane[-1]}")
+    note("自算估值抽查（本站自算，不含配股股本調整）：" + "；".join(sane))
     exp = []
     for c in CODES:
         for f in FIELDS:

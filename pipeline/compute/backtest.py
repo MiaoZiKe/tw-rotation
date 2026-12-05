@@ -25,6 +25,13 @@ import pandas as pd
 from .bt_panel import Panel
 
 MAX_ENTRY_DELAY = 5          # 隔日無成交列時，最多順延幾個交易日進場
+# 「前後兩段分開看」（規格 §6、批 5；walk-forward 的最簡版，不自動找參數）：交易日前 2/3 與後 1/3 各報一次績效。
+# 門檻是工程預設、不是調出來的：兩段年化報酬差超過 20 個百分點就亮警示；任一段不足 180 天，年化不比較（只給累計）。
+SPLIT_FRAC_NUM, SPLIT_FRAC_DEN = 2, 3
+SPLIT_WARN_GAP = 0.20
+SPLIT_MIN_DAYS = 180
+SPLIT_WARN_TEXT = "前後兩段年化報酬相差超過 20 個百分點：這套規則的結果可能只靠特定盤勢，不宜只看整段平均"
+SPLIT_SHORT_TEXT = "期間太短（任一段不足 180 天），年化報酬不比較，只看累計報酬"
 
 
 class BacktestRefused(Exception):
@@ -315,6 +322,51 @@ def run_backtest(panel: Panel, cond: pd.DataFrame, cfg: BTConfig, bench: pd.Seri
     return BTResult(trades=allt, equity=eq, summary=summary, stats=stats)
 
 
+def split_segments(allt: pd.DataFrame, eq: pd.Series, cfg: BTConfig) -> dict[str, Any] | None:
+    """前後兩段分開看：把**同一次**回測依交易日切成前 2/3、後 1/3，各算勝率、累計、年化、最大回撤、交易數。
+    不重跑、不重新找參數（只是把已經算好的淨值曲線與交易切兩半）；交易以進場日歸段，進場日 ≥ 後段第一天者算後段。
+    後段淨值以前段最後一天為起點接續，所以兩段累計相乘＝整段累計。與 site/bt/bt_run.js 的 splitSegments 逐行對應（tests 對帳）。"""
+    n = len(eq)
+    k = n * SPLIT_FRAC_NUM // SPLIT_FRAC_DEN
+    if n < 4 or k < 2 or n - k < 2:
+        return None
+    idx = [str(i)[:10] for i in eq.index]
+    v = [float(x) for x in eq.to_numpy()]
+    cut = idx[k]
+
+    def span(a: str, b: str) -> int:
+        return (pd.Timestamp(b) - pd.Timestamp(a)).days
+
+    def mdd(xs: list[float]) -> float:
+        peak, m = -np.inf, 0.0
+        for x in xs:
+            peak = max(peak, x)
+            m = min(m, x / peak - 1)
+        return m
+
+    def seg(xs: list[float], base: float, d0: str, d1: str, trades: pd.DataFrame) -> dict[str, Any]:
+        days = span(d0, d1)
+        r = trades.net if len(trades) else pd.Series(dtype=float)
+        nn = int(len(r))
+        return {"start": d0, "end": d1, "days": days, "n_closed": nn,
+                "win_rate": float((r > 0).mean()) if nn >= 10 else None,
+                "avg_ret": float(r.mean()) if nn else None,
+                "cum_ret": xs[-1] / base - 1,
+                "annual": float((xs[-1] / base) ** (365 / days) - 1) if days >= SPLIT_MIN_DAYS else None,
+                "mdd": mdd(xs)}
+    done = allt[allt.status == "closed"] if not allt.empty else allt
+    first = done[done.entry_date < cut] if len(done) else done
+    second = done[done.entry_date >= cut] if len(done) else done
+    a = seg(v[:k], cfg.initial, idx[0], idx[k - 1], first)
+    b = seg(v[k - 1:], v[k - 1], idx[k - 1], idx[-1], second)
+    comparable = a["annual"] is not None and b["annual"] is not None
+    gap = abs(a["annual"] - b["annual"]) if comparable else None
+    warn = bool(comparable and gap > SPLIT_WARN_GAP)
+    return {"cut": cut, "frac": [SPLIT_FRAC_NUM, SPLIT_FRAC_DEN], "first": a, "second": b, "comparable": comparable,
+            "gap": gap, "warn": warn, "thin": bool(a["n_closed"] < 10 or b["n_closed"] < 10),
+            "note": SPLIT_WARN_TEXT if warn else ("" if comparable else SPLIT_SHORT_TEXT)}
+
+
 def summarize(allt: pd.DataFrame, picked: pd.DataFrame, eq: pd.Series, inv: pd.Series, cfg: BTConfig,
               bench: pd.Series | None, stats: dict, dates: list[str]) -> dict[str, Any]:
     done = allt[allt.status == "closed"] if not allt.empty else allt
@@ -352,6 +404,7 @@ def summarize(allt: pd.DataFrame, picked: pd.DataFrame, eq: pd.Series, inv: pd.S
         s["annual"] = float((eq.iloc[-1] / cfg.initial) ** (365 / days) - 1) if days >= 180 else None
         s.update(_mdd(eq))
         s["utilization"] = float(inv.mean())
+        s["split"] = split_segments(allt, eq, cfg)
     if bench is not None and len(eq):
         b = bench.copy()
         b.index = [str(i)[:10] for i in b.index]

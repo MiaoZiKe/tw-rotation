@@ -36,7 +36,7 @@ jobs:
         run: python -m pytest tests/test_backtest.py tests/test_backtest_parity.py tests/test_backtest_hist.py -q
       - name: 產分片、跑引擎、量 node 與瀏覽器 Worker
         run: python scripts/bt_bench.py --years ${{ matrix.years }} --out part_${{ matrix.years }}.json
-      - name: 驗證分片大小、基準檔、歷史面板（法人／融資券／營收／財報），並用真實資料走前端同一條路徑跑 1／3／5 年（只在 5 年那一路跑，已含全部分片）
+      - name: 驗證分片大小、基準檔、歷史面板（法人／融資券／營收／財報／自算估值與除權息），並用真實資料走前端同一條路徑跑 1／3／5 年（只在 5 年那一路跑，已含全部分片）
         if: matrix.years == 5
         run: |
           python -c "from pipeline.compute import bt_panel; bt_panel.build_from_lake(start='2020-01-01')"

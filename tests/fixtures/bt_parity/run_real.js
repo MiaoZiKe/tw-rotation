@@ -28,14 +28,16 @@ if (man.hist) {
   const t1 = Date.now(), parts = {}, froms = {};
   Object.keys(man.hist).forEach((ds) => {
     const fs_ = man.hist[ds].shards.slice().sort((a, b) => a.year - b.year || a.half - b.half).map((x) => JSON.parse(fs.readFileSync(path.join(dir, x.file))));
-    parts[ds] = (ds === 'inst' || ds === 'margin') ? fs_ : fs_[0]; froms[ds] = man.hist[ds].from;
+    parts[ds] = (ds === 'inst' || ds === 'margin' || ds === 'val') ? fs_ : fs_[0]; froms[ds] = man.hist[ds].from;
   });
   dec.hist = BH.attach(dec.dates, parts, froms);
   console.log(`歷史面板載入＋對齊：${Date.now() - t1} ms；資料起點 ${JSON.stringify(froms)}`);
   const S = {
     '成長＋獲利（營收年增、ROE、週線站上MA10）': { conds: [{ t: 'f', f: 'ry', op: '>=', v: 10 }, { t: 'f', f: 'roe', op: '>=', v: 10 }, { t: 'ma_pos', tf: 'W', p: { n: 10, dir: 'above' } }] },
     '籌碼（外資連買3日＋融資5日不增）': { conds: [{ t: 'f', f: 'fd', op: '>=', v: 3 }, { t: 'f', f: 'mg5', op: '<=', v: 0 }] },
-    '體質（近四季獲利、毛利率≥20、負債比≤60、營收創高）': { conds: [{ t: 'f', f: 'eps_pos', op: '>=', v: 1 }, { t: 'f', f: 'gm', op: '>=', v: 20 }, { t: 'f', f: 'debt', op: '<=', v: 60 }, { t: 'f', f: 'rec', op: '>=', v: 1 }] }
+    '體質（近四季獲利、毛利率≥20、負債比≤60、營收創高）': { conds: [{ t: 'f', f: 'eps_pos', op: '>=', v: 1 }, { t: 'f', f: 'gm', op: '>=', v: 20 }, { t: 'f', f: 'debt', op: '<=', v: 60 }, { t: 'f', f: 'rec', op: '>=', v: 1 }] },
+    '價值（自算本益比≤15、淨值比≤2、殖利率≥4）': { conds: [{ t: 'f', f: 'pe', op: '<=', v: 15 }, { t: 'f', f: 'pb', op: '<=', v: 2 }, { t: 'f', f: 'dy', op: '>=', v: 4 }] },
+    '除權息（已公告、距除權息≤10天＋連續配息≥5年）': { conds: [{ t: 'f', f: 'exd', op: '<=', v: 10 }, { t: 'f', f: 'dv', op: '>=', v: 5 }] }
   };
   Object.keys(S).forEach((name) => {
     [1, 3, 5].forEach((years) => {
@@ -43,6 +45,8 @@ if (man.hist) {
       if (!r.ok) { console.log(`[${name}] ${years}年 ok=false：${r.refused}`); bad++; return; }
       const s = r.summary, f = (x) => (x == null ? '—' : (x * 100).toFixed(1) + '%');
       console.log(`[${name}] ${years}年 ${ms} ms 筆數=${s.n_closed}（進組合 ${s.n_portfolio}）勝率=${f(s.win_rate)} 年化=${f(s.annual)} MDD=${f(s.mdd)} 條件算得出來的檔數=${JSON.stringify(r.condInfo.map((c) => c.codes_defined))}`);
+      if (s.split) { const a = s.split.first, b = s.split.second; console.log(`  前後兩段（切點 ${s.split.cut}）：前 ${a.n_closed} 筆 累計 ${f(a.cum_ret)} 年化 ${f(a.annual)} MDD ${f(a.mdd)}｜後 ${b.n_closed} 筆 累計 ${f(b.cum_ret)} 年化 ${f(b.annual)} MDD ${f(b.mdd)}｜可比=${s.split.comparable} 警示=${s.split.warn}`); }
+      else if (years >= 3) { console.log('  × 3 年以上沒有前後兩段結果'); bad++; }
       if (!s.n_closed || r.condInfo.some((c) => !c.codes_defined)) { console.log('  × 沒有交易或有條件整段算不出來'); bad++; }
     });
   });
