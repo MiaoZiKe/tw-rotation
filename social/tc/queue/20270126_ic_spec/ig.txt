@@ -17,9 +17,9 @@
 —
 出處：
 ・設計流程第一步是定規格＝Synopsys〈What is ASIC Design?〉https://www.synopsys.com/glossary/what-is-asic-design.html 、AnySilicon〈ASIC Design Flow〉https://anysilicon.com/asic-design-flow-ultimate-guide/
-・規格要寫功能、速度、功耗、成本＝Synopsys〈什麼是客製化 IC〉https://www.synopsys.com/zh-tw/glossary/what-is-custom-ic.html
-・效能、功耗、面積互相取捨＝Synopsys〈What is PPA〉https://www.synopsys.com/glossary/what-is-power-performance-area-ppa.html 、Cadence 部落格 https://community.cadence.com/cadence_blogs_8/b/di/posts/hls-ppa-is-it-all-you-need-to-know
-・規格從市場與產品需求文件而來＝Pragmatic Institute https://pragmaticinstitute.com/resources/articles/writing-the-market-requirements-document 、QRA https://qracorp.com/guides_checklists/mastering-the-semiconductor-product-requirements-document/
+・設計最前面要先回答功能、速度與功耗、目標成本＝Synopsys〈什麼是客製化 IC〉https://www.synopsys.com/zh-tw/glossary/what-is-custom-ic.html
+・效能、功耗、面積互相取捨＝Synopsys 繁中〈什麼是 PPA〉https://www.synopsys.com/zh-tw/glossary/what-is-power-performance-area-ppa.html 、Synopsys〈What is PPA〉https://www.synopsys.com/glossary/what-is-power-performance-area-ppa.html 、Cadence 部落格（次要） https://community.cadence.com/cadence_blogs_8/b/di/posts/hls-ppa-is-it-all-you-need-to-know
+・產品管理先寫下客戶與市場的問題＝Pragmatic Institute https://pragmaticinstitute.com/resources/articles/writing-the-market-requirements-document
 ・晶片做出來才發現錯誤，往往要重新投片、重做光罩＝All About Circuits https://www.allaboutcircuits.com/industry-articles/first-pass-silicon-success-at-advanced-nodes-how-to-de-risk-tapeout/ 、AnySilicon https://anysilicon.com/asic-design-flow-ultimate-guide/
 ・辦桌是我們的比喻
 影片為示意動畫，非特定公司或產品；整理公開資訊，不構成投資建議。

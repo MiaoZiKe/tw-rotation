@@ -12,8 +12,8 @@
 【第 1 則留言】
 出處：
 ・設計流程第一步是定規格：Synopsys https://www.synopsys.com/glossary/what-is-asic-design.html 、AnySilicon https://anysilicon.com/asic-design-flow-ultimate-guide/
-・規格寫功能、速度、功耗、成本：Synopsys https://www.synopsys.com/zh-tw/glossary/what-is-custom-ic.html
-・效能、功耗、面積取捨：Synopsys https://www.synopsys.com/glossary/what-is-power-performance-area-ppa.html 、Cadence https://community.cadence.com/cadence_blogs_8/b/di/posts/hls-ppa-is-it-all-you-need-to-know
+・設計最前面要先回答功能、速度與功耗、目標成本：Synopsys https://www.synopsys.com/zh-tw/glossary/what-is-custom-ic.html
+・效能、功耗、面積取捨：Synopsys https://www.synopsys.com/zh-tw/glossary/what-is-power-performance-area-ppa.html 、Cadence（次要） https://community.cadence.com/cadence_blogs_8/b/di/posts/hls-ppa-is-it-all-you-need-to-know
 ・晶片做出來才發現錯誤，往往要重新投片、重做光罩：All About Circuits https://www.allaboutcircuits.com/industry-articles/first-pass-silicon-success-at-advanced-nodes-how-to-de-risk-tapeout/ 、AnySilicon https://anysilicon.com/asic-design-flow-ultimate-guide/
 ・辦桌是我們的比喻
 影片為示意動畫，非特定公司或產品；整理公開資訊，不構成投資建議。

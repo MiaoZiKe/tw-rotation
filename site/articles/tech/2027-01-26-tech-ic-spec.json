@@ -56,7 +56,7 @@
   },
   {
    "t": "p",
-   "text": "怎麼運作：規格書不是一份設計圖，而是一張「要求清單」。它回答四個問題：這顆晶片要做到哪些功能、要算多快、可以耗多少電、目標成本多少（整理自電子設計軟體公司的技術說明）。四欄填好之後，後面畫藍圖、寫電路、檢查的人，多半拿這份清單當標準。"
+   "text": "怎麼運作：規格書不是一份設計圖，而是一張「要求清單」。設計最前面的架構／規格階段，要先回答要做哪些功能、速度與功耗、目標成本（整理自電子設計軟體公司的技術說明）。四欄填好之後，後面畫藍圖、寫電路、檢查的人，多半拿這份清單當標準。"
   },
   {
    "t": "img",
@@ -96,7 +96,7 @@
      "一顆目標成本多少？"
     ]
    ],
-   "note": "整理自電子設計軟體公司的技術說明。"
+   "note": "整理自電子設計軟體公司對設計前期（架構／規格階段）的技術說明。"
   },
   {
    "t": "h",
@@ -223,7 +223,7 @@
     ]
    ],
    "note": "晶片那一列依電子設計軟體公司的 PPA 說明；辦桌那一列是本頻道的比喻。",
-   "source": "Synopsys〈What is PPA〉；Cadence 部落格〈HLS PPA〉"
+   "source": "Synopsys 繁中〈什麼是 PPA〉；Synopsys〈What is PPA〉；Cadence 部落格〈HLS PPA〉（次要）"
   },
   {
    "t": "h",
@@ -231,7 +231,7 @@
   },
   {
    "t": "p",
-   "text": "怎麼運作：這些條件通常不是工程師自己想的，多半是從客戶和市場的需求來。產品管理的做法是先整理「市場需求文件」，寫下客戶要解決什麼問題、市場要什麼，再一步步轉成晶片的規格（產品管理文章、半導體產品需求文件指南）。就像辦桌單上的菜色，是主人家依賓客決定的，不是廚師自己挑的。"
+   "text": "怎麼運作：這些條件通常不是工程師自己想的，多半是從客戶和市場的需求來。產品管理的做法是先寫下客戶與市場的問題（產品管理文章），再由設計團隊整理成晶片要做到的條件。就像辦桌單上的菜色，是主人家依賓客決定的，不是廚師自己挑的。"
   },
   {
    "t": "img",
@@ -266,8 +266,8 @@
      "icon": "chart"
     }
    ],
-   "note": "流程依產品管理文章與半導體產品需求文件指南整理，各公司實際做法不同。",
-   "source": "Pragmatic Institute〈Writing the Market Requirements Document〉；QRA〈Semiconductor PRD〉"
+   "note": "流程為本頻道整理，各公司實際做法不同；第 1 步依產品管理文章。",
+   "source": "Pragmatic Institute〈Writing the Market Requirements Document〉"
   },
   {
    "t": "h",
@@ -397,7 +397,7 @@
    "url": "https://www.synopsys.com/glossary/what-is-asic-design.html"
   },
   {
-   "title": "規格要先決定功能、速度、功耗與目標成本",
+   "title": "設計最前面的架構／規格階段，要先回答功能、速度與功耗、目標成本",
    "publisher": "Synopsys 繁中〈什麼是客製化 IC〉",
    "date": "整理日 2026-12-06",
    "url": "https://www.synopsys.com/zh-tw/glossary/what-is-custom-ic.html"
@@ -409,32 +409,32 @@
    "url": "https://anysilicon.com/asic-design-flow-ultimate-guide/"
   },
   {
+   "title": "想更快通常要塞更多電路，面積與功耗跟著增加（PPA 取捨）",
+   "publisher": "Synopsys 繁中〈什麼是 PPA〉",
+   "date": "整理日 2026-12-06",
+   "url": "https://www.synopsys.com/zh-tw/glossary/what-is-power-performance-area-ppa.html"
+  },
+  {
    "title": "效能、功耗、面積（PPA）的取捨",
    "publisher": "Synopsys〈What is PPA〉",
    "date": "整理日 2026-12-06",
    "url": "https://www.synopsys.com/glossary/what-is-power-performance-area-ppa.html"
   },
   {
-   "title": "效能、功耗、面積的取捨",
+   "title": "效能、功耗、面積的取捨（次要出處）",
    "publisher": "Cadence 部落格〈HLS PPA〉",
    "date": "整理日 2026-12-06",
    "url": "https://community.cadence.com/cadence_blogs_8/b/di/posts/hls-ppa-is-it-all-you-need-to-know"
   },
   {
-   "title": "需求從市場需求文件來",
+   "title": "產品管理先寫下客戶與市場的問題",
    "publisher": "Pragmatic Institute〈Writing the Market Requirements Document〉",
    "date": "整理日 2026-12-06",
    "url": "https://pragmaticinstitute.com/resources/articles/writing-the-market-requirements-document"
   },
   {
-   "title": "半導體產品需求文件轉成規格",
-   "publisher": "QRA〈Semiconductor PRD〉",
-   "date": "整理日 2026-12-06",
-   "url": "https://qracorp.com/guides_checklists/mastering-the-semiconductor-product-requirements-document/"
-  },
-  {
    "title": "晶片做出來才發現錯誤，要回頭改光罩、很花錢",
-   "publisher": "All About Circuits〈First-pass silicon success at advanced nodes〉",
+   "publisher": "All About Circuits〈First-pass silicon success at advanced nodes〉；AnySilicon〈ASIC Design Flow〉（並列）",
    "date": "整理日 2026-12-06",
    "url": "https://www.allaboutcircuits.com/industry-articles/first-pass-silicon-success-at-advanced-nodes-how-to-de-risk-tapeout/"
   }
