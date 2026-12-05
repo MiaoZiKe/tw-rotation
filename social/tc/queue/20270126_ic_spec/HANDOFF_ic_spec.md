@@ -14,3 +14,4 @@
 - 12-05：✅ 有聲預覽 ai-mp4 fce6684 videos/tech-ic-spec/ci/voiced/tech-ic-spec-voiced-preview.mp4 md5 b8db979d663acce7778800d654d3ebca（配音 1 抽 131.9 Hz、atempo 1.10 只加速、pace 4.28），已交第七棒主控傳 Andy；等 Andy 核准（人耳重點：便宜、光罩、備、格、塞、往往）。核准後：入佇列（影片、cover.jpg、md5、抽幀）＋私訊文章 draft 三方審＋推 main。
 - 12-06：Andy 核准 90 分、旁白 OK；幕 5 水平細線抖動要修＋新增靜止區閃爍檢查（寫進 tech-andy-fixes）。音軌與換幕停頓完全沿用 fce6684（lessons #134），只修畫面。製作代理處理中；修好只交一支給主控 session_018gakVSg72iAsnAXj3a3RM1，再等核准才入佇列。
 - 12-06：✅ 抖動修正版 ai-mp4 f64da27 videos/tech-ic-spec/ci/tech-ic-spec-voiced-v2.mp4 md5 4ab4875591ae27aa637f6e8137386d9e（根因 HUD 掃描細線；音軌與核准版逐位元同；flicker-check 修後 0.23–0.47 ≤1.6；tech-andy-fixes 第 49 條）已交主控，等 Andy 核准。
+- 12-06：②主控換第八棒 session_018gakVUWiXuBM9MQi7wPG44（第七棒已把 v2 傳 Andy），之後向第八棒回報；規則 lessons #132、#134、#135。
