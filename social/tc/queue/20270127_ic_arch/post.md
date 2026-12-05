@@ -38,3 +38,12 @@ hook_type: 問句
 - 抖動檢查（#135）voiced-v1：腳本 ai-mp4 claude/tech-ic-arch videos/tech-ic-arch/jitter-check.py（81b2d147）；報告 renders/voiced-v1-jitter/jitter-report.txt（舊片對照 baseline-tech-icdist-report.txt）。門檻 mad>2.0／rowflick>8／位移>0.5 px（以舊片 tech-icdist.v1 為底）。結果：字幕卡留白最大 mad 0.67、位移 0.48 px，無水平細線、無摩爾紋；全片最大 mad 2.79（最後一幀頁尾）；背景格線左緣超門檻 693 幀（舊片 532），分布全片非局部；**片頭第 22～24 幀（約 0.7～0.8 秒）rowflick 34.8、位移 3 px 尖峰，舊片沒有，須人眼看開頭 1 秒**。結論：有條件過。
 - voiced-v2 未做，步驟：①原音 videos/tech-ic-arch/take/take1.orig.wav 整篇 atempo 1.10（不重配、不移調、不送配音）②genscript TECH_HOLD 0.80＋headSec 0.15 縮到合計約 0.7 秒、改 run-v7.sh ③pace-check.py 加新設定檔換幕 0.6–0.8、含停頓 4.55–4.85、純說話 5.6–6.0 ④渲染：推 ci/voiced/tech-ic-arch-<新名>（ci-job.txt：slug、套速 wav、run 腳本，第 4 行 pace-only 可先看時間軸），再推 ci/check/tech-ic-arch-v 跑 card-overlap、layout-check（tech-checks 的 run() 要改成失敗也回推）⑤輸出 renders/tech-ic-arch.voiced-v2.mp4，跑 jitter-check.py、撕裂、pron-tone.py；音高四分位距用 scripts/voice-measure.py（v1＝34.8 Hz≈5.1 半音，低於新門檻 6.5，照實標出由 Andy 判斷）⑥只交一支給第七棒主控（分支＋路徑＋md5＋字速＋抖動數字）。本機沒有 node_modules，重運算全走 Actions。
 - 之後：Andy 核准→入本資料夾（影片、cover.jpg、md5、抽幀）、status approved、精選文章 site/articles/tech/2027-01-27-tech-ic-arch.json（draft，#125 三方審）、推 main（不 force）、回報主控封存。
+
+## 12-06 接手室（session_018gakVSkr3L6rMTDE1nZaKG）：voiced-v2 已交
+- 成片：ai-mp4 claude/tech-ic-arch（68b2af6）renders/tech-ic-arch.voiced-v2.mp4，71.37 秒，md5 b491f18719f1871dc1720bfd626683a1。原音 take1.orig.wav 整篇 atempo 1.10（take1.t110.wav；不重配、不移調、不剪靜音、未呼叫配音 API）；run-v8.sh：TECH_HOLD 0.55＋headSec 0.15、ALIGN_GAP_MAX／SILENCE_MAX 0.8；pace-check 新增 --profile=v8。
+- 數字：含停頓 4.64 字／秒（v8 門檻 4.55–4.85 ✔）、換幕 0.70–0.77 秒（中位 0.73）、鏡頭最短 2.20 秒、公司卡最短 3.77 秒；純說話 5.86 字／秒（312 字÷53.26 秒，量 t110 音軌）；音高中位 120 Hz、四分位距 5.0 半音（成片混音量 5.1，低於新門檻 6.5，照實標出）、10–90% 範圍 9.1 半音（低於 12）。
+- 檢查：validate／layout（0 error、13 warning）／card-overlap 0／kinematics／flow／precheck 0 error（ai-mp4 ci/check/tech-ic-arch-v2）；撕裂 0／2141 幀；抖動（renders/voiced-v2-jitter）：字幕卡留白最大 mad 0.62、位移 0.50 px，出處列最大 mad 2.28（37 幀、換幕外字變化），背景格線左緣最大 rowflick 10.8、超門檻 514 幀（v1 同框 598、舊片 532，全片分布非局部）。
+- 片頭第 22～24 幀尖峰人眼確認：開場推鏡時 3D 地板下緣平滑單向移動（約 3 px），非抖動、不用修畫面；jitter-check 背景框改從 y1520 起避開地板。
+- 讀音：同一抽只做保音高加速，聲調輪廓同 v1 短檔（renders/voiced-v1-pron/，繞、鑰仍待人耳）；fa.json 在 Actions 產物內，本機沒重跑 pron-tone。
+- tech-checks.yml 已改：單項失敗也寫結果並回推；ci-job 第 2 行可指定 pace 門檻。
+- 待 Andy 核准 → 入本資料夾、status approved、精選文章 JSON（#125）、推 main。
