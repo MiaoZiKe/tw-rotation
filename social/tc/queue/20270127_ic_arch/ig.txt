@@ -1,0 +1,26 @@
+🧩 晶片的藍圖怎麼畫？先分區，再寫，常用的買現成
+
+規格定好了，晶片裡面要怎麼擺？先畫藍圖。
+
+第一步分區：哪塊負責運算、哪塊存資料、哪塊對外傳東西。像建築師畫格局，廚房放哪，決定人要繞多遠；晶片分區，決定資料要走多遠（業界叫架構設計）。
+
+分好區，工程師用專門的程式語言（硬體描述語言），寫出每一塊什麼時候收資料、算完交給誰。像施工說明只寫「這裡一扇往外開的門」，不畫每根釘子；寫的是電路該做什麼，真正的線路之後由設計軟體轉出來。
+
+不是每塊都自己寫。處理器核心、接 USB 這些很多晶片都要的區塊，可以付授權費買現成的（矽智財）。像樂高零件包，零件做好、接口對得上，拼上就能用；晶片買現成區塊，省下重寫和重驗的時間。要買哪幾塊，分區時就得決定，因為買來的接口是固定的，格局要配合它（我們的整理）。
+
+台灣的晶心科賣處理器核心，力旺賣存加密金鑰、設定值的小記憶區塊（媒體報導、公司資料）。
+
+留言「電路藍圖」，我把完整解說傳給你
+
+—
+出處（查證截至 2026/12/06）：
+・分區由架構決定＝Perforce〈Design partitioning〉https://www.perforce.com/blog/mdx/design-partitioning、劍橋大學 SoC 設計模式 https://www.cl.cam.ac.uk/~djg11/socdam-patterns-hls-touchstones/soc-design-patterns/sp3-partition/zhpf1ebe4b1b.html
+・程式語言寫的是行為，之後再轉成線路＝新思科技〈什麼是 RTL 設計〉https://www.synopsys.com/zh-tw/glossary/what-is-register-transfer-level-design.html、〈什麼是合成〉https://www.synopsys.com/zh-tw/glossary/what-is-synthesis.html
+・USB 等常見現成區塊＝SemiWiki 介面 IP 說明 https://semiwiki.com/wikis/semiconductor-ip-wikis/semiconductor-interface-ip-wiki/、Design & Reuse 目錄 https://www.design-reuse.com/ip/116-interface-controller-phy-ip/usb/usb%20phy/
+・規劃時決定買或自己做、接口要相容＝Cadence 部落格 https://community.cadence.com/cadence_blogs_8/b/fv/posts/how-will-high-level-synthesis-affect-the-make-vs-buy-vs-re-use-decision、SemiWiki 晶心科演講整理 https://semiwiki.com/ip/andes-technology/364460-navigating-soc-tradeoffs-from-ip-to-ecosystem/
+・晶心科＝科技新報 https://technews.tw/2019/08/26/andes-technology-devours-arm-market/、SemiWiki 公司頁 https://semiwiki.com/wikis/company-wikis/andes-technology-wiki
+・力旺＝鉅亨網公司簡介 https://www.cnyes.com/twstock/3529/company/profile、Design & Reuse NeoFuse 技術文 https://www.design-reuse.com/articles/49296/quantum-tunneling-mechanism-in-neofuse.html
+・格局、施工說明、樂高零件包是我們的比喻
+影片為示意動畫，畫面程式碼非真實設計；商標屬各公司所有。
+
+#科技透明圈 #IC設計 #矽智財 #半導體
