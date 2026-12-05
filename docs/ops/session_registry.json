@@ -32,7 +32,18 @@
         "⑤-策略選股 v2 接續三": "session_018gakVVM86zFstxPg4BjsEi",
         "⑤-交易練習室既有驗收修復": "session_018gakVUTL9Hgvcjvmzco2ND"
       },
-      "note": "12-05 換新主控；舊⑤無綁定排程，無需搬移"
+      "note": "12-05 換新主控；舊⑤無綁定排程，無需搬移",
+      "archived_children": {
+        "⑤-私訊連結訪客放行": "session_018gakVRox2uP3K7rc6D9bbr（main 334a6f72，12-05 封存）",
+        "⑤-策略選股 v2 接續": "session_018gakVQjLTGG5zpdQqY8iPd（工作由接續三承接，12-05 封存）",
+        "⑤-私訊訪客改 5 篇": "session_018gakVSRZg7QY2VgCS3cVFW（c09d00da，Worker 問題由 1101 室修好，12-05 封存）",
+        "⑤-手機 ETF 驗收修復": "session_018gakVRnSWa1vzjaN6QKDQs（965cd2fae 兩站 ✅，12-05 封存）"
+      },
+      "pending_archive": {
+        "⑤-策略選股 v2 接續二": "session_018gakVSYRRWWJHMoskwWbnH（已交件、無未推改動；封存被權限擋）",
+        "⑤-1101 會員伺服器修復": "session_018gakVSSzjhFLvcdBYnnQWa（已交件、無未推改動；封存被權限擋）",
+        "⑤-選股策略可調參數（舊）": "session_018gakVUcMs949LyKwDwkAB9（有未推改動，已請它推到 claude/explore-v2-leftover-1205 再封存）"
+      }
     },
     "②頻道主控": {
       "session_id": "session_018gakVT1sff2LS2ypn9PsUA",
