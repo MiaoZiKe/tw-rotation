@@ -98,3 +98,32 @@ Andy 原話：「輪播剛剛想到的主題幫我加入　台積電系列」，
 第二批熱門前 5：22 學歷關卡、23 前三個月、30 工程師的一天、24 三十歲轉職、25 福利。
 
 累計：Andy 12 題＋第一批 9 題＋第二批 11 題＝32 題（另投資面附錄 8 題）。
+
+---
+
+## 第三批補題（12-05 台北，Andy「題目再幫我多找找」）
+
+查過的關鍵字（WebSearch 15 組）：台積電 內部轉調 Dcard tech_job｜良率工程師 工作內容 PTT Tech_Job｜員工持股信託 配股｜在職進修 碩專班｜競業禁止 保密 同業挖角｜廠務工程師 值班｜無塵室 無塵衣｜2奈米 新廠 調派 選廠｜加班費 責任制｜買房 存錢 房貸｜AI 智慧製造 被取代｜IT 工程師 salary.tw｜請假 特休 病假｜外籍員工 美國廠 衝突｜主管職 技術職 升遷。
+沒找到足夠證據、不列題：內部轉調（只見零星提及）、在職進修／碩專班（無相關結果）。
+
+說明：熱度為推估（依幾類來源都在問、有無媒體轉寫、有無「不要再問」反彈帖），不是實測流量；本次沒有查到任何「不要再問」反彈帖。所有出處皆為網友分享或媒體轉述，非台積電官方；匿名指控不可寫成事實；數字上稿前要重查原文。搜尋摘要只是線索，網址未逐一開啟核對。
+
+| 序 | 新題 | 熱度 | 證據（出處） | 信心度 |
+|---|---|---|---|---|
+| 33 | 台積電工程師存幾年才買得起房？ | 高（媒體多篇轉寫＋社群熱議） | NOWnews 試算報導 https://www.nownews.com/news/6716903 ；經濟日報 竹科買房 30 分鐘警戒線 https://money.udn.com/money/amp/story/5621/9817435 ；ETtoday 45 歲退休難 https://finance.ettoday.net/news/2125787 | 中。新進年薪 173 萬、年存 120 萬是單一作者試算；房價、利率要重查 |
+| 34 | 加班到底有沒有加班費？每天真的工作多久？ | 高（薪資平台、Threads、新聞都在談） | 比薪水加班回報 https://salary.tw/insights/article/c4e88298-4aa8-4638-a717-059098eaeb05 ；中時 網友對工時兩極 https://wantrich.chinatimes.com/news/20251019900001-420501 ；三立 為何不減工時 https://tw.news.yahoo.com/%E7%84%A1%E6%B3%95%E6%89%BF%E5%8F%97%E9%AB%98%E5%A3%93%E9%9B%A2%E8%81%B7-%E4%BB%96%E5%95%8F%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%82%BA%E4%BD%95%E4%B8%8D%E6%B8%9B%E5%B7%A5%E6%99%82-%E5%B9%B4%E8%96%AA-%E5%B7%A5%E7%A8%8B%E5%B8%AB%E6%8F%AD%E8%83%8C%E5%BE%8C%E7%9C%9F%E7%9B%B8-042700413.html | 中低。工時樣本小、自述；「責任制」是否合法沒查到法規原文，不可下結論。與已有「做二休二實際工時」要切開，這題講工程師加班與計費 |
+| 35 | 離職去同業會被告嗎？競業禁止怎麼算 | 高（媒體大量轉寫，但偏新聞非網友討論串） | 經濟日報 競業禁止須滿足四要件 https://udn.com/news/story/7243/9652312 ；今周刊 營業秘密與競業禁止 https://www.businesstoday.com.tw/article/category/183015/post/202511260080/ ；工商時報 https://ctee.com.tw/news/tech/448720.html | 中。只講法律要件與已公開案情；訴訟若未判決，不可寫成誰有罪；不點名個人 |
+| 36 | 外國同事怎麼相處？美國廠文化衝突是真的嗎 | 中高（媒體與職場平台都有長文） | 數位時代 美國員工怨最糟職場 https://www.bnext.com.tw/article/78966/tsmc-arizona-culture-shock ；比薪水 三地文化 https://salary.tw/insights/article/tsmc-culture-clash ；風傳媒 全球擴廠三地反應 https://www.storm.mg/lifestyle/5182262 | 中。多源自單方員工說法與外媒轉述，台積電立場未見；日本廠資料少，只講美國 |
+| 37 | 生病能請病假嗎？特休、請假好不好請 | 中高（有新聞＋Dcard 單點爆料） | 自由時報 主管不批病假 https://news.ltn.com.tw/news/life/breakingnews/5435830 ；Dcard 工作版 https://www.dcard.tw/f/job/p/261452289 ；ETtoday 主管不准特休 https://finance.ettoday.net/news/2351019 | 低到中。多為個別員工爆料，不可寫成全公司常態；ETtoday 那篇不確定是否針對台積電，上稿前要確認 |
+| 38 | AI 進廠後，工程師會被取代嗎？ | 中（媒體議題熱，網友直接討論少） | 104 職場力 共同營運長談 AI 隱憂 https://blog.104.com.tw/tsmc-ai-risks-comb-talent/ ；科技新報 智慧化、工程師為中心 https://finance.technews.tw/2024/04/19/tsmc-ai-intellectual/ ；Techbang AI 縮短設計時間 https://www.techbang.com/posts/125670-tsmc-ai-chip-design-time-reduced | 中。只講公司公開說法與角色轉向；沒有裁員證據，不可暗示「被取代」成事實；AI 縮短時間的數字出自台積電方面，需重查 |
+| 39 | 良率工程師／製程整合 PIE 到底在做什麼？ | 中（求職圖鑑類，面試版常見） | 比薪水 工程師種類圖鑑 https://salary.tw/insights/article/TSMC_engineer ；Dcard 5 大工程師圖鑑 https://www.dcard.tw/f/tech_job/p/260369866 ；台積電官網 PIE 職缺 https://careers.tsmc.com/zh_TW/careers/JobDetail/Process-Integration-Engineer-PIE/5436 | 中。與已有「RD vs 廠區」「技術員 vs 工程師」邊界近，角度要放在「良率出事誰來扛」 |
+| 40 | 2 奈米新廠要去哪？高雄還是竹科？ | 中（新聞多，新人選廠規則沒查到） | 自由時報 美國廠工程師來台受訓 2 奈米 https://ec.ltn.com.tw/article/breakingnews/5269217 ；科技新報 高雄擴 2 奈米 https://technews.tw/2025/03/31/tsmc-expands-2nm-production-in-kaohsiung/ ；中央社 2 奈米落腳新竹（2020 舊報導） https://www.cna.com.tw/news/afe/202009230163.aspx | 低到中。只能講廠區定位；新人如何分廠、能否選廠沒找到證據，不要寫；中央社為舊規劃 |
+| 41 | 寫程式的人進台積電 IT 部門，跟製程有什麼不同？ | 中低（面試心得有，量不多） | Dcard IT 面試心得 https://www.dcard.tw/f/tech_job/p/256291964 ；104 職場力 IT 學歷科系 https://blog.104.com.tw/tsmc-educational-background/ ；比薪水 IT 回報 https://salary.tw/salary/663b802f3a99b34a300c80a5 | 低。IT 薪資欄位多被隱藏、樣本極少，不報薪資數字；與已有「技能與科系」有重疊，只取 IT 切角 |
+| 42 | 廠務工程師會被調廠嗎？ | 中低（單篇心得） | Dcard 廠務職缺心得 https://www.dcard.tw/f/tech_job/p/261789312 ；Dcard 5 年技術員心得 https://www.dcard.tw/f/tech_job/p/258940988 ；中時 工時討論 https://wantrich.chinatimes.com/news/20251019900001-420501 | 低。「高機率調廠」只見於單篇心得；廠務值班細節沒找到，不可延伸 |
+| 43 | 想升主管？管理職和技術職怎麼選 | 中低 | GoodJob 升遷制度經驗 https://www.goodjob.life/companies/台灣積體電路製造股份有限公司(台積電) TSMC/work-experiences/升遷制度 ；經理人／商周 前主管談升遷動機 https://www.businessweekly.com.tw/careers/blog/3015847 ；Dcard 竹南封裝廠面試 https://www.dcard.tw/f/tech_job/p/254016099 | 低。台積電有無正式雙軌制沒查到官方說明；職等數字為網友說法，不寫；與已有「考績制度」「學歷卡職等」要避開 |
+| 44 | 無塵室穿無塵衣上班，真的會不習慣嗎？ | 低 | 比薪水 黃光區員工評論 https://salary.tw/salary/62de8af3aecf10076e1e9cfa ；遠見 現場直擊最大晶圓廠（2013 舊報導） https://www.gvm.com.tw/article/24918 ；台積電官網 Life at TSMC https://www.tsmc.com/chinese/careers/life_at_tsmc.htm | 低。員工第一手資料極少、主要是十多年前媒體參訪；現行流程要重查，只適合當輕量科普題 |
+| 45 | 員工認股、限制股票是什麼？跟分紅差在哪 | 低（偏財務新聞，網友少問） | 中央社 高層限制員工權利新股 https://www.cna.com.tw/news/afe/202409300438.aspx ；經濟日報 https://udn.com/news/story/7238/9530060 ；中央社 員工分紅平均 124.9 萬（舊） https://www.cna.com.tw/news/afe/202202150320.aspx | 低。與已有「第一年年薪分紅」重疊，僅在講股票機制時成立；各年分紅數字不同，必須逐年重查，限制股只講高階主管，不可套到一般員工 |
+
+第三批熱門前 5：33 買房存幾年、34 加班費與每天工時、35 離職去同業會被告嗎、36 外國同事與美國廠文化、37 病假與請假好不好請。
+
+累計：Andy 12 題＋第一批 9 題＋第二批 11 題＋第三批 13 題＝45 題（另投資面附錄 8 題）。

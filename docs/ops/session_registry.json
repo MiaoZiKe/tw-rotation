@@ -1,6 +1,6 @@
 {
   "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
-  "updated_at": "2026-12-05T23:55+08:00",
+  "updated_at": "2026-12-06T01:30+08:00",
   "roles": {
     "主控": {
       "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -19,17 +19,15 @@
       ]
     },
     "⑤網站": {
-      "session_id": "session_018gakVQwgbxZtZpKgiBz8Qg",
-      "since": "2026-12-05T10:30+08:00",
+      "session_id": "session_018gakVScAeDyzVyJr5JWLyV",
+      "since": "2026-12-06T01:30+08:00",
       "triggers": {},
       "previous": [
+        "session_018gakVQwgbxZtZpKgiBz8Qg（第六棒，前文 25 萬交棒，12-06 封存）",
         "session_018gakVQocBEmQGJGLmDR1t5",
         "session_018gakVRG5PKJHS9yxk9sEA7"
       ],
-      "children": {
-        "⑤-文章圖片尺寸與深色長條圖對比修復": "session_018gakVTebXKe2J6vV1hcqDG"
-      },
-      "note": "12-05 換新主控；舊⑤無綁定排程，無需搬移",
+      "note": "12-06 第七棒接手；無現役子室、無綁定排程",
       "archived_children": {
         "⑤-私訊連結訪客放行": "session_018gakVRox2uP3K7rc6D9bbr（main 334a6f72，12-05 封存）",
         "⑤-策略選股 v2 接續": "session_018gakVQjLTGG5zpdQqY8iPd（工作由接續三承接，12-05 封存）",
@@ -40,12 +38,14 @@
         "⑤-選股策略可調參數（舊）": "session_018gakVUcMs949LyKwDwkAB9（12-05 總主控代封存）",
         "⑤-交易練習室既有驗收修復": "session_018gakVUTL9Hgvcjvmzco2ND（12-05 總主控代封存）",
         "⑤-週六網站週報與提案": "session_018gakVRnf9fUXSiVwUx63BU（週報交件，05f20110 兩站 ✅；待總主控代封存）",
-        "⑤-策略選股 v2 接續三": "session_018gakVVM86zFstxPg4BjsEi（G 批前端只在 preview/explore-v2，預覽 ✅；待總主控代封存）"
-      }
+        "⑤-策略選股 v2 接續三": "session_018gakVVM86zFstxPg4BjsEi（G 批前端只在 preview/explore-v2，預覽 ✅；待總主控代封存）",
+        "⑤-文章圖片尺寸與深色長條圖對比修復": "session_018gakVTebXKe2J6vV1hcqDG（c76fe8aae 兩站 ✅、手機段 run 47543332038 補驗通過，12-06 結案）"
+      },
+      "children": {}
     },
     "②頻道主控": {
-      "session_id": "session_018gakVUhg6nSMFRooauzMow",
-      "since": "2026-12-05T23:05+08:00",
+      "session_id": "session_018gakVSg72iAsnAXj3a3RM1",
+      "since": "2026-12-06T01:45+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
         "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH",
@@ -55,9 +55,9 @@
         "②影片 IC-3 電路藍圖": "session_018gakVUQzFACCuCAxZcLjP7"
       },
       "triggers": {
-        "trig_01VWgRF772gGQBLQogirYL9K": "②發文監工 17:47／18:47／22:47",
-        "trig_01CvQG8xdTrPzdhVGRtMZtqh": "②到點補發 18:07",
-        "trig_01FQgnnux1wGm9wgzEc4cSBy": "②每週一檢討會 10:07"
+        "trig_018Hsqy9wq5QK8gsL4kXGmGN": "②發文監工 17:47／18:47／22:47",
+        "trig_01CYmSK3nbhwh4abHiVdqbfQ": "②到點補發 18:07",
+        "trig_01BZM8mhh6JModcBjM7J5Dk8": "②每週一檢討會 10:07"
       },
       "previous": [
         "session_018gakVRfRKsx69Ua57XuLBm",
@@ -66,7 +66,8 @@
         "session_018gakVS5QiwrCgbYo9YpDgU",
         "session_018gakVT1sff2LS2ypn9PsUA",
         "session_018gakVVEiPVZsrrbGZ4A1iQ",
-        "session_018gakVV5ZjLw8oYS5jGPYRG"
+        "session_018gakVV5ZjLw8oYS5jGPYRG",
+        "session_018gakVUhg6nSMFRooauzMow（第六棒，前文約 24.5 萬交棒，12-06 封存；舊排程 trig_01VWg…／trig_01CvQ…／trig_01FQg… 已停用）"
       ],
       "video_rooms_rule": "2026-12-05 Andy：一個影片主題一個子聊天室，Andy 核准後封存；同時製作室最多 3 個；依序開 S-04→S-07；TTS 由②主控統一配給",
       "archived_children": {
@@ -104,16 +105,18 @@
       "note": "Andy 12-05：「談晴說礙 執行到 輪播 和 Reels 都發不完就先暫停」→ 佇列發完即停，不開新題"
     },
     "用量監工": {
-      "session_id": "session_018gakVUXRwisGapBZ9ntSCW",
-      "since": "2026-12-05T16:15+08:00",
+      "session_id": "session_018gakVRPmEkmA5wonHf4sKD",
+      "since": "2026-12-06T00:15+08:00",
       "triggers": {
-        "trig_012hr1bRR1tWaJJPcmXKcE9P": "用量監工 每 2 小時（第二棒常駐室）"
+        "trig_01XNwmfncNTHxpizC1HGm6fW": "用量監工 每 2 小時（第三棒常駐室）"
       },
       "previous_triggers": [
         "trig_01RGpg5aBaCGwCcRTxv5XWQt（已停用：每次開新室、沒有 remote 工具，快照寫不進去）",
-        "trig_01RWSjGkdEhYHY6A4DAK7t4D（已停用）"
+        "trig_01RWSjGkdEhYHY6A4DAK7t4D（已停用）",
+        "trig_012hr1bRR1tWaJJPcmXKcE9P（已停用）"
       ],
       "previous": [
+        "session_018gakVUXRwisGapBZ9ntSCW（第二棒，已封存）",
         "session_018gakVV8DxevXzSo3uviVoH（第一棒，已封存）"
       ]
     }
@@ -145,7 +148,8 @@
     "trig_01LfFe3pVaYagz2syGx5nARR",
     "trig_01RGpg5aBaCGwCcRTxv5XWQt 用量監工舊版（12-05 停用）",
     "trig_018jTbEXnsgh5q6JAjGxZ5yv",
-    "trig_01RWSjGkdEhYHY6A4DAK7t4D 用量監工第一棒（12-05 停用）"
+    "trig_01RWSjGkdEhYHY6A4DAK7t4D 用量監工第一棒（12-05 停用）",
+    "trig_012hr1bRR1tWaJJPcmXKcE9P 用量監工第二棒（12-05 停用）"
   ],
   "note_20261205_rotation": "12-05 04:15 Andy「照原規定換」：②、④頻道主控換第二棒，排程新建改綁、舊排程停用；前棒 VSPUf、VSazC 交接後封存。",
   "note_20261205_ch2_third": "12-05 清晨②頻道主控換第三棒 session_018gakVT1sff2LS2ypn9PsUA：排程三個新建改綁、舊三個停用；S-04 入 main 後封存，接著開 S-07。"
