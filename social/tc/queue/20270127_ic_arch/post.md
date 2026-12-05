@@ -32,3 +32,4 @@ hook_type: 問句
 - 待 Andy：選原音或升調版、聽讀音短檔、核准成片。核准後：成片＋cover.jpg＋md5＋抽幀入本資料夾、post.md status approved、寫精選文章 site/articles/tech/2027-01-27-tech-ic-arch.json（draft，#125 三方審）、推 main（不 force）、回報主控封存本室。
 - 12-06 升調對照版：ai-mp4 claude/tech-ic-arch（76265dc9）renders/tech-ic-arch.voiced-v1-p107.mp4，78.00 秒，md5 00c6b6daee25966f819fd38e1a7245ce，f0 128.3 Hz（×1.072，速度不變）；短檔 renders/voiced-v1-p107-pron/。已交第七棒主控，待 Andy 二選一＋核准。
 - 12-06 Andy（經第七棒主控轉）：選**原音版 voiced-v1**（md5 dfb1f8a2…），升調 p107 作廢不用；#134 以後只交一版、語速再加快、念法要有起伏；#135 交件加跑靜止區域抖動檢查。→ 原音版抖動檢查進行中；入佇列等主控定新語速，若要加快只整篇加速、不重配。
+- 12-06 主控定新語速（lessons #134 第 4 點）：含停頓 4.55–4.85、純說話 5.6–6.0、加速上限 1.18、換幕 0.6–0.8 秒。指示 IC-3 原音整篇 atempo 1.10（不重配不移調）→ voiced-v2，pace-check 換幕門檻改 0.6–0.8，跑抖動檢查；音高四分位距 5.1 半音低於新門檻 6.5，照實標出由 Andy 判斷。已交製作 agent 進行中。**本室前文已滿約 25 萬**：接手者讀本節＋ai-mp4 claude/tech-ic-arch 的 renders/ 與 videos/tech-ic-arch/；交件對象第七棒 session_018gakVSg72iAsnAXj3a3RM1（只交一支：分支＋路徑＋md5＋字速＋抖動數字）。
