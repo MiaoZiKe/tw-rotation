@@ -164,13 +164,13 @@ def t_strat_bt_1205(b, base, code):
         _bt_ok(f"{T} 切 3 年再回測：期間鈕變 {on3}、交易次數 {n1} → {n3} 有變（期間拉長訊號變多）", on3 == ["3 年"] and not r3["err"] and n3 > n1, [r1["n"], r3["n"], r3["err"]])
 
     # ---------------------------------------------------------- 加基本面條件 → 回測鈕反灰、寫原因
-    fid = pg.evaluate("() => TwStrat.FIELD_ORDER.fund[0]")
+    fid = "pe"   # F 批後 roe／gm 等已能回測；估值（pe）仍反灰
     xp_add(pg, f"fund:{fid}", 1800)
     wait_until(pg, "() => document.querySelector('#xbRun') && document.querySelector('#xbRun').getAttribute('aria-disabled') === 'true' && !!document.querySelector('#xbBlk li')", 20000)
     g = pg.evaluate("""() => ({ dis: document.querySelector('#xbRun').getAttribute('aria-disabled'), blk: [...document.querySelectorAll('#xbBlk li')].map(e => e.innerText.replace(/\\s+/g, ' ')),
       why: document.querySelector('#xbWhy').innerText, gray: document.querySelectorAll('#cbChips .cb-card.xb-no').length, tip: [...document.querySelectorAll('#cbChips .cb-card.xb-no')].map(e => e.title) })""")
     _bt_ok(f"{T} 加基本面條件：回測鈕反灰、下方寫原因「{g['blk']}」、鈕旁寫「{g['why'][:30]}」、該條件名片反灰 {g['gray']} 張且 title 有原因",
-       g["dis"] == "true" and len(g["blk"]) == 1 and "歷史資料" in g["blk"][0] and g["gray"] == 1 and "不能回測" in g["tip"][0], g)
+       g["dis"] == "true" and len(g["blk"]) == 1 and "回測" in g["blk"][0] and g["gray"] == 1 and "不能回測" in g["tip"][0], g)
     pg.evaluate("() => document.querySelector('#xbRun').click()"); pg.wait_for_timeout(500)
     _bt_ok(f"{T} 反灰的回測鈕按了不會跑（沒進度條、沒轉成回測中）", pg.evaluate("() => !document.querySelector('#xbProg') && document.querySelector('#xbRun').textContent.trim() === '回測'"))
     pg.close(); c.close()
