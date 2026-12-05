@@ -94,6 +94,10 @@ jobs:
           import re
           t=open('uitest.log',encoding='utf-8',errors='replace').read().splitlines()
           bad=[l for l in t if re.search(r'✗|❌|FAIL|失敗|爆掉|Error',l)][:60]
+          import json,os
+          if os.path.exists('uitest_result.json'):
+              d=json.load(open('uitest_result.json',encoding='utf-8'))
+              bad=['❌ %d 個問題：'%len(d.get('fails') or [])]+['  - '+x[:600] for x in (d.get('fails') or [])]+bad
           msg='\n'.join(bad+['--- 尾段 ---']+t[-25:])[:60000]
           print('::error title=uitest 結果::'+msg.replace('%','%25').replace('\r','').replace('\n','%0A'))
           PY
