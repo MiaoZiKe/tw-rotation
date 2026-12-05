@@ -234,7 +234,8 @@
     const box = $('#cbRes'); if (!box) return;
     if (!cs.length) { box.innerHTML = isTab(cat) ? '<div class="cb-empty" id="cbEmpty">還沒有條件，點上面任一個指標加入。</div>' : '<div class="cb-empty" id="cbEmpty">還沒有條件。按上面「＋新增條件」選一個，會出現一張字卡，點字卡就能改參數與時間週期；所有條件一起算，同時成立才入選。</div>'; return; }
     box.innerHTML = `<div class="cb-sum" role="status">符合 <em id="cbCnt" data-n="${o.rows.length}">${o.rows.length.toLocaleString('en-US')}</em> 家
-        <small>（字卡上的家數是每多加一條，在上一條結果裡再篩）</small></div>${tableHTML(cat, o, cs)}`;
+        <small>（依成交值排序，<b id="cbNoRank">非推薦名次</b>；字卡上的家數是每多加一條，在上一條結果裡再篩）</small>
+        <small class="cb-sub" id="cbSub">僅為依上列條件機械篩出的統計結果，不是推薦標的，不代表任何買進或賣出建議，也不表示這些股票未來表現較佳。</small></div>${tableHTML(cat, o, cs)}`;
     CTX.upgrade(box);
   }
   function placePop() {

@@ -141,7 +141,7 @@ def t_strat_bt_1205(b, base, code):
         _bt_ok(f"{T} 回測 1 年：績效卡 6 格出現數字（勝率「{r1['win']}」年化「{r1['ann']}」MDD「{r1['mdd']}」獲利因子「{r1['pf']}」交易「{r1['n']}」）",
            r1["cards"] == 6 and "樣本" in r1["win"] and any(ch.isdigit() for ch in r1["ann"]) and "%" in r1["mdd"] and n1 >= 0, r1)
         _bt_ok(f"{T} 勝率旁邊一定附樣本數、對比 0050 有欄位、淨值回撤圖有畫出來、逐筆表有列（{r1['rows']} 列）、免責文字在",
-           "樣本" in r1["win"] and "0050" in r1["bench"] and r1["cv"] and (r1["rows"] > 0 or n1 == 0) and "不構成任何投資建議" in r1["note"], r1)
+           "樣本" in r1["win"] and "0050" in r1["bench"] and r1["cv"] and (r1["rows"] > 0 or n1 == 0) and "不代表未來績效" in r1["note"], r1)
         # 逐筆表排版：名稱不壓到右欄、整頁無橫向捲軸
         lay = pg.evaluate("""() => { const t = document.querySelector('#xbTbl'); if (!t) return { none: true };
           const w = t.parentElement, bad = []; [...t.querySelectorAll('tbody tr')].slice(0, 30).forEach(tr => { const td = tr.children, a = td[0].getBoundingClientRect(), b2 = td[1].getBoundingClientRect();

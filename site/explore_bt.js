@@ -7,7 +7,33 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const NOTE = '歷史模擬結果，已扣除手續費、證交稅與滑價；過去績效不代表未來；回測結果不是績效保證，不構成任何投資建議或參考。';
+  /* 法遵字樣全部集中在這個物件：審定版出處 docs/site_plan/explore_v2_G_法遵字樣.md（法遵與風險專家 2026-12-05），要換字只改這裡。
+   * short＝績效卡正下方短版；main＝回測區塊頁底完整版（.xb-note，_uitest 驗它）；
+   * val／split＝條件旁註；warnBig／warnWorse＝前後兩段警示兩種文案（審定版明令不寫「過度配適／過度擬合」，也不給調參建議）。 */
+  const LEGAL = {
+    short: '以下為歷史資料模擬結果，只描述過去，不代表未來績效，也不是任何買進或賣出建議。',
+    main: '本頁回測為依公開歷史資料所做的模擬，過去模擬結果不代表未來績效，亦不保證獲利。模擬採收盤後訊號、隔日開盤成交，已計入手續費、證交稅與滑價（金額見績效卡旁說明），但未計入股息再投入、整數股與零股、借券與融資融券成本、現金利息；停牌、漲跌停以規則近似，實際無法成交的情況可能與模擬不同。日 K 無法判斷同日先後時，一律假設先觸及停損。條件門檻與預設策略為市場常見經驗值，不是買進或賣出建議，也不是對任何個股的分析意見或推介。投資決策與結果請自行判斷並自行承擔風險。',
+    val: '本益比、淨值比、殖利率為本站依公開財報與股價自行計算（股價 ÷ 法定公告期限後取得的最近四季 EPS／最近一期淨值），與證交所或櫃買中心公布值可能略有差異，歷史回測只使用自算值。',
+    split: '本條件依已公告的除權息資料判斷。股票股利（配股）未做股本調整，含配股的個股，股價、本益比、殖利率與報酬數值可能產生偏差，使用時請自行留意。',
+    segHead: '前後兩段分開看',
+    segTip: '把同一次回測依時間切成前 2/3、後 1/3，看績效是不是只靠某一段行情；不是重新找參數。',
+    warnBig: '差異大：前後兩段表現差距很大（%A 對 %B）。這代表此策略的結果高度依賴所選期間，單一整體數字可能不具代表性，過去較好的一段不代表未來也會如此。',
+    warnWorse: '後段明顯變差：近期這一段表現明顯弱於前段，策略條件在近期盤勢可能已經失效。',
+    short180: '期間不足 180 天，不比較（只看累計報酬）。',
+    thin: '樣本不足',
+    howto: '怎麼看：兩段接近，結果較不依賴特定期間；兩段差很多，代表結果依賴所選期間，不宜只看整段數字。',
+    listNote: '依成交值排序，非推薦名次',
+    listSub: '僅為依上列條件機械篩出的統計結果，不是推薦標的，不代表任何買進或賣出建議，也不表示這些股票未來表現較佳。'
+  };
+  /* 成本說明（績效卡旁）：數字隨 res.cfg 動態產生，不寫死「已扣除成本」；滑價關閉時明講未計入並提示結果較樂觀 */
+  function costInfo(res) {
+    const c = (res && res.cfg) || {}, d = (c.feeDiscount == null ? 1 : c.feeDiscount), sl = (c.slip == null ? 0.001 : c.slip), fee = (c.fee == null ? 0.001425 : c.fee);
+    const pc = (v) => `${+(v * 100).toFixed(4)}%`;
+    const disc = d >= 1 ? '未打折' : `${+(d * 10).toFixed(1)} 折`;
+    return { off: !(sl > 0), txt: `以下績效已計入：手續費 ${pc(fee)}（買、賣各一次，目前${disc}）、證交稅 ${pc(c.tax == null ? 0.003 : c.tax)}（ETF 0.1%，賣出時）、${sl > 0 ? `滑價單邊 ${pc(sl)}` : '未計入滑價'}。` };
+  }
+  const NOTE = LEGAL.main;
+  const VAL_F = { pe: 1, pb: 1, dy: 1 }, DIV_F = { dy: 1, dv: 1, exd: 1 };
   const TRADE_PAGE = 50;
   let CTX = null, bound = false, obs = null, seq = 0;
   /* 每個「我的策略」頁籤各自一份：設定、狀態、結果 */
@@ -85,14 +111,41 @@
     const low = s.n_closed < 30;
     const cell = (l, v, sub, cls, id) => `<div class="xb-c${cls ? ' ' + cls : ''}"${id ? ` id="${id}"` : ''}><small>${esc(l)}</small><b>${v}</b>${sub ? `<em>${sub}</em>` : ''}</div>`;
     const bench = s.bench_cum != null ? `${pct(s.bench_cum)}<em>超額 <span class="${sgn(s.excess)}">${s.excess > 0 ? '+' : ''}${pct(s.excess)}</span></em>` : '<span class="muted">缺資料</span>';
-    return `<div class="xb-cards" id="xbCards">
+    const ci = costInfo(res);
+    return `<p class="xb-cost" id="xbCost">${esc(ci.txt)}${ci.off ? ' <b class="xb-opt" id="xbOpt">結果較樂觀</b>' : ''}</p><div class="xb-cards" id="xbCards">
       ${cell('勝率', s.win_rate == null ? '—' : pct(s.win_rate, 0), `樣本 ${s.n_closed} 筆${s.sample_note ? '・' + esc(s.sample_note) : ''}`, low ? 'low' : '', 'xbWin')}
       ${cell('年化報酬', `<span class="${sgn(s.annual)}">${pct(s.annual)}</span>`, `累積 ${pct(s.cum_ret)}`, '', 'xbAnn')}
       ${cell('最大回撤 MDD', `<span class="down">${pct(s.mdd)}</span>`, '', '', 'xbMdd')}
       ${cell('獲利因子', num(s.profit_factor), `賺賠比 ${num(s.payoff)}`, '', 'xbPf')}
       ${cell('交易次數', String(tr.length), `進組合 ${s.n_portfolio} 筆・均持有 ${num(s.avg_hold, 0)} 日`, '', 'xbN')}
       <div class="xb-c" id="xbBench"><small>對比 0050（買進持有）</small><b>${bench}</b></div>
-    </div>${low ? '<p class="xb-warn">樣本不足 30 筆，勝率參考性低；可放寬條件或拉長期間。</p>' : ''}`;
+    </div><p class="xb-note xb-shortlegal" id="xbShortLegal">${LEGAL.short}</p>${low ? '<p class="xb-warn">樣本不足 30 筆，勝率參考性低；可放寬條件或拉長期間。</p>' : ''}`;
+  }
+  /* 前後兩段：資料來自 summary.split（引擎已算好，這裡只排版）；警示邏輯完全吃 split.warn／comparable／thin */
+  function segHTML(res) {
+    const sp = res.summary && res.summary.split; if (!sp) return '';
+    const one = (name, g) => {
+      const win = g.win_rate == null ? `<span class="muted">${LEGAL.thin}</span>` : pct(g.win_rate, 0);
+      const ann = g.annual == null ? '<span class="muted">—</span>' : `<span class="${sgn(g.annual)}">${pct(g.annual)}</span>`;
+      return `<div class="xb-sg" data-seg="${name === '前段' ? 'a' : 'b'}"><h5>${name}<small>${esc(g.start)} ～ ${esc(g.end)}（${g.days} 天）</small></h5>
+        <dl><div><dt>累計報酬</dt><dd class="${sgn(g.cum_ret)}">${pct(g.cum_ret)}</dd></div><div><dt>年化</dt><dd>${ann}</dd></div>
+        <div><dt>勝率</dt><dd>${win}<small>${g.n_closed} 筆</small></dd></div><div><dt>最大回撤</dt><dd class="down">${pct(g.mdd)}</dd></div>
+        <div><dt>交易筆數</dt><dd>${g.n_closed}</dd></div></dl></div>`;
+    };
+    const an = (g) => (g.annual == null ? '—' : `年化 ${pct(g.annual)}`);
+    const worse = sp.warn && sp.second.annual != null && sp.first.annual != null && sp.second.annual < sp.first.annual;
+    const flag = sp.warn ? `<p class="xb-segwarn warn" id="xbSegWarn" role="note"><b>⚠️ ${esc(worse ? LEGAL.warnWorse : LEGAL.warnBig.replace('%A', an(sp.first)).replace('%B', an(sp.second)))}</b></p>`
+      : (!sp.comparable ? `<p class="xb-segwarn" id="xbSegShort">${LEGAL.short180}</p>` : '');
+    return `<section class="xb-seg" id="xbSeg" aria-label="${LEGAL.segHead}"><h4 class="xb-h">${LEGAL.segHead}<small class="xb-hs">　${LEGAL.segTip}</small></h4>
+      ${flag}<div class="xb-sgs">${one('前段', sp.first)}${one('後段', sp.second)}</div>
+      ${sp.thin ? `<p class="xb-segwarn" id="xbSegThin">任一段交易少於 10 筆，該段勝率顯示「${LEGAL.thin}」。</p>` : ''}<p class="xb-segwarn">${LEGAL.howto}</p></section>`;
+  }
+  /* 估值（自算）與除權息（配股未調整）的註記：只在條件裡真的用到時才出現，免得無關策略多一堆字 */
+  function condNoteHTML() {
+    const cs = conds(), fs = cs.filter((c) => c && c.t === 'f').map((c) => c.f);
+    const v = fs.some((f) => VAL_F[f]), d = fs.some((f) => DIV_F[f]);
+    if (!v && !d) return '<p class="xb-cnote" id="xbCNote" hidden></p>';
+    return `<p class="xb-cnote" id="xbCNote">${v ? `<span id="xbValNote">${LEGAL.val}</span>` : ''}${d ? `<span id="xbDivNote">${LEGAL.split}</span>` : ''}</p>`;
   }
   function tradesHTML(res) {
     const st = S(), tr = (res.trades || []).slice().sort((a, b) => (a.entry_date < b.entry_date ? 1 : -1));
@@ -110,11 +163,11 @@
     const st = S();
     if (st.err) return `<p class="xb-err" id="xbErr" role="alert">${esc(st.err)}</p>`;
     const res = st.res; if (!res) return '<p class="xb-hint" id="xbHint">設好期間與出場規則後按「回測」，會用歷史資料模擬這組條件的進出場，並列出每一筆交易。</p>';
-    return `${cardHTML(res)}<div class="xb-ch"><div id="xbEq" class="xb-cv" aria-label="淨值曲線（起始 100）與回撤"></div></div>
+    return `${cardHTML(res)}${segHTML(res)}<div class="xb-ch"><div id="xbEq" class="xb-cv" aria-label="淨值曲線（起始 100）與回撤"></div></div>
       <div id="xbDetBox">${st.sel && res.byCode[st.sel] && window.TwXBtK ? window.TwXBtK.html(st.sel, res, nameOf) : ''}</div>
       <h4 class="xb-h">逐筆交易<small class="xb-hs">　點某一檔 → 上方展開 K 線進出場標記與回撤</small></h4>${tradesHTML(res)}`;
   }
-  const bodyHTML = () => `<div class="xb-set" id="xbSet">${settingHTML()}</div>${blockHTML()}${progHTML()}<div id="xbRes" data-n="${S().n || 0}">${resultHTML()}</div><p class="xb-note">${NOTE}</p>`;
+  const bodyHTML = () => `<div class="xb-set" id="xbSet">${settingHTML()}</div>${blockHTML()}${condNoteHTML()}${progHTML()}<div id="xbRes" data-n="${S().n || 0}">${resultHTML()}</div><p class="xb-note">${NOTE}</p>`;
   function html() {
     const st = S(); if (st.open == null) st.open = (window.innerWidth || 1024) > 640;
     return `<div class="xp-bt xp-bt-on" id="xpBt" aria-label="回測"><button type="button" class="xp-bth xb-hd" id="xbTog" aria-expanded="${st.open}"><b>回測</b><span id="xbSum">${esc(summaryLine())}</span><i aria-hidden="true">${st.open ? '收起' : '展開'}</i></button>
@@ -180,12 +233,13 @@
       if (r) el.title = `不能回測：${r}`; else if (el.title && el.title.indexOf('不能回測') === 0) el.removeAttribute('title');
     });
   }
+  function repaintCNote() { const e = $('#xbCNote'); if (e) e.outerHTML = condNoteHTML(); }
   async function recheck() {
     const my = ++seq, cs = conds();
     S().ck = null;
     if (!window.TwBt) { S().ck = { status: cs.map(() => ({ ok: true, reason: '' })), blocked: [], ok: cs.length > 0 }; }
     else { try { const c = await window.TwBt.check(cs.map((c) => Object.assign({}, c))); if (my !== seq) return; S().ck = c; } catch (e) { if (my !== seq) return; S().ck = { status: cs.map(() => ({ ok: true, reason: '' })), blocked: [], ok: cs.length > 0 }; } }
-    repaintSet(); decorate();
+    repaintSet(); decorate(); repaintCNote();
   }
   /* 條件被改過：舊結果不再對得上條件，清掉免得誤導 */
   function refresh() {
@@ -260,6 +314,8 @@
       if (root && window.MutationObserver) { obs = new MutationObserver(() => decorate()); obs.observe(root, { childList: true, subtree: true }); }
       drawChart(); recheck();
     },
-    refresh, _state: () => S()
+    refresh, _state: () => S(),
+    /* 驗收用：把人造結果塞進目前頁籤的畫面（測警示旗標分支），不動引擎也不扣額度 */
+    _inject(res) { const st = S(); st.res = res; st.err = ''; st.sig = JSON.stringify(conds()); st.n = (st.n || 0) + 1; repaintRes(); }
   };
 })();

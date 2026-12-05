@@ -408,6 +408,26 @@
 #v-explore .xb-tbl tr.xb-skip td{opacity:.5}
 #v-explore .xb-more{display:block;margin:var(--sp-2) auto 0;height:34px;padding:0 var(--sp-4);border:1px solid var(--line-2);border-radius:8px;background:var(--panel-2);color:var(--cyan);font-size:13px;cursor:pointer}
 #v-explore .xb-cnt,#v-explore .xb-note{margin:var(--sp-2) 0 0;font-size:12px;color:var(--ink-3)}
+/* 2026-12-05 第 G 批：前後兩段卡、估值自算與配股註記、警示旗標、法遵小字 */
+#v-explore .xb-cnote{margin:0 0 var(--sp-2);font-size:12px;color:var(--ink-3)}
+#v-explore .xb-cnote[hidden]{display:none}
+#v-explore .xb-cnote span{display:block}
+#v-explore .xb-seg{margin:var(--sp-2) 0}
+#v-explore .xb-sgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+#v-explore .xb-sg{min-width:0;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line-2);border-radius:10px;background:var(--panel)}
+#v-explore .xb-sg h5{margin:0 0 var(--sp-2);font-size:14px}
+#v-explore .xb-sg h5 small{display:block;font-size:11.5px;font-weight:400;color:var(--ink-3)}
+#v-explore .xb-sg dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:var(--sp-2)}
+#v-explore .xb-sg dt{font-size:11.5px;color:var(--ink-3)}
+#v-explore .xb-sg dd{margin:0;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#v-explore .xb-sg dd small{display:block;font-size:11.5px;font-weight:400;color:var(--ink-3)}
+#v-explore .xb-segwarn{margin:var(--sp-2) 0 0;font-size:12.5px;color:var(--ink-3)}
+#v-explore .xb-segwarn.warn{padding:var(--sp-2) var(--sp-3);border:1px solid var(--amber);border-radius:8px;color:var(--ink-2)}
+#v-explore .xb-segwarn.warn b{color:var(--amber)}
+#v-explore .xb-cost{margin:var(--sp-2) 0 0;font-size:12px;color:var(--ink-3)}
+#v-explore .xb-opt{color:var(--amber);margin-left:var(--sp-2)}
+#v-explore .xb-shortlegal{margin:0 0 var(--sp-2)}
+#v-explore .cb-sum .cb-sub{display:block;margin-top:2px}
 /* 2026-12-05 第 E 批：單檔明細（site/explore_bt_k.js）。K 線與回撤圖同寬、上下相接（共用時間軸）；手機版在 site/m4/20261205-策略回測.css */
 #v-explore .xb-pick{background:none;border:0;padding:0;margin:0;color:var(--ink);font:inherit;cursor:pointer;text-align:left;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #v-explore .xb-pick:hover b{color:var(--cyan);text-decoration:underline}

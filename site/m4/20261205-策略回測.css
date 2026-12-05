@@ -3,6 +3,7 @@
 @media (max-width:640px){
   :root.m4 #v-explore .xb-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   :root.m4 #v-explore .xb-c b{font-size:18px}
+  :root.m4 #v-explore .xb-sgs{grid-template-columns:minmax(0,1fr)}
   :root.m4 #v-explore .xb-in{height:36px;font-size:14px}
   :root.m4 #v-explore .xb-p{height:34px}
   :root.m4 #v-explore .xb-run{flex:1 1 100%;height:40px}
