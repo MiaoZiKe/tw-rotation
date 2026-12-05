@@ -47,3 +47,4 @@ hook_type: 問句
 - 讀音：同一抽只做保音高加速，聲調輪廓同 v1 短檔（renders/voiced-v1-pron/，繞、鑰仍待人耳）；fa.json 在 Actions 產物內，本機沒重跑 pron-tone。
 - tech-checks.yml 已改：單項失敗也寫結果並回推；ci-job 第 2 行可指定 pace 門檻。
 - 待 Andy 核准 → 入本資料夾、status approved、精選文章 JSON（#125）、推 main。
+- 12-06 ②主控換第八棒 session_018gakVUWiXuBM9MQi7wPG44（之後回報對象）；v2 已由第八棒傳 Andy，等「核准」或「重配 1 次」，期間不另做版本。
