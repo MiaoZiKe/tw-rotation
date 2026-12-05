@@ -20,3 +20,9 @@ hook_type: 問句
 - 區隔：不重講流程總覽與規格書；不講授權怎麼收費。
 - 製作：AI-Mp4 分支 claude/tech-ic-arch，渲染走 GitHub Actions。
 - 私訊精選文章：`site/articles/tech/2027-01-27-tech-ic-arch.json`（status draft，待寫）。
+
+## 交接（12-06，本室 session_018gakVUQzFACCuCAxZcLjP7）
+- 法遵：有條件通過，必改 2 條已改（legal_review.md）；②主控 12-06 裁定照 #132：無聲片三審過直接送配音（1 抽、126–150 Hz、男聲、429 不重試）。
+- 無聲預覽 v1：AI-Mp4 claude/tech-ic-arch 5570c97e；renders/series2 分支 renders/tech-ic-arch.v1.mp4（75.27 秒，md5 5d949ae1d6496cb82ed28ed27c946ac2）；聯絡表 videos/tech-ic-arch/contact-sheet-v1.jpg。
+- CEO 看聯絡表退件：畫面出處列寫「research.md 出處 N」（內部檔名上片，#7），改成實際機構名；開場「（無出處：開場問句）」整行拿掉。力旺 LOGO 取不到（官網 403、Commons 無檔），公司卡用文字，照 11-23 文章慣例。
+- 待辦：改出處列→v2 渲染→合併獨立審查（機構＋物理＋外觀，#131④）→配音 1 抽→有聲預覽、pace-check、重疊逐幀、抽格→交②主控（分支＋路徑＋md5）→Andy 核准→入佇列＋精選文章 JSON。
