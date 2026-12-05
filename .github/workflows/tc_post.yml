@@ -100,12 +100,12 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" != "false" ]; then args="$args --dry-run"; fi
           python scripts/tc_post.py $args
       # 2026-11-20 留言關鍵字回覆（Threads 公開回覆＋IG 私訊）拆到 tc_comments.yml，由 gh-cron Worker 每 10 分鐘派；這裡只管發文。
-      - name: 回寫發文結果（只 add 頻道② 的佇列與紀錄）
+      - name: 回寫發文結果（只 add 頻道② 的佇列、紀錄與精選文章科技分頁）
         if: always() && !(github.event_name == 'workflow_dispatch' && (inputs.dry_run != false || inputs.fb_check))
         run: |
           git config user.name  "tw-rotation-bot"
           git config user.email "actions@github.com"
-          git add social/tc/queue state/tc 2>/dev/null || true
+          git add social/tc/queue state/tc site/articles/tech 2>/dev/null || true   # 12-05：發出後 tc_article_sync 回填精選文章
           if git diff --staged --quiet; then echo "沒有變動"; exit 0; fi
           git commit -q -m "頻道② 科技透明圈 發文紀錄 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
           for i in 1 2 3 4 5; do

@@ -1,5 +1,11 @@
 # HANDOFF.md — 目前進度（接手先讀這份）
 
+## 2026-12-05 頻道② 影片寫進精選文章（Andy「新增的頻道文章 影片記得在精選文章寫上」）
+- 新增 scripts/tc_article_sync.py＋tests/test_tc_article_sync.py；tc_post.py 有發出（含 FB 補發）就自動跑，tc_post.yml 回寫步驟多 add site/articles/tech。
+- 已補：11-15 2 奈米～12-05 光罩-1 共 22 篇加 social 欄與「發布紀錄」（IG／Threads／FB 連結）；主機板、S-01、S-02、S-04 轉檔放 site/media/tech/ 並補「看影片」區塊；1/1 晶圓切割～1/15 銅箔與玻纖布 15 篇文章 date 對齊順延後發文日（lessons #129②；本條 lessons #133）。
+- 待辦：12-31 下游總覽、1-23 上游總覽沒有網站文章（腳本會印警告，要寫文＋法遵）；S-03 準系統 status draft，影片等核准後跑一次腳本即補。
+- 這批只驗：tests/test_tc_article_sync.py、test_tc_autopost、test_tc_fb；全部 pytest 失敗皆為容器缺 pyarrow 的資料湖測試（與本批無關）；_preview／_uitest 容器 Chrome 無法啟動（--version 亦卡死），改做 JSON 靜態檢查（影片路徑白名單、檔案存在、連結格式、索引日期一致：0 問題）。
+
 ## 2026-12-05 清晨 會員 Worker 1101 事故（⑤緊急維修子聊天室）
 - **根因（實測）**：Durable Objects 免費方案「每日寫入列數」用完 → 物件建構式建表時丟例外 → 整支 Worker 回 1101（登入、會員、文章全文全掛）。外層攔截後的實際訊息：`Exceeded allowed rows written in Durable Objects free tier.`。跟 art.dm.n 那兩行改動無關；額度每天 UTC 00:00（台北 08:00）重置。
 - **已做**：64dd2122 外層攔例外回 503 JSON（帶原因＋CORS，不再 1101）；df97f846 presence 同分頁 10 分鐘只寫一次（原本每分鐘每分頁寫一次，最大宗）、建構式寫入失敗不整支掛（/health 帶 degraded）、部署驗活遇 degraded 判紅不准假綠；新增手動診斷流程 account-worker-diag.yml。art.dm.n guest:5 保留。

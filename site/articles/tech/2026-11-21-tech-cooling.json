@@ -312,6 +312,32 @@
    ]
   },
   {
+   "t": "h",
+   "text": "發布紀錄"
+  },
+  {
+   "t": "p",
+   "text": "這支影片已於台北時間 2026-11-21 18:13 發布到 Instagram、Threads、Facebook 粉專（帳號 @tech_01010909）。"
+  },
+  {
+   "t": "links",
+   "title": "影片公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/Df__YZoD2GV/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@tech_01010909/post/Df__gMMKJ-s"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/reel/29229438653376413/"
+    }
+   ]
+  },
+  {
    "t": "rel",
    "title": "延伸閱讀",
    "items": [
@@ -408,5 +434,12 @@
  ],
  "confidence": "中高：一櫃約 120 千瓦為廠商公布（高）；水對空氣約 3,400 多倍為物性計算（高）；冷板、分歧管、快接頭、CDU 的作法為廠商與業界共識（高）；冷板帶走 8～9 成為業界說法（中）；公司分工為媒體報導（中）",
  "status": "published",
- "video": "tech-cooling（科技透明圈每日短影片）"
+ "video": "tech-cooling（科技透明圈每日短影片）",
+ "social": {
+  "ig": "https://www.instagram.com/reel/Df__YZoD2GV/",
+  "threads": "https://www.threads.com/@tech_01010909/post/Df__gMMKJ-s",
+  "fb": "https://www.facebook.com/reel/29229438653376413/",
+  "format": "video",
+  "queue": "20261121_cooling"
+ }
 }

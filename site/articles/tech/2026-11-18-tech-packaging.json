@@ -326,6 +326,32 @@
    ]
   },
   {
+   "t": "h",
+   "text": "發布紀錄"
+  },
+  {
+   "t": "p",
+   "text": "這支影片已於台北時間 2026-11-18 20:10 發布到 Instagram、Threads、Facebook 粉專（帳號 @tech_01010909）。"
+  },
+  {
+   "t": "links",
+   "title": "影片公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/Df4eatDDpp6/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@tech_01010909/post/Df4eigJyKHt"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/reel/1739493994508430/"
+    }
+   ]
+  },
+  {
    "t": "rel",
    "title": "延伸閱讀",
    "items": [
@@ -434,5 +460,12 @@
  ],
  "confidence": "中高：曝光上限、拆小晶片再拼、中介層作法為業界共識（高）；「五倍以上」與「九成八」為廠商公布、媒體轉述，未經第三方實測（中）；各家技術名稱與台灣設備廠為媒體報導（中）",
  "status": "published",
- "video": "tech-packaging（科技透明圈每日短影片）"
+ "video": "tech-packaging（科技透明圈每日短影片）",
+ "social": {
+  "ig": "https://www.instagram.com/reel/Df4eatDDpp6/",
+  "threads": "https://www.threads.com/@tech_01010909/post/Df4eigJyKHt",
+  "fb": "https://www.facebook.com/reel/1739493994508430/",
+  "format": "video",
+  "queue": "20261118_packaging"
+ }
 }

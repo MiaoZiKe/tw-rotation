@@ -266,6 +266,32 @@
    ]
   },
   {
+   "t": "h",
+   "text": "發布紀錄"
+  },
+  {
+   "t": "p",
+   "text": "這支影片已於台北時間 2026-11-30 18:07 發布到 Instagram、Threads、Facebook 粉專（帳號 @tech_01010909）。"
+  },
+  {
+   "t": "links",
+   "title": "影片公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/DgXJyz9v8By/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@tech_01010909/post/DgXJ6dXCt01"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/reel/1160290343167273/"
+    }
+   ]
+  },
+  {
    "t": "rel",
    "title": "延伸閱讀",
    "items": [
@@ -321,5 +347,12 @@
  ],
  "confidence": "中高：佈植原理為講義與專利（高）；速度為物理計算的舉例（高，但只代表 100 keV 硼）；公司分工為市場研究摘要與媒體報導（中）；兆捷認證與量產為公司說法（中低）",
  "status": "published",
- "video": "tech-implant（科技透明圈每日短影片）"
+ "video": "tech-implant（科技透明圈每日短影片）",
+ "social": {
+  "ig": "https://www.instagram.com/reel/DgXJyz9v8By/",
+  "threads": "https://www.threads.com/@tech_01010909/post/DgXJ6dXCt01",
+  "fb": "https://www.facebook.com/reel/1160290343167273/",
+  "format": "video",
+  "queue": "20261130_implant"
+ }
 }

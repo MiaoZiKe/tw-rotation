@@ -320,6 +320,32 @@
    ]
   },
   {
+   "t": "h",
+   "text": "發布紀錄"
+  },
+  {
+   "t": "p",
+   "text": "這支影片已於台北時間 2026-11-15 20:05 發布到 Instagram、Threads、Facebook 粉專（帳號 @tech_01010909）。"
+  },
+  {
+   "t": "links",
+   "title": "影片公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/DfwvcWCjAyo/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@tech_01010909/post/DfwviQ-Axpb"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/reel/1545516454298666/"
+    }
+   ]
+  },
+  {
    "t": "rel",
    "title": "延伸閱讀",
    "items": [
@@ -404,5 +430,12 @@
  ],
  "confidence": "中高：結構與命名為多來源一致；省電數字為廠商目標值",
  "status": "published",
- "video": "tech-2nm（科技透明圈每日短影片）"
+ "video": "tech-2nm（科技透明圈每日短影片）",
+ "social": {
+  "ig": "https://www.instagram.com/reel/DfwvcWCjAyo/",
+  "threads": "https://www.threads.com/@tech_01010909/post/DfwviQ-Axpb",
+  "fb": "https://www.facebook.com/reel/1545516454298666/",
+  "format": "video",
+  "queue": "20261115_2nm"
+ }
 }

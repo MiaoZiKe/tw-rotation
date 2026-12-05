@@ -364,6 +364,32 @@
    ]
   },
   {
+   "t": "h",
+   "text": "發布紀錄"
+  },
+  {
+   "t": "p",
+   "text": "這支影片已於台北時間 2026-11-24 20:10 發布到 Instagram、Threads、Facebook 粉專（帳號 @tech_01010909）。"
+  },
+  {
+   "t": "links",
+   "title": "影片公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/DgH7J6NkeG9/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@tech_01010909/post/DgH7RwyhVlf"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/reel/1853314846801920/"
+    }
+   ]
+  },
+  {
    "t": "rel",
    "title": "延伸閱讀",
    "items": [
@@ -413,5 +439,12 @@
  ],
  "confidence": "中高：流程與定義為通用說法（高）；市占與公司分工來自研究機構與媒體（中高）",
  "status": "published",
- "video": "tech-foundry（科技透明圈每日短影片）"
+ "video": "tech-foundry（科技透明圈每日短影片）",
+ "social": {
+  "ig": "https://www.instagram.com/reel/DgH7J6NkeG9/",
+  "threads": "https://www.threads.com/@tech_01010909/post/DgH7RwyhVlf",
+  "fb": "https://www.facebook.com/reel/1853314846801920/",
+  "format": "video",
+  "queue": "20261124_foundry"
+ }
 }
