@@ -1,6 +1,6 @@
 {
  "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
- "updated_at": "2026-12-05T19:30+08:00",
+ "updated_at": "2026-12-05T23:10+08:00",
  "roles": {
   "主控": {
    "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -47,8 +47,7 @@
    "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
    "children": {
     "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH",
-    "②輪播 台積電系列": "session_018gakVU3GY59NuuGxAKaY84",
-    "②影片 S-07 系統廠比較": "session_018gakVRBWoW5YM3dm44uN5B"
+    "②輪播 台積電系列": "session_018gakVU3GY59NuuGxAKaY84"
    },
    "triggers": {
     "trig_01WYENmjRJpbb9batqJQzKR6": "②發文監工 17:47／18:47／22:47",
@@ -70,7 +69,8 @@
     "②影片 S-04 整機": "session_018gakVRqyL2wDLLDWWYWYAN（已入 main b4b905808，封存）",
     "②影片 S-07 第一棒": "session_018gakVTsPiiyBpQZUR5xeMJ（前文 64 萬換手，封存）",
     "②影片 S-06 機房": "session_018gakVTJHQ3rampxUH4mmNZ（定稿 3cfeb059b、排 2027-01-24 17:00 db4ef517f，12-05 封存）",
-    "②影片 S-05 機櫃": "session_018gakVSSGLfFa3Hvhodj5Q6（定稿 c52e73a41、排 2027-01-21 18:00，配音紀錄 AI-Mp4 fa24051，12-05 封存）"
+    "②影片 S-05 機櫃": "session_018gakVSSGLfFa3Hvhodj5Q6（定稿 c52e73a41、排 2027-01-21 18:00，配音紀錄 AI-Mp4 fa24051，12-05 封存）",
+    "②影片 S-07 系統廠比較": "session_018gakVRBWoW5YM3dm44uN5B（定稿 45226eb81、排 2027-01-22 17:00，系統廠篇完結，12-05 封存）"
    },
    "child_triggers": {
     "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
