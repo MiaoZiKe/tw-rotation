@@ -16,3 +16,10 @@
 - 12-06：✅ 抖動修正版 ai-mp4 f64da27 videos/tech-ic-spec/ci/tech-ic-spec-voiced-v2.mp4 md5 4ab4875591ae27aa637f6e8137386d9e（根因 HUD 掃描細線；音軌與核准版逐位元同；flicker-check 修後 0.23–0.47 ≤1.6；tech-andy-fixes 第 49 條）已交主控，等 Andy 核准。
 - 12-06：②主控換第八棒 session_018gakVUWiXuBM9MQi7wPG44（第七棒已把 v2 傳 Andy），之後向第八棒回報；規則 lessons #132、#134、#135。
 - 12-06：私訊文章草稿 site/articles/tech/2027-01-26-tech-ic-spec.json（分支 f86438293）三位獨立審（法遵、財經內容編輯、美術）皆修改後通過；必改 7 條（公開欄位去內部字、出處實際點開核實、光罩口氣統一、換 Siemens 出處、補物件圖、手機圖可放大、換兩張配圖）已交作者（tc-channel-lead）修改中。另待辦：dm_config 其他 IC 集短代號連結。
+- 12-06：文章第二輪 da5541512：必改 7＋建議 5 已改（公開欄位去內部字、光罩口氣統一、刪「只重做幾片」句、補 spec.jpg 與分層圖、五圖裁 4:3、換 tradeoff／mask 圖）；_uitest --only 文章 可用 PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers 跑，本篇無失敗。
+## 接手者待辦（本室 token 近上限）
+1. 等 Andy 核准影片 v2（ai-mp4 f64da27，md5 4ab4875591ae27aa637f6e8137386d9e）；有修改照 lessons #132／#134／#135，音軌不動。
+2. 核准後：入佇列本資料夾（影片、cover.jpg、md5、抽幀）；依 lessons #133 影片放 site/media/tech/ 跑 python scripts/tc_article_sync.py 補文章「看影片」；文章修改處派法遵、finance-content-editor、art-director 三方複看；推 main（不 force），deploy_wait 印 ✅。
+3. 出處 9 筆本容器網路擋住全部打不開（synopsys、anysilicon、cadence、pragmaticinstitute、qracorp、allaboutcircuits、siemens），文章暫寫「整理日」；發文前須在能連外處點開核實後改「查證日」。
+4. dm_config 其他 IC 集（ic_flow、ic_arch、ic_verify、ic_layout）私訊連結短代號開不到，待各集文章代號定案一起改。
+5. 主控：②第八棒 session_018gakVUWiXuBM9MQi7wPG44。
