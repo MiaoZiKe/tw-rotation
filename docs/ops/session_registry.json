@@ -11,7 +11,6 @@
         "trig_01XzuovA9wFyxnq2NaxYpv8X": "資料維修監工 平日 21:47",
         "trig_01SjG6GuwRvYAz8B6E2FEkAt": "規範備份 Drive 23:23",
         "trig_0182aXsBAKV5w2YiurCN69CR": "網站週報 週六 10:23",
-        "trig_01RGpg5aBaCGwCcRTxv5XWQt": "用量監工 每 2 小時（每次新聊天室，prompt 讀本檔找主控）",
         "trig_016aEuATbSpxwmbQ6Kb1R4wf": "Meta 權杖到期提醒 12-17 一次"
       },
       "previous": [
@@ -91,6 +90,16 @@
         "session_018gakVTzeXSDW2mudrj9cW6"
       ],
       "note": "Andy 12-05：「談晴說礙 執行到 輪播 和 Reels 都發不完就先暫停」→ 佇列發完即停，不開新題"
+    },
+    "用量監工": {
+      "session_id": "session_018gakVV8DxevXzSo3uviVoH",
+      "since": "2026-12-05T10:52+08:00",
+      "triggers": {
+        "trig_01RWSjGkdEhYHY6A4DAK7t4D": "用量監工 每 2 小時（常駐室，取代每次開新室的舊排程）"
+      },
+      "previous_triggers": [
+        "trig_01RGpg5aBaCGwCcRTxv5XWQt（已停用：每次開新室、沒有 remote 工具，快照寫不進去）"
+      ]
     }
   },
   "disabled_old_triggers": [
@@ -117,7 +126,8 @@
     "trig_019KKnV29QMbtqeCVf4R5i63",
     "trig_011apDJo9Bn6f7AHFhsAvHby",
     "trig_014FApeJ5UMnmJqzqad6Y9vj",
-    "trig_01LfFe3pVaYagz2syGx5nARR"
+    "trig_01LfFe3pVaYagz2syGx5nARR",
+    "trig_01RGpg5aBaCGwCcRTxv5XWQt 用量監工舊版（12-05 停用）"
   ],
   "note_20261205_rotation": "12-05 04:15 Andy「照原規定換」：②、④頻道主控換第二棒，排程新建改綁、舊排程停用；前棒 VSPUf、VSazC 交接後封存。",
   "note_20261205_ch2_third": "12-05 清晨②頻道主控換第三棒 session_018gakVT1sff2LS2ypn9PsUA：排程三個新建改綁、舊三個停用；S-04 入 main 後封存，接著開 S-07。"
