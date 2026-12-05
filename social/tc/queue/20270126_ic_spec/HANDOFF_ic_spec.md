@@ -11,3 +11,4 @@
 - 待辦：三審必改 → 配音 1 抽（男聲 126–150 Hz、429 不重試）→ 有聲預覽 → pace v7、聲調、重疊、撕裂、抽格 → send_message ②主控（分支、路徑、md5）。
 - 12-05：②主控換第七棒 session_018gakVSg72iAsnAXj3a3RM1，之後一律向它回報。三審必改清單 ai-mp4 videos/tech-ic-spec/review-r1.md（14 條），製作代理修改中。
 - 12-05：無聲預覽 run 10（ai-mp4 e2f5c64，md5 49aba9281215f7cae5b0522942ef7ab0）三審全過；已交製作代理配音 1 抽（男聲 126–150 Hz、429 不重試、被權限擋就回報請 Andy 回「同意送 IC-2 配音 1 次」）＋有聲預覽。
+- 12-05：✅ 有聲預覽 ai-mp4 fce6684 videos/tech-ic-spec/ci/voiced/tech-ic-spec-voiced-preview.mp4 md5 b8db979d663acce7778800d654d3ebca（配音 1 抽 131.9 Hz、atempo 1.10 只加速、pace 4.28），已交第七棒主控傳 Andy；等 Andy 核准（人耳重點：便宜、光罩、備、格、塞、往往）。核准後：入佇列（影片、cover.jpg、md5、抽幀）＋私訊文章 draft 三方審＋推 main。
