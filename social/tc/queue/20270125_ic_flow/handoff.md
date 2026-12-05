@@ -9,3 +9,9 @@
 - 抽格總表：ai-mp4 分支 ci/frames/icflow-12，ci-frames/sheet00～13.jpg；版面、卡片重疊、運動學、flow 檢查 0 error。
 - 待優化：起點螢幕驅動晶片 45 度偏斜、光罩站晶圓鏡頭上半偏空、公司站開場站牌燈未亮。
 - 下一步：三審（合併一次獨立審查，最多 2 輪）→ 配音（#132 直接送、只抽 1 次）→ 有聲預覽 → pace v7 → 交②主控。
+
+## 12-05 更新：三審過、配音卡權限
+- 三審第 1 輪有條件通過（畫面「矽」3 處、開場晶片歪斜）→ 已修，ai-mp4 commit 944987d，run 47547581160 全過。
+- 修正版無聲：renders/tech-ic-flow.silent.mp4，md5 bea310f20f5c2a933533a34e0af5130e；總表 ci/frames/icflow-13。第 2 輪複查我親看 sheet00、sheet10 通過。
+- ⚠️ 配音請求 `node scripts/tts-take.mjs tech-ic-flow --audition=take1` 被權限系統擋下，未送出（TTS 0 次）。需 Andy 本人在本室明確同意，或在設定加放行規則；不可由其他 agent 代送。
+- 放行後：只抽 1 次 → ci/voiced 有聲預覽 → pace v7、音高 126–150 Hz、聲調關卡、風險字短 wav → 交②主控。
