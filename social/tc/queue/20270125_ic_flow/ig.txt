@@ -1,6 +1,6 @@
 🔍 一顆晶片，從想法到大量生產，要過哪幾關？
 
-手機、AI 伺服器、螢幕裡的晶片，都走同一條路。
+手機、AI 伺服器、螢幕裡的晶片，大致都走同一條路。
 
 這條路很像蓋房子：先談需求、畫圖、驗圖，沒問題才交給營造廠動工。晶片也是，前面幾關都在電腦裡做完，才交給晶圓廠。
 
@@ -13,19 +13,19 @@
 ⑦ 第一批晶片回來：通電、找問題、改版
 ⑧ 大量生產
 
-光罩像印刷的底片：底片錯了，印出來就全錯。晶片做出來才發現錯，就得改光罩再跑一輪，花時間也花錢，所以前面每一關都要做得很細。
+光罩像印刷的底片：底片錯了，印出來就全錯。晶片做出來才發現錯，常常得改光罩再跑一輪，花時間也花錢，所以前面每一關都要做得很細。
 
-有些關卡可以外包：創意電子、世芯幫客戶從排電路做到出貨；力旺授權現成的電路區塊，不必每塊自己寫。
+有些關卡可以外包：創意電子、世芯幫客戶從排電路做到出貨；力旺授權現成的記憶體電路區塊，不必每塊自己寫。
 
 這八關，系列會一集拆一關，先從規格書開始。
 
 留言「晶片流程」，我把完整解說傳給你
 
 —
-出處（查證截至 2026/12/06）：
+出處（查證截至 2026/12/05）：
 ・常見流程＝SemiAnalysis〈The EDA primer: from RTL to silicon〉https://newsletter.semianalysis.com/p/the-eda-primer-from-rtl-to-silicon；維基百科〈積體電路設計〉https://en.wikipedia.org/wiki/Integrated_circuit_design
 ・做出來才發現錯要改光罩＝AllAboutCircuits https://www.allaboutcircuits.com/industry-articles/first-pass-silicon-success-at-advanced-nodes-how-to-de-risk-tapeout/
-・創意電子、世芯的設計服務＝台積電 OIP 公司介紹 https://www.tsmc.com/dedicatedFoundry/oip/value_chain_aggregator_guc、https://www.tsmc.com/english/dedicatedFoundry/oip/value-chain-alliance/alchip
+・創意電子、世芯的設計服務＝創意電子官網 https://www.guc-asic.com/zh-tw/、世芯官網 https://www.alchip.com/en/；台積電 OIP 公司介紹 https://www.tsmc.com/dedicatedFoundry/oip/value_chain_aggregator_guc、https://www.tsmc.com/english/dedicatedFoundry/oip/value-chain-alliance/alchip
 ・力旺的授權業務＝鉅亨網公司簡介 https://www.cnyes.com/twstock/intro.aspx?code=3529
 ・蓋房子、印刷底片是我們的比喻；各家流程細節不同
 影片為示意動畫，非特定公司產品；商標屬各公司所有。
