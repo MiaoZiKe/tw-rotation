@@ -28,7 +28,6 @@
         "session_018gakVRG5PKJHS9yxk9sEA7"
       ],
       "children": {
-        "⑤-週六網站週報與提案": "session_018gakVRnf9fUXSiVwUx63BU",
         "⑤-策略選股 v2 接續三": "session_018gakVVM86zFstxPg4BjsEi"
       },
       "note": "12-05 換新主控；舊⑤無綁定排程，無需搬移",
@@ -36,13 +35,12 @@
         "⑤-私訊連結訪客放行": "session_018gakVRox2uP3K7rc6D9bbr（main 334a6f72，12-05 封存）",
         "⑤-策略選股 v2 接續": "session_018gakVQjLTGG5zpdQqY8iPd（工作由接續三承接，12-05 封存）",
         "⑤-私訊訪客改 5 篇": "session_018gakVSRZg7QY2VgCS3cVFW（c09d00da，Worker 問題由 1101 室修好，12-05 封存）",
-        "⑤-手機 ETF 驗收修復": "session_018gakVRnSWa1vzjaN6QKDQs（965cd2fae 兩站 ✅，12-05 封存）"
-      },
-      "pending_archive": {
-        "⑤-策略選股 v2 接續二": "session_018gakVSYRRWWJHMoskwWbnH（已交件、無未推改動；封存被權限擋）",
-        "⑤-1101 會員伺服器修復": "session_018gakVSSzjhFLvcdBYnnQWa（已交件、無未推改動；封存被權限擋）",
-        "⑤-選股策略可調參數（舊）": "session_018gakVUcMs949LyKwDwkAB9（殘留已備份 claude/explore-v2-leftover-1205 383ffba92，不合併；待總主控代封存）",
-        "⑤-交易練習室既有驗收修復": "session_018gakVUTL9Hgvcjvmzco2ND（16 項全修、兩站 ✅，d5ff313c 等 4 個已在 main；待總主控代封存）"
+        "⑤-手機 ETF 驗收修復": "session_018gakVRnSWa1vzjaN6QKDQs（965cd2fae 兩站 ✅，12-05 封存）",
+        "⑤-策略選股 v2 接續二": "session_018gakVSYRRWWJHMoskwWbnH（12-05 總主控代封存）",
+        "⑤-1101 會員伺服器修復": "session_018gakVSSzjhFLvcdBYnnQWa（12-05 總主控代封存）",
+        "⑤-選股策略可調參數（舊）": "session_018gakVUcMs949LyKwDwkAB9（12-05 總主控代封存）",
+        "⑤-交易練習室既有驗收修復": "session_018gakVUTL9Hgvcjvmzco2ND（12-05 總主控代封存）",
+        "⑤-週六網站週報與提案": "session_018gakVRnf9fUXSiVwUx63BU（週報交件，05f20110 兩站 ✅；待總主控代封存）"
       }
     },
     "②頻道主控": {
