@@ -33,6 +33,31 @@
     return { mdd: mdd, peak: eq.length ? dates[pkAt] : null, trough: eq.length ? dates[tr] : null };
   }
 
+  /** 前後兩段分開看（規格 §6、批 5）：同一次回測依交易日切成前 2/3、後 1/3，各算勝率、累計、年化、最大回撤、交易數；
+   *  不重跑、不找參數。交易以進場日歸段；後段淨值以前段最後一天為起點。與 Python backtest.split_segments 逐行對應（tests 對帳）。
+   *  門檻：兩段年化差 > 20 個百分點亮警示；任一段不足 180 天不比較年化。 */
+  var SPLIT_GAP = 0.20, SPLIT_MIN_DAYS = 180;
+  var SPLIT_WARN = '前後兩段年化報酬相差超過 20 個百分點：這套規則的結果可能只靠特定盤勢，不宜只看整段平均';
+  var SPLIT_SHORT = '期間太短（任一段不足 180 天），年化報酬不比較，只看累計報酬';
+  function splitSegments(done, eq, sd, initial) {
+    var n = eq.length, k = Math.floor(n * 2 / 3);
+    if (n < 4 || k < 2 || n - k < 2) return null;
+    var cut = sd[k];
+    function mdd(a, b) { var peak = -Infinity, m = 0, i; for (i = a; i < b; i++) { if (eq[i] > peak) peak = eq[i]; var dd = eq[i] / peak - 1; if (dd < m) m = dd; } return m; }
+    function seg(a, b, base, d0, d1, tr) {
+      var days = dayDiff(d0, d1), nn = tr.length, wins = 0, sum = 0;
+      tr.forEach(function (t) { if (t.net > 0) wins++; sum += t.net; });
+      var last = eq[b - 1] / base;
+      return { start: d0, end: d1, days: days, n_closed: nn, win_rate: nn >= 10 ? wins / nn : null, avg_ret: nn ? sum / nn : null,
+        cum_ret: last - 1, annual: days >= SPLIT_MIN_DAYS ? Math.pow(last, 365 / days) - 1 : null, mdd: mdd(a, b) };
+    }
+    var a = seg(0, k, initial, sd[0], sd[k - 1], done.filter(function (t) { return t.entry_date < cut; }));
+    var b = seg(k - 1, n, eq[k - 1], sd[k - 1], sd[n - 1], done.filter(function (t) { return t.entry_date >= cut; }));
+    var comparable = a.annual !== null && b.annual !== null, gap = comparable ? Math.abs(a.annual - b.annual) : null, warn = comparable && gap > SPLIT_GAP;
+    return { cut: cut, frac: [2, 3], first: a, second: b, comparable: comparable, gap: gap, warn: warn, thin: a.n_closed < 10 || b.n_closed < 10,
+      note: warn ? SPLIT_WARN : (comparable ? '' : SPLIT_SHORT) };
+  }
+
   /** bench：{dates, c}（0050 還原收盤）。回傳與 dates 對齊（缺的日子沿用前一日）的陣列；資料不足回 null */
   function alignBench(bench, dates) {
     if (!bench || !bench.dates || !bench.dates.length) return null;
@@ -87,6 +112,7 @@
       var gs = 0, ns = 0, ms = 0; done.forEach(function (t) { gs += t.gross; ns += t.net; ms += t.mae; });
       s.avg_gross = gs / done.length; s.cost_drag = (gs - ns) / done.length; s.avg_mae = ms / done.length;
     }
+    s.split = splitSegments(done, eq, sd, cfg.initial || 100);
     // 對比 0050（同期買進持有；缺值沿用前一日；與 Python summarize 的 bench_cum／bench_mdd／excess 同義）
     var ba = alignBench(bench, sd), bEq = null, bDd = null;
     if (ba && n > 1 && ba.every(function (x) { return x !== null; })) {

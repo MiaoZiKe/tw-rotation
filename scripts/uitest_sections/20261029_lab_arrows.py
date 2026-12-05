@@ -14,7 +14,7 @@ def t_lab_arrows(b, base, code):
         if mob:
             kw.update(is_mobile=True, has_touch=True, device_scale_factor=2)
         c = b.new_context(**kw)
-        c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.tour','done')}catch(e){}")
+        c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.nav.hid','[]');localStorage.setItem('tw.tour','done')}catch(e){}")
         pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(base + "#lab/fut", wait_until="domcontentloaded"); pg.wait_for_timeout(4500)
         pg.click("#labFSub button[data-f='bt']"); pg.wait_for_timeout(3500)

@@ -26,9 +26,10 @@ with sync_playwright() as pw:
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(url)
-    chk = pg.evaluate("TwBt.check([{t:'ma_pos'},{t:'f',f:'big',op:'>=',v:10},{t:'rsi',tf:'H1',op:'>=',v:50},{t:'f',f:'roe',op:'>=',v:10}])")
+    chk = pg.evaluate("TwBt.check([{t:'ma_pos'},{t:'f',f:'big',op:'>=',v:10},{t:'rsi',tf:'H1',op:'>=',v:50},{t:'f',f:'roe',op:'>=',v:10},{t:'f',f:'pe',op:'<=',v:20},{t:'f',f:'exd',op:'<=',v:10},{t:'f',f:'pepct',op:'<=',v:30}])")
     print("check:", json.dumps(chk, ensure_ascii=False)[:300])
-    if not (chk["status"][0]["ok"] and not chk["status"][1]["ok"] and not chk["status"][2]["ok"] and chk["status"][1]["reason"] and chk["status"][3]["ok"]):
+    if not (chk["status"][0]["ok"] and not chk["status"][1]["ok"] and not chk["status"][2]["ok"] and chk["status"][1]["reason"] and chk["status"][3]["ok"]
+            and chk["status"][4]["ok"] and chk["status"][5]["ok"] and not chk["status"][6]["ok"] and chk["status"][6]["reason"]):
         bad.append("check 結果不對")
     out = []
     for years in (1, 1, 3):

@@ -13,7 +13,7 @@ def t_lab_bt(b, base, code):
 
     def new(w=1440, h=900, mobile=False, adm=True):
         c = b.new_context(viewport={"width": w, "height": h}, is_mobile=mobile, has_touch=mobile, accept_downloads=True)
-        c.add_init_script(f"window.TW_LAB_OVERRIDE={'true' if adm else 'false'};try{{localStorage.setItem('tw.tour','done')}}catch(e){{}}")
+        c.add_init_script(f"window.TW_LAB_OVERRIDE={'true' if adm else 'false'};try{{localStorage.setItem('tw.nav.hid','[]');localStorage.setItem('tw.tour','done')}}catch(e){{}}")
         pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e) + " @ 上一步＝" + step[0]))
         return c, pg
 

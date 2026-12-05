@@ -6263,3 +6263,10 @@ agent 改了 13 處，我合併後又補上漏掉的 2 處（`t_mlcc` 的回歸�
 - 修法：① 選股頁籤數 2 項＝頁籤變 5 個、驗收條件寫死 4 個 → `_uitest.py` 改「≥ 4」（沒動 explore 檔）；② 除息表拖拉 Bar 1 項＝拇指被頂欄蓋住 → 驗收改 scrollIntoView 置中；③ 除息標題被 … 截掉 2 項、360 寬除息表字壓到拉 Bar 與框內橫捲 2 項、360 寬報酬率前 5 截字 1 項 → 新增 `site/m4/20261205-etf-修復.css`（只 `:root.m4 #v-etf`；360 另限 ≤380px），已跑 `m4_css_links.py`、`stamp_assets.py`。
 - 診斷腳本：`scripts/shots/etf_diag.py`（Actions `uitest_section.yml` 的 script 輸入跑；要關手機限定文章模式 `TW_SITE_MODE_OFF`、用會員情境）。
 - **這批驗了**：手機v2選股ETF 0（run 47437067253）、桌機守門1008 0（run 47438002775），commit 965cd2fae。
+
+## 12-05 交易練習室驗收 16 項修復（維修子聊天室，⑤派）
+- 原失敗：Actions run 47456801340「交易練習室」各段共 16 項。
+- 根因：navhide 預設隱藏 `lab`，路由守門把「非管理者」導回 #overview；測試只設 `TW_LAB_OVERRIDE`（只管 lab.js 自己的閘門）沒清隱藏清單 → 13 項連鎖逾時。產品行為正確（一般人本來就看不到），改測試：init script 加 `localStorage tw.nav.hid='[]'`（10 個段落檔）。
+- 另 3 項斷言過時：台指期期間鈕規則是日曆跨度 ≥28／84／168 天（futures.js），舊斷言用 30 筆當代理 → 改驗跨度；標準策略 std_trust 網頁 82 筆 vs 結果檔 81（結果檔 dataThrough 11-27，快取資料較新）→ 允許資料較新時多 ≤2 筆。
+- 順手修：`uitest_section.yml` 帶 --json 時失敗明細被吞（只看到各段個數）→ 現在從 uitest_result.json 印出。
+- **這批驗了**：交易練習室 全段 0（run 47464268994）、桌機守門1008 0（run 47464276368）。commit d5ff313c、8c18dfd89、b87f94951。未動 explore 策略選股 v2。

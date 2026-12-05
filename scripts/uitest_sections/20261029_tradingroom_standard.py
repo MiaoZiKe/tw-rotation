@@ -15,7 +15,7 @@ def t_lab_standard(b, base, code):
         return _ok(name, cond, detail)
 
     c = b.new_context(viewport={"width": 1440, "height": 900})
-    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.tour','done')}catch(e){}")
+    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.nav.hid','[]');localStorage.setItem('tw.tour','done')}catch(e){}")
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e) + " @ 上一步＝" + step[0]))
     pg.goto(base + "#lab/custom", wait_until="domcontentloaded"); pg.wait_for_timeout(4500)
     res = pg.evaluate("async () => { const r = await fetch('lab/standard_results.json'); return r.ok ? await r.json() : null; }")
@@ -35,7 +35,9 @@ def t_lab_standard(b, base, code):
         nm = pg.inner_text("#cuStd .cu-stdh > b")
         ok(f"{T}：{sid} 載入後出現成績卡（{nm}）且有 6 格數字", pg.locator("#cuStd .cu-stdst .lab-st").count() == 6, nm)
         n = n_trades()
-        ok(f"{T}：{sid} 網頁試跑交易 {n} 筆＝結果檔 {h['n']} 筆", n == h["n"], (n, h["n"]))
+        # 結果檔（standard_results.json）是 build_payload 當天產的，快取還原的 site/data 可能比它新幾天：
+        # 新資料多出的交易只會讓網頁筆數 ≥ 結果檔、且差距很小；少於結果檔或差太多才是真的錯（2026-12-05 修）
+        ok(f"{T}：{sid} 網頁試跑交易 {n} 筆≈結果檔 {h['n']} 筆（資料較新時允許多 ≤2 筆）", h["n"] <= n <= h["n"] + 2, (n, h["n"]))
         ok(f"{T}：{sid} 編輯器是腳本模式、有內容", pg.evaluate("() => (document.getElementById('cuScript')||{}).value ? document.getElementById('cuScript').value.length > 30 : false"), None)
     # 積木與腳本等價：第 1 組切到積木，交易次數不變
     pg.select_option("#cuStdSel", "std_ma"); n0 = n_trades()

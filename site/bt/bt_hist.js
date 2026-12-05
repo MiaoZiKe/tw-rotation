@@ -5,19 +5,21 @@
  * 實際公告日較晚時取較晚者）。t 日只看得到「可用日 ≤ t」的資料；可用日當天就能用、前一天不行。三大法人與融資融券是盤後公布的當日資料，
  * 訊號在收盤後產生、隔日開盤成交，所以當日資料可以用。
  * 重的推導（月營收連續年增／創高、近四季合計、ROE…）都在 Python 預先算好，這裡只做「查 as-of 那一列＋比門檻」與連買天數、融資變化這類逐日運算。
- * 反灰（不能回測）的欄位與原因在 GRAY：集保大戶、新聞重訊、法說、處置注意、題材熱度、估值股利、除權息。 */
+ * 自算估值與除權息（pe／pb／dy／dv／exd，G 批）由 Python 逐日預先算好成 bt_val 分片（價格要用未還原收盤），這裡只查值。
+ * 反灰（不能回測）的欄位與原因在 GRAY：集保大戶、新聞重訊、法說、處置注意、題材熱度、本益比歷史位置。 */
 (function (root) {
   'use strict';
   var F_NOROW = 8, MG_N = 5, MG_MIN = 100;
   var OPS = { '>=': function (a, b) { return a >= b; }, '<=': function (a, b) { return a <= b; }, '>': function (a, b) { return a > b; }, '<': function (a, b) { return a < b; } };
-  var FIELD_DS = { bd: 'inst', td: 'inst', fd: 'inst', ftd: 'inst', mg5: 'margin', ssr: 'margin', sbal: 'margin', ry: 'rev', rs: 'rev', rec: 'rev', rm: 'rev', gm: 'fin', eps_pos: 'fin', debt: 'fin', roe: 'fin' };
+  var FIELD_DS = { bd: 'inst', td: 'inst', fd: 'inst', ftd: 'inst', mg5: 'margin', ssr: 'margin', sbal: 'margin', ry: 'rev', rs: 'rev', rec: 'rev', rm: 'rev', gm: 'fin', eps_pos: 'fin', debt: 'fin', roe: 'fin', pe: 'val', pb: 'val', dy: 'val', dv: 'val', exd: 'val' };
+  var VAL_KEYS = { pe: 1, pb: 1, dy: 1, dv: 1, exd: 1 };
   var SER = { ry: ['rev', 'ry'], rs: ['rev', 'rs'], rec: ['rev', 'rec'], rm: ['rev', 'rm'], gm: ['inc', 'gm'], eps_pos: ['inc', 'ep'], debt: ['bal', 'debt'], roe: ['roe', 'roe'] };
-  var DS_LABEL = { inst: '三大法人', margin: '融資融券', rev: '月營收', fin: '財報' };
-  var CHIP = '集保股權分散表的歷史只累積到 2026-09（約 12 週），不足以回測；目前只能用在今日名單，累積滿 1 年後開放', NEWS = '新聞、重訊的歷史只累積到 2026-09（約 3 個月），不足以回測；目前只能用在今日名單', VAL = '估值與股利的歷史要由股價與法定可用日後的財報自行重算，尚未開放回測（規劃在回測 G 批）';
+  var DS_LABEL = { inst: '三大法人', margin: '融資融券', rev: '月營收', fin: '財報', val: '估值與股利' };
+  var CHIP = '集保股權分散表的歷史只累積到 2026-09（約 12 週），不足以回測；目前只能用在今日名單，累積滿 1 年後開放', NEWS = '新聞、重訊的歷史只累積到 2026-09（約 3 個月），不足以回測；目前只能用在今日名單', PEPCT = '本益比歷史位置要逐季重建「自己過去的本益比」才算得出來，尚未開放回測；可改用「本益比」條件';
   var GRAY = {
     big: CHIP, bw: CHIP, bigw: CHIP, b400: CHIP, b400w: CHIP, n7: NEWS, nr: NEWS, bb: NEWS,
-    conf: '法說會日程沒有完整歷史（只有未來日程），不能回測', confd: '法說會日程沒有完整歷史（只有未來日程），不能回測', thh: '題材熱度只有當日快照，沒有歷史，不能回測', thu: '題材熱度只有當日快照，沒有歷史，不能回測', exd: '「距下次除權息日」要還原當時已公告的未來除權息，規劃在回測 G 批', npun: '處置、注意股的歷史只累積到 2026-10，不足以回測', ntc: '處置、注意股的歷史只累積到 2026-10，不足以回測',
-    pe: VAL, pepct: VAL, pb: VAL, dy: VAL, dv: VAL
+    conf: '法說會日程沒有完整歷史（只有未來日程），不能回測', confd: '法說會日程沒有完整歷史（只有未來日程），不能回測', thh: '題材熱度只有當日快照，沒有歷史，不能回測', thu: '題材熱度只有當日快照，沒有歷史，不能回測', npun: '處置、注意股的歷史只累積到 2026-10，不足以回測', ntc: '處置、注意股的歷史只累積到 2026-10，不足以回測',
+    pepct: PEPCT
   };
   function isField(f) { return FIELD_DS.hasOwnProperty(f) || f === 'r5'; }
 
@@ -35,10 +37,10 @@
 
   /** parts：{inst:[分片], margin:[分片], rev:檔, fin:檔}；froms：{資料集: 最早日期}。逐日序列對齊 dates（回測面板的日期軸） */
   function attach(dates, parts, froms) {
-    var D = dates.length, idx = {}, dn = new Array(D), i, h = { dates: dates, D: D, froms: froms || {}, have: {}, seg: { inst: {}, margin: {} }, ser: {} };
+    var D = dates.length, idx = {}, dn = new Array(D), i, h = { dates: dates, D: D, froms: froms || {}, have: {}, seg: { inst: {}, margin: {}, val: {} }, ser: {} };
     for (i = 0; i < D; i++) { idx[dates[i]] = i; dn[i] = dayNum(dates[i]); }
     h.dn = dn;
-    ['inst', 'margin'].forEach(function (kind) {
+    ['inst', 'margin', 'val'].forEach(function (kind) {
       (parts[kind] || []).forEach(function (sh) {
         h.have[kind] = true;
         var gi = sh.dates.map(function (d) { return idx[d] === undefined ? -1 : idx[d]; });
@@ -101,6 +103,7 @@
       return out;
     }
     if (f === 'sbal') return daily(h, 'margin', code, 'sb');
+    if (VAL_KEYS.hasOwnProperty(f)) return daily(h, 'val', code, f);   // 自算估值與除權息：Python 已逐日算好，這裡只查值
     return asof(h, SER[f][0], code, SER[f][1]);
   }
   /** 一個條件在每個交易日的狀態（Int8Array）：-1 算不出來、0 不成立、1 成立；沒有成交列的日子一律 -1。a＝decode 的單檔資料（用 a.f 判斷成交列） */

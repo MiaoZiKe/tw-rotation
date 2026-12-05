@@ -13,7 +13,7 @@ def t_lab_chips(b, base, code):
     JS_ST = "() => { const S = window.TwLab.state().bt; return { n: S.B ? S.B.n : 0, tf: S.tf, trades: S.res ? S.res.trades.length : -1, strat: S.strat, chip: !!(S.B && S.B.chip), sym: S.sym }; }"
 
     c = b.new_context(viewport={"width": 1440, "height": 900})
-    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.tour','done')}catch(e){}")
+    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.nav.hid','[]');localStorage.setItem('tw.tour','done')}catch(e){}")
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e) + " @ 上一步＝" + step[0]))
     pg.goto(base + "#lab/bt", wait_until="domcontentloaded"); pg.wait_for_timeout(4500)
     s0 = pg.evaluate(JS_ST)
@@ -97,7 +97,7 @@ def t_lab_chips(b, base, code):
     # 手機 390：選一支籌碼策略，沒有橫向捲動
     c, pg = None, None
     c = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
-    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.tour','done')}catch(e){}")
+    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.nav.hid','[]');localStorage.setItem('tw.tour','done')}catch(e){}")
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(base + "#lab/bt", wait_until="domcontentloaded"); pg.wait_for_timeout(4500)
     pg.evaluate("() => { const S = window.TwLab.state().bt; S.strat = 'trustbuy'; }")

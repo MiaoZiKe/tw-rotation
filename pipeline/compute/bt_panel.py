@@ -55,6 +55,7 @@ class Panel:
     lock_dn: pd.DataFrame
     anom: pd.DataFrame
     liq: pd.DataFrame | None = None   # 逐日流動性旗標；有值時引擎用它（分片還原的面板），沒有就用 tv20 ≥ min_tv
+    raw_close: pd.DataFrame | None = None   # 未還原收盤（G 批自算本益比／淨值比／殖利率要用真實股價；分片還原的面板沒有）
 
     @property
     def dates(self) -> pd.Index:
@@ -115,7 +116,7 @@ def build_panel(price_raw: pd.DataFrame, price_adj: pd.DataFrame, start: str | N
 
     tv20 = T.rolling(20, min_periods=10).mean()
     return Panel(open=O, high=H, low=L, close=C, volume=V, tv20=tv20, valid=valid,
-                 lock_up=lock_up.fillna(False), lock_dn=lock_dn.fillna(False), anom=anom.fillna(False))
+                 lock_up=lock_up.fillna(False), lock_dn=lock_dn.fillna(False), anom=anom.fillna(False), raw_close=rc)
 
 
 # ------------------------------------------------------------------ 分片輸出

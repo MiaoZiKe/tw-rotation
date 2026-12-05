@@ -26,8 +26,14 @@
   ry 月營收年增（2 月用 1+2 月合併，同 fundamental.revenue_momentum 的 yoy_adj）｜rs 連續年增月數｜rec 當月營收創「截至當月」歷史新高｜rm 月增
   gm 最新一季毛利率｜eps_pos 近四季合計 EPS > 0（四季要連續，否則算不出來）｜debt 負債比（最近一季）｜roe 近四季淨利 ÷ 母公司權益（兩邊各取當時最新一季，同 fundamental.valuation；
   事件日為任一邊新資料的可用日）。
+G 批新增（自算估值與除權息，口徑全文見 val_wide）：
+  pe 本益比＝當日未還原收盤 ÷ 近四季 EPS 合計（財報法定可用日後；EPS ≤ 0 → 算不出來＝不符合）｜pb＝收盤 ÷ 最近一季每股淨值（BPS，同法定可用日）
+  dy 近 12 個月現金殖利率＝近 365 天內「已除息」的現金股利合計 ÷ 收盤 ×100｜dv 連續配現金股利年數（由去年往回數，今年不算，同今日名單）
+  exd 距下次除權息日＝公告日 ≤ 當日 ≤ 除權息日的事件中最近的一個（日曆天；0＝當日除權息；公告日缺值的事件不用）。
+  這組由 Python 逐日預先算好成 bt_val_<年>.json（價格是未還原收盤，不能由網頁端用還原價重算），網頁端只查值＋比門檻；
+  EPS、BPS、股利都是「當時公布的數字」，沒有做配股的股本調整（與今日名單的自算口徑略有差異，頁面要標「本站自算，與官方公布值略有差異」）。
 不能回測（反灰附原因）：集保大戶（只累積約 12 週）、新聞／重訊／法說／處置注意（2026-09 起）、題材熱度（當日快照）、
-  估值與股利（pe／pepct／pb／dy／dv，G 批自算）、除權息已公告（exd，G 批）。
+  本益比歷史位置（pepct，要逐季重建自身歷史本益比）。
 """
 from __future__ import annotations
 
@@ -55,25 +61,28 @@ OPS = {">=": lambda a, b: a >= b, "<=": lambda a, b: a <= b, ">": lambda a, b: a
 
 # 欄位代號 → 資料集（要載入哪些分片）。fin 一個檔裡有 inc／bal／roe 三組 as-of 序列。
 FIELD_DS = {"bd": "inst", "td": "inst", "fd": "inst", "ftd": "inst", "mg5": "margin", "ssr": "margin", "sbal": "margin",
-            "ry": "rev", "rs": "rev", "rec": "rev", "rm": "rev", "gm": "fin", "eps_pos": "fin", "debt": "fin", "roe": "fin"}
+            "ry": "rev", "rs": "rev", "rec": "rev", "rm": "rev", "gm": "fin", "eps_pos": "fin", "debt": "fin", "roe": "fin",
+            "pe": "val", "pb": "val", "dy": "val", "dv": "val", "exd": "val"}
+VAL_KEYS = ("pe", "pb", "dy", "dv", "exd")
+VAL_ND = {"pe": 2, "pb": 3, "dy": 3, "dv": 0, "exd": 0}      # 分片裡各欄保留的小數位（兩邊吃同一批數字，所以對帳不受影響）
+DY_DAYS = 365                                                  # 殖利率的「近一年」視窗（天）
 BT_FIELDS = set(FIELD_DS) | {"r5"}
 # 欄位 → (序列名, 欄名)：只有基本面用得到
 SER = {"ry": ("rev", "ry"), "rs": ("rev", "rs"), "rec": ("rev", "rec"), "rm": ("rev", "rm"),
        "gm": ("inc", "gm"), "eps_pos": ("inc", "ep"), "debt": ("bal", "debt"), "roe": ("roe", "roe")}
-DS_LABEL = {"inst": "三大法人", "margin": "融資融券", "rev": "月營收", "fin": "財報"}
+DS_LABEL = {"inst": "三大法人", "margin": "融資融券", "rev": "月營收", "fin": "財報", "val": "估值與股利"}
 
 _CHIP_GRAY = ("集保股權分散表的歷史只累積到 2026-09（約 12 週），不足以回測；"
               "目前只能用在今日名單，累積滿 1 年後開放")
 _NEWS_GRAY = "新聞、重訊的歷史只累積到 2026-09（約 3 個月），不足以回測；目前只能用在今日名單"
-_VAL_GRAY = "估值與股利的歷史要由股價與法定可用日後的財報自行重算，尚未開放回測（規劃在回測 G 批）"
+_PEPCT_GRAY = "本益比歷史位置要逐季重建「自己過去的本益比」才算得出來，尚未開放回測；可改用「本益比」條件"
 GRAY = {
     "big": _CHIP_GRAY, "bw": _CHIP_GRAY, "bigw": _CHIP_GRAY, "b400": _CHIP_GRAY, "b400w": _CHIP_GRAY,
     "n7": _NEWS_GRAY, "nr": _NEWS_GRAY, "bb": _NEWS_GRAY,
     "conf": "法說會日程沒有完整歷史（只有未來日程），不能回測", "confd": "法說會日程沒有完整歷史（只有未來日程），不能回測",
     "thh": "題材熱度只有當日快照，沒有歷史，不能回測", "thu": "題材熱度只有當日快照，沒有歷史，不能回測",
-    "exd": "「距下次除權息日」要還原當時已公告的未來除權息，規劃在回測 G 批",
     "npun": "處置、注意股的歷史只累積到 2026-10，不足以回測", "ntc": "處置、注意股的歷史只累積到 2026-10，不足以回測",
-    "pe": _VAL_GRAY, "pepct": _VAL_GRAY, "pb": _VAL_GRAY, "dy": _VAL_GRAY, "dv": _VAL_GRAY,
+    "pepct": _PEPCT_GRAY,
 }
 
 
@@ -174,6 +183,7 @@ def fin_rows(fin: pd.DataFrame, bal: pd.DataFrame | None) -> dict[str, dict[str,
     f = F._decumulate(f)
     bq: dict[tuple[str, int], tuple[float, float, str]] = {}
     bq_by: dict[str, dict[int, tuple[float, float, str]]] = {}
+    bps_by: dict[tuple[str, int], float] = {}
     if bal is not None and not bal.empty:
         b = bal.copy()
         for c in ("year", "quarter"):
@@ -182,10 +192,16 @@ def fin_rows(fin: pd.DataFrame, bal: pd.DataFrame | None) -> dict[str, dict[str,
         b["qidx"] = b["year"].astype(int) * 4 + b["quarter"].astype(int)
         b = b.sort_values(["code", "qidx"]).drop_duplicates(["code", "qidx"], keep="last")
         ann = b["announce_date"] if "announce_date" in b else pd.Series([None] * len(b), index=b.index)
-        for code, qi, ta, eq, yy, qq, an in zip(b["code"].astype(str), b["qidx"].astype(int),
-                                                pd.to_numeric(b["total_assets"], errors="coerce"),
-                                                pd.to_numeric(b["equity_parent"], errors="coerce"),
-                                                b["year"].astype(int), b["quarter"].astype(int), ann):
+        bps_s = pd.to_numeric(b["bps"], errors="coerce") if "bps" in b else pd.Series(np.nan, index=b.index)
+        if "shares" in b:        # 沒有 BPS 就用 母公司權益 ÷ 股數 補
+            sh_ = pd.to_numeric(b["shares"], errors="coerce")
+            eq_ = pd.to_numeric(b["equity_parent"], errors="coerce")
+            bps_s = bps_s.where(bps_s.notna(), (eq_ / sh_).where(sh_ > 0))
+        for code, qi, ta, eq, yy, qq, an, bp_ in zip(b["code"].astype(str), b["qidx"].astype(int),
+                                                     pd.to_numeric(b["total_assets"], errors="coerce"),
+                                                     pd.to_numeric(b["equity_parent"], errors="coerce"),
+                                                     b["year"].astype(int), b["quarter"].astype(int), ann, bps_s):
+            bps_by[(code, qi)] = float(bp_) if _isn(bp_) else NAN
             bq[(code, qi)] = (float(ta) if _isn(ta) else NAN, float(eq) if _isn(eq) else NAN,
                               avail_date(qtr_legal(yy, qq), an))
             bq_by.setdefault(code, {})[qi] = bq[(code, qi)]
@@ -210,7 +226,7 @@ def fin_rows(fin: pd.DataFrame, bal: pd.DataFrame | None) -> dict[str, dict[str,
                 e4 = float(sum(es)) if all(_isn(x) for x in es) else NAN
                 n4 = float(sum(ns)) if all(_isn(x) for x in ns) else NAN
             ep = NAN if not _isn(e4) else (0 if float(np.round(e4, 6)) <= 0 else 1)
-            inc.append({"p": q[i], "a": a_inc, "gm": gm, "ep": ep})
+            inc.append({"p": q[i], "a": a_inc, "gm": gm, "ep": ep, "e4": e4})
             n4s.append((a_inc, q[i], n4))
         bal_rows = []
         for qi, (ta, eq, a_b) in bq_by.get(code, {}).items():
@@ -218,7 +234,7 @@ def fin_rows(fin: pd.DataFrame, bal: pd.DataFrame | None) -> dict[str, dict[str,
             if _isn(ta) and _isn(eq) and ta > 0:
                 v = float((1 - eq / ta) * 100)
                 v = v if 0 <= v <= 100 else NAN        # 同 explore.debt_ratios：算出 < 0 或 > 100 是資料異常，不給
-            bal_rows.append({"p": qi, "a": a_b, "debt": v})
+            bal_rows.append({"p": qi, "a": a_b, "debt": v, "bps": bps_by.get((code, qi), NAN)})
         out[code] = {"inc": inc, "bal": bal_rows, "roe": _roe_rows(n4s, bq_by.get(code, {}))}
     return out
 
@@ -237,6 +253,124 @@ def _roe_rows(n4s: list, bals: dict) -> list[dict]:
         eq = max(bl)[1] if bl else NAN
         out.append({"p": k, "a": e, "roe": float(n4 / eq * 100) if (_isn(n4) and _isn(eq) and eq > 0) else NAN})
     return out
+
+
+# ------------------------------------------------------------------ 推導：自算估值與除權息（G 批）
+def _asof_pick(dn: np.ndarray, rows: list[dict], key: str) -> np.ndarray:
+    """每個日期 as-of 的欄位值：只看可用日 ≤ 當日的列、取期別最大者（同期別重編取排序較後者）；與 Hist.asof 同一規則，
+    差別只是這裡一次對整條日期軸做（searchsorted ＋ 前綴最佳索引），不逐日迴圈。沒有可用的列或該欄 NaN → NaN。"""
+    out = np.full(len(dn), NAN)
+    if not rows:
+        return out
+    rs = sorted(rows, key=lambda r: (r["a"], r["p"]))
+    A = np.array([day_num(r["a"]) for r in rs])
+    best, bp, pref = -1, 0, []
+    for k, r in enumerate(rs):
+        if best < 0 or r["p"] >= bp:
+            best, bp = k, r["p"]
+        pref.append(best)
+    V = np.array([r[key] if _isn(r[key]) else NAN for r in rs], dtype=float)
+    n = np.searchsorted(A, dn, side="right")           # 可用日 ≤ 當日的列數（可用日當天就能用）
+    ok = n > 0
+    out[ok] = V[np.array(pref)[n[ok] - 1]]
+    return out
+
+
+def val_wide(p: BP.Panel, raw_close: pd.DataFrame, fin_res: dict, div: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """逐日自算估值與除權息（日期 × 代號 的寬表，鍵＝VAL_KEYS）。價格一律用**未還原收盤**（還原價會因為日後的除息而失真）；
+    當日沒有成交列＝全 NaN。每個 as-of 輸入都只用「可用日 ≤ 當日」的資料，所以 t 日的值在 t 日收盤後就能算出來，訊號隔日開盤成交，不前視。
+
+    pe  ＝ 收盤 ÷ 近四季 EPS 合計（四季連續；財報法定可用日後才用）；合計 ≤ 0（先捨到 1e-6 去浮點殘差）→ NaN，條件判斷時一律「不符合」。
+    pb  ＝ 收盤 ÷ 最近一季每股淨值（BPS ≤ 0 或缺 → NaN）。
+    dy  ＝ 近 365 天（含當日）內「已除息且已公告」（除息日與公告日較晚者 ≤ 當日）的現金股利合計 ÷ 收盤 × 100；窗內沒有除息＝0（沒配息是明確的 0，不是算不出來）。
+          「已發放」用除息日近似（資料湖發放日只有約 8 成有值）；金額是公告日就已知的數字，除息日後才計入，沒有前視。
+    dv  ＝ 連續配現金股利年數：由「去年」往回數，某年（依除息日所屬西元年）現金合計 > 0 才算，遇到沒配就停；今年不算（同今日名單 explore.dividend_streak）。
+          資料湖股利公告只回到最早那一年，早於那年的年份當成「不知道」就停，不會把資料缺口當成「沒配」往下數。
+    exd ＝ 距下次除權息日（日曆天）：公告日 ≤ 當日 ≤ 除權息日的事件取最近的；0＝當日就是除權息日（同 explore.next_exdiv）。
+          公告日缺值的事件不用（今日名單會用，但回測無法證明當時已知）；現金、股票股利都算事件。
+    """
+    dates = [str(d) for d in p.dates]
+    dn = np.array([day_num(d) for d in dates])
+    years = np.array([int(d[:4]) for d in dates])
+    rc = raw_close.reindex(index=p.dates, columns=p.codes)
+    valid = p.valid.to_numpy(bool)
+    D, N = len(dates), len(p.codes)
+    res = {k: np.full((D, N), NAN) for k in VAL_KEYS}
+    cash_by, ev_by = {}, {}
+    cover_year = None
+    if div is not None and len(div):
+        dv_ = div.copy()
+        dv_["code"] = dv_["code"].astype(str)
+        dv_["ex"] = dv_["ex_date"].astype(str).str.slice(0, 10)
+        dv_ = dv_[dv_["ex"].str.match(r"^\d{4}-\d{2}-\d{2}$", na=False)]
+        dv_["an"] = dv_["announce_date"].astype(str).str.slice(0, 10) if "announce_date" in dv_ else ""
+        dv_["amt"] = pd.to_numeric(dv_["amount"], errors="coerce")
+        if len(dv_):
+            cover_year = int(dv_["ex"].min()[:4])
+        cash = dv_[(dv_["kind"] == "cash") & (dv_["amt"] > 0)].drop_duplicates(["code", "ex"], keep="last").copy()
+        # 現金股利「已知且已除息」的日子＝除息日與公告日較晚者（公告日缺值就用除息日；少數資料公告日晚於除息日，那種不能在公告前就知道金額）
+        cash["eff"] = [max(x, a) if isinstance(a, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", a) else x for x, a in zip(cash["ex"], cash["an"])]
+        for c, g in cash.groupby("code"):
+            g = g.sort_values("eff")
+            cash_by[c] = (np.array([day_num(x) for x in g["eff"]]), g["amt"].to_numpy(float), [int(x[:4]) for x in g["eff"]])
+        evs = dv_[dv_["an"].str.match(r"^\d{4}-\d{2}-\d{2}$", na=False)]
+        for c, g in evs.groupby("code"):
+            ev_by[c] = [(day_num(a), day_num(x)) for a, x in zip(g["an"], g["ex"]) if a <= x]
+    for j, code in enumerate(p.codes):
+        code = str(code)
+        px = rc[code].to_numpy(float) if code in rc.columns else np.full(D, NAN)
+        ok = valid[:, j] & np.isfinite(px) & (px > 0)
+        if not ok.any():
+            continue
+        fr = fin_res.get(code)
+        if fr:
+            e4 = _asof_pick(dn, fr["inc"], "e4")
+            with np.errstate(invalid="ignore", divide="ignore"):
+                res["pe"][:, j] = np.where(ok & (np.round(e4, 6) > 0), px / e4, NAN)
+            bps = _asof_pick(dn, fr["bal"], "bps")
+            with np.errstate(invalid="ignore", divide="ignore"):
+                res["pb"][:, j] = np.where(ok & (bps > 0), px / bps, NAN)
+        cb = cash_by.get(code)
+        if cb is not None:
+            ex, amt, exy = cb
+            cs = np.concatenate([[0.0], np.cumsum(amt)])
+            hi = np.searchsorted(ex, dn, side="right")
+            lo = np.searchsorted(ex, dn - DY_DAYS, side="right")
+            tot = cs[hi] - cs[lo]
+            yr_sum: dict[int, float] = {}
+            for y, a in zip(exy, amt):
+                yr_sum[y] = yr_sum.get(y, 0.0) + float(a)
+        else:
+            tot, yr_sum = np.zeros(D), {}
+        with np.errstate(invalid="ignore", divide="ignore"):
+            res["dy"][:, j] = np.where(ok, tot / px * 100, NAN)
+        streak = {}
+        for y in set(years.tolist()):
+            n_, yy = 0, y - 1
+            while cover_year is not None and yy >= cover_year and yr_sum.get(yy, 0.0) > 0:
+                n_ += 1
+                yy -= 1
+            streak[y] = n_ if cover_year is not None else NAN
+        res["dv"][:, j] = np.where(ok, np.array([streak[y] for y in years.tolist()], dtype=float), NAN)
+        evs_ = ev_by.get(code)
+        if evs_:
+            e = np.full(D, np.inf)
+            for a, x in evs_:
+                i0, i1 = np.searchsorted(dn, a, side="left"), np.searchsorted(dn, x, side="right")
+                if i1 > i0:
+                    e[i0:i1] = np.minimum(e[i0:i1], x - dn[i0:i1])
+            res["exd"][:, j] = np.where(ok & np.isfinite(e), e, NAN)
+    return {k: pd.DataFrame(v, index=dates, columns=[str(c) for c in p.codes]) for k, v in res.items()}
+
+
+def val_first(fin_res: dict) -> str | None:
+    """自算估值最早能用的日期＝最早一筆「近四季 EPS 算得出來」的可用日（殖利率與除權息的資料更早，不是瓶頸）。"""
+    best = None
+    for fr in fin_res.values():
+        for r in fr["inc"]:
+            if _isn(r["e4"]) and (best is None or r["a"] < best):
+                best = r["a"]
+    return best
 
 
 # ------------------------------------------------------------------ 分片輸出
@@ -283,8 +417,8 @@ def rev_payload(rev: pd.DataFrame, first_date: str) -> tuple[dict, str | None]:
     return {"v": 1, "kind": "rev", "series": {"rev": codes}}, _first_avail(rows)
 
 
-def fin_payload(fin: pd.DataFrame, bal: pd.DataFrame, first_date: str) -> tuple[dict, str | None]:
-    rows = fin_rows(fin, bal)
+def fin_payload(fin: pd.DataFrame, bal: pd.DataFrame, first_date: str, rows: dict | None = None) -> tuple[dict, str | None]:
+    rows = rows if rows is not None else fin_rows(fin, bal)
     cut = (pd.Timestamp(first_date) - pd.Timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
     series = {"inc": {}, "bal": {}, "roe": {}}
     for c, ser in rows.items():
@@ -303,7 +437,7 @@ def daily_payload(kind: str, df: pd.DataFrame, p: BP.Panel, year: int, half: int
     """法人／融資券某一年（或上下半年）的逐日序列，日期軸＝回測面板的交易日。只收該段內曾通過流動性門檻的代號（含已下市）。
     inst 一檔三組（f 外資、t 投信、d 合計，單位張＝股數÷1000，保留正負號與小數，連買判斷用）；margin 兩組（mb 融資餘額、sb 融券餘額，張）。
     沒有資料列的日子存 null（不是 0）。"""
-    cols = INST_COLS if kind == "inst" else MARGIN_COLS
+    cols = {"inst": INST_COLS, "margin": MARGIN_COLS, "val": tuple((k, k) for k in VAL_KEYS)}[kind]
     ds = np.array([str(d) for d in p.dates])
     my = np.array([d.startswith(str(year)) for d in ds])
     m = np.array([a and (half == 0 or (d[5:7] <= "06") == (half == 1)) for a, d in zip(my, ds)])
@@ -315,17 +449,23 @@ def daily_payload(kind: str, df: pd.DataFrame, p: BP.Panel, year: int, half: int
     y0, y1 = int(np.argmax(my)), int(len(my) - np.argmax(my[::-1]))
     liq = (p.tv20.iloc[y0:y1] >= BP.MIN_TV).any(axis=0)
     uni = set(str(c) for c in p.codes[liq.to_numpy()])
-    sub = df[df["date"].astype(str).str.slice(0, 10).between(dates[0], dates[-1]) & df["code"].astype(str).isin(uni)].copy()
-    sub["date"] = sub["date"].astype(str).str.slice(0, 10)
-    sub["code"] = sub["code"].astype(str)
-    sub = sub.drop_duplicates(["date", "code"], keep="last")
     codes = {}
-    if not sub.empty:
-        mats = {k: sub.pivot(index="date", columns="code", values=c).reindex(index=dates) for c, k in cols if c in sub}
+    mats = {}
+    if kind == "val":           # 自算估值：df 是 val_wide 的 {欄: 日期×代號 寬表}，已經對齊面板日期軸
+        cs = sorted(uni & set(df["pe"].columns))
+        mats = {k: df[k].reindex(index=dates, columns=cs) for k in VAL_KEYS}
+    else:
+        sub = df[df["date"].astype(str).str.slice(0, 10).between(dates[0], dates[-1]) & df["code"].astype(str).isin(uni)].copy()
+        sub["date"] = sub["date"].astype(str).str.slice(0, 10)
+        sub["code"] = sub["code"].astype(str)
+        sub = sub.drop_duplicates(["date", "code"], keep="last")
+        if not sub.empty:
+            mats = {k: sub.pivot(index="date", columns="code", values=c).reindex(index=dates) for c, k in cols if c in sub}
+    if mats:
         exist_col = cols[0][1] if cols[0][1] in mats else next(iter(mats))
         for code in mats[exist_col].columns:
             ex = mats[exist_col][code].notna().to_numpy()
-            if kind == "inst":      # 該列存在但某欄空值＝0（同 explore.buy_streak 的 fillna(0)）
+            if kind in ("inst", "val"):      # inst：該列存在但某欄空值＝0（同 explore.buy_streak 的 fillna(0)）；val：任一欄有值就算有資料
                 ex = ex | np.any([mats[k][code].notna().to_numpy() for k in mats], axis=0)
             if not ex.any():
                 continue
@@ -336,7 +476,7 @@ def daily_payload(kind: str, df: pd.DataFrame, p: BP.Panel, year: int, half: int
                 if kind == "inst":
                     e[k] = [None if not ex[first + j] else _num(0 if not _isn(v) else v / 1000, 3) for j, v in enumerate(arr)]
                 else:
-                    e[k] = [_num(v, 3) for v in arr]
+                    e[k] = [_num(v, VAL_ND[k] if kind == "val" else 3) for v in arr]
             codes[code] = e
     return {"v": 1, "kind": kind, "year": year, "half": half, "dates": dates, "codes": codes}
 
@@ -369,11 +509,12 @@ def _write_daily(kind: str, df: pd.DataFrame, p: BP.Panel, out_dir: Path) -> lis
 
 
 def write_hist(p: BP.Panel, out_dir: Path, *, inst=None, margin=None, rev=None, fin=None, bal=None,
-               froms: dict | None = None) -> dict:
+               div=None, raw_close=None, froms: dict | None = None) -> dict:
     """寫歷史面板並把摘要併進 bt_manifest.json 的 hist 欄（要在 bt_panel.write_shards 之後呼叫，write_shards 會重寫 manifest）。
-    froms：{資料集: 該資料集在資料湖的最早日期}，前端用來拒絕「回測起始日早於資料起點」。回傳 hist 摘要。"""
+    froms：{資料集: 該資料集在資料湖的最早日期}，前端用來拒絕「回測起始日早於資料起點」。回傳 hist 摘要。
+    div（dividend_events）與 raw_close（未還原收盤，預設取 p.raw_close）都有、且有財報時，另外產自算估值與除權息的 bt_val_<年>.json（G 批）。"""
     out_dir.mkdir(parents=True, exist_ok=True)
-    for pat in ("bt_inst_*.json", "bt_margin_*.json", "bt_rev.json", "bt_fin.json"):    # 切法每天可能不同，舊檔留著前端會雙載
+    for pat in ("bt_inst_*.json", "bt_margin_*.json", "bt_val_*.json", "bt_rev.json", "bt_fin.json"):    # 切法每天可能不同，舊檔留著前端會雙載
         for old in out_dir.glob(pat):
             old.unlink()
     first = str(p.dates[0])
@@ -385,7 +526,13 @@ def write_hist(p: BP.Panel, out_dir: Path, *, inst=None, margin=None, rev=None, 
         sh = _write_daily(kind, df, p, out_dir)
         if sh:
             hist[kind] = {"from": froms.get(kind) or str(df["date"].astype(str).str.slice(0, 10).min()), "shards": sh}
-    for kind, pay_fn, args in (("rev", rev_payload, (rev, first)), ("fin", fin_payload, (fin, bal, first))):
+    fin_res = fin_rows(fin, bal) if fin is not None and len(fin) else None
+    rc = raw_close if raw_close is not None else getattr(p, "raw_close", None)
+    if fin_res is not None and rc is not None and div is not None:
+        sh = _write_daily("val", val_wide(p, rc, fin_res, div), p, out_dir)
+        if sh:
+            hist["val"] = {"from": froms.get("val") or val_first(fin_res), "shards": sh}
+    for kind, pay_fn, args in (("rev", rev_payload, (rev, first)), ("fin", fin_payload, (fin, bal, first, fin_res))):
         src = args[0]
         if src is None or len(src) == 0:
             continue
@@ -423,13 +570,14 @@ def write_from_lake(p: BP.Panel, out_dir: Path) -> dict:
     kw = dict(
         inst=store.read("inst_daily", years=ys), margin=store.read("margin_daily", years=ys),
         rev=store.read("revenue_monthly"), fin=store.read("financial_q"), bal=store.read("balance_q"),
+        div=store.read("dividend_events"),
         froms={"inst": _lake_from("inst_daily"), "margin": _lake_from("margin_daily")})
     return write_hist(p, out_dir, **kw)
 
 
 # ------------------------------------------------------------------ 載入與 as-of 對齊（JS 版是 site/bt/bt_hist.js）
 class Hist:
-    """parts：{'inst':[分片…], 'margin':[分片…], 'rev': 檔, 'fin': 檔}（bt_hist 寫出的 JSON 物件）；froms：{資料集: 最早日期}。
+    """parts：{'inst':[分片…], 'margin':[分片…], 'val':[分片…], 'rev': 檔, 'fin': 檔}（bt_hist 寫出的 JSON 物件）；froms：{資料集: 最早日期}。
     dates：回測面板的日期軸（引擎吃的那一條）。逐日序列對齊到這條軸；as-of 序列依「可用日 ≤ 該日」取當時最新一期。"""
 
     def __init__(self, dates, parts: dict, froms: dict | None = None):
@@ -439,8 +587,8 @@ class Hist:
         self.dn = [day_num(d) for d in self.dates]
         self.froms = dict(froms or {})
         self.have = {k for k, v in parts.items() if v}
-        self.seg = {"inst": {}, "margin": {}}
-        for kind in ("inst", "margin"):
+        self.seg = {"inst": {}, "margin": {}, "val": {}}
+        for kind in ("inst", "margin", "val"):
             for sh in parts.get(kind) or []:
                 gi = [self.idx.get(d, -1) for d in sh["dates"]]
                 for code, e in sh["codes"].items():
@@ -515,6 +663,8 @@ def f_values(h: Hist, f: str, code: str) -> list[float]:
         return [(sb[d] / mb[d] * 100) if (mb[d] == mb[d] and sb[d] == sb[d] and mb[d] > 0) else NAN for d in range(h.D)]
     if f == "sbal":
         return h.daily("margin", code, "sb")
+    if f in VAL_KEYS:        # 自算估值與除權息：Python 已逐日算好（價格要用未還原收盤），這裡只查值
+        return h.daily("val", code, f)
     s, k = SER[f]
     return h.asof(s, code, k)
 
