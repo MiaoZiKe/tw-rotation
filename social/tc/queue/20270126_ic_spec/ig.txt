@@ -8,9 +8,9 @@
 
 麻煩的是，這幾項會互相拉扯。預算固定，想多上幾道菜，料就得換便宜的；晶片想算得更快，通常要塞更多電路，面積變大，也更耗電（業界叫效能、功耗、面積的取捨）。所以寫規格，其實是在取捨。
 
-這些條件不是工程師自己想的，是從客戶和市場的需求來。
+這些條件通常不是工程師自己想的，多半是從客戶和市場的需求來。
 
-規格寫錯，後面全部白做；要是晶片做出來才發現，光罩就得整套再做一次，時間和錢都再花一遍。所以這份文件要先吵清楚，才輪到畫藍圖。
+規格寫錯，後面的工作可能都白做；要是晶片做出來才發現，光罩往往得再做一次，時間和錢都再花一遍。所以這份文件要先吵清楚，才輪到畫藍圖。
 
 留言「規格書」，我把完整解說傳給你
 
@@ -20,8 +20,8 @@
 ・規格要寫功能、速度、功耗、成本＝Synopsys〈什麼是客製化 IC〉https://www.synopsys.com/zh-tw/glossary/what-is-custom-ic.html
 ・效能、功耗、面積互相取捨＝Synopsys〈What is PPA〉https://www.synopsys.com/glossary/what-is-power-performance-area-ppa.html 、Cadence 部落格 https://community.cadence.com/cadence_blogs_8/b/di/posts/hls-ppa-is-it-all-you-need-to-know
 ・規格從市場與產品需求文件而來＝Pragmatic Institute https://pragmaticinstitute.com/resources/articles/writing-the-market-requirements-document 、QRA https://qracorp.com/guides_checklists/mastering-the-semiconductor-product-requirements-document/
-・晶片做出來才發現錯誤要重做光罩＝All About Circuits https://www.allaboutcircuits.com/industry-articles/first-pass-silicon-success-at-advanced-nodes-how-to-de-risk-tapeout/
+・晶片做出來才發現錯誤，往往要重新投片、重做光罩＝All About Circuits https://www.allaboutcircuits.com/industry-articles/first-pass-silicon-success-at-advanced-nodes-how-to-de-risk-tapeout/ 、AnySilicon https://anysilicon.com/asic-design-flow-ultimate-guide/
 ・辦桌是我們的比喻
-影片為示意動畫，非特定公司或產品。
+影片為示意動畫，非特定公司或產品；整理公開資訊，不構成投資建議。
 
 #科技透明圈 #IC設計 #半導體 #晶片

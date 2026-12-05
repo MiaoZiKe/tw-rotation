@@ -5,7 +5,7 @@
 
 像辦桌前先跟廚師講好幾桌、預算多少、誰不吃辣，廚師照這張單子決定買什麼菜、備多少；晶片後面每一關，也都照著規格書去做。
 
-麻煩的是這幾項會互相拉扯：預算固定，想多上幾道菜，料就得換便宜的；晶片想算得更快，通常要塞更多電路，面積變大，也更耗電。所以寫規格，其實是在取捨。規格寫錯，晶片做出來才發現，光罩就得整套再做一次。
+麻煩的是這幾項會互相拉扯：預算固定，想多上幾道菜，料就得換便宜的；晶片想算得更快，通常要塞更多電路，面積變大，也更耗電。所以寫規格，其實是在取捨。規格寫錯，晶片做出來才發現，光罩往往得再做一次。
 
 留言「規格書」，我把完整解說回覆給你
 
@@ -14,6 +14,6 @@
 ・設計流程第一步是定規格：Synopsys https://www.synopsys.com/glossary/what-is-asic-design.html 、AnySilicon https://anysilicon.com/asic-design-flow-ultimate-guide/
 ・規格寫功能、速度、功耗、成本：Synopsys https://www.synopsys.com/zh-tw/glossary/what-is-custom-ic.html
 ・效能、功耗、面積取捨：Synopsys https://www.synopsys.com/glossary/what-is-power-performance-area-ppa.html 、Cadence https://community.cadence.com/cadence_blogs_8/b/di/posts/hls-ppa-is-it-all-you-need-to-know
-・晶片做出來才發現錯誤要重做光罩：All About Circuits https://www.allaboutcircuits.com/industry-articles/first-pass-silicon-success-at-advanced-nodes-how-to-de-risk-tapeout/
+・晶片做出來才發現錯誤，往往要重新投片、重做光罩：All About Circuits https://www.allaboutcircuits.com/industry-articles/first-pass-silicon-success-at-advanced-nodes-how-to-de-risk-tapeout/ 、AnySilicon https://anysilicon.com/asic-design-flow-ultimate-guide/
 ・辦桌是我們的比喻
-影片為示意動畫，非特定公司或產品。
+影片為示意動畫，非特定公司或產品；整理公開資訊，不構成投資建議。

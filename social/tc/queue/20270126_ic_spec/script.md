@@ -4,7 +4,7 @@
 - 系列：IC 上游系列（通用流程主線）第 2 集。第 1 集（流程總覽）另室製作，**本集不重講總覽**，也不說「前一集／上集」；開場用獨立問句鉤子（#104 精神）。片尾只說「才輪到畫藍圖」，不出現「下一集／下一步／接著看」等禁用字（#122）。
 - 一句話主旨：設計晶片的第一步是寫規格書；規格寫的是取捨，寫錯後面全部白做。
 - 區隔：IC 設計（11/23）只說「先定規格」三個字；上游總覽沒講。本集全新。不講架構、寫電路、驗證（第 3、4 集範圍）。
-- 字數：262 字（不含標點）；換幕 0.95 秒 ×7；段內 4.8 字／秒時片長約 61.2 秒、含停頓 **4.28 字／秒**（12-05 新規 4.20～4.45；段內須落在 4.70～5.05）。**不准用 atempo 放慢**。
+- 字數：268 字（不含標點）；換幕 0.95 秒 ×7；段內 4.8 字／秒時片長約 62.5 秒、含停頓 **4.29 字／秒**（12-05 新規 4.20～4.45；段內須落在 4.70～5.05）。**不准用 atempo 放慢**。
 - 配音：金手指（#96）；整篇 1 次請求。全稿沒有英文縮寫要念；PPA 只放畫面標籤、不念（#92）。
 - 外商念名（#123⑤）：全片不提任何公司，畫面也不放公司 LOGO。
 - 全稿無「種」「重」「義隆」「聯詠」「量產」。
@@ -20,8 +20,8 @@
 | 2 寫什麼 | 規格書寫明這顆晶片要做哪些事、算多快、耗多少電、一顆成本多少。 | 規格書四欄：功能／速度／耗電／成本 | Synopsys 繁中〈什麼是客製化 IC〉https://www.synopsys.com/zh-tw/glossary/what-is-custom-ic.html （「需要實現哪些功能？所需的速度與功耗為何？目標成本是多少？」）；AnySilicon 同上 |
 | 3 辦桌 | 像辦桌前，先跟廚師講好幾桌、預算多少、誰不吃辣；廚師照這張單子，決定買什麼菜、備多少。晶片也一樣，後面每一關，都照著規格書去做。 | 辦桌單＝規格書（我們的比喻） | 比喻＝我們的比喻（Andy 選題清單） |
 | 4 取捨 | 麻煩的是，這幾項會互相拉扯。預算固定，想多上幾道菜，料就得換便宜的；晶片想算得更快，通常要塞更多電路，面積變大，也更耗電。所以寫規格，其實是在取捨。 | 速度↑ → 面積↑、耗電↑｜PPA（效能、功耗、面積）取捨 | Synopsys〈What is PPA〉https://www.synopsys.com/glossary/what-is-power-performance-area-ppa.html ；Cadence 部落格〈HLS PPA〉https://community.cadence.com/cadence_blogs_8/b/di/posts/hls-ppa-is-it-all-you-need-to-know |
-| 5 從哪來 | 這些條件不是工程師自己想的，是從客戶和市場的需求來。 | 客戶需求、市場需求 → 規格書 | Pragmatic Institute〈Writing the Market Requirements Document〉https://pragmaticinstitute.com/resources/articles/writing-the-market-requirements-document ；QRA〈Semiconductor PRD〉https://qracorp.com/guides_checklists/mastering-the-semiconductor-product-requirements-document/ |
-| 6 寫錯的代價 | 規格寫錯，後面全部白做；要是晶片做出來才發現，光罩就得整套再做一次，時間和錢都再花一遍。 | 越晚發現越貴（示意） | All About Circuits〈First-pass silicon success…〉https://www.allaboutcircuits.com/industry-articles/first-pass-silicon-success-at-advanced-nodes-how-to-de-risk-tapeout/ ；AnySilicon 同上（規格、架構階段的錯誤到投片後才修很貴） |
+| 5 從哪來 | 這些條件通常不是工程師自己想的，多半是從客戶和市場的需求來。 | 客戶需求、市場需求 → 規格書 | Pragmatic Institute〈Writing the Market Requirements Document〉https://pragmaticinstitute.com/resources/articles/writing-the-market-requirements-document ；QRA〈Semiconductor PRD〉https://qracorp.com/guides_checklists/mastering-the-semiconductor-product-requirements-document/ |
+| 6 寫錯的代價 | 規格寫錯，後面的工作可能都白做；要是晶片做出來才發現，光罩往往得再做一次，時間和錢都再花一遍。 | 越晚發現越貴（示意） | All About Circuits〈First-pass silicon success…〉https://www.allaboutcircuits.com/industry-articles/first-pass-silicon-success-at-advanced-nodes-how-to-de-risk-tapeout/ ；AnySilicon 同上（規格、架構階段的錯誤到投片後才修很貴） |
 | 7 收尾 | 所以這份文件要先吵清楚，才輪到畫藍圖。 | 規格書蓋章 → 交到繪圖桌 | 流程順序同幕 1 出處 |
 | 8 留言 | 留言「規格書」，我把完整解說傳給你。 | 留言「規格書」 | — |
 
