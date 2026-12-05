@@ -59127,12 +59127,12 @@
     "inst@fresh2026-12-04:6661": "no_data",
     "inst@fresh2026-12-04:5348": "no_data"
   },
-  "updated_at": "2026-12-05T01:49:26.047718+00:00",
+  "updated_at": "2026-12-05T04:40:12.570375+00:00",
   "complete": {
     "balance+financial+revenue": {
       "done": true,
-      "at": "2026-12-05T01:46:01.332585+00:00",
-      "codes": 500,
+      "at": "2026-12-05T04:36:19.824641+00:00",
+      "codes": 2358,
       "remaining": {
         "balance": 0,
         "financial": 0,
@@ -59146,7 +59146,7 @@
     },
     "plan:default": {
       "done": true,
-      "at": "2026-12-05T01:49:26.047682+00:00",
+      "at": "2026-12-05T04:40:12.570328+00:00",
       "month": "2026-12",
       "week": "w2026-49b",
       "steps": {
@@ -59178,33 +59178,33 @@
     },
     "dividend+divresult": {
       "done": true,
-      "at": "2026-12-05T01:46:07.510826+00:00",
-      "codes": 500,
+      "at": "2026-12-05T04:36:42.890913+00:00",
+      "codes": 2358,
       "remaining": {
         "dividend": 0,
         "divresult": 0
       },
       "no_data": {
-        "dividend": 0,
-        "divresult": 0
+        "dividend": 15,
+        "divresult": 25
       }
     },
     "holding+margin@2021-01-01": {
       "done": true,
-      "at": "2026-12-05T01:46:19.566950+00:00",
-      "codes": 500,
+      "at": "2026-12-05T04:37:25.538803+00:00",
+      "codes": 2358,
       "remaining": {
-        "holding": 500,
+        "holding": 2358,
         "margin": 0
       },
       "no_data": {
         "holding": 0,
-        "margin": 0
+        "margin": 12
       }
     },
     "price@2000-01-01": {
       "done": true,
-      "at": "2026-12-05T01:46:23.573482+00:00",
+      "at": "2026-12-05T04:37:29.604819+00:00",
       "codes": 445,
       "remaining": {
         "price": 0
@@ -59310,7 +59310,7 @@
     },
     "inst@market": {
       "done": true,
-      "at": "2026-12-05T01:47:04.902164+00:00",
+      "at": "2026-12-05T04:38:44.298434+00:00",
       "codes": 1991,
       "remaining": {
         "inst": 0
@@ -59321,7 +59321,7 @@
     },
     "daytrade+sbl@2025-01-01@market": {
       "done": true,
-      "at": "2026-12-05T01:47:24.448912+00:00",
+      "at": "2026-12-05T04:39:03.796450+00:00",
       "codes": 1991,
       "remaining": {
         "daytrade": 0,
@@ -59334,7 +59334,7 @@
     },
     "dividend+divresult@2009-01-01@market": {
       "done": true,
-      "at": "2026-12-05T01:47:44.004257+00:00",
+      "at": "2026-12-05T04:39:23.335871+00:00",
       "codes": 1991,
       "remaining": {
         "dividend": 0,
@@ -59395,7 +59395,7 @@
         "marked_from_lake": 0
       },
       "stopped": null,
-      "at": "2026-12-05T01:45:54.534924+00:00"
+      "at": "2026-12-05T04:35:56.257304+00:00"
     },
     "dividend+divresult@m2026-10": {
       "done": true,
@@ -59500,7 +59500,7 @@
     },
     "price@2000-01-01@market": {
       "done": true,
-      "at": "2026-12-05T01:48:03.575923+00:00",
+      "at": "2026-12-05T04:39:42.933924+00:00",
       "codes": 1991,
       "remaining": {
         "price": 0
@@ -59524,7 +59524,7 @@
     },
     "price@2000-01-01@etf": {
       "done": true,
-      "at": "2026-12-05T01:48:19.005281+00:00",
+      "at": "2026-12-05T04:39:57.625805+00:00",
       "codes": 401,
       "remaining": {
         "price": 0
@@ -59548,7 +59548,7 @@
     },
     "dividend+divresult@etf2009@etf": {
       "done": true,
-      "at": "2026-12-05T01:48:08.710492+00:00",
+      "at": "2026-12-05T04:39:47.840670+00:00",
       "codes": 401,
       "remaining": {
         "dividend": 0,
@@ -59561,7 +59561,7 @@
     },
     "etfdiv@etfx2009@etf": {
       "done": true,
-      "at": "2026-12-05T01:48:13.857660+00:00",
+      "at": "2026-12-05T04:39:52.752394+00:00",
       "codes": 401,
       "remaining": {
         "etfdiv": 0
@@ -60200,28 +60200,28 @@
     },
     "inst@2012-01-01": {
       "done": true,
-      "at": "2026-12-05T01:46:29.764398+00:00",
-      "codes": 500,
+      "at": "2026-12-05T04:37:52.652144+00:00",
+      "codes": 2358,
       "remaining": {
         "inst": 0
       },
       "no_data": {
-        "inst": 0
+        "inst": 1
       }
     },
     "balance+financial+revenue@2012-01-01": {
       "done": true,
-      "at": "2026-12-05T01:46:35.945996+00:00",
-      "codes": 500,
+      "at": "2026-12-05T04:38:15.816037+00:00",
+      "codes": 2358,
       "remaining": {
         "balance": 0,
         "financial": 0,
         "revenue": 0
       },
       "no_data": {
-        "balance": 0,
-        "financial": 0,
-        "revenue": 0
+        "balance": 5,
+        "financial": 5,
+        "revenue": 3
       }
     },
     "opt_pc": {
@@ -60238,7 +60238,7 @@
     },
     "inst@2012-01-01@pit": {
       "done": true,
-      "at": "2026-12-05T01:46:45.314710+00:00",
+      "at": "2026-12-05T04:38:24.774237+00:00",
       "codes": 789,
       "remaining": {
         "inst": 0
@@ -61499,7 +61499,7 @@
     },
     "dividend+divresult@m2026-12": {
       "done": true,
-      "at": "2026-12-05T01:48:23.007084+00:00",
+      "at": "2026-12-05T04:40:01.697408+00:00",
       "codes": 445,
       "remaining": {
         "dividend": 0,
@@ -61512,7 +61512,7 @@
     },
     "divresult@em2026-12@etf": {
       "done": true,
-      "at": "2026-12-05T01:48:28.171398+00:00",
+      "at": "2026-12-05T04:40:06.588070+00:00",
       "codes": 401,
       "remaining": {
         "divresult": 0
@@ -61611,7 +61611,7 @@
     },
     "etfdiv@w2026-49b@etf": {
       "done": true,
-      "at": "2026-12-05T01:48:33.290283+00:00",
+      "at": "2026-12-05T04:40:11.490918+00:00",
       "codes": 401,
       "remaining": {
         "etfdiv": 0
@@ -61711,7 +61711,7 @@
   },
   "finmind_health": {
     "ok": true,
-    "at": "2026-12-05T01:45:55.079366+00:00",
+    "at": "2026-12-05T04:35:56.754598+00:00",
     "probe": "TaiwanStockPrice/2330 since 2026-11-25",
     "detail": ""
   },
