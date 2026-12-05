@@ -28,3 +28,5 @@ hook_type: 問句
 - 待辦：改出處列→v2 渲染→合併獨立審查（機構＋物理＋外觀，#131④）→配音 1 抽→有聲預覽、pace-check、重疊逐幀、抽格→交②主控（分支＋路徑＋md5）→Andy 核准→入佇列＋精選文章 JSON。
 - 12-06 無聲 v2（ai-mp4 renders/series2 renders/tech-ic-arch.v2.mp4，md5 cf13a7cc…）：出處列已改機構名；合併獨立審查第 1 輪不過（機構 6／物理 7／外觀 5／細節 6，review_silent_v2.md），8 條必改已交製作出 v3，v3 後送第 2 輪（#131④ 最多 2 輪）。
 - 12-06 無聲 v3（md5 aaaebead…）第 2 輪：物理 8、外觀 8，機構 7、細節 7 不過（齒輪浮空、力旺卡貼框）→ v4（ai-mp4 renders/series2 renders/tech-ic-arch.v4.mp4，md5 70ddf8a10293d4796314a2245553dd59）兩條已改，依審查員建議由 CEO 抽格 check-v4.jpg 確認放行（齒輪同軸實心、力旺卡兩行留邊、幕 5 退讓約 43 px）。→ 送配音 1 抽、出有聲預覽。
+- 12-06 有聲預覽 v1：ai-mp4 claude/tech-ic-arch（59c88381）renders/tech-ic-arch.voiced-v1.mp4，78.03 秒，md5 dfb1f8a2d3aaeef868d4d4aeecc200f3；配音 1 抽（男聲，tts-requests.json 1 筆）；原音 f0 119.4 Hz（低於 126–150，未升調）；含停頓 4.23 字／秒（atempo 1.015 只加快）；各關卡 0 error。讀音短檔 renders/voiced-v1-pron/（繞、鑰字首未達四聲門檻、重驗差 0.3，待人耳）。已交第七棒主控轉 Andy；升音高對照版 p107 製作中。
+- 待 Andy：選原音或升調版、聽讀音短檔、核准成片。核准後：成片＋cover.jpg＋md5＋抽幀入本資料夾、post.md status approved、寫精選文章 site/articles/tech/2027-01-27-tech-ic-arch.json（draft，#125 三方審）、推 main（不 force）、回報主控封存本室。
