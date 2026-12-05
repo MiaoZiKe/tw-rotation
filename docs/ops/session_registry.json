@@ -1,6 +1,6 @@
 {
   "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
-  "updated_at": "2026-12-05T15:21+08:00",
+  "updated_at": "2026-12-05T16:15+08:00",
   "roles": {
     "主控": {
       "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -42,8 +42,8 @@
       }
     },
     "②頻道主控": {
-      "session_id": "session_018gakVT1sff2LS2ypn9PsUA",
-      "since": "2026-12-05T05:49+08:00",
+      "session_id": "session_018gakVVEiPVZsrrbGZ4A1iQ",
+      "since": "2026-12-05T16:13+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
         "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH",
@@ -53,15 +53,16 @@
         "②影片 S-07 系統廠比較": "session_018gakVRBWoW5YM3dm44uN5B"
       },
       "triggers": {
-        "trig_01VJAFA3MJfbExpZwiGpc1oB": "②發文監工 17:47／18:47／22:47",
-        "trig_01DoSEnBkwqh1nj5TpHa9DTL": "②到點補發 18:07",
-        "trig_01RWGYcS9ganS3V897PVXNAA": "②每週一檢討會 10:07"
+        "trig_01KZRB7pqhUasTNMyhAqvXDE": "②發文監工 17:47／18:47／22:47",
+        "trig_01KVTFvddseNyUmwpLBfRbpy": "②到點補發 18:07",
+        "trig_01SuxygQPGHEupk9qBPsFjxA": "②每週一檢討會 10:07"
       },
       "previous": [
         "session_018gakVRfRKsx69Ua57XuLBm",
         "session_018gakVRxi9Y6SJ72XNT5zrz",
         "session_018gakVTjKYJQPQXVGG4Uvzy",
-        "session_018gakVS5QiwrCgbYo9YpDgU"
+        "session_018gakVS5QiwrCgbYo9YpDgU",
+        "session_018gakVT1sff2LS2ypn9PsUA"
       ],
       "video_rooms_rule": "2026-12-05 Andy：一個影片主題一個子聊天室，Andy 核准後封存；同時製作室最多 3 個；依序開 S-04→S-07；TTS 由②主控統一配給",
       "archived_children": {
@@ -72,7 +73,8 @@
       },
       "child_triggers": {
         "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
-      }
+      },
+      "note": "12-05 16:13 第四棒接手；舊三排程 trig_01VJAFA3MJfbExpZwiGpc1oB、trig_01DoSEnBkwqh1nj5TpHa9DTL、trig_01RWGYcS9ganS3V897PVXNAA 已停用"
     },
     "④頻道主控": {
       "session_id": "session_018gakVSegDHFfZ7wiJzysMT",
