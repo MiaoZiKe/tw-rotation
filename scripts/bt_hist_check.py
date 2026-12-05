@@ -65,12 +65,13 @@ def main() -> int:
            "fin_bal": set(h.ser["bal"]), "fin_roe": set(h.ser["roe"])}
     note("覆蓋率（價量面板宇宙 %d 檔）：" % len(uni) + "｜".join(f"{k} {len(v & uni)} 檔（{len(v & uni) / max(len(uni), 1):.0%}）" for k, v in cov.items()))
     # 自算估值的合理性（不是對帳）：台積電最新一天的本益比／淨值比／殖利率應落在常識範圍，離譜就代表口徑或單位錯了
-    last = len(dates) - 1
     sane = []
     for c in ("2330", "2317", "2882"):
+        dyv = H.f_values(h, "dy", c)
+        last = max((i for i, x in enumerate(dyv) if x == x), default=len(dates) - 1)       # 該檔最後一個有成交列的日子（最新一天可能還沒補到）
         v = {f: H.f_values(h, f, c)[last] for f in ("pe", "pb", "dy", "dv", "exd")}
-        sane.append(f"{c} 最新 pe={v['pe']:.1f} pb={v['pb']:.2f} dy={v['dy']:.2f}% dv={v['dv']} exd={v['exd']}" if v["pe"] == v["pe"] and v["pb"] == v["pb"]
-                    else f"{c} 最新 pe/pb 算不出來 {v}")
+        sane.append(f"{c} {dates[last]} pe={v['pe']:.1f} pb={v['pb']:.2f} dy={v['dy']:.2f}% dv={v['dv']} exd={v['exd']}" if v["pe"] == v["pe"] and v["pb"] == v["pb"]
+                    else f"{c} {dates[last]} pe/pb 算不出來 {v}")
         if not (v["pe"] == v["pe"] and 3 < v["pe"] < 80 and v["pb"] == v["pb"] and 0.3 < v["pb"] < 20 and 0 <= v["dy"] < 15):
             bad += 1
             note(f"× 自算估值不在常識範圍：{sane[-1]}")
