@@ -15,3 +15,8 @@
 - 修正版無聲：renders/tech-ic-flow.silent.mp4，md5 bea310f20f5c2a933533a34e0af5130e；總表 ci/frames/icflow-13。第 2 輪複查我親看 sheet00、sheet10 通過。
 - ⚠️ 配音請求 `node scripts/tts-take.mjs tech-ic-flow --audition=take1` 被權限系統擋下，未送出（TTS 0 次）。需 Andy 本人在本室明確同意，或在設定加放行規則；不可由其他 agent 代送。
 - 放行後：只抽 1 次 → ci/voiced 有聲預覽 → pace v7、音高 126–150 Hz、聲調關卡、風險字短 wav → 交②主控。
+
+## 12-05 更新：有聲預覽已交②主控第七棒（session_018gakVSg72iAsnAXj3a3RM1）
+- 有聲：ai-mp4 分支 ci/voiced/ic-flow-take1（aabe1e4），out-preview/tech-ic-flow-voiced-preview.mp4，md5 06101e3a748e594d916e5b1dfe81d5e6，72.80 秒。
+- 字速 4.73（含停頓）、加速 1.09、四分位距 6.81 半音、音高中位 113 Hz（只回報）、抖動超標 0 幀、重疊 0 筆。
+- 等 Andy 核准 → 入佇列（mp4、cover.jpg、md5、抽幀）、精選文章 site/articles/tech/2027-01-25-tech-ic-flow.json（draft）、dm_config ic_flow 網址改 #article/2027-01-25-tech-ic-flow、推 main。
