@@ -3,3 +3,9 @@
 - tw-rotation 分支 claude/tc-ic-spec：念稿 268 字、分鏡、ig、threads、post、legal_review（有條件通過，必改 3 條已改 1daa911f 起）。
 - ai-mp4 分支 claude/tech-ic-spec：video-editor 子 agent 製作 3D 無聲預覽（Actions 渲染），念稿幕 5、6 在法遵後改過，需以最新 script.md 為準。
 - 待辦：無聲預覽三審→配音 1 抽→有聲預覽→pace v7、重疊逐幀、撕裂、抽格→預覽交主控（分支＋路徑＋md5）→Andy 核准→入佇列＋私訊文章 site/articles/tech/2027-01-26-tech-ic-spec.json（draft）→推 main→回報主控封存。
+
+## 12-05 進度更新
+- ✅ 3D 無聲預覽：ai-mp4 分支 `claude/tech-ic-spec` commit 0ff183d；`videos/tech-ic-spec/ci/tech-ic-spec-silent.mp4`，66.67 秒、md5 b09e08f293e20ec623dede63c0733f86；聯絡表 ci/sheets/sheet00～11；layout／card-overlap／flow／kinematics／撕裂 0 error（tsc 5 個既有檔錯誤非本片）。
+- 出處列改泛稱（不印公司名），原始出處留 script.md。
+- 🔄 無聲片三審進行中：美術、結構、內容對稿（三個背景代理）。已知幕 5 構圖偏近待改。
+- 待辦：三審必改 → 配音 1 抽（男聲 126–150 Hz、429 不重試）→ 有聲預覽 → pace v7、聲調、重疊、撕裂、抽格 → send_message ②主控（分支、路徑、md5）。
