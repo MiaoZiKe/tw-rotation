@@ -23,3 +23,7 @@
 3. 出處 9 筆本容器網路擋住全部打不開（synopsys、anysilicon、cadence、pragmaticinstitute、qracorp、allaboutcircuits、siemens），文章暫寫「整理日」；發文前須在能連外處點開核實後改「查證日」。
 4. dm_config 其他 IC 集（ic_flow、ic_arch、ic_verify、ic_layout）私訊連結短代號開不到，待各集文章代號定案一起改。
 5. 主控：②第八棒 session_018gakVUWiXuBM9MQi7wPG44。
+- 12-06：出處第三輪（主控判定）已改 21589ef97：#7 QRA 刪、#5 降次要、#4 加繁中 PPA、#2／#6 對應句改寫；念稿幕 6 文字改「就得回頭改光罩再做一輪」（音軌不動）。
+## 本室已到 25 萬 token 收尾，接手者待辦（追加）
+6. 法遵複審第三輪修改處（作者無法派代理，未做）；第二、三輪修改處三方複看。
+7. 待決：成片字幕維持原句（與音軌一致）；ig.txt 第 13 行、threads.txt 第 8 行內文仍「光罩往往得再做一次」、ig 有「再花一遍」，是否統一成新說法。
