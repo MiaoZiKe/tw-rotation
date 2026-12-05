@@ -97,13 +97,17 @@
       "note": "Andy 12-05：「談晴說礙 執行到 輪播 和 Reels 都發不完就先暫停」→ 佇列發完即停，不開新題"
     },
     "用量監工": {
-      "session_id": "session_018gakVV8DxevXzSo3uviVoH",
-      "since": "2026-12-05T10:52+08:00",
+      "session_id": "session_018gakVUXRwisGapBZ9ntSCW",
+      "since": "2026-12-05T16:15+08:00",
       "triggers": {
-        "trig_01RWSjGkdEhYHY6A4DAK7t4D": "用量監工 每 2 小時（常駐室，取代每次開新室的舊排程）"
+        "trig_012hr1bRR1tWaJJPcmXKcE9P": "用量監工 每 2 小時（第二棒常駐室）"
       },
       "previous_triggers": [
-        "trig_01RGpg5aBaCGwCcRTxv5XWQt（已停用：每次開新室、沒有 remote 工具，快照寫不進去）"
+        "trig_01RGpg5aBaCGwCcRTxv5XWQt（已停用：每次開新室、沒有 remote 工具，快照寫不進去）",
+        "trig_01RWSjGkdEhYHY6A4DAK7t4D（已停用）"
+      ],
+      "previous": [
+        "session_018gakVV8DxevXzSo3uviVoH（第一棒，已封存）"
       ]
     }
   },
@@ -133,7 +137,8 @@
     "trig_014FApeJ5UMnmJqzqad6Y9vj",
     "trig_01LfFe3pVaYagz2syGx5nARR",
     "trig_01RGpg5aBaCGwCcRTxv5XWQt 用量監工舊版（12-05 停用）",
-    "trig_018jTbEXnsgh5q6JAjGxZ5yv"
+    "trig_018jTbEXnsgh5q6JAjGxZ5yv",
+    "trig_01RWSjGkdEhYHY6A4DAK7t4D 用量監工第一棒（12-05 停用）"
   ],
   "note_20261205_rotation": "12-05 04:15 Andy「照原規定換」：②、④頻道主控換第二棒，排程新建改綁、舊排程停用；前棒 VSPUf、VSazC 交接後封存。",
   "note_20261205_ch2_third": "12-05 清晨②頻道主控換第三棒 session_018gakVT1sff2LS2ypn9PsUA：排程三個新建改綁、舊三個停用；S-04 入 main 後封存，接著開 S-07。"
