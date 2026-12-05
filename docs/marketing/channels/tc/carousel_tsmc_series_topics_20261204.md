@@ -74,3 +74,27 @@ Andy 原話：「輪播剛剛想到的主題幫我加入　台積電系列」，
 ### 下一步
 - 等 Andy 從 21 題中排主題順序；本室不擬稿、不排程、不改任何稿件 status。
 - 開寫時照 lessons #117（封面提問式鉤子、貼文精簡、私訊完整文章）、#125（私訊文章三方審核）。
+
+---
+
+## 第二批補題（12-05 台北，Andy「在給我更多題目」；再查 8 組關鍵字，同樣只補題、不擬稿、不排程）
+
+追加關鍵字：「台積電 新人 訓練 試用期」「台積電 30歲 轉職」「台積電 私立 科大 學歷」「台積電 女生 懷孕 輪班」「台積電 福利 宿舍 餐廳」「台積電 實習 轉正」「台積電 英文 多益」「台積電 主管 開會 文化」。熱度判讀方式同上（推估，非精確計數）。
+
+| 序 | 新題（提問式鉤子方向） | 熱度 | 證據（出處） | 信心度 |
+|---|---|---|---|---|
+| 22 | 私立、科大畢業，會被台積電的學歷關卡刷掉嗎？ | 中高 | 104 職場力〈學歷及科系很重要嗎〉<https://blog.104.com.tw/tsmc-educational-background/>；Dcard 私立科大非本科拿 offer <https://www.dcard.tw/f/tech_job/p/261598181>；鏡週刊轉述 Dcard <https://www.mirrormedia.mg/story/amp/20210411web007> | 中（官方無明文；「依學校排名定職等」為 104 文章說法，寫稿前要再查） |
+| 23 | 進台積電的前三個月會經歷什麼？（新訓、跟師傅、住宿） | 中高 | Dcard〈新鮮人進台積會遇到的問題〉<https://www.dcard.tw/f/job/p/256676867>；〈台積電 IT 半年心得〉<https://www.dcard.tw/f/tech_job/p/258883038>；技術員心得 <https://www.dcard.tw/f/tech_job/p/254922413> | 中（網友分享，非官方） |
+| 24 | 30 歲才想轉進台積電，還來得及嗎？ | 中 | PTT Tech_Job <https://www.ptt.cc/bbs/Tech_Job/M.1772633646.A.A1C.html>；disp.cc 轉錄 <https://disp.cc/b/Tech_Job/hWL6>；Dcard 轉職分享 <https://www.dcard.tw/f/tech_job/p/259281200> | 中（官方查無年齡限制） |
+| 25 | 台積電的福利實際有哪些？宿舍、餐廳、健身房怎麼用？ | 中 | 台積電官方福利頁 <https://www.tsmc.com/static/chinese/careers/totalRewards/wellness.html>；今周刊 <https://www.businesstoday.com.tw/article/category/183027/post/202104270027/>；Dcard <https://www.dcard.tw/f/job/p/235818278> | 中（部分為 2021 年舊資料，數字要重查） |
+| 26 | 為什麼台積電開會一定要「先講結論」？ | 中 | 數位時代〈台積電會議文化〉<https://www.bnext.com.tw/article/81326/tsmc-meeting-culture>；鏡週刊 <https://www.mirrormedia.mg/story/20231026web001>；聯合 <https://udn.com/news/story/7269/9565899> | 中 |
+| 27 | 英文要多好才夠？英文專才職缺考什麼？ | 中 | Dcard 英文專才面試請益 <https://www.dcard.tw/f/job/p/261272681>；〈YED ETE 英文專才 offer〉<https://www.dcard.tw/f/job/p/261493026> | 中（網友分享，非官方） |
+| 28 | 暑期實習怎麼申請？實習完能直接留下來嗎？ | 中 | Dcard 實習清單 <https://www.dcard.tw/f/intern/p/261540916>；Dcard 實習心得 <https://www.dcard.tw/f/tech_job/p/239289880>；台大職涯中心職類表 <https://cge.ntu.edu.tw/001/Upload/1022/relfile/0/201836/9232eae6-3851-4f6a-98e6-e4182f779753.pdf> | 中（轉正比例查無資料，不可寫數字） |
+| 29 | 新人被主管問倒、沒人教，怎麼撐過去？ | 中 | 鏡週刊〈新人開會被考倒〉<https://www.mirrormedia.mg/story/20231026web001>；Dcard 新人心得 <https://www.dcard.tw/f/job/p/256676867> | 中（**不引用匿名霸凌指控**，只談新人自保方法） |
+| 30 | 台積電工程師的一天：從早到晚都在做什麼？ | 中 | 數位時代〈工程師的一天 6AM～10PM〉<https://www.bnext.com.tw/article/82695/tsmc-2025-god-of-mountain>；聯合（工作日誌）<https://udn.com/news/story/7269/9565899>；科技新報 <https://technews.tw/2025/03/22/semi-vision-unveiled-the-daily-routine-of-tsmc-employees/> | 中高 |
+| 31 | 學歷不再往上念，會卡職等、升不上去嗎？ | 中低 | disp.cc 轉錄 PTT Tech_Job <https://disp.cc/m/Tech_Job/euqc>；PTT Tech_Job <https://www.ptt.cc/bbs/Tech_Job/M.1772633646.A.A1C.html> | 低（2022 年舊討論，查無官方規則） |
+| 32 | 女生在晶圓廠工作，懷孕時可以調班、調工作嗎？ | 低 | 勞動部母性健康保護相關規定（高雄市府公告文件）<https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/405/relfile/73875/205345/a735a871-ca3f-47b1-a240-d1efe862d92f.pdf>；鏡週刊（科技業女工程師）<https://www.mirrormedia.mg/story/20250407pol006> | 低（查無台積電本身的社群原帖；寫稿只能談法規，不可暗示健康危害） |
+
+第二批熱門前 5：22 學歷關卡、23 前三個月、30 工程師的一天、24 三十歲轉職、25 福利。
+
+累計：Andy 12 題＋第一批 9 題＋第二批 11 題＝32 題（另投資面附錄 8 題）。

@@ -5,6 +5,11 @@
  *   TwBt.run({ spec, period, cfg }, { onProgress }) → Promise<result>
  *     spec   ＝ { conds: [ { t, p:{參數}, op, v, tf } ... ] }   與 site/strategy_params.js 的條件物件同形（所有條件 AND）
  *              t：ma_pos ma_align ma_cross k_level kd_cross rsi rsi_cross macd macd_cross boll vol_ratio ret_n vola new_high bias（技術面 15 種）
+ *              t:'f'（F 批，基本面／籌碼面；{t:'f', f:欄位代號, op, v}，布林型 eps_pos／rec 用 op '>=' v 1）可回測的欄位 f：
+ *                籌碼 bd td fd ftd（法人連買天數）mg5（融資 5 日變化 %）ssr（券資比 %）sbal（融券餘額 張）r5（股價 5 日漲跌 %）
+ *                基本面 ry rs rec rm（月營收年增／連續年增月數／創高／月增）gm eps_pos debt roe（財報）。資料與可用日規則見 bt_hist.js 開頭。
+ *                不能回測（TwBt.check 反灰附原因）：big bw bigw b400 b400w（集保）n7 nr bb（新聞重訊）conf confd（法說）thh thu（題材）exd npun ntc pe pepct pb dy dv
+ *              含 t:'f' 時 Worker 會依條件按需載入歷史面板（bt_manifest.json 的 hist）；回測起始日早於該資料起點（融資融券 2021-01）一律拒絕
  *              tf：'D' 日（預設）／'W' 週／'M' 月／'Q' 季／'Y' 年（只用已收完的 K 棒）；'H1'、'H4' 反灰
  *              op／v：數值型條件（k_level rsi vol_ratio ret_n vola bias）的比較與門檻
  *     period ＝ { years: 1 | 3 | 5 }（預設 1）或 { start:'YYYY-MM-DD', end:'YYYY-MM-DD' }（end 可省略＝最新）

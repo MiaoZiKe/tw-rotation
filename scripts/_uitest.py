@@ -27727,7 +27727,7 @@ def t_mobile_m4_etf2_1009(b, base, code):
                      nameLines: cn ? Math.round(cn.getBoundingClientRect().height / parseFloat(getComputedStyle(cn).lineHeight || 18)) : null,
                      cellH: td ? Math.round(td.getBoundingClientRect().height) : null, fs: cn ? parseFloat(getComputedStyle(cn).fontSize) : null,
                      page: document.documentElement.scrollWidth, vw: innerWidth }; }"""
-        J("() => document.getElementById('etfCalList').scrollIntoView({block:'start', behavior:'instant'})"); m.wait_for_timeout(400)
+        J("() => document.getElementById('etfCalList').scrollIntoView({block:'center', behavior:'instant'})"); m.wait_for_timeout(400)
         c0 = J(CAL)
         ok(f"【{T}】除息表框高 ≤ 上方月曆高（{round(c0['lh'])}／{round(c0['calh'])}）",
            c0["lh"] <= c0["calh"] + 1, c0)

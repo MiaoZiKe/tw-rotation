@@ -305,8 +305,9 @@ def test_tech_indicators_match_pipeline_indicators():
 
 
 def test_unsupported_conditions_are_blocked():
-    ok, why = BCOND.check({"t": "f", "p": {}})
-    assert not ok and "歷史" in why
+    ok, why = BCOND.check({"t": "f", "f": "big", "op": ">=", "v": 10})
+    assert not ok and "歷史" in why        # 集保大戶：只累積約 12 週
+    assert not BCOND.check({"t": "f", "p": {}})[0]
     assert not BCOND.check({"t": "rsi", "tf": "H1", "op": ">=", "v": 50})[0]
     assert not BCOND.check({"t": "macd", "p": {"f": 26, "s": 12}})[0]
 
@@ -319,7 +320,7 @@ API_CASES = [
     ("1年 日 KD 金叉 6折 5檔", {"conds": [_c("kd_cross", n=9, m1=3, m2=3, k=3, kx=100)]}, {"years": 1}, {"feeDiscount": 0.6, "maxPos": 5}),
 ]
 BLOCK_CASES = [
-    ("含基本面條件", {"conds": [_c("ma_pos", n=10), {"t": "f", "f": "roe", "op": ">=", "v": 15}]}, {"years": 1}, {}),
+    ("含無歷史資料的條件（集保大戶）", {"conds": [_c("ma_pos", n=10), {"t": "f", "f": "big", "op": ">=", "v": 15}]}, {"years": 1}, {}),
     ("1小時週期", {"conds": [_c("rsi", "H1", op="<=", v=30, n=14)]}, {"years": 1}, {}),
     ("起始日早於資料暖機", {"conds": [_c("ma_pos", n=10)]}, {"start": "2023-02-01"}, {"dataFrom": "2024-01-02"}),
     ("沒有條件", {"conds": []}, {"years": 1}, {}),

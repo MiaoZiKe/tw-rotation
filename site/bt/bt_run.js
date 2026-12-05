@@ -5,6 +5,7 @@
 (function (root) {
   'use strict';
   var C = root.BtCond || (typeof require !== 'undefined' ? require('./bt_cond.js') : null);
+  var BH = root.BtHist || (typeof require !== 'undefined' ? require('./bt_hist.js') : null);
   var E = root.BtEngine || (typeof require !== 'undefined' ? require('./bt_engine.js') : null);
   var HORIZONS = [1, 3, 5];
 
@@ -58,6 +59,11 @@
     var warm = cfgIn && cfgIn.dataFrom ? cfgIn.dataFrom : null;
     if (warm && warm > per.start) return { ok: false, refused: '資料自 ' + warm + ' 起才有，晚於回測起始日 ' + per.start + '，不能回測', period: per };
     if (per.start > dates[dates.length - 1]) return { ok: false, refused: '回測起始日晚於所有資料', period: per };
+    // 基本面／籌碼面條件：資料集沒載入、或回測起始日早於資料起點（例如融資融券 2021-01 起）都拒絕，不靜默回傳
+    var need = C.needs(spec.conds), miss = need.filter(function (ds) { return !dec.hist || !dec.hist.have[ds]; });
+    if (miss.length) return { ok: false, refused: BH.DS_LABEL[miss[0]] + '的歷史面板沒有載入，不能回測', period: per };
+    var cov = need.length ? BH.coverageRefusal(dec.hist, need, per.start) : null;
+    if (cov) return { ok: false, refused: cov, period: per };
     var cc = C.compute(dec, spec.conds), r;
     try { r = E.runBacktest(dec, cc.cond, null, cfg); }
     catch (e) { return { ok: false, refused: String(e && e.message || e), period: per }; }

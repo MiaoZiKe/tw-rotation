@@ -218,6 +218,8 @@ jobs:
           echo "HTTP $code"; head -c 300 /tmp/h.json; echo
           test "$code" = "200"
           grep -q '"configured":true' /tmp/h.json
+          # 2026-12-05：資料庫寫入被拒（例：免費方案每日寫入額度用完）時 /health 會帶 degraded —— 不准假綠
+          if grep -q '"degraded"' /tmp/h.json; then echo "::error::會員 Worker 降級中（資料庫寫入被拒）"; exit 1; fi
           {
             echo "### 會員 Worker 部署成功"
             echo ""

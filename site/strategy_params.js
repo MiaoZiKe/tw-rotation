@@ -173,7 +173,7 @@
   };
   const FIELDS = {
     roe: FD('ROE（近四季）', 'fund', (r) => r.roe, VSP(15, -50, 100, 0.5, '%'), FMT.pct),
-    gm: FD('毛利率（近四季）', 'fund', (r) => r.gm, VSP(20, -100, 100, 0.5, '%'), FMT.pct, { skip: (r) => r.fin }),
+    gm: FD('毛利率（最新一季）', 'fund', (r) => r.gm, VSP(20, -100, 100, 0.5, '%'), FMT.pct, { skip: (r) => r.fin }),
     eps_pos: FD('近四季有獲利', 'fund', (r) => (r.loss ? 0 : (r.eps != null ? 1 : null)), null, FMT.yn, { bool: true }),
     pepct: FD('本益比歷史位置（0＝自身歷史最低）', 'fund', (r) => r.pepct, VSP(30, 0, 100, 1, '', '<='), FMT.pos),
     pe: FD('本益比（有獲利）', 'fund', (r) => r.pe, VSP(12, 0, 500, 0.5, ' 倍', '<='), FMT.x),

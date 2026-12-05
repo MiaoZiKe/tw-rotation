@@ -21,4 +21,44 @@ for (const years of [1, 3, 5]) {
   const all = r.series.equity.concat(r.series.drawdown);
   if (!s.n_closed || all.some((x) => !isFinite(x))) { console.log('  × 沒有交易或序列有非數值'); bad++; }
 }
+
+// ---- F 批：基本面／籌碼面歷史面板（有 hist 才跑）。載入全部分片、掛到 dec.hist，跑三組策略 1／3／5 年，並與 Python 輸出的逐日值逐格對帳。
+if (man.hist) {
+  const BH = require(path.join(root, 'site/bt/bt_hist.js'));
+  const t1 = Date.now(), parts = {}, froms = {};
+  Object.keys(man.hist).forEach((ds) => {
+    const fs_ = man.hist[ds].shards.slice().sort((a, b) => a.year - b.year || a.half - b.half).map((x) => JSON.parse(fs.readFileSync(path.join(dir, x.file))));
+    parts[ds] = (ds === 'inst' || ds === 'margin') ? fs_ : fs_[0]; froms[ds] = man.hist[ds].from;
+  });
+  dec.hist = BH.attach(dec.dates, parts, froms);
+  console.log(`歷史面板載入＋對齊：${Date.now() - t1} ms；資料起點 ${JSON.stringify(froms)}`);
+  const S = {
+    '成長＋獲利（營收年增、ROE、週線站上MA10）': { conds: [{ t: 'f', f: 'ry', op: '>=', v: 10 }, { t: 'f', f: 'roe', op: '>=', v: 10 }, { t: 'ma_pos', tf: 'W', p: { n: 10, dir: 'above' } }] },
+    '籌碼（外資連買3日＋融資5日不增）': { conds: [{ t: 'f', f: 'fd', op: '>=', v: 3 }, { t: 'f', f: 'mg5', op: '<=', v: 0 }] },
+    '體質（近四季獲利、毛利率≥20、負債比≤60、營收創高）': { conds: [{ t: 'f', f: 'eps_pos', op: '>=', v: 1 }, { t: 'f', f: 'gm', op: '>=', v: 20 }, { t: 'f', f: 'debt', op: '<=', v: 60 }, { t: 'f', f: 'rec', op: '>=', v: 1 }] }
+  };
+  Object.keys(S).forEach((name) => {
+    [1, 3, 5].forEach((years) => {
+      const t0 = Date.now(), r = run.runStrategy(dec, S[name], { years }, { dataFrom: run.addYears(dec.dates[0], 1) }, bench), ms = Date.now() - t0;
+      if (!r.ok) { console.log(`[${name}] ${years}年 ok=false：${r.refused}`); bad++; return; }
+      const s = r.summary, f = (x) => (x == null ? '—' : (x * 100).toFixed(1) + '%');
+      console.log(`[${name}] ${years}年 ${ms} ms 筆數=${s.n_closed}（進組合 ${s.n_portfolio}）勝率=${f(s.win_rate)} 年化=${f(s.annual)} MDD=${f(s.mdd)} 條件算得出來的檔數=${JSON.stringify(r.condInfo.map((c) => c.codes_defined))}`);
+      if (!s.n_closed || r.condInfo.some((c) => !c.codes_defined)) { console.log('  × 沒有交易或有條件整段算不出來'); bad++; }
+    });
+  });
+  // 起始日早於資料起點必須被拒絕（不是靜默回傳）
+  const early = run.runStrategy(dec, { conds: [{ t: 'f', f: 'mg5', op: '<=', v: 0 }] }, { start: '2020-06-01' }, { dataFrom: '2020-01-01' }, bench);
+  if (early.ok || !/融資融券資料自/.test(early.refused || '')) { console.log('× 起始日早於融資資料起點沒有被拒絕', early.refused); bad++; } else console.log('起始日早於融資資料起點 → 拒絕：' + early.refused);
+  // 與 Python 逐日值逐格對帳
+  const ef = process.argv[3];
+  if (ef && fs.existsSync(ef)) {
+    const exp = JSON.parse(fs.readFileSync(ef)).vals; let diff = 0, cells = 0, nz = 0;
+    exp.forEach((e) => {
+      const got = BH.fValues(dec.hist, e.f, e.code);
+      for (let i = 0; i < e.v.length; i++) { cells++; const a = got[i] === got[i] ? got[i] : null; if (a !== null) nz++; if (a !== e.v[i]) { diff++; if (diff <= 5) console.log(`  × ${e.f} ${e.code} ${dec.dates[i]} js=${a} py=${e.v[i]}`); } }
+    });
+    console.log(`Python↔JS 真實資料逐日值對帳：${exp.length} 組、${cells} 格（有值 ${nz}），不同 ${diff}`);
+    if (diff || !nz) bad++;
+  }
+}
 process.exit(bad ? 1 : 0);

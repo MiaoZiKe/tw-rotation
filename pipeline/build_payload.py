@@ -377,6 +377,11 @@ def build() -> None:
             from .compute import bt_panel
             _bp = bt_panel.build_panel(price, price_adj, start="2020-01-01")
             bt_panel.write_shards(_bp, config.SITE_DATA / "bt")
+            try:    # 基本面／籌碼面歷史面板（F 批）：失敗只影響含這類條件的回測，技術面回測照常
+                from .compute import bt_hist
+                bt_hist.write_from_lake(_bp, config.SITE_DATA / "bt")
+            except Exception as exc:  # noqa: BLE001
+                log.warning("回測歷史面板（法人／融資券／營收／財報）產出失敗，含這類條件的回測暫不可用：%s", exc)
             # 示範策略 1／3／5 年摘要（結果照實記錄、不調參；規則見 compute/bt_presets.py）
             from .compute import bt_presets
             _x50 = price_adj[price_adj["code"].astype(str) == "0050"]

@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated": "2026-12-04T19:16:35Z",
+ "generated": "2026-12-04T23:30:29Z",
  "runs": [
   {
    "presets": null,
@@ -82,9 +82,9 @@
     }
    ],
    "python_sec": {
-    "adjust_prices": 9.7,
-    "panel": 5.2,
-    "write_shards": 21.9,
+    "adjust_prices": 9.8,
+    "panel": 5.4,
+    "write_shards": 21.5,
     "conditions": 0.2,
     "backtest": 0.4
    },
@@ -116,8 +116,8 @@
    "python_closed": 8777,
    "node": {
     "parse_ms": 83,
-    "decode_ms": 41,
-    "compute_ms": 30,
+    "decode_ms": 40,
+    "compute_ms": 34,
     "start": "2025-12-04",
     "result": {
      "signals": 8927,
@@ -138,10 +138,10 @@
      "days": 466,
      "start": "2025-12-04",
      "ms": {
-      "load": 263.20000000001164,
-      "decode": 42,
-      "compute": 29.100000000034925,
-      "total": 334.30000000004657
+      "load": 144.40000000002328,
+      "decode": 39.800000000046566,
+      "compute": 25.699999999953434,
+      "total": 209.90000000002328
      },
      "result": {
       "signals": 8927,
@@ -163,10 +163,10 @@
      "days": 466,
      "start": "2025-12-04",
      "ms": {
-      "load": 74.59999999997672,
-      "decode": 43.600000000034925,
-      "compute": 29.599999999976717,
-      "total": 147.79999999998836
+      "load": 80.5,
+      "decode": 45.20000000006985,
+      "compute": 27.29999999993015,
+      "total": 153
      },
      "result": {
       "signals": 8927,
@@ -297,11 +297,11 @@
     }
    ],
    "python_sec": {
-    "adjust_prices": 11.6,
-    "panel": 9.1,
-    "write_shards": 47.1,
-    "conditions": 0.3,
-    "backtest": 1.4
+    "adjust_prices": 14.0,
+    "panel": 12.0,
+    "write_shards": 75.3,
+    "conditions": 0.5,
+    "backtest": 2.0
    },
    "python_summary": {
     "n_closed": 25977,
@@ -330,9 +330,9 @@
    "python_trades": 25997,
    "python_closed": 25977,
    "node": {
-    "parse_ms": 211,
-    "decode_ms": 96,
-    "compute_ms": 75,
+    "parse_ms": 248,
+    "decode_ms": 108,
+    "compute_ms": 96,
     "start": "2023-12-04",
     "result": {
      "signals": 26258,
@@ -353,10 +353,10 @@
      "days": 947,
      "start": "2023-12-04",
      "ms": {
-      "load": 381.29999999998836,
-      "decode": 86.39999999996508,
-      "compute": 66.90000000002328,
-      "total": 534.5999999999767
+      "load": 443.5,
+      "decode": 100.59999999997672,
+      "compute": 81.40000000002328,
+      "total": 625.5
      },
      "result": {
       "signals": 26258,
@@ -378,10 +378,10 @@
      "days": 947,
      "start": "2023-12-04",
      "ms": {
-      "load": 237.20000000001164,
-      "decode": 95.79999999998836,
-      "compute": 71,
-      "total": 404
+      "load": 234.69999999995343,
+      "decode": 118.40000000002328,
+      "compute": 83.70000000006985,
+      "total": 436.80000000004657
      },
      "result": {
       "signals": 26258,
@@ -547,11 +547,11 @@
     }
    ],
    "python_sec": {
-    "adjust_prices": 13.4,
-    "panel": 11.9,
-    "write_shards": 53.9,
-    "conditions": 0.4,
-    "backtest": 1.7
+    "adjust_prices": 14.2,
+    "panel": 15.3,
+    "write_shards": 99.0,
+    "conditions": 0.5,
+    "backtest": 3.2
    },
    "python_summary": {
     "n_closed": 42205,
@@ -580,9 +580,9 @@
    "python_trades": 42225,
    "python_closed": 42205,
    "node": {
-    "parse_ms": 280,
-    "decode_ms": 119,
-    "compute_ms": 109,
+    "parse_ms": 373,
+    "decode_ms": 183,
+    "compute_ms": 146,
     "start": "2021-12-06",
     "result": {
      "signals": 42555,
@@ -603,10 +603,10 @@
      "days": 1437,
      "start": "2021-12-06",
      "ms": {
-      "load": 474.0999999999767,
-      "decode": 91.89999999990687,
-      "compute": 90.5,
-      "total": 656.7000000000698
+      "load": 623.0999999999767,
+      "decode": 139.90000000002328,
+      "compute": 126.30000000004657,
+      "total": 889.4000000000233
      },
      "result": {
       "signals": 42555,
@@ -628,10 +628,10 @@
      "days": 1437,
      "start": "2021-12-06",
      "ms": {
-      "load": 273.0999999999767,
-      "decode": 103.40000000002328,
-      "compute": 100.69999999995343,
-      "total": 477.19999999995343
+      "load": 362.39999999990687,
+      "decode": 165.60000000009313,
+      "compute": 152.29999999993015,
+      "total": 680.2999999999302
      },
      "result": {
       "signals": 42555,

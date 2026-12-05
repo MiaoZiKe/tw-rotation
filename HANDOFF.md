@@ -1,5 +1,10 @@
 # HANDOFF.md — 目前進度（接手先讀這份）
 
+## 2026-12-05 清晨 會員 Worker 1101 事故（⑤緊急維修子聊天室）
+- **根因（實測）**：Durable Objects 免費方案「每日寫入列數」用完 → 物件建構式建表時丟例外 → 整支 Worker 回 1101（登入、會員、文章全文全掛）。外層攔截後的實際訊息：`Exceeded allowed rows written in Durable Objects free tier.`。跟 art.dm.n 那兩行改動無關；額度每天 UTC 00:00（台北 08:00）重置。
+- **已做**：64dd2122 外層攔例外回 503 JSON（帶原因＋CORS，不再 1101）；df97f846 presence 同分頁 10 分鐘只寫一次（原本每分鐘每分頁寫一次，最大宗）、建構式寫入失敗不整支掛（/health 帶 degraded）、部署驗活遇 degraded 判紅不准假綠；新增手動診斷流程 account-worker-diag.yml。art.dm.n guest:5 保留。
+- **未解／待辦**：①✅ 12-05 08:11 已恢復（手動重跑部署 run 47451834331 驗活綠；POST /v1/articles/get 回正常的 400 bad_id，不再 500／1101）；②其餘寫入大戶（usage／ev2 計數每次心跳、每 10 分鐘 pay-sweep、每小時 alarm 清理）還可再省，應派 resource-auditor 估每日寫入量；③根本解是 Workers 付費方案（每月 5 美元，寫入額度大幅提高）——付款要 Andy 點頭。
+
 ## 2026-12-05 策略回測第 0／1 批後端（策略與回測專家）：pipeline/compute/{bt_panel,strategy,backtest}.py＋tests/test_backtest.py（37 項）＋site/bt/（Worker 原型，不接畫面）＋scripts/bt_bench.py＋.github/workflows/backtest_build.yml（手動觸發，結論在 data/_state/bt_bench.json）；build_payload 會產 site/data/bt/bt_px_<年>.json（SKIP_BT=1 略過）；滑價預設 0.1%、最多 10 檔可調 3～30（Andy 12-05）；第 2 批（12-05）：JS 引擎 site/bt/bt_engine.js 與 Python 逐筆對帳差異 0（tests/test_backtest_parity.py）、示範策略 pipeline/compute/bt_presets.py → site/data/bt/bt_presets.json（結果照實、不調參）、分片 Cache API＋進度事件、分片改價×1000＋含 20 日均成交值；下一批＝前端頁（frontend-ui）。
 
 - 2026-11-14 週報優化（效率規劃師）：mis.price_snapshot／yahoo.index_intraday／yahoo.intraday_60m 收盤後「來源有回、只是湖裡都已有」改宣告 skipped，不再每晚記連續失敗 1；Yahoo 完全沒回、盤中回空、mis 拿不到交易日仍算失敗。tests/test_skipped_after_close_1114.py（12 項）；daily 白名單 pytest 1525 過。只動 pipeline/ 與 tests/，沒碰 site/，未跑 _uitest。待決定：remote 有 60 條 preview/* 分支（58 條 5 天以上沒動），每次部署的「分支預覽」步驟平均 241 秒，見週報。
@@ -6252,3 +6257,9 @@ agent 改了 13 處，我合併後又補上漏掉的 2 處（`t_mlcc` 的回歸�
 - 12-02 23:59 部署加速（cefd633d3）：pages.yml checkout 改 sparse＋blob:none（只抓 site pipeline data scripts workers，部署步驟要讀新目錄須加進清單）→ checkout 4.5 分→1.6～1.9 分；workflow_dispatch 也可同日沿用 JSON，但 daily.yml 派的（-f data_update=true）照舊要完全命中，另加「快取產出後 daily.yml 又跑完一輪就重算」新鮮度檢查。實測兩輪（push、手動派）皆 12～13 分、兩站 ✅；這兩輪都是完全命中，dispatch 的同日沿用分支尚待自然觸發時看 Step Summary 判定行。只改工作流程，未跑 pytest／_uitest。
 
 - 12-04 ⑤網站：#admin/feedback 訂閱申請區修復（f05dc095）：按鈕欄直排不溢出、自動測試只認站主（ADMIN_EMAILS，不含後加管理者）、test=-1 可蓋過自動判定、測試列狀態顯示「測試」。只驗了：訂閱申請修復1204（新）、訂閱申請處理1202、新單通知1201、客服與反饋1007（2 項既有 mailto）、桌機守門1008；Worker 測試 193 過。細節見 docs/site_plan/20261202_付費系統統整.md「12-04」段。
+
+## 12-05 ETF 手機版驗收 8 項修復（維修子聊天室，⑤派）
+- 原失敗：Actions run 47420575757「手機v2選股ETF」8 項。
+- 修法：① 選股頁籤數 2 項＝頁籤變 5 個、驗收條件寫死 4 個 → `_uitest.py` 改「≥ 4」（沒動 explore 檔）；② 除息表拖拉 Bar 1 項＝拇指被頂欄蓋住 → 驗收改 scrollIntoView 置中；③ 除息標題被 … 截掉 2 項、360 寬除息表字壓到拉 Bar 與框內橫捲 2 項、360 寬報酬率前 5 截字 1 項 → 新增 `site/m4/20261205-etf-修復.css`（只 `:root.m4 #v-etf`；360 另限 ≤380px），已跑 `m4_css_links.py`、`stamp_assets.py`。
+- 診斷腳本：`scripts/shots/etf_diag.py`（Actions `uitest_section.yml` 的 script 輸入跑；要關手機限定文章模式 `TW_SITE_MODE_OFF`、用會員情境）。
+- **這批驗了**：手機v2選股ETF 0（run 47437067253）、桌機守門1008 0（run 47438002775），commit 965cd2fae。

@@ -33,10 +33,10 @@ jobs:
           pip install playwright
           python -m playwright install --with-deps chromium
       - name: 小樣本測試（含 Python／JS 逐筆對帳）
-        run: python -m pytest tests/test_backtest.py tests/test_backtest_parity.py -q
+        run: python -m pytest tests/test_backtest.py tests/test_backtest_parity.py tests/test_backtest_hist.py -q
       - name: 產分片、跑引擎、量 node 與瀏覽器 Worker
         run: python scripts/bt_bench.py --years ${{ matrix.years }} --out part_${{ matrix.years }}.json
-      - name: 驗證分片大小、基準檔，並用真實資料走前端同一條路徑跑 1／3／5 年（只在 5 年那一路跑，已含全部分片）
+      - name: 驗證分片大小、基準檔、歷史面板（法人／融資券／營收／財報），並用真實資料走前端同一條路徑跑 1／3／5 年（只在 5 年那一路跑，已含全部分片）
         if: matrix.years == 5
         run: |
           python -c "from pipeline.compute import bt_panel; bt_panel.build_from_lake(start='2020-01-01')"
@@ -48,7 +48,8 @@ jobs:
           assert not big, f'有分片壓縮後超過 2MB 門檻（應已切上下半年）：{big}'
           assert (d / 'bt_bench.json').exists(), '沒有 bt_bench.json（對比 0050 用）'
           PY
-          node tests/fixtures/bt_parity/run_real.js site/data/bt
+          python scripts/bt_hist_check.py site/data/bt expect.json
+          node tests/fixtures/bt_parity/run_real.js site/data/bt expect.json
           python tests/fixtures/bt_parity/worker_smoke.py
       - uses: actions/upload-artifact@v4
         with:
