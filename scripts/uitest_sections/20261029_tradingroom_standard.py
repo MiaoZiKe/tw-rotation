@@ -15,7 +15,7 @@ def t_lab_standard(b, base, code):
         return _ok(name, cond, detail)
 
     c = b.new_context(viewport={"width": 1440, "height": 900})
-    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.tour','done')}catch(e){}")
+    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.nav.hid','[]');localStorage.setItem('tw.tour','done')}catch(e){}")
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e) + " @ 上一步＝" + step[0]))
     pg.goto(base + "#lab/custom", wait_until="domcontentloaded"); pg.wait_for_timeout(4500)
     res = pg.evaluate("async () => { const r = await fetch('lab/standard_results.json'); return r.ok ? await r.json() : null; }")

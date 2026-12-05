@@ -13,7 +13,7 @@ def t_lab_engine2(b, base, code):
         return _ok(name, cond, detail)
 
     c = b.new_context(viewport={"width": 1440, "height": 900}, accept_downloads=True)
-    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.tour','done')}catch(e){}")
+    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.nav.hid','[]');localStorage.setItem('tw.tour','done')}catch(e){}")
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e) + " @ 上一步＝" + step[0]))
     pg.goto(base + "#lab/bt", wait_until="domcontentloaded"); pg.wait_for_timeout(4500)
     cfg = lambda: pg.evaluate("() => { const s = window.TwLab.state().bt; return { sl: s.cfg.sl, ml: s.cfg.maxLoss, strat: s.strat }; }")

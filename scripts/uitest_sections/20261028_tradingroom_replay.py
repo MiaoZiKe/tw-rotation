@@ -11,7 +11,7 @@ def t_lab_replay(b, base, code):
         return _ok(name, cond, detail)
 
     c = b.new_context(viewport={"width": 1440, "height": 900}, accept_downloads=True)
-    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.tour','done')}catch(e){}")
+    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.nav.hid','[]');localStorage.setItem('tw.tour','done')}catch(e){}")
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e) + " @ 上一步＝" + step[0]))
     pg.goto(base + "#lab/replay", wait_until="domcontentloaded"); pg.wait_for_timeout(4500)
 
@@ -107,7 +107,7 @@ def t_lab_replay(b, base, code):
 
     # --- 手機 390
     c = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
-    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.tour','done')}catch(e){}")
+    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.nav.hid','[]');localStorage.setItem('tw.tour','done')}catch(e){}")
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(base + "#lab/replay", wait_until="domcontentloaded"); pg.wait_for_timeout(4500)
     pg.click("#rpRand"); pg.wait_for_timeout(600)

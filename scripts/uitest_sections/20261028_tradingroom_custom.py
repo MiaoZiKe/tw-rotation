@@ -15,7 +15,7 @@ def t_lab_custom(b, base, code):
         return _ok(name, cond, detail)
 
     c = b.new_context(viewport={"width": 1440, "height": 900}, accept_downloads=True)
-    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.tour','done')}catch(e){}")
+    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.nav.hid','[]');localStorage.setItem('tw.tour','done')}catch(e){}")
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e) + " @ 上一步＝" + step[0]))
     pg.goto(base + "#lab/custom", wait_until="domcontentloaded"); pg.wait_for_timeout(4500)
 
@@ -118,7 +118,7 @@ def t_lab_custom(b, base, code):
 
     # 手機
     c = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
-    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.tour','done')}catch(e){}")
+    c.add_init_script("window.TW_LAB_OVERRIDE=true;try{localStorage.setItem('tw.nav.hid','[]');localStorage.setItem('tw.tour','done')}catch(e){}")
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(base + "#lab/custom", wait_until="domcontentloaded"); pg.wait_for_timeout(4500)
     ok(f"{T}：手機先看到編輯器，我的策略清單與範本收在「設定」面板（預設收起）", not pg.evaluate("() => !!document.querySelector('.cu-side').offsetParent") and pg.evaluate("() => !!document.getElementById('labMx').offsetParent"), None)
