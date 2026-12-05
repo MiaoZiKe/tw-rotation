@@ -3,12 +3,11 @@
     "twse.price_daily": {
       "ok": true,
       "rows": 1342,
-      "seconds": 2.2
+      "seconds": 1.7
     },
     "official_refresh": {
-      "status": "ready",
-      "official_date": "2026-12-04",
-      "provisional_date": "2026-12-04"
+      "status": "no_provisional",
+      "official_date": "2026-12-04"
     },
     "price_daily": {
       "stored": 0
@@ -16,7 +15,7 @@
     "twse.market": {
       "ok": true,
       "rows": 4,
-      "seconds": 0.2
+      "seconds": 0.1
     },
     "market_daily": {
       "stored": 0
@@ -24,26 +23,24 @@
     "tpex.price_daily": {
       "ok": true,
       "rows": 1016,
-      "seconds": 10.1
+      "seconds": 7.1
     },
     "tape.collect": {
-      "ok": false,
-      "rows": 0,
-      "seconds": 0.7,
-      "dates_pending": [
-        "20261204"
-      ],
+      "ok": true,
+      "rows": 23393,
+      "seconds": 35.9,
       "dates_todo": [
         "20261204"
       ],
-      "dates_miss": [
-        "20261204"
-      ]
+      "dates_miss": []
+    },
+    "tape_5m": {
+      "stored": 23393
     },
     "mis.index_minute": {
       "ok": true,
       "rows": 300,
-      "seconds": 2.0
+      "seconds": 1.4
     },
     "index_intraday": {
       "stored": 0
@@ -57,10 +54,10 @@
     "news.collect": {
       "ok": true,
       "rows": 126,
-      "seconds": 8.6
+      "seconds": 2.5
     },
     "news": {
-      "stored": 68
+      "stored": 27
     },
     "news.broker_views": {
       "ok": true,
@@ -71,31 +68,31 @@
     "mops.material_news": {
       "ok": true,
       "rows": 124,
-      "seconds": 0.9
+      "seconds": 0.5
     },
     "material_news": {
-      "stored": 124
+      "stored": 0
     },
     "macro.intl": {
       "ok": true,
       "rows": 4517,
-      "seconds": 1.6
+      "seconds": 1.8
     },
     "intl_daily": {
       "stored": 0
     },
     "macro.fred": {
       "ok": true,
-      "rows": 15716,
-      "seconds": 4.0
+      "rows": 15718,
+      "seconds": 2.1
     },
     "macro": {
-      "stored": 1
+      "stored": 2
     },
     "macro.fred_calendar": {
       "ok": true,
       "rows": 20,
-      "seconds": 1.5
+      "seconds": 0.6
     },
     "macro_calendar": {
       "stored": 0
@@ -146,9 +143,7 @@
     }
   },
   "errors": [],
-  "empty": [
-    "tape.collect"
-  ],
+  "empty": [],
   "gaps": [],
   "rebuilt": [],
   "phase": "news",
@@ -157,9 +152,9 @@
       "2026-12-04"
     ]
   },
-  "started_at": "2026-12-05T10:34:48.341595+00:00",
-  "finished_at": "2026-12-05T10:57:57.488418+00:00",
-  "duration_seconds": 1389.1,
+  "started_at": "2026-12-05T20:18:59.850238+00:00",
+  "finished_at": "2026-12-05T20:36:56.638554+00:00",
+  "duration_seconds": 1076.8,
   "trade_date": null,
   "complete": true,
   "freshness": {
@@ -359,8 +354,8 @@
     },
     {
       "table": "news",
-      "rows": 16716,
-      "latest": "2026-12-05"
+      "rows": 16743,
+      "latest": "2026-12-06"
     },
     {
       "table": "broker_views",
@@ -374,8 +369,8 @@
     },
     {
       "table": "macro",
-      "rows": 15716,
-      "latest": "2026-12-04"
+      "rows": 15718,
+      "latest": "2026-12-05"
     },
     {
       "table": "macro_calendar",
@@ -424,7 +419,7 @@
     },
     {
       "table": "tape_5m",
-      "rows": 655565,
+      "rows": 678958,
       "latest": "—"
     },
     {
