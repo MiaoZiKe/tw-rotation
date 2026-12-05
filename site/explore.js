@@ -400,6 +400,7 @@
     body.innerHTML = `<div class="xp-home" id="slGrid">${cats.map(([k, en, zh, q]) => `<section class="xp-blk sl-sec" data-cat="${k}" aria-label="${esc(zh)}">
         <h3 class="sl-sech xp-bh" title="${esc(q)}"><span class="sl-ici sl-c-${k}">${icon(k)}</span>${esc(zh)}<em class="sl-secn">${S_.filter((s) => s.cat === k).length} 個策略</em></h3>
         <div class="xp-bs" tabindex="0" role="region" aria-label="${esc(zh)}策略卡，可上下捲動"></div></section>`).join('')}</div>
+      <p class="xp-foot xp-legal">名單僅為依上列條件機械篩出的統計結果，不是推薦標的，不代表任何買進或賣出建議，也不表示這些股票未來表現較佳。</p>
       <p class="xp-foot">預設條件唯讀；想自己調，按卡片上的「複製到我的策略」，或按上面「＋」從空白開始</p>`;
     cats.forEach(([k]) => paintBlock(k));
     if (TS().barsState() !== 'ok' && TS().barsState() !== 'fail') {
@@ -462,7 +463,7 @@
         <button type="button" class="sl-i${ST.info[s.id] ? ' on' : ''}" data-i="${s.id}" aria-expanded="${!!ST.info[s.id]}" aria-label="篩選條件">i</button>
         <a class="sl-more" href="#explore/${s.id}" aria-label="看 ${esc(s.name)} 完整名單">›</a>
       </header>
-      <div class="sl-meta">${can ? `符合 <em class="sl-n">${m.length}</em> 家・${s.cat === 'tech' && !useBars(s) ? '日 K 未載入，用預設口徑' : '依成交值排序，非推薦名次'}` : '尚無資料'}</div>
+      <div class="sl-meta">${can ? `符合 <em class="sl-n">${m.length}</em> 家・依成交值排序，非推薦名次${s.cat === 'tech' && !useBars(s) ? '（日 K 未載入，用預設口徑）' : ''}` : '尚無資料'}</div>
       <div class="sl-rows">${can && m.length ? m.slice(0, 3).map((r, i) => rowHTML(s, r, i)).join('') + '<div class="sl-row sl-blank" aria-hidden="true"></div>'.repeat(Math.max(0, 3 - m.length))
         : `<div class="sl-none">${can ? '目前沒有符合的公司' : ''}</div>`}</div>
     </article>`;
