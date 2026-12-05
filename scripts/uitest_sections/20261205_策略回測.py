@@ -164,7 +164,7 @@ def t_strat_bt_1205(b, base, code):
         _bt_ok(f"{T} 切 3 年再回測：期間鈕變 {on3}、交易次數 {n1} → {n3} 有變（期間拉長訊號變多）", on3 == ["3 年"] and not r3["err"] and n3 > n1, [r1["n"], r3["n"], r3["err"]])
 
     # ---------------------------------------------------------- 加基本面條件 → 回測鈕反灰、寫原因
-    fid = "pe"   # F 批後 roe／gm 等已能回測；估值（pe）仍反灰
+    fid = "pepct"   # F 批後 roe／gm 等已能回測、G 批後 pe pb dy dv exd 也可回測；本益比位置（pepct）仍反灰
     xp_add(pg, f"fund:{fid}", 1800)
     wait_until(pg, "() => document.querySelector('#xbRun') && document.querySelector('#xbRun').getAttribute('aria-disabled') === 'true' && !!document.querySelector('#xbBlk li')", 20000)
     g = pg.evaluate("""() => ({ dis: document.querySelector('#xbRun').getAttribute('aria-disabled'), blk: [...document.querySelectorAll('#xbBlk li')].map(e => e.innerText.replace(/\\s+/g, ' ')),

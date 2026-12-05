@@ -1,5 +1,5 @@
 # 驗收段落「策略回測G批」（由 _uitest.py exec 載入）。2026-12-05 G 批前端：
-#   pe pb dy dv exd 解除回測反灰（估值旁註「本站自算」、除權息旁註「配股未做股本調整」）；
+#   pe pb dy dv exd 解除回測反灰（估值旁註「自行計算」、除權息旁註「配股…未做股本調整」）；
 #   績效卡下方「前段／後段」兩段分開顯示＋年化差警示旗標（⚠️）、期間不足 180 天不比較、筆數不足顯示「樣本不足」；回測區塊底部法遵小字。
 # 真操作：勾估值條件→回測→驗兩段卡；警示旗標分支用 TwXBt._inject 塞人造結果觸發（引擎只在真實資料年化差 >20 個百分點時才會 warn，不能指望剛好遇到）。
 # 借用「策略選股v2版面」段的 xp_open、xp_add 與「策略回測」段的 _bt_*（外掛段落共用全域，執行時才查名稱）。
@@ -15,13 +15,13 @@ def t_strat_btg_1205(b, base, code):
     wait_until(pg, "() => !!document.querySelector('#xbSet') && !!document.querySelector('#xbRun')", 20000)
     _bt_wait_ready(pg, 40000)
     g = pg.evaluate("() => ({ dis: document.querySelector('#xbRun').getAttribute('aria-disabled'), blk: document.querySelectorAll('#xbBlk li').length, gray: document.querySelectorAll('#cbChips .cb-card.xb-no').length, val: (document.querySelector('#xbValNote') || {}).innerText || '', div: !!document.querySelector('#xbDivNote') })")
-    _bt_ok(f"{T} 加「本益比」：回測鈕可按、沒有反灰名片、旁註「本站自算」（{g['val'][:20]}）", g["dis"] != "true" and g["blk"] == 0 and g["gray"] == 0 and "本站自算" in g["val"] and "自行計算" in g["val"] and not g["div"], g)
+    _bt_ok(f"{T} 加「本益比」：回測鈕可按、沒有反灰名片、旁註「自行計算」（{g['val'][:20]}）", g["dis"] != "true" and g["blk"] == 0 and g["gray"] == 0 and "自行計算" in g["val"] and "差異" in g["val"] and not g["div"], g)
     # 殖利率＋距除權息：加上配股註記，仍可回測
     xp_add(pg, "fund:dy")
     xp_add(pg, "news:exd")
     _bt_wait_ready(pg, 40000)
     g2 = pg.evaluate("() => ({ dis: document.querySelector('#xbRun').getAttribute('aria-disabled'), gray: document.querySelectorAll('#cbChips .cb-card.xb-no').length, n: document.querySelectorAll('#cbChips .cb-card').length, div: (document.querySelector('#xbDivNote') || {}).innerText || '' })")
-    _bt_ok(f"{T} 再加殖利率、距除權息（共 {g2['n']} 張）：仍可回測、旁註「配股未做股本調整」", g2["dis"] != "true" and g2["gray"] == 0 and g2["n"] >= 3 and "配股未做股本調整" in g2["div"], g2)
+    _bt_ok(f"{T} 再加殖利率、距除權息（共 {g2['n']} 張）：仍可回測、旁註「配股…未做股本調整」", g2["dis"] != "true" and g2["gray"] == 0 and g2["n"] >= 3 and "未做股本調整" in g2["div"], g2)
     # 只留本益比＋殖利率（距除權息「近期無」會讓名單太空）：移除 exd 條件，再真的回測
     pg.evaluate("() => { const cs = [...document.querySelectorAll('#cbChips .cb-card')]; const c = cs[cs.length - 1]; const x = c && c.querySelector('.cb-x'); if (x) x.click(); }")
     pg.wait_for_timeout(1500); _bt_wait_ready(pg, 40000)
@@ -70,6 +70,7 @@ def t_strat_btg_1205(b, base, code):
     pg.set_viewport_size({"width": 390, "height": 844}); pg.wait_for_timeout(600)
     mo = pg.evaluate("""() => { const d = document.documentElement; const s = document.querySelector('#xbSeg'); const f = (document.querySelector('#xbSeg .xb-sg') || {}).clientWidth || 0;
       return { page: d.scrollWidth <= d.clientWidth + 1, seg: !s || s.scrollWidth <= s.clientWidth + 1, w: f,
+        bad: [...document.querySelectorAll('#xbSeg *')].filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').slice(0, 3).map(e => e.tagName + '.' + e.className + ':' + e.scrollWidth + '>' + e.clientWidth),
         small: [...document.querySelectorAll('#xbSeg *, #xbLegal, #xbCNote *')].filter(e => e.children.length === 0 && e.textContent.trim() && parseFloat(getComputedStyle(e).fontSize) < 11).length }; }""")
     _bt_ok(f"{T} 手機 390：整頁沒有橫向捲軸、兩段卡不被裁、字不小於 11px", mo["page"] and mo["seg"] and mo["small"] == 0, mo)
     pg.close(); c.close()
