@@ -6282,3 +6282,4 @@ agent 改了 13 處，我合併後又補上漏掉的 2 處（`t_mlcc` 的回歸�
 - 這批只驗了：node --test workers/account-api/tests（269 過 0 紅）；pytest 116 紅＝與未改動基準完全相同（容器缺資料，非本批造成）；_uitest／_preview 沒跑：容器沒有 Python playwright（依規定不另裝），且本批只動 Worker、不動 site/。
 - 下一個減寫入候選（未做）：登入者每次心跳的 `UPDATE users SET ob` ＋ visits.ms（v3 包裝，每位登入者每分鐘 2 次寫）。
 - 提案寫在 docs/feature_proposals.md「2026-12-05 週報提案」。
+- 12-05 文章維修（site/articles.js）：桌機單張圖加寬度上限 440px（淺色 360px）與 70vh 高度上限、置中，手機與多張圖不變；長條圖深色主題軸標、數值標、圖例字色各升一階（淺色不變）。截圖在 docs/site_plan/fix_1205_articles/。這批只驗了：文章相關截圖＋淺色比對（容器無 playwright 的 python 版，_preview／_uitest 丟 Actions）；全在 site/** 跳過 pytest。
