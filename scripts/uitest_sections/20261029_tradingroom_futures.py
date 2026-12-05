@@ -63,10 +63,14 @@ def t_futures_1029(b, base, code):
         ok(f"{T}（{W}）回測表五列 F0～F4，F2 標示採用", [r[0] for r in rows] == ["F0", "F1", "F2", "F3", "F4"] and [r[0] for r in rows if r[1]] == ["F2"], rows)
         # ⑤ 真資料只有 1 天 → 1月／3月／6月 反灰
         n_pts = len((d or {}).get("series") or [])
+        # 期間鈕規則是「日曆跨度 ≥ 28／84／168 天才可按」（futures.js drawPeriods），不是筆數；舊斷言用 30 筆當代理，資料累積到 29 天跨度後就對不上（2026-12-05 修）
+        import datetime as _dt
+        _ser = (d or {}).get("series") or []
+        span_days = (_dt.date.fromisoformat(_ser[-1]["d"]) - _dt.date.fromisoformat(_ser[0]["d"])).days if len(_ser) > 1 else 0
         per = pg.evaluate("() => [...document.querySelectorAll('#fuPer button')].map(x => [x.dataset.p, x.disabled, x.title, x.classList.contains('on')])")
         ok(f"{T}（{W}）期間鈕齊全，資料不足的反灰且有 title，「全部」預設選中且可按",
            [p[0] for p in per] == ["1m", "3m", "6m", "all"] and any(p[0] == "all" and not p[1] and p[3] for p in per)
-           and all((not p[1]) or p[2] for p in per) and (n_pts >= 30 or all(p[1] for p in per if p[0] != "all")), per)
+           and all((not p[1]) or p[2] for p in per) and all(p[1] == (need > span_days) for p, need in zip(per, [28, 84, 168, 0])), per)
         # 圖：兩條線
         ns = pg.evaluate("() => { const c = echarts.getInstanceByDom(document.getElementById('fuChart')); return c ? c.getOption().series.length : -1; }")
         ok(f"{T}（{W}）績效圖畫出兩條線（F2、0050 含息）", ns == 2, ns)
