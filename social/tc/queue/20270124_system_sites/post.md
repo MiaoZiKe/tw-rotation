@@ -1,8 +1,8 @@
 ---
 channel: tc
 status: approved
-scheduled_at:
-weekday:
+scheduled_at: 2027-01-24T17:00+08:00
+weekday: 日
 platforms: ig, threads
 media: video
 video: tech-system-sites.mp4
