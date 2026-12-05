@@ -273,3 +273,35 @@
 #v-explore .cb-ntn{margin:0 0 8px;font-size:12px;color:var(--ink-3)}
 #v-explore .cb-fc{font-style:normal;text-decoration:none;font-size:11px;font-weight:700;padding:0 6px;margin-right:5px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);vertical-align:1px}
 #v-explore .cb-fc-tech{color:#2f7de1;border-color:#2f7de1}#v-explore .cb-fc-fund{color:#18a05e;border-color:#18a05e}#v-explore .cb-fc-chip{color:#c26b00;border-color:#c26b00}#v-explore .cb-fc-news{color:#8a4fd1;border-color:#8a4fd1}
+
+/* ★ 2026-12-04 頂部分頁重做（Andy：「介面在優化 這樣不好看」）——只改視覺與排列，只在桌機（>640）；手機 html.m4 規則不動。
+   量測目標（桌機 1440）：第一層＝底線式分頁（高 40、選中 2px 主色底線＋700 粗體、數字 11.5px 灰徽章），整列一條 1px 分隔線；
+   第二層＝等寬分段切換（2×80、高 28、選中實心主色）併在同一列右側，旁邊是「子標籤」下拉；頁內大標題收成 sr-only（頁首已有「策略選股」），
+   單一面向不再重複區段標題（分頁已寫「基本面 8」）；說明小字改 title。 */
+@media (min-width:641px){
+  #v-explore .sl-head h2{margin:0 0 4px;min-height:18px;font-size:12px;line-height:18px}
+  #v-explore .sl-head h2 .sl-h2t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #v-explore .sl-head .xp-legal{margin-left:0}
+  #v-explore .sl-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line-2);margin:0 0 12px}
+  #v-explore #slChips.nbsw{flex:1 1 auto;min-width:0;gap:2px;padding:0;margin:0;z-index:auto;align-items:stretch}
+  #v-explore #slChips.nbsw>button{margin:0 0 -1px;padding:0 14px;height:40px;gap:6px;border:0;border-bottom:2px solid transparent;border-radius:0;
+    background:transparent;box-shadow:none;font-size:14px;font-weight:500;color:var(--ink-2)}
+  #v-explore #slChips.nbsw>button:hover{background:transparent;color:var(--ink);border-bottom-color:var(--line-2)}
+  #v-explore #slChips.nbsw>button.on{margin:0 0 -1px;padding:0 14px;background:transparent;box-shadow:none;color:var(--xp-acc);font-weight:700;border-bottom-color:var(--xp-acc)}
+  #v-explore #slChips.nbsw>button em{font-style:normal;font:600 11.5px/1 var(--mono,monospace);padding:3px 7px;border-radius:999px;background:var(--panel-3);color:var(--ink-3)}
+  #v-explore #slChips.nbsw>button.on em{background:color-mix(in srgb,var(--xp-acc) 14%,transparent);color:var(--xp-acc)}
+  #v-explore .sl-barr{display:flex;align-items:center;gap:12px;flex:none;padding-bottom:6px;min-width:0}
+  #v-explore .sl-barr .sl-tags{margin:0;gap:6px}
+  #v-explore .sl-barr .sl-pnote{max-width:190px}
+  #v-explore .sl-sub{display:inline-flex;flex-wrap:nowrap;gap:0;margin:0;padding:2px;border:1px solid var(--line-2);border-radius:9px;background:var(--panel-3)}
+  #v-explore .sl-sb{width:80px;height:28px;padding:0;border:0;border-radius:7px;background:transparent;font-size:13px;font-weight:600;color:var(--ink-2)}
+  #v-explore .sl-sb small{display:none}
+  #v-explore .sl-sb:hover:not(.on){background:var(--panel-2);color:var(--ink)}
+  #v-explore .sl-sb.on{background:var(--xp-acc);color:#fff}
+  #v-explore .sl-nb{border:0;background:transparent;padding:0;margin-bottom:12px}
+  #v-explore .sl-wall[data-one="1"] .sl-sech{display:none}
+  #v-explore .sl-wall[data-one="1"] .sl-sec{margin:0}
+  #v-explore .sl-sech{margin:2px 0 10px}
+}
+@media (min-width:641px) and (max-width:1180px){ #v-explore .sl-barr .sl-pnote{display:none} }
+@media (min-width:641px){ :root[data-theme="dark"] #v-explore .sl-sb.on{color:#1b1209} }

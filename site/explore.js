@@ -326,18 +326,29 @@
   const LEGAL = `<small class="xp-legal" role="note" id="xpLegal" title="條件篩選結果僅供研究，不構成投資建議；本站非證券投資顧問。名單依成交值排序，不是好壞名次。">${LEGAL_LINE}</small>`;
   function shellWall(root) {
     root.innerHTML = `
-      <div class="sl-head"><h2>選股策略：四個面向的條件篩選 ${LEGAL}</h2></div>
-      <div class="nbsw sl-chips" id="slChips" role="tablist" aria-label="策略分類"></div>
-      <div class="sl-sub" id="slSub" role="tablist" aria-label="系統預設或自訂"></div>
+      <div class="sl-head"><h2><span class="sl-h2t">選股策略：四個面向的條件篩選 </span>${LEGAL}</h2></div>
+      <div class="sl-bar">
+        <div class="nbsw sl-chips" id="slChips" role="tablist" aria-label="策略分類"></div>
+        <div class="sl-barr" id="slBarR"><div class="sl-sub" id="slSub" role="tablist" aria-label="系統預設或自訂"></div></div>
+      </div>
       <div class="nbbody sl-nb">${ST.sub === 'custom' ? '<section class="sl-combo" id="slCombo" aria-label="自訂組合篩選"></section>'
         : '<div class="sl-tags" id="slTags"></div><div class="sl-wall" id="slGrid"></div>'}</div>`;
+    placeTags();
+    if (!ST.mql) { ST.mql = window.matchMedia('(min-width:641px)'); ST.mql.addEventListener && ST.mql.addEventListener('change', placeTags); }
     root.onclick = onClick;
     if (!ST.ddDoc) { ST.ddDoc = true; document.addEventListener('pointerdown', (e) => { if (ST.dd && !e.target.closest('.sl-ddw')) { ST.dd = false; paintChips(); } }, true); }
+  }
+  /* ★ 2026-12-04（Andy：「介面在優化 這樣不好看」）桌機：「子標籤」下拉併到分頁列右側（跟「系統預設｜自訂」同一列，首屏多露出卡片）；
+     手機（≤640）維持原位（卡片牆容器裡），所以只在 >640 搬過去，視窗縮放時跟著搬。 */
+  function placeTags() {
+    const tg = $('#slTags'), bar = $('#slBarR'), nb = $('.sl-nb'); if (!tg || !bar || !nb) return;
+    const wide = window.matchMedia('(min-width:641px)').matches;
+    if (wide) { if (tg.parentNode !== bar) bar.insertBefore(tg, bar.firstChild); } else if (tg.parentNode !== nb) nb.insertBefore(tg, nb.firstChild);
   }
   /* ★ 2026-12-04 第二層分頁（Andy：每個面向再有兩個分頁，一個系統預設、一個自訂）：網址 #explore/<面向>[/custom]，重新整理停在原處 */
   function paintSub() {
     const el = $('#slSub'); if (!el) return;
-    el.innerHTML = [['sys', '系統預設'], ['custom', '自訂']].map(([k, t]) => `<button type="button" class="sl-sb${ST.sub === k ? ' on' : ''}" data-sub="${k}" role="tab" aria-selected="${ST.sub === k}">${t}${k === 'custom' ? ' <small>自己組條件</small>' : ' <small>系統整理的策略卡</small>'}</button>`).join('');
+    el.innerHTML = [['sys', '系統預設'], ['custom', '自訂']].map(([k, t]) => `<button type="button" class="sl-sb${ST.sub === k ? ' on' : ''}" data-sub="${k}" title="${k === 'custom' ? '自己組條件' : '系統整理的策略卡'}" role="tab" aria-selected="${ST.sub === k}">${t}${k === 'custom' ? ' <small>自己組條件</small>' : ' <small>系統整理的策略卡</small>'}</button>`).join('');
   }
   const hashOf = (cat, sub) => `#explore/${cat}${sub === 'custom' ? '/custom' : ''}`;
   function paintChips() {
@@ -354,7 +365,7 @@
     if (!$('#slTags')) return;
     $('#slTags').innerHTML = `<span class="sl-tl">子標籤</span><span class="sl-ddw"><button type="button" class="sl-dd${ST.tags.length ? ' on' : ''}" id="slTagDd" aria-haspopup="listbox" aria-expanded="${ST.dd}" title="${esc(lab)}">${esc(lab)} ▾</button>`
       + (ST.dd ? `<div class="sl-ddm" id="slTagMenu" role="listbox" aria-multiselectable="true"><div class="sl-ddl">${tags.map((t) => `<label class="sl-tag${ST.tags.includes(t) ? ' on' : ''}"><input type="checkbox" data-tag="${esc(t)}" ${ST.tags.includes(t) ? 'checked' : ''}>${esc(t)}</label>`).join('')}</div>`
-        + `<div class="sl-ddf"><button type="button" class="sl-ddclr" ${ST.tags.length ? '' : 'disabled'}>清除</button><button type="button" class="sl-ddok">完成</button></div></div>` : '') + '</span>' + (paramNote() ? `<span class="sl-pnote" id="slPNote" role="note">${esc(paramNote())}</span>` : '');
+        + `<div class="sl-ddf"><button type="button" class="sl-ddclr" ${ST.tags.length ? '' : 'disabled'}>清除</button><button type="button" class="sl-ddok">完成</button></div></div>` : '') + '</span>' + (paramNote() ? `<span class="sl-pnote" id="slPNote" role="note" title="${esc(paramNote())}">${esc(paramNote())}</span>` : '');
   }
   function rowHTML(s, r, i) {
     const k = keyOf(s), kv = k[1](r), open = ST.open[s.id] === r.code;
@@ -391,6 +402,7 @@
      點晶片只留那一區；「全部」就四區依序排。某區被子標籤篩到 0 張就整區不畫（不留空標題）。 */
   function paintGrid() {
     const cats = ST.cat === 'all' ? CATS.filter((c) => c[0] !== 'all') : [CBY[ST.cat] || CATS[1]];
+    $('#slGrid').dataset.one = ST.cat === 'all' ? '' : '1';   // 單一面向：分頁已寫「基本面 8」，桌機不再重複區段標題（CSS 收起，DOM 保留）
     $('#slGrid').innerHTML = cats.map(([k, en, zh, q]) => {
       const list = S_.filter((s) => s.cat === k && (!ST.tags.length || ST.tags.some((t) => s.tags.includes(t))));
       if (!list.length) return '';
