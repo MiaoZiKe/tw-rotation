@@ -1,6 +1,6 @@
 # IC-1 分鏡（流程總覽：一顆晶片要過哪幾關）
 
-依據：念稿 `script.md`（316 字）。步調照 Andy 12-05 新規：含停頓 **4.20–4.45 字／秒**、不准 atempo 放慢；換幕 0.95 秒（TECH_HOLD 0.80＋headSec 0.15）；一般鏡頭 ≥1.5 秒、公司卡 ≥2.0 秒；轉場 15 幀、推鏡 ramp 12 幀。配音後以實量 cue 重排，跑 `pace-check.py --profile=v7`（已是 4.20–4.45）。
+依據：念稿 `script.md`（322 字）。步調照 Andy 12-05 新規：含停頓 **4.20–4.45 字／秒**、不准 atempo 放慢；換幕 0.95 秒（TECH_HOLD 0.80＋headSec 0.15）；一般鏡頭 ≥1.5 秒、公司卡 ≥2.0 秒；轉場 15 幀、推鏡 ramp 12 幀。配音後以實量 cue 重排，跑 `pace-check.py --profile=v7`（已是 4.20–4.45）。
 做法照系統廠 S-07（ai-mp4 `videos/tech-system-compare/`：genscript.py＋gen-model.mjs 3D 站別＋2D HUD 卡），新片 slug＝`tech-ic-flow`。
 
 ## 主視覺概念：一條「晶片之路」
