@@ -939,7 +939,7 @@ def test_split_and_val_api_identical_python_node(parity, world):
         for seg in ("first", "second"):
             for k, v in ps[seg].items():
                 w = js_s[seg][k]
-                assert (v is None) == (w is None) and (v is None or v == pytest.approx(w, abs=1e-12, rel=1e-12)), (i, seg, k, v, w)
+                assert (v is None) == (w is None) and (v is None or (v == w if isinstance(v, str) else v == pytest.approx(w, abs=1e-12, rel=1e-12))), (i, seg, k, v, w)
         seen_comparable |= bool(ps["comparable"])
         seen_short |= not ps["comparable"]
     assert seen_comparable and seen_short, "兩種情形都要出現，對帳才不是空轉"
