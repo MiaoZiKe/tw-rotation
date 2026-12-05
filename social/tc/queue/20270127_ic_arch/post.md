@@ -31,3 +31,4 @@ hook_type: 問句
 - 12-06 有聲預覽 v1：ai-mp4 claude/tech-ic-arch（59c88381）renders/tech-ic-arch.voiced-v1.mp4，78.03 秒，md5 dfb1f8a2d3aaeef868d4d4aeecc200f3；配音 1 抽（男聲，tts-requests.json 1 筆）；原音 f0 119.4 Hz（低於 126–150，未升調）；含停頓 4.23 字／秒（atempo 1.015 只加快）；各關卡 0 error。讀音短檔 renders/voiced-v1-pron/（繞、鑰字首未達四聲門檻、重驗差 0.3，待人耳）。已交第七棒主控轉 Andy；升音高對照版 p107 製作中。
 - 待 Andy：選原音或升調版、聽讀音短檔、核准成片。核准後：成片＋cover.jpg＋md5＋抽幀入本資料夾、post.md status approved、寫精選文章 site/articles/tech/2027-01-27-tech-ic-arch.json（draft，#125 三方審）、推 main（不 force）、回報主控封存本室。
 - 12-06 升調對照版：ai-mp4 claude/tech-ic-arch（76265dc9）renders/tech-ic-arch.voiced-v1-p107.mp4，78.00 秒，md5 00c6b6daee25966f819fd38e1a7245ce，f0 128.3 Hz（×1.072，速度不變）；短檔 renders/voiced-v1-p107-pron/。已交第七棒主控，待 Andy 二選一＋核准。
+- 12-06 Andy（經第七棒主控轉）：選**原音版 voiced-v1**（md5 dfb1f8a2…），升調 p107 作廢不用；#134 以後只交一版、語速再加快、念法要有起伏；#135 交件加跑靜止區域抖動檢查。→ 原音版抖動檢查進行中；入佇列等主控定新語速，若要加快只整篇加速、不重配。
