@@ -7,7 +7,7 @@
 | 3 | 處理器核心、USB 等很多晶片都要的區塊可以付授權費買現成（矽智財），通常已驗證 | SemiWiki〈Semiconductor Interface IP wiki〉https://semiwiki.com/wikis/semiconductor-ip-wikis/semiconductor-interface-ip-wiki/（USB、PCIe、DDR 等介面 IP） | Design & Reuse USB PHY 目錄 https://www.design-reuse.com/ip/116-interface-controller-phy-ip/usb/usb%20phy/；SemiWiki〈Semiconductor IP wiki〉（可重複使用、預先驗證的設計） | 高 |
 | 4 | 買哪些區塊要在規劃／分區時決定；買來的區塊接口（匯流排）要相容 | Cadence 部落格〈make vs buy vs re-use〉https://community.cadence.com/cadence_blogs_8/b/fv/posts/how-will-high-level-synthesis-affect-the-make-vs-buy-vs-re-use-decision（SoC 規劃時決定自製或購買） | SemiWiki 晶心科演講整理 https://semiwiki.com/ip/andes-technology/364460-navigating-soc-tradeoffs-from-ip-to-ecosystem/（選處理器 IP 要看匯流排相容 AXI／AHB） | 中高（「格局要配合它」是我們的白話整理） |
 | 5 | 晶心科：賣 RISC-V 處理器核心的矽智財公司（台股 6533） | 科技新報 2019-08-26 https://technews.tw/2019/08/26/andes-technology-devours-arm-market/ | SemiWiki 晶心科公司頁 https://semiwiki.com/wikis/company-wikis/andes-technology-wiki；官網 https://www.andestech.com/en/ | 高 |
-| 6 | 力旺：賣嵌入式非揮發性記憶體矽智財，用途含存識別／加密資料、參數設定（台股 3529，上櫃） | 鉅亨網公司簡介 https://www.cnyes.com/twstock/3529/company/profile | Design & Reuse〈Quantum tunneling mechanism in NeoFuse〉https://www.design-reuse.com/articles/49296/quantum-tunneling-mechanism-in-neofuse.html（存程式碼、識別或加密資料、時序與參數設定） | 高 |
+| 6 | 力旺：賣嵌入式非揮發性記憶體矽智財，用途含存識別／加密資料、參數設定（台股 3529，上櫃） | 力旺官網 https://www.ememory.com.tw/（發文前開一次確認；原引鉅亨網個股頁，法遵 12-06 必改 1 撤下） | Design & Reuse〈Quantum tunneling mechanism in NeoFuse〉https://www.design-reuse.com/articles/49296/quantum-tunneling-mechanism-in-neofuse.html（存程式碼、識別或加密資料、時序與參數設定） | 高 |
 
 ## 對草稿的更正
 - 草稿「連接 USB、接記憶體這些區塊……台灣的力旺、晶心科就在賣這種區塊」會讓人以為力旺賣 USB／記憶體介面。查證：力旺賣的是晶片內部存少量資料（金鑰、設定值）的記憶區塊，晶心科賣處理器核心。念稿改成各講各的。

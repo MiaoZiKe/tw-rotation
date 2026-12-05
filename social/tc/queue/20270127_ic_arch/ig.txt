@@ -18,8 +18,8 @@
 ・程式語言寫的是行為，之後再轉成線路＝新思科技〈什麼是 RTL 設計〉https://www.synopsys.com/zh-tw/glossary/what-is-register-transfer-level-design.html、〈什麼是合成〉https://www.synopsys.com/zh-tw/glossary/what-is-synthesis.html
 ・USB 等常見現成區塊＝SemiWiki 介面 IP 說明 https://semiwiki.com/wikis/semiconductor-ip-wikis/semiconductor-interface-ip-wiki/、Design & Reuse 目錄 https://www.design-reuse.com/ip/116-interface-controller-phy-ip/usb/usb%20phy/
 ・規劃時決定買或自己做、接口要相容＝Cadence 部落格 https://community.cadence.com/cadence_blogs_8/b/fv/posts/how-will-high-level-synthesis-affect-the-make-vs-buy-vs-re-use-decision、SemiWiki 晶心科演講整理 https://semiwiki.com/ip/andes-technology/364460-navigating-soc-tradeoffs-from-ip-to-ecosystem/
-・晶心科＝科技新報 https://technews.tw/2019/08/26/andes-technology-devours-arm-market/、SemiWiki 公司頁 https://semiwiki.com/wikis/company-wikis/andes-technology-wiki
-・力旺＝鉅亨網公司簡介 https://www.cnyes.com/twstock/3529/company/profile、Design & Reuse NeoFuse 技術文 https://www.design-reuse.com/articles/49296/quantum-tunneling-mechanism-in-neofuse.html
+・晶心科＝晶心科官網 https://www.andestech.com/en/、SemiWiki 公司頁 https://semiwiki.com/wikis/company-wikis/andes-technology-wiki
+・力旺＝力旺官網 https://www.ememory.com.tw/、Design & Reuse NeoFuse 技術文 https://www.design-reuse.com/articles/49296/quantum-tunneling-mechanism-in-neofuse.html
 ・格局、施工說明、樂高零件包是我們的比喻
 影片為示意動畫，畫面程式碼非真實設計；商標屬各公司所有。
 
