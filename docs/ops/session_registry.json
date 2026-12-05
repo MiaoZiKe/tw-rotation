@@ -1,6 +1,6 @@
 {
   "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
-  "updated_at": "2026-12-05T10:30+08:00",
+  "updated_at": "2026-12-05T15:21+08:00",
   "roles": {
     "主控": {
       "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -50,7 +50,7 @@
         "②影片 S-05 機櫃": "session_018gakVSSGLfFa3Hvhodj5Q6",
         "②輪播 台積電系列": "session_018gakVU3GY59NuuGxAKaY84",
         "②影片 S-06 機房": "session_018gakVTJHQ3rampxUH4mmNZ",
-        "②影片 S-07 系統廠比較": "session_018gakVTsPiiyBpQZUR5xeMJ"
+        "②影片 S-07 系統廠比較": "session_018gakVRBWoW5YM3dm44uN5B"
       },
       "triggers": {
         "trig_01VJAFA3MJfbExpZwiGpc1oB": "②發文監工 17:47／18:47／22:47",
@@ -67,7 +67,11 @@
       "archived_children": {
         "②影片 S-02 參考設計": "session_018gakVUyvedzMPEoCCHKytf（已入 main，封存）",
         "②影片 S-03 準系統": "session_018gakVRBu7KwsDNxi9Y2XFA（已入 main，封存）",
-        "②影片 S-04 整機": "session_018gakVRqyL2wDLLDWWYWYAN（已入 main b4b905808，封存）"
+        "②影片 S-04 整機": "session_018gakVRqyL2wDLLDWWYWYAN（已入 main b4b905808，封存）",
+        "②影片 S-07 第一棒": "session_018gakVTsPiiyBpQZUR5xeMJ（前文 64 萬換手，封存）"
+      },
+      "child_triggers": {
+        "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
       }
     },
     "④頻道主控": {
@@ -126,7 +130,8 @@
     "trig_011apDJo9Bn6f7AHFhsAvHby",
     "trig_014FApeJ5UMnmJqzqad6Y9vj",
     "trig_01LfFe3pVaYagz2syGx5nARR",
-    "trig_01RGpg5aBaCGwCcRTxv5XWQt 用量監工舊版（12-05 停用）"
+    "trig_01RGpg5aBaCGwCcRTxv5XWQt 用量監工舊版（12-05 停用）",
+    "trig_018jTbEXnsgh5q6JAjGxZ5yv"
   ],
   "note_20261205_rotation": "12-05 04:15 Andy「照原規定換」：②、④頻道主控換第二棒，排程新建改綁、舊排程停用；前棒 VSPUf、VSazC 交接後封存。",
   "note_20261205_ch2_third": "12-05 清晨②頻道主控換第三棒 session_018gakVT1sff2LS2ypn9PsUA：排程三個新建改綁、舊三個停用；S-04 入 main 後封存，接著開 S-07。"
