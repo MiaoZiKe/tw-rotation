@@ -26,3 +26,4 @@ hook_type: 問句
 - 無聲預覽 v1：AI-Mp4 claude/tech-ic-arch 5570c97e；renders/series2 分支 renders/tech-ic-arch.v1.mp4（75.27 秒，md5 5d949ae1d6496cb82ed28ed27c946ac2）；聯絡表 videos/tech-ic-arch/contact-sheet-v1.jpg。
 - CEO 看聯絡表退件：畫面出處列寫「research.md 出處 N」（內部檔名上片，#7），改成實際機構名；開場「（無出處：開場問句）」整行拿掉。力旺 LOGO 取不到（官網 403、Commons 無檔），公司卡用文字，照 11-23 文章慣例。
 - 待辦：改出處列→v2 渲染→合併獨立審查（機構＋物理＋外觀，#131④）→配音 1 抽→有聲預覽、pace-check、重疊逐幀、抽格→交②主控（分支＋路徑＋md5）→Andy 核准→入佇列＋精選文章 JSON。
+- 12-06 無聲 v2（ai-mp4 renders/series2 renders/tech-ic-arch.v2.mp4，md5 cf13a7cc…）：出處列已改機構名；合併獨立審查第 1 輪不過（機構 6／物理 7／外觀 5／細節 6，review_silent_v2.md），8 條必改已交製作出 v3，v3 後送第 2 輪（#131④ 最多 2 輪）。
