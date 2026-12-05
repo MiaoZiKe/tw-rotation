@@ -1,6 +1,6 @@
 {
  "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
- "updated_at": "2026-12-05T23:10+08:00",
+ "updated_at": "2026-12-05T23:15+08:00",
  "roles": {
   "主控": {
    "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -42,17 +42,17 @@
    }
   },
   "②頻道主控": {
-   "session_id": "session_018gakVV5ZjLw8oYS5jGPYRG",
-   "since": "2026-12-05T19:08+08:00",
+   "session_id": "session_018gakVUhg6nSMFRooauzMow",
+   "since": "2026-12-05T23:05+08:00",
    "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
    "children": {
     "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH",
     "②輪播 台積電系列": "session_018gakVU3GY59NuuGxAKaY84"
    },
    "triggers": {
-    "trig_01WYENmjRJpbb9batqJQzKR6": "②發文監工 17:47／18:47／22:47",
-    "trig_01CuosUcVTbABBG5d8bwR2dV": "②到點補發 18:07",
-    "trig_01EBzgL1ecTXWHMdCfd1H4Cj": "②每週一檢討會 10:07"
+    "trig_01VWgRF772gGQBLQogirYL9K": "②發文監工 17:47／18:47／22:47",
+    "trig_01CvQG8xdTrPzdhVGRtMZtqh": "②到點補發 18:07",
+    "trig_01FQgnnux1wGm9wgzEc4cSBy": "②每週一檢討會 10:07"
    },
    "previous": [
     "session_018gakVRfRKsx69Ua57XuLBm",
@@ -60,7 +60,8 @@
     "session_018gakVTjKYJQPQXVGG4Uvzy",
     "session_018gakVS5QiwrCgbYo9YpDgU",
     "session_018gakVT1sff2LS2ypn9PsUA",
-    "session_018gakVVEiPVZsrrbGZ4A1iQ"
+    "session_018gakVVEiPVZsrrbGZ4A1iQ",
+    "session_018gakVV5ZjLw8oYS5jGPYRG"
    ],
    "video_rooms_rule": "2026-12-05 Andy：一個影片主題一個子聊天室，Andy 核准後封存；同時製作室最多 3 個；依序開 S-04→S-07；TTS 由②主控統一配給",
    "archived_children": {
