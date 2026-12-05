@@ -20,6 +20,6 @@ export function makeHub(env = {}) {
   };
   let alarm = null;
   const state = { storage: { sql, getAlarm: async () => alarm, setAlarm: async (t) => { alarm = t; } } };
-  const hub = new Hub(state, env);
+  const hub = new Hub(state, { COUNT_FLUSH_MS: '0', ...env }); // 測試預設計數立即寫（要測緩衝的自己帶 COUNT_FLUSH_MS）
   return { hub, db, state, getAlarm: () => alarm };
 }

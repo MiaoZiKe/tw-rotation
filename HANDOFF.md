@@ -6270,3 +6270,9 @@ agent 改了 13 處，我合併後又補上漏掉的 2 處（`t_mlcc` 的回歸�
 - 另 3 項斷言過時：台指期期間鈕規則是日曆跨度 ≥28／84／168 天（futures.js），舊斷言用 30 筆當代理 → 改驗跨度；標準策略 std_trust 網頁 82 筆 vs 結果檔 81（結果檔 dataThrough 11-27，快取資料較新）→ 允許資料較新時多 ≤2 筆。
 - 順手修：`uitest_section.yml` 帶 --json 時失敗明細被吞（只看到各段個數）→ 現在從 uitest_result.json 印出。
 - **這批驗了**：交易練習室 全段 0（run 47464268994）、桌機守門1008 0（run 47464276368）。commit d5ff313c、8c18dfd89、b87f94951。未動 explore 策略選股 v2。
+
+## 2026-12-05 週六網站週報＋自主優化（分支 claude/weekly-1205 → main）
+- 會員 Worker（workers/account-api/worker.js）：usage／ev2／hstat 計數改「記憶體合併、最多 60 秒寫一次」；關分頁、任何非心跳請求（最外層 fetch 包裝）、alarm（最晚約 70 秒）都會先寫入。代價：物件被回收時最後不到 1 分鐘的不具名統計可能丟。env.COUNT_FLUSH_MS 可調（0＝舊行為）；harness.mjs 測試預設 0。新測試 tests/countbuf.test.mjs。
+- 這批只驗了：node --test workers/account-api/tests（269 過 0 紅）；pytest 116 紅＝與未改動基準完全相同（容器缺資料，非本批造成）；_uitest／_preview 沒跑：容器沒有 Python playwright（依規定不另裝），且本批只動 Worker、不動 site/。
+- 下一個減寫入候選（未做）：登入者每次心跳的 `UPDATE users SET ob` ＋ visits.ms（v3 包裝，每位登入者每分鐘 2 次寫）。
+- 提案寫在 docs/feature_proposals.md「2026-12-05 週報提案」。
