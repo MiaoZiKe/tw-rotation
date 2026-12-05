@@ -52,7 +52,7 @@
         "②輪播 台積電系列": "session_018gakVU3GY59NuuGxAKaY84",
         "②影片 IC-1 晶片流程總覽": "session_018gakVTuirosCAcvtD2uJJn",
         "②影片 IC-2 晶片規格書": "session_018gakVUwSKmE2RRPzAsEL5q",
-        "②影片 IC-3 電路藍圖": "session_018gakVUQzFACCuCAxZcLjP7"
+        "②影片 IC-3 電路藍圖": "session_018gakVSkr3L6rMTDE1nZaKG（接手室，12-06 開；上一室 session_018gakVUQzFACCuCAxZcLjP7 前文滿停工）"
       },
       "triggers": {
         "trig_018Hsqy9wq5QK8gsL4kXGmGN": "②發文監工 17:47／18:47／22:47",
@@ -77,7 +77,8 @@
         "②影片 S-07 第一棒": "session_018gakVTsPiiyBpQZUR5xeMJ（前文 64 萬換手，封存）",
         "②影片 S-06 機房": "session_018gakVTJHQ3rampxUH4mmNZ（定稿 3cfeb059b、排 2027-01-24 17:00 db4ef517f，12-05 封存）",
         "②影片 S-05 機櫃": "session_018gakVSSGLfFa3Hvhodj5Q6（定稿 c52e73a41、排 2027-01-21 18:00，配音紀錄 AI-Mp4 fa24051，12-05 封存）",
-        "②影片 S-07 系統廠比較": "session_018gakVRBWoW5YM3dm44uN5B（定稿 45226eb81、排 2027-01-22 17:00，系統廠篇完結，12-05 封存）"
+        "②影片 S-07 系統廠比較": "session_018gakVRBWoW5YM3dm44uN5B（定稿 45226eb81、排 2027-01-22 17:00，系統廠篇完結，12-05 封存）",
+        "②影片 IC-3 電路藍圖（第一室）": "session_018gakVUQzFACCuCAxZcLjP7（前文超過 25 萬交接，待封存）"
       },
       "child_triggers": {
         "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
