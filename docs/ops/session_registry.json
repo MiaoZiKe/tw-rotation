@@ -44,8 +44,8 @@
       "children": {}
     },
     "②頻道主控": {
-      "session_id": "session_018gakVUhg6nSMFRooauzMow",
-      "since": "2026-12-05T23:05+08:00",
+      "session_id": "session_018gakVSg72iAsnAXj3a3RM1",
+      "since": "2026-12-06T01:45+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
         "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH",
@@ -55,9 +55,9 @@
         "②影片 IC-3 電路藍圖": "session_018gakVUQzFACCuCAxZcLjP7"
       },
       "triggers": {
-        "trig_01VWgRF772gGQBLQogirYL9K": "②發文監工 17:47／18:47／22:47",
-        "trig_01CvQG8xdTrPzdhVGRtMZtqh": "②到點補發 18:07",
-        "trig_01FQgnnux1wGm9wgzEc4cSBy": "②每週一檢討會 10:07"
+        "trig_018Hsqy9wq5QK8gsL4kXGmGN": "②發文監工 17:47／18:47／22:47",
+        "trig_01CYmSK3nbhwh4abHiVdqbfQ": "②到點補發 18:07",
+        "trig_01BZM8mhh6JModcBjM7J5Dk8": "②每週一檢討會 10:07"
       },
       "previous": [
         "session_018gakVRfRKsx69Ua57XuLBm",
@@ -66,7 +66,8 @@
         "session_018gakVS5QiwrCgbYo9YpDgU",
         "session_018gakVT1sff2LS2ypn9PsUA",
         "session_018gakVVEiPVZsrrbGZ4A1iQ",
-        "session_018gakVV5ZjLw8oYS5jGPYRG"
+        "session_018gakVV5ZjLw8oYS5jGPYRG",
+        "session_018gakVUhg6nSMFRooauzMow（第六棒，前文約 24.5 萬交棒，12-06 封存；舊排程 trig_01VWg…／trig_01CvQ…／trig_01FQg… 已停用）"
       ],
       "video_rooms_rule": "2026-12-05 Andy：一個影片主題一個子聊天室，Andy 核准後封存；同時製作室最多 3 個；依序開 S-04→S-07；TTS 由②主控統一配給",
       "archived_children": {
