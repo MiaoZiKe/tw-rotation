@@ -337,3 +337,9 @@
   1. 發文工作流 tc_post.yml 每次有發出（含 FB 補發），tc_post.py 自動跑 scripts/tc_article_sync.py：文章寫 social 欄＋「延伸閱讀」前的「發布紀錄」節（發布時間、Instagram／Threads／Facebook 連結），回寫步驟一起 commit site/articles/tech。檢查：發文後該篇 JSON 有 social.ig，Actions 紀錄有「精選文章已寫上影片網址」。
   2. 交發文包時：影片轉檔放 site/media/tech/<佇列日期>v_<代號>/video.mp4＋cover.jpg（約 850kbps、8MB 上下），跑 `python scripts/tc_article_sync.py` 會自動補「看影片」區塊；改排程日期後也跑一次，文章 date 自動對齊 scheduled_at。
   3. 腳本印「頻道② 影片沒有網站文章」警告＝要寫文章（目前：12-31 下游總覽、1-23 上游總覽），發文前補齊。
+
+## #134（12-05 Andy）配音不用再問我
+- 原話：「同意送 IC-1 配音 1 次 為何需要我同意，寫進規則 直接做出來你這樣是浪費時間」。
+- 規則：科技透明圈影片三審過就直接送配音（一支只抽 1 次），不再回頭問 Andy，也不要叫主控去問。
+- 卡點：本室權限系統曾擋下 `node scripts/tts-take.mjs` 指令，Claude 不能自行改權限設定。要一勞永逸，需由 Andy 在 Claude Code 權限設定加放行規則（見下）。
+- 技術：直接用 node 跑配音腳本要帶 `NODE_USE_ENV_PROXY=1`，否則繞過代理回「API key not valid」（不會產生錄音、不算抽次）。
