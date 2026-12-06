@@ -318,6 +318,24 @@
   },
   {
    "t": "h",
+   "text": "看影片"
+  },
+  {
+   "t": "mp4",
+   "src": "media/tech/20270126v_ic_spec/video.mp4",
+   "title": "想清楚要做什麼：晶片的規格書",
+   "note": "影片 1080×1920；影片為示意動畫，非實際比例。",
+   "poster": "media/tech/20270126v_ic_spec/cover.jpg"
+  },
+  {
+   "t": "cover",
+   "src": "media/tech/20270126v_ic_spec/cover.jpg",
+   "alt": "想清楚要做什麼：晶片的規格書：影片封面",
+   "title": "想清楚要做什麼：晶片的規格書",
+   "note": "影片封面原圖（1080×1920），可直接下載。"
+  },
+  {
+   "t": "h",
    "text": "對你代表什麼"
   },
   {
