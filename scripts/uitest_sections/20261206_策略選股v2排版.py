@@ -96,7 +96,7 @@ def t_strat_v2_1206(b, base, code):
     ok(f"{T} 未回測前右欄只放佔位說明、沒有任何數字卡", L["hint"] and L["cards"] == 0, L)
     ok(f"{T} 結果表寬度 ≥ 所在欄寬的 90%（不再只占一半）", L["twW"] and L["blW"] and L["twW"] >= L["blW"] * 0.9, [L["twW"], L["blW"]])
     cv = pg.evaluate("""() => { const tw = document.querySelector('#cbRes .cb-tw'), c = [...document.querySelectorAll('#cbRes td.cb-v')].slice(0, 5);
-      return { over: tw ? tw.scrollWidth - tw.clientWidth : -1, cut: c.filter(e => e.scrollWidth > e.clientWidth + 1).length, n: c.length }; }""")
+      return { over: tw ? tw.scrollWidth - tw.clientWidth : -1, cut: c.filter(e => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1).length, n: c.length }; }""")
     ok(f"{T} 左欄結果表 1 個條件時條件欄完整顯示（表不超出左欄、條件格不被截，可換行）", cv["over"] <= 1 and cv["n"] > 0 and cv["cut"] == 0, cv)
     mm = pg.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
     ok(f"{T} 1440 寬沒有橫向捲軸", mm <= 1, mm)
