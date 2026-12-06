@@ -1,6 +1,6 @@
 {
   "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
-  "updated_at": "2026-12-07T01:22+08:00",
+  "updated_at": "2026-12-07T01:35+08:00",
   "roles": {
     "主控": {
       "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -54,8 +54,8 @@
       }
     },
     "②頻道主控": {
-      "session_id": "session_018gakVUrYe1nc2Pd3rj5smu",
-      "since": "2026-12-07T00:10+08:00",
+      "session_id": "session_018gakVVY2gwaMtWUGrQnan7",
+      "since": "2026-12-07T01:35+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
         "②輪播第二棒": "session_018gakVShSQFy4yBs6oaRcBa（待命）",
@@ -68,6 +68,7 @@
         "trig_01DAMjefrCTyRLoydiWcHc2Y": "②每週一檢討會 10:07"
       },
       "previous": [
+        "session_018gakVUrYe1nc2Pd3rj5smu（第十四棒，前文約 22.5 萬交棒，12-07 封存；排程三個由總主控改綁第十五棒）",
         "session_018gakVRfRKsx69Ua57XuLBm",
         "session_018gakVRxi9Y6SJ72XNT5zrz",
         "session_018gakVTjKYJQPQXVGG4Uvzy",
