@@ -21,3 +21,9 @@
 ## 注意
 - 容器 main 本機分支會與 origin 分歧：用 `git checkout -B main origin/main`。
 - 推 main 前 git grep 金鑰；只動文章與社群檔可跳 pytest（回報寫明）；推完跑 python scripts/deploy_wait.py --branch main，兩站 ✅ 才回報。
+
+## 更新（12-07 02:40 台北）：成品已完成，只剩兩站 ✅ 與回報
+- 已推 main：c03add7a（文章＋佇列＋approved）、46d27e66（待核准表）。三方審皆「修改後通過」，必改已改，見 social/tc/queue/20270131_ic_tapeout/article_review.md。
+- 影片壓縮後 4820108 位元組（約 700kbps），md5 為原片 bfc166471f73fb828c6776432ca64fd9（佇列檔）。
+- 待辦：`python scripts/deploy_wait.py --branch main`（容器打不開兩站，腳本背景跑中，pid 另查），兩站印 ✅ 才回報第十六棒主控 session_018gakVVCFZitJpUBa2qJRPY。
+- 回報需附：commit、✅ 時間、三方審結論、文章網址 https://liguligu-puipui.com/#article/tech-ic-tapeout、md5、壓縮後大小、發文前人工核對事項（出處網址、「很早」旁白）。
