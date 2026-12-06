@@ -817,6 +817,13 @@ def test_下市名單解析與回補逐檔記done(monkeypatch):
     monkeypatch.setattr(run_backfill, "_save_progress", lambda p: None)
     prog = {"complete": {}, "done": {}}
     assert run_backfill.backfill_delisted(prog) is True
-    assert appended == [("price_daily", 1)]
+    # 2026-12-06：名單先落地 delisted_info（補下市股名稱），再逐檔回補價量
+    assert appended == [("delisted_info", 2), ("price_daily", 1)]
     assert prog["done"] == {"delisted_px:3333": True, "delisted_px:1234": True}
     assert prog["complete"]["delisted_px"]["done"] is True
+    assert prog["complete"]["delisted_names"]["done"] is True
+    # 價量已補完、只差名單的舊進度：只落地名單、不重抓價量
+    appended.clear()
+    prog2 = {"complete": {"delisted_px": {"done": True}}, "done": {}}
+    assert run_backfill.backfill_delisted(prog2) is True
+    assert appended == [("delisted_info", 2)]

@@ -1,5 +1,12 @@
 # HANDOFF.md — 目前進度（接手先讀這份）
 
+## 2026-12-06 策略選股出現「3068」沒名稱（⑤維修子聊天室）
+- 根因：3068 美磊（Goodinfo 查證）2018-06-06 後無成交、已下市；湖裡留著歷史日 K（回測用），build_payload 把它當活股算進市場寬度、candidates.json、explore.json；company_info 只有現役公司，所以只剩代號、漲跌「—」、現價是 2018 年的 121.0。
+- 普查（湖到 2026-12-04）：233～234 檔最後成交早於近 10 個交易日；其中 58 檔完全沒名稱（全是下市股）。
+- 修法：build_payload `STALE_DAYS=10` 標 stale → 不進寬度／候選／選股（個股頁照做、搜尋點得進去）；`_fill_names` 名稱後備＝delisted_info（新表，run_backfill.backfill_delisted 落地 FinMind 下市名單，旗標 complete.delisted_names）→ 價量表名稱。backfill.yml 閘門加 delisted_names，下一輪回補會抓一次名單。
+- 待追：Actions 下一輪回補後確認 stocks.json「名稱＝代號」從 58 降到 0（容器連不到 FinMind，本機仍 58）。
+- 這批只驗：pytest 全套（3 失敗＋5 錯誤為 main 原有：test_ligu_comments、test_ligu_video_queue、缺 yfinance）、build_payload、_preview、_uitest「選股策略1005、個股、排序、新-產業與個股」。截圖 docs/site_plan/fix_1206_stockname/。
+
 ## 2026-12-05 頻道② 影片寫進精選文章（Andy「新增的頻道文章 影片記得在精選文章寫上」）
 - 新增 scripts/tc_article_sync.py＋tests/test_tc_article_sync.py；tc_post.py 有發出（含 FB 補發）就自動跑，tc_post.yml 回寫步驟多 add site/articles/tech。
 - 已補：11-15 2 奈米～12-05 光罩-1 共 22 篇加 social 欄與「發布紀錄」（IG／Threads／FB 連結）；主機板、S-01、S-02、S-04 轉檔放 site/media/tech/ 並補「看影片」區塊；1/1 晶圓切割～1/15 銅箔與玻纖布 15 篇文章 date 對齊順延後發文日（lessons #129②；本條 lessons #133）。
