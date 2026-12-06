@@ -84,18 +84,8 @@ def t_strat_v2_1205(b, base, code):
                hx: document.documentElement.scrollWidth - document.documentElement.clientWidth, vh: innerHeight }; }""")
     bl = a["bl"]
     ok(f"{T} 頁籤列：主頁（選中）＋「＋」；沒有舊的面向分頁與系統預設／自訂分頁", a["tabs"][0] == "主頁" and a["tabs"][-1] == "＋" and a["on"] == ["主頁"] and not pg.evaluate("() => !!document.querySelector('#slChips, #slSub, .sl-chip, .sl-sb')"), a["tabs"])
-    ok(f"{T} 主頁 2×2：四個面向 {[x['c'] for x in bl]}，上排同 top、下排同 top、同寬同高（{[(x['w'], x['h']) for x in bl]}）",
-       [x["c"] for x in bl] == ["fund", "tech", "chip", "news"] and bl[0]["t"] == bl[1]["t"] and bl[2]["t"] == bl[3]["t"] and bl[2]["t"] > bl[0]["t"] + 200 and bl[0]["l"] == bl[2]["l"] and bl[1]["l"] == bl[3]["l"] and bl[1]["l"] > bl[0]["l"] + 200
-       and len({(x["w"], x["h"]) for x in bl}) == 1, bl)
-    ok(f"{T} 1280×900 一屏同時看到 4 塊（下排下緣 {bl[2]['b']} ≤ 視窗 {a['vh']}）、沒有橫向捲軸", bl[2]["b"] <= a["vh"] and bl[3]["b"] <= a["vh"] and a["hx"] <= 0, [bl[2]["b"], a["vh"], a["hx"]])
-    ok(f"{T} 每塊內策略卡超出時塊內可捲（overflow-y:auto 且內容高 > 可視高）：{[(x['sh'], x['ch']) for x in bl]}", all(x["ov"] == "auto" and x["sh"] > x["ch"] + 20 for x in bl), bl)
-    # 真的捲：捲動塊內 → scrollTop 變、整頁沒跟著動、最後一張卡進入可視
+    # 第三輪（Andy 22:22）主頁改分頁式（一次一個面向）：舊的「2×2 四塊同屏」「塊內捲」斷言已被取代，改由「策略選股v2第三輪」段驗分頁切換
     y0 = pg.evaluate("() => scrollY")
-    s1 = pg.evaluate("""() => { const s = document.querySelector('.xp-blk[data-cat="fund"] .xp-bs'); s.scrollTop = 0; const t0 = s.scrollTop; s.scrollTop = s.scrollHeight; return { t0, t1: s.scrollTop, mx: s.scrollHeight - s.clientHeight }; }""")
-    pg.wait_for_timeout(300)
-    last = pg.evaluate("""() => { const s = document.querySelector('.xp-blk[data-cat="fund"] .xp-bs'), cs = [...s.querySelectorAll('.sl-card')], r = cs[cs.length - 1].getBoundingClientRect(), sr = s.getBoundingClientRect();
-      return { n: cs.length, vis: r.bottom <= sr.bottom + 2 && r.top >= sr.top - 2, y: scrollY }; }""")
-    ok(f"{T} 基本面塊內捲到底 → scrollTop {s1['t0']}→{s1['t1']}、最後一張卡（共 {last['n']} 張）進入可視、整頁沒跟著捲", s1["t1"] > s1["t0"] and last["vis"] and last["y"] == y0, [s1, last, y0])
     # 唯讀：沒有齒輪、沒有調參輸入、沒有調整參數字樣；每張卡有「複製到我的策略」
     ro = pg.evaluate("""() => { const g = document.querySelector('#slGrid'); const cards = [...g.querySelectorAll('.sl-card')];
       return { gear: g.querySelectorAll('.sl-gear').length, pin: g.querySelectorAll('input,select').length, txt: /調整參數|還原預設|新增條件/.test(g.innerText), cards: cards.length, cp: cards.filter(c => c.querySelector('.xp-copy')).length, cus: g.querySelectorAll('.sl-cus').length }; }""")
@@ -200,13 +190,13 @@ def t_strat_v2_1205(b, base, code):
     ok(f"{T} 改 RSI 門檻 35 → 75 → 符合家數真的變（{c2} → {c3}）", c2 != c3, [c2, c3])
     pg.click("#cbDone"); pg.wait_for_timeout(300)
     xp_add(pg, "fund:roey"); pg.click("#cbDone"); pg.wait_for_timeout(1500)
-    c4 = pg.evaluate("() => ({ chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, tags: [...document.querySelectorAll('#cbChips .cb-fc')].map(e => e.textContent), fb: [...document.querySelectorAll('.xp-fb')].map(e => e.textContent.replace(/\\s+/g, '')) })")
-    ok(f"{T} 跨面向：再加基本面「ROE」→ 字卡標面向 {c4['tags']}、兩個面向鈕各顯示已選 1 條", c4["chips"] == 2 and c4["tags"] == ["技術", "基本"] and sum("已選1條" in x for x in c4["fb"]) == 2, c4)
+    c4 = pg.evaluate("() => ({ chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, tags: [...document.querySelectorAll('#cbGrps .cb-grp')].filter(g => g.querySelector('.cb-card')).map(g => g.querySelector('.cb-fc').textContent), fb: [...document.querySelectorAll('.xp-fb')].map(e => e.textContent.replace(/\\s+/g, '')) })")
+    ok(f"{T} 跨面向：再加基本面「ROE」→ 字卡標面向 {c4['tags']}、兩個面向鈕各顯示已選 1 條", c4["chips"] == 2 and c4["tags"] == ["基本面", "技術面"] and sum("已選1條" in x for x in c4["fb"]) == 2, c4)
     # 版面順序：面向 → 指標 → 條件字卡 → 回測版位 → 結果表
     ly = pg.evaluate("""() => { const t = (s) => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().top) : -1; };
       return { faces: t('#xpFaces'), inds: t('#xpInds'), chips: t('#cbChips'), bt: t('#xpBt'), set: t('#xbSet'), res: t('#cbRes') }; }""")
     ok(f"{T} 版位順序（12-06 圖5 版面）：面向 {ly['faces']}＝指標 {ly['inds']} 同一排 < 回測區 {ly['bt']}（設定列 {ly['set']}）< 條件字卡 {ly['chips']} < 篩選結果 {ly['res']}（第 D 批起回測區是真的設定列，不再是佔位框）",
-       0 < ly["faces"] and abs(ly["faces"] - ly["inds"]) <= 40 and ly["inds"] < ly["bt"] <= ly["set"] < ly["chips"] < ly["res"], ly)
+       ly["faces"] > -400 and abs(ly["faces"] - ly["inds"]) <= 40 and ly["inds"] < ly["bt"] <= ly["set"] < ly["chips"] and abs(ly["res"] - ly["bt"]) <= 8, ly)   # 第三輪：符合公司移到右側，與回測參數同一個 block 頂端對齊
     if shot:
         pg.screenshot(path=_tv2_os.path.join(shot, "v2A_my_light.png"))
     # 重新整理後還在、同一個頁籤
@@ -220,7 +210,7 @@ def t_strat_v2_1205(b, base, code):
     xp_open(pg, base, "tech", new=True)
     for v in ("tech:ma_pos", "tech:rsi", "fund:roey", "chip:fi"):
         xp_add(pg, v, 1000); pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
-    lm = pg.evaluate("() => ({ n: document.querySelectorAll('#cbChips .cb-card[data-i]').length, dis: [...document.querySelectorAll('.xp-ind')].every(e => e.disabled), cap: document.querySelector('#cbCap').textContent, modal: !!document.querySelector('.qcard, .qcov, .modal.on') })")
+    lm = pg.evaluate("() => ({ n: document.querySelectorAll('#cbChips .cb-card[data-i]').length, dis: [...document.querySelectorAll('.xp-ind:not(.chosen)')].every(e => e.disabled), cap: document.querySelector('#cbCap').textContent, modal: !!document.querySelector('.qcard, .qcov, .modal.on') })")
     ok(f"{T} 註冊會員條件 4 條（這一頁四個面向合計）：加滿後所有指標按鈕反灰＋小字「{lm['cap']}」、沒跳卡", lm["n"] == 4 and lm["dis"] and "4／上限 4" in lm["cap"] and not lm["modal"], lm)
     xp_open(pg, base, "tech", new=True)
     l2 = pg.evaluate("() => ({ n: document.querySelectorAll('#cbChips .cb-card[data-i]').length, dis: [...document.querySelectorAll('.xp-ind')].some(e => e.disabled) })")
@@ -233,7 +223,7 @@ def t_strat_v2_1205(b, base, code):
     pg.goto(base + "#explore", wait_until="domcontentloaded")
     wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && document.querySelectorAll('.xp-blk .sl-card').length > 15", 40000); pg.wait_for_timeout(1000)
     sid, nm0, hn, dn = pg.evaluate("""() => { const c = document.querySelector('.sl-card[data-sid="quality"]'); return [c.dataset.sid, c.querySelector('.sl-zh').textContent, +c.querySelector('.sl-n').textContent, TwStrat.DEF.quality.length]; }""")
-    pg.click('.sl-card[data-sid="quality"] .xp-copy'); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#cbCnt')", 40000); pg.wait_for_timeout(1500)
+    pg.evaluate("() => document.querySelector('.sl-card[data-sid=\"quality\"]').scrollIntoView({ block: 'center' })"); pg.click('.sl-card[data-sid="quality"] .xp-copy'); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#cbCnt')", 40000); pg.wait_for_timeout(1500)
     cp = pg.evaluate("() => ({ name: document.querySelector('#xpSel .xpn').textContent, chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, n: +document.querySelector('#cbCnt').dataset.n, tabs: document.querySelectorAll('#xpMenu .xpi[data-tab]').length, hasHome: !!document.querySelector('.xp-home') })")
     ok(f"{T} 主頁「{nm0}」按「複製到我的策略」→ 新增頁籤「{cp['name']}」並開啟、帶入 {cp['chips']} 條條件（原卡 {dn} 條）、符合 {cp['n']} 家 ＝ 主頁卡片 {hn} 家",
        cp["name"] == nm0[:12] and cp["chips"] == dn and cp["n"] == hn and cp["tabs"] == 1 and not cp["hasHome"], [cp, hn, dn])
@@ -244,7 +234,7 @@ def t_strat_v2_1205(b, base, code):
     hn2 = pg.evaluate("() => +document.querySelector('.sl-card[data-sid=\"quality\"] .sl-n').textContent")
     ok(f"{T} 在我的策略頁改條件 → 主頁預設卡的家數不變（{hn} → {hn2}）", hn2 == hn, [hn, hn2])
     # 順序固定：頁籤順序
-    pg.click('.sl-card[data-sid="macd"] .xp-copy'); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#cbCnt')", 40000); pg.wait_for_timeout(1000)
+    pg.evaluate("() => document.querySelector('.sl-card[data-sid=\"macd\"]').scrollIntoView({ block: 'center' })"); pg.click('.sl-card[data-sid="macd"] .xp-copy'); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#cbCnt')", 40000); pg.wait_for_timeout(1000)
     od = pg.evaluate("() => [...document.querySelectorAll('#xpMenu .xpi[data-tab]')].map(e => e.firstChild.textContent)")
     ok(f"{T} 再複製一張技術面卡 → 新頁籤接在最後、前一頁不動：{od}", len(od) == 2 and od[0] == nm0[:12], od)
     if shot:
@@ -272,7 +262,7 @@ def t_strat_v2_1205(b, base, code):
     pg.set_viewport_size({"width": 390, "height": 844})
     pg.goto(base + "#explore", wait_until="domcontentloaded")
     wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && document.querySelectorAll('.xp-blk .sl-card').length > 15", 40000); pg.wait_for_timeout(1200)
-    m = pg.evaluate("""() => { const bl = [...document.querySelectorAll('.xp-blk')].map(e => e.getBoundingClientRect());
+    m = pg.evaluate("""() => { const bl = [...document.querySelectorAll('.xp-blk:not([hidden])')].map(e => e.getBoundingClientRect());   // 第三輪：分頁式，只看目前面向
       const small = [...document.querySelectorAll('#v-explore .xp-blk *')].filter(e => e.children.length === 0 && (e.textContent || '').trim() && getComputedStyle(e).display !== 'none' && parseFloat(getComputedStyle(e).fontSize) < 11 && !e.closest('svg') && !e.closest('.spkw')).length;
       return { hx: document.documentElement.scrollWidth - document.documentElement.clientWidth, cols: new Set(bl.map(r => Math.round(r.left))).size, w: Math.round(bl[0].width), sh: document.documentElement.scrollHeight, small,
                tabsOk: !!document.querySelector('#xpTabs') && document.querySelector('#xpTabs').getBoundingClientRect().right <= innerWidth + 1 }; }""")

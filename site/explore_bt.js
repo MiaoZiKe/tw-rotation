@@ -163,9 +163,11 @@
     const st = S();
     if (st.err) return `<p class="xb-err" id="xbErr" role="alert">${esc(st.err)}</p>`;
     const res = st.res; if (!res) return '<p class="xb-hint" id="xbHint">設好期間與出場規則後按「回測」，會用歷史資料模擬這組條件的進出場，並列出每一筆交易。</p>';
-    return `${cardHTML(res)}${segHTML(res)}<div class="xb-ch"><div id="xbEq" class="xb-cv" aria-label="淨值曲線（起始 100）與回撤"></div></div>
+    /* 第三輪（Andy 圖7＋補充）：左＝K 線圖（淨值回撤）＋其正下方逐筆交易（固定高度框內捲）；右＝績效數字卡＋前後兩段 */
+    return `<div class="xb-g"><div class="xb-gl"><div class="xb-ch"><div id="xbEq" class="xb-cv" aria-label="淨值曲線（起始 100）與回撤"></div></div>
       <div id="xbDetBox">${st.sel && res.byCode[st.sel] && window.TwXBtK ? window.TwXBtK.html(st.sel, res, nameOf) : ''}</div>
-      <h4 class="xb-h">逐筆交易<small class="xb-hs">　點某一檔 → 上方展開 K 線進出場標記與回撤</small></h4>${tradesHTML(res)}`;
+      <h4 class="xb-h">逐筆交易<small class="xb-hs">　點某一檔 → 上方展開 K 線進出場標記與回撤</small></h4>${tradesHTML(res)}</div>
+      <div class="xb-gr">${cardHTML(res)}${segHTML(res)}</div></div>`;
   }
   /* 12-06 排版（Andy 圖5）：左欄＝回測參數＋法遵說明（接著是條件鏈與名單，由 explore.js 排）；右欄＝績效卡、前後兩段、K 線與回撤、逐筆交易 */
   const bodyHTML = () => `<div class="xb-set" id="xbSet">${settingHTML()}</div>${blockHTML()}${condNoteHTML()}${progHTML()}<p class="xb-note">${NOTE}</p>`;
@@ -177,7 +179,7 @@
   }
   function htmlR() {
     const st = S(); if (st.open == null) st.open = (window.innerWidth || 1024) > 640;
-    return `<div class="xp-bt xp-btr" id="xpBtR" aria-label="回測績效"${st.open ? '' : ' hidden'}><div class="xb-hd xb-hdr"><b>回測績效</b><span>績效卡、前後兩段、淨值與回撤、逐筆交易</span></div>${bodyRHTML()}</div>`;
+    return `<div class="xp-bt xp-btr" id="xpBtR" aria-label="回測績效"${st.open ? '' : ' hidden'}><div class="xb-hd xb-hdr"><b>回測績效</b><span>淨值與回撤、逐筆交易、績效卡、前後兩段</span></div>${bodyRHTML()}</div>`;
   }
   function summaryLine() {
     const st = S();
@@ -229,15 +231,23 @@
   function repaintProg() { const p = $('#xbProg'), h = progHTML(); if (p) { if (h) p.outerHTML = h; else p.remove(); } else if (h) { const r = $('#xbCNote'); if (r) r.insertAdjacentHTML('afterend', h); } }
   function refreshRunBtn() { const b = $('#xbRun'), w = $('#xbWhy'); if (!b) return; const no = whyNo(); b.toggleAttribute('aria-disabled', !!no); if (b.getAttribute('aria-disabled') !== 'true') b.removeAttribute('aria-disabled'); if (w && no) w.textContent = no; }
 
-  /* 條件名片反灰＋寫原因（title 與下方清單同一句） */
+  /* 條件名片：不可回測＝醒目標籤（⚠ 不可回測，橘紅底白字＋邊框），不再反灰；原因放 title 與下方清單 */
   function decorate() {
     const b = blockedList(), map = {}; b.forEach((x) => { map[x.i] = x.reason; });
     document.querySelectorAll('#cbChips .cb-card[data-i]').forEach((el) => {
-      const i = +el.dataset.i, r = map[i];
+      const i = +el.dataset.i, r = map[i], tag = el.querySelector('.xb-tag');
       el.classList.toggle('xb-no', !!r);
-      if (r) el.setAttribute('data-btno', r); else el.removeAttribute('data-btno');
-      if (r) el.title = `不能回測：${r}`; else if (el.title && el.title.indexOf('不能回測') === 0) el.removeAttribute('title');
+      if (r) {
+        el.setAttribute('data-btno', r);
+        if (!tag) { const bd = el.querySelector('.cb-cbody'); if (bd) bd.insertAdjacentHTML('beforeend', '<b class="xb-tag" role="note">⚠ 不可回測</b>'); }
+        else tag.title = r;
+        el.title = `不能回測：${r}`;
+      } else {
+        el.removeAttribute('data-btno'); if (tag) tag.remove();
+        if (el.title && el.title.indexOf('不能回測') === 0) el.removeAttribute('title');
+      }
     });
+    window.dispatchEvent(new CustomEvent('tw:btblocked'));
   }
   function repaintCNote() { const e = $('#xbCNote'); if (e) e.outerHTML = condNoteHTML(); }
   async function recheck() {

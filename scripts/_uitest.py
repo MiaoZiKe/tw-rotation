@@ -25294,11 +25294,10 @@ def t_explore_1005(pg, base):
         pg.wait_for_timeout(800)
         r = pg.evaluate("() => ({sx: document.documentElement.scrollWidth, vw: innerWidth})")
         ok(f"[{tag} {w}] 整頁沒有橫向捲軸", r["sx"] <= r["vw"] + 1, r)
-        g = pg.evaluate("""() => { const cs = [...document.querySelectorAll('#slGrid .sl-card')];
-            const hs = cs.map(c => c.getBoundingClientRect().height), ws = cs.map(c => c.getBoundingClientRect().width);
-            const bl = [...document.querySelectorAll('.xp-blk')].map(b => Math.round(b.getBoundingClientRect().left));
-            return {cols: new Set(bl).size, dw: Math.max(...ws) - Math.min(...ws), n: cs.length}; }""")
-        ok(f"[{tag} {w}] 主頁 2 欄、所有卡同寬（差 ≤ 1px）", g["cols"] == 2 and g["dw"] <= 1, g)
+        g = pg.evaluate("""() => { const cs = [...document.querySelectorAll('#slGrid .xp-blk:not([hidden]) .sl-card')];
+            const ws = cs.map(c => c.getBoundingClientRect().width), ls = cs.map(c => Math.round(c.getBoundingClientRect().left));
+            return {cols: new Set(ls).size, dw: Math.max(...ws) - Math.min(...ws), n: cs.length}; }""")
+        ok(f"[{tag} {w}] 主頁（分頁式，12-06 第三輪）目前面向的卡多欄排、所有卡同寬（差 ≤ 1px）", g["cols"] >= 2 and g["dw"] <= 1, g)
     lg = pg.evaluate("""() => { const l = document.querySelector('#xpLegal'), h = document.querySelector('.sl-head h2');
         const r = l && l.getBoundingClientRect();
         return {inH: !!(l && h && h.contains(l)), txt: l ? l.textContent : '', title: l ? l.title : '', oneLine: r ? r.height < 24 : false,
@@ -37811,6 +37810,7 @@ def main() -> int:
               and "ERR_NAME_NOT_RESOLVED" not in m.text and "ERR_INTERNET_DISCONNECTED" not in m.text
               and "404" not in m.text and not _icon_pna_blank(m.text, pg.url) else None)
         pg.route("**/fonts.googleapis.com/**", lambda r: r.abort())
+        pg.add_init_script(_TAB_REVEAL_JS)
 
         for name in SECTION_NAMES:
             if not _selected(args, name):
@@ -58049,6 +58049,13 @@ def t_account_cloud(b, base):
 SUB_API = "https://sub.example.test"
 
 
+# 12-06 第三輪：選股主頁改分頁式（一次只顯示一個面向）。舊段落常先 scrollIntoView 某張策略卡再點它，
+# 這裡讓「卡在被收起的面向」時 scrollIntoView 先切到那個面向分頁，舊驗收照舊能操作（不改動任何斷言的語意）
+_TAB_REVEAL_JS = ("(function(){var o=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(a){"
+                  "try{var bl=this.closest&&this.closest('.xp-blk[hidden]');if(bl){var b=document.querySelector('.xp-ht-b[data-hface=\"'+bl.dataset.cat+'\"]');if(b)b.click();}}catch(e){}"
+                  "return o.call(this,a);};})();")
+
+
 def _sub_ctx(b, who, width=1440, feats=None, notices=None, lims=None, dq=None, owner=False, plan=None, perm_fail=False, touch=False):
     """who: None＝訪客、'member'、'admin'。回傳 (context, 送出的請求清單, 狀態)
     plan：/v1/perm/me 回的範本代號（預設 guest／free；熱力圖跳個股1008 用 plus／pro 驗「範本沒寫＝依身分給預設」）；
@@ -58119,6 +58126,7 @@ def _sub_ctx(b, who, width=1440, feats=None, notices=None, lims=None, dq=None, o
         route.fulfill(status=code, body=json.dumps(out), headers={"access-control-allow-origin": "*", "content-type": "application/json"})
 
     c = b.new_context(viewport={"width": width, "height": 900}, **({"has_touch": True, "is_mobile": True, "device_scale_factor": 2} if touch else {}))
+    c.add_init_script(_TAB_REVEAL_JS)
     c.add_init_script("window.TW_ACCOUNT_OVERRIDE = " + json.dumps({"api": SUB_API}) + ";"
                       + ("try { localStorage.setItem('tw.acct.tok', 'tok-test'); } catch (e) {}" if who else ""))
     c.route("**/fonts.googleapis.com/**", lambda r: r.abort())

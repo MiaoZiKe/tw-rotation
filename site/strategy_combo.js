@@ -14,6 +14,15 @@
   const TS = () => window.TwStrat;
   const faceOf = (c) => TS().faceOf(c);
   const SHORT = { tech: '技術', fund: '基本', chip: '籌碼', news: '消息' };
+  /* 12-06 第三輪（Andy）：指標清單與條件清單只顯示「簡稱」，完整名放 title；同一指標（indKey 相同）不可重複加入 */
+  const ABBR = { ma_pos: 'MA', ma_align: '均線排列', ma_cross: '均線交叉', k_level: 'K值', kd_cross: 'KD', rsi: 'RSI', rsi_cross: 'RSI交叉', macd: 'MACD', macd_cross: 'MACD交叉', boll: '布林', vol_ratio: '量比', ret_n: '漲跌幅', vola: '波動度', new_high: '新高', bias: '乖離',
+    roey: 'ROE逐年', epsy: '年EPS', gmq: '毛利率逐季', epsq: '季EPS', ryy: '營收年增逐月', dyy: '殖利率逐年', dcy: '股利逐年', roe: 'ROE', gm: '毛利率', eps_pos: '獲利', pe: '本益比', pepct: 'PE位置', ry: '營收', rs: '營收連增', rec: '營收新高', dy: '殖利率', dv: '連配息', pb: '淨值比', debt: '負債比',
+    fi: '外資', tr: '投信', tt: '法人', mb: '融資變化', sb: '融券變化', bg: '千張大戶變化', b4: '400張變化', bd: '法人連買', td: '投信連買', fd: '外資連買', ftd: '外投同買', big: '千張大戶', bw: '千張週變', bigw: '千張連增', b400: '400張大戶', b400w: '400張連增', mg5: '融資5日', ssr: '券資比', sbal: '融券餘額', r5: '5日漲跌',
+    nw: '新聞', mp: '重訊', bbn: '庫藏股重訊', cff: '法說', exf: '除權息', n7: '7日新聞', nr: '新聞熱度', conf: '法說會', confd: '距法說', thh: '題材熱度', thu: '題材資金', exd: '距除權息', npun: '非處置', ntc: '注意股', bb: '庫藏股' };
+  const abbrId = (id) => ABBR[id] || id;
+  const idOf = (c) => (c.t === 'f' || c.t === 's' ? c.f : c.t);
+  const abbrOf = (c) => abbrId(idOf(c));
+  const fullOf = (c) => { const T = TS(); return c.t === 's' ? T.SF[c.f].label : c.t === 'f' ? T.FIELDS[c.f].label : T.TYPES[c.t].name; };
   const ok = (v) => v != null && isFinite(v);
   const esc = (x) => String(x == null ? '' : x).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const n1 = (v, d) => (ok(v) ? Number(v).toFixed(d == null ? 1 : d) : '—');
@@ -152,7 +161,7 @@
     const dr = i < 0;
     const body = cat === 'tech' ? `<span class="cb-nm">${esc(TS().TYPES[c.t].name)}</span>${techTokens(c, i)}${tfSel(c, i)}` : fieldTokens(c, i);
     const note = cat === 'tech' ? tfNote(c) : '';
-    return `<div class="cb-r" data-i="${i}"><span class="cb-no">${dr ? '＋' : i + 1}</span><div class="cb-rt">${body}</div>
+    return `<div class="cb-r" data-i="${i}"><span class="cb-no${dr ? ' cb-ck' : ''}"${dr ? ' aria-hidden="true"' : ''}>${dr ? '☐' : i + 1}</span><div class="cb-rt">${body}</div>
       <div class="cb-err" role="alert"></div>${note ? `<div class="cb-note">${esc(note)}</div>` : ''}</div>
       <div class="cb-pf">${dr ? '<span>設好參數後按「加入」，才會多一條條件</span><button type="button" class="cb-btn cb-go" id="cbDraftAdd">加入</button><button type="button" class="cb-btn" id="cbDraftX">取消</button>' : '<span>改完即時重算</span><button type="button" class="cb-btn" id="cbDone">完成</button>'}</div>`;
   }
@@ -216,12 +225,21 @@
       <div class="cb-tf2"><span>顯示 ${rows.length}／${o.rows.length} 家，依近 20 日平均成交值排序（不是推薦名次）</span>${more}</div>`;
   }
   /* 字卡列：「全部 N 家」起點＋每條條件一張字卡（顯示篩到這一條還剩幾家，右上角 ✕ 刪除）；累計家數就在字卡上，不另排一列 */
+  const FACE_ORDER = ['fund', 'tech', 'chip', 'news'];
+  const FACE_ZH = { fund: '基本面', tech: '技術面', chip: '籌碼面', news: '消息面' };
   function chipsHTML(cat, o, cs) {
     const first = `<div class="cb-card cb-c0"><span class="cb-ct">全部</span><em data-n="${o.pool}">${o.pool.toLocaleString('en-US')} 家</em></div>`;
-    return first + cs.map((c, i) => `<div class="cb-card${ST.edit === i ? ' on' : ''}" data-i="${i}">
-      <button type="button" class="cb-cbody" data-edit="${i}" aria-expanded="${ST.edit === i}" title="點一下修改參數：${esc(condHead(c))}">
-        <span class="cb-ct"><i>${NUMS[i] || i + 1}</i>${allLike(cat) ? `<u class="cb-fc cb-fc-${faceOf(c)}">${SHORT[faceOf(c)]}</u>` : ''}${esc(cardText(c))}</span><em data-n="${o.steps[i] != null ? o.steps[i] : 0}">剩 ${(o.steps[i] || 0).toLocaleString('en-US')} 家</em></button>
-      <button type="button" class="cb-x" data-del="${i}" aria-label="刪除第 ${i + 1} 條條件" title="刪除這條條件">✕</button></div>`).join('');
+    const card = (c, i) => `<div class="cb-card${ST.edit === i ? ' on' : ''}" data-i="${i}" data-ind="${esc(idOf(c))}">
+      <button type="button" class="cb-cbody" data-edit="${i}" aria-expanded="${ST.edit === i}" title="${esc(fullOf(c))}：${esc(cardText(c))}（點一下修改參數）">
+        <span class="cb-ct"><i>${NUMS[i] || i + 1}</i>${allLike(cat) && !isTab(cat) ? `<u class="cb-fc cb-fc-${faceOf(c)}">${SHORT[faceOf(c)]}</u>` : ''}${isTab(cat) ? `<b class="cb-ab">${esc(abbrOf(c))}</b>` : esc(cardText(c))}</span><em data-n="${o.steps[i] != null ? o.steps[i] : 0}">剩 ${(o.steps[i] || 0).toLocaleString('en-US')} 家</em></button>
+      <button type="button" class="cb-x" data-del="${i}" aria-label="刪除第 ${i + 1} 條條件" title="刪除這條條件">✕</button></div>`;
+    if (!isTab(cat)) return first + cs.map(card).join('');
+    /* 兩層：面向標題＋該面向已選指標簡稱（基本｜技術｜籌碼｜消息四欄） */
+    const cols = FACE_ORDER.map((f) => {
+      const items = cs.map((c, i) => [c, i]).filter(([c]) => faceOf(c) === f);
+      return `<div class="cb-grp cb-g-${f}" data-face="${f}"><h5 class="cb-gh"><u class="cb-fc cb-fc-${f}">${FACE_ZH[f]}</u><span class="cb-gn">${items.length}</span></h5>${items.length ? items.map(([c, i]) => card(c, i)).join('') : '<span class="cb-g0">未選</span>'}</div>`;
+    }).join('');
+    return `${first}<div class="cb-grps" id="cbGrps">${cols}</div>`;
   }
   function capNote(cat) {
     const c = cap(), n = total();
@@ -385,7 +403,11 @@
   }
   /* 三欄版面：選指標＝建一份草稿放進參數欄（還沒加入）；加入＝寫進條件清單；取消＝丟掉草稿 */
   function draftStart(face, id) {
-    const cat = CTX.cat(); ST.edit = -1; ST.draft = { face, id, c: TS().newComboCond(face, id) };
+    const cat = CTX.cat();
+    /* 同一指標不可重複：已在清單裡就改成跳到那一條編輯，不新增第二條 */
+    const dup = conds(cat).findIndex((x) => idOf(x) === id && faceOf(x) === face);
+    if (dup >= 0) { ST.draft = null; ST.edit = dup; paintView(cat); paintPop(cat); return 'dup'; }
+    ST.edit = -1; ST.draft = { face, id, c: TS().newComboCond(face, id) };
     paintView(cat); paintPop(cat); return true;
   }
   function draftAdd() {
@@ -418,5 +440,5 @@
   }
   /* 開著通知的面向：網站載入約 5 秒後在背景載入選股資料並比對（不必先進選股頁） */
   setTimeout(() => { try { if (Object.keys(nf()).some((k) => nf()[k] && nf()[k].on) && window.TwExplore && window.TwExplore.bootCheck) window.TwExplore.bootCheck(); } catch (e) { /* 略 */ } }, 5000);
-  window.TwCombo = { checkAll, mount, draftStart, draftAdd, draftCancel, hasDraft: () => !!ST.draft, conds: (cat) => conds(cat), run, cap, addCond, full, repaint: (cat) => { paintAll(cat); refresh(cat); } };
+  window.TwCombo = { abbrId, idOf, checkAll, mount, draftStart, draftAdd, draftCancel, hasDraft: () => !!ST.draft, conds: (cat) => conds(cat), run, cap, addCond, full, repaint: (cat) => { paintAll(cat); refresh(cat); } };
 })();

@@ -3,17 +3,6 @@
 @media (max-width:640px){
   :root.m4 #v-explore .xp-home{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
   :root.m4 #v-explore .xp-blk{height:auto}
-  :root.m4 #v-explore .xp-bhw{flex-wrap:wrap;gap:0;cursor:pointer}
-  :root.m4 #v-explore .xp-bhw .xp-bh{flex:1;min-height:44px;align-items:center}
-  :root.m4 #v-explore .xp-bhw .xp-bh::after{content:'▾';margin-left:auto;color:var(--ink-3);font-size:14px}
-  :root.m4 #v-explore .xp-blk.open .xp-bhw .xp-bh::after{content:'▴'}
-  :root.m4 #v-explore .xp-blk:not(.open) .xp-tags,#v-explore .xp-blk:not(.open) .xp-bs{display:none}
-  :root.m4 #v-explore .xp-blk:not(.open){padding-bottom:0}
-  :root.m4 #v-explore .xp-blk:not(.open) .xp-bhw{border-bottom:0;margin-bottom:0}
-  :root.m4 #v-explore .xp-blk.open .xp-bhw{flex-direction:column;align-items:stretch}
-  :root.m4 #v-explore .xp-blk.open .xp-tags{flex:none;width:100%}
-  :root.m4 #v-explore .xp-blk.open .xp-bs{max-height:420px;flex:none}
-  :root.m4 #v-explore .xp-tg{height:32px}
   :root.m4 #v-explore .xp-tabs{flex-wrap:wrap}
   :root.m4 #v-explore .xp-sel{flex:1;min-width:0;max-width:none;height:44px}
   :root.m4 #v-explore .xp-tabw .xp-tnote{margin:0}

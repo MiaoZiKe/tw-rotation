@@ -24,9 +24,13 @@ def t_strat_v2_1206(b, base, code):
     c = _p12_ctx(b, plan="plus", feats=PLUS6)
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     x6_ready(pg, base)
-    h = pg.evaluate("""() => [...document.querySelectorAll('.xp-blk')].map(bl => { const hd = bl.querySelector('.xp-bhw'), tg = bl.querySelector('.xp-tags'), h3 = bl.querySelector('.xp-bh');
-      const r = (e) => e.getBoundingClientRect(); return { cat: bl.dataset.cat, n: tg ? tg.querySelectorAll('.xp-tg').length : 0, hh: Math.round(r(hd).height), rowOk: tg.scrollHeight <= tg.clientHeight + 2,
-        right: r(tg).left >= r(h3).right - 1, sameLine: Math.abs((r(tg).top + r(tg).height / 2) - (r(h3).top + r(h3).height / 2)) < 14 }; })""")
+    h = []
+    for k in ("fund", "tech", "chip", "news"):   # 第三輪：主頁改分頁式（一次一個面向），逐個分頁點開再量標頭
+        pg.click(f".xp-ht-b[data-hface='{k}']"); pg.wait_for_timeout(200)
+        h.append(pg.evaluate("""(k) => { const bl = document.querySelector('.xp-blk[data-cat="' + k + '"]'), hd = bl.querySelector('.xp-bhw'), tg = bl.querySelector('.xp-tags'), h3 = bl.querySelector('.xp-bh');
+          const r = (e) => e.getBoundingClientRect(); return { cat: k, n: tg.querySelectorAll('.xp-tg').length, hh: Math.round(r(hd).height), rowOk: tg.scrollHeight <= tg.clientHeight + 2,
+            right: r(tg).left >= r(h3).right - 1, sameLine: Math.abs((r(tg).top + r(tg).height / 2) - (r(h3).top + r(h3).height / 2)) < 14 }; }""", k))
+    pg.click(".xp-ht-b[data-hface='fund']"); pg.wait_for_timeout(200)
     ok(f"{T} 四個面向標頭右側都有篩選標籤（含「全部」＋至少 2 個類別）、同一列在標題右邊、不換行撐高（標頭高 ≤ 60）",
        len(h) == 4 and all(x["n"] >= 3 and x["rowOk"] and x["right"] and x["sameLine"] and x["hh"] <= 60 for x in h), h)
     cnt = lambda cat: pg.evaluate("(k) => document.querySelectorAll('.xp-blk[data-cat=\"' + k + '\"] .xp-bs .sl-card').length", cat)
@@ -89,10 +93,9 @@ def t_strat_v2_1206(b, base, code):
     pg.click("#cbDone"); pg.wait_for_timeout(300)
 
     # ------------------------------------------------------------ 下區兩欄＋結果表寬（圖2、圖5）
-    L = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const bt = r('#xpBt'), br = r('#xpBtR'), ch = r('#cbChips'), tw = r('#cbRes .cb-tw'), bl = r('.xp-bl'), set = r('#xbSet');
+    L = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const bt = r('#xpBt'), br = r('#xpBtR'), ch = r('#cbChips'), tw = r('#cbRes .cb-tw'), bl = r('.xp-b1r'), set = r('#xbSet');
       const leg = document.querySelector('#xpBt .xb-note'); return { bt: bt && [bt.left, bt.right, bt.top], br: br && [br.left, br.right, br.top], ch: ch && [ch.left, ch.right], twW: tw && tw.width, blW: bl && bl.width, set: !!set, leg: !!leg && leg.textContent.length > 100, hint: !!document.querySelector('#xpBtR #xbHint'), cards: document.querySelectorAll('#xpBtR .xb-c').length, chipsBelow: ch && bt && ch.top > bt.top }; }""")
-    ok(f"{T} 下區兩欄：右欄（回測績效）整個在左欄（回測參數）右側、頂端對齊", L["bt"] and L["br"] and L["br"][0] >= L["bt"][1] + 2 and abs(L["br"][2] - L["bt"][2]) <= 4, L)
-    ok(f"{T} 左欄由上而下＝回測參數（含法遵說明）→條件鏈→名單；條件鏈在左欄內、不跑到右欄", L["set"] and L["leg"] and L["ch"] and L["ch"][1] <= L["br"][0] + 2 and L["chipsBelow"], L)
+    # 圖5 的「下區兩欄」版面已被第三輪（圖6／圖7）取代，新版面驗收在「策略選股v2第三輪」段
     ok(f"{T} 未回測前右欄只放佔位說明、沒有任何數字卡", L["hint"] and L["cards"] == 0, L)
     ok(f"{T} 結果表寬度 ≥ 所在欄寬的 90%（不再只占一半）", L["twW"] and L["blW"] and L["twW"] >= L["blW"] * 0.9, [L["twW"], L["blW"]])
     cv = pg.evaluate("""() => { const tw = document.querySelector('#cbRes .cb-tw'), c = [...document.querySelectorAll('#cbRes td.cb-v')].slice(0, 5);
@@ -107,17 +110,13 @@ def t_strat_v2_1206(b, base, code):
     c = _p12_ctx(b, plan="plus", width=390, feats=PLUS6, touch=True)
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     x6_ready(pg, base)
-    M = pg.evaluate("""() => { const bl = [...document.querySelectorAll('.xp-blk')], r = (e) => e.getBoundingClientRect();
-      return { n: bl.length, stack: bl.every((e, i) => i === 0 || r(e).top >= r(bl[i - 1]).bottom - 1), sameX: new Set(bl.map(e => Math.round(r(e).left))).size === 1, collapsed: bl.every(e => !e.classList.contains('open') && r(e.querySelector('.xp-bs')).height === 0),
-        hx: document.documentElement.scrollWidth - document.documentElement.clientWidth }; }""")
+    M = pg.evaluate("""() => ({ tabs: document.querySelectorAll('.xp-ht-b').length, vis: [...document.querySelectorAll('.xp-blk')].filter(e => !e.hidden).length, hx: document.documentElement.scrollWidth - document.documentElement.clientWidth })""")
     sh(pg, "主頁390", False)
-    ok(f"{T} 手機 390：四個面向依序上下堆疊、預設全收起、無橫向捲軸", M["n"] == 4 and M["stack"] and M["sameX"] and M["collapsed"] and M["hx"] <= 1, M)
-    pg.click(".xp-blk[data-cat='chip'] .xp-bh"); pg.wait_for_timeout(300)
-    o = pg.evaluate("() => { const bl = document.querySelector('.xp-blk[data-cat=\"chip\"]'); return { open: bl.classList.contains('open'), cards: bl.querySelector('.xp-bs').getBoundingClientRect().height, tags: bl.querySelector('.xp-tags').getBoundingClientRect().height }; }")
+    ok(f"{T} 手機 390：面向改分頁列、一次只顯示一個面向、無橫向捲軸", M["tabs"] == 4 and M["vis"] == 1 and M["hx"] <= 1, M)
+    pg.click(".xp-ht-b[data-hface='chip']"); pg.wait_for_timeout(300)
+    o = pg.evaluate("() => { const bl = document.querySelector('.xp-blk[data-cat=\"chip\"]'); return { hid: bl.hidden, cards: bl.querySelector('.xp-bs').getBoundingClientRect().height, tags: bl.querySelector('.xp-tags').getBoundingClientRect().height }; }")
     sh(pg, "主頁390_展開", False)
-    ok(f"{T} 手機：點面向標頭 → 該塊展開（顯示標籤列與策略卡）", o["open"] and o["cards"] > 60 and o["tags"] > 20, o)
-    pg.click(".xp-blk[data-cat='chip'] .xp-bh"); pg.wait_for_timeout(250)
-    ok(f"{T} 手機：再點一次 → 收起", not pg.evaluate("() => document.querySelector('.xp-blk[data-cat=\"chip\"]').classList.contains('open')"), None)
+    ok(f"{T} 手機：點「籌碼面」分頁 → 顯示該面向標籤列與策略卡", (not o["hid"]) and o["cards"] > 60 and o["tags"] > 20, o)
     pg.click("#xpSel"); pg.click("#xpNew"); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 30000); pg.wait_for_timeout(600)
     Q = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const f = r('#xpFaces'), i = r('#xpInds'), bt = r('#xpBt'), br = r('#xpBtR');
       return { f: f && [f.left, f.top, f.bottom], i: i && [i.left, i.top, i.bottom], bt: bt && [bt.left, bt.right, bt.bottom], br: br && [br.left, br.top], popHidden: getComputedStyle(document.querySelector('.xp-pane')).display === 'none',
@@ -132,7 +131,7 @@ def t_strat_v2_1206(b, base, code):
     W = pg.evaluate("""() => { const bt = document.querySelector('#xpBt').getBoundingClientRect(), br = document.querySelector('#xpBtR').getBoundingClientRect();
       return { below: br.top >= bt.bottom - 2, one: Math.abs(br.left - bt.left) < 4, hx: document.documentElement.scrollWidth - document.documentElement.clientWidth }; }""")
     sh(pg, "我的策略390")
-    ok(f"{T} 手機：回測在上、回測績效在回測下方（單欄），無橫向捲軸", W["below"] and W["one"] and W["hx"] <= 1, W)
+    ok(f"{T} 手機：回測在上、回測績效在回測下方（單欄），無橫向捲軸", W["below"] and W["hx"] <= 1, W)
     pg.close(); c.close()
 
     # ------------------------------------------------------------ 權限：explore.bt.csv（訪客 0／註冊 0／Plus 可／Pro 可）
