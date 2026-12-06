@@ -320,6 +320,7 @@
       "拉線"
     ],
     "ic_signoff": [
+      "晶片驗收",
       "驗屋"
     ],
     "ic_tapeout": [
@@ -525,7 +526,7 @@
       "ic_arch": "謝謝留言！「畫藍圖：先分區，再用文字寫出電路，常用的買現成」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-arch",
       "ic_verify": "謝謝留言！「反覆檢查：設計最花時間的一關」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-verify",
       "ic_layout": "謝謝留言！「把藍圖排成電路圖：擺位置、拉線」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-layout",
-      "ic_signoff": "謝謝留言！「交件前最後驗收：驗屋，順便預留體檢孔」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-signoff",
+      "ic_signoff": "謝謝留言！「電路圖排好了，還要驗什麼？簽核四項，再預留檢修孔」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-signoff",
       "ic_tapeout": "謝謝留言！「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-tapeout",
       "ic_bringup": "謝謝留言！「第一批晶片回來：點亮、找問題、改版」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-bringup",
       "ic_mass": "謝謝留言！「放行量產：哪幾關可以整包交給別人做」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-mass",
@@ -868,7 +869,7 @@
         "已經將「把藍圖排成電路圖：擺位置、拉線」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-layout"
       ],
       "ic_signoff": [
-        "已經將「交件前最後驗收：驗屋，順便預留體檢孔」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-signoff"
+        "已經將「電路圖排好了，還要驗什麼？簽核四項，再預留檢修孔」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-signoff"
       ],
       "ic_tapeout": [
         "已經將「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-tapeout"
