@@ -57,8 +57,6 @@
       "since": "2026-12-06T22:51+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
-        "②輪播": "session_018gakVShSQFy4yBs6oaRcBa（第二棒，12-06 總主控開，sonnet）",
-        "②輪播（第一棒，保留開啟）": "session_018gakVRukY2kw7Ci8xG7PvH（Andy 要看內容，Andy 說可以才封存）",
         "②影片 IC-7 投片與光罩共乘": "session_018gakVRPYMkdoKB8iPqEx5B（12-06 20:43 開，sonnet；AI-Mp4 claude/tech-ic-tapeout，01-31 日 18:00）",
         "②影片鉤子修正室": "session_018gakVTG4wuHi7k5c1FRA9s（12-06 22:44 開，sonnet；hook-gate→IC-6 封面→IC-5 重做→IC-4 重做）"
       },
@@ -104,7 +102,9 @@
         "②影片 IC-3 電路藍圖（接手室）": "session_018gakVSkr3L6rMTDE1nZaKG（入佇列 20270127_ic_arch，main abdb864e，12-06 請總主控代封存）",
         "②影片 IC-1 整支重配": "session_018gakVUR4xULushFZjPzN48（12-06 收工，v2 353c5042 待 Andy 核准；請總主控封存）",
         "②影片 IC-6 簽核與可測試設計": "session_018gakVTVmDBF63Xok2pgaT1（交件 a44bfdcc、md5 cefe3993，12-06 待總主控代封存）",
-        "②影片 IC-4 驗證": "session_018gakVS3EFYRsP1Mv7Yv3r2（前文 23.5 萬，開頭不合規，12-06 令寫交接後停止，待封存；改由鉤子修正室重做）"
+        "②影片 IC-4 驗證": "session_018gakVS3EFYRsP1Mv7Yv3r2（前文 23.5 萬，開頭不合規，12-06 令寫交接後停止，待封存；改由鉤子修正室重做）",
+        "②輪播": "session_018gakVShSQFy4yBs6oaRcBa（第二棒，12-06 總主控開，sonnet）（12-06 23:05 依 Andy「沒用的聊天室關閉」封存）",
+        "②輪播（第一棒，保留開啟）": "session_018gakVRukY2kw7Ci8xG7PvH（Andy 要看內容，Andy 說可以才封存）（12-06 23:05 依 Andy「沒用的聊天室關閉」封存）"
       },
       "child_triggers": {
         "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
@@ -115,10 +115,7 @@
       "session_id": "session_018gakVSegDHFfZ7wiJzysMT",
       "since": "2026-12-05T01:33+08:00",
       "scope": "④談晴說礙全部；底下自開④Reels、④輪播兩個子聊天室",
-      "children": {
-        "④Reels": "session_018gakVR17iSx7TZ57vJE3Ji",
-        "④輪播": "session_018gakVSeGeaPadgM3Qkm52L"
-      },
+      "children": {},
       "triggers": {
         "trig_01VE3d5st5bANJibQgwZGcLT": "④中午輪播保底 12:41",
         "trig_01CgfiiYXwyWzXrdw9Cch5B1": "④留言回覆補跑 21:13／23:13",
@@ -129,7 +126,11 @@
         "session_018gakVSZVAL6vzC3eMoeAT9",
         "session_018gakVTzeXSDW2mudrj9cW6"
       ],
-      "note": "Andy 12-05：「談晴說礙 執行到 輪播 和 Reels 都發不完就先暫停」→ 佇列發完即停，不開新題"
+      "note": "Andy 12-05：「談晴說礙 執行到 輪播 和 Reels 都發不完就先暫停」→ 佇列發完即停，不開新題",
+      "archived_children": {
+        "④Reels": "session_018gakVR17iSx7TZ57vJE3Ji（12-06 23:05 依 Andy「沒用的聊天室關閉」封存）",
+        "④輪播": "session_018gakVSeGeaPadgM3Qkm52L（12-06 23:05 依 Andy「沒用的聊天室關閉」封存）"
+      }
     },
     "用量監工": {
       "session_id": "session_018gakVSRCqSuZ8abhC7HmrY",
