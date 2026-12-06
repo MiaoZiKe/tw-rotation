@@ -53,8 +53,8 @@
       }
     },
     "②頻道主控": {
-      "session_id": "session_018gakVRFMjLg1bw51pp4H4s",
-      "since": "2026-12-06T19:47+08:00",
+      "session_id": "session_018gakVTBPv8jXt3yGLEjgku",
+      "since": "2026-12-06T22:51+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
         "②輪播": "session_018gakVShSQFy4yBs6oaRcBa（第二棒，12-06 總主控開，sonnet）",
@@ -80,7 +80,8 @@
         "session_018gakVUWiXuBM9MQi7wPG44（第八棒，前文約 24.5 萬交棒，12-06 封存；舊排程 trig_01FGW…／trig_01XZ9…／trig_01QiV… 已停用）",
         "session_018gakVUzfJJinNf18YKMznM（第九棒，前文約 25 萬交棒，12-06 封存；舊排程 trig_019kp…／trig_01TQm…／trig_01CHK… 已停用）",
         "session_018gakVSiiYncRCLR6HiuCVE（第十棒，前文約 24 萬交棒，12-06 封存；舊排程 trig_011uV…／trig_017dh…／trig_01MSP… 已停用）",
-        "session_018gakVT4rW3mMzje1BtoBEb（第十一棒，前文到上限交棒，12-06 封存；舊排程 trig_012Ao…／trig_015QX…／trig_01BrF… 已由總主控改綁第十二棒）"
+        "session_018gakVT4rW3mMzje1BtoBEb（第十一棒，前文到上限交棒，12-06 封存；舊排程 trig_012Ao…／trig_015QX…／trig_01BrF… 已由總主控改綁第十二棒）",
+        "session_018gakVRFMjLg1bw51pp4H4s（第十二棒，前文約 23.5 萬交棒，12-06 封存；三個排程已由總主控改綁第十三棒）"
       ],
       "video_rooms_rule": "2026-12-05 Andy：一個影片主題一個子聊天室，Andy 核准後封存；同時製作室最多 3 個；依序開 S-04→S-07；TTS 由②主控統一配給",
       "archived_children": {
