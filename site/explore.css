@@ -518,3 +518,16 @@
 #v-explore .xp-br .xb-hdr{display:flex;align-items:center;gap:var(--sp-3);min-height:36px;cursor:default}
 #v-explore .xp-bl .xb-cv,#v-explore .xp-br .xb-cv{height:280px}
 #v-explore .xp-br .xb-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* 12-06 第二棒：我的策略兩欄後左欄只剩約一半寬，結果表條件欄被截（after_我的策略1440.png 右緣）。
+   只在桌機（≥641）左欄內：前四欄收窄、條件欄可換行（列高隨內容），每欄至少 170px；條件多時仍在 .cb-tw 內橫捲，不裁切。 */
+@media (min-width:641px){
+#v-explore .xp-bl .cb-tw{width:100%}
+#v-explore .xp-bl .cb-t{min-width:calc(330px + var(--cbn,1) * 170px)}
+#v-explore .xp-bl .cb-t col.cb-c-rk{width:34px}
+#v-explore .xp-bl .cb-t col.cb-c-co{width:126px}
+#v-explore .xp-bl .cb-t col.cb-c-px{width:82px}
+#v-explore .xp-bl .cb-t col.cb-c-sp{width:88px}
+#v-explore .xp-bl .cb-t th{white-space:normal;overflow-wrap:anywhere}
+#v-explore .xp-bl .cb-t td{height:auto;min-height:50px}
+#v-explore .xp-bl td.cb-v{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+}
