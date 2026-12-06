@@ -145,12 +145,13 @@
       }
     },
     "用量監工": {
-      "session_id": "session_018gakVVPvmzx7qq9gR5QRih",
-      "since": "2026-12-07T01:30+08:00",
+      "session_id": "session_018gakVTQBbY9mCwaTjzq3ot",
+      "since": "2026-12-07T03:40+08:00",
       "triggers": {
-        "trig_01KfTzxArpnbvQuapcxjTWmq": "用量監工 每 2 小時（第八棒常駐室，下次 02:13）"
+        "trig_01KfTzxArpnbvQuapcxjTWmq": "用量監工 每 2 小時（第九棒常駐室，下次 04:13；12-07 03:40 由第八棒改綁）"
       },
       "previous_triggers": [
+        "session_018gakVVPvmzx7qq9gR5QRih（第八棒，前文約 22 萬交棒，12-07 封存）",
         "session_018gakVSRCqSuZ8abhC7HmrY（第七棒，前文約 22 萬交棒，12-07 封存）",
         "trig_01Ufesfvvof9TcZ8qXiSLq9J（已停用：第六棒，session_018gakVQiw8oLbRxrwmccYcS 已封存）",
         "trig_01VLPU4YnHdeRiJvkmtkDTuH（已停用：第五棒，session_018gakVV1FmpW5p5Q5q5JNYP 已封存）",
