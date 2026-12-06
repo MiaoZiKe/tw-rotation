@@ -531,7 +531,7 @@
   text-decoration:none;font-size:var(--fs-sm);white-space:nowrap}
 .artlinks a::after{content:"›";color:var(--cyan)}
 .artlinks a:hover{border-color:var(--cyan)}
-.artimgs .aigw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:720px}.artimgs .aig{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink-2);font-size:12px;min-width:0}.artimgs .aig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:1px solid var(--line,rgba(127,127,127,.25));display:block}.artimgs.obj .aigw{grid-template-columns:repeat(var(--n,2),minmax(0,1fr));max-width:600px;gap:12px}.artimgs.obj .aig{color:var(--ink);font-size:var(--fs-sm);line-height:1.6;gap:6px}.artimgs.obj .aig img{aspect-ratio:4/3;object-fit:contain;padding:6px;box-sizing:border-box;background:color-mix(in srgb,var(--cyan) 8%,var(--panel));border-radius:12px}@media (max-width:640px){.artimgs.obj .aigw{grid-template-columns:minmax(0,1fr)}}.artimgs .aign{font-size:12px;color:var(--ink-2);margin-top:6px}.artxl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.artxl .lbl{font-size:13px;color:var(--ink-2);margin-right:4px}.artxl a{color:var(--cyan);font-size:14px;padding:4px 10px;border:1px solid var(--line,rgba(127,127,127,.3));border-radius:6px;text-decoration:none}.artsrc{margin:0;padding-left:1.4em;font-size:14px;line-height:1.7;color:var(--ink-2)}
+.artimgs .aigw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:720px}.artimgs .aig{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink-2);font-size:12px;min-width:0}.artimgs .aig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:1px solid var(--line,rgba(127,127,127,.25));display:block}.artimgs.obj .aigw{grid-template-columns:repeat(var(--n,2),minmax(0,1fr));max-width:600px;gap:12px}.artimgs.obj .aig{color:var(--ink);font-size:var(--fs-sm);line-height:1.6;gap:6px}.artimgs.obj .aig img{aspect-ratio:4/3;object-fit:contain;padding:6px;box-sizing:border-box;background:color-mix(in srgb,var(--cyan) 8%,var(--panel));border-radius:12px}@media (max-width:640px){.artimgs.obj .aigw{grid-template-columns:minmax(0,1fr)}}@media (min-width:641px){.artimgs .aigw.one{grid-template-columns:minmax(0,1fr);max-width:min(100%,440px);margin-inline:auto}.artimgs .aigw.one .aig{align-items:center;text-align:center}.artimgs .aigw.one .aig img{max-height:70vh;object-fit:contain}.artimgs:not(.obj) .aigw.one{max-width:min(100%,360px)}}.artimgs .aign{font-size:12px;color:var(--ink-2);margin-top:6px}.artxl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.artxl .lbl{font-size:13px;color:var(--ink-2);margin-right:4px}.artxl a{color:var(--cyan);font-size:14px;padding:4px 10px;border:1px solid var(--line,rgba(127,127,127,.3));border-radius:6px;text-decoration:none}.artsrc{margin:0;padding-left:1.4em;font-size:14px;line-height:1.7;color:var(--ink-2)}
 .artsrc li{margin:4px 0;overflow-wrap:anywhere}
 .artsrc a{color:var(--cyan)}
 .artmore{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--sp-2)}
@@ -2305,7 +2305,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
       case 'img': {
         const its = (Array.isArray(b.items) ? b.items : []).filter((x) => x && /^articles\/[a-z]{2,20}\/img\/(?:[a-z0-9_-]{1,30}\/)?[\w.-]{1,120}\.(jpg|jpeg|png|webp|svg)$/.test(String(x.src || '')));
         if (!its.length) return '';
-        return `<figure class="artfig artimgs${b.layout === 'obj' ? ' obj' : ''}" data-bi="${bi}">${b.title ? `<figcaption class="fh">${esc(b.title)}</figcaption>` : ''}<div class="aigw"${b.layout === 'obj' ? ` style="--n:${Math.min(its.length, 3)}"` : ''}>${its.map((x, i) => `<a href="${esc(x.src)}" target="_blank" rel="noopener" class="aig"><img src="${esc(x.src)}" alt="${esc(x.alt || `第 ${i + 1} 張`)}" loading="lazy" decoding="async"><span>${esc(x.cap || `${i + 1}／${its.length}`)}</span></a>`).join('')}</div>${b.note ? `<div class="aign">${esc(b.note)}</div>` : ''}</figure>`;
+        return `<figure class="artfig artimgs${b.layout === 'obj' ? ' obj' : ''}" data-bi="${bi}">${b.title ? `<figcaption class="fh">${esc(b.title)}</figcaption>` : ''}<div class="aigw${its.length === 1 ? ' one' : ''}"${b.layout === 'obj' ? ` style="--n:${Math.min(its.length, 3)}"` : ''}>${its.map((x, i) => `<a href="${esc(x.src)}" target="_blank" rel="noopener" class="aig"><img src="${esc(x.src)}" alt="${esc(x.alt || `第 ${i + 1} 張`)}" loading="lazy" decoding="async"><span>${esc(x.cap || `${i + 1}／${its.length}`)}</span></a>`).join('')}</div>${b.note ? `<div class="aign">${esc(b.note)}</div>` : ''}</figure>`;
       }
       /* 外部連結清單（例如本篇在 IG／Threads 的公開網址）：{t:'links', title?, items:[{label, url}]}，只收 http(s) */
       case 'links': {
@@ -2355,6 +2355,9 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     const CH = A.CH || {};
     const C = { hl: cssv('--amber', CH.amber || '#ffb454'),
       ink: cssv('--ink', CH.ink || '#fbfaf6'), ink2: cssv('--ink-2', CH.ink2 || '#c8d0e2'), ink3: cssv('--ink-3', CH.ink3 || '#9ba8c4'), line: cssv('--line', CH.line || '#26385f'), grid: cssv('--grid', CH.grid || 'rgba(255,255,255,.06)'), panel: cssv('--panel', '#142142') };
+    /* 12-05 深色主題文字對比：軸標、數值標、圖例的字各升一階（ink3→ink2、ink2→ink）；淺色主題維持原本那一階，外觀不變。線條與參考線仍用原色 */
+    const DARKT = document.documentElement.getAttribute('data-theme') !== 'light';
+    const TX2 = DARKT ? C.ink : C.ink2, TX3 = DARKT ? C.ink2 : C.ink3;
     const NF = A.NUM_FONT || 'monospace';
     const MF = A.MONO || NF;
     const CAT = [1, 2, 3, 4].map((k) => cssv('--cat-' + k, [CH.cyan, CH.violet, CH.amber, CH.lime][k - 1] || '#8fb2f2'));
@@ -2378,12 +2381,12 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
     const hl = new Set((Array.isArray(b.highlight) ? b.highlight : []).map(Number).filter((i) => i >= 0 && i < n));
     const marks = new Map(); (Array.isArray(b.marks) ? b.marks : []).forEach((m) => { if (m && m.text) { const i = x.indexOf(String(m.x)); if (i >= 0) marks.set(i, String(m.text)); } });
     const tipBase = Object.assign({}, A.tip || {}, { trigger: 'axis', triggerOn: 'mousemove|click' });
-    const axLab = { color: C.ink3, fontSize: 12, fontFamily: NF };
+    const axLab = { color: TX3, fontSize: 12, fontFamily: NF };
     /* 橫條的類別名（D 款：名稱在左、完整不截斷，黑體 ink2 —— 產業地圖「族群漲跌幅」同一組）。
        手機寬度有限：超過 7em 換行（不加省略號，字一個都不少）；桌機整段照寫，containLabel 自己留寬。 */
     const isNarrow = document.documentElement.classList.contains('m4') || window.innerWidth <= 640;
-    const catLabH = Object.assign({ color: C.ink2, fontSize: 12, fontFamily: 'Noto Sans TC, sans-serif' }, isNarrow ? { width: 96, overflow: 'break', lineHeight: 14 } : {});
-    const legend = (names) => (names.length > 1 ? { top: 0, left: 0, textStyle: { color: C.ink2, fontSize: 12 }, data: names } : undefined);   // 網站圖例（個股頁營收圖手機版同一組）
+    const catLabH = Object.assign({ color: TX2, fontSize: 12, fontFamily: 'Noto Sans TC, sans-serif' }, isNarrow ? { width: 96, overflow: 'break', lineHeight: 14 } : {});
+    const legend = (names) => (names.length > 1 ? { top: 0, left: 0, textStyle: { color: TX2, fontSize: 12 }, data: names } : undefined);   // 網站圖例（個股頁營收圖手機版同一組）
     const ser0 = b.series.filter((s) => s && Array.isArray(s.data)).slice(0, 4);
     const sName = (s, i) => String(s.name || ('系列' + (i + 1)));
 
@@ -2501,10 +2504,10 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
         names.push(sName(s, si));
         // 區間條＝D 款橫條：同一系列一個色（單系列 --cat-1），只圓右端；左端數字照舊在條內左側
         out.push({ name: sName(s, si) + '__base', type: 'bar', stack: 'r' + si, silent: true, itemStyle: { color: 'transparent' }, data: pr.map((p) => (p ? p[0] : null)),
-          label: { show: true, position: 'insideRight', color: C.ink2, fontSize: 12, fontFamily: MF, formatter: (q) => fmtN(q.value) }, tooltip: { show: false } });
+          label: { show: true, position: 'insideRight', color: TX2, fontSize: 12, fontFamily: MF, formatter: (q) => fmtN(q.value) }, tooltip: { show: false } });
         out.push({ name: sName(s, si), type: 'bar', stack: 'r' + si, emphasis: EMPH, data: pr.map((p, i) => (p ? { value: p[1] - p[0], _r: p, itemStyle: hl.has(i) ? hlStyle(true) : barSt(col, true) } : null)),
           itemStyle: { color: grad(col, true), borderRadius: cap(true, false) },
-          label: { show: true, position: 'right', color: C.ink2, fontSize: 12, fontFamily: MF, formatter: (q) => (q.data && q.data._r ? fmtN(q.data._r[1]) + unit : '') } });
+          label: { show: true, position: 'right', color: TX2, fontSize: 12, fontFamily: MF, formatter: (q) => (q.data && q.data._r ? fmtN(q.data._r[1]) + unit : '') } });
       });
       if (!isFinite(lo)) return null;
       const pad = Math.max((hi - lo) * 0.3, Math.abs(hi) * 0.05, 1);
@@ -2521,7 +2524,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
           const i = arr[0].dataIndex;
           return `<b>${esc(x[i])}</b>` + arr.map((p) => `<br>${p.marker}${esc(p.seriesName)}：${fmtN(p.data._r[0])} ～ ${fmtN(p.data._r[1])}${esc(unit)}`).join('') + (marks.has(i) ? `<br>◆ ${esc(marks.get(i))}` : '');
         } }),
-        xAxis: { type: 'value', min: mn, name: unit, nameLocation: 'end', nameTextStyle: { color: C.ink3, fontSize: 12 }, axisLabel: axLab, splitLine: { show: false }, axisLine: { show: false }, axisTick: { show: false } },
+        xAxis: { type: 'value', min: mn, name: unit, nameLocation: 'end', nameTextStyle: { color: TX3, fontSize: 12 }, axisLabel: axLab, splitLine: { show: false }, axisLine: { show: false }, axisTick: { show: false } },
         yAxis: { type: 'category', inverse: true, data: x, axisLabel: catLabH, axisTick: { show: false }, axisLine: { show: false } },
         series: out, timeGrid: false, m4dz: false,
       };
@@ -2547,8 +2550,8 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
         tooltip: Object.assign({}, tipBase, { axisPointer: { type: 'shadow' }, formatter: (ps) => { const p = noAux(Array.isArray(ps) ? ps : [ps])[0]; if (!p) return ''; const i = p.dataIndex;
           return `<b>${esc(x[i])}</b><br>${p.marker}${esc(p.seriesName)}：${fmtV(vals[i])}${esc(unit)}` + (marks.has(i) ? `<br>◆ ${esc(marks.get(i))}` : ''); } }),
         // D 款：不畫直格線、不畫數值軸線（產業地圖族群漲跌幅同一組）；有正有負時零軸那條用 ink3 1.5px 分正負
-        xAxis: logAx ? { type: 'log', logBase: 10, name: (unit ? unit + '・' : '') + '對數刻度', nameLocation: 'middle', nameGap: 26, nameTextStyle: { color: C.ink3, fontSize: 12 }, axisLabel: axLab, splitLine: { show: false }, axisLine: { show: false }, axisTick: { show: false } }
-          : Object.assign({ type: 'value', name: unit, nameTextStyle: { color: C.ink3, fontSize: 12 }, axisLabel: axLab, splitLine: { show: false }, axisLine: { show: false }, axisTick: { show: false } },
+        xAxis: logAx ? { type: 'log', logBase: 10, name: (unit ? unit + '・' : '') + '對數刻度', nameLocation: 'middle', nameGap: 26, nameTextStyle: { color: TX3, fontSize: 12 }, axisLabel: axLab, splitLine: { show: false }, axisLine: { show: false }, axisTick: { show: false } }
+          : Object.assign({ type: 'value', name: unit, nameTextStyle: { color: TX3, fontSize: 12 }, axisLabel: axLab, splitLine: { show: false }, axisLine: { show: false }, axisTick: { show: false } },
             /* 12-04 最長那根的數值標籤（例：4,650）會超出底軌末端：軸上限多留 15% 再取整（跟網站 theme4 長條同一招），標籤落在底軌內 */
             window.T4 && typeof window.T4.niceUp === 'function' ? { max: (v) => (v.max > 0 ? window.T4.niceUp(v.max * 1.15) : v.max) } : {}),
         yAxis: { type: 'category', inverse: true, data: x, axisLabel: catLabH, axisTick: { show: false },
@@ -2556,7 +2559,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
         series: [{ name: sName(s, 0), type: 'bar', emphasis: EMPH,
           data: vals.map((v, i) => { const d = { value: v, itemStyle: barItem(v, i) }; if (signed && v != null && v < 0) d.label = { position: 'left' }; return d; }),
           itemStyle: { color: grad(signed ? RISE : P[0], true) },
-          label: { show: true, position: 'right', color: C.ink2, fontSize: 12, fontFamily: MF, formatter: (q) => fmtV(q.value) + (marks.has(q.dataIndex) ? ' ◆' : '') } }].concat(aux ? [].concat(aux) : []),
+          label: { show: true, position: 'right', color: TX2, fontSize: 12, fontFamily: MF, formatter: (q) => fmtV(q.value) + (marks.has(q.dataIndex) ? ' ◆' : '') } }].concat(aux ? [].concat(aux) : []),
         timeGrid: false, m4dz: false,
       };
     }
@@ -2575,7 +2578,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
       const col = typ === 'bar' ? P[barK++ % P.length] : (anyBarS ? PL : P)[lineK++ % P.length];
       const vals = x.map((_, i) => num(s.data[i]));
       const sg = signed && typ === 'bar';      // 正負上色只套長條；同一張圖的折線照原本的色
-      const lab = { show: false, position: 'top', color: C.ink2, fontSize: 12, fontFamily: MF, formatter: (q) => (sg ? fmtS : fmtN)(q.value) };
+      const lab = { show: false, position: 'top', color: TX2, fontSize: 12, fontFamily: MF, formatter: (q) => (sg ? fmtS : fmtN)(q.value) };
       const o = { name: sName(s, si), type: typ, yAxisIndex: ax, itemStyle: { color: typ === 'bar' ? grad(sg ? RISE : col, false) : col }, label: lab,
         data: vals.map((v, i) => { const d = { value: v };
           if (sg) { d.itemStyle = barSt(sgnCol(v), false, v); if (hl.has(i)) Object.assign(d.itemStyle, { borderColor: C.ink, borderWidth: 2 }); }
@@ -2604,7 +2607,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
       // 正負直條：負值標籤在長條下方，最負那根再往下推 14% 的範圍，標籤才不會壓到橫軸的字
       aux = auxSeries(signed && lo < 0 && fin.length ? [lo - (hi - lo) * 0.14] : null);
     }
-    const y = (ax) => ({ type: 'value', name: ax ? u2 : unit, nameTextStyle: { color: C.ink3, fontSize: 12, align: ax ? 'right' : 'left' }, axisLabel: Object.assign({}, axLab, ax ? { formatter: (v) => fmtN(v) } : { formatter: (v) => (Math.abs(v) >= 10000 ? Math.round(v).toLocaleString('zh-TW') : fmtN(v)) }),
+    const y = (ax) => ({ type: 'value', name: ax ? u2 : unit, nameTextStyle: { color: TX3, fontSize: 12, align: ax ? 'right' : 'left' }, axisLabel: Object.assign({}, axLab, ax ? { formatter: (v) => fmtN(v) } : { formatter: (v) => (Math.abs(v) >= 10000 ? Math.round(v).toLocaleString('zh-TW') : fmtN(v)) }),
       splitLine: ax ? { show: false } : { lineStyle: { color: C.grid } }, scale: false });
     return {
       grid: { left: 8, right: hasY2 ? 8 : 14, top: (names.length > 1 ? 34 : 14) + (marks.size > 1 ? 56 : marks.size ? 30 : 12) + auxTop, bottom: 4, containLabel: true },
@@ -2615,7 +2618,7 @@ ${gs.length ? `<section><h5>熱門族群</h5><div class="gps">${gs.map((g) => `<
         return `<b>${esc(x[i])}</b>` + noAux(arr).map((p) => `<br>${p.marker}${esc(p.seriesName)}：${(sgnOf(p.seriesIndex) ? fmtS : fmtN)(p.value)}${esc(unitOf(p.seriesIndex))}`).join('') + (marks.has(i) ? `<br>◆ ${esc(marks.get(i))}` : '');
       } }),
       // 正負長條：類別字固定在繪圖區最下面（預設會黏在 0 那條線上，壓到負的長條）
-      xAxis: Object.assign({ type: 'category', data: x, axisLabel: { color: C.ink3, fontSize: 12, hideOverlap: true }, axisTick: { alignWithLabel: true }, axisLine: { lineStyle: { color: C.line } } },
+      xAxis: Object.assign({ type: 'category', data: x, axisLabel: { color: TX3, fontSize: 12, hideOverlap: true }, axisTick: { alignWithLabel: true }, axisLine: { lineStyle: { color: C.line } } },
         signed ? { axisLine: { onZero: false, lineStyle: { color: C.line } } } : {}),
       yAxis: hasY2 ? [y(0), y(1)] : [y(0)],
       series: aux ? series.concat([].concat(aux)) : series, m4dz: false,
