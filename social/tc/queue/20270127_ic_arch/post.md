@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: draft
+status: approved
 scheduled_at: 2027-01-27T18:00+08:00
 weekday: 三
 platforms: ig, threads
