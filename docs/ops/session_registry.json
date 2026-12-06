@@ -1,6 +1,6 @@
 {
   "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
-  "updated_at": "2026-12-07T01:10+08:00",
+  "updated_at": "2026-12-07T01:22+08:00",
   "roles": {
     "主控": {
       "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -60,7 +60,7 @@
       "children": {
         "②輪播第二棒": "session_018gakVShSQFy4yBs6oaRcBa（待命）",
         "②輪播第一棒": "session_018gakVRukY2kw7Ci8xG7PvH（Andy 說要看內容，勿封存）",
-        "②IC-4／IC-5 補 LOGO＋入佇列": "session_018gakVTxCvxF4FG3zPoPvFx（12-07 00:30 開，sonnet；A IC-4 補 LOGO、B IC-5 不動、C 兩支入佇列、D IC-7 補台積電 LOGO）"
+        "②IC-4／IC-5 補 LOGO＋入佇列": "session_018gakVTxCvxF4FG3zPoPvFx（A～C 完成 main c70b00e7；36.4 萬超線停工，D IC-7 LOGO 未完，交接後封存）"
       },
       "triggers": {
         "trig_01Ffup9KNcpEq2m9LEGPDipJ": "②發文監工 17:47／18:47／22:47",
