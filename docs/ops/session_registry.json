@@ -127,12 +127,13 @@
       "note": "Andy 12-05：「談晴說礙 執行到 輪播 和 Reels 都發不完就先暫停」→ 佇列發完即停，不開新題"
     },
     "用量監工": {
-      "session_id": "session_018gakVV1FmpW5p5Q5q5JNYP",
-      "since": "2026-12-06T17:30+08:00",
+      "session_id": "session_018gakVQiw8oLbRxrwmccYcS",
+      "since": "2026-12-06T19:50+08:00",
       "triggers": {
-        "trig_01VLPU4YnHdeRiJvkmtkDTuH": "用量監工 每 2 小時（第五棒常駐室，下次 18:13）"
+        "trig_01Ufesfvvof9TcZ8qXiSLq9J": "用量監工 每 2 小時（第六棒常駐室，下次 20:13）"
       },
       "previous_triggers": [
+        "trig_01VLPU4YnHdeRiJvkmtkDTuH（已停用：第五棒，session_018gakVV1FmpW5p5Q5q5JNYP 已封存）",
         "trig_01XiLoAYNudPVW5FBjSmHnfm（已停用：第四棒）",
         "trig_01XNwmfncNTHxpizC1HGm6fW（已停用：第三棒）",
         "trig_01RGpg5aBaCGwCcRTxv5XWQt（已停用：每次開新室、沒有 remote 工具，快照寫不進去）",
