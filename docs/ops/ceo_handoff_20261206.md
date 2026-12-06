@@ -27,3 +27,16 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - IC-4 配音待 Andy 本人在 IC-4 室批准。
 - 7 天額度已回到 allowed。
 - 本室綁 5 排程：trig_016aEuATbSpxwmbQ6Kb1R4wf、trig_01XzuovA9wFyxnq2NaxYpv8X、trig_0182aXsBAKV5w2YiurCN69CR、trig_01SjG6GuwRvYAz8B6E2FEkAt、trig_013c1xib1zXHimNhWjgYSbiG；換棒時一起搬。
+
+## 22:50 現役（以此為準）
+| 角色 | session | 排程 |
+|---|---|---|
+| ②主控 第十三棒 | session_018gakVTBPv8jXt3yGLEjgku | trig_018udKtsj3VzDWDvDbG7j5nz、trig_01KbCGYZaBWJ1SKvhcxeaerp、trig_01TzrACMvpZY6AbceRRSLoBy |
+| ④主控 第二棒 | session_018gakVSegDHFfZ7wiJzysMT | 見登記表 |
+| ⑤主控 第九棒 | session_018gakVUstWMxWrSKrURN3YV | 無 |
+| 用量監工 第七棒 | session_018gakVSRCqSuZ8abhC7HmrY | trig_01KfTzxArpnbvQuapcxjTWmq |
+
+- ②子室：IC-7 session_018gakVRPYMkdoKB8iPqEx5B、鉤子修正室 session_018gakVTG4wuHi7k5c1FRA9s（hook-gate→IC-6 封面→IC-5、IC-4 重做）。
+- ⑤子室：選股 v2 第三輪 session_018gakVR88Py6J6SSY7Q7BFe。
+- 待 Andy 同意才封存（他看過的室）：②第十一棒 VT4rW3、②第十二棒 VRFMjL、⑤第八棒 VSTqbC、IC-4 室 VS3EFY、舊輪播 VRukY2。
+- 待 Andy：IC-6 新封面核准、IC-7 按允許、⑤選股 v2 預覽／法遵 8 項／回測門檻／截圖甲乙／Workers 付費、④12/7 rentcpi 甲乙（沒回照原稿）、總主控換不換。
