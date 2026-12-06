@@ -781,7 +781,7 @@ def t_sidesub_1010(b, base):
                  rows: document.querySelectorAll('#mktBody tr[data-code], #mktBody .ma, #mktBody #trustRank .srrow[data-code], #mktBody .itrow[data-code], #mktBody canvas').length,
                  secs: [...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat),
                  cards: [...document.querySelectorAll('#slGrid .sl-card')].map(x => x.dataset.sid).join(','),
-                 chipOn: document.querySelector('#xpTabs .xptab[data-home].on') ? 'home' : '' }; }"""
+                 chipOn: (document.querySelector('#xpSel') && /^主頁/.test(document.querySelector('#xpSel').textContent.trim())) ? 'home' : '' }; }"""
     try:
         pg.goto(f"{base}#overview", wait_until="networkidle"); pg.wait_for_timeout(800)
         ok(f"【{T}】側欄已掛上（1440 電腦版 html.l4）",
@@ -912,8 +912,8 @@ def t_sidesub_1010(b, base):
         q.goto(f"{base}#explore", wait_until="networkidle")
         wait_until(q, "() => !!document.querySelector('#xpTabs') && document.querySelectorAll('#slGrid .sl-sec').length === 4", 10000); q.wait_for_timeout(600)
         vis = q.evaluate("() => [...document.querySelectorAll('#xpTabs button')].filter(b => b.getClientRects().length).length")
-        ok(f"【{T} 390】手機選股：頁籤列（主頁、＋）看得見、主頁四塊都在（2026-12-05 v2 取代面向分頁）",
-           vis >= 2 and q.evaluate("[...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat).join()") == "fund,tech,chip,news", vis)
+        ok(f"【{T} 390】手機選股：頁籤下拉鈕看得見、主頁四塊都在（2026-12-06 頁籤列改單一下拉）",
+           vis >= 1 and q.evaluate("[...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat).join()") == "fund,tech,chip,news", vis)
         sx = q.evaluate("() => document.documentElement.scrollWidth - innerWidth")
         ok(f"【{T} 390】手機沒有橫向捲軸", sx <= 1, sx)
         ok(f"【{T} 390】手機沒有 JS 錯誤", not errs2, errs2[:3])
@@ -27712,9 +27712,9 @@ def t_mobile_m4_etf2_1009(b, base, code):
     try:
         # ① 選股（2026-12-05 v2）：頁籤列「主頁｜＋」同一列、在畫面內（舊的四格面向分頁已拿掉）
         go("explore")
-        t = J("""() => { const s = document.getElementById('xpTabs'); const bs = [...s.querySelectorAll('button')].map(b => b.getBoundingClientRect());
+        t = J("""() => { const s = document.getElementById('xpTabs'); const bs = [...s.querySelectorAll('button')].filter(b => b.getClientRects().length).map(b => b.getBoundingClientRect());
             return { n: bs.length, rows: new Set(bs.map(r => Math.round(r.top))).size, vw: innerWidth, right: Math.max(...bs.map(r => r.right)) }; }""")
-        ok(f"【{T}】選股頁籤列（主頁、＋）同一列、在畫面內（{t}）", t["n"] >= 2 and t["rows"] == 1 and t["right"] <= t["vw"] + 1, t)
+        ok(f"【{T}】選股頁籤列（主頁、＋）同一列、在畫面內（{t}）", t["n"] >= 1 and t["rows"] == 1 and t["right"] <= t["vw"] + 1, t)
 
         # ② ETF 配息行事曆：除息表高度 ≤ 上方月曆高度、超過就框內捲（overflow auto）、表頭黏頂、右側拉 Bar 手指拖得動
         go("etf/cal", 4500)
@@ -27861,7 +27861,7 @@ def t_mobile_m4_etfqa_1009(b, base, code):
         try:
             # 1. 選股頁籤列（2026-12-05 v2：主頁｜＋）在畫面內、整頁不橫捲
             go("explore")
-            t = J("""() => { const s = document.getElementById('xpTabs'), bs = [...s.querySelectorAll('button')].map(b => b.getBoundingClientRect());
+            t = J("""() => { const s = document.getElementById('xpTabs'), bs = [...s.querySelectorAll('button')].filter(b => b.getClientRects().length).map(b => b.getBoundingClientRect());
                 return { right: Math.max(...bs.map(r => r.right)), page: document.documentElement.scrollWidth, vw: innerWidth }; }""")
             ok(f"【{T}】{W}：選股頁籤列在畫面內、整頁不橫捲", t["right"] <= t["vw"] + 1 and t["page"] <= t["vw"], t)
             # 7a. 選股策略卡：英文副標、「60 日」「OSC」「營收年增」等小字 ≥ 12px
@@ -28682,12 +28682,12 @@ def t_m4_xpetf_1009(b, base):
         # ★ 2026-12-05 策略選股 v2：頁內分頁改成「主頁｜我的策略 ⋯｜＋」頁籤列、主頁四塊單欄堆疊（舊的 #slChips 面向分頁／子標籤已拿掉）
         wait_until(m, "() => !!document.getElementById('xpTabs') && document.querySelectorAll('#v-explore .xp-blk .sl-card').length > 5", 20000)
         m.wait_for_timeout(800)
-        xa = J("""() => { const bar = document.getElementById('xpTabs'); if (!bar) return { dbg: (document.querySelector('#v-explore') || { innerText: 'noview' }).innerText.slice(0, 300), h: location.hash, cls: document.documentElement.className }; const bs = [...bar.querySelectorAll('button')].map(b => b.getBoundingClientRect());
+        xa = J("""() => { const bar = document.getElementById('xpTabs'); if (!bar) return { dbg: (document.querySelector('#v-explore') || { innerText: 'noview' }).innerText.slice(0, 300), h: location.hash, cls: document.documentElement.className }; const bs = [...bar.querySelectorAll('button')].filter(b => b.getClientRects().length).map(b => b.getBoundingClientRect());
             const t = document.querySelector('#v-explore .sl-head h2 > .m4tt'), lh = t ? parseFloat(getComputedStyle(t.parentElement).lineHeight) : 0;
             const blk = [...document.querySelectorAll('#v-explore .xp-blk')].filter(c => c.getClientRects().length);
             return { n: bs.length, hs: bs.map(r => Math.round(r.height)), th: t ? Math.round(t.getBoundingClientRect().height) : null, lh: Math.round(lh),
               cols: new Set(blk.map(c => Math.round(c.getBoundingClientRect().left))).size, nb: blk.length, docW: document.documentElement.scrollWidth }; }""")
-        ok(f"【{T}】選股：頁籤列「主頁」「＋」高 ≥ 40（{xa.get('hs')}）", xa.get("n", 0) >= 2 and min(xa.get("hs") or [0]) >= 40, xa)
+        ok(f"【{T}】選股：頁籤列「主頁」「＋」高 ≥ 40（{xa.get('hs')}）", xa.get("n", 0) >= 1 and min(xa.get("hs") or [0]) >= 40, xa)
         ok(f"【{T}】選股：頁面標題單行（高 {xa['th']} ≤ 1.6 × 行高 {xa['lh']}）", xa["th"] and xa["th"] <= 1.6 * xa["lh"], xa)
         ok(f"【{T}】選股：主頁四塊單欄堆疊（{xa['nb']} 塊、{xa['cols']} 欄）", xa["nb"] == 4 and xa["cols"] == 1, xa)
         ok(f"【{T}】選股：沒有水平捲軸（{xa['docW']}）", xa["docW"] <= 402, xa["docW"])
@@ -62702,7 +62702,7 @@ def t_admin_sw_1005(b, base, code):
     got = pg.evaluate(tq, "#ptTier button[role=tab]:not(.add), #ptSub button:not(.ptgear), #admTabs a")
     pg.evaluate("() => { location.hash = '#explore'; }")
     wait_until(pg, "() => document.querySelector('#xpTabs button')", 10000)
-    got += pg.evaluate(tq, "#xpTabs > button:not(.on)")
+    got += pg.evaluate(tq, "#xpSel")
     ok(f"{T}：管理區／選股的分頁字級＝產業地圖分頁（{ref}）、文字置中", got and all((x[0] == ref or x[0] == "12.5px") and x[1] == "center" for x in got), [ref, got])
     ok(f"{T}：沒有 JS 錯誤", not errs, errs[:3])
     c.close()

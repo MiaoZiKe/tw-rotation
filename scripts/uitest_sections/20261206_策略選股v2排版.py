@@ -16,6 +16,9 @@ def x6_ready(pg, base):
 def t_strat_v2_1206(b, base, code):
     T = "策略選股v2排版"
     errs: list = []
+    import os as _o6
+    shot = _o6.environ.get("V2_SHOT_DIR", "")
+    sh = lambda pg_, n, full=True: pg_.screenshot(path=f"{shot}/after_{n}.png", full_page=full) if shot else None
 
     # ------------------------------------------------------------ 主頁：面向標頭篩選標籤（圖1）
     c = _p12_ctx(b, plan="plus", feats=PLUS6)
@@ -103,13 +106,15 @@ def t_strat_v2_1206(b, base, code):
     M = pg.evaluate("""() => { const bl = [...document.querySelectorAll('.xp-blk')], r = (e) => e.getBoundingClientRect();
       return { n: bl.length, stack: bl.every((e, i) => i === 0 || r(e).top >= r(bl[i - 1]).bottom - 1), sameX: new Set(bl.map(e => Math.round(r(e).left))).size === 1, collapsed: bl.every(e => !e.classList.contains('open') && r(e.querySelector('.xp-bs')).height === 0),
         hx: document.documentElement.scrollWidth - document.documentElement.clientWidth }; }""")
+    sh(pg, "主頁390", False)
     ok(f"{T} 手機 390：四個面向依序上下堆疊、預設全收起、無橫向捲軸", M["n"] == 4 and M["stack"] and M["sameX"] and M["collapsed"] and M["hx"] <= 1, M)
     pg.click(".xp-blk[data-cat='chip'] .xp-bh"); pg.wait_for_timeout(300)
     o = pg.evaluate("() => { const bl = document.querySelector('.xp-blk[data-cat=\"chip\"]'); return { open: bl.classList.contains('open'), cards: bl.querySelector('.xp-bs').getBoundingClientRect().height, tags: bl.querySelector('.xp-tags').getBoundingClientRect().height }; }")
+    sh(pg, "主頁390_展開", False)
     ok(f"{T} 手機：點面向標頭 → 該塊展開（顯示標籤列與策略卡）", o["open"] and o["cards"] > 60 and o["tags"] > 20, o)
     pg.click(".xp-blk[data-cat='chip'] .xp-bh"); pg.wait_for_timeout(250)
     ok(f"{T} 手機：再點一次 → 收起", not pg.evaluate("() => document.querySelector('.xp-blk[data-cat=\"chip\"]').classList.contains('open')"), None)
-    pg.click("#xpSel"); pg.click("#xpMenu [data-tab]"); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 30000); pg.wait_for_timeout(600)
+    pg.click("#xpSel"); pg.click("#xpNew"); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 30000); pg.wait_for_timeout(600)
     Q = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const f = r('#xpFaces'), i = r('#xpInds'), bt = r('#xpBt'), br = r('#xpBtR');
       return { f: f && [f.left, f.top, f.bottom], i: i && [i.left, i.top, i.bottom], bt: bt && [bt.left, bt.right, bt.bottom], br: br && [br.left, br.top], popHidden: getComputedStyle(document.querySelector('.xp-pane')).display === 'none',
         hx: document.documentElement.scrollWidth - document.documentElement.clientWidth }; }""")
@@ -118,8 +123,11 @@ def t_strat_v2_1206(b, base, code):
     P = pg.evaluate("() => { const p = document.querySelector('#cbPop'), i = document.querySelector('#xpInds'); return { show: getComputedStyle(document.querySelector('.xp-pane')).display !== 'none' && p.getBoundingClientRect().height > 40, below: p.getBoundingClientRect().top >= i.getBoundingClientRect().bottom - 2, add: !!p.querySelector('#cbDraftAdd') }; }")
     ok(f"{T} 手機：點指標 → 參數在指標下方展開（有「加入」）", P["show"] and P["below"] and P["add"], P)
     pg.click("#cbDraftAdd"); pg.wait_for_timeout(600)
+    pg.tap("#xbTog") if pg.evaluate("() => document.querySelector('#xbBody').hidden") else None   # 手機回測區預設收起，展開才看得到右欄績效
+    pg.wait_for_timeout(300)
     W = pg.evaluate("""() => { const bt = document.querySelector('#xpBt').getBoundingClientRect(), br = document.querySelector('#xpBtR').getBoundingClientRect();
       return { below: br.top >= bt.bottom - 2, one: Math.abs(br.left - bt.left) < 4, hx: document.documentElement.scrollWidth - document.documentElement.clientWidth }; }""")
+    sh(pg, "我的策略390")
     ok(f"{T} 手機：回測在上、回測績效在回測下方（單欄），無橫向捲軸", W["below"] and W["one"] and W["hx"] <= 1, W)
     pg.close(); c.close()
 

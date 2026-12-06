@@ -126,7 +126,7 @@ def t_strat_v2_1205(b, base, code):
     # ⋯ → 重新命名（名稱最多 12 字）
     xp_menu(pg); pg.wait_for_timeout(300)
     mv = pg.evaluate("() => { const m = document.querySelector('#xpMenu'); return { vis: !m.hidden, items: [...m.querySelectorAll('button')].map(x => x.textContent.trim()) }; }")
-    ok(f"{T} 按「⋯」→ 選單只有「重新命名」「刪除這一頁」：{mv['items']}", mv["vis"] and mv["items"] == ["重新命名", "刪除這一頁"], mv)
+    ok(f"{T} 開下拉清單 → 含「重新命名這一頁」「刪除這一頁」（我的策略頁才有）：{mv['items']}", mv["vis"] and any("重新命名" in x for x in mv["items"]) and any("刪除" in x for x in mv["items"]), mv)
     pg.click("#xpMenu [data-xren]"); pg.wait_for_timeout(300)
     pg.fill("#xpRename", "短線波段策略甲乙丙丁戊己庚辛"); pg.keyboard.press("Enter"); pg.wait_for_timeout(400)
     nm = pg.evaluate("() => document.querySelector('#xpSel .xpn').textContent")
@@ -190,7 +190,7 @@ def t_strat_v2_1205(b, base, code):
     ok(f"{T} 切到「基本面」→ 指標換成基本面的（{fi[:4]}…），技術面指標不在", "roey" in fi and "ma_pos" not in fi, fi)
     xp_add(pg, "rsi")
     wait_until(pg, "() => { const e = document.querySelector('#cbCnt'); return !!e; }", 30000); pg.wait_for_timeout(600)
-    c1 = pg.evaluate("() => ({ chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, pop: !document.querySelector('#cbPop').hidden, n: +document.querySelector('#cbCnt').dataset.n, fb: document.querySelector('.xp-fb[data-face=\"tech\"]').textContent.replace(/\\s+/g, ''), tab: document.querySelector('#xpTabs .xptab.on em').textContent })")
+    c1 = pg.evaluate("() => ({ chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, pop: !document.querySelector('#cbPop').hidden, n: +document.querySelector('#cbCnt').dataset.n, fb: document.querySelector('.xp-fb[data-face=\"tech\"]').textContent.replace(/\\s+/g, ''), tab: document.querySelector('#xpSel em').textContent.replace(/ 條/, '') })")
     ok(f"{T} 點指標「RSI」→ 多一張字卡並打開編輯小視窗、結果 {c1['n']} 家、面向鈕顯示「{c1['fb']}」、頁籤條件數 {c1['tab']}", c1["chips"] == 1 and c1["pop"] and c1["n"] > 0 and "已選1條" in c1["fb"] and c1["tab"] == "1", c1)
     # 改門檻 → 家數即時變
     pg.fill("#cbPop input.cb-v", "35"); pg.wait_for_timeout(1500)
@@ -205,8 +205,8 @@ def t_strat_v2_1205(b, base, code):
     # 版面順序：面向 → 指標 → 條件字卡 → 回測版位 → 結果表
     ly = pg.evaluate("""() => { const t = (s) => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().top) : -1; };
       return { faces: t('#xpFaces'), inds: t('#xpInds'), chips: t('#cbChips'), bt: t('#xpBt'), set: t('#xbSet'), res: t('#cbRes') }; }""")
-    ok(f"{T} 版位順序：面向 {ly['faces']} < 指標 {ly['inds']} < 條件字卡 {ly['chips']} < 回測區 {ly['bt']}（設定列 {ly['set']}）< 篩選結果 {ly['res']}（第 D 批起回測區是真的設定列，不再是佔位框）",
-       0 < ly["faces"] < ly["inds"] < ly["chips"] < ly["bt"] <= ly["set"] < ly["res"], ly)
+    ok(f"{T} 版位順序（12-06 圖5 版面）：面向 {ly['faces']}＝指標 {ly['inds']} 同一排 < 回測區 {ly['bt']}（設定列 {ly['set']}）< 條件字卡 {ly['chips']} < 篩選結果 {ly['res']}（第 D 批起回測區是真的設定列，不再是佔位框）",
+       0 < ly["faces"] and abs(ly["faces"] - ly["inds"]) <= 40 and ly["inds"] < ly["bt"] <= ly["set"] < ly["chips"] < ly["res"], ly)
     if shot:
         pg.screenshot(path=_tv2_os.path.join(shot, "v2A_my_light.png"))
     # 重新整理後還在、同一個頁籤
