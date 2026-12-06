@@ -16,6 +16,6 @@
 ・多案共乘、光罩分攤＝WikiChip https://en.wikichip.org/wiki/multi-project_wafer
 ・光罩為最大的一次性花費＝AnySilicon https://anysilicon.com/mpw-cost-explained/
 ・印刷底片、共乘車資是我們的比喻
-影片為示意動畫，非實際比例；影片中的台積電 LOGO 取自維基共享資源的公司標誌，商標屬各公司所有。
+本文僅說明產業分工，非投資建議。影片為示意動畫，非實際比例；影片中的台積電 LOGO 取自維基共享資源的公司標誌，商標屬各公司所有。
 
 #科技透明圈 #IC設計 #晶片 #半導體
