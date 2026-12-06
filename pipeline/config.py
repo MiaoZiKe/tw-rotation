@@ -69,6 +69,9 @@ TABLES: dict[str, list[str]] = {
     "dividend":           ["code", "year"],   # 股利
     "shareholding_weekly": ["date", "code", "level"],   # 集保股權分散
     "company_info":       ["code"],           # 公司基本資料 + 產業別
+    # 2026-12-06：已下市股票名單（FinMind TaiwanStockDelisting：代號、下市日、名稱）。company_info 只有現役公司，
+    #   下市股的個股頁、搜尋原本只能顯示代號（3068 事件），這張表給名稱後備。來源 sources/delisted.py。
+    "delisted_info":      ["code"],
     # 2026-11-11（科技透明圈年薪榜）：上市櫃「非擔任主管職務全時員工薪資」年度表，一年公布一次（6/30）。
     #   來源 sources/nonmgr_salary.py（證交所 OpenAPI 與櫃買 OpenAPI 的 ESG 人力發展彙總資料）。單位：仟元/人。
     "nonmgr_salary":      ["year", "market", "code"],
