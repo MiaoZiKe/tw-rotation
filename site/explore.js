@@ -415,7 +415,7 @@
         <div class="xp-bhw"><h3 class="sl-sech xp-bh" title="${esc(q)}"><span class="sl-ici sl-c-${k}">${icon(k)}</span>${esc(zh)}<em class="sl-secn">${S_.filter((s) => s.cat === k).length} 個策略</em></h3>
         <div class="xp-tags" role="group" aria-label="${esc(zh)}篩選標籤"></div></div>
         <div class="xp-bs" tabindex="0" role="region" aria-label="${esc(zh)}策略卡，可上下捲動"></div></section>`).join('')}</div>
-      <p class="xp-foot xp-legal">名單僅為依上列條件機械篩出的統計結果，不是推薦標的，不代表任何買進或賣出建議，也不表示這些股票未來表現較佳。</p>
+      <p class="xp-foot xp-legal">名單僅為依上列條件機械篩出的統計結果，不是推薦標的，不代表任何買賣建議，也不表示這些股票未來表現較佳。</p>
       <p class="xp-foot">預設條件唯讀；想自己調，按卡片上的「複製到我的策略」，或按上面「＋」從空白開始</p>`;
     cats.forEach(([k]) => { ST.tagf[k] = ''; paintBlock(k); });
     if (TS().barsState() !== 'ok' && TS().barsState() !== 'fail') {
