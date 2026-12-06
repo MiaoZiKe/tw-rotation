@@ -61,9 +61,9 @@
         "②影片 IC-6 簽核與可測試設計": "session_018gakVTVmDBF63Xok2pgaT1（12-06 19:45 開，sonnet；AI-Mp4 claude/tech-ic-signoff，01-30 六 17:00）"
       },
       "triggers": {
-        "trig_012AonSkzDFyqAMd7vK3wsAu": "②發文監工 17:47／18:47／22:47",
-        "trig_015QXitTckACX4Jsetb6VLwm": "②到點補發 18:07",
-        "trig_01BrF7QrCdj5F5qsMUk9zuxt": "②每週一檢討會 10:07"
+        "trig_01Ffup9KNcpEq2m9LEGPDipJ": "②發文監工 17:47／18:47／22:47",
+        "trig_01FmVEEu6Jk5t3ERinhbXa93": "②到點補發 18:07",
+        "trig_01DAMjefrCTyRLoydiWcHc2Y": "②每週一檢討會 10:07"
       },
       "previous": [
         "session_018gakVRfRKsx69Ua57XuLBm",
@@ -78,7 +78,7 @@
         "session_018gakVUWiXuBM9MQi7wPG44（第八棒，前文約 24.5 萬交棒，12-06 封存；舊排程 trig_01FGW…／trig_01XZ9…／trig_01QiV… 已停用）",
         "session_018gakVUzfJJinNf18YKMznM（第九棒，前文約 25 萬交棒，12-06 封存；舊排程 trig_019kp…／trig_01TQm…／trig_01CHK… 已停用）",
         "session_018gakVSiiYncRCLR6HiuCVE（第十棒，前文約 24 萬交棒，12-06 封存；舊排程 trig_011uV…／trig_017dh…／trig_01MSP… 已停用）",
-        "session_018gakVT4rW3mMzje1BtoBEb（第十一棒，前文到上限交棒，12-06 封存；三排程由總主控改綁第十二棒）"
+        "session_018gakVT4rW3mMzje1BtoBEb（第十一棒，前文到上限交棒，12-06 封存；舊排程 trig_012Ao…／trig_015QX…／trig_01BrF… 已由總主控改綁第十二棒）"
       ],
       "video_rooms_rule": "2026-12-05 Andy：一個影片主題一個子聊天室，Andy 核准後封存；同時製作室最多 3 個；依序開 S-04→S-07；TTS 由②主控統一配給",
       "archived_children": {
