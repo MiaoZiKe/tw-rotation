@@ -63,6 +63,7 @@ class _Lap:
 # 個股頁分層（決策見 DECISIONS #52）：每一檔上市櫃股票都要有頁面，差別只在資料多寡。
 MIN_PAGE_BARS = 60        # 有這麼多日線才算得出指標、SMC 與評分
 CAND_PER_FACET = 300      # candidates.json 每個面向各留這麼多檔（取聯集）
+STALE_DAYS = 10           # 最後一根日 K 早於近 10 個交易日 → 視為下市／長期停牌（2026-12-06 3068 事件）
 FULL_PAGE_BARS = 1500     # 有分 K 的那一批給 6 年日線（週／月線在前端合成）
 SLIM_PAGE_BARS = 1250     # 其餘有歷史的股票也要 5 年（Andy 2026-09-18：「日 K 這種需要有至少 5 年」）
                           # 以前是 1000（約 4 年），只有前 400 檔達標，其餘不符規格
@@ -333,6 +334,10 @@ def build() -> None:
     if not company.empty and "name" in company.columns:
         names = (company.dropna(subset=["name"]).drop_duplicates("code", keep="last")
                         .set_index("code")["name"].to_dict())
+    # ★ 2026-12-06 後備一：已下市股票名單（delisted_info，FinMind TaiwanStockDelisting）。company_info 只有現役公司，
+    #   沒這層的話 3068 這類下市股在搜尋、個股頁、選股都只剩代號。現役名稱一律以 company_info 為準，只補缺的。
+    #   後備二：價量表自己帶的名稱（官方日成交有、FinMind 回補沒有）。
+    names = _fill_names(names, store.read("delisted_info"), price)
     markets = {}
     if not company.empty and "market" in company.columns:
         markets = (company.dropna(subset=["market"]).drop_duplicates("code", keep="last")
@@ -1426,6 +1431,9 @@ def candidates(price: pd.DataFrame, valuation: pd.DataFrame,
     instd_by = _by_code(inst_today)
     valt_by = _by_code(val_today)
 
+    _px_days = sorted({str(d)[:10] for d in price["date"].unique() if str(d)[:10] <= str(latest)})
+    _stale_cut = _px_days[-STALE_DAYS] if len(_px_days) >= STALE_DAYS else None
+    _stale_codes: set[str] = set()
     rows = []
     breadth = {"n": 0, "above_ma20": 0, "above_ma60": 0, "new_high_60": 0, "grade_a": 0, "grade_b": 0}
     _ma_by_group: dict[str, dict] = {}
@@ -1445,26 +1453,32 @@ def candidates(price: pd.DataFrame, valuation: pd.DataFrame,
         #（判定結果不變；checks 只進 analysis，不重複寫進 page["verdict"]）
         verdict = technical.evaluate(ind, avg_turnover=avg_turnover, with_checks=True)
 
-        breadth["n"] += 1
-        # 每個統計都順手記下「是哪幾檔」，總覽上方的數字才點得開（Andy：漲跌停要能對應哪些股票）
-        _gi = group_of.get(code, {})
-        _gid = _gi.get("group_id") or "—"
-        _bucket = _ma_by_group.setdefault(_gid, {"group_id": _gid, "group_name": _gi.get("group_name") or "—",
-                                                 "n": 0, "above20": 0, "above60": 0})
-        _bucket["n"] += 1
-        if pd.notna(last.get("ma20")) and last["close"] > last["ma20"]:
-            breadth["above_ma20"] += 1
-            _bucket["above20"] += 1
-        if pd.notna(last.get("ma60")) and last["close"] > last["ma60"]:
-            breadth["above_ma60"] += 1
-            _bucket["above60"] += 1
-        if last["close"] >= ind["high"].tail(60).max():
-            breadth["new_high_60"] += 1
-            _new_high.append(code)
-        if verdict["grade"] == "A":
-            breadth["grade_a"] += 1
-        elif verdict["grade"] == "B":
-            breadth["grade_b"] += 1
+        # ★ 2026-12-06 Andy 回報策略選股出現「3068」沒名稱、漲跌「—」：那是 2018 年就下市的美磊，
+        #   湖裡留著它的歷史日 K（回測要），於是被當活股算進市場寬度、候選清單、選股探索。
+        #   最後一根 K 早於近 STALE_DAYS 個交易日的（下市、長期停牌）一律標 stale：個股頁照做（搜尋點得進去），
+        #   但不進寬度統計、candidates.json、explore.json。
+        _stale = bool(_stale_cut) and str(g["date"].iloc[-1])[:10] < _stale_cut
+        if not _stale:
+            breadth["n"] += 1
+            # 每個統計都順手記下「是哪幾檔」，總覽上方的數字才點得開（Andy：漲跌停要能對應哪些股票）
+            _gi = group_of.get(code, {})
+            _gid = _gi.get("group_id") or "—"
+            _bucket = _ma_by_group.setdefault(_gid, {"group_id": _gid, "group_name": _gi.get("group_name") or "—",
+                                                     "n": 0, "above20": 0, "above60": 0})
+            _bucket["n"] += 1
+            if pd.notna(last.get("ma20")) and last["close"] > last["ma20"]:
+                breadth["above_ma20"] += 1
+                _bucket["above20"] += 1
+            if pd.notna(last.get("ma60")) and last["close"] > last["ma60"]:
+                breadth["above_ma60"] += 1
+                _bucket["above60"] += 1
+            if last["close"] >= ind["high"].tail(60).max():
+                breadth["new_high_60"] += 1
+                _new_high.append(code)
+            if verdict["grade"] == "A":
+                breadth["grade_a"] += 1
+            elif verdict["grade"] == "B":
+                breadth["grade_b"] += 1
 
         gi = group_of.get(code, {})
         gname = gi.get("group_name") or "—"
@@ -1501,6 +1515,9 @@ def candidates(price: pd.DataFrame, valuation: pd.DataFrame,
             "turnover": _clean(g["turnover"].iloc[-1]), "avg_turnover": _clean(avg_turnover),
             "stop": verdict["stop"], "tp1": verdict["tp1"], "rr": verdict["rr"],
         }
+        if _stale:
+            row["stale"] = True
+            _stale_codes.add(code)
         # 四個面向的分數與「為何選它」—— 綜合／籌碼／技術／基本面各自可排序、可篩選
         _ih = insth_by.get(code)
         inst_code = _ih.sort_values("date").tail(60) if _ih is not None and not _ih.empty else None
@@ -1835,6 +1852,11 @@ def candidates(price: pd.DataFrame, valuation: pd.DataFrame,
             if v is not None and pd.notna(v):
                 it["inst"] = int(round(float(v) / 1000))
     _write("stocks", index)
+    # 下市／長期停牌（stale）不進選股：explore 與技術面參數表都按代號剔除（見迴圈裡 _stale 的註解）
+    explore_rows[:] = [r_ for r_ in explore_rows if r_ and r_[0] not in _stale_codes]
+    tech_bars_rows[:] = [r_ for r_ in tech_bars_rows if r_ and r_[0] not in _stale_codes]
+    if _stale_codes:
+        log.info("下市／長期停牌 %d 檔不進選股與市場寬度（最後成交早於 %s）", len(_stale_codes), _stale_cut)
     # 緊湊分隔符：2026-12-04 加了 13 欄，用 ", " 會超過 300KB 上限
     _ex_p = config.SITE_DATA / "explore.json"
     _ex_p.write_text(json.dumps(_clean(explore.payload(explore_rows, latest)), ensure_ascii=False,
@@ -2049,6 +2071,23 @@ def movers(day: pd.DataFrame, group_of: dict, names: dict, new_high: list[str],
     }
 
 
+def _fill_names(names: dict, delisted: pd.DataFrame | None, price: pd.DataFrame | None) -> dict:
+    """company_info 沒有名稱的代號，依序用下市名單、價量表最後一筆名稱補上；都沒有就留空（前端顯示代號）。"""
+    out = dict(names or {})
+    for df in (delisted, price):
+        if df is None or df.empty or not {"code", "name"} <= set(df.columns):
+            continue
+        d = df[["code", "name"]].copy()
+        # 下市名單給的是全稱（美磊科技股份有限公司），去掉公司型態字尾，跟 company_info 的簡稱風格一致
+        d["name"] = d["name"].astype("string").str.strip().str.replace(r"(股份)?有限公司$", "", regex=True)
+        d = d[d["name"].notna() & (d["name"] != "") & (d["name"].str.lower() != "nan")]
+        for c, n in d.drop_duplicates("code", keep="last").itertuples(index=False):
+            c = str(c).strip()
+            if c and n and n != c and not out.get(c):
+                out[c] = str(n)
+    return out
+
+
 def shortlist(rows: list[dict], per_facet: int = CAND_PER_FACET) -> list[dict]:
     """candidates.json 只放前端排得上號的那些，而不是全市場。
 
@@ -2057,6 +2096,7 @@ def shortlist(rows: list[dict], per_facet: int = CAND_PER_FACET) -> list[dict]:
     所以四個面向各取前 N 名再取聯集，A/B 級一律保留。
     """
     keep: dict[str, dict] = {}
+    rows = [r for r in rows if not r.get("stale")]   # 下市／長期停牌不進候選（2026-12-06）
     for r in rows:
         if r.get("grade") in ("A", "B"):
             keep[r["code"]] = r

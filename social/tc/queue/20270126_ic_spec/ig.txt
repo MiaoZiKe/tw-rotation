@@ -1,0 +1,27 @@
+🔍 設計一顆晶片，第一步做什麼？
+
+設計一顆晶片，第一步不是畫電路，是先寫一份文件：規格書。
+
+規格書寫明這顆晶片要做哪些事、算多快、耗多少電、一顆成本多少。
+
+像辦桌前，先跟廚師講好幾桌、預算多少、誰不吃辣；廚師照這張單子，決定買什麼菜、備多少。晶片也一樣，後面每一關，都照著規格書去做。
+
+麻煩的是，這幾項會互相拉扯。預算固定，想多上幾道菜，料就得換便宜的；晶片想算得更快，通常要塞更多電路，面積變大，也更耗電（業界叫效能、功耗、面積的取捨）。所以寫規格，其實是在取捨。
+
+這些條件通常不是工程師自己想的，多半是從客戶和市場的需求來。
+
+規格寫錯，後面的工作可能都白做；要是晶片做出來才發現，可能得回頭改光罩再做一輪，時間和錢都得再投入。所以這份文件要先吵清楚，才輪到畫藍圖。
+
+留言「規格書」，我把完整解說傳給你
+
+—
+出處：
+・設計流程第一步是定規格＝Synopsys〈What is ASIC Design?〉https://www.synopsys.com/glossary/what-is-asic-design.html 、AnySilicon〈ASIC Design Flow〉https://anysilicon.com/asic-design-flow-ultimate-guide/
+・設計最前面要先回答功能、速度與功耗、目標成本＝Synopsys〈什麼是客製化 IC〉https://www.synopsys.com/zh-tw/glossary/what-is-custom-ic.html
+・效能、功耗、面積互相取捨＝Synopsys 繁中〈什麼是 PPA〉https://www.synopsys.com/zh-tw/glossary/what-is-power-performance-area-ppa.html 、Synopsys〈What is PPA〉https://www.synopsys.com/glossary/what-is-power-performance-area-ppa.html 、Cadence 部落格（補充） https://community.cadence.com/cadence_blogs_8/b/di/posts/hls-ppa-is-it-all-you-need-to-know
+・產品管理先寫下客戶與市場的問題＝Pragmatic Institute https://pragmaticinstitute.com/resources/articles/writing-the-market-requirements-document
+・晶片做出來才發現錯誤，可能要重新投片、重做光罩＝All About Circuits https://www.allaboutcircuits.com/industry-articles/first-pass-silicon-success-at-advanced-nodes-how-to-de-risk-tapeout/ 、AnySilicon https://anysilicon.com/asic-design-flow-ultimate-guide/
+・辦桌是我們的比喻
+影片為示意動畫，非特定公司或產品；商標屬各公司所有。整理公開資訊，不構成投資建議。
+
+#科技透明圈 #IC設計 #半導體 #晶片
