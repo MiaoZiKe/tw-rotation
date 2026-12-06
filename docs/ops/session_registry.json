@@ -1,6 +1,6 @@
 {
   "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
-  "updated_at": "2026-12-07T00:31+08:00",
+  "updated_at": "2026-12-07T01:10+08:00",
   "roles": {
     "主控": {
       "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -58,10 +58,9 @@
       "since": "2026-12-07T00:10+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
-        "②影片 IC-7 投片與光罩共乘": "session_018gakVRPYMkdoKB8iPqEx5B（12-06 20:43 開，sonnet；AI-Mp4 claude/tech-ic-tapeout，01-31 日 18:00；重配與回訊息被權限擋，等 Andy 在該室允許）",
         "②輪播第二棒": "session_018gakVShSQFy4yBs6oaRcBa（待命）",
         "②輪播第一棒": "session_018gakVRukY2kw7Ci8xG7PvH（Andy 說要看內容，勿封存）",
-        "②IC-4／IC-5 補 LOGO＋入佇列": "session_018gakVTxCvxF4FG3zPoPvFx（12-07 00:30 開，sonnet；IC-4 s6 補三家 LOGO 重渲染、兩支入佇列 01-28／01-29）"
+        "②IC-4／IC-5 補 LOGO＋入佇列": "session_018gakVTxCvxF4FG3zPoPvFx（12-07 00:30 開，sonnet；A IC-4 補 LOGO、B IC-5 不動、C 兩支入佇列、D IC-7 補台積電 LOGO）"
       },
       "triggers": {
         "trig_01Ffup9KNcpEq2m9LEGPDipJ": "②發文監工 17:47／18:47／22:47",
@@ -109,7 +108,8 @@
         "②影片 IC-4 驗證": "session_018gakVS3EFYRsP1Mv7Yv3r2（前文 23.5 萬，開頭不合規，12-06 令寫交接後停止，待封存；改由鉤子修正室重做）",
         "②輪播": "session_018gakVShSQFy4yBs6oaRcBa（第二棒，12-06 總主控開，sonnet）（12-06 23:05 依 Andy「沒用的聊天室關閉」封存）",
         "②輪播（第一棒，保留開啟）": "session_018gakVRukY2kw7Ci8xG7PvH（Andy 要看內容，Andy 說可以才封存）（12-06 23:05 依 Andy「沒用的聊天室關閉」封存）",
-        "②影片鉤子修正室": "session_018gakVTG4wuHi7k5c1FRA9s（IC-4 6e449e2、IC-5 740fa54 交接；12-07 請總主控封存）"
+        "②影片鉤子修正室": "session_018gakVTG4wuHi7k5c1FRA9s（IC-4 6e449e2、IC-5 740fa54 交接；12-07 請總主控封存）",
+        "②影片 IC-7 投片與光罩共乘": "session_018gakVRPYMkdoKB8iPqEx5B（交件 5527ad2，到線交接 videos/tech-ic-tapeout/HANDOFF.md；12-07 請總主控封存）"
       },
       "child_triggers": {
         "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
