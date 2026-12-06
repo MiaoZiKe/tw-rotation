@@ -48,3 +48,4 @@ hook_type: 問句
 - tech-checks.yml 已改：單項失敗也寫結果並回推；ci-job 第 2 行可指定 pace 門檻。
 - 待 Andy 核准 → 入本資料夾、status approved、精選文章 JSON（#125）、推 main。
 - 12-06 ②主控換第八棒 session_018gakVUWiXuBM9MQi7wPG44（之後回報對象）；v2 已由第八棒傳 Andy，等「核准」或「重配 1 次」，期間不另做版本。
+- 12-06 Andy「IC-3 核准 可以發片」（第八棒轉）：成片、cover（第 40 幀）、網站影片已入佇列（ba6783de）；精選文章＋#125 三方審已派 tc-channel-lead（sonnet）進行中；三方過才改 approved，之後推 main 回報第八棒。
