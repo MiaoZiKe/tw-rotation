@@ -61,7 +61,7 @@
       <div class="xb-dh"><h4 class="xb-h">個股 K 線</h4><b>${esc(nm)}</b> <small>${esc(code)}</small><a class="xb-sp" href="#stock/${esc(code)}">個股頁</a>
         <span class="xb-dk">該檔年化 <b id="xbDAnn">…</b>・最大回撤 <b id="xbDMdd">…</b><em id="xbDTot"></em></span></div>
       <p class="xb-dleg" id="xbDLeg"><span class="xb-mk in">▲ Buy</span> 進場（訊號隔日開盤）・<span class="xb-mk up">▼ Sell</span> 賺錢出場・<span class="xb-mk down">▼ Sell</span> 賠錢出場；黃線＝20 日均線；下圖＝這檔回撤，同一條時間軸。</p>
-      <div class="xb-kv" id="xbK" aria-label="K 線與進出場標記"></div>
+      <div class="xb-kw"><div class="drawbar xb-drawbar" id="xbDrawBar" role="toolbar" aria-label="畫線工具"></div><div class="xb-kv" id="xbK" aria-label="K 線與進出場標記"></div></div>
       <div class="xb-ddv" id="xbDD" aria-label="該檔回撤曲線"></div>
       <p class="xb-dst" id="xbDSt" role="status">載入 K 線中…</p></section>`;
   }
@@ -91,6 +91,7 @@
 
   function destroy() {
     if (!ST) return;
+    try { ST.draw && ST.draw.destroy(); } catch (e) { /* 已銷毀 */ }
     try { ST.k && ST.k.remove(); } catch (e) { /* 已銷毀 */ }
     try { ST.d && ST.d.remove(); } catch (e) { /* 已銷毀 */ }
     ST = null;
@@ -123,7 +124,8 @@
     });
     const k = mine.k = LWC.createChart(kEl, common(false)), dchart = mine.d = LWC.createChart(dEl, common(true));
     const candle = k.addSeries(LWC.CandlestickSeries, { upColor: C.up, downColor: C.down, borderUpColor: C.up, borderDownColor: C.down, wickUpColor: C.up, wickDownColor: C.down, priceLineVisible: false });
-    candle.setData(bars.dates.map((d, i) => ({ time: d, open: bars.o[i], high: bars.h[i], low: bars.l[i], close: bars.c[i] })));
+    const cdata = bars.dates.map((d, i) => ({ time: d, open: bars.o[i], high: bars.h[i], low: bars.l[i], close: bars.c[i] }));
+    candle.setData(cdata);
     const ma = KI.sma(bars.c, 20), maS = k.addSeries(LWC.LineSeries, { color: C.ma[0], lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
     maS.setData(bars.dates.map((d, i) => (ma[i] == null ? null : { time: d, value: ma[i] })).filter(Boolean));
     /* 標記：進場一筆一個；出場只標已出場的（仍持有沒有出場日）。同一天進出多筆也各自一個，所以標記數＝交易數 */
@@ -145,6 +147,18 @@
     const sh = Math.max(0, n - 260); k.timeScale().setVisibleLogicalRange({ from: sh, to: n - 1 }); dchart.timeScale().setVisibleLogicalRange({ from: sh, to: n - 1 });
     mine.candle = candle; mine.ix = {}; bars.dates.forEach((d, i) => { mine.ix[d] = i; }); mine.hl = k.addSeries(LWC.LineSeries, { color: C.ma[0], lineWidth: 6, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
     mine.bc = bars;
+    /* 12-07 第五輪（Andy 02:20「K線圖需要具備一般個股繪圖功能」）：重用 site/drawtools.js（DECISIONS #289），不另寫一套。
+       這張圖是直接用 LightweightCharts 建的，不是 KChart，所以給 Drawings 一個只含它會用到的欄位的轉接物件（chart／candle／el／data／opts）。
+       localStorage key「tw.draw.選股回測.<代號>」跟個股頁（tw.draw.<代號>.<週期>）分開，不互相蓋線；工具列掛法照 industry.js drawBar()。 */
+    try {
+      const DT = window.DrawTools, bar = $('#xbDrawBar');
+      if (DT && bar) {
+        kEl.style.position = kEl.style.position || 'relative';
+        const kc = { chart: k, candle, el: kEl, data: cdata, opts: {}, legendRect: null };
+        mine.draw = new DT.Drawings(kc, `tw.draw.選股回測.${code}`);
+        DT.mountBar(bar, { tool: 'cursor', get: () => (ST && ST.draw) || null, onTool: () => {}, onStyle: () => {} });
+      }
+    } catch (e) { mine.draw = null; }
     try {   // 十字游標同步：K 線上移到哪天，下面回撤圖也亮那一天
       k.subscribeCrosshairMove((p) => { try { if (p && p.time) dchart.setCrosshairPosition(ps.dd[bars.dates.indexOf(p.time)], p.time, dds); else dchart.clearCrosshairPosition(); } catch (e) { /* 舊版沒有 */ } });
     } catch (e) { /* 舊版沒有 */ }

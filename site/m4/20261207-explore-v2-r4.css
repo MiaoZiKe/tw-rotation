@@ -8,3 +8,4 @@
   #v-explore .xp-chw{max-height:320px;overflow:auto}
   #v-explore .xp-tb1{height:34px;padding:0 10px;font-size:13px}
 }
+@media (max-width:640px){:root.m4 #v-explore .xp-ht-add{flex:none;margin-left:0;padding:0 12px}}

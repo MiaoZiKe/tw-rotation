@@ -20,6 +20,18 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
     t0 = pg.evaluate("() => ({ tabs: [...document.querySelectorAll('.xp-tbs .xp-tb1')].map(e => e.textContent.trim()), sel: !!document.querySelector('select#xpSel') })")
     ok(f"{T} 圖1 頁首是橫向分頁（主頁…＋），沒有下拉", t0["tabs"][0].startswith("主頁") and t0["tabs"][-1] == "＋" and not t0["sel"], t0)
     sh(pg, "分頁")
+    # 第五輪 圖10：主頁面向分頁列右邊「＋ 新增策略」→ 面向右側多一個我的策略分頁（字卡同款）、頁首分頁同步
+    h0 = pg.evaluate("() => ({ add: !!document.querySelector('#xpHT #xpHAdd'), last: [...document.querySelectorAll('#xpHT > button')].pop().id, top: document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]').length })")
+    ok(f"{T} 圖10 面向分頁列最右邊有「＋ 新增策略」", h0["add"] and h0["last"] == "xpHAdd", h0)
+    pg.click("#xpHAdd"); pg.wait_for_timeout(500)
+    h1 = pg.evaluate("""() => { const b = document.querySelector('#xpHT .xp-ht-my'), on = document.querySelector('#xpHT .xp-ht-b.on'), id = b && b.dataset.hface.slice(3);
+      const blk = id && document.querySelector(`.xp-blk[data-cat="my:${id}"]`), card = blk && blk.querySelector('.sl-card');
+      return { tab: !!b, on: on === b, name: b && b.querySelector('.xpn').textContent, vis: !!blk && !blk.hidden, card: !!card, i: !!(card && card.querySelector('.sl-i')), more: card && card.querySelector('.sl-more').getAttribute('href'),
+        top: [...document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]')].map(e => e.dataset.tab), id }; }""")
+    ok(f"{T} 圖10 新增後面向右側出現我的策略分頁＋同款字卡（i、›）", h1["tab"] and h1["on"] and h1["vis"] and h1["card"] and h1["i"], h1)
+    ok(f"{T} 圖10 頁首分頁同步出現同一個策略、› 連到它的編輯頁", h1["id"] in h1["top"] and h1["more"] == f"#explore/my/{h1['id']}", h1)
+    sh(pg, "圖10新增策略")
+    pg.evaluate("(id) => { TwXTabs.remove(id); }", h1["id"]); pg.evaluate("() => { location.hash = '#explore/x'; location.hash = '#explore'; }"); pg.wait_for_timeout(600)
     pg.click("#xpNew")
     wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop') && !!window.TwBt", 40000); pg.wait_for_timeout(600)
     pg.click("#xpNew")
@@ -77,6 +89,29 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
             pg.click(f"#xbTbl tbody tr[data-code='{second}'] .xb-pick")
             wait_until(pg, f"() => TwXBtK._st() && TwXBtK._st().code === '{second}' && TwXBtK._st().ready", 30000); pg.wait_for_timeout(300)
             ok(f"{T} 點個股清單另一檔 → 中上 K 線與中下每筆狀況換成 {second}", pg.evaluate(f"() => document.querySelector('#xbDet').dataset.code === '{second}' && !!document.querySelector('#xbDTbl')"))
+            if not mobile:
+                # 第五輪（Andy 02:20）：中上 K 線有個股頁同款繪圖工具列；畫趨勢線→換股→換回來線仍在→橡皮擦可刪
+                nsh = lambda: pg.evaluate("() => (TwXBtK._st() && TwXBtK._st().draw) ? TwXBtK._st().draw.shapes.length : -1")
+                ok(f"{T} 第五輪 K 線左側有繪圖工具列（趨勢線、水平線、橡皮擦…）", pg.evaluate("() => ['trend','hline','rect','text','measure','erase'].every(k => !!document.querySelector(`#xbDrawBar .dtool[data-t=\"${k}\"]`))") and nsh() == 0, nsh())
+                kb = pg.locator("#xbK").bounding_box()
+                pg.click("#xbDrawBar .dtool[data-t='trend']")
+                x1, y1, x2, y2 = kb["x"] + kb["width"] * 0.3, kb["y"] + kb["height"] * 0.6, kb["x"] + kb["width"] * 0.6, kb["y"] + kb["height"] * 0.35
+                pg.mouse.move(x1, y1); pg.mouse.down(); pg.mouse.up(); pg.wait_for_timeout(120)
+                pg.mouse.move(x2, y2); pg.mouse.down(); pg.mouse.up(); pg.wait_for_timeout(300)
+                if nsh() == 0:   # 有的工具是拖曳畫
+                    pg.mouse.move(x1, y1); pg.mouse.down(); pg.mouse.move(x2, y2, steps=8); pg.mouse.up(); pg.wait_for_timeout(300)
+                n1 = nsh()
+                ok(f"{T} 第五輪 畫一條趨勢線（存 localStorage key 含「選股回測」）", n1 >= 1 and pg.evaluate(f"() => Object.keys(localStorage).some(k => k.includes('選股回測') && k.includes('{second}'))"), n1)
+                pg.click(f"#xbTbl tbody tr[data-code='{r['first']}'] .xb-pick")
+                wait_until(pg, f"() => TwXBtK._st() && TwXBtK._st().code === '{r['first']}' && TwXBtK._st().ready", 30000); pg.wait_for_timeout(300)
+                n_other = nsh()
+                pg.click(f"#xbTbl tbody tr[data-code='{second}'] .xb-pick")
+                wait_until(pg, f"() => TwXBtK._st() && TwXBtK._st().code === '{second}' && TwXBtK._st().ready", 30000); pg.wait_for_timeout(400)
+                ok(f"{T} 第五輪 換股（別檔 0 條）→ 換回來線仍在", n_other == 0 and nsh() == n1, {"別檔": n_other, "換回": nsh()})
+                pg.click("#xbDrawBar .dtool[data-t='erase']")
+                pg.mouse.click((x1 + x2) / 2, (y1 + y2) / 2); pg.wait_for_timeout(400)
+                ok(f"{T} 第五輪 橡皮擦點線＝刪除", nsh() == n1 - 1, nsh())
+                pg.click("#xbDrawBar .dtool[data-t='cursor']")
         if not mobile:
             pg.hover("#xbDTbl tbody tr[data-ti='0']"); pg.wait_for_timeout(250)
             hv = pg.evaluate("() => TwXBtK._st().hi")

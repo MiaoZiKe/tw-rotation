@@ -642,3 +642,16 @@
 #v-explore .xb-q[aria-expanded="true"],#v-explore .xb-q:hover{border-color:var(--cyan);color:var(--cyan)}
 #v-explore .xb-qx{position:absolute;z-index:20;left:0;top:calc(100% + 4px);width:min(320px,80vw);padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);color:var(--ink-2);font-size:12px;font-weight:400;line-height:1.5;white-space:normal;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #v-explore .xb-noteq{font-size:12px;color:var(--ink-3)}
+/* 12-07 第五輪（Andy 圖10）：面向分頁列最右「＋ 新增策略」＋我的策略分頁（字卡同款） */
+#v-explore .sl-c-my{color:var(--amber,#ffb454)}
+#v-explore .xp-ht-my.on{color:var(--amber,#ffb454);border-color:var(--amber,#ffb454)}
+#v-explore .xp-ht-my.on em{color:var(--amber,#ffb454)}
+#v-explore .xp-ht-add{display:inline-flex;align-items:center;gap:var(--sp-2);height:44px;padding:0 var(--sp-4,16px);margin-left:auto;border:1px dashed var(--line-2);border-bottom:0;border-radius:10px 10px 0 0;background:transparent;color:var(--cyan);font-size:14px;font-weight:600;cursor:pointer;margin-bottom:-1px}
+#v-explore .xp-ht-add em{font-style:normal;font:600 12px var(--mono,monospace);color:var(--ink-3)}
+#v-explore .xp-ht-add:hover:not([disabled]){background:var(--panel-2)}
+#v-explore .xp-ht-add[disabled]{color:var(--ink-3);cursor:not-allowed;opacity:.7}
+/* 12-07 第五輪：選股回測中上 K 線左側畫線工具列（drawtools.js 共用，同個股頁） */
+#v-explore .xb-kw{display:flex;gap:6px;align-items:stretch;min-width:0}
+#v-explore .xb-kw>.xb-kv{flex:1;min-width:0;position:relative}
+#v-explore .xb-drawbar{flex:none}
+@media (max-width:640px){#v-explore .xb-kw{flex-direction:column}#v-explore .xb-drawbar{flex-direction:row;flex-wrap:wrap}}
