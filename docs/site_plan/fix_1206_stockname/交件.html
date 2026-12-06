@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3068 名稱維修交件</title>
+<style>
+:root{--bg:#fbf8f3;--fg:#2b2622;--mut:#7a6f66;--line:#e6ddd2;--ok:#2f7d4f;--warn:#b5651d;--acc:#a8461f}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1a17;--fg:#eee6dc;--mut:#a89c90;--line:#3a332d;--ok:#6cc08b;--warn:#e0a060;--acc:#e07a50}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 8px;border-left:4px solid var(--acc);padding-left:10px}
+.sub{color:var(--mut);font-size:14px}table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;width:28%}
+.ok{color:var(--ok);font-weight:700}.warn{color:var(--warn);font-weight:700}code{font-size:13px}
+img{max-width:100%;border:1px solid var(--line);border-radius:8px}a{color:var(--acc)}
+</style></head><body><main>
+<h1>策略選股「3068 沒名稱」維修交件</h1>
+<div class="sub">2026-12-06（台北）・⑤網站維修子聊天室・狀態：<span class="ok">✅ 已上線</span></div>
+
+<h2>一句話根因</h2>
+<p>3068 是<b>美磊科技</b>，2018-06-13 已下市（最後成交 2018-06-06、收盤 121.0）。資料湖留著它的歷史日 K 給回測用，網站資料產生程式卻把它當成還在交易的股票，排進策略選股、候選清單與市場寬度；公司名稱表只收現役公司，所以只剩代號、漲跌「—」。</p>
+
+<h2>全市場普查</h2>
+<table>
+<tr><th>超過 10 個交易日沒成交（下市或長期停牌）</th><td><b>233 檔</b>：原本全部混在策略選股、候選清單、市場寬度裡</td></tr>
+<tr><th>完全沒有名稱</th><td><b>58 檔</b>，全部是下市股（例：1333、3068、3069、3087…）</td></tr>
+<tr><th>修好後還缺名稱</th><td class="ok">0 檔（58 檔全部由下市名單補到）</td></tr>
+</table>
+
+<h2>修法（沒有手寫任何一檔名稱）</h2>
+<table>
+<tr><th>不進選股</th><td>最後成交早於近 10 個交易日的股票，不再進策略選股、技術面參數表、候選清單、市場寬度；個股頁照樣產出，搜尋點得進去。</td></tr>
+<tr><th>名稱後備來源</th><td>新增下市名單資料表（FinMind 下市名單，Actions 已抓回 201 檔，只抓一次、只追加不覆寫）。補位順序：公司基本資料 → 下市名單（去掉「股份有限公司」）→ 價量表名稱。</td></tr>
+<tr><th>commit</th><td><code>b714e693</code> 主修・<code>f1a105b7</code> 補守門測試・<code>3c7beaf5</code> 名稱去字尾</td></tr>
+</table>
+
+<h2>驗收</h2>
+<table>
+<tr><th>pytest 全套</th><td class="ok">2698 項通過</td></tr>
+<tr><th>原本就壞、與本次無關</th><td>3 失敗＋5 錯誤（社群留言、影片佇列、容器缺 yfinance），在修改前的 main 上一樣壞</td></tr>
+<tr><th>CI 管線測試</th><td>第一次推上去 3 項守門測試失敗（測試假資料少了新的完成記號），補上後 <span class="ok">轉綠</span></td></tr>
+<tr><th>重新產生網站資料</th><td class="ok">成功；選股與候選清單已不含 3068</td></tr>
+<tr><th>_preview</th><td class="ok">全部通過</td></tr>
+<tr><th>_uitest（只跑這四段）</th><td class="ok">選股策略1005、個股、排序、新-產業與個股：全部通過</td></tr>
+</table>
+
+<h2>上線</h2>
+<table>
+<tr><th>主站</th><td><a href="https://liguligu-puipui.com/#explore">liguligu-puipui.com</a> <span class="ok">✅</span>（台北 18:22）</td></tr>
+<tr><th>備援</th><td><a href="https://miaozike.github.io/tw-rotation/">miaozike.github.io/tw-rotation</a> <span class="ok">✅</span>（台北 18:23）</td></tr>
+<tr><th>預覽站</th><td><a href="https://liguligu-puipui.com/preview/explore-v2/#explore">preview/explore-v2</a>：改版子室已合併 main（718f82bb），預覽部署成功</td></tr>
+<tr><th>請 Andy 看哪裡</th><td>策略選股 →「均線多頭排列」名單，原第 32 列的 3068 應已消失，每一列都有公司名稱與 Logo；搜尋「3068」個股頁顯示「美磊科技」。</td></tr>
+</table>
+<p class="sub"><span class="warn">⚠</span> 容器打不開線上網站，上線狀態依 Actions 部署紀錄確認，請重新整理看一眼。</p>
+
+<h2>附帶影響</h2>
+<p>總覽的市場寬度（站上均線比例等）從此不算進這 233 檔下市或停牌股，數字會跟以前略有差異——這是更正。</p>
+
+<h2>截圖（本機資料）</h2>
+<p class="sub">「均線多頭排列」第 27～35 列，全部有名稱與 Logo，3068 不在名單。</p>
+<img src="explore_macd_row32_after.png" alt="策略選股均線多頭排列名單修正後截圖">
+</main></body></html>
