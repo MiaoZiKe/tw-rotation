@@ -54,8 +54,7 @@
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
         "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH",
-        "②影片 IC-2 入佇列": "session_018gakVS2wPEhu4uPKrMCyzn（12-06 開，sonnet；20270126_ic_spec）",
-        "②影片 IC-1 整支重配": "session_018gakVUR4xULushFZjPzN48（12-06 開，sonnet；ai-mp4 claude/tech-ic-flow-v2）"
+        "②影片 IC-2 入佇列": "session_018gakVS2wPEhu4uPKrMCyzn（12-06 開，sonnet；20270126_ic_spec）"
       },
       "triggers": {
         "trig_019kpZzj4R8r7h9SzHA5PoBo": "②發文監工 17:47／18:47／22:47",
@@ -91,7 +90,8 @@
         "②影片 IC-1 旁白查錯": "session_018gakVU2DYDtSErjDnN8rjg（查錯完成 15.3 萬交接，12-06 請總主控代封存）",
         "②影片 IC 配音與畫面檢查關卡（tw-rotation 室）": "session_018gakVRfM7FWxYZfittsqNY（lessons #140 1233b684；無法加 ai-mp4，A／B 改由 ai-mp4 室做，12-06 請總主控代封存）",
         "②影片 IC 檢查關卡（ai-mp4 實作）": "session_018gakVV3qJC5zLRWijtkoAa（asr-gate＋flicker 修正 併入 ai-mp4 claude/tech-voice-v8 8bff9bd7，12-06 請總主控代封存）",
-        "②影片 IC-3 電路藍圖（接手室）": "session_018gakVSkr3L6rMTDE1nZaKG（入佇列 20270127_ic_arch，main abdb864e，12-06 請總主控代封存）"
+        "②影片 IC-3 電路藍圖（接手室）": "session_018gakVSkr3L6rMTDE1nZaKG（入佇列 20270127_ic_arch，main abdb864e，12-06 請總主控代封存）",
+        "②影片 IC-1 整支重配": "session_018gakVUR4xULushFZjPzN48（v2 353c5042 已傳 Andy，12-06 請總主控代封存）"
       },
       "child_triggers": {
         "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
