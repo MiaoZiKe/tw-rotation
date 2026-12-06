@@ -55,8 +55,7 @@
       "children": {
         "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH",
         "②影片 IC-3 電路藍圖": "session_018gakVSkr3L6rMTDE1nZaKG（接手室，12-06 開）",
-        "②影片 IC-2 抖動再修": "session_018gakVUeEio3PJ5XUnKi6pN（12-06 開）",
-        "②影片 IC-1 旁白查錯": "session_018gakVU2DYDtSErjDnN8rjg（12-06 開，接手原 IC-1 室）"
+        "②影片 IC 配音與畫面檢查關卡": "session_018gakVRfM7FWxYZfittsqNY（12-06 開，sonnet；asr-gate＋flicker s9 誤報＋lessons #140）"
       },
       "triggers": {
         "trig_019kpZzj4R8r7h9SzHA5PoBo": "②發文監工 17:47／18:47／22:47",
@@ -87,7 +86,9 @@
         "②影片 IC-3 電路藍圖（第一室）": "session_018gakVUQzFACCuCAxZcLjP7（前文滿、工作交接手室，12-06 請總主控代封存）",
         "②影片 IC-1 晶片流程總覽（原製作室）": "session_018gakVTuirosCAcvtD2uJJn（19.7 萬，工作交 IC-1 旁白查錯室，12-06 請總主控代封存）",
         "②影片 IC-2 晶片規格書（製作室）": "session_018gakVUwSKmE2RRPzAsEL5q（到上限，工作交 IC-2 抖動再修室，12-06 封存）",
-        "②輪播 台積電系列": "session_018gakVU3GY59NuuGxAKaY84（前文超過 25 萬收尾，交接檔 tc/handoff_carousel_tsmc_series_20261206.md c505e9d0；等 Andy 排主題後另開新室，12-06 請總主控代封存）"
+        "②輪播 台積電系列": "session_018gakVU3GY59NuuGxAKaY84（前文超過 25 萬收尾，交接檔 tc/handoff_carousel_tsmc_series_20261206.md c505e9d0；等 Andy 排主題後另開新室，12-06 請總主控代封存）",
+        "②影片 IC-2 抖動再修": "session_018gakVUeEio3PJ5XUnKi6pN（v3 e283dcb9 交件、lessons #139 451b3b5f，12-06 請總主控代封存）",
+        "②影片 IC-1 旁白查錯": "session_018gakVU2DYDtSErjDnN8rjg（查錯完成 15.3 萬交接，12-06 請總主控代封存）"
       },
       "child_triggers": {
         "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
