@@ -49,3 +49,4 @@ hook_type: 問句
 - 待 Andy 核准 → 入本資料夾、status approved、精選文章 JSON（#125）、推 main。
 - 12-06 ②主控換第八棒 session_018gakVUWiXuBM9MQi7wPG44（之後回報對象）；v2 已由第八棒傳 Andy，等「核准」或「重配 1 次」，期間不另做版本。
 - 12-06 Andy「IC-3 核准 可以發片」（第八棒轉）：成片、cover（第 40 幀）、網站影片已入佇列（ba6783de）；精選文章＋#125 三方審已派 tc-channel-lead（sonnet）進行中；三方過才改 approved，之後推 main 回報第八棒。
+- 12-06 ②主控換第九棒 session_018gakVUzfJJinNf18YKMznM（回報對象）。三方審：內容 7.5 有條件（4 必改）、法遵有條件（3 必改）、版面審進行中。
