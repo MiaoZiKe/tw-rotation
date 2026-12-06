@@ -332,6 +332,32 @@
    ]
   },
   {
+   "t": "h",
+   "text": "發布紀錄"
+  },
+  {
+   "t": "p",
+   "text": "這支影片已於台北時間 2026-11-26 20:04 發布到 Instagram、Threads、Facebook 粉專（帳號 @tech_01010909）。"
+  },
+  {
+   "t": "links",
+   "title": "影片公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/DgNEDp1pZ2P/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@tech_01010909/post/DgNEKt5o6PW"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/reel/2722600508193059/"
+    }
+   ]
+  },
+  {
    "t": "rel",
    "title": "延伸閱讀",
    "items": [
@@ -408,5 +434,12 @@
  ],
  "confidence": "中高：電漿蝕刻與保護膜原理為機構技術說明（高）；孔徑與深度、零下 70 度為廠商與研究公布（中高）；公司分工為媒體報導（中）",
  "status": "published",
- "video": "tech-etch（科技透明圈每日短影片）"
+ "video": "tech-etch（科技透明圈每日短影片）",
+ "social": {
+  "ig": "https://www.instagram.com/reel/DgNEDp1pZ2P/",
+  "threads": "https://www.threads.com/@tech_01010909/post/DgNEKt5o6PW",
+  "fb": "https://www.facebook.com/reel/2722600508193059/",
+  "format": "video",
+  "queue": "20261126_etch"
+ }
 }

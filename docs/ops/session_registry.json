@@ -1,6 +1,6 @@
 {
   "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
-  "updated_at": "2026-12-05T06:10+08:00",
+  "updated_at": "2026-12-06T16:10+08:00",
   "roles": {
     "主控": {
       "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -11,7 +11,6 @@
         "trig_01XzuovA9wFyxnq2NaxYpv8X": "資料維修監工 平日 21:47",
         "trig_01SjG6GuwRvYAz8B6E2FEkAt": "規範備份 Drive 23:23",
         "trig_0182aXsBAKV5w2YiurCN69CR": "網站週報 週六 10:23",
-        "trig_01RGpg5aBaCGwCcRTxv5XWQt": "用量監工 每 2 小時（每次新聊天室，prompt 讀本檔找主控）",
         "trig_016aEuATbSpxwmbQ6Kb1R4wf": "Meta 權杖到期提醒 12-17 一次"
       },
       "previous": [
@@ -20,41 +19,81 @@
       ]
     },
     "⑤網站": {
-      "session_id": "session_018gakVQocBEmQGJGLmDR1t5",
-      "since": "2026-12-04T15:06+08:00",
+      "session_id": "session_018gakVScAeDyzVyJr5JWLyV",
+      "since": "2026-12-06T01:30+08:00",
       "triggers": {},
       "previous": [
+        "session_018gakVQwgbxZtZpKgiBz8Qg（第六棒，前文 25 萬交棒，12-06 封存）",
+        "session_018gakVQocBEmQGJGLmDR1t5",
         "session_018gakVRG5PKJHS9yxk9sEA7"
-      ]
+      ],
+      "note": "12-06 第七棒接手；無現役子室、無綁定排程",
+      "archived_children": {
+        "⑤-私訊連結訪客放行": "session_018gakVRox2uP3K7rc6D9bbr（main 334a6f72，12-05 封存）",
+        "⑤-策略選股 v2 接續": "session_018gakVQjLTGG5zpdQqY8iPd（工作由接續三承接，12-05 封存）",
+        "⑤-私訊訪客改 5 篇": "session_018gakVSRZg7QY2VgCS3cVFW（c09d00da，Worker 問題由 1101 室修好，12-05 封存）",
+        "⑤-手機 ETF 驗收修復": "session_018gakVRnSWa1vzjaN6QKDQs（965cd2fae 兩站 ✅，12-05 封存）",
+        "⑤-策略選股 v2 接續二": "session_018gakVSYRRWWJHMoskwWbnH（12-05 總主控代封存）",
+        "⑤-1101 會員伺服器修復": "session_018gakVSSzjhFLvcdBYnnQWa（12-05 總主控代封存）",
+        "⑤-選股策略可調參數（舊）": "session_018gakVUcMs949LyKwDwkAB9（12-05 總主控代封存）",
+        "⑤-交易練習室既有驗收修復": "session_018gakVUTL9Hgvcjvmzco2ND（12-05 總主控代封存）",
+        "⑤-週六網站週報與提案": "session_018gakVRnf9fUXSiVwUx63BU（週報交件，05f20110 兩站 ✅；待總主控代封存）",
+        "⑤-策略選股 v2 接續三": "session_018gakVVM86zFstxPg4BjsEi（G 批前端只在 preview/explore-v2，預覽 ✅；待總主控代封存）",
+        "⑤-文章圖片尺寸與深色長條圖對比修復": "session_018gakVTebXKe2J6vV1hcqDG（c76fe8aae 兩站 ✅、手機段 run 47543332038 補驗通過，12-06 結案）"
+      },
+      "children": {
+        "⑤-策略選股 v2 版面改版（Andy 12-06）": "session_018gakVU4RkArhEaP1cYWUYY",
+        "⑤-新功能 D2 漲跌拆解＋D1 位階體溫計": "session_018gakVRAJsZvzuiRUZgPWSb",
+        "⑤-新功能 M2 事件週曆＋D3 點詞即懂＋M1 當沖榜": "session_018gakVV1xvwKRmsY6bYiHhV",
+        "⑤-維修 股票名稱顯示代號（3068）": "session_018gakVSEacsFYL6isfDweQY"
+      }
     },
     "②頻道主控": {
-      "session_id": "session_018gakVT1sff2LS2ypn9PsUA",
-      "since": "2026-12-05T05:49+08:00",
+      "session_id": "session_018gakVUzfJJinNf18YKMznM",
+      "since": "2026-12-06T16:05+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
         "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH",
-        "②影片 S-05 機櫃": "session_018gakVSSGLfFa3Hvhodj5Q6",
-        "②輪播 台積電系列": "session_018gakVU3GY59NuuGxAKaY84",
-        "②影片 S-06 機房": "session_018gakVTJHQ3rampxUH4mmNZ",
-        "②影片 S-07 系統廠比較": "session_018gakVTsPiiyBpQZUR5xeMJ"
+        "②影片 IC-3 電路藍圖": "session_018gakVSkr3L6rMTDE1nZaKG（接手室，12-06 開）",
+        "②影片 IC 配音與畫面檢查關卡": "session_018gakVRfM7FWxYZfittsqNY（12-06 開，sonnet；asr-gate＋flicker s9 誤報＋lessons #140）"
       },
       "triggers": {
-        "trig_01VJAFA3MJfbExpZwiGpc1oB": "②發文監工 17:47／18:47／22:47",
-        "trig_01DoSEnBkwqh1nj5TpHa9DTL": "②到點補發 18:07",
-        "trig_01RWGYcS9ganS3V897PVXNAA": "②每週一檢討會 10:07"
+        "trig_019kpZzj4R8r7h9SzHA5PoBo": "②發文監工 17:47／18:47／22:47",
+        "trig_01TQmgyr8tvuTppkwpB4WE2c": "②到點補發 18:07",
+        "trig_01CHKWgtFAjixNhsyvnesvk2": "②每週一檢討會 10:07"
       },
       "previous": [
         "session_018gakVRfRKsx69Ua57XuLBm",
         "session_018gakVRxi9Y6SJ72XNT5zrz",
         "session_018gakVTjKYJQPQXVGG4Uvzy",
-        "session_018gakVS5QiwrCgbYo9YpDgU"
+        "session_018gakVS5QiwrCgbYo9YpDgU",
+        "session_018gakVT1sff2LS2ypn9PsUA",
+        "session_018gakVVEiPVZsrrbGZ4A1iQ",
+        "session_018gakVV5ZjLw8oYS5jGPYRG",
+        "session_018gakVUhg6nSMFRooauzMow（第六棒，前文約 24.5 萬交棒，12-06 封存；舊排程 trig_01VWg…／trig_01CvQ…／trig_01FQg… 已停用）",
+        "session_018gakVSg72iAsnAXj3a3RM1（第七棒，前文約 25 萬交棒，12-06 封存；舊排程 trig_018Hs…／trig_01CYm…／trig_01BZM… 已停用）",
+        "session_018gakVUWiXuBM9MQi7wPG44（第八棒，前文約 24.5 萬交棒，12-06 封存；舊排程 trig_01FGW…／trig_01XZ9…／trig_01QiV… 已停用）"
       ],
       "video_rooms_rule": "2026-12-05 Andy：一個影片主題一個子聊天室，Andy 核准後封存；同時製作室最多 3 個；依序開 S-04→S-07；TTS 由②主控統一配給",
       "archived_children": {
         "②影片 S-02 參考設計": "session_018gakVUyvedzMPEoCCHKytf（已入 main，封存）",
         "②影片 S-03 準系統": "session_018gakVRBu7KwsDNxi9Y2XFA（已入 main，封存）",
-        "②影片 S-04 整機": "session_018gakVRqyL2wDLLDWWYWYAN（已入 main b4b905808，封存）"
-      }
+        "②影片 S-04 整機": "session_018gakVRqyL2wDLLDWWYWYAN（已入 main b4b905808，封存）",
+        "②影片 S-07 第一棒": "session_018gakVTsPiiyBpQZUR5xeMJ（前文 64 萬換手，封存）",
+        "②影片 S-06 機房": "session_018gakVTJHQ3rampxUH4mmNZ（定稿 3cfeb059b、排 2027-01-24 17:00 db4ef517f，12-05 封存）",
+        "②影片 S-05 機櫃": "session_018gakVSSGLfFa3Hvhodj5Q6（定稿 c52e73a41、排 2027-01-21 18:00，配音紀錄 AI-Mp4 fa24051，12-05 封存）",
+        "②影片 S-07 系統廠比較": "session_018gakVRBWoW5YM3dm44uN5B（定稿 45226eb81、排 2027-01-22 17:00，系統廠篇完結，12-05 封存）",
+        "②影片 IC-3 電路藍圖（第一室）": "session_018gakVUQzFACCuCAxZcLjP7（前文滿、工作交接手室，12-06 請總主控代封存）",
+        "②影片 IC-1 晶片流程總覽（原製作室）": "session_018gakVTuirosCAcvtD2uJJn（19.7 萬，工作交 IC-1 旁白查錯室，12-06 請總主控代封存）",
+        "②影片 IC-2 晶片規格書（製作室）": "session_018gakVUwSKmE2RRPzAsEL5q（到上限，工作交 IC-2 抖動再修室，12-06 封存）",
+        "②輪播 台積電系列": "session_018gakVU3GY59NuuGxAKaY84（前文超過 25 萬收尾，交接檔 tc/handoff_carousel_tsmc_series_20261206.md c505e9d0；等 Andy 排主題後另開新室，12-06 請總主控代封存）",
+        "②影片 IC-2 抖動再修": "session_018gakVUeEio3PJ5XUnKi6pN（v3 e283dcb9 交件、lessons #139 451b3b5f，12-06 請總主控代封存）",
+        "②影片 IC-1 旁白查錯": "session_018gakVU2DYDtSErjDnN8rjg（查錯完成 15.3 萬交接，12-06 請總主控代封存）"
+      },
+      "child_triggers": {
+        "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
+      },
+      "note": "12-06 16:05 第九棒接手；排程三個新建改綁、舊三個已停用；子室已通知改向本室回報"
     },
     "④頻道主控": {
       "session_id": "session_018gakVSegDHFfZ7wiJzysMT",
@@ -75,6 +114,24 @@
         "session_018gakVTzeXSDW2mudrj9cW6"
       ],
       "note": "Andy 12-05：「談晴說礙 執行到 輪播 和 Reels 都發不完就先暫停」→ 佇列發完即停，不開新題"
+    },
+    "用量監工": {
+      "session_id": "session_018gakVSFYvJrX2i47acMweQ",
+      "since": "2026-12-06T12:18+08:00",
+      "triggers": {
+        "trig_01XiLoAYNudPVW5FBjSmHnfm": "用量監工 每 2 小時（第四棒常駐室，下次 14:13）"
+      },
+      "previous_triggers": [
+        "trig_01XNwmfncNTHxpizC1HGm6fW（已停用：第三棒）",
+        "trig_01RGpg5aBaCGwCcRTxv5XWQt（已停用：每次開新室、沒有 remote 工具，快照寫不進去）",
+        "trig_01RWSjGkdEhYHY6A4DAK7t4D（已停用）",
+        "trig_012hr1bRR1tWaJJPcmXKcE9P（已停用）"
+      ],
+      "previous": [
+        "session_018gakVRPmEkmA5wonHf4sKD（第三棒，前文 21 萬交棒，12-06 封存）",
+        "session_018gakVUXRwisGapBZ9ntSCW（第二棒，已封存）",
+        "session_018gakVV8DxevXzSo3uviVoH（第一棒，已封存）"
+      ]
     }
   },
   "disabled_old_triggers": [
@@ -101,7 +158,11 @@
     "trig_019KKnV29QMbtqeCVf4R5i63",
     "trig_011apDJo9Bn6f7AHFhsAvHby",
     "trig_014FApeJ5UMnmJqzqad6Y9vj",
-    "trig_01LfFe3pVaYagz2syGx5nARR"
+    "trig_01LfFe3pVaYagz2syGx5nARR",
+    "trig_01RGpg5aBaCGwCcRTxv5XWQt 用量監工舊版（12-05 停用）",
+    "trig_018jTbEXnsgh5q6JAjGxZ5yv",
+    "trig_01RWSjGkdEhYHY6A4DAK7t4D 用量監工第一棒（12-05 停用）",
+    "trig_012hr1bRR1tWaJJPcmXKcE9P 用量監工第二棒（12-05 停用）"
   ],
   "note_20261205_rotation": "12-05 04:15 Andy「照原規定換」：②、④頻道主控換第二棒，排程新建改綁、舊排程停用；前棒 VSPUf、VSazC 交接後封存。",
   "note_20261205_ch2_third": "12-05 清晨②頻道主控換第三棒 session_018gakVT1sff2LS2ypn9PsUA：排程三個新建改綁、舊三個停用；S-04 入 main 後封存，接著開 S-07。"

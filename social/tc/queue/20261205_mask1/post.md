@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-12-05T17:00+08:00
 weekday: 六
 platforms: ig, threads
@@ -9,6 +9,22 @@ video: tech-mask1.mp4
 images: cover.jpg
 title: 科技透明圈影片：光罩-1，晶片的底片（tech-mask1 v3）
 hook_type: 問句（接上一支）＋反直覺（#20）
+urls_ig: https://www.instagram.com/reel/Dgj6vBjvJNp/
+ids_ig: 17883988269554516
+verified_ig: VIDEO
+urls_threads: https://www.threads.com/@tech_01010909/post/Dgj64cfhS_-
+ids_threads: 18103587644649669
+ids_threads_reply: 18377325025241582
+verified_threads: VIDEO
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/Dgj6_hzlbV8
+ids_fb: 1862327244918665
+urls_fb: https://www.facebook.com/reel/1862327244918665/
+fb_posted_at: 2026-12-05T17:05+08:00
+fb_error: 
+done: ig, threads
+urls: https://www.instagram.com/reel/Dgj6vBjvJNp/ https://www.threads.com/@tech_01010909/post/Dgj64cfhS_- https://www.threads.com/@tech_01010909/post/Dgj6_hzlbV8
+posted_at: 2026-12-05T17:05+08:00
+error: 
 ---
 # 頻道②「科技透明圈」：影片「光罩-1：晶片的底片」
 

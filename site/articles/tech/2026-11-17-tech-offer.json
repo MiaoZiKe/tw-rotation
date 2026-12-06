@@ -290,6 +290,32 @@
    ]
   },
   {
+   "t": "h",
+   "text": "發布紀錄"
+  },
+  {
+   "t": "p",
+   "text": "這支影片已於台北時間 2026-11-17 12:34 發布到 Instagram、Threads、Facebook 粉專（帳號 @tech_01010909）。"
+  },
+  {
+   "t": "links",
+   "title": "影片公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/Df1FbhjDF9G/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@tech_01010909/post/Df1FhR7CTt8"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/reel/1874200913937339/"
+    }
+   ]
+  },
+  {
    "t": "rel",
    "title": "延伸閱讀",
    "items": [
@@ -404,5 +430,12 @@
  ],
  "confidence": "中高：法條與主管機關說明為高信心；133 萬兩篇報導一致，57,096 元只有一篇明寫全年值；「約一半／51%」為估算；年終列不列入工資與勞退提繳為原則與例外，個案認定",
  "status": "published",
- "video": "tech-offer（科技透明圈每日短影片）"
+ "video": "tech-offer（科技透明圈每日短影片）",
+ "social": {
+  "ig": "https://www.instagram.com/reel/Df1FbhjDF9G/",
+  "threads": "https://www.threads.com/@tech_01010909/post/Df1FhR7CTt8",
+  "fb": "https://www.facebook.com/reel/1874200913937339/",
+  "format": "video",
+  "queue": "20261117_offer"
+ }
 }

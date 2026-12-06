@@ -1048,6 +1048,15 @@ def main(argv=None) -> int:
         rc, res = run(dict(os.environ), datetime.now(TAIPEI), a.dry_run, queue=Path(a.queue), only=a.post)
     for e in res["errors"]:
         log("✗ " + e)
+    # 2026-12-05 Andy「新增的頻道文章 影片記得在精選文章寫上」：有發出（含 FB 補發）就把公開網址寫進精選文章
+    # （site/articles/tech/<id>.json 的 social 欄＋「發布紀錄」節），工作流回寫時一起 commit。失敗只警告，不影響發文結果。
+    if res["posted"] and not a.dry_run:
+        try:
+            import tc_article_sync as TAS
+            for x in TAS.sync()["changed"]:
+                log(f"精選文章已寫上影片網址：https://liguligu-puipui.com/#article/{x}")
+        except Exception as e:  # noqa: BLE001
+            log(f"::warning::精選文章回填失敗（發文不受影響，請手動跑 python scripts/tc_article_sync.py）：{e}")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a", encoding="utf-8") as f:

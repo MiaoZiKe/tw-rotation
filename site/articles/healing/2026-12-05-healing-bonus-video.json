@@ -63,7 +63,21 @@
   },
   {
    "t": "p",
-   "text": "排程於台北時間 2026-12-05 20:27 發布到 Instagram 與 Threads；發出後補上公開網址。"
+   "text": "已於台北時間 2026-12-05 20:29 發布到 Instagram 與 Threads。"
+  },
+  {
+   "t": "links",
+   "title": "公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/DgkSE1goed7/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@talk_01010909/post/DgkSKhCB3Q4"
+    }
+   ]
   }
  ],
  "sources": [
@@ -86,8 +100,8 @@
  "confidence": "官方或一手發布者數字經兩個獨立來源一致；民間調查已標樣本與誤差；門檻 5.6 萬為自行計算",
  "status": "published",
  "social": {
-  "ig": null,
-  "threads": null,
+  "ig": "https://www.instagram.com/reel/DgkSE1goed7/",
+  "threads": "https://www.threads.com/@talk_01010909/post/DgkSKhCB3Q4",
   "queue": "20261205v_bonus",
   "format": "video",
   "video": "https://liguligu-puipui.com/media/healing/20261205v_bonus/video.mp4"

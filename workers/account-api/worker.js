@@ -58,6 +58,7 @@ const MAX_TABS = 5, MAX_CODES = 50, MAX_NAME = 12;
 const MAX_EV_KEYS = 40, MAX_EV_INC = 50;
 const RATE_PER_MIN = 240;              // 同一個 IP 每分鐘最多幾次心跳（公司 NAT 後面可能有幾十人共用一個 IP）
 const ALARM_EVERY_MS = 60 * 60 * 1000; // 每小時清一次過期資料
+const COUNT_FLUSH_MS = 60 * 1000;      // 2026-12-05 週六優化：usage／ev2／hstat 計數先在記憶體合併，最多每 60 秒寫一次（env.COUNT_FLUSH_MS 可改；0＝立即寫，測試用）
 /* 功能權限（R7）。功能清單本身在 site/features.js —— Worker 刻意**不**抄一份白名單：
    前端每加一個功能就要重新部署 Worker 太重，而且這裡存的只是「管理者寫的開關」，只驗格式與上限就夠
    （值只准 true／false／0～99 的整數，鍵只准小寫英數與 . _，最多 120 個）。*/
@@ -154,6 +155,9 @@ export class Hub {
     this.rate = new Map();          // IP → [分鐘, 次數]（只在記憶體，不落地、不寫進資料庫）
     this.lastClean = 0;
     this.pres = new Map();          // 2026-12-05 sid → [鍵, 上次寫入時間]（只在記憶體）
+    this.cbuf = null;               // 2026-12-05 計數緩衝（見 bufU／flushCounts）
+    const fm = Number(this.env.COUNT_FLUSH_MS);
+    this.flushMs = Number.isFinite(fm) && this.env.COUNT_FLUSH_MS !== undefined && this.env.COUNT_FLUSH_MS !== '' ? Math.max(0, fm) : COUNT_FLUSH_MS;
     /* 2026-12-05 1101 事故：免費方案每日寫入額度用完時，這段建表／遷移會丟例外、整個物件起不來。
        包起來記在 initErr：唯讀的功能（看文章、驗權杖）照常；要寫入的請求各自回 500 JSON。*/
     this.initErr = null;
@@ -447,19 +451,15 @@ export class Hub {
     const now = this.now();
     if (ev.length) {
       const day = tpeDay(now);
-      for (const [k, n] of ev) this.q('INSERT INTO usage (day, k, n) VALUES (?, ?, ?) ON CONFLICT(day, k) DO UPDATE SET n = n + excluded.n', day, k, n);
+      for (const [k, n] of ev) this.bufAdd('u', day + '\u0000' + k, n);
       /* 會員造訪次數：登入狀態下「開啟網站」一次＝造訪一次（session_login 本來就是每個分頁一次）*/
       const vis = ev.find(([k]) => k === 'ev:session_login');
       if (vis && v) this.q('INSERT INTO visits (uid, day, n) VALUES (?, ?, ?) ON CONFLICT(uid, day) DO UPDATE SET n = n + excluded.n', v.user.uid, day, vis[1]);
     }
     if (e2.length) {
       const day = tpeDay(now);
-      /* 防灌爆：一天最多 2 萬種（頁面×元件×細項）組合；超過之後「新的」組合併進「其他」，既有的照樣累加 */
-      const full = this.q('SELECT COUNT(*) AS c FROM ev2 WHERE day = ?', day)[0].c >= MAX_E2_ROWS_DAY;
-      for (const [pg, comp, det, n] of e2) {
-        const d = full && !this.q('SELECT 1 FROM ev2 WHERE day = ? AND page = ? AND comp = ? AND detail = ?', day, pg, comp, det).length ? '其他' : det;
-        this.q('INSERT INTO ev2 (day, page, comp, detail, n) VALUES (?, ?, ?, ?, ?) ON CONFLICT(day, page, comp, detail) DO UPDATE SET n = n + excluded.n', day, pg, comp, d, n);
-      }
+      /* 防灌爆（一天最多 2 萬種組合、超過的新組合併進「其他」）移到 flushCounts 寫入時判斷 */
+      for (const [pg, comp, det, n] of e2) this.bufAdd('e', [day, pg, comp, det].join('\u0000'), n);
     }
     if (b.leave) { this.pres.delete(sid); this.q('DELETE FROM presence WHERE sid = ?', sid); }
     else {
@@ -477,6 +477,7 @@ export class Hub {
       if (v && now - (v.user.seen || 0) > 3600 * 1000) this.q('UPDATE users SET seen = ? WHERE uid = ?', now, v.user.uid);
     }
     if (now - this.lastClean > 60 * 1000) this.cleanup();
+    if (this.cbuf && (b.leave || now - this.cbuf.t0 >= this.flushMs)) this.flushCounts();
     const out = { ok: true };
     if (this.publicOnline() || (v && this.isAdmin(v.user))) out.n = this.onlineCount();
     return this.json(req, out);
@@ -728,7 +729,54 @@ export class Hub {
     const idle = this.q('SELECT uid FROM users WHERE seen < ?', now - USER_IDLE_DAYS * 86400 * 1000);
     for (const r of idle) { this.q('DELETE FROM lists WHERE uid = ?', r.uid); this.q('DELETE FROM visits WHERE uid = ?', r.uid); this.q('DELETE FROM users WHERE uid = ?', r.uid); }
   }
+  /* ---------------------------------------------------------------- 計數緩衝（2026-12-05 週六優化）
+     起因：12-05 免費方案每日寫入列數用完、會員 Worker 掛 2.5 小時。原本每個分頁每分鐘的心跳都各寫一列 hstat，
+     有計數時再各寫 usage／ev2 —— 同一分鐘 30 個分頁＝30 次寫同一列。改成記憶體裡先合併，最多每 60 秒寫一次，
+     同一列一分鐘只寫一次。寫入時機：滿 60 秒的下一個心跳、有人關分頁（leave）、任何非心跳請求進來之前
+     （管理區、匯出讀到的數字不會少）、alarm（沒有心跳時的保底，最晚約 70 秒）。
+     代價：物件被系統回收時，最後不到一分鐘的不具名計數會丟（只影響統計，不影響會員資料與權限）。*/
+  bufAdd(kind, key, n) {
+    if (!this.cbuf) {
+      this.cbuf = { t0: this.now(), u: new Map(), e: new Map(), h: new Map() };
+      if (this.flushMs > 0) this.armFlush();
+    }
+    const m = this.cbuf[kind];
+    if (kind === 'h') { const o = m.get(key) || [0, 0, 0, 0]; for (let i = 0; i < 4; i++) o[i] += n[i]; m.set(key, o); }
+    else m.set(key, (m.get(key) || 0) + n);
+    if (this.flushMs === 0) this.flushCounts();
+  }
+  armFlush() {
+    const st = this.state.storage, at = this.now() + this.flushMs + 10 * 1000;
+    if (!st.getAlarm || !st.setAlarm) return;
+    Promise.resolve(st.getAlarm()).then((a) => { if (a == null || a > at) return st.setAlarm(at); }).catch(() => {});
+  }
+  flushCounts() {
+    const b = this.cbuf;
+    if (!b) return;
+    this.cbuf = null;
+    try {
+      for (const [key, n] of b.u) {
+        const [day, k] = key.split('\u0000');
+        this.q('INSERT INTO usage (day, k, n) VALUES (?, ?, ?) ON CONFLICT(day, k) DO UPDATE SET n = n + excluded.n', day, k, n);
+      }
+      const full = new Map();
+      for (const [key, n] of b.e) {
+        const [day, pg, comp, det] = key.split('\u0000');
+        if (!full.has(day)) full.set(day, this.q('SELECT COUNT(*) AS c FROM ev2 WHERE day = ?', day)[0].c >= MAX_E2_ROWS_DAY);
+        const d = full.get(day) && !this.q('SELECT 1 FROM ev2 WHERE day = ? AND page = ? AND comp = ? AND detail = ?', day, pg, comp, det).length ? '其他' : det;
+        this.q('INSERT INTO ev2 (day, page, comp, detail, n) VALUES (?, ?, ?, ?, ?) ON CONFLICT(day, page, comp, detail) DO UPDATE SET n = n + excluded.n', day, pg, comp, d, n);
+      }
+      if (b.h.size) this.hrInit();
+      for (const [key, [pv, sess, sl, mins]] of b.h) {
+        const [day, h] = key.split('\u0000');
+        this.q('INSERT INTO hstat (day, h, pv, sess, sess_login, mins) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(day, h) DO UPDATE SET pv = pv + excluded.pv, sess = sess + excluded.sess, sess_login = sess_login + excluded.sess_login, mins = mins + excluded.mins',
+          day, Number(h), pv, sess, sl, mins);
+      }
+    } catch (e) { /* 寫不進去（例如額度用完）：這一批統計放掉，不重試、不擋心跳 */ }
+  }
   async alarm() {
+    this.flushCounts();
+    /* 計數保底的 alarm 可能提早響：照樣順手清過期資料（心跳本來就每分鐘清一次，不多花），下一次排回一小時後 */
     this.cleanup();
     if (this.state.storage.setAlarm) await this.state.storage.setAlarm(this.now() + ALARM_EVERY_MS);
   }
@@ -1355,10 +1403,8 @@ Hub.prototype.beat = async function (req, b) {
     }
     const mins = b.leave ? 0 : 1;
     if (pv || sess || sl || mins) {
-      this.hrInit();
       const now = this.now();
-      this.q('INSERT INTO hstat (day, h, pv, sess, sess_login, mins) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(day, h) DO UPDATE SET pv = pv + excluded.pv, sess = sess + excluded.sess, sess_login = sess_login + excluded.sess_login, mins = mins + excluded.mins',
-        tpeDay(now), tpeHour(now), pv, sess, sl, mins);
+      this.bufAdd('h', tpeDay(now) + '\u0000' + tpeHour(now), [pv, sess, sl, mins]);
     }
   } catch (e) { /* 每小時統計寫不進去：心跳照樣算成功（不然前端會把這批計數放回去重送，usage 就重複了）*/ }
   return res;
@@ -3669,3 +3715,13 @@ for (const t of ['admin_log', 'user_notices', 'member_notices', 'mail_out', 'sus
 const bk1202OrigExpInit = Hub.prototype.expInit;
 Hub.prototype.expInit = function () { bk1202OrigExpInit.call(this); this.admInit(); this.suspInit(); this.alertInit(); this.mnInit(); this.payInit(); };
 /* ============================================================================ 備份補表區塊結束 */
+
+/* ============================================================================ 計數緩衝最外層（2026-12-05 週六優化）
+   心跳以外的請求（管理區、匯出、cron、所有後來包上去的新路徑）一進來先把 usage／ev2／hstat 緩衝寫進去，讀到的數字才不會少。
+   放在檔尾＝包在所有既有 fetch 包裝的最外層；計數緩衝本體見 Hub 類別裡的 bufAdd／flushCounts。
+   ============================================================================ */
+const cbufOrigFetch = Hub.prototype.fetch;
+Hub.prototype.fetch = async function (req) {
+  if (this.cbuf && req.method !== 'OPTIONS' && new URL(req.url).pathname !== '/v1/beat') this.flushCounts();
+  return cbufOrigFetch.call(this, req);
+};

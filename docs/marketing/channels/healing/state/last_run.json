@@ -1,24 +1,30 @@
 {
- "at": "2026-12-04T12:31:48+08:00",
+ "at": "2026-12-05T20:29:36+08:00",
  "mode": "live",
- "item": "20261204_rentshare",
+ "item": "20261205v_bonus",
  "posted": {
   "ig": {
-   "id": "18001126230103421",
-   "link": "https://www.instagram.com/p/Dgg2oVNFRCO/",
-   "at": "2026-12-04T12:31:48+08:00"
+   "id": "18056901584820295",
+   "link": "https://www.instagram.com/reel/DgkSE1goed7/",
+   "at": "2026-12-05T20:29:36+08:00",
+   "format": "video",
+   "video_via": "site"
   },
   "threads": {
-   "id": "18115449479182888",
-   "link": "https://www.threads.com/@talk_01010909/post/Dgg2tmLEacm",
-   "at": "2026-12-04T12:31:48+08:00",
+   "id": "18117116057580199",
+   "link": "https://www.threads.com/@talk_01010909/post/DgkSKhCB3Q4",
+   "at": "2026-12-05T20:29:36+08:00",
+   "format": "video",
+   "video_via": "site",
    "reply": {
-    "id": "18081552791732604",
-    "link": "https://www.threads.com/@talk_01010909/post/Dgg2u2eEQ69"
+    "id": "17880005811650548",
+    "link": "https://www.threads.com/@talk_01010909/post/DgkSN24FRMo"
    }
   }
  },
  "errors": {},
- "notes": [],
- "summary": "20261204_rentshare：已發 ig https://www.instagram.com/p/Dgg2oVNFRCO/；threads https://www.threads.com/@talk_01010909/post/Dgg2tmLEacm"
+ "notes": [
+  "20261205_rentcpi：還沒到 2026-12-07T12:27:00+08:00"
+ ],
+ "summary": "20261205v_bonus：已發 ig https://www.instagram.com/reel/DgkSE1goed7/；threads https://www.threads.com/@talk_01010909/post/DgkSKhCB3Q4"
 }

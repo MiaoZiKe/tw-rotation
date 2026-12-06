@@ -306,6 +306,32 @@
    ]
   },
   {
+   "t": "h",
+   "text": "發布紀錄"
+  },
+  {
+   "t": "p",
+   "text": "這支影片已於台北時間 2026-11-16 20:13 發布到 Instagram、Threads、Facebook 粉專（帳號 @tech_01010909）。"
+  },
+  {
+   "t": "links",
+   "title": "影片公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/DfzVHHmiFtv/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@tech_01010909/post/DfzVNaQOM3I"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/reel/1849137086231749/"
+    }
+   ]
+  },
+  {
    "t": "rel",
    "title": "延伸閱讀",
    "items": [
@@ -390,5 +416,12 @@
  ],
  "confidence": "中高：波長、多重曝光、反射鏡與台積電使用為多來源一致；約 2% 為估算，13 奈米為廠商規格",
  "status": "published",
- "video": "tech-euv（科技透明圈每日短影片）"
+ "video": "tech-euv（科技透明圈每日短影片）",
+ "social": {
+  "ig": "https://www.instagram.com/reel/DfzVHHmiFtv/",
+  "threads": "https://www.threads.com/@tech_01010909/post/DfzVNaQOM3I",
+  "fb": "https://www.facebook.com/reel/1849137086231749/",
+  "format": "video",
+  "queue": "20261116_euv"
+ }
 }

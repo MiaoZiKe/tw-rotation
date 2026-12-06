@@ -321,6 +321,32 @@
    ]
   },
   {
+   "t": "h",
+   "text": "發布紀錄"
+  },
+  {
+   "t": "p",
+   "text": "這支影片已於台北時間 2026-11-20 20:10 發布到 Instagram、Threads、Facebook 粉專（帳號 @tech_01010909）。"
+  },
+  {
+   "t": "links",
+   "title": "影片公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/Df9n_3FFG79/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@tech_01010909/post/Df9oGOAhe8A"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/reel/1149445054343456/"
+    }
+   ]
+  },
+  {
    "t": "rel",
    "title": "延伸閱讀",
    "items": [
@@ -417,5 +443,12 @@
  ],
  "confidence": "中高：72 GPU、18＋9 層托盤、5,000 多條銅線為廠商公布（高）；耗電與重量各家規格不一（中）；公司分工為媒體報導（中）",
  "status": "published",
- "video": "tech-server（科技透明圈每日短影片）"
+ "video": "tech-server（科技透明圈每日短影片）",
+ "social": {
+  "ig": "https://www.instagram.com/reel/Df9n_3FFG79/",
+  "threads": "https://www.threads.com/@tech_01010909/post/Df9oGOAhe8A",
+  "fb": "https://www.facebook.com/reel/1149445054343456/",
+  "format": "video",
+  "queue": "20261120_server"
+ }
 }

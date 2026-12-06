@@ -232,6 +232,32 @@
    ]
   },
   {
+   "t": "h",
+   "text": "發布紀錄"
+  },
+  {
+   "t": "p",
+   "text": "這支影片已於台北時間 2026-12-03 18:06 發布到 Instagram、Threads、Facebook 粉專（帳號 @tech_01010909）。"
+  },
+  {
+   "t": "links",
+   "title": "影片公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/Dge4EiiMwbV/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@tech_01010909/post/Dge4L7cvinI"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/reel/1875482086985123/"
+    }
+   ]
+  },
+  {
    "t": "rel",
    "title": "延伸閱讀",
    "items": [
@@ -281,5 +307,12 @@
  ],
  "confidence": "中高：製程原理為專利與教科書（高）；純度寫法各來源略有出入（中）；市占為媒體報導（中）",
  "status": "published",
- "video": "tech-wafer1（科技透明圈每日短影片）"
+ "video": "tech-wafer1（科技透明圈每日短影片）",
+ "social": {
+  "ig": "https://www.instagram.com/reel/Dge4EiiMwbV/",
+  "threads": "https://www.threads.com/@tech_01010909/post/Dge4L7cvinI",
+  "fb": "https://www.facebook.com/reel/1875482086985123/",
+  "format": "video",
+  "queue": "20261203_wafer1"
+ }
 }

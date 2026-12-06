@@ -217,6 +217,32 @@
    ]
   },
   {
+   "t": "h",
+   "text": "發布紀錄"
+  },
+  {
+   "t": "p",
+   "text": "這支影片已於台北時間 2026-11-17 20:10 發布到 Instagram、Threads、Facebook 粉專（帳號 @tech_01010909）。"
+  },
+  {
+   "t": "links",
+   "title": "影片公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/Df15k0dirNN/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@tech_01010909/post/Df15rCuPiLZ"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/reel/1710247467128890/"
+    }
+   ]
+  },
+  {
    "t": "rel",
    "title": "延伸閱讀",
    "items": [
@@ -283,5 +309,12 @@
  ],
  "confidence": "中高：良率定義、缺陷隨機落下、泊松模型為教科書內容（高）；缺陷密度 0.1 個／平方公分只有 AnandTech 一家直接報導且為 2020 年（中）；「九成／不到一半」為簡化模型估算，非實測",
  "status": "published",
- "video": "tech-yield（科技透明圈每日短影片）"
+ "video": "tech-yield（科技透明圈每日短影片）",
+ "social": {
+  "ig": "https://www.instagram.com/reel/Df15k0dirNN/",
+  "threads": "https://www.threads.com/@tech_01010909/post/Df15rCuPiLZ",
+  "fb": "https://www.facebook.com/reel/1710247467128890/",
+  "format": "video",
+  "queue": "20261117_yield"
+ }
 }
