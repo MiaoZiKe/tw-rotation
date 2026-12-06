@@ -20,7 +20,7 @@
 ## 接手者待辦（本室 token 近上限）
 1. 等 Andy 核准影片 v2（ai-mp4 f64da27，md5 4ab4875591ae27aa637f6e8137386d9e）；有修改照 lessons #132／#134／#135，音軌不動。
 2. 核准後：入佇列本資料夾（影片、cover.jpg、md5、抽幀）；依 lessons #133 影片放 site/media/tech/ 跑 python scripts/tc_article_sync.py 補文章「看影片」；文章修改處派法遵、finance-content-editor、art-director 三方複看；推 main（不 force），deploy_wait 印 ✅。
-3. 出處 9 筆本容器網路擋住全部打不開（synopsys、anysilicon、cadence、pragmaticinstitute、qracorp、allaboutcircuits、siemens），文章暫寫「整理日」；發文前須在能連外處點開核實後改「查證日」。
+3. 出處公開 8 筆（試開曾含已刪的 QRA 等共 9 筆）本容器網路擋住全部打不開（synopsys、anysilicon、cadence、pragmaticinstitute、qracorp、allaboutcircuits、siemens），文章暫寫「整理日」；發文前須在能連外處點開核實後改「查證日」。
 4. dm_config 其他 IC 集（ic_flow、ic_arch、ic_verify、ic_layout）私訊連結短代號開不到，待各集文章代號定案一起改。
 5. 主控：②第八棒 session_018gakVUWiXuBM9MQi7wPG44。
 - 12-06：出處第三輪（主控判定）已改 21589ef97：#7 QRA 刪、#5 降次要、#4 加繁中 PPA、#2／#6 對應句改寫；念稿幕 6 文字改「就得回頭改光罩再做一輪」（音軌不動）。

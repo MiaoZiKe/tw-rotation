@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: draft
+status: approved
 scheduled_at: 2027-01-26T17:00+08:00
 weekday: 二
 platforms: ig, threads
@@ -14,7 +14,7 @@ hook_type: 問句
 
 - 依據：Andy 12-05「接續完成 IC 上游影片」；清單 `docs/marketing/channels/tc/topic_list_ic_upstream_system_20261204.md` 第一節第 2 列與草稿、第四節不可主張事項。
 - 排程：2027-01-26（二）17:00（與 12-05 相差 52 天＝偶數＝17:00，lessons #124）；dm_config 代號 ic_spec、留言關鍵字「規格書」已登記。
-- 狀態：🛠️ 念稿、分鏡、IG／Threads 已寫；法遵審中；影片在 ai-mp4 `claude/tech-ic-spec` 製作。
+- 狀態：✅ Andy 12-06 核准 v3（md5 5a3f28edcd8bd05f966ebcbd8b3bd113）；影片、cover、網站影片已入佇列；三方審第三輪過，status approved。發文前待人工：8 筆出處在能連外處點開核實並把「整理日」改「查證日」；確認 dm_config「規格書」自動回覆；發文後 video 欄改「tech-ic-spec（科技透明圈每日短影片）」。
 - 念稿 script.md（268 字，含停頓約 4.29 字／秒、約 61 秒）；分鏡 storyboard.md。
 - 區隔：第 1 集（流程總覽）另室製作，本集不重講總覽；IC 設計（11/23）只說「先定規格」三字。
 - 比喻（#97）：辦桌單＝規格書；預算固定想多上菜就得換便宜料＝速度、面積、耗電取捨。
