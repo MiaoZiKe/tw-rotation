@@ -1,6 +1,6 @@
 {
   "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
-  "updated_at": "2026-12-06T16:10+08:00",
+  "updated_at": "2026-12-06T17:31+08:00",
   "roles": {
     "主控": {
       "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -121,18 +121,20 @@
       "note": "Andy 12-05：「談晴說礙 執行到 輪播 和 Reels 都發不完就先暫停」→ 佇列發完即停，不開新題"
     },
     "用量監工": {
-      "session_id": "session_018gakVSFYvJrX2i47acMweQ",
-      "since": "2026-12-06T12:18+08:00",
+      "session_id": "session_018gakVV1FmpW5p5Q5q5JNYP",
+      "since": "2026-12-06T17:30+08:00",
       "triggers": {
-        "trig_01XiLoAYNudPVW5FBjSmHnfm": "用量監工 每 2 小時（第四棒常駐室，下次 14:13）"
+        "trig_01VLPU4YnHdeRiJvkmtkDTuH": "用量監工 每 2 小時（第五棒常駐室，下次 18:13）"
       },
       "previous_triggers": [
+        "trig_01XiLoAYNudPVW5FBjSmHnfm（已停用：第四棒）",
         "trig_01XNwmfncNTHxpizC1HGm6fW（已停用：第三棒）",
         "trig_01RGpg5aBaCGwCcRTxv5XWQt（已停用：每次開新室、沒有 remote 工具，快照寫不進去）",
         "trig_01RWSjGkdEhYHY6A4DAK7t4D（已停用）",
         "trig_012hr1bRR1tWaJJPcmXKcE9P（已停用）"
       ],
       "previous": [
+        "session_018gakVSFYvJrX2i47acMweQ（第四棒，前文約 20 萬交棒，12-06 封存）",
         "session_018gakVRPmEkmA5wonHf4sKD（第三棒，前文 21 萬交棒，12-06 封存）",
         "session_018gakVUXRwisGapBZ9ntSCW（第二棒，已封存）",
         "session_018gakVV8DxevXzSo3uviVoH（第一棒，已封存）"
