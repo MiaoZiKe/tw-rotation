@@ -3,7 +3,7 @@
     "twse.price_daily": {
       "ok": true,
       "rows": 1342,
-      "seconds": 1.7
+      "seconds": 2.2
     },
     "official_refresh": {
       "status": "no_provisional",
@@ -15,7 +15,7 @@
     "twse.market": {
       "ok": true,
       "rows": 4,
-      "seconds": 0.1
+      "seconds": 0.2
     },
     "market_daily": {
       "stored": 0
@@ -23,24 +23,18 @@
     "tpex.price_daily": {
       "ok": true,
       "rows": 1016,
-      "seconds": 7.1
+      "seconds": 19.8
     },
     "tape.collect": {
       "ok": true,
-      "rows": 23393,
-      "seconds": 35.9,
-      "dates_todo": [
-        "20261204"
-      ],
-      "dates_miss": []
-    },
-    "tape_5m": {
-      "stored": 23393
+      "rows": 0,
+      "seconds": 0.1,
+      "skipped": "沒有待補的交易日"
     },
     "mis.index_minute": {
       "ok": true,
-      "rows": 300,
-      "seconds": 1.4
+      "rows": 840,
+      "seconds": 1.9
     },
     "index_intraday": {
       "stored": 0
@@ -53,30 +47,30 @@
     },
     "news.collect": {
       "ok": true,
-      "rows": 126,
-      "seconds": 2.5
+      "rows": 122,
+      "seconds": 3.3
     },
     "news": {
-      "stored": 27
+      "stored": 31
     },
     "news.broker_views": {
       "ok": true,
       "rows": 0,
       "seconds": 0.0,
-      "skipped": "126 則新聞中沒有帶目標價的券商引述"
+      "skipped": "122 則新聞中沒有帶目標價的券商引述"
     },
     "mops.material_news": {
       "ok": true,
-      "rows": 124,
-      "seconds": 0.5
+      "rows": 1,
+      "seconds": 0.9
     },
     "material_news": {
-      "stored": 0
+      "stored": 1
     },
     "macro.intl": {
       "ok": true,
-      "rows": 4517,
-      "seconds": 1.8
+      "rows": 4516,
+      "seconds": 1.5
     },
     "intl_daily": {
       "stored": 0
@@ -84,15 +78,15 @@
     "macro.fred": {
       "ok": true,
       "rows": 15718,
-      "seconds": 2.1
+      "seconds": 5.9
     },
     "macro": {
-      "stored": 2
+      "stored": 0
     },
     "macro.fred_calendar": {
       "ok": true,
-      "rows": 20,
-      "seconds": 0.6
+      "rows": 19,
+      "seconds": 2.2
     },
     "macro_calendar": {
       "stored": 0
@@ -102,27 +96,27 @@
     },
     "mktfut.margin_total": {
       "ok": true,
-      "rows": 8
+      "rows": 7
     },
     "fut_inst": {
       "stored": 0
     },
     "mktfut.fut_inst": {
       "ok": true,
-      "rows": 72
+      "rows": 63
     },
     "fut_oi": {
       "stored": 0
     },
     "mktfut.fut_oi": {
       "ok": true,
-      "rows": 24
+      "rows": 21
     },
     "optivx.daily": {
       "ok": true,
       "rows": 0,
       "seconds": 0.2,
-      "skipped": "FinMind 尚無 2026-12-05～2026-12-05 的臺指選擇權資料（休市或當天還沒出）"
+      "skipped": "FinMind 尚無 2026-12-05～2026-12-06 的臺指選擇權資料（休市或當天還沒出）"
     },
     "margin_total_otc": {
       "stored": 0
@@ -150,11 +144,17 @@
   "index_minute_days": {
     "FUT": [
       "2026-12-04"
+    ],
+    "OTC": [
+      "2026-12-04"
+    ],
+    "TSE": [
+      "2026-12-04"
     ]
   },
-  "started_at": "2026-12-05T20:18:59.850238+00:00",
-  "finished_at": "2026-12-05T20:36:56.638554+00:00",
-  "duration_seconds": 1076.8,
+  "started_at": "2026-12-06T10:14:32.638553+00:00",
+  "finished_at": "2026-12-06T10:37:53.377299+00:00",
+  "duration_seconds": 1400.7,
   "trade_date": null,
   "complete": true,
   "freshness": {
@@ -348,13 +348,18 @@
       "latest": "—"
     },
     {
+      "table": "delisted_info",
+      "rows": 201,
+      "latest": "—"
+    },
+    {
       "table": "nonmgr_salary",
       "rows": 0,
       "latest": "—"
     },
     {
       "table": "news",
-      "rows": 16743,
+      "rows": 16774,
       "latest": "2026-12-06"
     },
     {
@@ -429,8 +434,8 @@
     },
     {
       "table": "material_news",
-      "rows": 7659,
-      "latest": "2026-12-04"
+      "rows": 7660,
+      "latest": "2026-12-05"
     },
     {
       "table": "company_website",
@@ -460,7 +465,7 @@
   ],
   "groups_health": {
     "reviewed": "2026-09-21",
-    "days_since_review": 75,
+    "days_since_review": 76,
     "is_stale": false,
     "group_count": 95,
     "code_count": 444,
