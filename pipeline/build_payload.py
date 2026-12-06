@@ -23,6 +23,7 @@ from .compute import futures_page
 from .compute import ivx as ivx_c
 from .compute import risk as risk_c
 from .compute import peerval as peerval_c
+from .compute import dayattr as dayattr_c
 from .compute import lab as lab_compute
 from .compute import analysis, digest, earnings, etf, etf_holdings, flow, flowcheck, fundamental, mtf, money_wheel, rrg, scoring, season, stockpage, technical, themes
 from .groups import loader
@@ -668,6 +669,22 @@ def build() -> None:
     except Exception as exc:  # noqa: BLE001
         log.warning("族群同業估值位階產出失敗（只影響族群頁位階表與個股頁小卡）：%s", exc)
         _write("peer_val", {"v": 1, "asof": latest, "groups": {}, "stocks": {}, "note": str(exc)})
+    # 今日漲跌拆解（P-1205-D2，2026-12-06）：個股當日漲跌 ＝ 大盤帶的＋族群帶的＋自己的。
+    # 只讀湖裡已有的價量、指數、族群成分；族群用 flow._attach_groups 同一套（題材族群＋法定產業桶），
+    # 全市場才都有主族群。口徑見 docs/rules/day_attr_method.md。失敗只影響個股頁那條三色橫棒。
+    try:
+        _cal_from = sorted(price["date"].astype(str).unique())[-(config.DAYATTR_WINDOW + 3):][0]
+        _px_da = price[price["date"].astype(str) >= _cal_from]
+        _adj_da = price_adj[price_adj["date"].astype(str) >= _cal_from]
+        _mem_da = flow._attach_groups(_px_da[_px_da["date"].astype(str) == latest], company)
+        _mem_da = _mem_da[["code", "group_id", "group_name"]].drop_duplicates() if not _mem_da.empty \
+            else loader.membership()
+        _write("day_attr", dayattr_c.build_json(_px_da, store.read("index_ohlc"), _mem_da, names, markets,
+                                                latest, price_adj=_adj_da))
+    except Exception as exc:  # noqa: BLE001
+        log.warning("今日漲跌拆解產出失敗（只影響個股頁拆解橫棒）：%s", exc)
+        _write("day_attr", {"v": 1, "asof": latest, "mkt": {}, "groups": {}, "stocks": {},
+                            "cols": ["r", "mk", "gp", "own", "gid", "beta", "flag"], "note": str(exc)})
     gdetail = group_detail(price, company, inst, latest, cand_rows, names, markets)
     _write("groups_detail", gdetail)
     odetail = overlay_detail(price, inst, latest, cand_rows, names, markets)   # 疊加族群（矽光子／CPO）成員，不進 groups_detail

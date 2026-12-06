@@ -520,3 +520,11 @@ TC_LOGO_S2 = "https://www.google.com/s2/favicons?domain={domain}&sz=256"
 LOGO_WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 
 # 2026-11-07 pages 快取驗證：此行為純註解，用來確認「改 pipeline 一定重算 JSON」（對應 pages.yml 的 pipe 雜湊）。
+
+# ---------------------------------------------------------------- 今日漲跌拆解（P-1205-D2，2026-12-06）
+# 口徑全文：docs/rules/day_attr_method.md。這些數字定了就不為「看起來比較好看」去調。
+DAYATTR_WINDOW = 120          # 估 beta／族群敏感度用的交易日數（不含當天，避免今天的漲跌回頭影響自己的 beta）
+DAYATTR_MIN_OBS = 60          # 有效樣本少於這個 → beta 與族群敏感度都用 1，flag="beta1"
+DAYATTR_BETA_CLIP = (0.0, 3.0)  # beta 與族群敏感度截尾範圍（負 beta 在台股個股幾乎都是雜訊）
+DAYATTR_THIN = 3              # 主族群當天有價的成分 < 這個 → 族群段＝0，flag="thin"
+DAYATTR_EST_ABS_MAX = 0.11    # 估計期單日 |報酬| 超過 11% 的那天不進回歸（漲跌停上限 10%；超過多半是資料或無漲跌幅限制日）

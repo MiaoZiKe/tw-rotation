@@ -1,0 +1,20 @@
+/* 今日漲跌拆解（site/dayattr.js，2026-12-06）手機規則：≤640 或 html.m4 才生效，不動桌機。
+   只顯示「今日 +X%」＋橫棒；點「拆解」才展開大盤／族群／自己三個數字（準則 4：只留重點）。 */
+@media (max-width:640px){
+  .dabar{padding:8px 12px;font-size:13px}
+  .dabar .da-tog{display:inline-flex;align-items:center;gap:4px;margin-left:auto;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font-size:12.5px;cursor:pointer}
+  .dabar .da-parts{display:none;flex:1 1 100%;order:3}
+  .dabar.open .da-parts{display:flex}
+  .dabar.open .da-tog b{display:inline-block;transform:rotate(180deg)}
+  .dabar .da-fine{font-size:11.5px}
+  .dabar .da-p{white-space:normal}
+  #daOwn[data-plk]{min-width:0;width:100%}
+}
+:root.m4 .dabar{padding:8px 12px;font-size:13px}
+:root.m4 .dabar .da-tog{display:inline-flex;align-items:center;gap:4px;margin-left:auto;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font-size:12.5px;cursor:pointer}
+:root.m4 .dabar .da-parts{display:none;flex:1 1 100%;order:3}
+:root.m4 .dabar.open .da-parts{display:flex}
+:root.m4 .dabar.open .da-tog b{display:inline-block;transform:rotate(180deg)}
+:root.m4 .dabar .da-fine{font-size:11.5px}
+:root.m4 .dabar .da-p{white-space:normal}
+:root.m4 #daOwn[data-plk]{min-width:0;width:100%}

@@ -1,0 +1,30 @@
+/* 今日漲跌拆解（site/dayattr.js，P-1205-D2 2026-12-06）。
+   顏色：大盤灰藍、族群青、自己紫 —— 不用紅綠（紅綠是漲跌），正負只用 0 軸左右分。
+   間距照 style_guide 五階（4／8／12／16）。手機（≤640 或 html.m4）規則在 m4/20261206-dayattr.css，不影響桌機。 */
+.dabar{--da-mk:#7f93b0;--da-gp:#2fb5a8;--da-own:var(--violet,#9C8CFF);
+  margin:8px 0 0;padding:8px 12px;border-radius:8px;border:1px solid var(--line-2);background:var(--panel-3);color:var(--ink);font-size:13.5px;line-height:1.5;min-width:0}
+:root[data-theme="light"] .dabar{--da-mk:#5b6f8e;--da-gp:#12807a}
+.dabar .da-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
+.dabar .da-t{font-weight:700;flex:none}
+.dabar .da-n{font-variant-numeric:tabular-nums;font-weight:700}
+.dabar .da-parts{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
+.dabar .da-p{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+.dabar .da-p[data-k="mk"] .da-n{color:var(--da-mk)}
+.dabar .da-p[data-k="gp"] .da-n{color:var(--da-gp)}
+.dabar .da-p[data-k="own"] .da-n{color:var(--da-own)}
+.dabar .da-sep{color:var(--ink-3);font-style:normal}
+.dabar .da-tog{display:none}
+.dabar .howbtn{flex:none}
+/* 橫棒：中間那條細線是 0 軸；每一段的寬度＝|數字| ÷（正的總和＋負的總和） */
+.dabar .da-track{position:relative;height:10px;margin:8px 0 4px;border-radius:5px;background:color-mix(in srgb,var(--ink-3) 18%,transparent);overflow:hidden}
+.dabar .da-seg{position:absolute;top:0;bottom:0;display:block}
+.dabar .da-seg.mk{background:var(--da-mk)}
+.dabar .da-seg.gp{background:var(--da-gp)}
+.dabar .da-seg.own{background:var(--da-own)}
+.dabar .da-axis{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:var(--ink);opacity:.75}
+.dabar[data-own="0"] .da-seg.own{filter:blur(3px);opacity:.4}
+.dabar .da-fine{margin:0;font-size:12px;color:var(--ink-3)}
+/* 自己那段被鎖（perm.js 的 veil＋inline 備註）：把 perm.js 預設的 120px 最小高與滿版蓋層收成一行 */
+#daOwn[data-plk]{min-height:32px;min-width:230px;display:inline-flex;align-items:center}
+#daOwn[data-plk]::after{display:none!important}
+#daOwn>.qcov{padding:0 4px!important;justify-content:flex-start}

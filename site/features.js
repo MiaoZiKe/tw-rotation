@@ -375,6 +375,17 @@
     { id: 'stock.peerval', name: '個股頁：同業估值位階小卡', cat: 'stocktab', def: true, kind: 'bool', limBy: { guest: 3 },
       desc: '個股頁總覽「在○○族群同業中：本益比位於第 N 百分位」小卡（每一檔算一次）',
       qnote: '同業估值位階今日 {n} 次已用完・免費註冊即可不限次數', route: /^#stock\//, veil: [['#pvStock']], mark: [], block: [] },
+    /* ★ 2026-12-06（P-1205-D2 今日漲跌拆解；site/dayattr.js，資料 data/day_attr.json）：
+       stock.dayattr＝個股頁 K 線卡名稱區下方（#riskBar 之後）一條三色堆疊橫棒＋一行「今日 +X%：大盤帶 a%｜族群（○○）帶 b%｜自己 c%」，
+       四個方案都開、不設每日次數；管理者關掉時整條不畫（同 risk.flag：小條不蓋大卡）。
+       stock.dayattr.own＝「自己那段」（獨立元素 #daOwn）：訪客鎖（veil＋note 一行備註「免費註冊看個股層」，不彈大卡）、註冊會員／Plus／Pro 開；
+       橫棒上那一段在被鎖時也模糊。體驗額度不預設（不在 GRANT_BAN，會出現在「編輯：新會員體驗」清單）。照 11-02 規則四個方案都寫值、lims 不寫＝不限。 */
+    { id: 'stock.dayattr', name: '個股頁：今日漲跌拆解（大盤／族群）', cat: 'stocktab', def: true, kind: 'bool',
+      desc: '個股頁 K 線卡下方的「今日漲跌拆解」橫棒與一行字：今日漲跌有多少是跟著大盤、多少是族群（依今日價量計算，不是原因解釋）',
+      route: /^#stock\//, veil: [], mark: [], block: [] },
+    { id: 'stock.dayattr.own', name: '個股頁：今日漲跌拆解（自己那段）', cat: 'stocktab', def: true, defBy: { guest: false }, kind: 'bool',
+      desc: '今日漲跌拆解裡「自己」那一段（扣掉大盤與族群之後，這一檔自己帶的漲跌）',
+      note: '免費註冊看個股層', route: /^#stock\//, veil: [['#daOwn']], mark: [], block: [] },
     { id: 'theme', name: '主題外觀', cat: 'global', def: true, kind: 'bool', desc: '切換深淺色與版面風格（關掉時維持目前外觀）',
       /* 2026-10-10：手機帳號選單的「版面風格」三格（acctm4.js，只在 html.m4 畫）也照這個開關上鎖；那幾個節點桌機不存在，桌機不受影響 */
       veil: [], mark: ['#acctMenu .m4styrow > .t'], block: ['#themeBtn', '#mmTheme', '#t4Btn', '#t4Pop button', '#mmT4 button', '#acctMenu [data-m="sty"]'] },

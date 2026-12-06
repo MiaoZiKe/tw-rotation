@@ -73,6 +73,9 @@
    · ★ 2026-11-09（Andy 點頭 P-1107-04「02 05 03 04 06」）：新鍵 group.peerval（族群頁同業估值位階表）、stock.peerval（個股頁同業估值位階小卡）
      四個方案都開；每日次數 訪客 3、註冊會員／Plus／Pro 不設＝不限（提案建議層級：註冊會員全開，「結論免費」；Plus 匯出 CSV 下一批）。
      features.js 的 limBy 也寫了訪客 3，按「套用建議方案」之前就照這個跑。不在 GRANT_BAN，會出現在「編輯：新會員體驗」清單；體驗次數由 Andy 自己設，這裡不預設。
+   · ★ 2026-12-06（P-1205-D2 今日漲跌拆解）：新鍵 stock.dayattr（個股頁橫棒＋大盤＋族群層）、stock.dayattr.own（自己那段 #daOwn）
+     stock.dayattr 四個方案都 true、不設每日次數；stock.dayattr.own 訪客 false、註冊會員／Plus／Pro true（lims 都不寫＝不限）。
+     不在 GRANT_BAN，會出現在「編輯：新會員體驗」清單；體驗次數由 Andy 自己設，這裡不預設。
    · ★ 2026-11-09（Andy 點頭 P-1107-06「02 05 03 04 06」）：新鍵 stock.eventstudy（個股「歷史統計」分頁：除息／財報公布前後的歷史走勢）
      訪客關；註冊會員、Plus、Pro **同權限**：開＋每日 5 檔（法遵 docs/feature_proposals/p1107_06_legal_review.md R14／五之一：律師回覆第 14、15 題前不做 Plus 收費解鎖，
      所以 Plus／Pro 不多給次數、不多給內容）。不在 GRANT_BAN，會出現在「編輯：新會員體驗」清單；體驗次數不預設。
@@ -114,6 +117,8 @@ window.TW_PLAN_PRESETS = {
     "portfolio.import": false,
     "group.peerval": true,
     "stock.peerval": true,
+    "stock.dayattr": true,
+    "stock.dayattr.own": false,
     "stock.eventstudy": false,
     "flow.rot": true,
     "flow.sankey": true,
@@ -288,6 +293,8 @@ window.TW_PLAN_PRESETS = {
     "portfolio.import": false,
     "group.peerval": true,
     "stock.peerval": true,
+    "stock.dayattr": true,
+    "stock.dayattr.own": true,
     "stock.eventstudy": true,
     "flow.rot": true,
     "flow.sankey": true,
@@ -473,6 +480,8 @@ window.TW_PLAN_PRESETS = {
     "portfolio.import": true,
     "group.peerval": true,
     "stock.peerval": true,
+    "stock.dayattr": true,
+    "stock.dayattr.own": true,
     "stock.eventstudy": true,
     "flow.rot": true,
     "flow.sankey": true,
@@ -626,6 +635,8 @@ window.TW_PLAN_PRESETS = {
     "portfolio.import": true,
     "group.peerval": true,
     "stock.peerval": true,
+    "stock.dayattr": true,
+    "stock.dayattr.own": true,
     "stock.eventstudy": true,
     "flow.rot": true,
     "flow.sankey": true,
