@@ -40,3 +40,11 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - ⑤子室：選股 v2 第三輪 session_018gakVR88Py6J6SSY7Q7BFe。
 - 待 Andy 同意才封存（他看過的室）：②第十一棒 VT4rW3、②第十二棒 VRFMjL、⑤第八棒 VSTqbC、IC-4 室 VS3EFY、舊輪播 VRukY2。
 - 待 Andy：IC-6 新封面核准、IC-7 按允許、⑤選股 v2 預覽／法遵 8 項／回測門檻／截圖甲乙／Workers 付費、④12/7 rentcpi 甲乙（沒回照原稿）、總主控換不換。
+
+## 00:15 現役（以此為準，蓋過 22:50 段）
+- ②主控第十四棒 session_018gakVUrYe1nc2Pd3rj5smu（排程 trig_01NrDu2aezcYFogg2ainb88u、trig_01UKhfYzsAHDUWiC4QL6PWn5、trig_013qcTjjbSXWGkWQd2t3cnzs）；子室 IC-7 VRPYMk、鉤子修正室 VTG4wu。
+- ⑤主控第十棒 session_018gakVTvnrVQGsU7bGZcyb1；子室選股 v2 VR88Py。
+- ④主控 session_018gakVSegDHFfZ7wiJzysMT；用量監工第七棒 session_018gakVSRCqSuZ8abhC7HmrY（trig_01KfTzxArpnbvQuapcxjTWmq）。
+- Andy 已令各頻道沒用的聊天室關閉，已全數封存（含 5 間 Andy 個人問答，可解除封存救回）；保留「AI 辦公室收件 CEO」session_018gakVR9GMmyV91M26DzgTQ。
+- 待 Andy：IC-5／IC-4 重做片耳聽與語速、音高裁示；IC-7 允許重配；⑤選股 v2 等；④12/7 rentcpi 甲乙；總主控換不換（本室已逾 25 萬）。
+- 12-06 雲端硬碟備份已同步（daf473ff6）。
