@@ -53,7 +53,9 @@
       "since": "2026-12-06T16:05+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
-        "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH"
+        "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH",
+        "②影片 IC-2 入佇列": "session_018gakVS2wPEhu4uPKrMCyzn（12-06 開，sonnet；20270126_ic_spec）",
+        "②影片 IC-1 整支重配": "session_018gakVUR4xULushFZjPzN48（12-06 開，sonnet；ai-mp4 claude/tech-ic-flow-v2）"
       },
       "triggers": {
         "trig_019kpZzj4R8r7h9SzHA5PoBo": "②發文監工 17:47／18:47／22:47",
