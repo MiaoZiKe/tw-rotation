@@ -1,6 +1,6 @@
 {
   "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
-  "updated_at": "2026-12-07T01:35+08:00",
+  "updated_at": "2026-12-07T02:11+08:00",
   "roles": {
     "主控": {
       "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -50,7 +50,8 @@
         "⑤-新功能 M2 事件週曆＋D3 點詞即懂＋M1 當沖榜": "session_018gakVV1xvwKRmsY6bYiHhV（12-06 第九棒封存；工作在 claude/wip-m2-calendar 49d28d77d、交接 c151e82f1，12-11 後開新室接）"
       },
       "children": {
-        "⑤-策略選股 v2 第三輪修改（Andy 12-06 22:22）": "session_018gakVR88Py6J6SSY7Q7BFe（只推 preview/explore-v2）"
+        "⑤-策略選股 v2 第三輪修改（Andy 12-06 22:22）": "session_018gakVR88Py6J6SSY7Q7BFe（只推 preview/explore-v2）；12-07 02:10 起只收尾交接，完成即封存",
+        "⑤-策略選股 v2 第四輪（Andy 12-07 02:07）": "session_018gakVRAPak1XXmZzwbGJwK（只推 preview/explore-v2；用量監工第八棒放行，增量 15 萬、上限 22 萬）"
       }
     },
     "②頻道主控": {
