@@ -50,19 +50,19 @@
       }
     },
     "②頻道主控": {
-      "session_id": "session_018gakVSiiYncRCLR6HiuCVE",
-      "since": "2026-12-06T17:25+08:00",
+      "session_id": "session_018gakVT4rW3mMzje1BtoBEb",
+      "since": "2026-12-06T17:55+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
         "②輪播": "session_018gakVShSQFy4yBs6oaRcBa（第二棒，12-06 總主控開，sonnet）",
         "②輪播（第一棒，保留開啟）": "session_018gakVRukY2kw7Ci8xG7PvH（Andy 要看內容，Andy 說可以才封存）",
-        "②影片 IC-1 入佇列": "session_018gakVVFBgB2m9dD9f5qSmo（12-06 17:49 開，sonnet；20270125_ic_flow，Andy 已核准 v2）",
+        "②影片 IC-1 入佇列": "session_018gakVT48r2QMrod69usa6Y（第二棒，12-06 17:58 開，sonnet；20270125_ic_flow；第一棒 session_018gakVVFBgB2m9dD9f5qSmo 15 萬交棒待封存）",
         "②影片 IC-4 驗證": "session_018gakVS3EFYRsP1Mv7Yv3r2（12-06 17:26 開，sonnet；ai-mp4 claude/tech-ic-verify，01-28 四 17:00）"
       },
       "triggers": {
-        "trig_011uVzjZ6wbrLuptx2QMAy4U": "②發文監工 17:47／18:47／22:47",
-        "trig_017dhyLJq72nknJ6Gi4k1ShQ": "②到點補發 18:07",
-        "trig_01MSPeGFg8zRHUKiZjV3xpih": "②每週一檢討會 10:07"
+        "trig_012AonSkzDFyqAMd7vK3wsAu": "②發文監工 17:47／18:47／22:47",
+        "trig_015QXitTckACX4Jsetb6VLwm": "②到點補發 18:07",
+        "trig_01BrF7QrCdj5F5qsMUk9zuxt": "②每週一檢討會 10:07"
       },
       "previous": [
         "session_018gakVRfRKsx69Ua57XuLBm",
@@ -75,7 +75,8 @@
         "session_018gakVUhg6nSMFRooauzMow（第六棒，前文約 24.5 萬交棒，12-06 封存；舊排程 trig_01VWg…／trig_01CvQ…／trig_01FQg… 已停用）",
         "session_018gakVSg72iAsnAXj3a3RM1（第七棒，前文約 25 萬交棒，12-06 封存；舊排程 trig_018Hs…／trig_01CYm…／trig_01BZM… 已停用）",
         "session_018gakVUWiXuBM9MQi7wPG44（第八棒，前文約 24.5 萬交棒，12-06 封存；舊排程 trig_01FGW…／trig_01XZ9…／trig_01QiV… 已停用）",
-        "session_018gakVUzfJJinNf18YKMznM（第九棒，前文約 25 萬交棒，12-06 封存；舊排程 trig_019kp…／trig_01TQm…／trig_01CHK… 已停用）"
+        "session_018gakVUzfJJinNf18YKMznM（第九棒，前文約 25 萬交棒，12-06 封存；舊排程 trig_019kp…／trig_01TQm…／trig_01CHK… 已停用）",
+        "session_018gakVSiiYncRCLR6HiuCVE（第十棒，前文約 24 萬交棒，12-06 封存；舊排程 trig_011uV…／trig_017dh…／trig_01MSP… 已停用）"
       ],
       "video_rooms_rule": "2026-12-05 Andy：一個影片主題一個子聊天室，Andy 核准後封存；同時製作室最多 3 個；依序開 S-04→S-07；TTS 由②主控統一配給",
       "archived_children": {
