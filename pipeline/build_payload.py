@@ -24,7 +24,7 @@ from .compute import ivx as ivx_c
 from .compute import risk as risk_c
 from .compute import peerval as peerval_c
 from .compute import lab as lab_compute
-from .compute import analysis, digest, earnings, etf, etf_holdings, flow, flowcheck, fundamental, mtf, money_wheel, rrg, scoring, season, stockpage, technical, themes
+from .compute import analysis, digest, earnings, weekcal, etf, etf_holdings, flow, flowcheck, fundamental, mtf, money_wheel, rrg, scoring, season, stockpage, technical, themes
 from .groups import loader
 # TechNews 的分類在讀取端重跑（見下面 news_df 那一段的註解），所以要 import 抓取層的分類器
 from .sources import news as news_src
@@ -938,6 +938,14 @@ def build() -> None:
     except Exception as exc:  # noqa: BLE001
         log.warning("財報日曆產出失敗：%s", exc)
     lap("財報日曆")
+
+    # ---------------------------------------------------------- 事件週曆（2026-12-06，site/weekcal.js）
+    # 只合併既有資料（除權息、法說會、股東會），不抓新來源；失敗只影響這一頁（前端讀不到顯示說明卡）。
+    try:
+        _write("weekcal", weekcal.build(latest, names, div_events, store.read("etf_dividend_events"), store.read("material_news")))
+    except Exception as exc:  # noqa: BLE001
+        log.warning("事件週曆產出失敗（只影響本週事件頁）：%s", exc)
+    lap("事件週曆")
 
     # ---------------------------------------------------------- 自選日報／自設提醒的事實表（2026-10-27，site/digest.js）
     # 只讀資料湖既有表、不新增抓取；欄位白名單見 compute/digest.py（法遵 L-13：只有事實，沒有評分／建議）。
