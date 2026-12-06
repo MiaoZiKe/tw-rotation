@@ -2078,7 +2078,8 @@ def _fill_names(names: dict, delisted: pd.DataFrame | None, price: pd.DataFrame 
         if df is None or df.empty or not {"code", "name"} <= set(df.columns):
             continue
         d = df[["code", "name"]].copy()
-        d["name"] = d["name"].astype("string").str.strip()
+        # 下市名單給的是全稱（美磊科技股份有限公司），去掉公司型態字尾，跟 company_info 的簡稱風格一致
+        d["name"] = d["name"].astype("string").str.strip().str.replace(r"(股份)?有限公司$", "", regex=True)
         d = d[d["name"].notna() & (d["name"] != "") & (d["name"].str.lower() != "nan")]
         for c, n in d.drop_duplicates("code", keep="last").itertuples(index=False):
             c = str(c).strip()
