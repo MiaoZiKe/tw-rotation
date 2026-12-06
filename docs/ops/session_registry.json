@@ -49,17 +49,17 @@
       }
     },
     "②頻道主控": {
-      "session_id": "session_018gakVUzfJJinNf18YKMznM",
-      "since": "2026-12-06T16:05+08:00",
+      "session_id": "session_018gakVSiiYncRCLR6HiuCVE",
+      "since": "2026-12-06T17:25+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
         "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH",
         "②影片 IC-2 入佇列": "session_018gakVS2wPEhu4uPKrMCyzn（12-06 開，sonnet；20270126_ic_spec）"
       },
       "triggers": {
-        "trig_019kpZzj4R8r7h9SzHA5PoBo": "②發文監工 17:47／18:47／22:47",
-        "trig_01TQmgyr8tvuTppkwpB4WE2c": "②到點補發 18:07",
-        "trig_01CHKWgtFAjixNhsyvnesvk2": "②每週一檢討會 10:07"
+        "trig_011uVzjZ6wbrLuptx2QMAy4U": "②發文監工 17:47／18:47／22:47",
+        "trig_017dhyLJq72nknJ6Gi4k1ShQ": "②到點補發 18:07",
+        "trig_01MSPeGFg8zRHUKiZjV3xpih": "②每週一檢討會 10:07"
       },
       "previous": [
         "session_018gakVRfRKsx69Ua57XuLBm",
@@ -71,7 +71,8 @@
         "session_018gakVV5ZjLw8oYS5jGPYRG",
         "session_018gakVUhg6nSMFRooauzMow（第六棒，前文約 24.5 萬交棒，12-06 封存；舊排程 trig_01VWg…／trig_01CvQ…／trig_01FQg… 已停用）",
         "session_018gakVSg72iAsnAXj3a3RM1（第七棒，前文約 25 萬交棒，12-06 封存；舊排程 trig_018Hs…／trig_01CYm…／trig_01BZM… 已停用）",
-        "session_018gakVUWiXuBM9MQi7wPG44（第八棒，前文約 24.5 萬交棒，12-06 封存；舊排程 trig_01FGW…／trig_01XZ9…／trig_01QiV… 已停用）"
+        "session_018gakVUWiXuBM9MQi7wPG44（第八棒，前文約 24.5 萬交棒，12-06 封存；舊排程 trig_01FGW…／trig_01XZ9…／trig_01QiV… 已停用）",
+        "session_018gakVUzfJJinNf18YKMznM（第九棒，前文約 25 萬交棒，12-06 封存；舊排程 trig_019kp…／trig_01TQm…／trig_01CHK… 已停用）"
       ],
       "video_rooms_rule": "2026-12-05 Andy：一個影片主題一個子聊天室，Andy 核准後封存；同時製作室最多 3 個；依序開 S-04→S-07；TTS 由②主控統一配給",
       "archived_children": {
@@ -91,7 +92,7 @@
         "②影片 IC 配音與畫面檢查關卡（tw-rotation 室）": "session_018gakVRfM7FWxYZfittsqNY（lessons #140 1233b684；無法加 ai-mp4，A／B 改由 ai-mp4 室做，12-06 請總主控代封存）",
         "②影片 IC 檢查關卡（ai-mp4 實作）": "session_018gakVV3qJC5zLRWijtkoAa（asr-gate＋flicker 修正 併入 ai-mp4 claude/tech-voice-v8 8bff9bd7，12-06 請總主控代封存）",
         "②影片 IC-3 電路藍圖（接手室）": "session_018gakVSkr3L6rMTDE1nZaKG（入佇列 20270127_ic_arch，main abdb864e，12-06 請總主控代封存）",
-        "②影片 IC-1 整支重配": "session_018gakVUR4xULushFZjPzN48（v2 353c5042 已傳 Andy，12-06 請總主控代封存）"
+        "②影片 IC-1 整支重配": "session_018gakVUR4xULushFZjPzN48（12-06 收工，v2 353c5042 待 Andy 核准；請總主控封存）"
       },
       "child_triggers": {
         "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
