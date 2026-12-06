@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-12-06T18:00+08:00
 weekday: 日
 platforms: ig, threads
@@ -9,6 +9,22 @@ video: tech-mask2.mp4
 images: cover.jpg
 title: 科技透明圈影片：光罩-2，誰做光罩、怎麼運送（tech-mask2 v5）
 hook_type: 問句（接上一支）＋數字（#1，26 萬道）
+urls_ig: https://www.instagram.com/reel/DgmmN3hMEh_/
+ids_ig: 17974126662195724
+verified_ig: VIDEO
+urls_threads: https://www.threads.com/@tech_01010909/post/DgmmTtxsnVy
+ids_threads: 18252502720312798
+ids_threads_reply: 17998020327059805
+verified_threads: VIDEO
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/DgmmYoFoFmT
+ids_fb: 1719738623069699
+urls_fb: https://www.facebook.com/reel/1719738623069699/
+fb_posted_at: 2026-12-06T18:04+08:00
+fb_error: 
+done: ig, threads
+urls: https://www.instagram.com/reel/DgmmN3hMEh_/ https://www.threads.com/@tech_01010909/post/DgmmTtxsnVy https://www.threads.com/@tech_01010909/post/DgmmYoFoFmT
+posted_at: 2026-12-06T18:04+08:00
+error: 
 ---
 # 頻道②「科技透明圈」：影片「光罩-2：誰做光罩、怎麼運送」
 
