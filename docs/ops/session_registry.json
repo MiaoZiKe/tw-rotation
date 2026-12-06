@@ -1,6 +1,6 @@
 {
   "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
-  "updated_at": "2026-12-07T02:47+08:00",
+  "updated_at": "2026-12-07T02:48+08:00",
   "roles": {
     "主控": {
       "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -52,7 +52,9 @@
         "⑤-策略選股 v2 第四輪（Andy 12-07 02:07）": "session_018gakVRAPak1XXmZzwbGJwK（未驗程式在 claude/explore-v2-r4-wip a9da58e5，12-07 02:28 封存）",
         "⑤-策略選股 v2 第五輪（整合驗收）": "session_018gakVRY2LNLoNv4NXgATPd（未驗程式在 claude/explore-v2-r5 f9d5604f，12-07 02:46 封存）"
       },
-      "children": {}
+      "children": {
+        "⑤-策略選股 v2 第六輪（驗收上線）": "session_018gakVUKFUBn5nnDREg1ETi（從 claude/explore-v2-r5 起；抓線上資料不本機建置；增量 15 萬、上限 22 萬）"
+      }
     },
     "②頻道主控": {
       "session_id": "session_018gakVVCFZitJpUBa2qJRPY",
