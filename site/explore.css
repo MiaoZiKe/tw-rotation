@@ -636,10 +636,20 @@
 #v-explore .xb-ltbl col.c-nm{width:38%} #v-explore .xb-ltbl col.c-n{width:12%} #v-explore .xb-ltbl col.c-r{width:20%} #v-explore .xb-ltbl col.c-w{width:14%} #v-explore .xb-ltbl col.c-h{width:16%}
 #v-explore .xb-itbl col.c-k{width:58%} #v-explore .xb-itbl col.c-v{width:42%}
 #v-explore .xb-5 table.xb-itbl,#v-explore .xb-5 table.xb-ltbl{min-width:0}   /* 第八輪：舊逐筆表的 min-width:560px 讓窄格裡的數值欄被擠出格外看不到 */
-#v-explore .xb-5 .xb-ltbl th,#v-explore .xb-5 .xb-ltbl td{padding:6px 4px} #v-explore .xb-5 .xb-ltbl col.c-nm{width:30%} #v-explore .xb-5 .xb-ltbl col.c-r{width:24%} #v-explore .xb-5 .xb-ltbl col.c-w{width:17%} #v-explore .xb-5 .xb-ltbl col.c-h{width:17%}
-#v-explore .xb-5 table.xb-dtbl{min-width:680px}   /* 每筆狀況 7 欄：日期不截斷，超出格子用框內橫捲（Andy 02:17） */
+#v-explore .xb-5 .xb-ltbl th,#v-explore .xb-5 .xb-ltbl td{padding:6px 3px} #v-explore .xb-5 .xb-ltbl th{font-size:11.5px} #v-explore .xb-5 .xb-ltbl col.c-nm{width:25%} #v-explore .xb-5 .xb-ltbl col.c-n{width:11%} #v-explore .xb-5 .xb-ltbl col.c-r{width:26%} #v-explore .xb-5 .xb-ltbl col.c-w{width:16%} #v-explore .xb-5 .xb-ltbl col.c-h{width:22%}
+#v-explore .xb-5 table.xb-dtbl{min-width:0}   /* 每筆狀況 7 欄：日期不截斷，超出格子用框內橫捲（Andy 02:17） */
 #v-explore .xb-itbl tbody th{font-weight:400;color:var(--ink-2);text-align:left;overflow:visible}
 #v-explore .xb-dtbl th,#v-explore .xb-dtbl td{width:14.28%}
+/* 第八輪：每筆狀況 7 欄桌機不橫捲（日期短格式、欄距縮）；表格外框吃滿格子高度，下面不留白。手機（≤640）維持原寬度用框內橫捲 */
+@media (min-width:641px){
+  #v-explore .xb-5 .xb-each .xb-scr{overflow-x:hidden;overflow-y:auto}
+  #v-explore .xb-5 .xb-each .xb-tw{min-height:100%;box-sizing:border-box;overflow:visible}
+  #v-explore .xb-5 .xb-dtbl th,#v-explore .xb-5 .xb-dtbl td{padding:6px 3px;font-size:12px}
+  #v-explore .xb-5 .xb-dtbl th{white-space:normal;line-height:1.25;vertical-align:bottom}
+  #v-explore .xb-5 .xb-dtbl th:nth-child(1),#v-explore .xb-5 .xb-dtbl th:nth-child(3){width:17%}
+  #v-explore .xb-5 .xb-dtbl th:nth-child(2),#v-explore .xb-5 .xb-dtbl th:nth-child(4){width:11%}
+  #v-explore .xb-5 .xb-dtbl th:nth-child(5){width:15%} #v-explore .xb-5 .xb-dtbl th:nth-child(6){width:11%} #v-explore .xb-5 .xb-dtbl th:nth-child(7){width:18%}
+}
 #v-explore .xb-dtbl tbody tr{cursor:pointer} #v-explore .xb-dtbl tbody tr:hover,#v-explore .xb-5 tr.xb-sel{background:color-mix(in srgb,var(--cyan) 14%,transparent)}
 #v-explore .xb-ltbl .xb-pick{all:unset;cursor:pointer;display:block;overflow:hidden;text-overflow:ellipsis}
 /* 「?」說明：點或滑過展開 */

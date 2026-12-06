@@ -47,9 +47,10 @@
     return { eq, dd, mdd, total, annual: periodDays >= 180 ? Math.pow(cur, 365 / periodDays) - 1 : null, counted: done.length };
   }
 
+  const sd = (d) => String(d || '').slice(2);   // 12-07 第八輪：2024-05-22 → 24-05-22，7 欄在桌機 1440 不必橫捲；完整日期放 title 與 CSV
   function tableHTML(trades) {
-    const rows = trades.map((t, i) => `<tr data-ti="${i}" class="xb-trow${t.in_portfolio ? '' : ' xb-skip'}"${t.in_portfolio ? ' title="游標移過＝K 線標示這一筆；點一下＝K 線跳到這一筆"' : ' title="持股已滿，未進入組合（不計入組合績效）"'}><td class="num">${esc(t.entry_date)}</td><td class="num">${px(t.entry_px)}</td>
-      <td class="num">${t.status === 'open' ? '仍持有' : esc(t.exit_date)}</td><td class="num">${px(t.exit_px)}</td>
+    const rows = trades.map((t, i) => `<tr data-ti="${i}" class="xb-trow${t.in_portfolio ? '' : ' xb-skip'}"${t.in_portfolio ? ' title="游標移過＝K 線標示這一筆；點一下＝K 線跳到這一筆"' : ' title="持股已滿，未進入組合（不計入組合績效）"'}><td class="num" title="${esc(t.entry_date)}">${sd(t.entry_date)}</td><td class="num">${px(t.entry_px)}</td>
+      <td class="num"${t.status === 'open' ? '' : ` title="${esc(t.exit_date)}"`}>${t.status === 'open' ? '仍持有' : sd(t.exit_date)}</td><td class="num">${px(t.exit_px)}</td>
       <td class="num ${sgn(t.net)}"><b>${t.net > 0 ? '+' : ''}${pct(t.net)}</b></td><td class="num">${t.hold_days}</td><td class="xb-rs">${esc(REASON[t.reason] || t.reason)}</td></tr>`).join('');
     return `<div class="xb-tw"><table class="xb-tbl xb-dtbl" id="xbDTbl"><colgroup><col><col><col><col><col><col><col></colgroup><thead><tr><th>進場日</th><th>進場價</th><th>出場日</th><th>出場價</th><th>漲幅（已扣成本）</th><th>持有天數</th><th>出場原因</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }

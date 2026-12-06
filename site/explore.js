@@ -191,7 +191,7 @@
   /* ---------------- 狀態與資料 ---------------- */
   const ST = { cat: 'fund', open: {}, info: {}, tab: null, face: 'tech', hface: 'fund', unbt: null, tagf: { fund: '', tech: '', chip: '', news: '' }, indSel: null, menu: false, editing: null, undo: null, msg: '' };
   const HAVE = { ex: false, cand: false, streak: false, inst: false, theme: false };
-  let R = [], RBY = {}, built = false, ASOF = '';
+  let R = [], RBY = {}, built = false, ASOF = '', NALL = {};
 
   async function loadAll() {
     const A = App();
@@ -220,6 +220,7 @@
     const td = {}; ((streak && streak.trust) || []).forEach((s) => { td[s.code] = s.streak_days; });
     const tot = {}; ((streak && streak.total) || []).forEach((s) => { tot[s.code] = s.streak_days; });
     const rows = [];
+    NALL = {}; (stocks || []).forEach((s) => { if (s && s.code && s.name) NALL[s.code] = s.name; });   // 12-07 第八輪：回測個股清單含低成交值股票（不在 R 內），名稱改查全市場表，否則顯示成代號
     (stocks || []).forEach((s) => {
       const f = fx[s.code] || {};
       if (!s.code || /^00/.test(s.code) || s.group_id === 'ind_ETF' || f.group_id === 'ind_ETF') return;
@@ -495,7 +496,7 @@
   function paintFaces() { const el = $('#xpFacesW'); if (el) el.innerHTML = facesHTML(); }
   /* 回測區塊（第 D 批）：內容在 site/explore_bt.js（TwXBt）；沒載入時退回舊佔位框，免得整頁壞掉 */
   let NMAP = null, NMAP_N = -1;
-  const nameOf = (code) => { if (!NMAP || NMAP_N !== R.length) { NMAP = {}; R.forEach((r) => { NMAP[r.code] = r.name; }); NMAP_N = R.length; } return NMAP[code] || ''; };
+  const nameOf = (code) => { if (!NMAP || NMAP_N !== R.length) { NMAP = {}; R.forEach((r) => { NMAP[r.code] = r.name; }); NMAP_N = R.length; } return NMAP[code] || NALL[code] || ''; };
   const btCtx = () => ({ tabId: () => ST.tab || '', conds: () => (window.TwCombo ? window.TwCombo.conds(tabKey()) : []), nameOf });
   const btRHTML = () => (window.TwXBt && window.TwXBt.htmlR ? window.TwXBt.htmlR() : '');
   /* 12-06 Andy 圖5 版面：上區三欄（面向｜指標｜參數）＋下緣一列工具；下區兩欄（左：回測參數＋條件鏈＋名單；右：回測績效）。

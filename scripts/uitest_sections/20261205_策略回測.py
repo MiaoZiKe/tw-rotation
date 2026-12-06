@@ -110,6 +110,25 @@ def _bt_detail(pg, T):
     # 12-07 第四輪：五格常駐（舊「收起」鈕 #xbDetX 已拿掉）→ 改驗中上 K 線、中下每筆狀況一直都在、選中列只有一列
     _bt_ok(f"{T} 五格常駐：中上 K 線、中下每筆狀況都在，個股清單選中列只有 1 列",
            pg.evaluate("() => !!document.querySelector('#xbDetBox #xbDet') && !!document.querySelector('#xbEachBox #xbDTbl') && document.querySelectorAll('#xbTbl tbody tr.xb-sel').length === 1 && !!TwXBtK._st()"))
+    # 12-07 第八輪（Andy 圖9 下區五格）：①個股清單名稱不得等於代號 ②第五欄標題完整不被截 ③每筆狀況 7 欄不必橫捲、日期短格式、表格吃滿格子
+    import re
+    vp = pg.viewport_size["width"] if pg.viewport_size else 1440
+    r8 = pg.evaluate("""() => {
+      const rows = [...document.querySelectorAll('#xbTbl tbody tr')];
+      const bad = rows.filter(r => { const b = r.querySelector('.xb-pick b'), s = r.querySelector('.xb-pick small'); return b && s && b.textContent.trim() === s.textContent.trim(); }).map(r => r.dataset.code);
+      const th = [...document.querySelectorAll('#xbTbl thead th')].pop();
+      const cut = th ? th.scrollWidth > th.clientWidth + 1 : true;
+      const t = document.querySelector('#xbDTbl'), box = t && t.closest('.xb-scr'), cell = document.querySelector('#xbEachBox');
+      const d1 = t && t.querySelector('tbody td');
+      return { bad, rows: rows.length, th: th && th.textContent, cut, hscroll: box ? box.scrollWidth > box.clientWidth + 1 : null, date: d1 && d1.textContent,
+               fill: (t && box) ? Math.round(box.getBoundingClientRect().bottom - t.closest('.xb-tw').getBoundingClientRect().bottom) : null,
+               lastIn: (() => { const c = t && t.querySelector('thead th:last-child'); return c ? c.getBoundingClientRect().right <= cell.getBoundingClientRect().right + 1 : null; })() };
+    }""")
+    _bt_ok(f"{T} 第八輪①：個股清單名稱沒有顯示成代號（{r8['rows']} 列，等於代號的：{r8['bad']}）", not r8["bad"], r8)
+    _bt_ok(f"{T} 第八輪②：個股清單第五欄標題「{r8['th']}」完整、沒被截", r8["th"] == "均持有日" and not r8["cut"], r8)
+    if vp > 640:
+        _bt_ok(f"{T} 第八輪③：每筆狀況 7 欄桌機不必橫捲、日期短格式（{r8['date']}）、表格外框貼到格子底（差 {r8['fill']}px）",
+               r8["hscroll"] is False and r8["lastIn"] and re.fullmatch(r"\d\d-\d\d-\d\d", (r8["date"] or "").strip()) and r8["fill"] is not None and r8["fill"] <= 40, r8)
 
 
 def t_strat_bt_1205(b, base, code):
