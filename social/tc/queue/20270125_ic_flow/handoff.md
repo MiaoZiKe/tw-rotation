@@ -20,3 +20,15 @@
 - 有聲：ai-mp4 分支 ci/voiced/ic-flow-take1（aabe1e4），out-preview/tech-ic-flow-voiced-preview.mp4，md5 06101e3a748e594d916e5b1dfe81d5e6，72.80 秒。
 - 字速 4.73（含停頓）、加速 1.09、四分位距 6.81 半音、音高中位 113 Hz（只回報）、抖動超標 0 幀、重疊 0 筆。
 - 等 Andy 核准 → 入佇列（mp4、cover.jpg、md5、抽幀）、精選文章 site/articles/tech/2027-01-25-tech-ic-flow.json（draft）、dm_config ic_flow 網址改 #article/2027-01-25-tech-ic-flow、推 main。
+
+## 12-06 入佇列室（IC-1）進度與交接（前文達 15 萬，#143）
+- 上級＝②主控 session_018gakVSiiYncRCLR6HiuCVE。已 git merge origin/main 進本分支（教訓檔衝突取 main 版）。
+- ✅ 已做：script.md／ig.txt／threads.txt 改 v2 念稿用字（s4「變成真正的電路圖」、s7「從電路佈局一路做到出貨」）；cover.jpg（影片第 1 秒抽格，同 IC-2 做法）；frames/t5～t60；md5.txt（cfef73c2…，與成片相符）；網站影片 site/media/tech/20270125v_ic_flow/video.mp4（約 860kbps，8MB）＋cover.jpg。
+- 時間核對（#124 程式算）：2027-01-25 與 12-05 差 51 天（奇數）＝18:00，週一。
+- ❌ 未做（接手者）：
+  1. 精選文章 site/articles/tech/2027-01-25-tech-ic-flow.json 尚不存在（status draft；照 2027-01-26-tech-ic-spec.json 欄位與 #125 圖表規則；video 欄「tech-ic-flow（科技透明圈短影片，影片網址待發布後補上）」）＋ site/articles/tech/index.json 加列＋配圖 img/ic-flow/（取自成片抽格、先過 art-director）。完成後跑 python scripts/tc_article_sync.py 補「看影片」。
+  2. dm_config.json 的 ic_flow 連結改 #article/2027-01-25-tech-ic-flow。
+  3. #125 三方審（art-director、finance-content-editor、legal-compliance；非核心用 sonnet）結論寫進本資料夾 article_review.md；法遵無剩餘必改，才把 post.md 的 status 由 draft 改 approved，並把 post.md 的 video 狀態行改寫為入佇列完成。
+  4. 發文前待人工：出處網址（SemiAnalysis、維基、DZone、AllAboutCircuits、創意、世芯、力旺）在能連外處點開核實；確認 dm_config「晶片流程」自動回覆；發文後 video 欄改「tech-ic-flow（科技透明圈每日短影片）」。
+  5. 併 main（不 force，先 git pull）→ python scripts/deploy_wait.py 兩站印 ✅ → 以 send_message 交件主控，並把交件內容做成排版好的 HTML（#144）放 scratchpad 回報路徑。
+- 不准發文。post.md status 目前仍 draft，三方審前不准改 approved。
