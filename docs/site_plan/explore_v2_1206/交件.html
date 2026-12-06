@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>策略選股 v2 版面交件</title>
+<style>:root{--bg:#faf8f4;--fg:#222;--mut:#666;--line:#ddd;--ok:#1a7f37;--warn:#b35900}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b1b;--fg:#eee;--mut:#aaa;--line:#444}}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,"Noto Sans TC",sans-serif;margin:0;padding:16px;max-width:1200px;margin:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0 20px}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ok{color:var(--ok);font-weight:700}.warn{color:var(--warn);font-weight:700}.mut{color:var(--mut)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair img,.one img{width:100%;border:1px solid var(--line)}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}figcaption{font-size:13px;color:var(--mut)}</style></head><body>
+<h1>策略選股 v2 版面改版（12-06）</h1>
+<p>預覽網址：<a href="https://liguligu-puipui.com/preview/explore-v2/#explore">https://liguligu-puipui.com/preview/explore-v2/#explore</a>（只在預覽，未推正式站）<br><span class="mut">分支 preview/explore-v2｜commit c7b0ece3、718f82bb、f1e98519、bf9fd9dc</span></p>
+<h2>五條意見做了什麼</h2>
+<table><tr><th>意見</th><th>做法</th><th>狀態</th></tr>
+<tr><td>圖1 面向標頭附篩選標籤</td><td>每個面向標頭放該面向的條件類別標籤（含「全部」），點了只留含該標籤的策略卡；一列橫捲、不換行</td><td class="ok">✅ 已做</td></tr>
+<tr><td>圖2 結果表寬度</td><td>表格撐滿所在欄</td><td class="warn">⚠️ 我的策略頁左欄條件欄仍被截，待修</td></tr>
+<tr><td>圖3／圖4 頁籤合併下拉、版面怪</td><td>改成一顆「策略頁」下拉：主頁、各我的策略、新增、重新命名、刪除；在標題下方對齊；順序不重排</td><td class="ok">✅ 已做</td></tr>
+<tr><td>圖5 我的策略排版</td><td>上區三欄：面向｜指標｜參數（按加入才加條件）；下緣：帶入／全部清除／通知；下區兩欄：左回測參數＋條件＋名單｜右回測績效（未回測顯示說明，不放假數字）；手機改單欄逐層展開</td><td class="ok">✅ 已做</td></tr>
+<tr><td>圖5 回測錯誤「Unexpected token '&lt;'」</td><td>根因：預覽站沒有資料夾，回測在背景執行緒讀到網頁。已改成預覽站讀正式站資料；讀不到時顯示中文說明</td><td class="warn">⚠️ 已修，線上尚未實按確認</td></tr></table>
+<h2>驗收</h2>
+<table><tr><th>項目</th><th>結果</th></tr>
+<tr><td>策略相關驗收段</td><td class="ok">通過（1 項舊問題「整頁出現禁用字：買進」改版前就有，另查）</td></tr>
+<tr><td>桌機守門</td><td class="ok">0 問題</td></tr>
+<tr><td>手機驗收段</td><td class="warn">整輪逾時未跑完；新段 390 寬已驗堆疊、收合、無橫捲</td></tr>
+<tr><td>回測匯出 CSV 權限</td><td class="ok">訪客 ✗、註冊 ✗、Plus ✓、Pro ✓（驗證通過）</td></tr>
+<tr><td>回測後截圖</td><td class="warn">本機沒有回測資料，待在預覽站補拍</td></tr></table>
+<h2>截圖比對：圖5 vs 新版</h2>
+<div class="pair"><figure><img src="圖5_Andy排版設計.png"><figcaption>Andy 圖5</figcaption></figure><figure><img src="after_我的策略1440.png"><figcaption>新版 我的策略 1440 寬</figcaption></figure></div>
+<div class="pair"><figure><img src="圖1_主頁面向標頭加篩選標籤.png"><figcaption>Andy 圖1</figcaption></figure><figure><img src="after_主頁標籤篩選1440.png"><figcaption>新版 主頁標籤篩選</figcaption></figure></div>
+<div class="pair"><figure><img src="圖3_頁籤合併下拉.png"><figcaption>Andy 圖3</figcaption></figure><figure><img src="after_下拉展開1440.png"><figcaption>新版 下拉展開</figcaption></figure></div>
+<div class="pair"><figure><img src="after_主頁390.png"><figcaption>手機 主頁 390</figcaption></figure><figure><img src="after_我的策略390.png"><figcaption>手機 我的策略 390</figcaption></figure></div>
+<h2>還沒做完</h2><ol><li>我的策略左欄結果表條件欄被截掉</li><li>回測後畫面補拍、線上實按回測</li><li>手機驗收段完整跑一輪</li><li>審查員看一次</li><li>Andy 用過點頭後才推正式站</li></ol>
+</body></html>
