@@ -325,16 +325,16 @@
     const tabs = XT().list(), cur = ST.tab, ct = cur ? XT().get(cur) : null;
     const lim = XT().why(), cap = XT().cap();
     const cname = ct ? ct.name : '主頁';
-    const inner = ST.editing && ct
-      ? `<span class="xpedit"><input id="xpRename" value="${esc(ct.name)}" maxlength="${XT().MAX_NAME}" aria-label="新的策略名稱"></span>`
-      : `<button type="button" class="xp-sel" id="xpSel" aria-haspopup="menu" aria-expanded="${ST.menu}" aria-controls="xpMenu" title="切換主頁或我的策略"><span class="xpn">${esc(cname)}</span>${ct ? `<em>${ct.conds.length} 條</em>` : '<em>預設</em>'}<i aria-hidden="true">▾</i></button>`;
-    const item = (attr, label, on, extra) => `<button type="button" role="menuitem" class="xpi${on ? ' on' : ''}${extra || ''}" ${attr}>${label}</button>`;
-    bar.innerHTML = `<span class="xp-sl">策略頁</span>${inner}
-      <div class="xp-menu" id="xpMenu" role="menu" aria-label="策略頁清單" hidden>
-        ${item('data-home="1"', '主頁<small>四個面向的預設策略（唯讀）</small>', !cur)}
-        ${tabs.map((t) => item(`data-tab="${esc(t.id)}"`, `${esc(t.name)}<small>${t.conds.length} 條條件</small>`, cur === t.id)).join('')}
-        <div class="xp-sep" role="separator"></div>
-        <button type="button" role="menuitem" class="xpi xpnew" id="xpNew" ${lim ? 'aria-disabled="true" disabled' : ''} title="${esc(lim || '新增一個我的策略')}">＋ 新增我的策略${lim ? `<small>${esc(lim)}</small>` : ''}</button>
+    /* 12-07 第四輪（Andy 圖1「上方是分頁式」）：橫向分頁［主頁］［策略1］［策略2…］［＋］，點分頁切換、點＋新增；
+       作用中的我的策略分頁右邊黏「⋯」（#xpSel，打開重新命名／刪除）。順序＝建立順序、新增接最後，不重排（12-02 規則）。 */
+    const tb = (on, attr, label, sub) => `<button type="button" class="xp-tb1${on ? ' on' : ''}" role="tab" aria-selected="${on}" ${attr}><span class="xpn">${label}</span>${sub}</button>`;
+    const inner = `<div class="xp-tbs" role="tablist" aria-label="策略頁">${tb(!cur, 'data-home="1"', '主頁', '<em>預設</em>')}${tabs.map((t) => (ST.editing === t.id
+        ? `<span class="xpedit"><input id="xpRename" value="${esc(t.name)}" maxlength="${XT().MAX_NAME}" aria-label="新的策略名稱"></span>`
+        : tb(cur === t.id, `data-tab="${esc(t.id)}"`, esc(t.name), `<em>${t.conds.length} 條</em>`) + (cur === t.id ? `<button type="button" class="xp-sel xp-more" id="xpSel" aria-haspopup="menu" aria-expanded="${ST.menu}" aria-controls="xpMenu" title="重新命名或刪除這一頁">⋯</button>` : ''))).join('')}
+      <button type="button" class="xp-tb1 xp-add xpnew" id="xpNew" ${lim ? 'aria-disabled="true" disabled' : ''} title="${esc(lim || '新增一個我的策略')}" aria-label="新增我的策略">＋</button></div>`;
+    void item; void cname;
+    bar.innerHTML = `${inner}
+      <div class="xp-menu" id="xpMenu" role="menu" aria-label="這一頁的操作" hidden>
         ${ct ? `<button type="button" role="menuitem" class="xpi" data-xren="1">重新命名這一頁</button><button type="button" role="menuitem" class="xpi danger" data-xdel="1">刪除這一頁</button>` : ''}
       </div>`;
     const note = $('#xpTNote');
@@ -358,7 +358,7 @@
     paintTabs();
   }
   function onDbl(e) {
-    const t = e.target.closest('#xpSel'); if (!t || !ST.tab) return;
+    const t = e.target.closest('#xpSel, .xp-tb1.on[data-tab]'); if (!t || !ST.tab) return;
     ST.editing = ST.tab; closeMenu(); paintTabs();
   }
   function onKey(e) {
@@ -448,7 +448,7 @@
     const un = (ST.unbt && ST.unbt[f]) || {};
     /* 指標卡：左側勾選小框（已加入＝打勾、整張換色，再點＝跳到那一條編輯），只顯示簡稱，完整名放 title；不可回測的指標掛醒目標籤 */
     const btn = ([id, t]) => { const full = t.replace('（可選期間）', ''), on = chosen.has(id), bad = un[id];
-      return `<button type="button" class="xp-ind${sel === id ? ' on' : ''}${on ? ' chosen' : ''}${bad ? ' unbt' : ''}" data-ind="${esc(id)}" aria-pressed="${on}"${lim && !on ? ' disabled' : ''} title="${esc((lim && !on ? '條件數已達上限' : on ? `「${full}」已選，點一下改它的參數` : `勾選「${full}」並設定參數`) + (bad ? `（不可回測：${bad}）` : ''))}"><span class="xp-ck" aria-hidden="true">${on ? '✓' : ''}</span><span class="xp-ia">${esc(ab(id))}</span>${bad ? '<b class="xb-tag" role="note">⚠ 不可回測</b>' : ''}</button>`; };
+      return `<button type="button" class="xp-ind${sel === id ? ' on' : ''}${on ? ' chosen' : ''}${bad ? ' unbt' : ''}" data-ind="${esc(id)}" aria-pressed="${on}"${lim && !on ? ' disabled' : ''} title="${esc((lim && !on ? '條件數已達上限' : on ? `「${full}」已加入，再點一下取消` : `勾選「${full}」直接加入（預設參數）`) + (bad ? `（不可回測：${bad}）` : ''))}"><span class="xp-ck" aria-hidden="true">${on ? '✓' : ''}</span><span class="xp-ia">${esc(ab(id))}</span>${bad ? '<b class="xb-tag" role="note">⚠ 不可回測</b>' : ''}</button>`; };
     return `<div class="xp-col xp-c1"><div class="xp-cl">面向</div><div class="xp-faces" id="xpFaces" role="tablist" aria-label="四個面向">${FACES.map(([k, zh]) => `<button type="button" class="xp-fb${f === k ? ' on' : ''}" role="tab" aria-selected="${f === k}" data-face="${k}"><span class="sl-ici sl-c-${k}">${icon(k)}</span><span class="xpn">${zh}</span>${faceCount(k) ? `<em>已選 ${faceCount(k)} 條</em>` : '<em class="z">已選 0 條</em>'}</button>`).join('')}</div></div>
       <div class="xp-col xp-c2"><div class="xp-cl">${esc(fz)}指標（勾選加入）</div><div class="xp-inds" id="xpInds" aria-label="${esc(fz)}指標">${faceList(f).map(btn).join('')}</div></div>`;
   }
@@ -475,7 +475,7 @@
   /* 第三輪（Andy 圖6、圖7）：區塊一＝左（回測參數＋條件清單＋工具列）｜右（符合公司名單，固定高框內捲）；區塊二＝左（K 線圖＋其下逐筆交易框內捲）｜右（績效卡、前後兩段） */
   const layoutHTML = (p) => `<div class="xp-top"><div class="xp-fw" id="xpFacesW">${facesHTML()}</div>
       <div class="xp-col xp-c3 xp-pane"><div class="xp-cl">參數設定</div>${p.pop}</div></div>
-    <div class="xp-b1"><div class="xp-b1l">${btHTML()}<div class="xp-cl xp-cl2">條件清單（基本｜技術｜籌碼｜消息）</div>${p.chips}<div class="xp-tb">${p.foot}</div></div><div class="xp-b1r">${p.res}</div></div>
+    <div class="xp-b1"><div class="xp-b1l">${btHTML()}<div class="xp-tb">${p.foot}</div><div class="xp-cl xp-cl2">條件清單（基本｜技術｜籌碼｜消息）</div><div class="xp-chw" id="xpChW">${p.chips}</div></div><div class="xp-b1r">${p.res}</div></div>
     <div class="xp-b2">${btRHTML()}</div>`;
   const btHTML = () => (window.TwXBt ? window.TwXBt.html(btCtx()) : '<div class="xp-bt" id="xpBt" aria-label="回測"><div class="xp-bth"><b>回測</b><span>載入中</span></div></div>');
   async function paintMy() {
@@ -614,6 +614,7 @@
   function onClick(e) {
     /* ---- v2 頁籤列 ---- */
     if (e.target.closest('#xpUndoGo')) { const r = ST.undo; ST.undo = null; if (r && XT().restore(r)) { location.hash = tabHash(r.tab.id); } else paintTabs(); return; }
+    const t1 = e.target.closest('.xp-tb1[data-home], .xp-tb1[data-tab]'); if (t1) { closePop(); closeMenu(); const id = t1.dataset.tab || null; if (id !== ST.tab) location.hash = id ? tabHash(id) : HOME_HASH; return; }
     const hm = e.target.closest('.xpi[data-home]'); if (hm) { closePop(); closeMenu(); if (ST.tab) location.hash = HOME_HASH; else paintTabs(); return; }
     const tb = e.target.closest('.xpi[data-tab]'); if (tb) { closePop(); closeMenu(); if (tb.dataset.tab !== ST.tab) location.hash = tabHash(tb.dataset.tab); else paintTabs(); return; }
     if (e.target.closest('#xpSel')) { if (ST.menu) closeMenu(); else openMenu(); return; }
@@ -641,7 +642,9 @@
     const fb = e.target.closest('.xp-fb'); if (fb) { ST.face = fb.dataset.face; paintFaces(); return; }
     const ind = e.target.closest('.xp-ind'); if (ind) {
       if (ind.disabled || !window.TwCombo) return;
-      if (window.TwCombo.draftStart(ST.face, ind.dataset.ind)) { ST.indSel = { face: ST.face, id: ind.dataset.ind }; paintFaces(); }   // 回 'dup'＝已選過，combo 已跳到該條編輯，不新增第二條
+      /* 12-07 第四輪（Andy 圖2）：勾選＝直接用預設參數加入；已勾再點＝取消（移除該條）。要改參數點條件卡 */
+      if (ind.classList.contains('chosen')) { window.TwCombo.dropId(ST.face, ind.dataset.ind); ST.indSel = null; paintFaces(); }
+      else if (window.TwCombo.draftStart(ST.face, ind.dataset.ind) === true) { window.TwCombo.draftAdd(); ST.indSel = null; paintFaces(); }
       if (window.matchMedia && window.matchMedia('(max-width:640px)').matches) { const pn = $('#cbPop'); if (pn && pn.scrollIntoView) pn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
       return;
     }

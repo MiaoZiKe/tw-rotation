@@ -1,0 +1,10 @@
+/* 12-07 策略選股 v2 第四輪：手機（≤640）——五格改單欄逐層，表格框內捲；不影響桌機 */
+@media (max-width:640px){
+  #v-explore .xb-5{display:flex;flex-direction:column;gap:var(--sp-2)}
+  #v-explore .xb-cell{border:1px solid var(--line-2);border-radius:12px;background:var(--panel);padding:var(--sp-2);min-width:0}
+  #v-explore .xb-perf .xb-cv{height:240px}
+  #v-explore .xb-kc .xb-kv{height:260px} #v-explore .xb-kc .xb-ddv{height:80px}
+  #v-explore .xb-scr{max-height:300px;overflow:auto}
+  #v-explore .xp-chw{max-height:320px;overflow:auto}
+  #v-explore .xp-tb1{height:34px;padding:0 10px;font-size:13px}
+}

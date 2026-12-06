@@ -33,13 +33,18 @@
     return { off: !(sl > 0), txt: `以下績效已計入：手續費 ${pc(fee)}（買、賣各一次，目前${disc}）、證交稅 ${pc(c.tax == null ? 0.003 : c.tax)}（ETF 0.1%，賣出時）、${sl > 0 ? `滑價單邊 ${pc(sl)}` : '未計入滑價'}。` };
   }
   const NOTE = LEGAL.main;
+  /* 「?」說明：點或滑過才展開（Andy 圖5：長段說明收成「?」）；title 給滑過，點了切換 .xb-qx 的 hidden */
+  const Q = (txt, id) => `<span class="xb-qw"><button type="button" class="xb-q"${id ? ` id="${id}"` : ''} aria-label="說明" aria-expanded="false" title="${esc(txt)}">?</button><span class="xb-qx" role="note" hidden>${esc(txt)}</span></span>`;
   const VAL_F = { pe: 1, pb: 1, dy: 1 }, DIV_F = { dy: 1, dv: 1, exd: 1 };
   const TRADE_PAGE = 50;
   let CTX = null, bound = false, obs = null, seq = 0;
   /* 每個「我的策略」頁籤各自一份：設定、狀態、結果 */
   const BY = {};
   const tabId = () => (CTX && CTX.tabId ? CTX.tabId() : '');
-  const S = () => (BY[tabId()] || (BY[tabId()] = { years: 1, start: '', end: '', exit: 'cond', days: 10, stop: '', take: '', maxPos: 10, open: null, busy: false, prog: null, res: null, err: '', ck: null, shown: TRADE_PAGE, note: '' }));
+  /* 12-07 第四輪（Andy 圖5「回測策略先填 Default」）：預設＝期間 3 年（方案上限較短就取上限）、條件失效隔日出、停損 8%、停利 20%、最多持股 10 檔；
+     一進頁有條件即可直接按回測。選這組的理由：3 年涵蓋多頭與修正、停損 8% 為常見風控上限、停利 20% 約 2.5 倍停損、10 檔分散單一個股風險。 */
+  const defYears = () => { const c = spanCap(); return isFinite(c) ? ([5, 3, 1].find((y) => y <= Math.min(3, c)) || 1) : 3; };
+  const S = () => (BY[tabId()] || (BY[tabId()] = { years: defYears(), start: '', end: '', exit: 'cond', days: 10, stop: '8', take: '20', maxPos: 10, open: null, busy: false, prog: null, res: null, err: '', ck: null, shown: TRADE_PAGE, note: '' }));
   const conds = () => (CTX && CTX.conds ? CTX.conds() : []);
   const pct = (v, d) => (v == null || !isFinite(v) ? '—' : `${(v * 100).toFixed(d == null ? 1 : d)}%`);
   const sgn = (v) => (v == null || !isFinite(v) ? '' : v > 0 ? 'up' : v < 0 ? 'down' : '');
@@ -145,7 +150,7 @@
     const cs = conds(), fs = cs.filter((c) => c && c.t === 'f').map((c) => c.f);
     const v = fs.some((f) => VAL_F[f]), d = fs.some((f) => DIV_F[f]);
     if (!v && !d) return '<p class="xb-cnote" id="xbCNote" hidden></p>';
-    return `<p class="xb-cnote" id="xbCNote">${v ? `<span id="xbValNote">${LEGAL.val}</span>` : ''}${d ? `<span id="xbDivNote">${LEGAL.split}</span>` : ''}</p>`;
+    return `<p class="xb-cnote" id="xbCNote">${v ? `<span id="xbValNote">估值為自算 ${Q(LEGAL.val)}</span>` : ''}${d ? `<span id="xbDivNote">配股未調整 ${Q(LEGAL.split)}</span>` : ''}</p>`;
   }
   function tradesHTML(res) {
     const st = S(), tr = (res.trades || []).slice().sort((a, b) => (a.entry_date < b.entry_date ? 1 : -1));
@@ -159,18 +164,84 @@
       ${tr.length > st.shown ? `<button type="button" class="xb-more" id="xbMore">再顯示 ${Math.min(TRADE_PAGE, tr.length - st.shown)} 筆（共 ${tr.length} 筆）</button>` : `<p class="xb-cnt">共 ${tr.length} 筆</p>`}`;
   }
   const nameOf = (c) => (CTX && CTX.nameOf ? CTX.nameOf(c) : '');
+  /* ---- 12-07 第四輪：個股清單（每檔彙總）與完整回測資訊 ---- */
+  function stocksOf(res) {
+    const out = Object.keys(res.byCode || {}).map((code) => {
+      const ts = (res.byCode[code].idx || []).map((i) => res.trades[i]);
+      const tot = ts.reduce((a, t) => a * (1 + (t.net || 0)), 1) - 1, cl = ts.filter((t) => t.status === 'closed');
+      return { code, n: ts.length, tot, win: cl.length ? cl.filter((t) => t.net > 0).length / cl.length : null, hold: ts.reduce((a, t) => a + (t.hold_days || 0), 0) / (ts.length || 1) };
+    });
+    return out.sort((a, b) => b.tot - a.tot);
+  }
+  const best = (res) => { const l = stocksOf(res); return l.length ? l[0].code : null; };
+  function listHTML(res) {
+    const st = S(), l = stocksOf(res);
+    if (!l.length) return '<p class="xb-warn" id="xbNone">這段期間沒有任何訊號進場（條件太嚴或期初已成立不追）。</p>';
+    return `<div class="xb-tw xb-scr"><table class="xb-tbl xb-ltbl" id="xbTbl"><colgroup><col class="c-nm"><col class="c-n"><col class="c-r"><col class="c-w"><col class="c-h"></colgroup>
+      <thead><tr><th>股票</th><th class="num">筆數</th><th class="num">累積報酬</th><th class="num">勝率</th><th class="num">均持有日</th></tr></thead><tbody>${l.map((x) => `<tr data-code="${esc(x.code)}" class="xb-pk${st.sel === x.code ? ' xb-sel' : ''}">
+      <td class="xb-nm"><button type="button" class="xb-pick" data-pick="${esc(x.code)}" aria-label="看 ${esc(nameOf(x.code) || x.code)} 的 K 線與每筆狀況"><b>${esc(nameOf(x.code) || x.code)}</b> <small>${esc(x.code)}</small></button></td>
+      <td class="num">${x.n}</td><td class="num ${sgn(x.tot)}"><b>${x.tot > 0 ? '+' : ''}${pct(x.tot)}</b></td><td class="num">${x.win == null ? '—' : pct(x.win, 0)}</td><td class="num">${num(x.hold, 0)}</td></tr>`).join('')}</tbody></table></div>
+      <p class="xb-cnt">共 ${l.length} 檔、${(res.trades || []).length} 筆；依累積報酬排序（非推薦名次）</p>`;
+  }
+  /* 完整回測資訊：組合口徑（只算進組合的已出場交易）；夏普值用淨值日報酬年化（√252、無風險利率 0）；曝險＝持有部位的交易日比例 */
+  function infoRows(res) {
+    const s = res.summary, se = res.series || {}, tr = (res.trades || []).filter((t) => t.in_portfolio !== false), cl = tr.filter((t) => t.status === 'closed');
+    const nets = cl.map((t) => t.net), wins = nets.filter((v) => v > 0), loss = nets.filter((v) => v <= 0);
+    const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+    let w = 0, l = 0, mw = 0, ml = 0; cl.slice().sort((a, b) => (a.exit_date < b.exit_date ? -1 : 1)).forEach((t) => { if (t.net > 0) { w++; l = 0; } else { l++; w = 0; } mw = Math.max(mw, w); ml = Math.max(ml, l); });
+    const eq = se.equity || [], dts = se.dates || [], rets = []; for (let i = 1; i < eq.length; i++) if (eq[i - 1] > 0 && eq[i] != null) rets.push(eq[i] / eq[i - 1] - 1);
+    const m = avg(rets), sd = rets.length > 1 ? Math.sqrt(rets.reduce((a, r) => a + (r - m) * (r - m), 0) / (rets.length - 1)) : 0;
+    const sharpe = sd > 0 ? (m / sd) * Math.sqrt(252) : null;
+    const at = {}; dts.forEach((d, i) => { at[d] = i; }); const held = new Uint8Array(dts.length);
+    tr.forEach((t) => { const a = at[t.entry_date], b = t.status === 'open' ? dts.length - 1 : at[t.exit_date]; if (a == null || b == null) return; for (let i = a; i <= b; i++) held[i] = 1; });
+    const expo = dts.length ? held.reduce((a, x) => a + x, 0) / dts.length : null;
+    const yr = {}; dts.forEach((d, i) => { const y = String(d).slice(0, 4); if (!yr[y]) yr[y] = { a: i ? eq[i - 1] : eq[i], b: eq[i] }; else yr[y].b = eq[i]; });
+    const bestT = nets.length ? Math.max(...nets) : null, worstT = nets.length ? Math.min(...nets) : null;
+    const P = (v, d) => `<span class="${sgn(v)}">${v != null && v > 0 ? '+' : ''}${pct(v, d)}</span>`;
+    const rows = [
+      ['總報酬', P(s.cum_ret), '整段回測期間組合淨值的累計漲跌（起始 100）。'],
+      ['年化報酬', P(s.annual), '把總報酬換算成每年平均複利報酬，期間不同的策略才能比較。'],
+      ['最大回撤 MDD', `<span class="down">${pct(s.mdd)}</span>`, '淨值從最高點跌到最低點的最大跌幅；代表最糟情況要承受多大的帳面虧損。'],
+      ['對比 0050（買進持有）', s.bench_cum == null ? '—' : P(s.bench_cum), '同期間買進 0050 抱著不動的報酬，用來比較策略有沒有比大盤好。'],
+      ['超額報酬', s.excess == null ? '—' : P(s.excess), '策略總報酬減掉 0050 同期報酬。'],
+      ['勝率', `${s.win_rate == null ? '—' : pct(s.win_rate, 0)} <small>樣本 ${s.n_closed} 筆</small>`, '已出場交易中賺錢的比例；樣本少於 30 筆參考性低。'],
+      ['獲利因子', num(s.profit_factor), '所有賺錢交易的總獲利 ÷ 所有賠錢交易的總虧損；大於 1 代表整體賺錢。'],
+      ['賺賠比', num(s.payoff), '平均每筆獲利 ÷ 平均每筆虧損。'],
+      ['交易次數', `${tr.length} <small>已出場 ${cl.length}</small>`, '進入組合的交易筆數（持股已滿沒進組合的訊號不算）。'],
+      ['平均每筆報酬', P(avg(nets), 2), '已出場交易的平均漲幅（已扣手續費、證交稅、滑價）。'],
+      ['平均獲利／平均虧損', `${P(avg(wins), 2)}／${P(avg(loss), 2)}`, '賺錢那幾筆的平均漲幅，與賠錢那幾筆的平均跌幅。'],
+      ['最佳／最差單筆', `${P(bestT)}／${P(worstT)}`, '單一筆交易的最大獲利與最大虧損。'],
+      ['平均持有天數', `${num(s.avg_hold, 0)} 日`, '每筆交易從進場到出場平均經過的交易日。'],
+      ['最大連勝／連敗', `${mw}／${ml} 筆`, '依出場順序連續賺錢、連續賠錢的最多筆數；連敗越長越考驗心理。'],
+      ['夏普值', num(sharpe), '每承擔一單位波動換到多少報酬（日報酬年化、無風險利率以 0 計）；越高越好，1 以上算不錯。'],
+      ['曝險時間比例', pct(expo, 0), '回測期間有持股的交易日比例；越低代表越多時間是空手。']
+    ];
+    const ys = Object.keys(yr).sort().map((y) => [`${y} 年報酬`, P(yr[y].a ? yr[y].b / yr[y].a - 1 : null), `${y} 年內組合淨值的漲跌（不完整年度只算有資料的那段）。`]);
+    return rows.concat(ys);
+  }
+  function infoHTML(res) {
+    return `<div class="xb-tw xb-scr"><table class="xb-tbl xb-itbl" id="xbInfo"><colgroup><col class="c-k"><col class="c-v"></colgroup><thead><tr><th>指標</th><th class="num">數值</th></tr></thead><tbody>
+      ${infoRows(res).map(([k, v, q]) => `<tr><th scope="row">${esc(k)} ${Q(q)}</th><td class="num">${v}</td></tr>`).join('')}</tbody></table>
+      ${segHTML(res)}</div>`;
+  }
   function resultHTML() {
     const st = S();
     if (st.err) return `<p class="xb-err" id="xbErr" role="alert">${esc(st.err)}</p>`;
-    const res = st.res; if (!res) return '<p class="xb-hint" id="xbHint">設好期間與出場規則後按「回測」，會用歷史資料模擬這組條件的進出場，並列出每一筆交易。</p>';
-    /* 第三輪（Andy 圖7＋補充）：左＝K 線圖（淨值回撤）＋其正下方逐筆交易（固定高度框內捲）；右＝績效數字卡＋前後兩段 */
-    return `<div class="xb-g"><div class="xb-gl"><div class="xb-ch"><div id="xbEq" class="xb-cv" aria-label="淨值曲線（起始 100）與回撤"></div></div>
-      <div id="xbDetBox">${st.sel && res.byCode[st.sel] && window.TwXBtK ? window.TwXBtK.html(st.sel, res, nameOf) : ''}</div>
-      <h4 class="xb-h">逐筆交易<small class="xb-hs">　點某一檔 → 上方展開 K 線進出場標記與回撤</small></h4>${tradesHTML(res)}</div>
-      <div class="xb-gr">${cardHTML(res)}${segHTML(res)}</div></div>`;
+    const res = st.res; if (!res) return '<p class="xb-hint" id="xbHint">預設參數已填好，有條件即可直接按「回測」：會用歷史資料模擬這組條件的進出場，並列出每一檔、每一筆交易。</p>';
+    if (!st.sel || !res.byCode[st.sel]) st.sel = best(res);
+    const K = window.TwXBtK, has = st.sel && K;
+    /* 12-07 第四輪（Andy 圖9 五格）：左上＝回測績效｜中上＝個股 K 線（預設報酬最好）｜右整欄＝個股清單｜左下＝回測資訊｜中下＝股票每筆狀況 */
+    const ci = costInfo(res);
+    return `<div class="xb-5" id="xb5">
+      <section class="xb-cell xb-perf" aria-label="回測績效"><h4 class="xb-h">回測績效 ${Q(ci.txt + (ci.off ? '（未計入滑價，結果較樂觀）' : ''), 'xbCostQ')}</h4><div class="xb-ch"><div id="xbEq" class="xb-cv" aria-label="淨值曲線（起始 100）與回撤"></div></div>
+        <p class="xb-note xb-shortlegal" id="xbShortLegal">${LEGAL.short}</p></section>
+      <section class="xb-cell xb-kc" id="xbDetBox" aria-label="個股 K 線">${has ? K.htmlK(st.sel, res, nameOf) : ''}</section>
+      <section class="xb-cell xb-list" aria-label="個股清單"><h4 class="xb-h">個股清單 ${Q('點一檔 → 中間的 K 線與每筆狀況換成那一檔。累積報酬＝該檔每一筆交易漲幅（已扣成本）連乘。')}</h4>${listHTML(res)}</section>
+      <section class="xb-cell xb-info" aria-label="回測資訊"><h4 class="xb-h">回測資訊 ${Q('組合口徑：只算進入組合的交易；滑過或點每一項的「?」看怎麼解讀。')}</h4>${infoHTML(res)}</section>
+      <section class="xb-cell xb-each" id="xbEachBox" aria-label="股票每筆狀況">${has ? K.htmlT(st.sel, res, nameOf) : ''}</section></div>`;
   }
   /* 12-06 排版（Andy 圖5）：左欄＝回測參數＋法遵說明（接著是條件鏈與名單，由 explore.js 排）；右欄＝績效卡、前後兩段、K 線與回撤、逐筆交易 */
-  const bodyHTML = () => `<div class="xb-set" id="xbSet">${settingHTML()}</div>${blockHTML()}${condNoteHTML()}${progHTML()}<p class="xb-note">${NOTE}</p>`;
+  const bodyHTML = () => `<div class="xb-set" id="xbSet">${settingHTML()}</div>${blockHTML()}${condNoteHTML()}${progHTML()}<p class="xb-note xb-noteq">回測說明與限制 ${Q(NOTE, 'xbNoteQ')}<span class="xb-qfull" hidden>${NOTE}</span></p>`;
   const bodyRHTML = () => `<div id="xbRes" data-n="${S().n || 0}">${resultHTML()}</div>`;
   function html() {
     const st = S(); if (st.open == null) st.open = (window.innerWidth || 1024) > 640;
@@ -179,7 +250,7 @@
   }
   function htmlR() {
     const st = S(); if (st.open == null) st.open = (window.innerWidth || 1024) > 640;
-    return `<div class="xp-bt xp-btr" id="xpBtR" aria-label="回測績效"${st.open ? '' : ' hidden'}><div class="xb-hd xb-hdr"><b>回測績效</b><span>淨值與回撤、逐筆交易、績效卡、前後兩段</span></div>${bodyRHTML()}</div>`;
+    return `<div class="xp-bt xp-btr" id="xpBtR" aria-label="回測績效"${st.open ? '' : ' hidden'}><div class="xb-hd xb-hdr"><b>回測績效</b><span>回測績效、個股 K 線、個股清單、回測資訊、每筆狀況</span></div>${bodyRHTML()}</div>`;
   }
   function summaryLine() {
     const st = S();
@@ -211,15 +282,14 @@
   function repaintSet() { const e = $('#xbSet'); if (e) e.innerHTML = settingHTML(); const b = $('#xbBlk'), h = blockHTML(); if (b) b.outerHTML = h || '<span id="xbBlk" hidden></span>'; else if (h) { const s = $('#xbSet'); if (s) s.insertAdjacentHTML('afterend', h); } sum(); }
   /* 單檔明細（第 E 批，site/explore_bt_k.js）：選了哪一檔記在狀態裡，重畫結果區時跟著回來 */
   function mountDet() { const st = S(); if (window.TwXBtK) { if (st.sel && st.res && st.res.byCode[st.sel]) window.TwXBtK.mount(st.sel, st.res, nameOf); else window.TwXBtK.destroy(); } }
+  function togQ(b) { const x = b.parentNode.querySelector('.xb-qx'); if (!x) return; x.hidden = !x.hidden; b.setAttribute('aria-expanded', String(!x.hidden)); }
   function pick(code) {
     const st = S(); if (!st.res || !st.res.byCode[code] || !window.TwXBtK) return;
     st.sel = code;
-    const box = $('#xbDetBox'); if (!box) return;
-    box.innerHTML = window.TwXBtK.html(code, st.res, nameOf);
-    document.querySelectorAll('#xbTbl tbody tr.xb-sel').forEach((r) => r.classList.remove('xb-sel'));
-    document.querySelectorAll('#xbTbl tbody tr').forEach((r) => { if (r.dataset.code === code) r.classList.add('xb-sel'); });
+    const kb = $('#xbDetBox'), eb = $('#xbEachBox'); if (!kb || !eb) return;
+    kb.innerHTML = window.TwXBtK.htmlK(code, st.res, nameOf); eb.innerHTML = window.TwXBtK.htmlT(code, st.res, nameOf);
+    document.querySelectorAll('#xbTbl tbody tr').forEach((r) => r.classList.toggle('xb-sel', r.dataset.code === code));
     window.TwXBtK.mount(code, st.res, nameOf);
-    try { box.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { /* 舊瀏覽器 */ }
   }
   function unpick() {
     const st = S(); st.sel = null; const box = $('#xbDetBox'); if (box) box.innerHTML = '';
@@ -293,6 +363,7 @@
       const root = e.target.closest && e.target.closest('#xpBt, #xpBtR'); if (!root) return;
       const st = S(), t = e.target;
       let b;
+      if ((b = t.closest('.xb-q'))) { togQ(b); return; }
       if ((b = t.closest('#xbTog'))) { st.open = !st.open; b.setAttribute('aria-expanded', String(st.open)); const bd = $('#xbBody'); if (bd) bd.hidden = !st.open; const br = $('#xpBtR'); if (br) br.hidden = !st.open; b.querySelector('i').textContent = st.open ? '收起' : '展開'; if (st.open) drawChart(); return; }
       if ((b = t.closest('[data-yr]'))) {
         const v = b.dataset.yr === 'd' ? 'd' : +b.dataset.yr;

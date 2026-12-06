@@ -48,29 +48,31 @@
   }
 
   function tableHTML(trades) {
-    const rows = trades.map((t) => `<tr${t.in_portfolio ? '' : ' class="xb-skip" title="持股已滿，未進入組合（不計入組合績效）"'}><td class="num">${esc(t.entry_date)}</td><td class="num">${px(t.entry_px)}</td>
+    const rows = trades.map((t, i) => `<tr data-ti="${i}" class="xb-trow${t.in_portfolio ? '' : ' xb-skip'}"${t.in_portfolio ? ' title="游標移過＝K 線標示這一筆；點一下＝K 線跳到這一筆"' : ' title="持股已滿，未進入組合（不計入組合績效）"'}><td class="num">${esc(t.entry_date)}</td><td class="num">${px(t.entry_px)}</td>
       <td class="num">${t.status === 'open' ? '仍持有' : esc(t.exit_date)}</td><td class="num">${px(t.exit_px)}</td>
       <td class="num ${sgn(t.net)}"><b>${t.net > 0 ? '+' : ''}${pct(t.net)}</b></td><td class="num">${t.hold_days}</td><td class="xb-rs">${esc(REASON[t.reason] || t.reason)}</td></tr>`).join('');
-    return `<div class="xb-tw"><table class="xb-tbl xb-dtbl" id="xbDTbl"><thead><tr><th>進場日</th><th>進場價</th><th>出場日</th><th>出場價</th><th>漲幅（已扣成本）</th><th>持有天數</th><th>出場原因</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<div class="xb-tw"><table class="xb-tbl xb-dtbl" id="xbDTbl"><colgroup><col><col><col><col><col><col><col></colgroup><thead><tr><th>進場日</th><th>進場價</th><th>出場日</th><th>出場價</th><th>漲幅（已扣成本）</th><th>持有天數</th><th>出場原因</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
 
-  /* 外殼：先給畫面骨架（交易清單馬上有、圖與年化回撤等 K 棒載入後補） */
-  function html(code, res, nameOf) {
-    const trades = tradesOf(code, res), nm = (nameOf && nameOf(code)) || code, closed = trades.filter((t) => t.status === 'closed').length;
-    const allow = can();
-    return `<section class="xb-det" id="xbDet" data-code="${esc(code)}" aria-label="${esc(nm)} 單檔明細">
-      <div class="xb-dh"><b>${esc(nm)}</b> <small>${esc(code)}</small><a class="xb-sp" href="#stock/${esc(code)}">個股頁</a><button type="button" class="xb-x" id="xbDetX" aria-label="收起單檔明細">收起</button></div>
-      <div class="xb-dcards" id="xbDCards"><div class="xb-c"><small>交易筆數</small><b>${trades.length}</b><em>已出場 ${closed}・仍持有 ${trades.length - closed}</em></div>
-        <div class="xb-c"><small>該檔年化</small><b id="xbDAnn">…</b><em id="xbDTot"></em></div>
-        <div class="xb-c"><small>該檔最大回撤</small><b id="xbDMdd">…</b><em>只做這一檔的回撤</em></div></div>
-      <p class="xb-dleg" id="xbDLeg">K 線上 <span class="xb-mk in">▲ 進</span> 進場（訊號隔日開盤）・<span class="xb-mk up">▼ 出</span> 賺錢出場・<span class="xb-mk down">▼ 出</span> 賠錢出場；黃線＝20 日均線；下圖＝這檔的回撤，與 K 線同一條時間軸，拖曳縮放會一起動。</p>
+  /* 12-07 第四輪（Andy 圖9）：拆成兩格——中上＝K 線＋同軸回撤（htmlK）；中下＝該檔每筆狀況（htmlT，與 K 線連動）。html() 保留＝兩格接在一起 */
+  function htmlK(code, res, nameOf) {
+    const nm = (nameOf && nameOf(code)) || code;
+    return `<section class="xb-det" id="xbDet" data-code="${esc(code)}" aria-label="${esc(nm)} K 線">
+      <div class="xb-dh"><h4 class="xb-h">個股 K 線</h4><b>${esc(nm)}</b> <small>${esc(code)}</small><a class="xb-sp" href="#stock/${esc(code)}">個股頁</a>
+        <span class="xb-dk">該檔年化 <b id="xbDAnn">…</b>・最大回撤 <b id="xbDMdd">…</b><em id="xbDTot"></em></span></div>
+      <p class="xb-dleg" id="xbDLeg"><span class="xb-mk in">▲ Buy</span> 進場（訊號隔日開盤）・<span class="xb-mk up">▼ Sell</span> 賺錢出場・<span class="xb-mk down">▼ Sell</span> 賠錢出場；黃線＝20 日均線；下圖＝這檔回撤，同一條時間軸。</p>
       <div class="xb-kv" id="xbK" aria-label="K 線與進出場標記"></div>
       <div class="xb-ddv" id="xbDD" aria-label="該檔回撤曲線"></div>
-      <p class="xb-dst" id="xbDSt" role="status">載入 K 線中…</p>
-      <h5 class="xb-h">該檔交易清單（${trades.length} 筆）</h5>${tableHTML(trades)}
-      <div class="xb-dact"><button type="button" class="xb-csv" id="xbCsv"${allow ? '' : ' aria-disabled="true"'}>匯出 CSV</button><span class="xb-why" id="xbCsvWhy">${allow ? '逐筆交易，內容與上表一致（Excel 可直接開）' : 'Plus 以上可匯出 CSV'}</span></div>
-      <p class="xb-cnt">年化與回撤算「只做這一檔、每次訊號都進場」的歷史模擬（含未進組合的訊號、空手時不動），不是組合績效。</p></section>`;
+      <p class="xb-dst" id="xbDSt" role="status">載入 K 線中…</p></section>`;
   }
+  function htmlT(code, res, nameOf) {
+    const trades = tradesOf(code, res), nm = (nameOf && nameOf(code)) || code, closed = trades.filter((t) => t.status === 'closed').length;
+    const allow = can();
+    return `<h4 class="xb-h">股票每筆狀況<small class="xb-hs">　${esc(nm)}・${trades.length} 筆（已出場 ${closed}）・游標移過或點一列，上方 K 線同步</small></h4>
+      <div class="xb-scr">${tableHTML(trades)}</div>
+      <div class="xb-dact"><button type="button" class="xb-csv" id="xbCsv"${allow ? '' : ' aria-disabled="true"'}>匯出 CSV</button><span class="xb-why" id="xbCsvWhy">${allow ? '逐筆交易，內容與上表一致（Excel 可直接開）' : 'Plus 以上可匯出 CSV'}</span></div>`;
+  }
+  const html = (code, res, nameOf) => htmlK(code, res, nameOf) + htmlT(code, res, nameOf);
 
   /* CSV：表頭＋逐筆（與 #xbDTbl 同欄同值，前面多代號與名稱方便合併檔案）；開頭加 BOM，Excel 才不會把中文開成亂碼 */
   function csvText(code, res, nameOf) {
@@ -114,7 +116,7 @@
       autoSize: true, layout: { attributionLogo: false, background: { color: C.bg }, textColor: C.text, fontSize: 12 },
       grid: { vertLines: { visible: false }, horzLines: { color: C.grid } },
       rightPriceScale: { borderColor: C.line || C.grid, minimumWidth: 64 },
-      timeScale: { borderColor: C.line || C.grid, visible, rightOffset: 2, barSpacing: 6, minBarSpacing: 1 },
+      timeScale: { borderColor: C.line || C.grid, visible, rightOffset: 0, barSpacing: 6, minBarSpacing: 0.5, fixLeftEdge: true, fixRightEdge: true },   // 12-07 Andy 圖7：縮小到底左右不可留白
       handleScale: { axisPressedMouseMove: { time: true, price: false }, mouseWheel: true, pinch: true },
       handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
       localization: { locale: 'zh-TW' }
@@ -127,8 +129,8 @@
     /* 標記：進場一筆一個；出場只標已出場的（仍持有沒有出場日）。同一天進出多筆也各自一個，所以標記數＝交易數 */
     const set = new Set(bars.dates), marks = [];
     trades.forEach((t) => {
-      if (set.has(t.entry_date)) { marks.push({ time: t.entry_date, position: 'belowBar', shape: 'arrowUp', color: C.ma[0], text: '進' }); mine.nEntry++; }
-      if (t.status === 'closed' && set.has(t.exit_date)) { marks.push({ time: t.exit_date, position: 'aboveBar', shape: 'arrowDown', color: t.net > 0 ? C.up : C.down, text: '出' }); mine.nExit++; }
+      if (set.has(t.entry_date)) { marks.push({ time: t.entry_date, position: 'belowBar', shape: 'arrowUp', color: C.ma[0], text: 'Buy' }); mine.nEntry++; }
+      if (t.status === 'closed' && set.has(t.exit_date)) { marks.push({ time: t.exit_date, position: 'aboveBar', shape: 'arrowDown', color: t.net > 0 ? C.up : C.down, text: 'Sell' }); mine.nExit++; }
     });
     marks.sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0));
     LWC.createSeriesMarkers(candle, marks);
@@ -140,7 +142,9 @@
     let lock = false;
     const link = (a, b) => a.timeScale().subscribeVisibleLogicalRangeChange((r) => { if (lock || !r) return; lock = true; try { b.timeScale().setVisibleLogicalRange(r); } finally { lock = false; } });
     link(k, dchart); link(dchart, k);
-    const sh = Math.max(0, n - 260); k.timeScale().setVisibleLogicalRange({ from: sh - 0.5, to: n + 1.5 }); dchart.timeScale().setVisibleLogicalRange({ from: sh - 0.5, to: n + 1.5 });
+    const sh = Math.max(0, n - 260); k.timeScale().setVisibleLogicalRange({ from: sh, to: n - 1 }); dchart.timeScale().setVisibleLogicalRange({ from: sh, to: n - 1 });
+    mine.candle = candle; mine.ix = {}; bars.dates.forEach((d, i) => { mine.ix[d] = i; }); mine.hl = k.addSeries(LWC.LineSeries, { color: C.ma[0], lineWidth: 6, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+    mine.bc = bars;
     try {   // 十字游標同步：K 線上移到哪天，下面回撤圖也亮那一天
       k.subscribeCrosshairMove((p) => { try { if (p && p.time) dchart.setCrosshairPosition(ps.dd[bars.dates.indexOf(p.time)], p.time, dds); else dchart.clearCrosshairPosition(); } catch (e) { /* 舊版沒有 */ } });
     } catch (e) { /* 舊版沒有 */ }
@@ -149,9 +153,29 @@
     kEl.dataset.entries = String(mine.nEntry); kEl.dataset.exits = String(mine.nExit); kEl.dataset.trades = String(trades.length);
   }
 
+  /* 12-07 第四輪（Andy 圖8）：每筆狀況列 → 游標移過＝K 線十字線落在進場日、進出區間畫一條粗線高亮；點擊＝K 線跳到並置中該筆區間 */
+  function span(t) { if (!ST || !ST.ix) return null; const a = ST.ix[t.entry_date], b = t.status === 'open' ? ST.bars - 1 : ST.ix[t.exit_date]; return a == null ? null : { a, b: b == null ? a : b }; }
+  function hl(i) {
+    if (!ST || !ST.ready) return; const t = ST.trades[i], r = t && span(t);
+    if (!r) { ST.hl.setData([]); try { ST.k.clearCrosshairPosition(); } catch (e) { /* 舊版 */ } ST.hi = null; return; }
+    const B = ST.bc, top = Math.max(...B.h.slice(r.a, r.b + 1)) * 1.03;
+    ST.hl.setData(B.dates.slice(r.a, r.b + 1).map((d) => ({ time: d, value: top })));
+    try { ST.k.setCrosshairPosition(B.c[r.a], B.dates[r.a], ST.candle); } catch (e) { /* 舊版 */ }
+    ST.hi = i;
+  }
+  function focus(i) {
+    if (!ST || !ST.ready) return; const t = ST.trades[i], r = t && span(t); if (!r) return;
+    const w = Math.max(40, (r.b - r.a) * 3), c = (r.a + r.b) / 2;
+    let from = Math.round(c - w / 2), to = Math.round(c + w / 2); if (from < 0) { to -= from; from = 0; } if (to > ST.bars - 1) { from = Math.max(0, from - (to - ST.bars + 1)); to = ST.bars - 1; }
+    ST.k.timeScale().setVisibleLogicalRange({ from, to }); hl(i); ST.focus = i;
+    document.querySelectorAll('#xbDTbl tbody tr').forEach((x) => x.classList.toggle('xb-sel', +x.dataset.ti === i));
+  }
   let bound = false;
   function bind() {
     if (bound) return; bound = true;
+    document.addEventListener('mouseover', (e) => { const r = e.target.closest && e.target.closest('#xbDTbl tbody tr[data-ti]'); if (r && ST && ST.hi !== +r.dataset.ti) hl(+r.dataset.ti); });
+    document.addEventListener('mouseout', (e) => { const r = e.target.closest && e.target.closest('#xbDTbl tbody'); if (r && !(e.relatedTarget && r.contains(e.relatedTarget)) && ST) { if (ST.focus != null) hl(ST.focus); else hl(-1); } });
+    document.addEventListener('click', (e) => { const r = e.target.closest && e.target.closest('#xbDTbl tbody tr[data-ti]'); if (r) focus(+r.dataset.ti); });
     document.addEventListener('click', (e) => {
       const b = e.target.closest && e.target.closest('#xbCsv'); if (!b || !ST) return;
       if (b.getAttribute('aria-disabled') === 'true') { const w = $('#xbCsvWhy'); if (w) w.textContent = 'Plus 以上可匯出 CSV；目前方案不能匯出'; return; }
@@ -160,6 +184,9 @@
   }
 
   window.TwXBtK = {
+    htmlK: (code, res, nameOf) => { bind(); window.TwXBtK._nameOf = nameOf; return htmlK(code, res, nameOf); },
+    htmlT: (code, res, nameOf) => { bind(); window.TwXBtK._nameOf = nameOf; return htmlT(code, res, nameOf); },
+    hl, focus,
     html: (code, res, nameOf) => { bind(); window.TwXBtK._nameOf = nameOf; return html(code, res, nameOf); },
     mount: (code, res, nameOf) => { window.TwXBtK._nameOf = nameOf; return mount(code, res, nameOf); },
     destroy, csvText, perStock, _st: () => ST,

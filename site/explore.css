@@ -595,3 +595,50 @@
 #v-explore .xb-gl .xb-cv{height:300px}
 #v-explore .xb-gl .xb-tw{max-height:320px;overflow:auto;resize:vertical;border:1px solid var(--line);border-radius:8px}
 #v-explore .xb-gl .xb-tbl thead th{position:sticky;top:0;background:var(--panel-2);z-index:1}
+
+/* ===== 12-07 第四輪（Andy 圖1～9）===== */
+/* 圖1 橫向分頁：［主頁］［策略1］…［＋］；作用中我的策略右邊黏「⋯」 */
+#v-explore .xp-tbs{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line-2);flex:1;min-width:0}
+#v-explore .xp-tb1{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 var(--sp-3);border:1px solid var(--line-2);border-bottom:none;border-radius:10px 10px 0 0;background:var(--panel-2,var(--panel));color:var(--ink-2);font-size:14px;cursor:pointer;white-space:nowrap}
+#v-explore .xp-tb1 em{font-style:normal;font-size:12px;color:var(--ink-3)}
+#v-explore .xp-tb1.on{background:var(--panel);color:var(--ink);font-weight:700;border-color:var(--cyan);box-shadow:inset 0 3px 0 var(--cyan)}
+#v-explore .xp-tb1.xp-add{min-width:40px;justify-content:center;font-size:18px;color:var(--cyan)}
+#v-explore .xp-tb1[disabled]{opacity:.45;cursor:not-allowed}
+#v-explore .xp-sel.xp-more{min-width:32px;width:32px;height:36px;padding:0;justify-content:center;border-radius:10px 10px 0 0;border-bottom:none;font-size:16px}
+#v-explore .xp-tabs .xp-menu{left:auto;right:0}
+@media (min-width:641px){
+  /* 圖3 條件清單框內捲、左右等高；圖4 工具列在條件清單標題上方 */
+  #v-explore .xp-b1{height:720px}
+  #v-explore .xp-b1l{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  #v-explore .xp-b1l .xp-tb{border-top:none;margin-top:0;padding-top:0;border-bottom:1px solid var(--line);padding-bottom:var(--sp-2);margin-bottom:var(--sp-2)}
+  #v-explore .xp-chw{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+  #v-explore .xp-b1r{max-height:none;min-height:0;overflow:hidden}
+  #v-explore .xp-b1r .cb-tw{max-height:none;min-height:0}
+  /* 圖9 回測五格：左上績效｜中上 K 線｜右整欄清單；左下資訊｜中下每筆狀況；格子等高、超出框內捲 */
+  #v-explore .xb-5{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.85fr);grid-template-rows:470px 420px;grid-template-areas:"perf k list" "info each list";gap:var(--sp-3)}
+  #v-explore .xb-cell{min-width:0;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);padding:var(--sp-3);overflow:hidden}
+  #v-explore .xb-perf{grid-area:perf} #v-explore .xb-kc{grid-area:k} #v-explore .xb-list{grid-area:list} #v-explore .xb-info{grid-area:info} #v-explore .xb-each{grid-area:each}
+  #v-explore .xb-perf .xb-ch{flex:1;min-height:0} #v-explore .xb-perf .xb-cv{height:100%;min-height:300px}
+  #v-explore .xb-kc .xb-det{display:flex;flex-direction:column;height:100%;margin:0;padding:0;border:none}
+  #v-explore .xb-kc .xb-kv{flex:1;min-height:200px} #v-explore .xb-kc .xb-ddv{height:90px;flex:none}
+  #v-explore .xb-scr{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+}
+#v-explore .xb-dh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} #v-explore .xb-dh .xb-h{margin:0}
+#v-explore .xb-dk{margin-left:auto;font-size:12px;color:var(--ink-3)} #v-explore .xb-dk em{font-style:normal;margin-left:6px}
+/* 表格對齊（Andy 02:17）：同欄同寬、數字靠右、標題與數字同欄、表頭黏頂 */
+#v-explore .xb-5 table.xb-tbl{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#v-explore .xb-5 .xb-tbl th,#v-explore .xb-5 .xb-tbl td{padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-explore .xb-5 .xb-tbl thead th{position:sticky;top:0;z-index:1;background:var(--panel);text-align:left}
+#v-explore .xb-5 .xb-tbl .num,#v-explore .xb-5 .xb-tbl thead th.num{text-align:right}
+#v-explore .xb-ltbl col.c-nm{width:38%} #v-explore .xb-ltbl col.c-n{width:12%} #v-explore .xb-ltbl col.c-r{width:20%} #v-explore .xb-ltbl col.c-w{width:14%} #v-explore .xb-ltbl col.c-h{width:16%}
+#v-explore .xb-itbl col.c-k{width:58%} #v-explore .xb-itbl col.c-v{width:42%}
+#v-explore .xb-itbl tbody th{font-weight:400;color:var(--ink-2);text-align:left;overflow:visible}
+#v-explore .xb-dtbl th,#v-explore .xb-dtbl td{width:14.28%}
+#v-explore .xb-dtbl tbody tr{cursor:pointer} #v-explore .xb-dtbl tbody tr:hover,#v-explore .xb-5 tr.xb-sel{background:color-mix(in srgb,var(--cyan) 14%,transparent)}
+#v-explore .xb-ltbl .xb-pick{all:unset;cursor:pointer;display:block;overflow:hidden;text-overflow:ellipsis}
+/* 「?」說明：點或滑過展開 */
+#v-explore .xb-qw{position:relative;display:inline-block;vertical-align:middle}
+#v-explore .xb-q{width:18px;height:18px;padding:0;border:1px solid var(--line-2);border-radius:50%;background:transparent;color:var(--ink-3);font-size:11px;line-height:16px;cursor:help}
+#v-explore .xb-q[aria-expanded="true"],#v-explore .xb-q:hover{border-color:var(--cyan);color:var(--cyan)}
+#v-explore .xb-qx{position:absolute;z-index:20;left:0;top:calc(100% + 4px);width:min(320px,80vw);padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);color:var(--ink-2);font-size:12px;font-weight:400;line-height:1.5;white-space:normal;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#v-explore .xb-noteq{font-size:12px;color:var(--ink-3)}
