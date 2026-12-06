@@ -1,0 +1,21 @@
+【主文】
+🧩 晶片的藍圖怎麼畫？先分區，再寫，常用的買現成
+
+第一步分區：哪塊運算、哪塊存資料、哪塊對外傳東西。像建築師畫格局，廚房放哪決定人要繞多遠；晶片分區，決定資料要走多遠。
+
+接著用專門的程式語言寫出每塊該做什麼，像施工說明只寫「一扇往外開的門」、不畫釘子，真正的線路之後由設計軟體轉出來。
+
+處理器核心、接 USB 這些很多晶片都要的區塊，可以付授權費買現成的，像樂高零件包，接口對得上就能拼；要買哪幾塊，分區時就得決定（我們的整理）。台灣的晶心科賣處理器核心，力旺賣存加密金鑰、設定值的小記憶區塊（公司資料）。
+
+留言「電路藍圖」，我把完整解說回覆給你
+
+【第 1 則留言】
+出處（查證截至 2026/12/06）：
+・分區：Perforce https://www.perforce.com/blog/mdx/design-partitioning
+・程式語言寫行為、再轉成線路：新思科技 https://www.synopsys.com/zh-tw/glossary/what-is-register-transfer-level-design.html
+・常見現成區塊（USB 等）：SemiWiki https://semiwiki.com/wikis/semiconductor-ip-wikis/semiconductor-interface-ip-wiki/
+・規劃時決定買或做：Cadence https://community.cadence.com/cadence_blogs_8/b/fv/posts/how-will-high-level-synthesis-affect-the-make-vs-buy-vs-re-use-decision
+・晶心科：晶心科官網 https://www.andestech.com/en/
+・力旺：Design & Reuse NeoFuse 技術文 https://www.design-reuse.com/articles/49296/quantum-tunneling-mechanism-in-neofuse.html
+・格局、施工說明、樂高零件包是我們的比喻
+影片為示意動畫，畫面程式碼非真實設計；商標屬各公司所有。
