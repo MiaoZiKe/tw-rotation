@@ -32,3 +32,12 @@
   4. 發文前待人工：出處網址（SemiAnalysis、維基、DZone、AllAboutCircuits、創意、世芯、力旺）在能連外處點開核實；確認 dm_config「晶片流程」自動回覆；發文後 video 欄改「tech-ic-flow（科技透明圈每日短影片）」。
   5. 併 main（不 force，先 git pull）→ python scripts/deploy_wait.py 兩站印 ✅ → 以 send_message 交件主控，並把交件內容做成排版好的 HTML（#144）放 scratchpad 回報路徑。
 - 不准發文。post.md status 目前仍 draft，三方審前不准改 approved。
+
+## 12-06 第二棒入佇列室進度與交接（前文達 15 萬，#143）
+- 上級＝②主控 session_018gakVT4rW3mMzje1BtoBEb。分支 claude/tech-ic-flow。
+- ✅ 已做：精選文章 site/articles/tech/2027-01-25-tech-ic-flow.json（status draft；kpi／flow／steps／stack／compare／table／stocks 三家含 LOGO／mp4／cover，8 張配圖 img/ic-flow/ 取自成片 8、17、27、32、47、52、60、64 秒抽格）；index.json 已加列（draft）；dm_config ic_flow 兩處已改 #article/2027-01-25-tech-ic-flow。tc_article_sync 跑過：無需更新（影片區塊已寫入）。
+- ❌ 未做（接手者）：
+  1. #125 三方審（art-director、content-planner、legal-compliance，皆 model sonnet）→ 結論寫 social/tc/queue/20270125_ic_flow/article_review.md；先修必改。法遵無剩餘必改才把 post.md 與文章（含 index.json）status 改 approved，post.md video 狀態行改入佇列完成。
+  2. git pull 併 main（不 force）→ python scripts/deploy_wait.py --branch main 兩站 ✅。
+  3. 給 Andy 的 HTML 交件摘要（#144）放 docs/marketing/channels/tc/，send_message 主控：main commit、兩站 ✅、HTML 路徑、發文前人工待辦（出處網址核實、dm_config 自動回覆確認、發文後 video 欄改「tech-ic-flow（科技透明圈每日短影片）」）。
+- 不准發文。
