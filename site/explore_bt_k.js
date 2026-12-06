@@ -159,6 +159,10 @@
         DT.mountBar(bar, { tool: 'cursor', get: () => (ST && ST.draw) || null, onTool: () => {}, onStyle: () => {} });
       }
     } catch (e) { mine.draw = null; }
+    try {   // 第八輪：桌機工具列在 K 線左邊 → 回撤圖左邊讓出同寬，兩張圖的時間軸才會上下對齊（手機工具列在上方、不用讓）
+      const bar = $('#xbDrawBar'), kw = bar && bar.parentElement;
+      if (kw && getComputedStyle(kw).flexDirection === 'row') { const off = bar.offsetWidth + (parseFloat(getComputedStyle(kw).columnGap) || 0); dEl.style.marginLeft = `${off}px`; dEl.style.width = `calc(100% - ${off}px)`; }
+    } catch (e) { /* 對不齊不影響功能 */ }
     try {   // 十字游標同步：K 線上移到哪天，下面回撤圖也亮那一天
       k.subscribeCrosshairMove((p) => { try { if (p && p.time) dchart.setCrosshairPosition(ps.dd[bars.dates.indexOf(p.time)], p.time, dds); else dchart.clearCrosshairPosition(); } catch (e) { /* 舊版沒有 */ } });
     } catch (e) { /* 舊版沒有 */ }

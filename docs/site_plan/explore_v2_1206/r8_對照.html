@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>選股 v2 第八輪對照</title>
+<style>
+:root{--bg:#f6f4ef;--panel:#fff;--ink:#1f2328;--ink2:#57606a;--line:#d8d4cc;--ok:#1a7f37;--warn:#b35900}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--panel:#1e2125;--ink:#e6e6e6;--ink2:#a0a6ad;--line:#34383e;--ok:#4ac26b;--warn:#e3a04f}}
+:root[data-theme="dark"]{--bg:#15171a;--panel:#1e2125;--ink:#e6e6e6;--ink2:#a0a6ad;--line:#34383e;--ok:#4ac26b;--warn:#e3a04f}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Noto Sans TC",sans-serif}
+main{max-width:1500px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0}
+.meta{color:var(--ink2);font-size:13px;margin-bottom:16px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 16px}
+h2{font-size:17px;margin:0 0 4px}
+.req{color:var(--ink2);font-size:13.5px;margin:0 0 8px}
+.v{font-size:14px;margin:0 0 10px}
+.v b.ok{color:var(--ok)} .v b.w{color:var(--warn)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+figure{margin:0;min-width:0}
+figcaption{font-size:12.5px;color:var(--ink2);margin-bottom:4px}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block}
+@media (max-width:760px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>選股 v2 第八輪：Andy 圖1～10 對照（左＝Andy 原圖，右＝本輪 1440 寬實機截圖）</h1>
+<p class="meta">截圖來源：本機預覽（資料＝Actions 產物 12-06 18:30），Plus 方案、我的策略頁加 6 條條件（營收｜MA、KD、RSI、RSI交叉｜融資5日）後按回測（預設 3 年）。規格見 andy_r4_1207/README.md。</p>
+
+<section><h2>圖1 上方分頁式</h2><p class="req">頁首下拉改橫向分頁［主頁］［策略1…］［＋］。</p>
+<p class="v"><b class="ok">✅ 符合</b>：［主頁 預設］［我的策略1 6 條］［⋯ 重新命名／刪除］［＋］，沒有下拉。</p>
+<div class="pair"><figure><figcaption>Andy</figcaption><img src="andy_r4_1207/圖1_上方分頁式.webp" alt="Andy 圖1"></figure><figure><figcaption>第八輪</figcaption><img src="r8_shots/圖1_上方分頁式.png" alt="第八輪圖1"></figure></div></section>
+
+<section><h2>圖2 勾選即加入</h2><p class="req">點勾選框＝直接加入條件；再點一次＝取消。</p>
+<p class="v"><b class="ok">✅ 符合</b>：已勾指標打勾換色；再點同一指標＝移除（驗收段已改成驗這個）。本輪把參數欄佔位文字從舊的「設好按『加入』」改成「勾選即加入、再點取消」。</p>
+<div class="pair"><figure><figcaption>Andy</figcaption><img src="andy_r4_1207/圖2_勾選即加入.png" alt="Andy 圖2"></figure><figure><figcaption>第八輪</figcaption><img src="r8_shots/圖2_勾選即加入.png" alt="第八輪圖2"></figure></div></section>
+
+<section><h2>圖3 條件清單拉 Bar、與右側等高</h2><p class="req">四欄超出時框內捲，區塊高度與右側「符合公司」等高。</p>
+<p class="v"><b class="ok">✅ 符合</b>：技術面 4 條時欄內出捲軸，左右兩塊底部切齊。</p>
+<div class="pair"><figure><figcaption>Andy</figcaption><img src="andy_r4_1207/圖3_條件清單拉Bar.png" alt="Andy 圖3"></figure><figure><figcaption>第八輪</figcaption><img src="r8_shots/圖3_條件清單拉Bar.png" alt="第八輪圖3"></figure></div></section>
+
+<section><h2>圖4 工具列移到上方</h2><p class="req">從策略卡帶入／全部清除／通知 移到條件清單標題上方。</p>
+<p class="v"><b class="ok">✅ 符合</b>：工具列在「條件清單（基本｜技術｜籌碼｜消息）」標題之上。</p>
+<div class="pair"><figure><figcaption>Andy</figcaption><img src="andy_r4_1207/圖4_工具列移上方.png" alt="Andy 圖4"></figure><figure><figcaption>第八輪</figcaption><img src="r8_shots/圖4_工具列移上方.png" alt="第八輪圖4"></figure></div></section>
+
+<section><h2>圖5 回測預設值與「?」</h2><p class="req">回測參數先填好預設；長段說明收成「?」。</p>
+<p class="v"><b class="ok">✅ 符合</b>：預設 3 年、條件失效隔日出、停損 8%、停利 20%、最多持股 10 檔；長段說明收成「回測說明與限制 ?」，成本說明在「回測績效 ?」。</p>
+<div class="pair"><figure><figcaption>Andy</figcaption><img src="andy_r4_1207/圖5_回測預設與問號.png" alt="Andy 圖5"></figure><figure><figcaption>第八輪</figcaption><img src="r8_shots/圖5_回測預設與問號.png" alt="第八輪圖5"></figure></div></section>
+
+<section><h2>圖6 下區四格（已被圖9 五格取代）</h2><p class="req">Andy 02:15 補充：圖9 取代圖6 的四格配置。</p>
+<p class="v"><b class="ok">✅ 依圖9 做</b>：右圖與圖9 同一張。</p>
+<div class="pair"><figure><figcaption>Andy</figcaption><img src="andy_r4_1207/圖6_下區四格.png" alt="Andy 圖6"></figure><figure><figcaption>第八輪</figcaption><img src="r8_shots/圖6_下區四格.png" alt="第八輪圖6"></figure></div></section>
+
+<section><h2>圖7 K 線縮到底不留白、Buy／Sell</h2><p class="req">縮小到底左右不可留空白；標記改 Buy／Sell。</p>
+<p class="v"><b class="ok">✅ 符合</b>：滾輪縮到底時左起 2024 年第一根、右到最後一根，不留白；標記為 Buy／Sell。本輪另修：回撤圖與 K 線左右切齊（原本工具列讓 K 線比回撤圖窄 44px，時間軸對不上）。</p>
+<div class="pair"><figure><figcaption>Andy</figcaption><img src="andy_r4_1207/圖7_K線縮小不留白_BuySell.png" alt="Andy 圖7"></figure><figure><figcaption>第八輪</figcaption><img src="r8_shots/圖7_K線縮小不留白_BuySell.png" alt="第八輪圖7"></figure></div></section>
+
+<section><h2>圖8 交易清單連動 K 線</h2><p class="req">游標移過＝K 線同步標示該筆；點擊＝K 線跳到並置中該筆。</p>
+<p class="v"><b class="ok">✅ 符合</b>：點第一筆後 K 線跳到 2024-05 該筆、十字線落在進場日、Buy／Sell 標記在畫面中。</p>
+<div class="pair"><figure><figcaption>Andy</figcaption><img src="andy_r4_1207/圖8_交易清單連動K線.png" alt="Andy 圖8"></figure><figure><figcaption>第八輪</figcaption><img src="r8_shots/圖8_交易清單連動K線.png" alt="第八輪圖8"></figure></div></section>
+
+<section><h2>圖9 下區五格最終版</h2><p class="req">左上績效｜中上 K 線｜右整欄個股清單｜左下回測資訊｜中下每筆狀況；表格對齊、超出拉 Bar。</p>
+<p class="v"><b class="ok">✅ 符合（本輪修了三個看得到的錯）</b>：①回測資訊「數值」欄、個股清單「筆數～均持有日」原本被舊表格最小寬 560px 擠到格外看不到；②中上格的回撤圖原本被直排繪圖工具列擠出格外；③K 線與回撤圖左右對齊。<b class="w">⚠️ 待查</b>：這組條件回測結果「對比 0050 +214.7%（3 年）」偏高、策略總報酬 −89.6%，屬回測引擎口徑，本輪未動，建議下一輪核對 0050 是否用還原價（0050 於 2025 年 1 拆 4）。</p>
+<div class="pair"><figure><figcaption>Andy</figcaption><img src="andy_r4_1207/圖9_下區五格最終版.png" alt="Andy 圖9"></figure><figure><figcaption>第八輪</figcaption><img src="r8_shots/圖9_下區五格最終版.png" alt="第八輪圖9"></figure></div></section>
+
+<section><h2>圖10 主頁新增策略分頁</h2><p class="req">面向分頁列右邊加「＋ 新增策略」；新增後在右側出現我的策略分頁，內容用同款字卡。</p>
+<p class="v"><b class="ok">✅ 符合</b>：右側「＋ 新增策略 1／5」（方案上限），面向分頁右邊多「我的策略1 6 條」，分頁內字卡與預設策略同款（i、› 鈕）；與頁首分頁共用同一份資料。</p>
+<div class="pair"><figure><figcaption>Andy</figcaption><img src="andy_r4_1207/圖10_主頁新增策略分頁.png" alt="Andy 圖10"></figure><figure><figcaption>第八輪</figcaption><img src="r8_shots/圖10_主頁新增策略分頁.png" alt="第八輪圖10"></figure></div></section>
+</main>
+</body>
+</html>

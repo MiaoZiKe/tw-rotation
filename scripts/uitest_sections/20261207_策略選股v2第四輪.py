@@ -125,6 +125,15 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
               const p = document.querySelector('.xb-perf').getBoundingClientRect(), k = document.querySelector('.xb-kc').getBoundingClientRect();
               return { right: Math.abs(th.right - td.right) <= 2, align: getComputedStyle(t.querySelector('tbody td.num')).textAlign, sameH: Math.abs(p.height - k.height) <= 2, spill: cells.some(c => c[0]) }; }""")
             ok(f"{T} 02:17 表格對齊（標題與數字同欄靠右）、上排格子等高、不溢出", al["right"] and al["align"] == "right" and al["sameH"] and not al["spill"], al)
+            # 第八輪：舊 .xb-tbl 的 min-width:560px 把窄格裡的回測資訊「數值」欄、個股清單「筆數～均持有日」擠到格外看不到 → 兩張表寬度不得超出所在框
+            fw = pg.evaluate("""() => ['#xbInfo', '#xbTbl.xb-ltbl'].map(s => { const t = document.querySelector(s), w = t.closest('.xb-scr') || t.parentElement, lr = t.querySelector('thead th:last-child').getBoundingClientRect(), wr = w.getBoundingClientRect();
+              return { s, tw: Math.round(t.getBoundingClientRect().width), ww: Math.round(w.clientWidth), lastIn: lr.right <= wr.right + 1 && lr.width > 20 }; })""")
+            ok(f"{T} 回測資訊、個股清單：表寬不超出格子、最右欄（數值／均持有日）看得到（{[(x['tw'], x['ww']) for x in fw]}）", all(x["tw"] <= x["ww"] + 1 and x["lastIn"] for x in fw), fw)
+            # 第八輪：繪圖工具列直排比格子高時，K 線下方的回撤圖曾被擠出中上格外（overflow hidden 看不到）
+            kd = pg.evaluate("""() => { const c = document.querySelector('.xb-kc').getBoundingClientRect(), d = document.querySelector('#xbDD').getBoundingClientRect(), k = document.querySelector('#xbK').getBoundingClientRect();
+              return { ddIn: d.top >= c.top && d.bottom <= c.bottom + 1, dh: Math.round(d.height), kh: Math.round(k.height), cb: Math.round(c.bottom), db: Math.round(d.bottom), dl: Math.round(d.left - k.left), dr: Math.round(d.right - k.right) }; }""")
+            ok(f"{T} 中上格：K 線（高 {kd['kh']}）與下方回撤圖（高 {kd['dh']}）都完整在格子內（回撤底 {kd['db']} ≤ 格底 {kd['cb']}）", kd["ddIn"] and kd["kh"] >= 200 and kd["dh"] >= 60, kd)
+            ok(f"{T} 中上格：K 線與回撤圖左右切齊（左差 {kd['dl']}、右差 {kd['dr']} px），同一條時間軸上下對得起來", abs(kd["dl"]) <= 2 and abs(kd["dr"]) <= 2, kd)
     else:
         ok(f"{T} 回測有結果（本機資料這組條件 0 筆時略過五格驗）", True, r)
     if mobile:

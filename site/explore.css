@@ -621,6 +621,9 @@
   #v-explore .xb-perf .xb-ch{flex:1;min-height:0} #v-explore .xb-perf .xb-cv{height:100%;min-height:300px}
   #v-explore .xb-kc .xb-det{display:flex;flex-direction:column;height:100%;margin:0;padding:0;border:none}
   #v-explore .xb-kc .xb-kv{flex:1;min-height:200px} #v-explore .xb-kc .xb-ddv{height:90px;flex:none}
+  /* 第八輪：K 線外包繪圖工具列（.xb-kw）後，直排工具列比格子高，把下方回撤圖擠出格外 → 外包吃剩餘高度、工具列框內捲 */
+  #v-explore .xb-kc .xb-kw{flex:1;min-height:200px} #v-explore .xb-kc .xb-kw>.xb-kv{height:auto}
+  #v-explore .xb-kc .xb-drawbar{max-height:100%;overflow-y:auto;scrollbar-width:thin}
   #v-explore .xb-scr{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
 }
 #v-explore .xb-dh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} #v-explore .xb-dh .xb-h{margin:0}
@@ -632,6 +635,9 @@
 #v-explore .xb-5 .xb-tbl .num,#v-explore .xb-5 .xb-tbl thead th.num{text-align:right}
 #v-explore .xb-ltbl col.c-nm{width:38%} #v-explore .xb-ltbl col.c-n{width:12%} #v-explore .xb-ltbl col.c-r{width:20%} #v-explore .xb-ltbl col.c-w{width:14%} #v-explore .xb-ltbl col.c-h{width:16%}
 #v-explore .xb-itbl col.c-k{width:58%} #v-explore .xb-itbl col.c-v{width:42%}
+#v-explore .xb-5 table.xb-itbl,#v-explore .xb-5 table.xb-ltbl{min-width:0}   /* 第八輪：舊逐筆表的 min-width:560px 讓窄格裡的數值欄被擠出格外看不到 */
+#v-explore .xb-5 .xb-ltbl th,#v-explore .xb-5 .xb-ltbl td{padding:6px 4px} #v-explore .xb-5 .xb-ltbl col.c-nm{width:30%} #v-explore .xb-5 .xb-ltbl col.c-r{width:24%} #v-explore .xb-5 .xb-ltbl col.c-w{width:17%} #v-explore .xb-5 .xb-ltbl col.c-h{width:17%}
+#v-explore .xb-5 table.xb-dtbl{min-width:680px}   /* 每筆狀況 7 欄：日期不截斷，超出格子用框內橫捲（Andy 02:17） */
 #v-explore .xb-itbl tbody th{font-weight:400;color:var(--ink-2);text-align:left;overflow:visible}
 #v-explore .xb-dtbl th,#v-explore .xb-dtbl td{width:14.28%}
 #v-explore .xb-dtbl tbody tr{cursor:pointer} #v-explore .xb-dtbl tbody tr:hover,#v-explore .xb-5 tr.xb-sel{background:color-mix(in srgb,var(--cyan) 14%,transparent)}
