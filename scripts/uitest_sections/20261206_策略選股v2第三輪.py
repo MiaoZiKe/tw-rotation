@@ -166,7 +166,22 @@ def t_strat_v2_r3_verify(b, base, code):
         same[i_] = pg.evaluate("(id) => { const e = document.querySelector('.xp-ind[data-ind=\"' + id + '\"]'); return [!!e.querySelector('.xb-tag'), e.classList.contains('chosen'), e.querySelector('.xp-ck').textContent]; }", i_)
     ok(f"{T} 字卡與指標清單一致：mb、pepct 的指標卡有標籤且已打勾換色；roe 打勾但沒標籤", same["mb"] == [True, True, "✓"] and same["pepct"] == [True, True, "✓"] and same["roe"] == [False, True, "✓"], same)
     if shot:
-        pg.screenshot(path=f"{shot}/r3v_不可回測真引擎.png", full_page=True)
+        # 視窗截圖（非 full_page：側欄是 sticky/fixed、高 100vh，整頁截圖只會把它畫在第一屏，造成「底色截斷」假象）
+        pg.set_viewport_size({"width": 1440, "height": 1250}); pg.wait_for_timeout(500)
+        pg.evaluate("() => window.scrollTo(0, 0)")
+        pg.evaluate("() => { const l = document.querySelector('#xpInds'), e = l && l.querySelector('[data-ind=\"dcy\"]'); if (l && e) l.scrollTop = e.offsetTop - 2 * e.offsetHeight; }"); pg.wait_for_timeout(300)   # 清單捲到「股利逐年（掛標）→ ROE（沒掛標）」交界，兩種都入鏡
+        pg.screenshot(path=f"{shot}/r3v_不可回測真引擎.png")
+    pg.set_viewport_size({"width": 1440, "height": 900}); pg.wait_for_timeout(400)
+    pg.evaluate("() => window.scrollTo(0, document.documentElement.scrollHeight)"); pg.wait_for_timeout(400)
+    sd = pg.evaluate("""() => { const cs = getComputedStyle(document.querySelector('.topbar'), '::before');
+      return { pos: cs.position, top: cs.top, bottom: cs.bottom, bg: cs.backgroundColor, scrolled: Math.round(window.scrollY), ih: window.innerHeight }; }""")
+    import io
+    from PIL import Image
+    im = Image.open(io.BytesIO(pg.screenshot())).convert("RGB"); w, h = im.size
+    px_nav, px_main = im.getpixel((8, h - 10)), im.getpixel((600, h - 10))
+    ok(f"{T} 1440×900 捲到頁底：左側導覽列底色仍蓋到視窗最下緣（fixed 底板；全頁截圖才會假性截斷）",
+       sd["pos"] == "fixed" and sd["top"] == "0px" and sd["bottom"] == "0px" and sd["scrolled"] > 200 and px_nav != px_main, [sd, px_nav, px_main])
+    pg.set_viewport_size({"width": 1440, "height": 1250}); pg.wait_for_timeout(300); pg.evaluate("() => window.scrollTo(0, 0)")
     # 刪掉 mb 那張：標籤與指標卡的已選色復原
     idx = pg.evaluate("() => { const e = [...document.querySelectorAll('#cbChips .cb-card[data-i]')].find(e => e.querySelector('.xb-tag') && /融資/.test(e.textContent)); return e ? +e.dataset.i : -1; }")
     pg.click(f"#cbChips .cb-card[data-i='{idx}'] .cb-x"); pg.wait_for_timeout(1000)
@@ -293,3 +308,50 @@ def t_strat_v2_r3_mobile(b, base, code):
 
 
 register("策略選股v2第三輪手機真驗", lambda pg, b, base, code: t_strat_v2_r3_mobile(b, base, code))
+
+
+def t_strat_v2_r3_consistent(b, base, code):
+    """不可回測口徑「三處一致」：四個面向每一個指標逐一勾選加入，比對
+    ① 指標清單的「⚠ 不可回測」標籤 ② 加入後字卡的標籤 ③ 回測框「不能回測的條件」清單，三者必須同進同出。
+    （ROE逐年 roey 是「逐年序列」型、ROE roe 是「單一欄位」型，是兩個不同指標，前者引擎不支援、後者支援；各自一致即可。）"""
+    T = "策略選股v2第三輪三處一致"
+    errs: list = []
+    c = _p12_ctx(b, plan="plus", feats=PLUS6B)
+    pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.goto(base + "#explore", wait_until="domcontentloaded")
+    wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwXTabs && !!window.TwCombo && document.querySelectorAll('.xp-blk .sl-card').length > 0", 40000)
+    pg.click("#xpSel"); pg.click("#xpNew")
+    wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 40000)
+    wait_until(pg, "() => !!window.TwBt && !!document.querySelector('.xp-ind')", 20000)
+    pg.wait_for_timeout(1500)
+    rows, bad = [], []
+    for face in ("fund", "tech", "chip", "news"):
+        pg.click(f".xp-fb[data-face='{face}']"); pg.wait_for_timeout(250)
+        inds = pg.evaluate("() => [...document.querySelectorAll('#xpInds .xp-ind')].map(e => [e.dataset.ind, e.textContent, !!e.querySelector('.xb-tag')])")
+        for ind, txt, lt in inds:
+            pg.click(f".xp-fb[data-face='{face}']"); pg.wait_for_timeout(120)
+            pg.click(f"#xpInds .xp-ind[data-ind='{ind}']"); pg.wait_for_timeout(200)
+            if not pg.query_selector("#cbDraftAdd"):
+                bad.append([face, ind, "找不到加入鈕"]); continue
+            pg.click("#cbDraftAdd")
+            try:
+                wait_until(pg, "() => document.querySelectorAll('#cbChips .cb-card[data-i]').length === 1 && !!window.TwXBt", 8000)
+                pg.wait_for_timeout(700)
+                wait_until(pg, "() => !document.querySelector('#xbRun') || document.querySelector('#xbWhy').textContent.indexOf('正在檢查') < 0", 8000)
+            except Exception:
+                pass
+            r = pg.evaluate("""() => { const cd = document.querySelector('#cbChips .cb-card[data-i]'); const li = [...document.querySelectorAll('#xbBlk li')];
+              return { card: !!(cd && cd.querySelector('.xb-tag')), blk: li.length, n: document.querySelectorAll('#cbChips .cb-card[data-i]').length }; }""")
+            rows.append([face, ind, lt, r["card"], r["blk"] > 0])
+            if not (lt == r["card"] == (r["blk"] > 0)) or r["n"] != 1:
+                bad.append([face, ind, txt, lt, r])
+            pg.evaluate("() => { const x = document.querySelector('#cbChips .cb-card[data-i] .cb-x'); if (x) x.click(); }"); pg.wait_for_timeout(250)
+    nbad = sum(1 for r in rows if r[2])
+    ok(f"{T} 四面向共 {len(rows)} 個指標逐一加入：清單標籤＝字卡標籤＝回測框列出（不可回測 {nbad} 個），不一致 {len(bad)} 個", len(rows) >= 40 and not bad, bad[:6])
+    ok(f"{T} 逐一加入過程網頁錯誤 0 筆", not errs, errs[:3])
+    if os.environ.get("R3_ROWS"):
+        open(os.environ["R3_ROWS"], "w", encoding="utf-8").write(json.dumps(rows, ensure_ascii=False))
+    pg.close(); c.close()
+
+
+register("策略選股v2第三輪三處一致", lambda pg, b, base, code: t_strat_v2_r3_consistent(b, base, code))
