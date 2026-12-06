@@ -1,29 +1,89 @@
 {
-  "checked_at": "2026-12-06T05:31:33+08:00",
-  "today": "2026-12-06",
+  "checked_at": "2026-12-07T05:32:08+08:00",
+  "today": "2026-12-07",
   "expected_price_date": "2026-12-04",
-  "is_trading_day": false,
+  "is_trading_day": true,
   "summary": {
     "fail": 0,
-    "pending": 0,
+    "pending": 2,
     "ok": 5,
-    "skip": 3,
-    "disabled": 0
+    "skip": 0,
+    "disabled": 1
   },
   "items": [
     {
       "id": "premarket",
       "name": "盤前消息（交易日 08:40 前）",
-      "status": "skip",
-      "gates": {},
-      "why": "今天不該做（非交易日）"
+      "status": "pending",
+      "gates": {
+        "run": {
+          "ok": true,
+          "why": "social-live 今天有成功執行 1 次",
+          "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47699507936"
+          ],
+          "busy": false,
+          "hard": false
+        },
+        "content": {
+          "ok": false,
+          "why": "盤前消息日期 2026-12-04、5 則",
+          "evidence": [
+            "2026-12-04"
+          ],
+          "busy": false,
+          "hard": false
+        },
+        "publish": {
+          "ok": true,
+          "why": "GitHub Pages（備援） 部署到 b581356，已包含最新資料；Cloudflare 主站 部署到 b581356，已包含最新資料",
+          "evidence": [
+            "b5813568040896c4da87d07128e2facf6092eedd",
+            "b5813568040896c4da87d07128e2facf6092eedd"
+          ],
+          "busy": false,
+          "hard": false,
+          "cf_ok": true
+        }
+      },
+      "deadline": "2026-12-07T08:40:00+08:00",
+      "remedy": null
     },
     {
       "id": "postmarket",
       "name": "盤後消息（交易日 21:40 前）",
-      "status": "skip",
-      "gates": {},
-      "why": "今天不該做（非交易日）"
+      "status": "pending",
+      "gates": {
+        "run": {
+          "ok": false,
+          "why": "daily.yml 窗口內沒有成功的執行（找到 0 次）",
+          "evidence": [],
+          "busy": false,
+          "hard": false
+        },
+        "content": {
+          "ok": false,
+          "why": "盤後消息日期 2026-12-04、5 則",
+          "evidence": [
+            "2026-12-04"
+          ],
+          "busy": false,
+          "hard": false
+        },
+        "publish": {
+          "ok": true,
+          "why": "GitHub Pages（備援） 部署到 b581356，已包含最新資料；Cloudflare 主站 部署到 b581356，已包含最新資料",
+          "evidence": [
+            "b5813568040896c4da87d07128e2facf6092eedd",
+            "b5813568040896c4da87d07128e2facf6092eedd"
+          ],
+          "busy": false,
+          "hard": false,
+          "cf_ok": true
+        }
+      },
+      "deadline": "2026-12-07T21:40:00+08:00",
+      "remedy": null
     },
     {
       "id": "data",
@@ -32,9 +92,9 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "daily.yml 今天有成功的 price／full 輪 4 次",
+          "why": "daily.yml 今天有成功的 price／full 輪 5 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47348017340"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47696265547"
           ],
           "busy": false,
           "hard": false,
@@ -121,10 +181,10 @@
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 5380cba，已包含最新資料；Cloudflare 主站 部署到 5380cba，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 b581356，已包含最新資料；Cloudflare 主站 部署到 b581356，已包含最新資料",
           "evidence": [
-            "5380cbadff7ccf0f9e6098492b8691267906e876",
-            "5380cbadff7ccf0f9e6098492b8691267906e876"
+            "b5813568040896c4da87d07128e2facf6092eedd",
+            "b5813568040896c4da87d07128e2facf6092eedd"
           ],
           "busy": false,
           "hard": false,
@@ -137,9 +197,9 @@
     {
       "id": "close_post",
       "name": "頻道①盤後主貼文（交易日 18:20 前）",
-      "status": "skip",
+      "status": "disabled",
       "gates": {},
-      "why": "今天不該做（非交易日）"
+      "why": "未啟用（post_quota.json 的 close 沒開，不是失敗）"
     },
     {
       "id": "healing",
@@ -150,9 +210,9 @@
           "ok": true,
           "why": "healing_post 今天有成功執行 4 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47571109069",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47570190856",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47567869920"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47703871390",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47702755302",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47700498363"
           ],
           "busy": false,
           "hard": false
@@ -177,7 +237,7 @@
           "hard": false
         }
       },
-      "deadline": "2026-12-06T21:40:00+08:00",
+      "deadline": "2026-12-07T21:40:00+08:00",
       "remedy": null
     },
     {
@@ -221,7 +281,7 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "權杖檔更新於 2026-12-05T09:52:30+00:00",
+          "why": "權杖檔更新於 2026-12-06T09:31:26+00:00",
           "evidence": [
             "meta_token.json"
           ],
@@ -255,11 +315,11 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "pages.yml 今天有成功執行 44 次",
+          "why": "pages.yml 今天有成功執行 47 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47539224531",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47534783003",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47520103332"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47702512839",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47699848019",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47699497600"
           ],
           "busy": false,
           "hard": false
@@ -274,10 +334,10 @@
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 5380cba，已包含最新資料；Cloudflare 主站 部署到 5380cba，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 b581356，已包含最新資料；Cloudflare 主站 部署到 b581356，已包含最新資料",
           "evidence": [
-            "5380cbadff7ccf0f9e6098492b8691267906e876",
-            "5380cbadff7ccf0f9e6098492b8691267906e876"
+            "b5813568040896c4da87d07128e2facf6092eedd",
+            "b5813568040896c4da87d07128e2facf6092eedd"
           ],
           "busy": false,
           "hard": false,
