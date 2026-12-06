@@ -1,6 +1,6 @@
 {
   "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
-  "updated_at": "2026-12-07T00:10+08:00",
+  "updated_at": "2026-12-07T00:15+08:00",
   "roles": {
     "主控": {
       "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -19,17 +19,18 @@
       ]
     },
     "⑤網站": {
-      "session_id": "session_018gakVUstWMxWrSKrURN3YV",
-      "since": "2026-12-06T22:36+08:00",
+      "session_id": "session_018gakVTvnrVQGsU7bGZcyb1",
+      "since": "2026-12-07T00:15+08:00",
       "triggers": {},
       "previous": [
+        "session_018gakVUstWMxWrSKrURN3YV（第九棒，前文 25 萬交棒，12-07 封存）",
         "session_018gakVSTqbCACMbdN8KogVc（第八棒，前文約 23.5 萬交棒，12-06 封存）",
         "session_018gakVScAeDyzVyJr5JWLyV（第七棒，前文約 23.5 萬交棒，12-06 封存）",
         "session_018gakVQwgbxZtZpKgiBz8Qg（第六棒，前文 25 萬交棒，12-06 封存）",
         "session_018gakVQocBEmQGJGLmDR1t5",
         "session_018gakVRG5PKJHS9yxk9sEA7"
       ],
-      "note": "12-06 第九棒；現役子室 1 間（選股 v2 第三輪）；D2/D1、M2/D3/M1 室已封存，12-11 07:00 後依交接檔開新室；開新室前問用量監工 session_018gakVSRCqSuZ8abhC7HmrY",
+      "note": "12-07 第十棒；現役子室 1 間（選股 v2 第三輪，向本室回報）；同時 ≤2；D2/D1、M2/D3/M1 12-11 07:00 後依交接檔開新室；開新室前問用量監工 session_018gakVSRCqSuZ8abhC7HmrY；待確認：AI 辦公室收件 CEO（網站指令專用）session_018gakVR9GMmyV91M26DzgTQ 是否仍接收件服務，未確認前不封",
       "archived_children": {
         "⑤-私訊連結訪客放行": "session_018gakVRox2uP3K7rc6D9bbr（main 334a6f72，12-05 封存）",
         "⑤-策略選股 v2 接續": "session_018gakVQjLTGG5zpdQqY8iPd（工作由接續三承接，12-05 封存）",
