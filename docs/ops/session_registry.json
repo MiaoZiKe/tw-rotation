@@ -58,7 +58,7 @@
         "②輪播": "session_018gakVShSQFy4yBs6oaRcBa（第二棒，12-06 總主控開，sonnet）",
         "②輪播（第一棒，保留開啟）": "session_018gakVRukY2kw7Ci8xG7PvH（Andy 要看內容，Andy 說可以才封存）",
         "②影片 IC-4 驗證": "session_018gakVS3EFYRsP1Mv7Yv3r2（12-06 17:26 開，sonnet；ai-mp4 claude/tech-ic-verify，01-28 四 17:00）",
-        "②影片 IC-5 實體設計": "session_018gakVU2d6HmsxjeoqDkNaF（12-06 18:39 開，sonnet；AI-Mp4 claude/tech-ic-pd，01-29 五 18:00）"
+        "②影片 IC-6 簽核與可測試設計": "session_018gakVTVmDBF63Xok2pgaT1（12-06 19:45 開，sonnet；AI-Mp4 claude/tech-ic-signoff，01-30 六 17:00）"
       },
       "triggers": {
         "trig_012AonSkzDFyqAMd7vK3wsAu": "②發文監工 17:47／18:47／22:47",
