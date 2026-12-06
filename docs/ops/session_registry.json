@@ -1,6 +1,6 @@
 {
  "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
- "updated_at": "2026-12-07T02:25+08:00",
+ "updated_at": "2026-12-07T02:27+08:00",
  "roles": {
   "主控": {
    "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -60,7 +60,7 @@
    "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
    "children": {
     "②IC-7 入佇列": "session_018gakVRq1YLPaojTDQTa4N2（12-07 02:03 開，sonnet；只做 IC-7 入佇列）",
-    "②輪播（新）": "Andy 12-07「輪播 怎麼不見了幫我新增輪播聊天室」→ 待用量監工放行後開"
+    "②輪播第三棒": "session_018gakVTxbkZnjEvdyYTzwwV（12-07 02:26 開，sonnet，用量監工第八棒放行；增量 15 萬換、上限 22 萬；Andy 排題前不動工）"
    },
    "triggers": {
     "trig_01Ffup9KNcpEq2m9LEGPDipJ": "②發文監工 17:47／18:47／22:47",
