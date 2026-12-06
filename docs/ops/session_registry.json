@@ -1,6 +1,6 @@
 {
   "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
-  "updated_at": "2026-12-06T22:36+08:00",
+  "updated_at": "2026-12-06T22:50+08:00",
   "roles": {
     "主控": {
       "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -59,8 +59,8 @@
       "children": {
         "②輪播": "session_018gakVShSQFy4yBs6oaRcBa（第二棒，12-06 總主控開，sonnet）",
         "②輪播（第一棒，保留開啟）": "session_018gakVRukY2kw7Ci8xG7PvH（Andy 要看內容，Andy 說可以才封存）",
-        "②影片 IC-4 驗證": "session_018gakVS3EFYRsP1Mv7Yv3r2（12-06 17:26 開，sonnet；ai-mp4 claude/tech-ic-verify，01-28 四 17:00）",
-        "②影片 IC-7 投片與光罩共乘": "session_018gakVRPYMkdoKB8iPqEx5B（12-06 20:43 開，sonnet；AI-Mp4 claude/tech-ic-tapeout，01-31 日 18:00）"
+        "②影片 IC-7 投片與光罩共乘": "session_018gakVRPYMkdoKB8iPqEx5B（12-06 20:43 開，sonnet；AI-Mp4 claude/tech-ic-tapeout，01-31 日 18:00）",
+        "②影片鉤子修正室": "session_018gakVTG4wuHi7k5c1FRA9s（12-06 22:44 開，sonnet；hook-gate→IC-6 封面→IC-5 重做→IC-4 重做）"
       },
       "triggers": {
         "trig_01Ffup9KNcpEq2m9LEGPDipJ": "②發文監工 17:47／18:47／22:47",
@@ -102,7 +102,8 @@
         "②影片 IC 檢查關卡（ai-mp4 實作）": "session_018gakVV3qJC5zLRWijtkoAa（asr-gate＋flicker 修正 併入 ai-mp4 claude/tech-voice-v8 8bff9bd7，12-06 請總主控代封存）",
         "②影片 IC-3 電路藍圖（接手室）": "session_018gakVSkr3L6rMTDE1nZaKG（入佇列 20270127_ic_arch，main abdb864e，12-06 請總主控代封存）",
         "②影片 IC-1 整支重配": "session_018gakVUR4xULushFZjPzN48（12-06 收工，v2 353c5042 待 Andy 核准；請總主控封存）",
-        "②影片 IC-6 簽核與可測試設計": "session_018gakVTVmDBF63Xok2pgaT1（交件 a44bfdcc、md5 cefe3993，12-06 待總主控代封存）"
+        "②影片 IC-6 簽核與可測試設計": "session_018gakVTVmDBF63Xok2pgaT1（交件 a44bfdcc、md5 cefe3993，12-06 待總主控代封存）",
+        "②影片 IC-4 驗證": "session_018gakVS3EFYRsP1Mv7Yv3r2（前文 23.5 萬，開頭不合規，12-06 令寫交接後停止，待封存；改由鉤子修正室重做）"
       },
       "child_triggers": {
         "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
