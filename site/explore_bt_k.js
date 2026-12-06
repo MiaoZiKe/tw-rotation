@@ -136,7 +136,22 @@
       if (t.status === 'closed' && set.has(t.exit_date)) { marks.push({ time: t.exit_date, position: 'aboveBar', shape: 'arrowDown', color: t.net > 0 ? C.up : C.down, text: 'Sell' }); mine.nExit++; }
     });
     marks.sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0));
-    LWC.createSeriesMarkers(candle, marks);
+    /* 12-07 第八輪 Andy 圖9：交易一多（64 筆）Buy／Sell 字糊成一團。三角形一律保留（滑過仍有十字線與下方清單可看詳情）；
+       文字只在「同一側、相鄰標記水平距離 ≥ LBL_GAP」才畫，交易 > 12 筆一律不畫字。距離隨縮放變，所以縮放／拖曳後重算。 */
+    const LBL_GAP = 32, LBL_MAX = 12;
+    const plug = LWC.createSeriesMarkers(candle, marks.map((m) => Object.assign({}, m, { text: '' })));
+    const relabel = () => {
+      let on = marks.length <= LBL_MAX * 2 && trades.length <= LBL_MAX;
+      const xs = marks.map((m) => { const x = k.timeScale().timeToCoordinate(m.time); return x == null ? null : x; });
+      const text = marks.map((m, i) => {
+        if (!on || xs[i] == null) return false;
+        for (let j = 0; j < marks.length; j++) if (j !== i && marks[j].position === m.position && xs[j] != null && Math.abs(xs[j] - xs[i]) < LBL_GAP) return false;
+        return true;
+      });
+      mine.lbl = marks.map((m, i) => ({ time: m.time, pos: m.position, x: xs[i], text: m.text, shown: text[i] }));
+      try { plug.setMarkers(marks.map((m, i) => (text[i] ? m : Object.assign({}, m, { text: '' })))); } catch (e) { /* 舊版沒有 setMarkers */ }
+    };
+    mine.relabel = relabel;
     const dds = dchart.addSeries(LWC.BaselineSeries, { baseValue: { type: 'price', price: 0 }, topLineColor: C.down, topFillColor1: 'rgba(0,0,0,0)', topFillColor2: 'rgba(0,0,0,0)',
       bottomLineColor: C.down, bottomFillColor1: 'rgba(46,229,157,.04)', bottomFillColor2: 'rgba(46,229,157,.38)', lineWidth: 1, priceLineVisible: false,
       priceFormat: { type: 'custom', formatter: (v) => `${(v * 100).toFixed(1)}%`, minMove: 0.001 } });
@@ -146,6 +161,7 @@
     const link = (a, b) => a.timeScale().subscribeVisibleLogicalRangeChange((r) => { if (lock || !r) return; lock = true; try { b.timeScale().setVisibleLogicalRange(r); } finally { lock = false; } });
     link(k, dchart); link(dchart, k);
     const sh = Math.max(0, n - 260); k.timeScale().setVisibleLogicalRange({ from: sh, to: n - 1 }); dchart.timeScale().setVisibleLogicalRange({ from: sh, to: n - 1 });
+    k.timeScale().subscribeVisibleLogicalRangeChange(() => relabel()); relabel();
     mine.candle = candle; mine.ix = {}; bars.dates.forEach((d, i) => { mine.ix[d] = i; }); mine.hl = k.addSeries(LWC.LineSeries, { color: C.ma[0], lineWidth: 6, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
     mine.bc = bars;
     /* 12-07 第五輪（Andy 02:20「K線圖需要具備一般個股繪圖功能」）：重用 site/drawtools.js（DECISIONS #289），不另寫一套。

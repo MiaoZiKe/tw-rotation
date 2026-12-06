@@ -80,6 +80,28 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
         ok(f"{T} 回測資訊 ≥ 16 項、每項附「?」", r["info"] >= 16 and r["infoQ"] == r["info"], r)
         mk = pg.evaluate("() => TwXBtK._st().nEntry")
         ok(f"{T} 圖7 進場標記用 Buy／Sell（標記 {mk} 個）", pg.evaluate("() => /Buy/.test(document.querySelector('#xbDLeg').textContent) && /Sell/.test(document.querySelector('#xbDLeg').textContent)") and mk > 0)
+        # 第八輪 圖9：Buy／Sell 文字標籤不互相重疊（交易多只留三角形；字只在同側間距夠時才畫）、清單說明不被客服鈕擋
+        lb = pg.evaluate("() => { const st = TwXBtK._st(); st.relabel(); return { n: document.querySelector('#xbK').dataset.trades, l: st.lbl.map(m => ({ x: m.x, pos: m.pos, shown: m.shown, w: m.text === 'Buy' ? 26 : 30 })) }; }")
+        shown = sorted([m for m in lb["l"] if m["shown"]], key=lambda m: m["x"])
+        ovl = [(a, b) for i, a in enumerate(shown) for b in shown[i + 1:] if a["pos"] == b["pos"] and abs(a["x"] - b["x"]) < (a["w"] + b["w"]) / 2 + 4]
+        ok(f"{T} 圖9 K 線 Buy／Sell 文字框兩兩不重疊（{lb['n']} 筆、畫字 {len(shown)} 個）", not ovl and (int(lb["n"]) <= 12 or not shown), lb)
+        if int(lb["n"]) > 12:
+            ok(f"{T} 圖9 交易 > 12 筆 → 只畫三角形不畫字（標記仍 {len(lb['l'])} 個）", len(lb["l"]) > 0 and not shown)
+        fb = pg.evaluate("""() => { window.scrollTo(0, document.documentElement.scrollHeight); const c = document.querySelector('.xb-list .xb-cnt'), f = document.querySelector('.supfab'),
+          cell = document.querySelector('.xb-list'); if (!c) return { cnt: false }; c.scrollIntoView({ block: 'end' }); const a = c.getBoundingClientRect(), g = f && getComputedStyle(f).display !== 'none' ? f.getBoundingClientRect() : null;
+          return { cnt: true, pad: parseFloat(getComputedStyle(cell).paddingBottom), hit: !!g && !(a.right < g.left || a.left > g.right || a.bottom < g.top || a.top > g.bottom), fab: !!g }; }""")
+        ok(f"{T} 圖9 清單下方說明不被右下角客服鈕遮住（底部留 {fb.get('pad')}px、客服鈕{'在' if fb.get('fab') else '未出現'}）", fb["cnt"] and fb["pad"] >= 96 and not fb["hit"], fb)
+        if shot and not mobile:   # 重截：交易最多的一檔（精英 2331 若在清單就用它）與筆數 ≤ 12 的一檔，供親眼比對
+            for tag, js in (("多筆", "() => { const r = [...document.querySelectorAll('#xbTbl tbody tr')]; const e = r.find(x => x.dataset.code === '2331') || r.sort((a, b) => b.children[1].textContent - a.children[1].textContent)[0]; return e && e.dataset.code; }"),
+                            ("少筆", "() => { const r = [...document.querySelectorAll('#xbTbl tbody tr')].filter(x => +x.children[1].textContent >= 3 && +x.children[1].textContent <= 12); return r[0] && r[0].dataset.code; }")):
+                cd = pg.evaluate(js)
+                if not cd: continue
+                pg.click(f"#xbTbl tbody tr[data-code='{cd}'] .xb-pick")
+                wait_until(pg, f"() => TwXBtK._st() && TwXBtK._st().code === '{cd}' && TwXBtK._st().ready", 30000); pg.wait_for_timeout(500)
+                pg.evaluate("() => window.scrollTo(0, document.documentElement.scrollHeight)"); pg.wait_for_timeout(300)
+                sh(pg, f"圖9_{tag}_{cd}")
+                pg.locator(".xb-kc").screenshot(path=f"{shot}/r4_圖9_K線_{tag}_{cd}.png")
+            pg.click(f"#xbTbl tbody tr[data-code='{r['first']}'] .xb-pick"); wait_until(pg, f"() => TwXBtK._st() && TwXBtK._st().code === '{r['first']}' && TwXBtK._st().ready", 30000); pg.wait_for_timeout(300)
         if not mobile:
             z = pg.evaluate("() => { const t = TwXBtK._st().k.timeScale(); t.setVisibleLogicalRange({ from: -500, to: TwXBtK._st().bars + 500 }); return t.getVisibleLogicalRange(); }")
             pg.wait_for_timeout(200)
