@@ -7,10 +7,10 @@ from pipeline import build_payload as bp
 def test_fill_names_下市名單與價量後備():
     names = {"2330": "台積電"}
     delisted = pd.DataFrame({"code": ["3068", "2330"], "delist_date": ["2018-06-20", "2000-01-01"],
-                             "name": ["美磊", "錯的名字"]})
+                             "name": ["美磊科技股份有限公司", "錯的名字"]})
     price = pd.DataFrame({"code": ["1234", "1234", "9999"], "name": [None, "某公司", None]})
     out = bp._fill_names(names, delisted, price)
-    assert out["3068"] == "美磊"
+    assert out["3068"] == "美磊科技"
     assert out["2330"] == "台積電"          # 現役名稱不被下市名單蓋掉
     assert out["1234"] == "某公司"
     assert "9999" not in out                # 都沒有就不硬塞代號
