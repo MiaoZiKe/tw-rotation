@@ -1044,7 +1044,9 @@ def backfill_delisted(prog: dict, max_codes: int = 200) -> bool:
     from .sources import delisted
     comp = prog.setdefault("complete", {})
     flag = comp.get("delisted_px")
-    if isinstance(flag, dict) and flag.get("done"):
+    _nm_flag = comp.get("delisted_names")
+    _need_names = not (isinstance(_nm_flag, dict) and _nm_flag.get("done"))
+    if isinstance(flag, dict) and flag.get("done") and not _need_names:
         return True
     if http.finmind_budget_left() <= 3:
         log.warning("額度不足，下市股回補這一輪先不做")
@@ -1053,6 +1055,16 @@ def backfill_delisted(prog: dict, max_codes: int = 200) -> bool:
     if lst.empty:
         log.warning("下市名單回空 —— 不標 done，下一輪重試")
         return False
+    # ★ 2026-12-06 名單本身（代號、下市日、名稱）也落地成 delisted_info，build_payload 拿來補下市股名稱
+    #   （3068 美磊 2018 下市，company_info 沒有它，網站只能顯示代號）。名單 1 次請求，落地後就不再重問。
+    if _need_names:
+        n_nm = store.append("delisted_info", lst[["code", "delist_date", "name"]])
+        comp["delisted_names"] = {"done": True, "total": len(lst), "rows": n_nm,
+                                  "at": datetime.now(timezone.utc).isoformat()}
+        _save_progress(prog)
+        log.info("下市名單落地 delisted_info：%d 檔", len(lst))
+        if isinstance(flag, dict) and flag.get("done"):
+            return True
     done = prog.setdefault("done", {})
     todo = [c for c in lst["code"] if not done.get(f"delisted_px:{c}")]
     added = n = 0
