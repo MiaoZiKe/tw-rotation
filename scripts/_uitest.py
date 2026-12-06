@@ -781,7 +781,7 @@ def t_sidesub_1010(b, base):
                  rows: document.querySelectorAll('#mktBody tr[data-code], #mktBody .ma, #mktBody #trustRank .srrow[data-code], #mktBody .itrow[data-code], #mktBody canvas').length,
                  secs: [...document.querySelectorAll('#slGrid .sl-sec')].map(x => x.dataset.cat),
                  cards: [...document.querySelectorAll('#slGrid .sl-card')].map(x => x.dataset.sid).join(','),
-                 chipOn: (document.querySelector('#xpSel') && /^主頁/.test(document.querySelector('#xpSel').textContent.trim())) ? 'home' : '' }; }"""
+                 chipOn: document.querySelector('.xp-tb1.on[data-home]') ? 'home' : '' }; }"""
     try:
         pg.goto(f"{base}#overview", wait_until="networkidle"); pg.wait_for_timeout(800)
         ok(f"【{T}】側欄已掛上（1440 電腦版 html.l4）",
@@ -62710,7 +62710,7 @@ def t_admin_sw_1005(b, base, code):
     got = pg.evaluate(tq, "#ptTier button[role=tab]:not(.add), #ptSub button:not(.ptgear), #admTabs a")
     pg.evaluate("() => { location.hash = '#explore'; }")
     wait_until(pg, "() => document.querySelector('#xpTabs button')", 10000)
-    got += pg.evaluate(tq, "#xpSel")
+    got += pg.evaluate(tq, ".xp-tbs .xp-tb1")
     ok(f"{T}：管理區／選股的分頁字級＝產業地圖分頁（{ref}）、文字置中", got and all((x[0] == ref or x[0] == "12.5px") and x[1] == "center" for x in got), [ref, got])
     ok(f"{T}：沒有 JS 錯誤", not errs, errs[:3])
     c.close()

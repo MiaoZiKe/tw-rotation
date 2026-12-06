@@ -59,6 +59,8 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
     # 圖5 預設參數直接回測
     d = pg.evaluate("() => ({ yr: document.querySelector('.xb-p.on').dataset.yr, stop: document.querySelector('#xbStop').value, take: document.querySelector('#xbTake').value, mx: document.querySelector('#xbMax').value })")
     ok(f"{T} 圖5 回測參數已預填（期間 {d['yr']} 年、停損 {d['stop']}%、停利 {d['take']}%、最多 {d['mx']} 檔）", d["stop"] and d["take"] and d["mx"], d)
+    if pg.evaluate("() => { const b = document.querySelector('#xbBody'); return !!b && b.hidden; }"):   # 手機回測區預設收起（手機五條），先展開
+        pg.click("#xbTog"); pg.wait_for_timeout(300)
     wait_until(pg, "() => { const b = document.querySelector('#xbRun'); return b && b.getAttribute('aria-disabled') !== 'true'; }", 30000)
     q = pg.evaluate("() => ({ q: !!document.querySelector('#xbNoteQ'), vis: (() => { const f = document.querySelector('.xb-noteq .xb-qx'); return f && !f.hidden; })() })")
     pg.click("#xbNoteQ"); pg.wait_for_timeout(200)

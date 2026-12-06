@@ -29,7 +29,7 @@ def t_strat_v2_r3(b, base, code):
        and pg.evaluate("() => document.querySelectorAll('.xp-blk[data-cat=\"chip\"] .sl-card').length") > 0, vis())
 
     # ---- 進我的策略
-    pg.click("#xpSel"); pg.click("#xpNew")
+    pg.click("#xpNew")
     wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 40000); pg.wait_for_timeout(600)
     n = pg.evaluate("""() => ({ boxes: document.querySelectorAll('#xpInds .xp-ind .xp-ck').length, plus: [...document.querySelectorAll('#xpInds .xp-ind')].some(e => /＋/.test(e.textContent)),
       names: [...document.querySelectorAll('#xpInds .xp-ind .xp-ia')].slice(0, 6).map(e => e.textContent) })""")
@@ -39,7 +39,7 @@ def t_strat_v2_r3(b, base, code):
     def add(face, ind):
         pg.click(f".xp-fb[data-face='{face}']"); pg.wait_for_timeout(150)
         pg.click(f"#xpInds .xp-ind[data-ind='{ind}']"); pg.wait_for_timeout(300)
-        pg.click("#cbDraftAdd"); pg.wait_for_timeout(700)
+        (pg.is_visible("#cbDraftAdd") and pg.click("#cbDraftAdd")); pg.wait_for_timeout(700)
     add("tech", "ma_pos"); add("tech", "kd_cross"); add("fund", "roe")
     cnt = lambda: pg.evaluate("() => document.querySelectorAll('#cbChips .cb-card[data-i]').length")
     ok(f"{T} 勾選三個指標→條件清單 3 條", cnt() == 3, cnt())
@@ -60,7 +60,7 @@ def t_strat_v2_r3(b, base, code):
     pg.click("#cbChips .cb-card[data-i='1'] .cb-x"); pg.wait_for_timeout(400)
     ok(f"{T} 按字卡 ✕ 刪除→條件剩 2 條", cnt() == 2, cnt())
     pg.click(".xp-fb[data-face='tech']"); pg.wait_for_timeout(150)
-    pg.click("#xpInds .xp-ind[data-ind='kd_cross']"); pg.wait_for_timeout(300); pg.click("#cbDraftAdd"); pg.wait_for_timeout(600)
+    pg.click("#xpInds .xp-ind[data-ind='kd_cross']"); pg.wait_for_timeout(300); (pg.is_visible("#cbDraftAdd") and pg.click("#cbDraftAdd")); pg.wait_for_timeout(600)
 
     # ---- 圖4／圖6／圖7 版面
     L = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; };
@@ -112,11 +112,11 @@ def t_strat_v2_r3(b, base, code):
         sh(pg, "主頁390", False)
         ok(f"{T} 手機 390：分頁列在、一次一個面向、無橫向捲軸", M["tabs"] == 4 and M["vis"] == 1 and M["sw"] <= M["iw"] + 2, M)
         if shot:
-            pg.click("#xpSel"); pg.click("#xpNew"); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 40000); pg.wait_for_timeout(500)
+            pg.click("#xpNew"); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 40000); pg.wait_for_timeout(500)
             for face, ind in (("tech", "ma_pos"), ("fund", "roe")):
                 pg.tap(f".xp-fb[data-face='{face}']"); pg.wait_for_timeout(150)
                 pg.tap(f"#xpInds .xp-ind[data-ind='{ind}']"); pg.wait_for_timeout(300)
-                pg.tap("#cbDraftAdd"); pg.wait_for_timeout(700)
+                (pg.is_visible("#cbDraftAdd") and pg.tap("#cbDraftAdd")); pg.wait_for_timeout(700)
             sh(pg, "我的策略390")
         pg.close(); c.close()
     ok(f"{T}：全程沒有網頁錯誤", not errs, errs[:5])
@@ -137,7 +137,7 @@ def t_strat_v2_r3_verify(b, base, code):
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append("console:" + m.text) if m.type == "error" else None)
     pg.goto(base + "#explore", wait_until="domcontentloaded")
     wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwXTabs && !!window.TwCombo && document.querySelectorAll('.xp-blk .sl-card').length > 0", 40000)
-    pg.click("#xpSel"); pg.click("#xpNew")
+    pg.click("#xpNew")
     wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 40000)
     wait_until(pg, "() => !!window.TwBt && !!document.querySelector('.xp-ind')", 20000)
     # 指標清單：真引擎問出來的不可回測
@@ -151,7 +151,7 @@ def t_strat_v2_r3_verify(b, base, code):
     def add(face, ind):
         pg.click(f".xp-fb[data-face='{face}']"); pg.wait_for_timeout(150)
         pg.click(f"#xpInds .xp-ind[data-ind='{ind}']"); pg.wait_for_timeout(300)
-        pg.click("#cbDraftAdd"); pg.wait_for_timeout(600)
+        (pg.is_visible("#cbDraftAdd") and pg.click("#cbDraftAdd")); pg.wait_for_timeout(600)
     for f_, i_ in (("tech", "ma_pos"), ("chip", "mb"), ("fund", "roe"), ("fund", "pepct")):
         add(f_, i_)
     pg.wait_for_timeout(1200)
@@ -247,14 +247,14 @@ def t_strat_v2_r3_mobile(b, base, code):
         v = pg.evaluate("() => { const e = [...document.querySelectorAll('.xp-blk')].filter(x => !x.hidden); const bs = e[0].querySelector('.xp-bs'); return { n: e.length, cat: e[0].dataset.cat, cards: bs.querySelectorAll('.sl-card').length, sw: document.documentElement.scrollWidth, cols: getComputedStyle(bs).gridTemplateColumns.split(' ').length }; }")
         ok(f"{T} 主頁分頁「{f_}」：只顯示該面向、有策略卡、單欄、無橫向捲軸", v["n"] == 1 and v["cat"] == f_ and v["cards"] > 0 and v["cols"] == 1 and v["sw"] <= 392, v)
     sh(pg, "主頁390")
-    pg.tap("#xpSel"); pg.tap("#xpNew")
+    pg.tap("#xpNew")
     wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 40000)
     wait_until(pg, "() => !!window.TwBt && !!document.querySelector('.xp-ind')", 20000); pg.wait_for_timeout(1200)
     sh(pg, "我的策略首屏390")
     def add(face, ind):
         pg.tap(f".xp-fb[data-face='{face}']"); pg.wait_for_timeout(150)
         pg.tap(f"#xpInds .xp-ind[data-ind='{ind}']"); pg.wait_for_timeout(300)
-        pg.tap("#cbDraftAdd"); pg.wait_for_timeout(600)
+        (pg.is_visible("#cbDraftAdd") and pg.tap("#cbDraftAdd")); pg.wait_for_timeout(600)
     for f_, i_ in (("tech", "ma_pos"), ("fund", "roe"), ("chip", "mb")):
         add(f_, i_)
     pg.wait_for_timeout(1200)
@@ -320,7 +320,7 @@ def t_strat_v2_r3_consistent(b, base, code):
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(base + "#explore", wait_until="domcontentloaded")
     wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwXTabs && !!window.TwCombo && document.querySelectorAll('.xp-blk .sl-card').length > 0", 40000)
-    pg.click("#xpSel"); pg.click("#xpNew")
+    pg.click("#xpNew")
     wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 40000)
     wait_until(pg, "() => !!window.TwBt && !!document.querySelector('.xp-ind')", 20000)
     pg.wait_for_timeout(1500)
@@ -331,9 +331,7 @@ def t_strat_v2_r3_consistent(b, base, code):
         for ind, txt, lt in inds:
             pg.click(f".xp-fb[data-face='{face}']"); pg.wait_for_timeout(120)
             pg.click(f"#xpInds .xp-ind[data-ind='{ind}']"); pg.wait_for_timeout(200)
-            if not pg.query_selector("#cbDraftAdd"):
-                bad.append([face, ind, "找不到加入鈕"]); continue
-            pg.click("#cbDraftAdd")
+            (pg.is_visible("#cbDraftAdd") and pg.click("#cbDraftAdd"))
             try:
                 wait_until(pg, "() => document.querySelectorAll('#cbChips .cb-card[data-i]').length === 1 && !!window.TwXBt", 8000)
                 pg.wait_for_timeout(700)

@@ -12,7 +12,7 @@ PLUS = {"explore.my.n": 5, "explore.combo.custom": 12}
 
 def xp_menu(pg):
     """12-06 起頁籤列是單一下拉：要按清單裡的項目（新增、重新命名、刪除、切換）前先把清單打開"""
-    if pg.evaluate("() => { const m = document.querySelector('#xpMenu'); return !m || m.hidden; }"):
+    if pg.evaluate("() => { const m = document.querySelector('#xpMenu'); return !!document.querySelector('#xpSel') && (!m || m.hidden); }"):
         pg.click("#xpSel"); pg.wait_for_timeout(200)
 
 
@@ -24,7 +24,7 @@ def xp_new(pg, tap=False):
 def xp_open(pg, base, face="tech", new=False):
     """開（或新增）一個「我的策略」頁籤並切到某面向，回傳頁籤 id。新增走真的按「＋」。"""
     pg.goto(base + "#explore", wait_until="domcontentloaded")
-    wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwXTabs && !!window.TwCombo && !!document.querySelector('#xpSel')", 40000)
+    wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwXTabs && !!window.TwCombo && !!document.querySelector('#xpNew')", 40000)
     pg.wait_for_timeout(400)
     tid = pg.evaluate("() => { const l = TwXTabs.list(); return l.length ? l[0].id : ''; }")
     if new or not tid:
@@ -53,7 +53,7 @@ def xp_add(pg, val, wait=1500):
     n0 = pg.evaluate("() => document.querySelectorAll('#cbChips .cb-card[data-i]').length")
     pg.click(f".xp-ind[data-ind=\"{ind}\"]")
     pg.wait_for_timeout(300)
-    pg.click("#cbDraftAdd")     # 12-06 三欄版面：點指標只是在參數欄設定，按「加入」才多一條條件
+    (pg.is_visible("#cbDraftAdd") and pg.click("#cbDraftAdd"))     # 12-06 三欄版面：點指標只是在參數欄設定，按「加入」才多一條條件
     pg.wait_for_timeout(wait)
     if pg.evaluate("() => document.querySelectorAll('#cbChips .cb-card[data-i]').length") > n0:
         pg.click(f"#cbChips .cb-card[data-i=\"{n0}\"] .cb-cbody")    # 回到「新加的條件開著參數」的狀態，舊段落的改門檻照舊可用
@@ -78,9 +78,9 @@ def t_strat_v2_1205(b, base, code):
     pg.set_viewport_size({"width": 1280, "height": 900})
     wait_until(pg, "() => document.querySelectorAll('#slGrid .xp-blk .sl-card').length >= 15", 40000)
     pg.wait_for_timeout(1500)
-    a = pg.evaluate("""() => { const tabs = ['主頁'].concat([...document.querySelectorAll('#xpMenu .xpi[data-tab]')].map(e => e.firstChild.textContent), ['＋']);
+    a = pg.evaluate("""() => { const tabs = ['主頁'].concat([...document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]')].map(e => e.querySelector('.xpn').textContent), ['＋']);
       const bl = [...document.querySelectorAll('.xp-blk')].map(e => { const r = e.getBoundingClientRect(), s = e.querySelector('.xp-bs'); return { c: e.dataset.cat, l: Math.round(r.left), t: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), b: Math.round(r.bottom), r: Math.round(r.right), sh: s.scrollHeight, ch: s.clientHeight, ov: getComputedStyle(s).overflowY }; });
-      return { tabs, bl, h2: document.querySelector('#v-explore .sl-head h2').textContent, on: [document.querySelector('#xpSel .xpn').textContent],
+      return { tabs, bl, h2: document.querySelector('#v-explore .sl-head h2').textContent, on: [document.querySelector('.xp-tb1.on .xpn').textContent],
                hx: document.documentElement.scrollWidth - document.documentElement.clientWidth, vh: innerHeight }; }""")
     bl = a["bl"]
     ok(f"{T} 頁籤列：主頁（選中）＋「＋」；沒有舊的面向分頁與系統預設／自訂分頁", a["tabs"][0] == "主頁" and a["tabs"][-1] == "＋" and a["on"] == ["主頁"] and not pg.evaluate("() => !!document.querySelector('#slChips, #slSub, .sl-chip, .sl-sb')"), a["tabs"])
@@ -106,12 +106,12 @@ def t_strat_v2_1205(b, base, code):
     # ------------------------------------------------------------ ＋新增、改名、刪除、復原
     pg.evaluate("() => { try { localStorage.removeItem('tw.explore.tabs.v1'); } catch (e) {} }")
     pg.goto(base + "#explore"); wait_until(pg, "() => !!document.querySelector('#xpNew')", 20000); pg.wait_for_timeout(600)
-    n0 = pg.locator("#xpMenu .xpi[data-tab]").count() + 0
+    n0 = pg.locator(".xp-tbs .xp-tb1[data-tab]").count() + 0
     xp_new(pg); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash)", 10000); pg.wait_for_timeout(500)
-    t1 = pg.evaluate("() => ({ n: document.querySelectorAll('#xpMenu .xpi[data-tab]').length, on: document.querySelector('#xpSel .xpn').textContent.trim(), more: !!document.querySelector('#xpSel'), h: location.hash, faces: document.querySelectorAll('.xp-fb').length, home: !!document.querySelector('.xp-home') })")
+    t1 = pg.evaluate("() => ({ n: document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]').length, on: document.querySelector('.xp-tb1.on .xpn').textContent.trim(), more: !!document.querySelector('#xpNew'), h: location.hash, faces: document.querySelectorAll('.xp-fb').length, home: !!document.querySelector('.xp-home') })")
     ok(f"{T} 按「＋」→ 頁籤數 {n0}→{t1['n']}、新頁籤「{t1['on']}」選中並出現「⋯」、換到我的策略頁（四面向切換）、網址 {t1['h']}", t1["n"] == n0 + 1 and t1["on"].startswith("我的策略1") and t1["more"] and t1["faces"] == 4 and not t1["home"], t1)
     xp_new(pg); pg.wait_for_timeout(600)
-    names = pg.evaluate("() => [...document.querySelectorAll('#xpMenu .xpi[data-tab]')].map(e => e.firstChild.textContent)")
+    names = pg.evaluate("() => [...document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]')].map(e => e.querySelector('.xpn').textContent)")
     ok(f"{T} 再按「＋」→ 預設名稱依序「我的策略1、我的策略2」：{names}", names == ["我的策略1", "我的策略2"], names)
     # ⋯ → 重新命名（名稱最多 12 字）
     xp_menu(pg); pg.wait_for_timeout(300)
@@ -119,28 +119,28 @@ def t_strat_v2_1205(b, base, code):
     ok(f"{T} 開下拉清單 → 含「重新命名這一頁」「刪除這一頁」（我的策略頁才有）：{mv['items']}", mv["vis"] and any("重新命名" in x for x in mv["items"]) and any("刪除" in x for x in mv["items"]), mv)
     pg.click("#xpMenu [data-xren]"); pg.wait_for_timeout(300)
     pg.fill("#xpRename", "短線波段策略甲乙丙丁戊己庚辛"); pg.keyboard.press("Enter"); pg.wait_for_timeout(400)
-    nm = pg.evaluate("() => document.querySelector('#xpSel .xpn').textContent")
+    nm = pg.evaluate("() => document.querySelector('.xp-tb1.on .xpn').textContent")
     stored = pg.evaluate("() => JSON.parse(localStorage.getItem('tw.explore.tabs.v1')).tabs.map(t => t.name)")
     ok(f"{T} 重新命名：輸入 14 字 → 頁籤只留 12 字「{nm}」、存進 localStorage、順序不變 {stored}", nm == "短線波段策略甲乙丙丁戊己" and stored[-1] == nm and len(stored) == 2 and stored[0] == "我的策略1", [nm, stored])
-    pg.dblclick("#xpSel"); pg.wait_for_timeout(300)
+    pg.dblclick(".xp-tb1.on[data-tab]"); pg.wait_for_timeout(300)
     ok(f"{T} 雙擊選中的頁籤 → 也能直接改名（出現輸入框）", pg.evaluate("() => !!document.querySelector('#xpRename')"), None)
     pg.fill("#xpRename", "我的第二套"); pg.keyboard.press("Enter"); pg.wait_for_timeout(300)
-    ok(f"{T} 雙擊改名後頁籤文字變「我的第二套」", pg.evaluate("() => document.querySelector('#xpSel .xpn').textContent") == "我的第二套", None)
+    ok(f"{T} 雙擊改名後頁籤文字變「我的第二套」", pg.evaluate("() => document.querySelector('.xp-tb1.on .xpn').textContent") == "我的第二套", None)
     # 刪除這一頁 → 消失；復原放回原位
     xp_menu(pg); pg.click("#xpMenu [data-xdel]"); pg.wait_for_timeout(600)
-    d1 = pg.evaluate("() => ({ names: [...document.querySelectorAll('#xpMenu .xpi[data-tab]')].map(e => e.firstChild.textContent), h: location.hash, undo: (document.querySelector('#xpUndo') || {}).textContent || '' })")
+    d1 = pg.evaluate("() => ({ names: [...document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]')].map(e => e.querySelector('.xpn').textContent), h: location.hash, undo: (document.querySelector('#xpUndo') || {}).textContent || '' })")
     ok(f"{T} 「⋯」→ 刪除這一頁 → 該頁消失、回主頁、出現「已刪除… 復原」：{d1['names']}／{d1['undo']}", "我的第二套" not in d1["names"] and d1["h"] == "#explore" and "已刪除" in d1["undo"] and "復原" in d1["undo"], d1)
     pg.click("#xpUndoGo"); pg.wait_for_timeout(600)
-    d2 = pg.evaluate("() => [...document.querySelectorAll('#xpMenu .xpi[data-tab]')].map(e => e.firstChild.textContent)")
+    d2 = pg.evaluate("() => [...document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]')].map(e => e.querySelector('.xpn').textContent)")
     ok(f"{T} 按「復原」→ 頁籤回到原本位置（順序固定不被打亂）：{d2}", d2 == ["我的策略1", "我的第二套"], d2)
     # 重新整理後順序與名稱都還在
-    pg.reload(wait_until="domcontentloaded"); wait_until(pg, "() => !!document.querySelector('#xpSel')", 30000); pg.wait_for_timeout(800)
-    d3 = pg.evaluate("() => [...document.querySelectorAll('#xpMenu .xpi[data-tab]')].map(e => e.firstChild.textContent)")
+    pg.reload(wait_until="domcontentloaded"); wait_until(pg, "() => !!document.querySelector('#xpNew')", 30000); pg.wait_for_timeout(800)
+    d3 = pg.evaluate("() => [...document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]')].map(e => e.querySelector('.xpn').textContent)")
     ok(f"{T} 重新整理後頁籤順序與名稱不變：{d3}", d3[-2:] == ["我的策略1", "我的第二套"], d3)
     # 上限鎖：Plus 5 個
     for _ in range(3):
         xp_new(pg); pg.wait_for_timeout(500)
-    lk = pg.evaluate("() => { const b = document.querySelector('#xpNew'); return { dis: b.disabled, n: document.querySelectorAll('#xpMenu .xpi[data-tab]').length, note: (document.querySelector('#xpTNote .xp-lim') || {}).textContent || '', modal: !!document.querySelector('.qcard, .qcov, .modal.on') }; }")
+    lk = pg.evaluate("() => { const b = document.querySelector('#xpNew'); return { dis: b.disabled, n: document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]').length, note: (document.querySelector('#xpTNote .xp-lim') || {}).textContent || '', modal: !!document.querySelector('.qcard, .qcov, .modal.on') }; }")
     ok(f"{T} Plus 上限 5：建滿 {lk['n']} 個後「＋」反灰、旁邊一行小字「{lk['note']}」、沒有跳出升級卡", lk["dis"] and lk["n"] == 5 and "5／5" in lk["note"] and not lk["modal"], lk)
     pg.close(); c.close()
 
@@ -151,7 +151,7 @@ def t_strat_v2_1205(b, base, code):
     wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwXTabs && !!document.querySelector('#xpNew')", 40000); pg.wait_for_timeout(600)
     for _ in range(2):
         xp_new(pg); pg.wait_for_timeout(500)
-    lk = pg.evaluate("() => { const b = document.querySelector('#xpNew'); return { dis: b.disabled, n: document.querySelectorAll('#xpMenu .xpi[data-tab]').length, note: (document.querySelector('#xpTNote .xp-lim') || {}).textContent || '', title: b.title }; }")
+    lk = pg.evaluate("() => { const b = document.querySelector('#xpNew'); return { dis: b.disabled, n: document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]').length, note: (document.querySelector('#xpTNote .xp-lim') || {}).textContent || '', title: b.title }; }")
     ok(f"{T} 註冊會員上限 2：建滿後「＋」反灰＋小字「{lk['note']}」", lk["dis"] and lk["n"] == 2 and "2／2" in lk["note"], lk)
     pg.close(); c.close()
     # 訪客 0 個
@@ -201,7 +201,7 @@ def t_strat_v2_1205(b, base, code):
         pg.screenshot(path=_tv2_os.path.join(shot, "v2A_my_light.png"))
     # 重新整理後還在、同一個頁籤
     pg.reload(wait_until="domcontentloaded"); wait_until(pg, "() => !!document.querySelector('#cbCnt')", 40000); pg.wait_for_timeout(1000)
-    r1 = pg.evaluate("() => ({ chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, h: location.hash.split('/')[2], on: document.querySelector('#xpSel .xpn').textContent })")
+    r1 = pg.evaluate("() => ({ chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, h: location.hash.split('/')[2], on: document.querySelector('.xp-tb1.on .xpn').textContent })")
     ok(f"{T} 重新整理後條件字卡（2 張）與頁籤都還在", r1["chips"] == 2 and r1["h"] == tid, r1)
     # 條件上限：Plus 12 條，每頁各自計算；Plus 到不了就用註冊 4 條驗上限鎖
     pg.close(); c.close()
@@ -224,24 +224,24 @@ def t_strat_v2_1205(b, base, code):
     wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && document.querySelectorAll('.xp-blk .sl-card').length > 15", 40000); pg.wait_for_timeout(1000)
     sid, nm0, hn, dn = pg.evaluate("""() => { const c = document.querySelector('.sl-card[data-sid="quality"]'); return [c.dataset.sid, c.querySelector('.sl-zh').textContent, +c.querySelector('.sl-n').textContent, TwStrat.DEF.quality.length]; }""")
     pg.evaluate("() => document.querySelector('.sl-card[data-sid=\"quality\"]').scrollIntoView({ block: 'center' })"); pg.click('.sl-card[data-sid="quality"] .xp-copy'); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#cbCnt')", 40000); pg.wait_for_timeout(1500)
-    cp = pg.evaluate("() => ({ name: document.querySelector('#xpSel .xpn').textContent, chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, n: +document.querySelector('#cbCnt').dataset.n, tabs: document.querySelectorAll('#xpMenu .xpi[data-tab]').length, hasHome: !!document.querySelector('.xp-home') })")
+    cp = pg.evaluate("() => ({ name: document.querySelector('.xp-tb1.on .xpn').textContent, chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, n: +document.querySelector('#cbCnt').dataset.n, tabs: document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]').length, hasHome: !!document.querySelector('.xp-home') })")
     ok(f"{T} 主頁「{nm0}」按「複製到我的策略」→ 新增頁籤「{cp['name']}」並開啟、帶入 {cp['chips']} 條條件（原卡 {dn} 條）、符合 {cp['n']} 家 ＝ 主頁卡片 {hn} 家",
        cp["name"] == nm0[:12] and cp["chips"] == dn and cp["n"] == hn and cp["tabs"] == 1 and not cp["hasHome"], [cp, hn, dn])
     # 在複製出來的頁籤改條件 → 不影響主頁預設卡
     pg.click("#cbChips .cb-card[data-i=\"0\"] .cb-cbody"); pg.wait_for_timeout(400)
     pg.fill("#cbPop input.cb-v", "99"); pg.wait_for_timeout(1500)
-    xp_menu(pg); pg.click("#xpMenu .xpi[data-home]"); wait_until(pg, "() => document.querySelectorAll('.xp-blk .sl-card').length > 15", 20000); pg.wait_for_timeout(800)
+    pg.click(".xp-tb1[data-home]"); wait_until(pg, "() => document.querySelectorAll('.xp-blk .sl-card').length > 15", 20000); pg.wait_for_timeout(800)
     hn2 = pg.evaluate("() => +document.querySelector('.sl-card[data-sid=\"quality\"] .sl-n').textContent")
     ok(f"{T} 在我的策略頁改條件 → 主頁預設卡的家數不變（{hn} → {hn2}）", hn2 == hn, [hn, hn2])
     # 順序固定：頁籤順序
     pg.evaluate("() => document.querySelector('.sl-card[data-sid=\"macd\"]').scrollIntoView({ block: 'center' })"); pg.click('.sl-card[data-sid="macd"] .xp-copy'); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#cbCnt')", 40000); pg.wait_for_timeout(1000)
-    od = pg.evaluate("() => [...document.querySelectorAll('#xpMenu .xpi[data-tab]')].map(e => e.firstChild.textContent)")
+    od = pg.evaluate("() => [...document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]')].map(e => e.querySelector('.xpn').textContent)")
     ok(f"{T} 再複製一張技術面卡 → 新頁籤接在最後、前一頁不動：{od}", len(od) == 2 and od[0] == nm0[:12], od)
     if shot:
         pg.screenshot(path=_tv2_os.path.join(shot, "v2A_my_copy.png"))
     # 舊網址 #explore/<面向>/custom → 轉去第一個我的策略
     pg.goto(base + "#explore/tech/custom"); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash)", 20000)
-    ok(f"{T} 舊網址 #explore/tech/custom → 轉到第一個我的策略頁籤", pg.evaluate("() => document.querySelector('#xpSel .xpn').textContent") == nm0[:12], None)
+    ok(f"{T} 舊網址 #explore/tech/custom → 轉到第一個我的策略頁籤", pg.evaluate("() => document.querySelector('.xp-tb1.on .xpn').textContent") == nm0[:12], None)
     # 側欄只有一個「策略選股」、位置不動
     nav = pg.evaluate("""() => { const tabs = [...document.querySelectorAll('#tabs > .tab, #tabs > .l4subtab')]; const keys = tabs.map(e => e.dataset.view || e.dataset.l4sub); const i = keys.indexOf('explore');
       return { n: tabs.filter(e => e.dataset.view === 'explore').length, xp: tabs.filter(e => (e.dataset.l4sub || '').startsWith('xp-')).length, next: keys[i + 1], prev: keys[i - 1] }; }""")

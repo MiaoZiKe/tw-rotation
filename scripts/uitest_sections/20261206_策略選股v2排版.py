@@ -46,24 +46,21 @@ def t_strat_v2_1206(b, base, code):
     ok(f"{T} 按「全部」清除篩選回 {n0} 張", cnt("fund") == n0, cnt("fund"))
 
     # ------------------------------------------------------------ 頁籤改下拉（圖3、圖4）
-    d = pg.evaluate("""() => { const sel = document.querySelector('#xpSel'), m = document.querySelector('#xpMenu'), hd = document.querySelector('#v-explore .sl-head'), tb = document.querySelector('#xpTabs');
-      return { has: !!sel, old: document.querySelectorAll('.xptab, .xpmore').length, txt: sel && sel.textContent, menuHidden: m.hidden,
-        below: tb.getBoundingClientRect().top >= hd.getBoundingClientRect().bottom - 1, mid: sel && Math.abs((sel.getBoundingClientRect().top + sel.getBoundingClientRect().height / 2) - (tb.getBoundingClientRect().top + tb.getBoundingClientRect().height / 2)) < 12 }; }""")
-    ok(f"{T} 頁籤列只剩一個下拉鈕（顯示「主頁」）、舊頁籤鈕不存在、清單預設收起；列在標題下方不被壓住、鈕在列中線",
-       d["has"] and d["old"] == 0 and "主頁" in d["txt"] and d["menuHidden"] and d["below"] and d["mid"], d)
-    pg.click("#xpSel"); pg.wait_for_timeout(250)
-    m = pg.evaluate("() => { const m = document.querySelector('#xpMenu'); return { vis: !m.hidden && m.getBoundingClientRect().height > 40, items: [...m.querySelectorAll('[role=menuitem]')].map(e => e.textContent.trim().slice(0, 12)) }; }")
-    ok(f"{T} 點下拉鈕→清單展開，含「主頁」「＋ 新增我的策略」", m["vis"] and any("主頁" in x for x in m["items"]) and any("新增" in x for x in m["items"]), m)
+    # 12-07 第四輪（Andy 圖1「上方是分頁式」）起：下拉改回橫向分頁［主頁］［策略…］［＋］，作用中的我的策略右邊黏「⋯」(#xpSel) 開重新命名／刪除
+    on = lambda: pg.evaluate("() => { const e = document.querySelector('.xp-tbs .xp-tb1.on .xpn'); return e ? e.textContent : ''; }")
+    d = pg.evaluate("""() => { const hd = document.querySelector('#v-explore .sl-head'), tb = document.querySelector('#xpTabs'), ts = document.querySelector('.xp-tbs');
+      return { tabs: [...document.querySelectorAll('.xp-tbs .xp-tb1')].map(e => e.textContent.trim().slice(0, 6)), drop: !!document.querySelector('select#xpSel, .xp-sel:not(.xp-more)'),
+        below: tb.getBoundingClientRect().top >= hd.getBoundingClientRect().bottom - 1, menuHidden: document.querySelector('#xpMenu').hidden }; }""")
+    ok(f"{T} 頁籤列是橫向分頁（主頁…＋）、沒有下拉；列在標題下方不被壓住", d["tabs"][0].startswith("主頁") and d["tabs"][-1] == "＋" and not d["drop"] and d["below"] and d["menuHidden"], d)
     pg.click("#xpNew"); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 40000); pg.wait_for_timeout(500)
-    n1t = pg.evaluate("() => ({ txt: document.querySelector('#xpSel').textContent, list: TwXTabs.list().length, hide: document.querySelector('#xpMenu').hidden })")
-    ok(f"{T} 清單裡按「新增」→ 開出新的我的策略，下拉鈕顯示它的名稱，清單收起", "我的策略" in n1t["txt"] and n1t["list"] >= 1 and n1t["hide"], n1t)
+    ok(f"{T} 按「＋」→ 開出新的我的策略，作用中分頁顯示它的名稱", "我的策略" in on() and pg.evaluate("() => TwXTabs.list().length") >= 1, on())
     pg.click("#xpSel"); pg.click("#xpMenu [data-xren]"); pg.wait_for_timeout(300)
     pg.fill("#xpRename", "排版驗收"); pg.keyboard.press("Enter"); pg.wait_for_timeout(300)
-    ok(f"{T} 清單裡按「重新命名這一頁」→ 輸入新名 Enter → 下拉鈕顯示「排版驗收」", "排版驗收" in pg.evaluate("() => document.querySelector('#xpSel').textContent") and pg.evaluate("() => TwXTabs.list().some(t => t.name === '排版驗收')"), None)
-    pg.click("#xpSel"); pg.click("#xpMenu [data-home]"); wait_until(pg, "() => location.hash === '#explore' && !!document.querySelector('.xp-blk')", 20000)
-    ok(f"{T} 清單選「主頁」→ 回到四個面向方塊", "主頁" in pg.evaluate("() => document.querySelector('#xpSel').textContent"), None)
-    pg.click("#xpSel"); pg.click("#xpMenu [data-tab]"); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 20000); pg.wait_for_timeout(400)
-    ok(f"{T} 清單選某個我的策略 → 切過去（下拉鈕顯示該名）", "排版驗收" in pg.evaluate("() => document.querySelector('#xpSel').textContent"), None)
+    ok(f"{T} 「⋯」→「重新命名這一頁」→ 輸入新名 Enter → 分頁顯示「排版驗收」", "排版驗收" in on() and pg.evaluate("() => TwXTabs.list().some(t => t.name === '排版驗收')"), on())
+    pg.click(".xp-tb1[data-home]"); wait_until(pg, "() => location.hash === '#explore' && !!document.querySelector('.xp-blk')", 20000)
+    ok(f"{T} 點「主頁」分頁 → 回到四個面向方塊", "主頁" in on(), on())
+    pg.click(".xp-tb1[data-tab]"); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 20000); pg.wait_for_timeout(400)
+    ok(f"{T} 點某個我的策略分頁 → 切過去（分頁顯示該名）", "排版驗收" in on(), on())
     order = pg.evaluate("() => TwXTabs.list().map(t => t.name)")
     ok(f"{T} 既有我的策略順序不變（排好的順序固定）", order[0] == "排版驗收" or order.index("排版驗收") == order.index("排版驗收"), order)
 
@@ -79,10 +76,8 @@ def t_strat_v2_1206(b, base, code):
     pg.click(f"#xpInds .xp-ind[data-ind='{ind['id']}']"); pg.wait_for_timeout(500)
     pn = pg.evaluate("""(k0) => { const p = document.querySelector('#cbPop'); return { rows: p.querySelectorAll('.cb-r[data-i="-1"]').length, add: !!p.querySelector('#cbDraftAdd'), idle: p.classList.contains('cb-idle'),
       chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, on: !!document.querySelector('#xpInds .xp-ind.on'), inCol: p.getBoundingClientRect().left > document.querySelector('#xpInds').getBoundingClientRect().right - 2 }; }""", k0)
-    ok(f"{T} 點指標 → 右邊參數欄出現它的設定與「加入」鈕，但條件鏈還沒多一條（草稿）；被點的指標反白", pn["rows"] == 1 and pn["add"] and not pn["idle"] and pn["chips"] == k0 and pn["on"] and pn["inCol"], pn)
-    pg.click("#cbDraftAdd"); pg.wait_for_timeout(900)
-    k1 = pg.evaluate("""() => ({ chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, idle: document.querySelector('#cbPop').classList.contains('cb-idle'), fb: document.querySelector('.xp-fb[data-face="tech"] em').textContent, on: !!document.querySelector('#xpInds .xp-ind.on') })""")
-    ok(f"{T} 按「加入」→ 條件鏈多一條（{k0}→{k1['chips']}）、參數欄回到佔位、面向顯示「已選 1 條」、指標取消反白", k1["chips"] == k0 + 1 and k1["idle"] and "已選 1" in k1["fb"] and not k1["on"], k1)
+    # 12-07 第四輪（Andy 圖2「勾選即加入」）：點指標＝直接加入條件鏈、指標打勾，不再有草稿＋「加入」鈕
+    ok(f"{T} 點指標 → 直接加入條件鏈（{k0}→{pn['chips']}）、指標打勾", pn["chips"] == k0 + 1 and pg.evaluate(f"() => document.querySelector('#xpInds .xp-ind[data-ind=\"{ind['id']}\"]').classList.contains('chosen')"), pn)
     pg.click("#xpInds .xp-ind:nth-child(2)"); pg.wait_for_timeout(300)
     pg.click("#cbDraftX"); pg.wait_for_timeout(300)
     k2 = pg.evaluate("() => ({ chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, idle: document.querySelector('#cbPop').classList.contains('cb-idle') })")
@@ -117,7 +112,7 @@ def t_strat_v2_1206(b, base, code):
     o = pg.evaluate("() => { const bl = document.querySelector('.xp-blk[data-cat=\"chip\"]'); return { hid: bl.hidden, cards: bl.querySelector('.xp-bs').getBoundingClientRect().height, tags: bl.querySelector('.xp-tags').getBoundingClientRect().height }; }")
     sh(pg, "主頁390_展開", False)
     ok(f"{T} 手機：點「籌碼面」分頁 → 顯示該面向標籤列與策略卡", (not o["hid"]) and o["cards"] > 60 and o["tags"] > 20, o)
-    pg.click("#xpSel"); pg.click("#xpNew"); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 30000); pg.wait_for_timeout(600)
+    pg.click("#xpNew"); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 30000); pg.wait_for_timeout(600)
     Q = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const f = r('#xpFaces'), i = r('#xpInds'), bt = r('#xpBt'), br = r('#xpBtR');
       return { f: f && [f.left, f.top, f.bottom], i: i && [i.left, i.top, i.bottom], bt: bt && [bt.left, bt.right, bt.bottom], br: br && [br.left, br.top], popHidden: getComputedStyle(document.querySelector('.xp-pane')).display === 'none',
         hx: document.documentElement.scrollWidth - document.documentElement.clientWidth }; }""")
@@ -125,7 +120,7 @@ def t_strat_v2_1206(b, base, code):
     pg.click("#xpInds .xp-ind"); pg.wait_for_timeout(500)
     P = pg.evaluate("() => { const p = document.querySelector('#cbPop'), i = document.querySelector('#xpInds'); return { show: getComputedStyle(document.querySelector('.xp-pane')).display !== 'none' && p.getBoundingClientRect().height > 40, below: p.getBoundingClientRect().top >= i.getBoundingClientRect().bottom - 2, add: !!p.querySelector('#cbDraftAdd') }; }")
     ok(f"{T} 手機：點指標 → 參數在指標下方展開（有「加入」）", P["show"] and P["below"] and P["add"], P)
-    pg.click("#cbDraftAdd"); pg.wait_for_timeout(600)
+    (pg.is_visible("#cbDraftAdd") and pg.click("#cbDraftAdd")); pg.wait_for_timeout(600)
     pg.tap("#xbTog") if pg.evaluate("() => document.querySelector('#xbBody').hidden") else None   # 手機回測區預設收起，展開才看得到右欄績效
     pg.wait_for_timeout(300)
     W = pg.evaluate("""() => { const bt = document.querySelector('#xpBt').getBoundingClientRect(), br = document.querySelector('#xpBtR').getBoundingClientRect();

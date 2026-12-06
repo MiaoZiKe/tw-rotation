@@ -333,7 +333,7 @@
         ? `<span class="xpedit"><input id="xpRename" value="${esc(t.name)}" maxlength="${XT().MAX_NAME}" aria-label="新的策略名稱"></span>`
         : tb(cur === t.id, `data-tab="${esc(t.id)}"`, esc(t.name), `<em>${t.conds.length} 條</em>`) + (cur === t.id ? `<button type="button" class="xp-sel xp-more" id="xpSel" aria-haspopup="menu" aria-expanded="${ST.menu}" aria-controls="xpMenu" title="重新命名或刪除這一頁">⋯</button>` : ''))).join('')}
       <button type="button" class="xp-tb1 xp-add xpnew" id="xpNew" ${lim ? 'aria-disabled="true" disabled' : ''} title="${esc(lim || '新增一個我的策略')}" aria-label="新增我的策略">＋</button></div>`;
-    void item; void cname;
+    void cname;
     bar.innerHTML = `${inner}
       <div class="xp-menu" id="xpMenu" role="menu" aria-label="這一頁的操作" hidden>
         ${ct ? `<button type="button" role="menuitem" class="xpi" data-xren="1">重新命名這一頁</button><button type="button" role="menuitem" class="xpi danger" data-xdel="1">刪除這一頁</button>` : ''}
@@ -418,7 +418,7 @@
     const s = { id, tabId: t.id, cat: 'my', name: t.name, en: `我的策略・${t.conds.length} 條條件`, zh: t.name, src: [], tags: [], key: ['成交值', (r) => r.tv, TV_FMT] };
     SBY[id] = s; delete memo[id]; return s;
   }
-  function paintMy(k) {
+  function paintMyCard(k) {
     const el = $(`.xp-blk[data-cat="${k}"] .xp-bs`); if (!el) return;
     const t = XT().get(k.slice(3)); if (!t) { el.innerHTML = ''; return; }
     el.innerHTML = cardHTML(myStrat(t)); upgrade(el);
@@ -452,7 +452,7 @@
       <p class="xp-foot xp-legal">名單僅為依上列條件機械篩出的統計結果，不是推薦標的，不代表任何買賣建議，也不表示這些股票未來表現較佳。</p>
       <p class="xp-foot">預設條件唯讀；想自己調，按卡片上的「複製到我的策略」，或按上面「＋」從空白開始</p>`;
     cats.forEach(([k]) => { ST.tagf[k] = ''; paintBlock(k); });
-    mys.forEach((t) => paintMy(`my:${t.id}`));
+    mys.forEach((t) => paintMyCard(`my:${t.id}`));
     setHFace(ST.hface || 'fund');
     if (TS().barsState() !== 'ok' && TS().barsState() !== 'fail') {
       const seq = SHOW_SEQ; await ensureBars();

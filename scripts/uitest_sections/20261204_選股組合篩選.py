@@ -20,7 +20,7 @@ def t_strat_combo_1204(b, base, code):
         parts = h.split("/")
         face = parts[1] if len(parts) > 2 and parts[1] != "all" else "tech"
         pg.goto(base + "#explore", wait_until="domcontentloaded")
-        wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwXTabs && !!window.TwCombo && !!document.querySelector('#xpSel')", 40000)
+        wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwXTabs && !!window.TwCombo && !!document.querySelector('#xpNew')", 40000)
         if not keep:
             pg.evaluate("() => TwXTabs.list().slice().forEach(t => TwXTabs.remove(t.id))")
         xp_open(pg, base, face, new=not keep)
