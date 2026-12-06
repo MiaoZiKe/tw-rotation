@@ -29,7 +29,7 @@
         "session_018gakVQocBEmQGJGLmDR1t5",
         "session_018gakVRG5PKJHS9yxk9sEA7"
       ],
-      "note": "12-06 第九棒接手；現役子室 1 間（選股 v2 第三輪）；D2/D1、M2/D3/M1 暫停到 12-11 07:00；開新室前問用量監工 session_018gakVSRCqSuZ8abhC7HmrY",
+      "note": "12-06 第九棒；現役子室 1 間（選股 v2 第三輪）；D2/D1、M2/D3/M1 室已封存，12-11 07:00 後依交接檔開新室；開新室前問用量監工 session_018gakVSRCqSuZ8abhC7HmrY",
       "archived_children": {
         "⑤-私訊連結訪客放行": "session_018gakVRox2uP3K7rc6D9bbr（main 334a6f72，12-05 封存）",
         "⑤-策略選股 v2 接續": "session_018gakVQjLTGG5zpdQqY8iPd（工作由接續三承接，12-05 封存）",
@@ -44,11 +44,11 @@
         "⑤-文章圖片尺寸與深色長條圖對比修復": "session_018gakVTebXKe2J6vV1hcqDG（c76fe8aae 兩站 ✅、手機段 run 47543332038 補驗通過，12-06 結案）",
         "⑤-維修 股票名稱顯示代號（3068）": "session_018gakVSEacsFYL6isfDweQY（3c7beaf5 兩站 ✅、交件 f4b63144，12-06 封存）",
         "⑤-策略選股 v2 版面改版（Andy 12-06）": "session_018gakVU4RkArhEaP1cYWUYY（預覽 9c84f444 ✅、交接 4441aeac，12-06 封存）",
-        "⑤-策略選股 v2 版面改版 接續（12-06 第二棒）": "session_018gakVU266hoTJCM5CGDrXb（預覽 55b68431 兩站 ✅，等 Andy 同意推 main，12-06 封存）"
+        "⑤-策略選股 v2 版面改版 接續（12-06 第二棒）": "session_018gakVU266hoTJCM5CGDrXb（預覽 55b68431 兩站 ✅，等 Andy 同意推 main，12-06 封存）",
+        "⑤-新功能 D2 漲跌拆解＋D1 位階體溫計": "session_018gakVRAJsZvzuiRUZgPWSb（12-06 第九棒封存；工作在 claude/wip-d2-dayattr 39136a64、交接 c6009a69，12-11 後開新室接）",
+        "⑤-新功能 M2 事件週曆＋D3 點詞即懂＋M1 當沖榜": "session_018gakVV1xvwKRmsY6bYiHhV（12-06 第九棒封存；工作在 claude/wip-m2-calendar 49d28d77d、交接 c151e82f1，12-11 後開新室接）"
       },
       "children": {
-        "⑤-新功能 D2 漲跌拆解＋D1 位階體溫計": "session_018gakVRAJsZvzuiRUZgPWSb（暫停排隊，claude/wip-d2-dayattr 39136a64）",
-        "⑤-新功能 M2 事件週曆＋D3 點詞即懂＋M1 當沖榜": "session_018gakVV1xvwKRmsY6bYiHhV（暫停排隊，claude/wip-m2-calendar 49d28d77d）",
         "⑤-策略選股 v2 第三輪修改（Andy 12-06 22:22）": "session_018gakVR88Py6J6SSY7Q7BFe（只推 preview/explore-v2）"
       }
     },
