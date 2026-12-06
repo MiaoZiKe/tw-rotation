@@ -5,4 +5,4 @@
 
 | 項目 | 版本與檔案 | md5 | 秒數 | 本室已傳影片（台北） | Andy 回覆 | 下一步 |
 |---|---|---|---|---|---|---|
-| IC-1 晶片從想法到量產（流程總覽） | ai-mp4 claude/tech-ic-flow-v2 353c5042 `out-preview/tech-ic-flow-v2-preview.mp4`（✅ 最新） | cfef73c2 | 74.2 | 12-06 17:33 第十棒室 | ✅ 12-06「IC-1 v2 OK 可發布」 | 入佇列 01-25（一）18:00：成片已代搬 tw-rotation claude/tech-ic-flow 16c708e14；待開入佇列室 |
+| IC-1 晶片從想法到量產（流程總覽） | ai-mp4 claude/tech-ic-flow-v2 353c5042 `out-preview/tech-ic-flow-v2-preview.mp4`（✅ 最新） | cfef73c2 | 74.2 | 12-06 17:33 第十棒室 | ✅ 12-06「IC-1 v2 OK 可發布」 | ✅ 已入佇列 main 1b388bd8（approved，01-25 一 18:00，兩站 ✅ 12-06 18:34）；發文前人工核 8 出處 |
