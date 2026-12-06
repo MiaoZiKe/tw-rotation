@@ -314,9 +314,11 @@
       "電路藍圖"
     ],
     "ic_verify": [
+      "晶片校對",
       "驗證"
     ],
     "ic_layout": [
+      "晶片排線",
       "拉線"
     ],
     "ic_signoff": [
@@ -389,8 +391,6 @@
     "ic_flow",
     "ic_spec",
     "ic_arch",
-    "ic_verify",
-    "ic_layout",
     "ic_signoff",
     "ic_tapeout",
     "ic_bringup",
