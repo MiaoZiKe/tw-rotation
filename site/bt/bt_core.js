@@ -95,8 +95,18 @@
    *  opts.fromYear：改成「從這一年起全載」（指定起訖日用；呼叫端自己把起始年減 1 當暖機）。
    *  上下半年切開的分片（bt_px_2026h1／h2）靠 manifest 的 year＋half 排序，這裡不用特別處理。
    *  在沒有 caches 的環境（node、無痕）自動退回一般 fetch，不會壞。 */
+  /* 2026-12-06：資料檔抓到網頁（HTML）或 404 時，給看得懂的中文錯誤，不再丟出 Unexpected token '<' */
+  function parseData(t, url) {
+    var head = String(t || '').replace(/^\s+/, '').charAt(0);
+    if (head === '<') throw new Error('回測資料檔讀取失敗：伺服器回傳的是網頁不是資料（' + String(url).replace(/^.*\//, '') + '），可能是資料尚未部署到這個網址，請稍後再試或回正式站使用。');
+    try { return JSON.parse(t); } catch (e) { throw new Error('回測資料檔格式有誤（' + String(url).replace(/^.*\//, '') + '），請稍後再試。'); }
+  }
   function loadManifest(base) {
-    return fetch(base + 'bt_manifest.json', { cache: 'no-store' }).then(function (r) { return r.json(); });
+    var url = base + 'bt_manifest.json';
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('回測資料檔讀取失敗（' + r.status + '）：bt_manifest.json，請稍後再試。');
+      return r.text();
+    }).then(function (t) { return parseData(t, url); });
   }
   function pickShards(man, years, fromYear) {
     var last = Math.max.apply(null, man.shards.map(function (s) { return s.year; }));
@@ -115,12 +125,13 @@
         return hit.then(function (res) {
           var cached = !!res;
           return (res ? Promise.resolve(res) : fetch(url).then(function (r) {
-            if (!cache) return r;
+            if (!r.ok) throw new Error('回測資料檔讀取失敗（' + r.status + '）：' + s.file + '，請稍後再試。');
+            if (!cache || /html/i.test(r.headers.get('content-type') || '')) return r;  // 網頁回應不進快取
             // 等 put 寫完再往下：不然頁面／Worker 一關，還沒寫完的快取就被丟掉（Actions 量測 5 年只命中 1／11）
             return cache.put(key, r.clone()).catch(function () { /* 快取失敗不影響載入 */ }).then(function () { return r; });
           })).then(function (r) { return r.text(); }).then(function (t) {
             done++; if (onProgress) onProgress({ loaded: done, total: want.length, file: s.file, fromCache: cached, bytes: t.length });
-            return JSON.parse(t);
+            return parseData(t, url);
           });
         });
       }));

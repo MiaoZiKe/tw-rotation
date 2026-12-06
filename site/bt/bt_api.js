@@ -30,7 +30,15 @@
       msg.id = id; ensure().postMessage(msg);
     });
   }
-  function dataBase(opts) { return (opts && opts.base) || new URL('../data/bt/', here || location.href).href; }
+  /* 2026-12-06 根因修正：分支預覽（preview/<名稱>/）不含 data/，preview_boot.js 只改寫主畫面的 fetch，
+   * Worker 裡的 fetch 攔不到 → 抓到 preview/<名稱>/data/bt/ 回的是網頁（Unexpected token '<'）。
+   * 預覽版有 TW_PREVIEW.dataRoot 時，直接把資料夾指到正式站的 data/bt/。正式站沒有 TW_PREVIEW，行為不變。 */
+  function dataBase(opts) {
+    if (opts && opts.base) return opts.base;
+    var pv = root.TW_PREVIEW;
+    if (pv && pv.dataRoot) return new URL(pv.dataRoot + 'bt/', location.href).href;
+    return new URL('../data/bt/', here || location.href).href;
+  }
 
   root.TwBt = {
     /** req：{spec:{conds:[…]}, period:{years:1|3|5} 或 {start,end}, cfg:{…引擎設定}}；opts：{onProgress, base} */
