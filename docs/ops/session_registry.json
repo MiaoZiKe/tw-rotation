@@ -53,7 +53,6 @@
       "since": "2026-12-06T17:25+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
-        "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH",
         "②影片 IC-2 入佇列": "session_018gakVS2wPEhu4uPKrMCyzn（12-06 開，sonnet；20270126_ic_spec）",
         "②影片 IC-4 驗證": "session_018gakVS3EFYRsP1Mv7Yv3r2（12-06 17:26 開，sonnet；ai-mp4 claude/tech-ic-verify，01-28 四 17:00）"
       },
@@ -77,6 +76,7 @@
       ],
       "video_rooms_rule": "2026-12-05 Andy：一個影片主題一個子聊天室，Andy 核准後封存；同時製作室最多 3 個；依序開 S-04→S-07；TTS 由②主控統一配給",
       "archived_children": {
+        "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH（題庫額外分類 ead0116cf，12-06 上下文近上限封存；下次開輪播室照 lessons #141 寫開工指示）",
         "②影片 S-02 參考設計": "session_018gakVUyvedzMPEoCCHKytf（已入 main，封存）",
         "②影片 S-03 準系統": "session_018gakVRBu7KwsDNxi9Y2XFA（已入 main，封存）",
         "②影片 S-04 整機": "session_018gakVRqyL2wDLLDWWYWYAN（已入 main b4b905808，封存）",
