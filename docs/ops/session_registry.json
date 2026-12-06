@@ -54,7 +54,8 @@
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
         "②輪播": "session_018gakVRukY2kw7Ci8xG7PvH",
-        "②影片 IC-2 入佇列": "session_018gakVS2wPEhu4uPKrMCyzn（12-06 開，sonnet；20270126_ic_spec）"
+        "②影片 IC-2 入佇列": "session_018gakVS2wPEhu4uPKrMCyzn（12-06 開，sonnet；20270126_ic_spec）",
+        "②影片 IC-4 驗證": "session_018gakVS3EFYRsP1Mv7Yv3r2（12-06 17:26 開，sonnet；ai-mp4 claude/tech-ic-verify，01-28 四 17:00）"
       },
       "triggers": {
         "trig_011uVzjZ6wbrLuptx2QMAy4U": "②發文監工 17:47／18:47／22:47",
