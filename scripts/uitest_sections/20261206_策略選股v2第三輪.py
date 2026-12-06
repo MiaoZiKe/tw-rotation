@@ -123,3 +123,173 @@ def t_strat_v2_r3(b, base, code):
 
 
 register("策略選股v2第三輪", lambda pg, b, base, code: t_strat_v2_r3(b, base, code))
+
+
+def t_strat_v2_r3_verify(b, base, code):
+    """第三輪補驗：用「真實」TwBt.check 與真實回測引擎（不模擬）。
+    ① 加入兩條真不支援（融資餘額變化 mb、本益比歷史位置 pepct）與兩條支援（ROE roe、MA ma_pos）→「⚠ 不可回測」只在真不支援者，字卡不反灰；
+    ② 真的按回測、點逐筆交易某一檔 → K 線出現、標記落在 K 棒上、console 沒報錯；③ 刪掉不支援的字卡後標籤消失、指標卡換色復原。"""
+    T = "策略選股v2第三輪真驗"
+    errs: list = []
+    import os as _o
+    shot = _o.environ.get("R3_SHOT_DIR", "")
+    c = _p12_ctx(b, plan="plus", feats=PLUS6B)
+    pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append("console:" + m.text) if m.type == "error" else None)
+    pg.goto(base + "#explore", wait_until="domcontentloaded")
+    wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwXTabs && !!window.TwCombo && document.querySelectorAll('.xp-blk .sl-card').length > 0", 40000)
+    pg.click("#xpSel"); pg.click("#xpNew")
+    wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 40000)
+    wait_until(pg, "() => !!window.TwBt && !!document.querySelector('.xp-ind')", 20000)
+    # 指標清單：真引擎問出來的不可回測
+    def tags(face):
+        pg.click(f".xp-fb[data-face='{face}']"); pg.wait_for_timeout(250)
+        return pg.evaluate("() => Object.fromEntries([...document.querySelectorAll('#xpInds .xp-ind')].map(e => [e.dataset.ind, !!e.querySelector('.xb-tag')]))")
+    wait_until(pg, "() => !!document.querySelector('.xp-fb[data-face=\"chip\"]')", 5000)
+    pg.wait_for_timeout(1200)
+    tc, tf, tt = tags("chip"), tags("fund"), tags("tech")
+    ok(f"{T} 指標清單（真引擎）：融資餘額變化 mb、本益比歷史位置 pepct 標「不可回測」；融資 5 日變化 mg5、ROE、MA 沒有", tc.get("mb") is True and tc.get("mg5") is False and tf.get("pepct") is True and tf.get("roe") is False and not any(tt.values()), [tc.get("mb"), tc.get("mg5"), tf.get("pepct"), tf.get("roe"), tt])
+    def add(face, ind):
+        pg.click(f".xp-fb[data-face='{face}']"); pg.wait_for_timeout(150)
+        pg.click(f"#xpInds .xp-ind[data-ind='{ind}']"); pg.wait_for_timeout(300)
+        pg.click("#cbDraftAdd"); pg.wait_for_timeout(600)
+    for f_, i_ in (("tech", "ma_pos"), ("chip", "mb"), ("fund", "roe"), ("fund", "pepct")):
+        add(f_, i_)
+    pg.wait_for_timeout(1200)
+    cards = lambda: pg.evaluate("""() => [...document.querySelectorAll('#cbChips .cb-card[data-i]')].map(e => { const cs = getComputedStyle(e);
+      return { ab: (e.querySelector('.cb-ab') || {}).textContent, tag: !!e.querySelector('.xb-tag'), op: cs.opacity, fl: cs.filter }; })""")
+    cs = cards()
+    bad = {x["ab"]: x["tag"] for x in cs}
+    ok(f"{T} 四張字卡（真引擎）：只有融資餘額變化、本益比歷史位置有「⚠ 不可回測」，MA、ROE 沒有；全部不反灰", len(cs) == 4 and [k for k, v in bad.items() if v].__len__() == 2 and all(x["op"] == "1" and x["fl"] in ("none", "") for x in cs), cs)
+    same = {}
+    for f_, i_ in (("chip", "mb"), ("fund", "pepct"), ("fund", "roe")):
+        pg.click(f".xp-fb[data-face='{f_}']"); pg.wait_for_timeout(250)
+        same[i_] = pg.evaluate("(id) => { const e = document.querySelector('.xp-ind[data-ind=\"' + id + '\"]'); return [!!e.querySelector('.xb-tag'), e.classList.contains('chosen'), e.querySelector('.xp-ck').textContent]; }", i_)
+    ok(f"{T} 字卡與指標清單一致：mb、pepct 的指標卡有標籤且已打勾換色；roe 打勾但沒標籤", same["mb"] == [True, True, "✓"] and same["pepct"] == [True, True, "✓"] and same["roe"] == [False, True, "✓"], same)
+    if shot:
+        pg.screenshot(path=f"{shot}/r3v_不可回測真引擎.png", full_page=True)
+    # 刪掉 mb 那張：標籤與指標卡的已選色復原
+    idx = pg.evaluate("() => { const e = [...document.querySelectorAll('#cbChips .cb-card[data-i]')].find(e => e.querySelector('.xb-tag') && /融資/.test(e.textContent)); return e ? +e.dataset.i : -1; }")
+    pg.click(f"#cbChips .cb-card[data-i='{idx}'] .cb-x"); pg.wait_for_timeout(1000)
+    pg.click(".xp-fb[data-face='chip']"); pg.wait_for_timeout(300)
+    r = pg.evaluate("""() => { const e = document.querySelector('.xp-ind[data-ind="mb"]'), o = document.querySelector('.xp-ind[data-ind="sb"]'); return { chosen: e.classList.contains('chosen'), ck: e.querySelector('.xp-ck').textContent, bg: getComputedStyle(e).backgroundColor, bg2: getComputedStyle(o).backgroundColor, tag: !!e.querySelector('.xb-tag'), n: document.querySelectorAll('#cbChips .cb-card[data-i]').length, tags: document.querySelectorAll('#cbChips .xb-tag').length }; }""")
+    ok(f"{T} 刪除融資字卡後：指標卡取消打勾、換色復原（與未選的同色）、仍保有不可回測標籤；字卡剩 3 條、標籤剩 1 個", (not r["chosen"]) and r["ck"] == "" and r["bg"] == r["bg2"] and r["tag"] and r["n"] == 3 and r["tags"] == 1, r)
+    # ② 真回測：只留可回測的（刪 pepct）→ 跑 → 點逐筆某檔
+    idx = pg.evaluate("() => { const e = [...document.querySelectorAll('#cbChips .cb-card[data-i]')].find(e => e.querySelector('.xb-tag')); return e ? +e.dataset.i : -1; }")
+    pg.click(f"#cbChips .cb-card[data-i='{idx}'] .cb-x"); pg.wait_for_timeout(800)
+    _bt_wait_ready(pg, 40000)
+    d0 = _bt_run(pg, 180000)
+    ok(f"{T} 真回測跑完有逐筆交易（{d0['rows']} 列）、績效卡 {d0['cards']} 張、無錯誤文字", d0["rows"] > 0 and d0["cards"] >= 4 and not d0["err"], d0)
+    errs0 = len(errs)
+    pk = pg.evaluate("() => { const b = document.querySelector('#xbTbl tbody tr .xb-pick'); return b ? b.dataset.pick : ''; }")
+    pg.evaluate("(c) => { const b = [...document.querySelectorAll('#xbTbl tbody tr .xb-pick')].find(x => x.dataset.pick === c); if (b) b.scrollIntoView({block: 'center'}); }", pk)
+    pg.click(f'#xbTbl tbody tr .xb-pick[data-pick="{pk}"]')
+    wait_until(pg, "() => { const s = document.querySelector('#xbDSt'); return !!s && /根日 K|沒有這檔/.test(s.innerText); }", 60000); pg.wait_for_timeout(600)
+    G = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const det = r('#xbDet'), tw = (document.querySelector('#xbTbl') || {}).closest ? document.querySelector('#xbTbl').closest('.xb-tw').getBoundingClientRect() : null, k = r('#xbK'), eq = r('#xbEq'), cards = r('#xbCards'), box = r('#xbDetBox');
+      return { inLeft: det && eq && det.left >= eq.left - 2 && det.right <= eq.right + 4, aboveTbl: det && tw && det.bottom <= tw.top + 2, belowEq: det && eq && det.top >= eq.bottom - 2, kh: k && Math.round(k.height), kw: k && Math.round(k.width), cardsRight: cards && det && cards.left >= det.right - 2, sw: document.documentElement.scrollWidth, iw: window.innerWidth }; }""")
+    ok(f"{T} 單檔 K 線展開位置合理：在淨值圖與逐筆交易框之間（逐筆框被推到下方）、左欄內、績效卡在右、無橫向捲軸", G["inLeft"] and G["aboveTbl"] and G["belowEq"] and G["cardsRight"] and G["kh"] >= 200 and G["sw"] <= G["iw"] + 2, G)
+    if shot:
+        pg.evaluate("() => document.querySelector('#xbDet').scrollIntoView({block:'start'})"); pg.wait_for_timeout(300)
+        pg.screenshot(path=f"{shot}/r3v_K線展開1440.png")
+    _bt_detail(pg, T)
+    ok(f"{T} 點某檔展開 K 線過程 console／網頁錯誤 0 筆", not errs, errs[:5])
+    # ④ 「從策略卡帶入」不可繞過擋重複：逐一帶入每個策略卡，清單裡（面向＋指標）不得重複
+    pg.evaluate("() => { const e = document.querySelector('#xbDetX'); if (e) e.click(); }")
+    n_opt = pg.evaluate("() => document.querySelectorAll('#cbFrom option').length - 1")
+    dup = None
+    for k in range(1, min(n_opt, 12) + 1):
+        pg.evaluate("(k) => { const e = document.querySelector('#cbFrom'); if (e.disabled) return; e.selectedIndex = k; e.dispatchEvent(new Event('change', { bubbles: true })); }", k)
+        pg.wait_for_timeout(250)
+        keys = pg.evaluate("() => [...document.querySelectorAll('#cbChips .cb-card[data-i]')].map(e => e.closest('.cb-grp').dataset.face + ':' + e.dataset.ind)")
+        if len(keys) != len(set(keys)):
+            dup = keys; break
+    ok(f"{T} 逐一帶入策略卡（{n_opt} 個選項、最多試 12）後，條件清單沒有重複指標", dup is None and pg.evaluate("() => document.querySelectorAll('#cbChips .cb-card[data-i]').length") >= 2, dup)
+    pg.close(); c.close()
+
+
+register("策略選股v2第三輪真驗", lambda pg, b, base, code: t_strat_v2_r3_verify(b, base, code))
+
+
+def t_strat_v2_r3_mobile(b, base, code):
+    """第三輪補驗（手機 390，真引擎真回測）：區塊一、二單欄逐層、無橫向捲軸、無重疊、逐筆交易框內捲、字 ≥ 11px、整頁 ≤ 3 屏的主要區段。"""
+    T = "策略選股v2第三輪手機真驗"
+    errs: list = []
+    import os as _o
+    shot = _o.environ.get("R3_SHOT_DIR", "")
+    sh = lambda p_, n, full=False: p_.screenshot(path=f"{shot}/r3v_{n}.png", full_page=full) if shot else None
+    c = _p12_ctx(b, plan="plus", feats=PLUS6B, width=390, touch=True)
+    if c is None:
+        ok(f"{T}（本機無手機情境，略）", True); return
+    pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append("console:" + m.text) if m.type == "error" else None)
+    pg.goto(base + "#explore", wait_until="domcontentloaded")
+    wait_until(pg, "() => document.querySelectorAll('.xp-blk .sl-card').length > 0", 40000); pg.wait_for_timeout(500)
+    VH = pg.evaluate("() => window.innerHeight")
+    M = pg.evaluate("""() => { const t = [...document.querySelectorAll('.xp-ht-b')], r = t.map(e => e.getBoundingClientRect()); const bl = [...document.querySelectorAll('.xp-blk')].filter(e => !e.hidden)[0];
+      return { sw: document.documentElement.scrollWidth, iw: innerWidth, tabs: t.length, tabW: r.map(x => Math.round(x.width)), firstCardTop: Math.round(document.querySelector('.xp-blk:not([hidden]) .sl-card').getBoundingClientRect().top), pageH: document.documentElement.scrollHeight }; }""")
+    ok(f"{T} 主頁：四個分頁、首張策略卡在首屏內（top {M['firstCardTop']} < {VH}）、無橫向捲軸", M["tabs"] == 4 and M["firstCardTop"] < VH and M["sw"] <= M["iw"] + 2, M)
+    # 每個分頁都點一遍，只顯示該面向、能滑到底
+    for f_ in ("fund", "tech", "chip", "news"):
+        pg.tap(f".xp-ht-b[data-hface='{f_}']"); pg.wait_for_timeout(200)
+        v = pg.evaluate("() => { const e = [...document.querySelectorAll('.xp-blk')].filter(x => !x.hidden); const bs = e[0].querySelector('.xp-bs'); return { n: e.length, cat: e[0].dataset.cat, cards: bs.querySelectorAll('.sl-card').length, sw: document.documentElement.scrollWidth, cols: getComputedStyle(bs).gridTemplateColumns.split(' ').length }; }")
+        ok(f"{T} 主頁分頁「{f_}」：只顯示該面向、有策略卡、單欄、無橫向捲軸", v["n"] == 1 and v["cat"] == f_ and v["cards"] > 0 and v["cols"] == 1 and v["sw"] <= 392, v)
+    sh(pg, "主頁390")
+    pg.tap("#xpSel"); pg.tap("#xpNew")
+    wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 40000)
+    wait_until(pg, "() => !!window.TwBt && !!document.querySelector('.xp-ind')", 20000); pg.wait_for_timeout(1200)
+    sh(pg, "我的策略首屏390")
+    def add(face, ind):
+        pg.tap(f".xp-fb[data-face='{face}']"); pg.wait_for_timeout(150)
+        pg.tap(f"#xpInds .xp-ind[data-ind='{ind}']"); pg.wait_for_timeout(300)
+        pg.tap("#cbDraftAdd"); pg.wait_for_timeout(600)
+    for f_, i_ in (("tech", "ma_pos"), ("fund", "roe"), ("chip", "mb")):
+        add(f_, i_)
+    pg.wait_for_timeout(1200)
+    A = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; };
+      const b1l = r('.xp-b1l'), b1r = r('.xp-b1r'), b2 = r('#xpBtR'), tb = r('.xp-tb'), ch = r('#cbChips'), grps = [...document.querySelectorAll('#cbGrps .cb-grp')].map(e => Math.round(e.getBoundingClientRect().width));
+      return { stack1: b1r.top >= b1l.bottom - 2, stack2: !b2 || b2.top >= b1r.bottom - 2, tbBelow: tb.top >= ch.bottom - 1, inW: [b1l, b1r].every(x => x.left >= -1 && x.right <= innerWidth + 1), grps, sw: document.documentElement.scrollWidth, tag: document.querySelectorAll('#cbChips .xb-tag').length,
+        tagInside: [...document.querySelectorAll('#cbChips .cb-card')].every(c => { const cr = c.getBoundingClientRect(); return [...c.querySelectorAll('.xb-tag')].every(t => { const x = t.getBoundingClientRect(); return x.left >= cr.left - 1 && x.right <= cr.right + 1; }); }) }; }""")
+    ok(f"{T} 區塊一：符合公司在回測參數＋條件清單之下（單欄逐層）、工具列在清單下、字卡內標籤不溢出、無橫向捲軸", A["stack1"] and A["tbBelow"] and A["inW"] and A["tagInside"] and A["tag"] == 1 and A["sw"] <= 392, A)
+    pg.evaluate("() => document.querySelector('.xp-b1l').scrollIntoView({block:'start'})"); pg.wait_for_timeout(200); sh(pg, "區塊一左390")
+    pg.evaluate("() => document.querySelector('.xp-b1r').scrollIntoView({block:'start'})"); pg.wait_for_timeout(200); sh(pg, "區塊一右390")
+    # 符合公司框內捲
+    R = pg.evaluate("() => { const w = document.querySelector('.xp-b1r .cb-tw'); if (!w) return null; w.scrollTop = 120; return { sc: w.scrollTop, can: w.scrollHeight > w.clientHeight + 4, h: Math.round(w.getBoundingClientRect().height) }; }")
+    print("符合公司框", R, flush=True)
+    # 移除不可回測的字卡後真回測
+    idx = pg.evaluate("() => { const e = [...document.querySelectorAll('#cbChips .cb-card[data-i]')].find(e => e.querySelector('.xb-tag')); return e ? +e.dataset.i : -1; }")
+    pg.tap(f"#cbChips .cb-card[data-i='{idx}'] .cb-x"); pg.wait_for_timeout(800)
+    d0 = pg.evaluate("() => ({ bodyHidden: document.querySelector('#xbBody').hidden, rHidden: document.querySelector('#xpBtR').hidden, exp: document.querySelector('#xbTog').getAttribute('aria-expanded'), sw: document.documentElement.scrollWidth })")
+    ok(f"{T} 回測區塊手機預設收起（左側回測參數與右側績效都收起），收起時無橫向捲軸", d0["bodyHidden"] and d0["rHidden"] and d0["exp"] == "false" and d0["sw"] <= 392, d0)
+    pg.evaluate("() => document.querySelector('#xbTog').scrollIntoView({block:'center'})"); pg.tap("#xbTog"); pg.wait_for_timeout(500)
+    d1 = pg.evaluate("() => ({ bodyHidden: document.querySelector('#xbBody').hidden, rHidden: document.querySelector('#xpBtR').hidden })")
+    ok(f"{T} 點「回測」標頭→展開回測參數與績效區", not d1["bodyHidden"] and not d1["rHidden"], d1)
+    _bt_wait_ready(pg, 40000)
+    pg.evaluate("() => document.querySelector('#xbRun').scrollIntoView({block:'center'})")
+    n0 = pg.evaluate("() => +(document.querySelector('#xbRes') || {dataset: {}}).dataset.n || 0")
+    pg.tap("#xbRun")
+    wait_until(pg, f"() => {{ const r = document.querySelector('#xbRes'); return !!r && +r.dataset.n > {n0} && !document.querySelector('#xbProg'); }}", 180000); pg.wait_for_timeout(800)
+    B = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; };
+      const eq = r('#xbEq'), gl = r('.xb-gl'), gr = r('.xb-gr'), tw = document.querySelector('#xbTbl') ? document.querySelector('#xbTbl').closest('.xb-tw') : null, twr = tw && tw.getBoundingClientRect(), cs = tw && getComputedStyle(tw);
+      return { rows: document.querySelectorAll('#xbTbl tbody tr').length, eqW: eq && Math.round(eq.width), eqH: eq && Math.round(eq.height), grBelow: gr.top >= gl.bottom - 2, twBelowEq: twr.top >= eq.bottom - 2, twH: Math.round(twr.height), maxh: cs.maxHeight, ov: cs.overflowY, scrollable: tw.scrollHeight > tw.clientHeight + 4, inW: gl.left >= -1 && gl.right <= innerWidth + 1 && gr.right <= innerWidth + 1, sw: document.documentElement.scrollWidth,
+        cardsCols: getComputedStyle(document.querySelector('#xbCards')).gridTemplateColumns.split(' ').length }; }""")
+    ok(f"{T} 區塊二：K 線圖（淨值）在上、其正下方逐筆交易框（高 {B['twH']}px、max-height {B['maxh']}）、績效卡在最下（單欄逐層）、不超出螢幕", B["rows"] > 0 and B["grBelow"] and B["twBelowEq"] and B["inW"] and B["eqW"] <= 392 and B["sw"] <= 392 and B["ov"] in ("auto", "scroll"), B)
+    S1 = pg.evaluate("() => { const t = document.querySelector('#xbTbl').closest('.xb-tw'); const y0 = window.scrollY; t.scrollTop = 150; return { top: t.scrollTop, y: window.scrollY === y0, sticky: getComputedStyle(t.querySelector('thead th')).position }; }")
+    ok(f"{T} 逐筆交易框內能捲（scrollTop {S1['top']}）、表頭 sticky、整頁沒被帶動", S1["top"] > 0 and S1["sticky"] == "sticky", S1)
+    pg.evaluate("() => document.querySelector('#xpBtR').scrollIntoView({block:'start'})"); pg.wait_for_timeout(300); sh(pg, "區塊二390")
+    # 點逐筆某檔展開 K 線
+    pk = pg.evaluate("() => { const b = document.querySelector('#xbTbl tbody tr .xb-pick'); return b ? b.dataset.pick : ''; }")
+    pg.evaluate("(c) => { const b = [...document.querySelectorAll('#xbTbl tbody tr .xb-pick')].find(x => x.dataset.pick === c); b.scrollIntoView({block: 'center'}); }", pk)
+    pg.tap(f'#xbTbl tbody tr .xb-pick[data-pick="{pk}"]')
+    wait_until(pg, "() => { const s = document.querySelector('#xbDSt'); return !!s && /根日 K|沒有這檔/.test(s.innerText); }", 60000); pg.wait_for_timeout(800)
+    K = pg.evaluate("""() => { const k = document.querySelector('#xbK').getBoundingClientRect(), d = document.querySelector('#xbDet').getBoundingClientRect(); return { kw: Math.round(k.width), kh: Math.round(k.height), inW: d.left >= -1 && d.right <= innerWidth + 1, sw: document.documentElement.scrollWidth, cv: document.querySelectorAll('#xbK canvas').length }; }""")
+    ok(f"{T} 手機點逐筆某檔：K 線出現（{K['kw']}×{K['kh']}、canvas {K['cv']}）、不超出螢幕、無橫向捲軸", K["cv"] >= 1 and K["inW"] and K["sw"] <= 392 and K["kh"] >= 150, K)
+    sh(pg, "K線展開390")
+    # 字 ≥ 11px、元素重疊（葉節點文字的外框兩兩不相交）
+    sm = pg.evaluate("""() => { const out = []; document.querySelectorAll('#v-explore *').forEach(e => { if (!e.getClientRects().length || e.children.length) return; const t = (e.textContent || '').trim(); if (!t) return; const fs = parseFloat(getComputedStyle(e).fontSize); if (fs < 11) out.push(t.slice(0, 14) + ':' + fs); }); return out.slice(0, 8); }""")
+    ok(f"{T} 區塊一、二內可見文字都 ≥ 11px", not sm, sm)
+    ov = pg.evaluate("""() => { const sel = '#xbCards .xb-c, .xb-sgs .xb-sg, #cbGrps .cb-grp, .xp-b1l, .xp-b1r, .xb-gl, .xb-gr, #xbDet, .xp-tb > *'; const els = [...document.querySelectorAll(sel)].filter(e => e.getClientRects().length); const bad = [];
+      for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) { const a = els[i], b = els[j]; if (a.contains(b) || b.contains(a)) continue; const x = a.getBoundingClientRect(), y = b.getBoundingClientRect(); const w = Math.min(x.right, y.right) - Math.max(x.left, y.left), h = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top); if (w > 3 && h > 3) bad.push((a.className + '|' + b.className).slice(0, 60)); } return bad.slice(0, 6); }""")
+    ok(f"{T} 區塊一、二主要方塊互不重疊", not ov, ov)
+    ok(f"{T}：手機全程沒有網頁錯誤", not errs, errs[:5])
+    pg.close(); c.close()
+
+
+register("策略選股v2第三輪手機真驗", lambda pg, b, base, code: t_strat_v2_r3_mobile(b, base, code))

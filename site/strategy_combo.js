@@ -353,7 +353,10 @@
     if (el.id === 'cbFrom') {
       const s = CTX.strategies(cat).find((x) => x.id === el.value); if (!s) return;
       const room = Math.min(cap() === Infinity ? MAXC : cap() - total(), MAXC - cs.length);
-      TS().clone(CTX.condsOf(s)).slice(0, Math.max(0, room)).forEach((x) => { if (x.t !== 'f' && x.t !== 's') x.tf = 'D'; cs.push(x); });
+      /* 我的策略分頁：同一指標不可重複（Andy 12-06 圖4）——帶入時略過清單裡已有的、策略卡自己重複的，免得繞過勾選框的擋重複 */
+      const seen = new Set(cs.map((x) => faceOf(x) + ':' + idOf(x)));
+      TS().clone(CTX.condsOf(s)).filter((x) => { if (!isTab(cat)) return true; const k = faceOf(x) + ':' + idOf(x); if (seen.has(k)) return false; seen.add(k); return true; })
+        .slice(0, Math.max(0, room)).forEach((x) => { if (x.t !== 'f' && x.t !== 's') x.tf = 'D'; cs.push(x); });
       ST.edit = -1; persist(); paintAll(cat); refresh(cat); return;
     }
     const c = condAt(cs, +el.dataset.i); if (!c || !el.matches('select.cb-sel')) return;
