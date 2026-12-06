@@ -421,6 +421,13 @@
     cs.push(ST.draft.c); ST.draft = null; ST.edit = -1; persist(); paintAll(cat); refresh(cat);
     if (CTX.draftChanged) CTX.draftChanged(); return true;
   }
+  /* 12-07 第四輪（Andy 圖2）：指標清單再點一次＝取消，移除該指標那一條 */
+  function dropId(face, id) {
+    const cat = CTX.cat(), cs = conds(cat), i = cs.findIndex((x) => idOf(x) === id && faceOf(x) === face);
+    if (i < 0) return false;
+    cs.splice(i, 1); ST.draft = null; ST.edit = -1; persist(); paintAll(cat); refresh(cat);
+    if (CTX.draftChanged) CTX.draftChanged(); return true;
+  }
   function draftCancel() { ST.draft = null; ST.edit = -1; const cat = CTX.cat(); paintView(cat); paintPop(cat); if (CTX.draftChanged) CTX.draftChanged(); }
   /* 這一頁的條件已達上限？（指標按鈕要不要反灰） */
   function full() { if (!CTX) return false; const c = cap(); return (c !== Infinity && total() >= c) || conds(CTX.cat()).length >= MAXC; }
@@ -443,5 +450,5 @@
   }
   /* 開著通知的面向：網站載入約 5 秒後在背景載入選股資料並比對（不必先進選股頁） */
   setTimeout(() => { try { if (Object.keys(nf()).some((k) => nf()[k] && nf()[k].on) && window.TwExplore && window.TwExplore.bootCheck) window.TwExplore.bootCheck(); } catch (e) { /* 略 */ } }, 5000);
-  window.TwCombo = { abbrId, idOf, checkAll, mount, draftStart, draftAdd, draftCancel, hasDraft: () => !!ST.draft, conds: (cat) => conds(cat), run, cap, addCond, full, repaint: (cat) => { paintAll(cat); refresh(cat); } };
+  window.TwCombo = { abbrId, idOf, checkAll, mount, draftStart, draftAdd, dropId, draftCancel, hasDraft: () => !!ST.draft, conds: (cat) => conds(cat), run, cap, addCond, full, repaint: (cat) => { paintAll(cat); refresh(cat); } };
 })();

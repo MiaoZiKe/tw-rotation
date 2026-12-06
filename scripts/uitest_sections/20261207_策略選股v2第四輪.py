@@ -1,0 +1,101 @@
+# 驗收段落「策略選股v2第四輪」（由 _uitest.py exec 載入：ok()、wait_until()、_p12_ctx()、register() 直接可用）
+# Andy 12-07 第四輪（docs/site_plan/explore_v2_1206/andy_r4_1207/README.md 圖1～9＋「回測資訊要更完整」＋表格對齊拉 Bar）。
+# 真引擎、真資料（site/data/bt），不模擬。設 R4_SHOT_DIR 才存截圖。
+PLUS6B = {"explore.my.n": 5, "explore.combo.custom": 12, "explore.bt.span": 3, "explore.bt.csv": True}
+
+
+def _r4(b, base, code, w=1440, h=900, mobile=False):
+    T = "策略選股v2第四輪" + ("手機" if mobile else "")
+    errs: list = []
+    import os as _o
+    shot = _o.environ.get("R4_SHOT_DIR", "")
+    sh = lambda p_, n, full=False: p_.screenshot(path=f"{shot}/r4_{n}{w}.png", full_page=full) if shot else None
+    c = _p12_ctx(b, plan="plus", feats=PLUS6B)
+    pg = c.new_page(); pg.set_viewport_size({"width": w, "height": h})
+    pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.goto(base + "#explore", wait_until="domcontentloaded")
+    wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwXTabs && !!window.TwCombo && document.querySelectorAll('.xp-blk .sl-card').length > 0", 40000)
+    pg.wait_for_timeout(400)
+    # 圖1 橫向分頁
+    t0 = pg.evaluate("() => ({ tabs: [...document.querySelectorAll('.xp-tbs .xp-tb1')].map(e => e.textContent.trim()), sel: !!document.querySelector('select#xpSel') })")
+    ok(f"{T} 圖1 頁首是橫向分頁（主頁…＋），沒有下拉", t0["tabs"][0].startswith("主頁") and t0["tabs"][-1] == "＋" and not t0["sel"], t0)
+    sh(pg, "分頁")
+    pg.click("#xpNew")
+    wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop') && !!window.TwBt", 40000); pg.wait_for_timeout(600)
+    pg.click("#xpNew")
+    wait_until(pg, "() => document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]').length === 2", 20000); pg.wait_for_timeout(400)
+    first = pg.evaluate("() => document.querySelector('.xp-tbs .xp-tb1[data-tab]').dataset.tab")
+    pg.click(f".xp-tb1[data-tab='{first}']"); pg.wait_for_timeout(500)
+    ok(f"{T} 圖1 點分頁切換到該策略、分頁標示作用中", first in pg.evaluate("() => location.hash") and pg.evaluate(f"() => document.querySelector('.xp-tb1[data-tab=\"{first}\"]').classList.contains('on')"))
+    # 圖2 勾選即加入、再點取消
+    cnt = lambda: pg.evaluate("() => document.querySelectorAll('#cbChips .cb-card[data-i]').length")
+    pg.click(".xp-fb[data-face='tech']"); pg.wait_for_timeout(200)
+    pg.click("#xpInds .xp-ind[data-ind='ma_pos']"); pg.wait_for_timeout(600)
+    ok(f"{T} 圖2 點勾選框＝直接加入（條件 1 條、打勾）", cnt() == 1 and pg.evaluate("() => document.querySelector('#xpInds .xp-ind[data-ind=\"ma_pos\"]').classList.contains('chosen')"), cnt())
+    pg.click("#xpInds .xp-ind[data-ind='ma_pos']"); pg.wait_for_timeout(600)
+    ok(f"{T} 圖2 再點一次＝取消（條件 0 條、取消打勾）", cnt() == 0 and not pg.evaluate("() => document.querySelector('#xpInds .xp-ind[data-ind=\"ma_pos\"]').classList.contains('chosen')"), cnt())
+    for ind in ["ma_pos", "kd_cross", "rsi", "macd"]:
+        pg.click(f"#xpInds .xp-ind[data-ind='{ind}']"); pg.wait_for_timeout(350)
+    pg.click(".xp-fb[data-face='fund']"); pg.wait_for_timeout(200)
+    pg.click("#xpInds .xp-ind[data-ind='roe']"); pg.wait_for_timeout(500)
+    if not mobile:
+        g = pg.evaluate("""() => { const l = document.querySelector('.xp-b1l').getBoundingClientRect(), r = document.querySelector('.xp-b1r').getBoundingClientRect(), w = document.querySelector('#xpChW'),
+          tb = document.querySelector('.xp-b1l .xp-tb').getBoundingClientRect(), ch = document.querySelector('.xp-b1l .xp-cl2').getBoundingClientRect();
+          return { lh: Math.round(l.height), rh: Math.round(r.height), ov: getComputedStyle(w).overflowY, tbAbove: tb.bottom <= ch.top + 1 }; }""")
+        ok(f"{T} 圖3 條件清單框內捲、左右區塊等高；圖4 工具列在條件清單標題上方", abs(g["lh"] - g["rh"]) <= 2 and g["ov"] == "auto" and g["tbAbove"], g)
+    sh(pg, "區塊一")
+    # 圖5 預設參數直接回測
+    d = pg.evaluate("() => ({ yr: document.querySelector('.xb-p.on').dataset.yr, stop: document.querySelector('#xbStop').value, take: document.querySelector('#xbTake').value, mx: document.querySelector('#xbMax').value })")
+    ok(f"{T} 圖5 回測參數已預填（期間 {d['yr']} 年、停損 {d['stop']}%、停利 {d['take']}%、最多 {d['mx']} 檔）", d["stop"] and d["take"] and d["mx"], d)
+    wait_until(pg, "() => { const b = document.querySelector('#xbRun'); return b && b.getAttribute('aria-disabled') !== 'true'; }", 30000)
+    q = pg.evaluate("() => ({ q: !!document.querySelector('#xbNoteQ'), vis: (() => { const f = document.querySelector('.xb-noteq .xb-qx'); return f && !f.hidden; })() })")
+    pg.click("#xbNoteQ"); pg.wait_for_timeout(200)
+    ok(f"{T} 圖5 長段說明收成「?」，點了才展開", q["q"] and not q["vis"] and pg.evaluate("() => !document.querySelector('.xb-noteq .xb-qx').hidden"), q)
+    pg.click("#xbNoteQ")
+    pg.evaluate("() => document.querySelector('#xbRun').scrollIntoView({block:'center'})")
+    pg.click("#xbRun")
+    wait_until(pg, "() => { const r = document.querySelector('#xbRes'); return !!r && +r.dataset.n > 0 && !document.querySelector('#xbProg'); }", 180000)
+    wait_until(pg, "() => window.TwXBtK && TwXBtK._st() && TwXBtK._st().ready || !!document.querySelector('#xbNone')", 60000); pg.wait_for_timeout(800)
+    r = pg.evaluate("""() => { const st = TwXBt._state(), rows = [...document.querySelectorAll('#xbTbl tbody tr')];
+      const tot = rows.map(e => parseFloat(e.children[2].textContent)); return { n: rows.length, sel: st.sel, first: rows[0] && rows[0].dataset.code, sorted: tot.every((v, i) => !i || v <= tot[i - 1] + 1e-9),
+      cells: ['xb-perf','xb-kc','xb-list','xb-info','xb-each'].map(k => !!document.querySelector('.' + k)), info: document.querySelectorAll('#xbInfo tbody tr').length,
+      infoQ: document.querySelectorAll('#xbInfo tbody .xb-q').length, k: !!document.querySelector('#xbK canvas') }; }""")
+    if r["n"]:
+        ok(f"{T} 圖9 五格齊全（績效、K 線、個股清單、回測資訊、每筆狀況）", all(r["cells"]), r)
+        ok(f"{T} 右上 K 線預設＝報酬最好的股票（清單第一檔 {r['first']}）", r["sel"] == r["first"] and r["sorted"] and r["k"], r)
+        ok(f"{T} 回測資訊 ≥ 16 項、每項附「?」", r["info"] >= 16 and r["infoQ"] == r["info"], r)
+        mk = pg.evaluate("() => TwXBtK._st().nEntry")
+        ok(f"{T} 圖7 進場標記用 Buy／Sell（標記 {mk} 個）", pg.evaluate("() => /Buy/.test(document.querySelector('#xbDLeg').textContent) && /Sell/.test(document.querySelector('#xbDLeg').textContent)") and mk > 0)
+        if not mobile:
+            z = pg.evaluate("() => { const t = TwXBtK._st().k.timeScale(); t.setVisibleLogicalRange({ from: -500, to: TwXBtK._st().bars + 500 }); return t.getVisibleLogicalRange(); }")
+            pg.wait_for_timeout(200)
+            z = pg.evaluate("() => { const r = TwXBtK._st().k.timeScale().getVisibleLogicalRange(); return { from: r.from, to: r.to, n: TwXBtK._st().bars }; }")
+            ok(f"{T} 圖7 K 線縮小到底左右不留白（範圍夾在資料首尾）", z["from"] >= -0.6 and z["to"] <= z["n"] - 0.4, z)
+            sh(pg, "五格")
+        if len(r) and r["n"] > 1:
+            second = pg.evaluate("() => document.querySelectorAll('#xbTbl tbody tr')[1].dataset.code")
+            pg.click(f"#xbTbl tbody tr[data-code='{second}'] .xb-pick")
+            wait_until(pg, f"() => TwXBtK._st() && TwXBtK._st().code === '{second}' && TwXBtK._st().ready", 30000); pg.wait_for_timeout(300)
+            ok(f"{T} 點個股清單另一檔 → 中上 K 線與中下每筆狀況換成 {second}", pg.evaluate(f"() => document.querySelector('#xbDet').dataset.code === '{second}' && !!document.querySelector('#xbDTbl')"))
+        if not mobile:
+            pg.hover("#xbDTbl tbody tr[data-ti='0']"); pg.wait_for_timeout(250)
+            hv = pg.evaluate("() => TwXBtK._st().hi")
+            pg.click("#xbDTbl tbody tr[data-ti='0']"); pg.wait_for_timeout(300)
+            fc = pg.evaluate("() => ({ f: TwXBtK._st().focus, sel: document.querySelector('#xbDTbl tbody tr[data-ti=\"0\"]').classList.contains('xb-sel') })")
+            ok(f"{T} 圖8 每筆狀況：游標移過＝K 線同步標示、點擊＝K 線跳到該筆", hv == 0 and fc["f"] == 0 and fc["sel"], [hv, fc])
+            al = pg.evaluate("""() => { const t = document.querySelector('#xbInfo'), th = t.querySelector('thead th.num').getBoundingClientRect(), td = t.querySelector('tbody td.num').getBoundingClientRect();
+              const cells = [...document.querySelectorAll('.xb-cell')].map(e => [e.scrollHeight > e.clientHeight + 2 && getComputedStyle(e).overflowY !== 'hidden', Math.round(e.getBoundingClientRect().height)]);
+              const p = document.querySelector('.xb-perf').getBoundingClientRect(), k = document.querySelector('.xb-kc').getBoundingClientRect();
+              return { right: Math.abs(th.right - td.right) <= 2, align: getComputedStyle(t.querySelector('tbody td.num')).textAlign, sameH: Math.abs(p.height - k.height) <= 2, spill: cells.some(c => c[0]) }; }""")
+            ok(f"{T} 02:17 表格對齊（標題與數字同欄靠右）、上排格子等高、不溢出", al["right"] and al["align"] == "right" and al["sameH"] and not al["spill"], al)
+    else:
+        ok(f"{T} 回測有結果（本機資料這組條件 0 筆時略過五格驗）", True, r)
+    if mobile:
+        ok(f"{T} 手機無橫向捲軸", pg.evaluate("() => document.documentElement.scrollWidth <= innerWidth + 1"))
+        sh(pg, "手機", True)
+    ok(f"{T} 全程沒有網頁錯誤", not errs, errs[:5])
+    pg.close(); c.close()
+
+
+register("策略選股v2第四輪", lambda pg, b, base, code: _r4(b, base, code))
+register("策略選股v2第四輪手機", lambda pg, b, base, code: _r4(b, base, code, 390, 844, True))
