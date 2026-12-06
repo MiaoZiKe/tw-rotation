@@ -188,7 +188,7 @@
   const SBY = {}; S_.forEach((s) => { SBY[s.id] = s; });
 
   /* ---------------- 狀態與資料 ---------------- */
-  const ST = { cat: 'fund', open: {}, info: {}, tab: null, face: 'tech', menu: false, editing: null, undo: null, msg: '' };
+  const ST = { cat: 'fund', open: {}, info: {}, tab: null, face: 'tech', tagf: { fund: '', tech: '', chip: '', news: '' }, indSel: null, menu: false, editing: null, undo: null, msg: '' };
   const HAVE = { ex: false, cand: false, streak: false, inst: false, theme: false };
   let R = [], RBY = {}, built = false, ASOF = '';
 
@@ -313,42 +313,44 @@
   function shell(root) {
     root.innerHTML = `
       <div class="sl-head"><h2>選股策略：四個面向的條件篩選 ${LEGAL}</h2></div>
-      <div class="xp-tabw" id="xpTabW"><div class="nbsw xp-tabs" id="xpTabs" role="tablist" aria-label="策略選股頁籤"></div>
-        <div class="xp-menu" id="xpMenu" role="menu" aria-label="這一頁的動作" hidden><button type="button" role="menuitem" data-xren="1">重新命名</button><button type="button" role="menuitem" class="danger" data-xdel="1">刪除這一頁</button></div></div>
-      <div class="xp-tnote" id="xpTNote" role="note"></div>
+      <div class="xp-tabw" id="xpTabW"><div class="xp-tabs" id="xpTabs"></div>
+        <div class="xp-tnote" id="xpTNote" role="note"></div></div>
       <div class="nbbody xp-body" id="xpBody"></div>`;
     root.onclick = onClick; root.ondblclick = onDbl; root.onkeydown = onKey;
   }
+  /* 12-06 Andy：「頁籤列 主頁｜我的策略1 ⋯｜＋ 改成一個下拉清單」：一顆按鈕顯示目前頁，點開清單＝主頁、每個我的策略、＋新增、（我的策略頁才有）重新命名／刪除。
+     順序＝建立順序、新增接最後，不重排（12-02 站主排好的順序固定規則）；數量上限仍是 explore.my.n。 */
   function paintTabs() {
     const bar = $('#xpTabs'); if (!bar) return;
-    const sx = bar.scrollLeft, tabs = XT().list(), cur = ST.tab;
+    const tabs = XT().list(), cur = ST.tab, ct = cur ? XT().get(cur) : null;
     const lim = XT().why(), cap = XT().cap();
-    bar.innerHTML = `<button type="button" class="xptab${!cur ? ' on' : ''}" role="tab" aria-selected="${!cur}" data-home="1" title="主頁：四個面向的預設策略（唯讀）">主頁</button>`
-      + tabs.map((t) => {
-        const on = cur === t.id;
-        if (ST.editing === t.id) return `<span class="xptab xpedit on" data-tab="${esc(t.id)}"><input id="xpRename" value="${esc(t.name)}" maxlength="${XT().MAX_NAME}" aria-label="新的策略名稱"></span>`;
-        return `<button type="button" class="xptab${on ? ' on hasmore' : ''}" role="tab" aria-selected="${on}" data-tab="${esc(t.id)}" title="${esc(t.name)}（${t.conds.length} 條條件）"><span class="xpn">${esc(t.name)}</span> <em>${t.conds.length}</em></button>`
-          + (on ? `<button type="button" class="xpmore" id="xpMore" aria-haspopup="menu" aria-expanded="${ST.menu}" aria-controls="xpMenu" aria-label="「${esc(t.name)}」：重新命名或刪除這一頁" title="重新命名／刪除這一頁">⋯</button>` : '');
-      }).join('')
-      + `<button type="button" class="xpnew" id="xpNew" aria-label="新增我的策略頁籤" ${lim ? 'aria-disabled="true" disabled' : ''} title="${esc(lim || '新增一個我的策略頁籤')}">＋</button>`;
-    bar.scrollLeft = sx;
+    const cname = ct ? ct.name : '主頁';
+    const inner = ST.editing && ct
+      ? `<span class="xpedit"><input id="xpRename" value="${esc(ct.name)}" maxlength="${XT().MAX_NAME}" aria-label="新的策略名稱"></span>`
+      : `<button type="button" class="xp-sel" id="xpSel" aria-haspopup="menu" aria-expanded="${ST.menu}" aria-controls="xpMenu" title="切換主頁或我的策略"><span class="xpn">${esc(cname)}</span>${ct ? `<em>${ct.conds.length} 條</em>` : '<em>預設</em>'}<i aria-hidden="true">▾</i></button>`;
+    const item = (attr, label, on, extra) => `<button type="button" role="menuitem" class="xpi${on ? ' on' : ''}${extra || ''}" ${attr}>${label}</button>`;
+    bar.innerHTML = `<span class="xp-sl">策略頁</span>${inner}
+      <div class="xp-menu" id="xpMenu" role="menu" aria-label="策略頁清單" hidden>
+        ${item('data-home="1"', '主頁<small>四個面向的預設策略（唯讀）</small>', !cur)}
+        ${tabs.map((t) => item(`data-tab="${esc(t.id)}"`, `${esc(t.name)}<small>${t.conds.length} 條條件</small>`, cur === t.id)).join('')}
+        <div class="xp-sep" role="separator"></div>
+        <button type="button" role="menuitem" class="xpi xpnew" id="xpNew" ${lim ? 'aria-disabled="true" disabled' : ''} title="${esc(lim || '新增一個我的策略')}">＋ 新增我的策略${lim ? `<small>${esc(lim)}</small>` : ''}</button>
+        ${ct ? `<button type="button" role="menuitem" class="xpi" data-xren="1">重新命名這一頁</button><button type="button" role="menuitem" class="xpi danger" data-xdel="1">刪除這一頁</button>` : ''}
+      </div>`;
     const note = $('#xpTNote');
     if (note) {
-      const nOk = !lim ? (cap !== Infinity ? `已建立 ${tabs.length}／${cap} 個我的策略頁籤` : '') : lim;
+      const nOk = !lim ? (cap !== Infinity ? `已建立 ${tabs.length}／${cap} 個我的策略` : '') : lim;
       note.innerHTML = `${ST.undo ? `<span class="xp-undo" id="xpUndo">已刪除「${esc(ST.undo.tab.name)}」<button type="button" id="xpUndoGo">復原</button></span>` : ''}${ST.msg ? `<span class="xp-msg" role="status">${esc(ST.msg)}</span>` : ''}<span class="xp-lim">${esc(nOk)}</span>`;
     }
     if (ST.menu) openMenu();
     const ri = $('#xpRename'); if (ri) { ri.focus({ preventScroll: true }); ri.select(); ri.addEventListener('blur', () => finishRename(true)); }
   }
   function openMenu() {
-    const m = $('#xpMenu'), b = $('#xpMore'), w = $('#xpTabW'); if (!m || !b || !w) { ST.menu = false; return; }
+    const m = $('#xpMenu'), b = $('#xpSel'); if (!m || !b) { ST.menu = false; return; }
     ST.menu = true; m.hidden = false; b.setAttribute('aria-expanded', 'true');
-    const wr = w.getBoundingClientRect(), br = b.getBoundingClientRect(), mw = m.offsetWidth;
-    m.style.top = `${Math.round(br.bottom - wr.top + 4)}px`;
-    m.style.left = `${Math.round(Math.max(0, Math.min(br.left - wr.left, wr.width - mw)))}px`;
     const a = App(); if (a.dismissable) a.dismissable(m, closeMenu, { also: [b] });
   }
-  function closeMenu() { ST.menu = false; const m = $('#xpMenu'), b = $('#xpMore'); if (m) m.hidden = true; if (b) b.setAttribute('aria-expanded', 'false'); }
+  function closeMenu() { ST.menu = false; const m = $('#xpMenu'), b = $('#xpSel'); if (m) m.hidden = true; if (b) b.setAttribute('aria-expanded', 'false'); }
   function finishRename(save) {
     const id = ST.editing; if (!id) return;
     const inp = $('#xpRename'); ST.editing = null;
@@ -356,7 +358,7 @@
     paintTabs();
   }
   function onDbl(e) {
-    const t = e.target.closest('.xptab[data-tab]'); if (!t || t.classList.contains('xpedit') || !ST.tab || t.dataset.tab !== ST.tab) return;
+    const t = e.target.closest('#xpSel'); if (!t || !ST.tab) return;
     ST.editing = ST.tab; closeMenu(); paintTabs();
   }
   function onKey(e) {
@@ -391,18 +393,31 @@
     const el = $(`.xp-blk[data-cat="${k}"] .xp-bs`); if (!el) return;
     const list = S_.filter((s) => s.cat === k);
     if (k === 'tech' && TS().barsState() !== 'ok' && TS().barsState() !== 'fail') { el.innerHTML = '<div class="sl-none sl-loading">技術面日 K 載入中…</div>'; return; }
-    el.innerHTML = list.map(cardHTML).join('');
-    upgrade(el);
+    const tg = ST.tagf[k] || '', shown = tg ? list.filter((s) => (s.tags || []).includes(tg)) : list;
+    el.innerHTML = shown.map(cardHTML).join('') || '<div class="sl-none">這個標籤下沒有策略</div>';
+    el.scrollTop = 0; upgrade(el);
+    paintTagRow(k);
+  }
+  /* 面向標頭右邊的篩選標籤：取該面向內所有策略的條件類別（s.tags）去重，依出現順序排；一列可橫向捲動，不換行撐高標頭 */
+  function tagsOf(k) { const out = []; S_.filter((s) => s.cat === k).forEach((s) => (s.tags || []).forEach((t) => { if (!out.includes(t)) out.push(t); })); return out; }
+  function paintTagRow(k) {
+    const row = $(`.xp-blk[data-cat="${k}"] .xp-tags`); if (!row) return;
+    const cur = ST.tagf[k] || '';
+    row.innerHTML = `<button type="button" class="xp-tg${cur ? '' : ' on'}" data-cat="${k}" data-tag="" aria-pressed="${!cur}">全部</button>`
+      + tagsOf(k).map((t) => `<button type="button" class="xp-tg${cur === t ? ' on' : ''}" data-cat="${k}" data-tag="${esc(t)}" aria-pressed="${cur === t}">${esc(t)}</button>`).join('');
+    const n = $(`.xp-blk[data-cat="${k}"] .sl-secn`), all = S_.filter((s) => s.cat === k).length, sh = cur ? S_.filter((s) => s.cat === k && (s.tags || []).includes(cur)).length : all;
+    if (n) n.textContent = cur ? `${sh}／${all} 個策略` : `${all} 個策略`;
   }
   async function paintHome() {
     const body = $('#xpBody'); if (!body) return;
     const cats = CATS.filter((c) => c[0] !== 'all');
     body.innerHTML = `<div class="xp-home" id="slGrid">${cats.map(([k, en, zh, q]) => `<section class="xp-blk sl-sec" data-cat="${k}" aria-label="${esc(zh)}">
-        <h3 class="sl-sech xp-bh" title="${esc(q)}"><span class="sl-ici sl-c-${k}">${icon(k)}</span>${esc(zh)}<em class="sl-secn">${S_.filter((s) => s.cat === k).length} 個策略</em></h3>
+        <div class="xp-bhw"><h3 class="sl-sech xp-bh" title="${esc(q)}"><span class="sl-ici sl-c-${k}">${icon(k)}</span>${esc(zh)}<em class="sl-secn">${S_.filter((s) => s.cat === k).length} 個策略</em></h3>
+        <div class="xp-tags" role="group" aria-label="${esc(zh)}篩選標籤"></div></div>
         <div class="xp-bs" tabindex="0" role="region" aria-label="${esc(zh)}策略卡，可上下捲動"></div></section>`).join('')}</div>
       <p class="xp-foot xp-legal">名單僅為依上列條件機械篩出的統計結果，不是推薦標的，不代表任何買進或賣出建議，也不表示這些股票未來表現較佳。</p>
       <p class="xp-foot">預設條件唯讀；想自己調，按卡片上的「複製到我的策略」，或按上面「＋」從空白開始</p>`;
-    cats.forEach(([k]) => paintBlock(k));
+    cats.forEach(([k]) => { ST.tagf[k] = ''; paintBlock(k); });
     if (TS().barsState() !== 'ok' && TS().barsState() !== 'fail') {
       const seq = SHOW_SEQ; await ensureBars();
       if (seq === SHOW_SEQ && $('.xp-home')) { paintBlock('tech'); }
@@ -419,21 +434,28 @@
   function faceCount(f) { return (window.TwCombo ? window.TwCombo.conds(tabKey()) : []).filter((c) => TS().faceOf(c) === f).length; }
   function facesHTML() {
     const lim = window.TwCombo ? window.TwCombo.full() : false;
-    const f = ST.face;
-    return `<div class="xp-faces" id="xpFaces" role="tablist" aria-label="四個面向">${FACES.map(([k, zh]) => `<button type="button" class="xp-fb${f === k ? ' on' : ''}" role="tab" aria-selected="${f === k}" data-face="${k}"><span class="sl-ici sl-c-${k}">${icon(k)}</span>${zh}${faceCount(k) ? ` <em>已選 ${faceCount(k)} 條</em>` : ''}</button>`).join('')}</div>
-      <div class="xp-inds" id="xpInds" aria-label="${esc((FACES.find((x) => x[0] === f) || [])[1] || '')}指標">${faceList(f).map(([id, t]) => `<button type="button" class="xp-ind" data-ind="${esc(id)}"${lim ? ' disabled' : ''} title="${esc(lim ? '條件數已達上限' : `加入條件：${t}`)}">＋ ${esc(t.replace('（可選期間）', ''))}</button>`).join('')}</div>`;
+    const f = ST.face, sel = ST.indSel && ST.indSel.face === f ? ST.indSel.id : '';
+    return `<div class="xp-col xp-c1"><div class="xp-cl">面向</div><div class="xp-faces" id="xpFaces" role="tablist" aria-label="四個面向">${FACES.map(([k, zh]) => `<button type="button" class="xp-fb${f === k ? ' on' : ''}" role="tab" aria-selected="${f === k}" data-face="${k}"><span class="sl-ici sl-c-${k}">${icon(k)}</span><span class="xpn">${zh}</span>${faceCount(k) ? `<em>已選 ${faceCount(k)} 條</em>` : '<em class="z">已選 0 條</em>'}</button>`).join('')}</div></div>
+      <div class="xp-col xp-c2"><div class="xp-cl">${esc((FACES.find((x) => x[0] === f) || [])[1] || '')}指標</div><div class="xp-inds" id="xpInds" aria-label="${esc((FACES.find((x) => x[0] === f) || [])[1] || '')}指標">${faceList(f).map(([id, t]) => `<button type="button" class="xp-ind${sel === id ? ' on' : ''}" data-ind="${esc(id)}" aria-pressed="${sel === id}"${lim ? ' disabled' : ''} title="${esc(lim ? '條件數已達上限' : `設定「${t.replace('（可選期間）', '')}」的參數`)}">＋ ${esc(t.replace('（可選期間）', ''))}</button>`).join('')}</div></div>`;
   }
   function paintFaces() { const el = $('#xpFacesW'); if (el) el.innerHTML = facesHTML(); }
   /* 回測區塊（第 D 批）：內容在 site/explore_bt.js（TwXBt）；沒載入時退回舊佔位框，免得整頁壞掉 */
   let NMAP = null, NMAP_N = -1;
   const nameOf = (code) => { if (!NMAP || NMAP_N !== R.length) { NMAP = {}; R.forEach((r) => { NMAP[r.code] = r.name; }); NMAP_N = R.length; } return NMAP[code] || ''; };
   const btCtx = () => ({ tabId: () => ST.tab || '', conds: () => (window.TwCombo ? window.TwCombo.conds(tabKey()) : []), nameOf });
+  const btRHTML = () => (window.TwXBt && window.TwXBt.htmlR ? window.TwXBt.htmlR() : '');
+  /* 12-06 Andy 圖5 版面：上區三欄（面向｜指標｜參數）＋下緣一列工具；下區兩欄（左：回測參數＋條件鏈＋名單；右：回測績效）。
+     手機（≤640）由 site/m4/20261206-explore-v2-layout.css 改成單欄逐層。 */
+  const layoutHTML = (p) => `<div class="xp-top"><div class="xp-fw" id="xpFacesW">${facesHTML()}</div>
+      <div class="xp-col xp-c3 xp-pane"><div class="xp-cl">參數設定</div>${p.pop}</div>
+      <div class="xp-tb">${p.foot}</div></div>
+    <div class="xp-bot"><div class="xp-bl">${btHTML()}${p.chips}${p.res}</div><div class="xp-br">${btRHTML()}</div></div>`;
   const btHTML = () => (window.TwXBt ? window.TwXBt.html(btCtx()) : '<div class="xp-bt" id="xpBt" aria-label="回測"><div class="xp-bth"><b>回測</b><span>載入中</span></div></div>');
   async function paintMy() {
     const body = $('#xpBody'); if (!body) return;
-    body.innerHTML = `<div class="xp-my"><div class="xp-faces-w" id="xpFacesW"></div><section class="sl-combo" id="slCombo" aria-label="我的策略條件"></section></div>`;
+    ST.indSel = null;
+    body.innerHTML = `<div class="xp-my"><section class="sl-combo" id="slCombo" aria-label="我的策略條件"></section></div>`;
     if (window.TwCombo) window.TwCombo.mount(comboCtx());
-    paintFaces();
     if (window.TwXBt) window.TwXBt.mount();
   }
 
@@ -475,7 +497,7 @@
   /* ★ 2026-12-04 組合篩選區塊（site/strategy_combo.js）。v2：每個「我的策略」頁籤一份條件，cat＝'tab:<id>' */
   const comboCtx = () => ({ asof: () => ASOF, cat: () => (ST.tab ? tabKey() : 'all'), App, R: () => R, logo, spark, chgCls, chgTxt, upgrade, condsOf,
     strategies: () => S_, tabGet: (id) => XT().get(id), tabSave: (id) => { const t = XT().get(id); if (t) XT().setConds(id, t.conds); paintFaces(); paintTabs(); if (window.TwXBt) window.TwXBt.refresh(); },
-    tabName: (id) => { const t = XT().get(id); return t ? t.name : '我的策略'; }, mid: btHTML });
+    tabName: (id) => { const t = XT().get(id); return t ? t.name : '我的策略'; }, mid: btHTML, layout: layoutHTML, draftChanged: () => { ST.indSel = window.TwCombo && window.TwCombo.hasDraft() ? ST.indSel : null; paintFaces(); } });
   /* 名單變動通知：不進選股頁也能比對（combo 開著通知時，網站載入後在背景呼叫） */
   async function bootCheck() { try { if (!R.length) await loadAll(); window.TwCombo.checkAll(comboCtx()); } catch (e) { /* 略 */ } }
   function paintCard(id) {
@@ -564,12 +586,20 @@
   function onClick(e) {
     /* ---- v2 頁籤列 ---- */
     if (e.target.closest('#xpUndoGo')) { const r = ST.undo; ST.undo = null; if (r && XT().restore(r)) { location.hash = tabHash(r.tab.id); } else paintTabs(); return; }
-    const hm = e.target.closest('.xptab[data-home]'); if (hm) { closePop(); closeMenu(); location.hash = HOME_HASH; return; }
-    const tb = e.target.closest('button.xptab[data-tab]'); if (tb) { closePop(); closeMenu(); if (tb.dataset.tab !== ST.tab) location.hash = tabHash(tb.dataset.tab); return; }
-    if (e.target.closest('#xpMore')) { if (ST.menu) closeMenu(); else openMenu(); return; }
+    const hm = e.target.closest('.xpi[data-home]'); if (hm) { closePop(); closeMenu(); if (ST.tab) location.hash = HOME_HASH; else paintTabs(); return; }
+    const tb = e.target.closest('.xpi[data-tab]'); if (tb) { closePop(); closeMenu(); if (tb.dataset.tab !== ST.tab) location.hash = tabHash(tb.dataset.tab); else paintTabs(); return; }
+    if (e.target.closest('#xpSel')) { if (ST.menu) closeMenu(); else openMenu(); return; }
     if (e.target.closest('[data-xren]')) { closeMenu(); ST.editing = ST.tab; paintTabs(); return; }
     if (e.target.closest('[data-xdel]')) { delTab(); return; }
     if (e.target.closest('#xpNew')) { if (!XT().why()) newTab(); return; }
+    /* 手機：面向方塊整塊可收合（預設收起，點標頭展開） */
+    const bh = e.target.closest('.xp-bhw .xp-bh'); if (bh && window.matchMedia && window.matchMedia('(max-width:640px)').matches) { const bl = bh.closest('.xp-blk'); bl.classList.toggle('open'); bh.setAttribute('aria-expanded', bl.classList.contains('open')); return; }
+    /* ---- 主頁面向標頭的篩選標籤：點了只留該標籤的策略卡，再點取消；「全部」清除 ---- */
+    const tg = e.target.closest('.xp-tg'); if (tg) {
+      const k = tg.dataset.cat, v = tg.dataset.tag || '';
+      ST.tagf[k] = v && ST.tagf[k] !== v ? v : '';
+      paintBlock(k); return;
+    }
     const cp = e.target.closest('.xp-copy'); if (cp) {
       const s = SBY[cp.dataset.copy]; if (!s || copyWhy(s)) return;
       closePop();
@@ -584,7 +614,8 @@
     const fb = e.target.closest('.xp-fb'); if (fb) { ST.face = fb.dataset.face; paintFaces(); return; }
     const ind = e.target.closest('.xp-ind'); if (ind) {
       if (ind.disabled || !window.TwCombo) return;
-      if (window.TwCombo.addCond(ST.face, ind.dataset.ind)) paintFaces();
+      if (window.TwCombo.draftStart(ST.face, ind.dataset.ind)) { ST.indSel = { face: ST.face, id: ind.dataset.ind }; paintFaces(); }
+      if (window.matchMedia && window.matchMedia('(max-width:640px)').matches) { const pn = $('#cbPop'); if (pn && pn.scrollIntoView) pn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
       return;
     }
     const ib = e.target.closest('.sl-i'); if (ib) {

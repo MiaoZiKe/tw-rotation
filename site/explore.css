@@ -460,3 +460,61 @@
 #v-explore .xb-csv{height:34px;padding:0 var(--sp-4);border:1px solid var(--cyan);border-radius:8px;background:var(--panel-2);color:var(--cyan);font-size:13px;font-weight:700;cursor:pointer}
 #v-explore .xb-csv[aria-disabled="true"]{opacity:.45;cursor:not-allowed;color:var(--ink-3);border-color:var(--line-2)}
 
+
+/* ===== 2026-12-06 策略選股 v2 排版（Andy 12-06 截圖 圖1～圖5）=====
+   ① 主頁面向標頭右側放篩選標籤（一列橫向捲動，不換行撐高）；② 結果表撐滿容器；③ 頁籤列改單一下拉；
+   ④ 我的策略：上區三欄（面向｜指標｜參數）＋工具列，下區兩欄（左：回測參數＋條件鏈＋名單，右：回測績效）。
+   手機（≤640）在 site/m4/20261206-explore-v2-layout.css，這裡不寫手機規則（手機改動不得影響桌機）。 */
+#v-explore .xp-bhw{display:flex;align-items:center;gap:var(--sp-3);flex:none;min-width:0;margin:0 0 var(--sp-2);border-bottom:1px solid var(--line)}
+#v-explore .xp-bhw .xp-bh{flex:none;margin:0;border-bottom:0;padding-bottom:var(--sp-2)}
+#v-explore .xp-tags{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;padding:0 2px var(--sp-2);scrollbar-width:thin}
+#v-explore .xp-tg{flex:none;height:26px;padding:0 10px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel-2);color:var(--ink-2);font-size:12px;cursor:pointer;white-space:nowrap}
+#v-explore .xp-tg:hover{border-color:var(--cyan);color:var(--cyan)}
+#v-explore .xp-tg.on{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 12%,var(--panel));color:var(--cyan);font-weight:700}
+/* 結果表：跟上方容器同寬，條件欄依容器平均分配（不再 fit-content 只占一半） */
+#v-explore .cb-tw{width:100%}
+#v-explore .cb-t{width:100%;max-width:none}
+/* 頁籤下拉 */
+#v-explore .xp-tabw{display:block;margin:var(--sp-3) 0 var(--sp-2)}
+#v-explore .xp-tabs{position:relative;display:flex;align-items:center;gap:var(--sp-2);min-height:40px}
+#v-explore .xp-sl{font-size:13px;font-weight:700;color:var(--ink-2)}
+#v-explore .xp-sel{display:inline-flex;align-items:center;gap:var(--sp-2);height:36px;min-width:200px;max-width:320px;padding:0 var(--sp-3);border:1px solid var(--cyan);border-radius:var(--r-sm,8px);background:var(--panel);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+#v-explore .xp-sel .xpn{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-explore .xp-sel em{font-style:normal;font-size:12px;font-weight:400;color:var(--ink-3)}
+#v-explore .xp-sel i{font-style:normal;color:var(--cyan)}
+#v-explore .xpedit input{height:36px;width:220px;padding:0 var(--sp-3);border:1px solid var(--cyan);border-radius:var(--r-sm,8px);background:var(--panel);color:var(--ink);font-size:14px}
+#v-explore .xp-tabs .xp-menu{top:calc(100% + 4px);left:calc(var(--xp-slw,64px) + 8px);min-width:260px}
+#v-explore .xp-menu .xpi{flex-wrap:wrap;height:auto;min-height:36px;padding:6px 14px}
+#v-explore .xp-menu .xpi small{flex-basis:100%;font-size:11.5px;color:var(--ink-3)}
+#v-explore .xp-menu .xpi.on{color:var(--cyan);font-weight:700}
+#v-explore .xp-menu .xpi:disabled{opacity:.5;cursor:not-allowed}
+#v-explore .xp-menu .xp-sep{height:1px;margin:4px 0;background:var(--line-2)}
+#v-explore .xp-tabw .xp-tnote{display:inline-flex;margin:0 0 0 auto}
+#v-explore .xp-tabs{padding-right:0}
+/* 我的策略：上區三欄 */
+#v-explore .xp-top{display:grid;grid-template-columns:minmax(190px,.7fr) minmax(220px,1fr) minmax(300px,1.6fr);gap:var(--sp-3);padding:var(--sp-3);border:1px solid var(--line-2);border-radius:14px;background:var(--panel)}
+#v-explore .xp-fw{display:contents}
+#v-explore .xp-col{display:flex;flex-direction:column;min-width:0;min-height:0}
+#v-explore .xp-cl{flex:none;margin:0 0 var(--sp-2);font-size:12px;font-weight:700;color:var(--ink-3)}
+#v-explore .xp-faces{flex-direction:column;flex-wrap:nowrap;gap:var(--sp-2)}
+#v-explore .xp-fb{width:100%;height:44px;justify-content:flex-start}
+#v-explore .xp-fb .xpn{flex:1;text-align:left}
+#v-explore .xp-fb em.z{color:var(--ink-3)}
+#v-explore .xp-inds{flex-direction:column;flex-wrap:nowrap;gap:6px;margin:0;max-height:272px;padding:2px 4px 2px 2px}
+#v-explore .xp-ind{flex:none;width:100%;height:34px;border-radius:var(--r-sm,8px);text-align:left;overflow:hidden;text-overflow:ellipsis}
+#v-explore .xp-ind.on{border-color:var(--cyan);color:var(--cyan);font-weight:700;background:color-mix(in srgb,var(--cyan) 10%,var(--panel))}
+#v-explore .xp-pane .cb-pop{position:static;width:auto;box-shadow:none;border:1px solid var(--line-2);border-radius:10px;padding:var(--sp-3);background:var(--panel-2);flex:1;min-height:120px;max-height:272px;overflow-y:auto}
+#v-explore .xp-pane .cb-pop.cb-idle{border-style:dashed}
+#v-explore .xp-pane .cb-idle-t{margin:0;font-size:13px;line-height:1.7;color:var(--ink-3)}
+#v-explore .xp-pane .cb-go{border-color:var(--cyan);background:var(--cyan);color:var(--bg,#0b1020);font-weight:700}
+#v-explore .xp-tb{grid-column:1/-1;padding-top:var(--sp-2);border-top:1px solid var(--line)}
+#v-explore .xp-tb .cb-foot{margin:0}
+#v-explore .xp-tb .cb-ntn{margin:4px 0 0}
+/* 下區兩欄 */
+#v-explore .xp-bot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-3);margin-top:var(--sp-3);align-items:start}
+#v-explore .xp-bl,#v-explore .xp-br{min-width:0}
+#v-explore .xp-bl .xp-bt{margin-top:0}
+#v-explore .xp-br .xp-btr{margin:0}
+#v-explore .xp-br .xb-hdr{display:flex;align-items:center;gap:var(--sp-3);min-height:36px;cursor:default}
+#v-explore .xp-bl .xb-cv,#v-explore .xp-br .xb-cv{height:280px}
+#v-explore .xp-br .xb-cards{grid-template-columns:repeat(3,minmax(0,1fr))}

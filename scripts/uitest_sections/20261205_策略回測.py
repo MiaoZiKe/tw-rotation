@@ -191,7 +191,7 @@ def t_strat_bt_1205(b, base, code):
     pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(base + "#explore", wait_until="domcontentloaded")
     wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwXTabs && !!document.querySelector('#xpNew')", 40000)
-    pg.tap("#xpNew"); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#xbTog')", 30000); pg.wait_for_timeout(600)
+    xp_new(pg, tap=True); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#xbTog')", 30000); pg.wait_for_timeout(600)
     m = pg.evaluate("""() => ({ hx: document.documentElement.scrollWidth - document.documentElement.clientWidth, open: document.querySelector('#xbTog').getAttribute('aria-expanded'),
       hidden: document.querySelector('#xbBody').hidden, sum: document.querySelector('#xbSum').innerText })""")
     _bt_ok(f"{T} 手機 390：回測區預設收起（顯示摘要一行「{m['sum'][:24]}」）、無橫向捲軸", m["open"] == "false" and m["hidden"] and m["hx"] <= 0, m)

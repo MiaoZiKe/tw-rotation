@@ -167,11 +167,17 @@
       <div id="xbDetBox">${st.sel && res.byCode[st.sel] && window.TwXBtK ? window.TwXBtK.html(st.sel, res, nameOf) : ''}</div>
       <h4 class="xb-h">逐筆交易<small class="xb-hs">　點某一檔 → 上方展開 K 線進出場標記與回撤</small></h4>${tradesHTML(res)}`;
   }
-  const bodyHTML = () => `<div class="xb-set" id="xbSet">${settingHTML()}</div>${blockHTML()}${condNoteHTML()}${progHTML()}<div id="xbRes" data-n="${S().n || 0}">${resultHTML()}</div><p class="xb-note">${NOTE}</p>`;
+  /* 12-06 排版（Andy 圖5）：左欄＝回測參數＋法遵說明（接著是條件鏈與名單，由 explore.js 排）；右欄＝績效卡、前後兩段、K 線與回撤、逐筆交易 */
+  const bodyHTML = () => `<div class="xb-set" id="xbSet">${settingHTML()}</div>${blockHTML()}${condNoteHTML()}${progHTML()}<p class="xb-note">${NOTE}</p>`;
+  const bodyRHTML = () => `<div id="xbRes" data-n="${S().n || 0}">${resultHTML()}</div>`;
   function html() {
     const st = S(); if (st.open == null) st.open = (window.innerWidth || 1024) > 640;
     return `<div class="xp-bt xp-bt-on" id="xpBt" aria-label="回測"><button type="button" class="xp-bth xb-hd" id="xbTog" aria-expanded="${st.open}"><b>回測</b><span id="xbSum">${esc(summaryLine())}</span><i aria-hidden="true">${st.open ? '收起' : '展開'}</i></button>
       <div class="xb-body" id="xbBody"${st.open ? '' : ' hidden'}>${bodyHTML()}</div></div>`;
+  }
+  function htmlR() {
+    const st = S(); if (st.open == null) st.open = (window.innerWidth || 1024) > 640;
+    return `<div class="xp-bt xp-btr" id="xpBtR" aria-label="回測績效"${st.open ? '' : ' hidden'}><div class="xb-hd xb-hdr"><b>回測績效</b><span>績效卡、前後兩段、淨值與回撤、逐筆交易</span></div>${bodyRHTML()}</div>`;
   }
   function summaryLine() {
     const st = S();
@@ -220,7 +226,7 @@
   }
   function sum() { const e = $('#xbSum'); if (e) e.textContent = summaryLine(); }
   function repaintRes() { const e = $('#xbRes'); if (!e) return; e.dataset.n = String(S().n || 0); e.innerHTML = resultHTML(); drawChart(); sum(); mountDet(); }
-  function repaintProg() { const p = $('#xbProg'), h = progHTML(); if (p) { if (h) p.outerHTML = h; else p.remove(); } else if (h) { const r = $('#xbRes'); if (r) r.insertAdjacentHTML('beforebegin', h); } }
+  function repaintProg() { const p = $('#xbProg'), h = progHTML(); if (p) { if (h) p.outerHTML = h; else p.remove(); } else if (h) { const r = $('#xbCNote'); if (r) r.insertAdjacentHTML('afterend', h); } }
   function refreshRunBtn() { const b = $('#xbRun'), w = $('#xbWhy'); if (!b) return; const no = whyNo(); b.toggleAttribute('aria-disabled', !!no); if (b.getAttribute('aria-disabled') !== 'true') b.removeAttribute('aria-disabled'); if (w && no) w.textContent = no; }
 
   /* 條件名片反灰＋寫原因（title 與下方清單同一句） */
@@ -274,10 +280,10 @@
   function bind() {
     if (bound) return; bound = true;
     document.addEventListener('click', (e) => {
-      const root = e.target.closest && e.target.closest('#xpBt'); if (!root) return;
+      const root = e.target.closest && e.target.closest('#xpBt, #xpBtR'); if (!root) return;
       const st = S(), t = e.target;
       let b;
-      if ((b = t.closest('#xbTog'))) { st.open = !st.open; b.setAttribute('aria-expanded', String(st.open)); const bd = $('#xbBody'); if (bd) bd.hidden = !st.open; b.querySelector('i').textContent = st.open ? '收起' : '展開'; if (st.open) drawChart(); return; }
+      if ((b = t.closest('#xbTog'))) { st.open = !st.open; b.setAttribute('aria-expanded', String(st.open)); const bd = $('#xbBody'); if (bd) bd.hidden = !st.open; const br = $('#xpBtR'); if (br) br.hidden = !st.open; b.querySelector('i').textContent = st.open ? '收起' : '展開'; if (st.open) drawChart(); return; }
       if ((b = t.closest('[data-yr]'))) {
         const v = b.dataset.yr === 'd' ? 'd' : +b.dataset.yr;
         if (b.getAttribute('aria-disabled') === 'true') { const w = $('#xbWhy'); if (w) w.textContent = b.title; return; }
@@ -307,6 +313,7 @@
   /* 外面（explore.js）呼叫：ctx＝{ tabId(), conds(), nameOf(code) } */
   window.TwXBt = {
     html: (ctx) => { CTX = ctx; bind(); return html(); },
+    htmlR: () => htmlR(),
     /* 組合區塊畫好之後呼叫：檢查條件、反灰；之後條件有變也靠 refresh（tabSave 會通知）＋ MutationObserver 補條件名片重畫 */
     mount() {
       if (obs) obs.disconnect();

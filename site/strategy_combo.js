@@ -25,7 +25,9 @@
     ftd: '目前連續（日）', big: '最新（週）', bw: '近 1 週', bigw: '目前連續（週）', b400: '最新（週）', b400w: '目前連續（週）', mg5: '近 5 日', ssr: '最新（日）',
     sbal: '最新（日）', r5: '近 5 日', n7: '近 7 日', nr: '近 7 日 ÷ 前 4 週', conf: '已公告', confd: '已公告', thh: '最新（日）', thu: '今日 − 5 日平均',
     exd: '已公告', npun: '最新（日）', ntc: '近 5 個交易日', bb: '近 90 日' };
-  const ST = { shown: {}, tok: 0, st: null, edit: -1 };
+  const ST = { shown: {}, tok: 0, st: null, edit: -1, draft: null };
+  /* 12-06 三欄版面：點指標先在右欄（參數欄）設定、按「加入」才真的多一條條件；草稿不在清單裡，編輯控件用 data-i="-1" 指它 */
+  const condAt = (cs, i) => (i < 0 ? (ST.draft && ST.draft.c) : cs[i]);
   let CTX = null;
   const $ = (s, r) => (r || document).querySelector(s);
 
@@ -147,11 +149,12 @@
   /* 就地編輯小視窗的內容：沿用同一套參數／比較／門檻／週期（期間）控件，data-i 對應第幾條 */
   function popHTML(c, i, cat) {
     cat = faceOf(c);
+    const dr = i < 0;
     const body = cat === 'tech' ? `<span class="cb-nm">${esc(TS().TYPES[c.t].name)}</span>${techTokens(c, i)}${tfSel(c, i)}` : fieldTokens(c, i);
     const note = cat === 'tech' ? tfNote(c) : '';
-    return `<div class="cb-r" data-i="${i}"><span class="cb-no">${i + 1}</span><div class="cb-rt">${body}</div>
+    return `<div class="cb-r" data-i="${i}"><span class="cb-no">${dr ? '＋' : i + 1}</span><div class="cb-rt">${body}</div>
       <div class="cb-err" role="alert"></div>${note ? `<div class="cb-note">${esc(note)}</div>` : ''}</div>
-      <div class="cb-pf"><span>改完即時重算</span><button type="button" class="cb-btn" id="cbDone">完成</button></div>`;
+      <div class="cb-pf">${dr ? '<span>設好參數後按「加入」，才會多一條條件</span><button type="button" class="cb-btn cb-go" id="cbDraftAdd">加入</button><button type="button" class="cb-btn" id="cbDraftX">取消</button>' : '<span>改完即時重算</span><button type="button" class="cb-btn" id="cbDone">完成</button>'}</div>`;
   }
   const NUMS = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫';
   function cardText(c) {
@@ -240,22 +243,38 @@
   }
   function placePop() {
     const root = $('#slCombo'), pop = $('#cbPop'), card = ST.edit >= 0 ? $(`.cb-card[data-i="${ST.edit}"]`) : null;
-    if (!pop || !root || !card) return;
+    if (!pop || !root || !card || pop.closest('.xp-pane')) return;
     const rr = root.getBoundingClientRect(), cr = card.getBoundingClientRect(), w = pop.offsetWidth;
     pop.style.left = `${Math.max(0, Math.min(cr.left - rr.left, rr.width - w))}px`;
     pop.style.top = `${cr.bottom - rr.top + 6}px`;
   }
   function paintPop(cat) {
     const pop = $('#cbPop'); if (!pop) return;
-    const c = ST.edit >= 0 ? conds(cat)[ST.edit] : null;
-    if (!c) { pop.hidden = true; pop.innerHTML = ''; ST.edit = -1; return; }
-    pop.innerHTML = popHTML(c, ST.edit, cat); pop.hidden = false; placePop();
+    const pane = !!pop.closest('.xp-pane');
+    const c = ST.draft ? ST.draft.c : ST.edit >= 0 ? conds(cat)[ST.edit] : null;
+    if (!c) {
+      ST.edit = -1;
+      if (pane) { pop.classList.add('cb-idle'); pop.innerHTML = '<p class="cb-idle-t">從左邊選面向、再選一個指標，這裡會出現它的參數設定；設好按「加入」才會多一條條件。點下方條件鏈上的字卡，也會在這裡修改它的參數。</p>'; pop.hidden = false; }
+      else { pop.hidden = true; pop.innerHTML = ''; }
+      return;
+    }
+    pop.classList.remove('cb-idle');
+    pop.innerHTML = popHTML(c, ST.draft ? -1 : ST.edit, cat); pop.hidden = false; placePop();
   }
   function paintAll(cat) {
     const root = $('#slCombo'); if (!root) return;
     const cs = conds(cat), c = cap(), full = c !== Infinity && total() >= c, lim = full || cs.length >= MAXC;
     const strat = CTX.strategies(cat);
     const tab = isTab(cat);
+    if (tab && CTX.layout) {
+      const foot = `<div class="cb-foot">
+        <select class="cb-sel" id="cbFrom" aria-label="從策略卡帶入"${c === 0 ? ' disabled' : ''}><option value="">從策略卡帶入…</option>${strat.map((s) => `<option value="${s.id}">${esc(SHORT[s.cat])}・${esc(s.name)}</option>`).join('')}</select>
+        <button type="button" class="cb-btn" id="cbClear"${cs.length ? '' : ' disabled'}>全部清除</button>
+        <label class="cb-nt${ncap() <= 0 || !cs.length ? ' off' : ''}"><input type="checkbox" id="cbNotify"${nOn(cat) ? ' checked' : ''}${ncap() <= 0 || !cs.length ? ' disabled' : ''}> 符合名單有變動時通知我</label>
+        <span class="cb-cap" id="cbCap" role="note">${esc(lim && !full ? `最多 ${MAXC} 條條件` : capNote(cat))}</span></div><div class="cb-ntn" id="cbNtNote" role="note">${esc(ntNote(cat))}</div>`;
+      root.innerHTML = CTX.layout({ foot, pop: '<div id="cbPop" class="cb-pop" role="region" aria-label="指標參數設定"></div>', chips: '<div class="cb-chips" id="cbChips"></div>', res: '<div id="cbRes" class="cb-res"></div>' });
+      paintView(cat); paintPop(cat); return;
+    }
     root.innerHTML = `${tab ? '' : `<div class="cb-head"><h3>自訂組合篩選：${esc(NAME[cat])}</h3>
         <small class="cb-legal">依公開資料計算、非推薦名次，不構成投資建議</small></div>`}
       <div class="cb-foot">
@@ -287,11 +306,12 @@
   function errOf(row, msg) { const el = $('.cb-err', row); if (el) el.textContent = msg || ''; row.classList.toggle('bad', !!msg); }
   function onInput(e) {
     const el = e.target.closest('input.cb-in'); if (!el || el.matches('.cb-nsadd')) return;
-    const cat = CTX.cat(), c = conds(cat)[+el.dataset.i]; if (!c) return;
+    const cat = CTX.cat(), c = condAt(conds(cat), +el.dataset.i); if (!c) return;
     const v = el.value === '' ? NaN : Number(el.value);
     if (el.dataset.v) c.v = v; else c.p[el.dataset.k] = v;
     const row = el.closest('.cb-r'), err = TS().validate(c);
     errOf(row, err); el.classList.toggle('bad', !!err);
+    if (+el.dataset.i < 0) return;   // 草稿：按「加入」前不寫入、不重算
     clearTimeout(timer); if (!err) timer = setTimeout(() => { persist(); paintView(cat); placePop(); }, 300);
   }
   function closeEdit(cat) { if (ST.edit < 0) return; ST.edit = -1; paintPop(cat || CTX.cat()); const ch = $('#cbChips'); if (ch) $$('.cb-card.on', ch).forEach((x) => { x.classList.remove('on'); const b = $('.cb-cbody', x); if (b) b.setAttribute('aria-expanded', 'false'); }); }
@@ -318,38 +338,42 @@
       TS().clone(CTX.condsOf(s)).slice(0, Math.max(0, room)).forEach((x) => { if (x.t !== 'f' && x.t !== 's') x.tf = 'D'; cs.push(x); });
       ST.edit = -1; persist(); paintAll(cat); refresh(cat); return;
     }
-    const c = cs[+el.dataset.i]; if (!c || !el.matches('select.cb-sel')) return;
+    const c = condAt(cs, +el.dataset.i); if (!c || !el.matches('select.cb-sel')) return;
     if (el.dataset.op) c.op = el.value;
     else if (el.dataset.tf) c.tf = el.value;
     else if (el.dataset.per) c.per = Number(el.value);
     else if (el.dataset.agg) c.agg = el.value;
     else if (el.dataset.k) c.p[el.dataset.k] = el.value;
-    const err = TS().validate(c); persist();
+    const err = TS().validate(c);
+    if (+el.dataset.i < 0) { if (err && !(el.dataset.tf)) { errOf(el.closest('.cb-r'), err); return; } paintPop(cat); return; }
+    persist();
     if (err && !(el.dataset.tf)) { errOf(el.closest('.cb-r'), err); return; }
     paintPop(cat); refresh(cat);
   }
   function onClick(e) {
     const cat = CTX.cat(), cs = conds(cat);
     const d = e.target.closest('.cb-x');
-    if (d) { cs.splice(+d.dataset.del, 1); ST.edit = -1; persist(); paintAll(cat); return; }
+    if (d) { cs.splice(+d.dataset.del, 1); ST.edit = -1; ST.draft = null; persist(); paintAll(cat); if (CTX.draftChanged) CTX.draftChanged(); return; }
     const ed = e.target.closest('.cb-cbody');
-    if (ed) { const i = +ed.dataset.edit; ST.edit = ST.edit === i ? -1 : i; paintView(cat); paintPop(cat); return; }
+    if (ed) { const i = +ed.dataset.edit; ST.draft = null; ST.edit = ST.edit === i ? -1 : i; paintView(cat); paintPop(cat); if (CTX.draftChanged) CTX.draftChanged(); return; }
+    if (e.target.closest('#cbDraftAdd')) { draftAdd(); return; }
+    if (e.target.closest('#cbDraftX')) { draftCancel(); return; }
     if (e.target.closest('#cbDone')) { closeEdit(cat); paintView(cat); return; }
     if (e.target.closest('#cbClear')) { cs.length = 0; ST.edit = -1; persist(); paintAll(cat); return; }
     if (e.target.closest('#cbMore')) { ST.shown[cat] = Math.min(SHOW_MAX, (ST.shown[cat] || SHOW0) + SHOW_STEP); paintView(cat); return; }
     const t = e.target.closest('.cb-chp');
     if (t) {
-      const c = cs[+t.dataset.nsto], n = +t.dataset.n, a = c.p.ns, k = a.indexOf(n);
+      const c = condAt(cs, +t.dataset.nsto), n = +t.dataset.n, a = c.p.ns, k = a.indexOf(n);
       if (k >= 0) a.splice(k, 1); else a.push(n);
-      a.sort((x, y) => x - y); persist(); paintPop(cat); paintView(cat); return;
+      a.sort((x, y) => x - y); if (+t.dataset.nsto >= 0) { persist(); paintView(cat); } paintPop(cat); return;
     }
     const ad = e.target.closest('[data-nsadd]');
     if (ad) {
-      const i = +ad.dataset.nsadd, inp = $(`.cb-nsadd[data-nsin="${i}"]`), n = Number(inp.value), c = cs[i], row = ad.closest('.cb-r');
+      const i = +ad.dataset.nsadd, inp = $(`.cb-nsadd[data-nsin="${i}"]`), n = Number(inp.value), c = condAt(cs, i), row = ad.closest('.cb-r');
       if (!Number.isInteger(n) || n < 2 || n > 250) return errOf(row, '均線週期要是 2 到 250 的整數');
       if (c.p.ns.includes(n)) return errOf(row, '這條均線已經選了');
       if (c.p.ns.length >= 6) return errOf(row, '最多選 6 條均線');
-      c.p.ns.push(n); c.p.ns.sort((x, y) => x - y); persist(); paintPop(cat); paintView(cat);
+      c.p.ns.push(n); c.p.ns.sort((x, y) => x - y); if (i >= 0) { persist(); paintView(cat); } paintPop(cat);
     }
   }
 
@@ -359,6 +383,20 @@
     if ((c !== Infinity && total() >= c) || cs.length >= MAXC) return false;
     cs.push(TS().newComboCond(face, id)); ST.edit = cs.length - 1; persist(); paintAll(cat); refresh(cat); return true;
   }
+  /* 三欄版面：選指標＝建一份草稿放進參數欄（還沒加入）；加入＝寫進條件清單；取消＝丟掉草稿 */
+  function draftStart(face, id) {
+    const cat = CTX.cat(); ST.edit = -1; ST.draft = { face, id, c: TS().newComboCond(face, id) };
+    paintView(cat); paintPop(cat); return true;
+  }
+  function draftAdd() {
+    const cat = CTX.cat(), cs = conds(cat), c = cap();
+    if (!ST.draft) return false;
+    const err = TS().validate(ST.draft.c); if (err) { const r = $('#cbPop .cb-r'); if (r) errOf(r, err); return false; }
+    if ((c !== Infinity && total() >= c) || cs.length >= MAXC) { const r = $('#cbPop .cb-r'); if (r) errOf(r, `最多 ${c !== Infinity ? c : MAXC} 條條件，已達上限`); return false; }
+    cs.push(ST.draft.c); ST.draft = null; ST.edit = -1; persist(); paintAll(cat); refresh(cat);
+    if (CTX.draftChanged) CTX.draftChanged(); return true;
+  }
+  function draftCancel() { ST.draft = null; ST.edit = -1; const cat = CTX.cat(); paintView(cat); paintPop(cat); if (CTX.draftChanged) CTX.draftChanged(); }
   /* 這一頁的條件已達上限？（指標按鈕要不要反灰） */
   function full() { if (!CTX) return false; const c = cap(); return (c !== Infinity && total() >= c) || conds(CTX.cat()).length >= MAXC; }
   function mount(ctx) {
@@ -371,14 +409,14 @@
     if (!ST.doc) {
       ST.doc = true;
       /* 點外面、按 Esc 收起編輯小視窗 */
-      document.addEventListener('pointerdown', (e) => { if (ST.edit >= 0 && !e.target.closest('#cbPop') && !e.target.closest('.cb-cbody') && $('#cbPop')) closeEdit(); }, true);
+      document.addEventListener('pointerdown', (e) => { if (ST.edit >= 0 && !e.target.closest('#cbPop') && !e.target.closest('.cb-cbody') && $('#cbPop') && !$('#cbPop').closest('.xp-pane')) closeEdit(); }, true);
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ST.edit >= 0 && $('#cbPop')) closeEdit(); });
       window.addEventListener('resize', placePop);
     }
     const cat = ctx.cat();
-    ST.edit = -1; paintAll(cat); refresh(cat); checkAll();
+    ST.edit = -1; ST.draft = null; paintAll(cat); refresh(cat); checkAll();
   }
   /* 開著通知的面向：網站載入約 5 秒後在背景載入選股資料並比對（不必先進選股頁） */
   setTimeout(() => { try { if (Object.keys(nf()).some((k) => nf()[k] && nf()[k].on) && window.TwExplore && window.TwExplore.bootCheck) window.TwExplore.bootCheck(); } catch (e) { /* 略 */ } }, 5000);
-  window.TwCombo = { checkAll, mount, conds: (cat) => conds(cat), run, cap, addCond, full, repaint: (cat) => { paintAll(cat); refresh(cat); } };
+  window.TwCombo = { checkAll, mount, draftStart, draftAdd, draftCancel, hasDraft: () => !!ST.draft, conds: (cat) => conds(cat), run, cap, addCond, full, repaint: (cat) => { paintAll(cat); refresh(cat); } };
 })();
