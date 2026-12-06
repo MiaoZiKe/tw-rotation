@@ -180,7 +180,7 @@ def t_strat_v2_1205(b, base, code):
     ok(f"{T} 切到「基本面」→ 指標換成基本面的（{fi[:4]}…），技術面指標不在", "roey" in fi and "ma_pos" not in fi, fi)
     xp_add(pg, "rsi")
     wait_until(pg, "() => { const e = document.querySelector('#cbCnt'); return !!e; }", 30000); pg.wait_for_timeout(600)
-    c1 = pg.evaluate("() => ({ chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, pop: !document.querySelector('#cbPop').hidden, n: +document.querySelector('#cbCnt').dataset.n, fb: document.querySelector('.xp-fb[data-face=\"tech\"]').textContent.replace(/\\s+/g, ''), tab: document.querySelector('#xpSel em').textContent.replace(/ 條/, '') })")
+    c1 = pg.evaluate("() => ({ chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, pop: !document.querySelector('#cbPop').hidden, n: +document.querySelector('#cbCnt').dataset.n, fb: document.querySelector('.xp-fb[data-face=\"tech\"]').textContent.replace(/\\s+/g, ''), tab: document.querySelector('.xp-tb1.on em').textContent.replace(/ 條/, '') })")
     ok(f"{T} 點指標「RSI」→ 多一張字卡並打開編輯小視窗、結果 {c1['n']} 家、面向鈕顯示「{c1['fb']}」、頁籤條件數 {c1['tab']}", c1["chips"] == 1 and c1["pop"] and c1["n"] > 0 and "已選1條" in c1["fb"] and c1["tab"] == "1", c1)
     # 改門檻 → 家數即時變
     pg.fill("#cbPop input.cb-v", "35"); pg.wait_for_timeout(1500)

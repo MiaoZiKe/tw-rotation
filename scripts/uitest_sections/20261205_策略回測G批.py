@@ -58,15 +58,16 @@ def t_strat_btg_1205(b, base, code):
     s2 = pg.evaluate("() => ({ short: (document.querySelector('#xbSegShort') || {}).innerText || '', thin: !!document.querySelector('#xbSegThin'), seg: document.querySelector('#xbSeg [data-seg=b]').innerText.replace(/\\s+/g, ' ') })")
     _bt_ok(f"{T} 人造「後段 120 天、4 筆」：顯示「期間不足 180 天，不比較」與勝率「樣本不足」", "期間不足 180 天，不比較" in s2["short"] and s2["thin"] and "樣本不足" in s2["seg"], s2)
     # 法遵小字與桌機／手機寬度
-    lg = pg.evaluate("() => ({ s: (document.querySelector('#xbShortLegal') || {}).innerText || '', n: (document.querySelector('.xb-note:not(.xb-shortlegal)') || {}).innerText || '', cost: (document.querySelector('#xbCost') || {}).innerText || '', txt: document.querySelector('#v-explore').innerText })")
-    _bt_ok(f"{T} 績效卡下短版＋頁底完整版法遵字樣；成本說明為「已計入」動態版；畫面不出現「已扣除成本」「過度擬合」", "不代表未來績效" in lg["s"] and "不保證獲利" in lg["n"] and "自行承擔風險" in lg["n"] and "已計入" in lg["cost"] and "手續費" in lg["cost"] and "已扣除成本" not in lg["txt"] and "過度擬合" not in lg["txt"], lg)
+    lg = pg.evaluate("() => ({ s: (document.querySelector('#xbShortLegal') || {}).innerText || '', n: (document.querySelector('.xb-note:not(.xb-shortlegal)') || {}).textContent || '', cost: (document.querySelector('#xbCostQ') || {}).title || '', txt: document.querySelector('#v-explore').innerText })")
+    # 12-07 第四輪（Andy 圖5「下方文字備註用 ? 表示」）：成本說明收進「回測績效」標題旁「?」#xbCostQ（title＝滑過文字）；完整版法遵收進「回測說明與限制 ?」
+    _bt_ok(f"{T} 淨值圖下短版＋「回測說明與限制 ?」完整版法遵字樣；成本說明「?」為「已計入」動態版；畫面不出現「已扣除成本」「過度擬合」", "不代表未來績效" in lg["s"] and "不保證獲利" in lg["n"] and "自行承擔風險" in lg["n"] and "已計入" in lg["cost"] and "手續費" in lg["cost"] and "已扣除成本" not in lg["txt"] and "過度擬合" not in lg["txt"], lg)
     nr = pg.evaluate("() => ({ a: !!document.querySelector('#cbNoRank'), t: (document.querySelector('#cbSub') || {}).innerText || '' })")
     _bt_ok(f"{T} 結果清單標題帶「非推薦名次」與副標", nr["a"] and "不是推薦標的" in nr["t"], nr)
     # 成本說明隨設定動態：人造滑價關閉 → 「未計入滑價」＋「結果較樂觀」
     pg.evaluate("""() => { const st = window.TwXBt._state(); const res = JSON.parse(JSON.stringify(st.res)); res.cfg = Object.assign(res.cfg || {}, { slip: 0, feeDiscount: 0.6 }); window.TwXBt._inject(res); }""")
     pg.wait_for_timeout(300)
-    cs = pg.evaluate("() => ({ t: (document.querySelector('#xbCost') || {}).innerText || '', opt: !!document.querySelector('#xbOpt') })")
-    _bt_ok(f"{T} 滑價關閉＋6 折：成本說明改「未計入滑價」「6 折」並提示結果較樂觀", "未計入滑價" in cs["t"] and "6 折" in cs["t"] and cs["opt"], cs)
+    cs = pg.evaluate("() => { const q = document.querySelector('#xbCostQ'); const t = q ? q.title : ''; return { t, opt: /結果較樂觀/.test(t) }; }")
+    _bt_ok(f"{T} 滑價關閉＋6 折：「?」成本說明改「未計入滑價」「6 折」並提示結果較樂觀", "未計入滑價" in cs["t"] and "6 折" in cs["t"] and cs["opt"], cs)
     pg.set_viewport_size({"width": 390, "height": 844}); pg.wait_for_timeout(600)
     mo = pg.evaluate("""() => { const d = document.documentElement; const s = document.querySelector('#xbSeg'); const f = (document.querySelector('#xbSeg .xb-sg') || {}).clientWidth || 0;
       return { page: d.scrollWidth <= d.clientWidth + 1, seg: !s || s.scrollWidth <= s.clientWidth + 1, w: f,

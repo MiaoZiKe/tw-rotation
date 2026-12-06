@@ -290,6 +290,8 @@
     kb.innerHTML = window.TwXBtK.htmlK(code, st.res, nameOf); eb.innerHTML = window.TwXBtK.htmlT(code, st.res, nameOf);
     document.querySelectorAll('#xbTbl tbody tr').forEach((r) => r.classList.toggle('xb-sel', r.dataset.code === code));
     window.TwXBtK.mount(code, st.res, nameOf);
+    /* 第八輪：手機單欄時 K 線格在清單上方，點了清單看不到換股 → 捲回 K 線格（桌機五格同屏不動） */
+    if ((window.innerWidth || 1024) <= 640 && kb.getBoundingClientRect().top < 0) kb.scrollIntoView({ block: 'start' });
   }
   function unpick() {
     const st = S(); st.sel = null; const box = $('#xbDetBox'); if (box) box.innerHTML = '';

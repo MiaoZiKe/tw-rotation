@@ -654,4 +654,4 @@
 #v-explore .xb-kw{display:flex;gap:6px;align-items:stretch;min-width:0}
 #v-explore .xb-kw>.xb-kv{flex:1;min-width:0;position:relative}
 #v-explore .xb-drawbar{flex:none}
-@media (max-width:640px){#v-explore .xb-kw{flex-direction:column}#v-explore .xb-drawbar{flex-direction:row;flex-wrap:wrap}}
+@media (max-width:640px){#v-explore .xb-kw{flex-direction:column}#v-explore .xb-kw>.xb-kv{flex:none;height:260px}#v-explore .xb-drawbar{flex-direction:row;flex-wrap:wrap}}   /* 第八輪：直排時 flex:1 會把 K 線壓成 3px，手機改固定高 */

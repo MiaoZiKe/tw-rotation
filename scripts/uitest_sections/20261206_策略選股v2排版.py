@@ -78,10 +78,11 @@ def t_strat_v2_1206(b, base, code):
       chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, on: !!document.querySelector('#xpInds .xp-ind.on'), inCol: p.getBoundingClientRect().left > document.querySelector('#xpInds').getBoundingClientRect().right - 2 }; }""", k0)
     # 12-07 第四輪（Andy 圖2「勾選即加入」）：點指標＝直接加入條件鏈、指標打勾，不再有草稿＋「加入」鈕
     ok(f"{T} 點指標 → 直接加入條件鏈（{k0}→{pn['chips']}）、指標打勾", pn["chips"] == k0 + 1 and pg.evaluate(f"() => document.querySelector('#xpInds .xp-ind[data-ind=\"{ind['id']}\"]').classList.contains('chosen')"), pn)
-    pg.click("#xpInds .xp-ind:nth-child(2)"); pg.wait_for_timeout(300)
-    pg.click("#cbDraftX"); pg.wait_for_timeout(300)
-    k2 = pg.evaluate("() => ({ chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, idle: document.querySelector('#cbPop').classList.contains('cb-idle') })")
-    ok(f"{T} 選了指標再按「取消」→ 不加條件、參數欄回佔位", k2["chips"] == k1["chips"] and k2["idle"], k2)
+    # 12-07 第四輪（Andy 圖2「再次點擊可以取消」）：舊草稿「取消」鈕 #cbDraftX 已拿掉 → 改驗再點同一指標＝移除該條、勾勾消失
+    pg.click(f"#xpInds .xp-ind[data-ind='{ind['id']}']"); pg.wait_for_timeout(500)
+    k2 = pg.evaluate(f"() => ({{ chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, chosen: document.querySelector('#xpInds .xp-ind[data-ind=\"{ind['id']}\"]').classList.contains('chosen') }})")
+    ok(f"{T} 再點同一個指標＝取消：條件鏈 {pn['chips']}→{k2['chips']}、指標勾勾消失", k2["chips"] == k0 and not k2["chosen"], k2)
+    pg.click(f"#xpInds .xp-ind[data-ind='{ind['id']}']"); pg.wait_for_timeout(500)   # 加回來，下一步要點條件鏈上的字卡
     pg.click("#cbChips .cb-card[data-i='0'] .cb-cbody"); pg.wait_for_timeout(300)
     k3 = pg.evaluate("() => ({ rows: document.querySelectorAll('#cbPop .cb-r[data-i=\"0\"]').length, done: !!document.querySelector('#cbDone') })")
     ok(f"{T} 點條件鏈上的字卡 → 在參數欄修改它（有「完成」鈕）", k3["rows"] == 1 and k3["done"], k3)
@@ -117,10 +118,14 @@ def t_strat_v2_1206(b, base, code):
       return { f: f && [f.left, f.top, f.bottom], i: i && [i.left, i.top, i.bottom], bt: bt && [bt.left, bt.right, bt.bottom], br: br && [br.left, br.top], popHidden: getComputedStyle(document.querySelector('.xp-pane')).display === 'none',
         hx: document.documentElement.scrollWidth - document.documentElement.clientWidth }; }""")
     ok(f"{T} 手機我的策略：面向→指標 逐層上下排；未選指標時參數欄收起；無橫向捲軸", Q["f"] and Q["i"] and Q["i"][1] >= Q["f"][2] - 2 and Q["popHidden"] and Q["hx"] <= 1, Q)
+    # 12-07 第四輪（Andy 圖2「點擊後就是加入」）：點指標＝直接加入（預設參數），要改參數再點條件字卡，參數欄在指標下方展開
     pg.click("#xpInds .xp-ind"); pg.wait_for_timeout(500)
-    P = pg.evaluate("() => { const p = document.querySelector('#cbPop'), i = document.querySelector('#xpInds'); return { show: getComputedStyle(document.querySelector('.xp-pane')).display !== 'none' && p.getBoundingClientRect().height > 40, below: p.getBoundingClientRect().top >= i.getBoundingClientRect().bottom - 2, add: !!p.querySelector('#cbDraftAdd') }; }")
-    ok(f"{T} 手機：點指標 → 參數在指標下方展開（有「加入」）", P["show"] and P["below"] and P["add"], P)
-    (pg.is_visible("#cbDraftAdd") and pg.click("#cbDraftAdd")); pg.wait_for_timeout(600)
+    P0 = pg.evaluate("() => ({ chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, chosen: !!document.querySelector('#xpInds .xp-ind.chosen') })")
+    ok(f"{T} 手機：點指標 → 直接加入條件鏈（{P0['chips']} 條）、指標打勾", P0["chips"] == 1 and P0["chosen"], P0)
+    pg.click("#cbChips .cb-card[data-i='0'] .cb-cbody"); pg.wait_for_timeout(500)
+    P = pg.evaluate("() => { const p = document.querySelector('#cbPop'), i = document.querySelector('#xpInds'); return { show: getComputedStyle(document.querySelector('.xp-pane')).display !== 'none' && p.getBoundingClientRect().height > 40, below: p.getBoundingClientRect().top >= i.getBoundingClientRect().bottom - 2, rows: p.querySelectorAll('.cb-r[data-i=\"0\"]').length }; }")
+    ok(f"{T} 手機：點條件字卡 → 參數欄在指標下方展開可改", P["show"] and P["below"] and P["rows"] >= 1, P)
+    (pg.is_visible("#cbDone") and pg.click("#cbDone")); pg.wait_for_timeout(600)
     pg.tap("#xbTog") if pg.evaluate("() => document.querySelector('#xbBody').hidden") else None   # 手機回測區預設收起，展開才看得到右欄績效
     pg.wait_for_timeout(300)
     W = pg.evaluate("""() => { const bt = document.querySelector('#xpBt').getBoundingClientRect(), br = document.querySelector('#xpBtR').getBoundingClientRect();

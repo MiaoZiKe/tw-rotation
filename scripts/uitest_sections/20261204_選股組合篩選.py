@@ -53,12 +53,13 @@ def t_strat_combo_1204(b, base, code):
     ok(f"{T} 新增條件 → 直接多一張字卡「①」並自動打開編輯小視窗", pg.evaluate("() => document.querySelectorAll('#cbChips .cb-card[data-i]').length === 1 && !document.querySelector('#cbPop').hidden && /MA/.test(document.querySelector('#cbPop').innerText)"), None)
     wait_cnt(pg)
     n1 = cnt(pg)
-    card1 = pg.evaluate("() => document.querySelector('#cbChips .cb-card[data-i=\"0\"]').innerText")
-    ok(f"{T} 字卡寫「站上 MA20｜日」並顯示剩幾家（{n1}）、結果表有名單", n1 and n1 > 50 and "MA20" in card1 and "日" in card1 and "剩" in card1 and pg.locator("#cbRes .cb-t tbody tr").count() >= 10, card1)
+    # 12-07 第四輪（Andy 圖3 條件清單四欄）：字卡面上只寫簡稱（①MA），完整「站上 MA20｜日」放在字卡 title（滑過看）
+    card1 = pg.evaluate("() => { const c = document.querySelector('#cbChips .cb-card[data-i=\"0\"]'); return c.innerText + ' ／ ' + c.querySelector('.cb-cbody').title; }")
+    ok(f"{T} 字卡簡稱＋滑過寫「站上 MA20｜日」並顯示剩幾家（{n1}）、結果表有名單", n1 and n1 > 50 and "MA20" in card1 and "日" in card1 and "剩" in card1 and pg.locator("#cbRes .cb-t tbody tr").count() >= 10, card1)
     tfs = pg.evaluate("() => [...document.querySelectorAll('#cbPop .cb-tf option')].map(o => [o.value, o.disabled, o.textContent])")
     ok(f"{T} 編輯小視窗週期下拉有 1 小時／4 小時／日／週／月／季／年（15 分依 Andy 12-04 拿掉）", [t[0] for t in tfs] == ["H1", "H4", "D", "W", "M", "Q", "Y"], tfs)
     pg.click("#cbDone"); pg.wait_for_timeout(300)
-    ok(f"{T} 按「完成」→ 編輯小視窗收起", pg.evaluate("() => document.querySelector('#cbPop').hidden"), None)
+    ok(f"{T} 按「完成」→ 編輯小視窗收起", pg.evaluate("() => { const p = document.querySelector('#cbPop'); return p.hidden || p.classList.contains('cb-idle'); }"), None)
 
     add(pg, "kd_cross")
     pg.select_option("#cbPop .cb-tf", "W")
@@ -92,22 +93,23 @@ def t_strat_combo_1204(b, base, code):
     ok(f"{T} RSI 短週期輸入 40（上限 30）→ 提示「{err_rc}」", "30" in err_rc, err_rc)
     pg.fill("#cbPop input[data-k=\"a\"]", "6"); pg.wait_for_timeout(500)
     pg.select_option("#cbPop .cb-tf", "D"); pg.wait_for_timeout(1500)
-    # 點外面收起
+    # 12-06 第三輪三欄版面起，參數欄是常駐欄（.xp-pane，不是浮動小視窗）：點外面不收，免得改到一半消失；按「完成」才回佔位
     pg.click("#v-explore .sl-head h2"); pg.wait_for_timeout(300)
-    ok(f"{T} 點視窗外面 → 編輯小視窗收起", pg.evaluate("() => document.querySelector('#cbPop').hidden"), None)
+    ok(f"{T} 參數欄是常駐欄：點外面不會收起（仍在編輯 RSI）", pg.evaluate("() => { const p = document.querySelector('#cbPop'); return !p.hidden && !p.classList.contains('cb-idle') && /RSI/.test(p.innerText) && !!p.closest('.xp-pane'); }"), None)
+    pg.click("#cbDone"); pg.wait_for_timeout(300)
 
     # 第 1 條 MA20 改月 → 家數變
     edit(0); wait_cnt(pg); nb = cnt(pg)
     pg.select_option("#cbPop .cb-tf", "M"); pg.wait_for_timeout(2500); wait_cnt(pg)
     n5 = cnt(pg)
-    ok(f"{T} 第 1 條字卡改成月 → 家數變（{nb} → {n5}）、字卡寫「｜月」", n5 is not None and n5 != nb and "月" in pg.evaluate("() => document.querySelector('#cbChips .cb-card[data-i=\"0\"]').innerText"), [nb, n5])
+    ok(f"{T} 第 1 條字卡改成月 → 家數變（{nb} → {n5}）、字卡寫「｜月」", n5 is not None and n5 != nb and "月" in pg.evaluate("() => document.querySelector('#cbChips .cb-card[data-i=\"0\"] .cb-cbody').title"), [nb, n5])
     pg.select_option("#cbPop .cb-tf", "Y"); pg.wait_for_timeout(2500)
     pg.fill("#cbPop input[data-k=\"n\"]", "200"); pg.wait_for_timeout(1200)
     short = pg.evaluate("() => document.body.innerText.includes('K 棒不足') || document.querySelectorAll('#cbRes .cb-t tbody tr').length === 0")
     ok(f"{T} 年線設 MA200（年 K 不可能有 200 根）→ 沒有人入選或顯示「K 棒不足」，不硬算", short, None)
     pg.fill("#cbPop input[data-k=\"n\"]", "20"); pg.select_option("#cbPop .cb-tf", "D"); pg.wait_for_timeout(1500)
     pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
-    ok(f"{T} 按 Esc → 編輯小視窗收起", pg.evaluate("() => document.querySelector('#cbPop').hidden"), None)
+    ok(f"{T} 按 Esc → 編輯小視窗收起", pg.evaluate("() => { const p = document.querySelector('#cbPop'); return p.hidden || p.classList.contains('cb-idle'); }"), None)
 
     stored = pg.evaluate("() => JSON.parse(localStorage.getItem('tw.explore.tabs.v1') || 'null')")
     ok(f"{T} 設定存進 localStorage（tw.explore.tabs.v1、這一頁 3 條）", bool(stored) and len(stored["tabs"][0]["conds"]) == 3, stored)
@@ -182,10 +184,10 @@ def t_strat_combo_1204(b, base, code):
     go(pg, "#explore/tech/custom")
     for v in ("tech:ma_pos", "tech:rsi", "fund:roey", "fund:ryy"):
         xp_add(pg, v, 900); pg.keyboard.press("Escape")
-    st = pg.evaluate("() => ({ n: document.querySelectorAll('#cbChips .cb-card[data-i]').length, add: [...document.querySelectorAll('.xp-ind')].every(e => e.disabled), cap: document.querySelector('#cbCap').textContent, pop: !!document.querySelector('#slPop') })")
-    ok(f"{T} 註冊會員 4 條（這一頁四個面向合計）：技術 2＋基本 2 後所有指標按鈕反灰＋小字「{st['cap']}」、沒跳卡", st["n"] == 4 and st["add"] and "4" in st["cap"] and "四個面向合計" in st["cap"] and not st["pop"], st)
+    st = pg.evaluate("() => ({ n: document.querySelectorAll('#cbChips .cb-card[data-i]').length, add: [...document.querySelectorAll('.xp-ind:not(.chosen)')].every(e => e.disabled), cap: document.querySelector('#cbCap').textContent, pop: !!document.querySelector('#slPop') })")
+    ok(f"{T} 註冊會員 4 條（這一頁四個面向合計）：技術 2＋基本 2 後未勾的指標按鈕全反灰（已勾的留著可再點取消，Andy 圖2）＋小字「{st['cap']}」、沒跳卡", st["n"] == 4 and st["add"] and "4" in st["cap"] and "四個面向合計" in st["cap"] and not st["pop"], st)
     xp_face(pg, "chip")
-    ok(f"{T} 換到籌碼面（自己 0 條）一樣因這一頁合計滿 4 條而反灰", pg.evaluate("() => [...document.querySelectorAll('.xp-ind')].every(e => e.disabled)"), None)
+    ok(f"{T} 換到籌碼面（自己 0 條）一樣因這一頁合計滿 4 條而反灰", pg.evaluate("() => [...document.querySelectorAll('.xp-ind:not(.chosen)')].every(e => e.disabled)"), None)
     pg.close(); c.close()
 
     c = _p12_ctx(b, plan="plus", feats=PLUS)
@@ -200,8 +202,8 @@ def t_strat_combo_1204(b, base, code):
     add(pg, "news:npun"); pg.keyboard.press("Escape"); pg.wait_for_timeout(800); wait_cnt(pg); a4 = cnt(pg)
     tags = pg.evaluate("() => [...document.querySelectorAll('#cbChips .cb-fc')].map(e => e.textContent)")
     chips = pg.evaluate("() => [...document.querySelectorAll('#cbChips .cb-card em')].map(e => +e.dataset.n)")
-    ok(f"{T} 全部：混搭 技術 MA20＋基本 ROE 近 5 年＋籌碼 外資近 20 日＋消息 非處置股 → 家數逐條遞減（{a1} → {a2} → {a3} → {a4}）、字卡標面向 {tags}",
-       a1 and a2 is not None and a1 >= a2 >= a3 >= a4 and a1 > a3 and tags == ["技術", "基本", "籌碼", "消息"] and chips[-1] == a4, [a1, a2, a3, a4, tags, chips])
+    ok(f"{T} 全部：混搭 技術 MA20＋基本 ROE 近 5 年＋籌碼 外資近 20 日＋消息 非處置股 → 家數逐條遞減（{a1} → {a2} → {a3} → {a4}）、條件清單四欄面向標題 {tags}（Andy 圖3）",
+       a1 and a2 is not None and a1 >= a2 >= a3 >= a4 and a1 > a3 and tags == ["基本面", "技術面", "籌碼面", "消息面"] and chips[-1] == a4, [a1, a2, a3, a4, tags, chips])
     st_all = pg.evaluate("() => [JSON.parse(localStorage.getItem('tw.explore.tabs.v1') || 'null'), document.querySelector('#cbCap').textContent]")
     ok(f"{T} 跨面向 4 條條件存在這個頁籤（tw.explore.tabs.v1）", st_all[0] and len(st_all[0]["tabs"][0]["conds"]) == 4, st_all)
     pg.screenshot(path="/tmp/claude-0/s/199445659134/scratchpad/strat_combo_all.png")

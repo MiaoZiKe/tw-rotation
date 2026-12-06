@@ -20,8 +20,9 @@ def t_strat_btf_1205(b, base, code):
     if r["err"]:
         _bt_ok(f"{T} 月營收條件回測有結果（引擎回：{r['err']}）", False, r)
     else:
-        _bt_ok(f"{T} 月營收條件回測：績效卡 6 格出現數字（勝率「{r['win']}」年化「{r['ann']}」交易「{r['n']}」）、淨值圖有畫",
-               r["cards"] == 6 and "樣本" in r["win"] and any(ch.isdigit() for ch in r["ann"]) and r["cv"], r)
+        # 12-07 第四輪（Andy 圖9）：績效卡 6 格 → 左下「回測資訊」表 #xbInfo
+        _bt_ok(f"{T} 月營收條件回測：左下回測資訊 {r['cards']} 列出現數字（勝率「{r['win']}」年化「{r['ann']}」交易「{r['n']}」）、淨值圖有畫",
+               r["cards"] >= 16 and "樣本" in r["win"] and any(ch.isdigit() for ch in r["ann"]) and r["cv"], r)
         if r["rows"]:
             _bt_detail(pg, T)   # 逐筆表點一檔 → K 線進出場標記
     # 籌碼面：再加融資條件也能回測

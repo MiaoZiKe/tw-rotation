@@ -26,10 +26,13 @@ def _bt_run(pg, ms=120000):
     pg.click("#xbRun")
     wait_until(pg, "(n0) => { const r = document.querySelector('#xbRes'); return !!r && +r.dataset.n > n0 && !document.querySelector('#xbProg'); }".replace("(n0)", "()").replace("n0", str(n0)), ms)
     pg.wait_for_timeout(400)
+    # 12-07 第四輪（Andy 圖9）：舊績效卡 6 格 #xbCards 已改成左下「回測資訊」表 #xbInfo（每列＝指標名＋數值），這裡改讀表格各列
     return pg.evaluate("""() => { const q = (s) => { const e = document.querySelector(s); return e ? e.innerText.replace(/\\s+/g, ' ').trim() : ''; };
-      return { err: q('#xbErr'), win: q('#xbWin'), ann: q('#xbAnn'), mdd: q('#xbMdd'), pf: q('#xbPf'), n: q('#xbN'), bench: q('#xbBench'),
-               rows: document.querySelectorAll('#xbTbl tbody tr').length, cards: document.querySelectorAll('#xbCards .xb-c').length,
-               cv: !!document.querySelector('#xbEq canvas, #xbEq svg'), note: q('.xb-note') }; }""")
+      const rows = [...document.querySelectorAll('#xbInfo tbody tr')];
+      const v = (k) => { const r = rows.find(tr => tr.querySelector('th').textContent.trim().startsWith(k)); return r ? r.querySelector('td').innerText.replace(/\\s+/g, ' ').trim() : ''; };
+      return { err: q('#xbErr'), win: v('勝率'), ann: v('年化報酬'), mdd: v('最大回撤'), pf: v('獲利因子'), n: '交易次數 ' + v('交易次數'), bench: '對比 0050 ' + v('對比 0050'),
+               rows: document.querySelectorAll('#xbTbl tbody tr').length, cards: rows.length,
+               cv: !!document.querySelector('#xbEq canvas, #xbEq svg'), note: [...document.querySelectorAll('.xb-note')].map(e => e.textContent).join(' ').replace(/\\s+/g, ' ') }; }""")
 
 
 def _bt_ntrades(txt):
@@ -57,15 +60,16 @@ def _bt_detail(pg, T):
       return { code: st && st.code, nTr: st ? st.trades.length : -1, en: st ? st.nEntry : -1, ex: st ? st.nExit : -1, bars: st ? st.bars : 0, ready: !!(st && st.ready),
                ds: k.dataset.entries, rows: document.querySelectorAll('#xbDTbl tbody tr').length, cv: k.querySelectorAll('canvas').length, cv2: dd.querySelectorAll('canvas').length,
                gap: Math.round(dr.top - kr.bottom), kh: Math.round(kr.height), dh: Math.round(dr.height), kw: Math.round(kr.width), dw: Math.round(dr.width),
-               ann: document.querySelector('#xbDAnn').innerText, mdd: document.querySelector('#xbDMdd').innerText, name: document.querySelector('#xbDet .xb-dh b').innerText,
-               cards: document.querySelectorAll('#xbDCards .xb-c').length, sp: (document.querySelector('#xbDet .xb-dh a') || {}).getAttribute ? document.querySelector('#xbDet .xb-dh a').getAttribute('href') : '',
+               ann: document.querySelector('#xbDAnn').innerText, mdd: document.querySelector('#xbDMdd').innerText, name: document.querySelector('#xbDet .xb-dh > b').innerText,
+               each: !!document.querySelector('#xbEachBox #xbDTbl'), sp: (document.querySelector('#xbDet .xb-dh a') || {}).getAttribute ? document.querySelector('#xbDet .xb-dh a').getAttribute('href') : '',
                sel: document.querySelectorAll('#xbTbl tbody tr.xb-sel').length, byc: TwXBt._state().res.byCode[st.code].idx.length }; }""")
-    _bt_ok(f"{T} 點「{d['name']}」{code}：K 線與回撤圖各畫出（{d['bars']} 根日 K、canvas {d['cv']}／{d['cv2']}）、上下緊貼（間距 {d['gap']}px）、同寬（{d['kw']}／{d['dw']}）",
-           d["ready"] and d["cv"] >= 1 and d["cv2"] >= 1 and abs(d["gap"]) <= 3 and d["kw"] == d["dw"] and d["kh"] >= 200 and d["dh"] >= 80, d)
+    # 12-07 第四輪（Andy 圖9）：中上＝K 線（含繪圖工具列）＋同軸回撤，中下＝每筆狀況；舊「上下緊貼」口徑不再適用
+    _bt_ok(f"{T} 點「{d['name']}」{code}：中上 K 線與回撤圖各畫出（{d['bars']} 根日 K、canvas {d['cv']}／{d['cv2']}）、中下每筆狀況表在",
+           d["ready"] and d["cv"] >= 1 and d["cv2"] >= 1 and d["kh"] >= 200 and d["dh"] >= 80 and d["each"], d)
     _bt_ok(f"{T} 進場標記數 {d['en']} ＝ 該檔交易數 {d['nTr']} ＝ byCode {d['byc']}（出場標記 {d['ex']}）；清單 {d['rows']} 列＝交易數；選中那一列有亮起",
            d["en"] == d["nTr"] == d["byc"] == d["rows"] and d["ds"] == str(d["en"]) and d["ex"] <= d["nTr"] and d["sel"] >= 1, d)
-    _bt_ok(f"{T} 單檔明細有該檔年化「{d['ann']}」與最大回撤「{d['mdd']}」、三張卡、個股頁連結 {d['sp']}",
-           d["cards"] == 3 and "%" in d["mdd"] and re.search(r"\d|—", d["ann"]) and d["sp"] == f"#stock/{code}", d)
+    _bt_ok(f"{T} K 線格標題有該檔年化「{d['ann']}」與最大回撤「{d['mdd']}」、個股頁連結 {d['sp']}",
+           "%" in d["mdd"] and re.search(r"\d|—", d["ann"]) and d["sp"] == f"#stock/{code}", d)
     # 縮放／拖曳 K 線 → 回撤圖同步（真的用滑鼠滾輪與拖曳）
     pg.evaluate("() => document.querySelector('#xbK').scrollIntoView({ block: 'center', behavior: 'instant' })"); pg.wait_for_timeout(400)
     r0 = pg.evaluate("() => TwXBtK._ranges()")
@@ -79,6 +83,7 @@ def _bt_detail(pg, T):
            (abs(r1["k"]["from"] - r0["k"]["from"]) > 0.5 or abs(r1["k"]["to"] - r0["k"]["to"]) > 0.5) and same(r1), [r0, r1])
     _bt_ok(f"{T} 拖曳 K 線平移：範圍起點 {round(r1['k']['from'], 1)} → {round(r2['k']['from'], 1)}，回撤圖同步", abs(r2["k"]["from"] - r1["k"]["from"]) > 0.5 and same(r2), [r1, r2])
     # 反向：拖曳回撤圖，K 線也要跟著
+    pg.evaluate("() => document.querySelector('#xbDD').scrollIntoView({ block: 'center', behavior: 'instant' })"); pg.wait_for_timeout(300)
     box2 = pg.evaluate("() => { const r = document.querySelector('#xbDD').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }")
     pg.mouse.move(box2["x"], box2["y"]); pg.mouse.down(); pg.mouse.move(box2["x"] - 90, box2["y"], steps=8); pg.mouse.up(); pg.wait_for_timeout(500)
     r3 = pg.evaluate("() => TwXBtK._ranges()")
@@ -93,7 +98,7 @@ def _bt_detail(pg, T):
     first = pg.evaluate("() => { const t = document.querySelector('#xbDTbl tbody tr'); return [t.children[0].innerText, t.children[4].innerText.replace(/\\s+/g, '')]; }")
     _bt_ok(f"{T} CSV 第一筆與表格第一列一致（{first}）", len(lines) > 1 and first[0] in lines[1] and first[1] in lines[1], [first, lines[1:2]])
     # 沒有權限：鈕反灰、按了不下載、旁邊寫原因
-    pg.evaluate("() => { window.__canOrig = TwPerm.can; TwPerm.can = (id) => id === 'explore.bt.csv' ? false : window.__canOrig.call(TwPerm, id); document.querySelector('#xbDetX').click(); }")
+    pg.evaluate("() => { window.__canOrig = TwPerm.can; TwPerm.can = (id) => id === 'explore.bt.csv' ? false : window.__canOrig.call(TwPerm, id); }")
     pg.evaluate("(c) => document.querySelector('#xbTbl tbody tr .xb-pick[data-pick=\"' + c + '\"]').click()", code)
     wait_until(pg, "() => !!document.querySelector('#xbCsv')", 20000)
     got = []
@@ -102,9 +107,9 @@ def _bt_detail(pg, T):
     lk = pg.evaluate("() => ({ dis: document.querySelector('#xbCsv').getAttribute('aria-disabled'), why: document.querySelector('#xbCsvWhy').innerText })")
     _bt_ok(f"{T} 沒有 explore.bt.csv 權限：匯出鈕反灰、按了不下載、旁邊寫「{lk['why']}」", lk["dis"] == "true" and "Plus" in lk["why"] and not got, [lk, len(got)])
     pg.evaluate("() => { TwPerm.can = window.__canOrig; }")
-    # 收起：單檔區塊消失、圖銷毀
-    pg.evaluate("() => document.querySelector('#xbDetX').click()"); pg.wait_for_timeout(300)
-    _bt_ok(f"{T} 按「收起」單檔明細消失、選中列取消", pg.evaluate("() => !document.querySelector('#xbDet') && !document.querySelector('#xbTbl tr.xb-sel') && !TwXBtK._st()"))
+    # 12-07 第四輪：五格常駐（舊「收起」鈕 #xbDetX 已拿掉）→ 改驗中上 K 線、中下每筆狀況一直都在、選中列只有一列
+    _bt_ok(f"{T} 五格常駐：中上 K 線、中下每筆狀況都在，個股清單選中列只有 1 列",
+           pg.evaluate("() => !!document.querySelector('#xbDetBox #xbDet') && !!document.querySelector('#xbEachBox #xbDTbl') && document.querySelectorAll('#xbTbl tbody tr.xb-sel').length === 1 && !!TwXBtK._st()"))
 
 
 def t_strat_bt_1205(b, base, code):
@@ -130,16 +135,17 @@ def t_strat_bt_1205(b, base, code):
     _bt_wait_ready(pg)
     s0 = pg.evaluate("""() => ({ yrs: [...document.querySelectorAll('#xbSet [data-yr]')].map(e => e.textContent.trim()), on: [...document.querySelectorAll('#xbSet [data-yr].on')].map(e => e.textContent.trim()),
       exit: !!document.querySelector('#xbExit'), stop: !!document.querySelector('#xbStop'), take: !!document.querySelector('#xbTake'), mx: +document.querySelector('#xbMax').value,
-      note: document.querySelector('.xb-note').innerText }); """)
-    _bt_ok(f"{T} 設定列：期間 {s0['yrs']}（預設 1 年）、出場／停損／停利／最多持股 {s0['mx']} 檔都在、固定提醒文字在",
-       s0["yrs"] == ["1 年", "3 年", "5 年", "指定日期"] and s0["on"] == ["1 年"] and s0["exit"] and s0["stop"] and s0["take"] and s0["mx"] == 10 and "不代表未來" in s0["note"], s0)
+      note: [...document.querySelectorAll('.xb-note')].map(e => e.textContent).join(' ') }); """)
+    # 12-07 第四輪（Andy 圖5「回測策略幫我先填寫 Default」）：預設期間 3 年、停損 8%、停利 20%
+    _bt_ok(f"{T} 設定列：期間 {s0['yrs']}（預設 3 年）、出場／停損／停利／最多持股 {s0['mx']} 檔都在、固定提醒文字在",
+       s0["yrs"] == ["1 年", "3 年", "5 年", "指定日期"] and s0["on"] == ["3 年"] and s0["exit"] and s0["stop"] and s0["take"] and s0["mx"] == 10 and "不代表未來" in s0["note"], s0)
     r1 = _bt_run(pg)
     if r1["err"]:
-        _bt_ok(f"{T} 回測 1 年有出結果（引擎回：{r1['err']}）", False, r1)
+        _bt_ok(f"{T} 回測 3 年有出結果（引擎回：{r1['err']}）", False, r1)
     else:
         n1 = _bt_ntrades(r1["n"])
-        _bt_ok(f"{T} 回測 1 年：績效卡 6 格出現數字（勝率「{r1['win']}」年化「{r1['ann']}」MDD「{r1['mdd']}」獲利因子「{r1['pf']}」交易「{r1['n']}」）",
-           r1["cards"] == 6 and "樣本" in r1["win"] and any(ch.isdigit() for ch in r1["ann"]) and "%" in r1["mdd"] and n1 >= 0, r1)
+        _bt_ok(f"{T} 回測 3 年：左下回測資訊 {r1['cards']} 列出現數字（勝率「{r1['win']}」年化「{r1['ann']}」MDD「{r1['mdd']}」獲利因子「{r1['pf']}」交易「{r1['n']}」）",
+           r1["cards"] >= 16 and "樣本" in r1["win"] and any(ch.isdigit() for ch in r1["ann"]) and "%" in r1["mdd"] and n1 >= 0, r1)
         _bt_ok(f"{T} 勝率旁邊一定附樣本數、對比 0050 有欄位、淨值回撤圖有畫出來、逐筆表有列（{r1['rows']} 列）、免責文字在",
            "樣本" in r1["win"] and "0050" in r1["bench"] and r1["cv"] and (r1["rows"] > 0 or n1 == 0) and "不代表未來績效" in r1["note"], r1)
         # 逐筆表排版：名稱不壓到右欄、整頁無橫向捲軸
@@ -148,20 +154,21 @@ def t_strat_bt_1205(b, base, code):
             if (a.right > b2.left + 1) bad.push(tr.dataset.code); if (td[0].scrollWidth > td[0].clientWidth + 1 && getComputedStyle(td[0]).textOverflow !== 'ellipsis') bad.push('cut:' + tr.dataset.code); });
           const last = t.querySelector('thead th:last-child').getBoundingClientRect();
           return { bad, clipped: last.right > w.getBoundingClientRect().right + 1 && w.scrollWidth <= w.clientWidth, hx: document.documentElement.scrollWidth - document.documentElement.clientWidth, cols: t.querySelectorAll('thead th').length }; }""")
-        _bt_ok(f"{T} 逐筆交易表排版：6 欄、名稱不壓到右欄（{lay.get('bad')}）、右欄沒被裁、整頁無橫向捲軸", lay.get("none") or (lay["cols"] == 6 and not lay["bad"] and not lay["clipped"] and lay["hx"] <= 0), lay)
+        _bt_ok(f"{T} 右欄個股清單排版：5 欄（股票／筆數／累積報酬／勝率／均持有日）、名稱不壓到右欄（{lay.get('bad')}）、右欄沒被裁、整頁無橫向捲軸", lay.get("none") or (lay["cols"] == 5 and not lay["bad"] and not lay["clipped"] and lay["hx"] <= 0), lay)
         if r1["rows"]:
-            link = pg.evaluate("() => { const a = document.querySelector('#xbTbl tbody tr a'); return a ? a.getAttribute('href') : ''; }")
-            _bt_ok(f"{T} 逐筆表每列的股票能點到個股頁（{link}）", link.startswith("#stock/"), link)
+            # 12-07 第四輪：個股清單列只負責換股（不再放連結），個股頁連結移到中上 K 線格標題
+            link = pg.evaluate("() => { const a = document.querySelector('#xbDetBox .xb-dh a.xb-sp'); return a ? a.getAttribute('href') : ''; }")
+            _bt_ok(f"{T} 中上 K 線格標題有個股頁連結（{link}）", link.startswith("#stock/"), link)
 
             # ------------------------------------------------------ 第 E 批：點某檔 → K 線進出場標記＋同軸回撤＋清單＋CSV
             _bt_detail(pg, T)
 
-        # ---------------------------------------------------------- 切 3 年 → 筆數變
-        pg.click("#xbSet [data-yr=\"3\"]"); pg.wait_for_timeout(300)
+        # ---------------------------------------------------------- 切 1 年 → 筆數變少（預設已是 3 年）
+        pg.click("#xbSet [data-yr=\"1\"]"); pg.wait_for_timeout(300)
         on3 = pg.evaluate("() => [...document.querySelectorAll('#xbSet [data-yr].on')].map(e => e.textContent.trim())")
         r3 = _bt_run(pg)
         n3 = _bt_ntrades(r3["n"])
-        _bt_ok(f"{T} 切 3 年再回測：期間鈕變 {on3}、交易次數 {n1} → {n3} 有變（期間拉長訊號變多）", on3 == ["3 年"] and not r3["err"] and n3 > n1, [r1["n"], r3["n"], r3["err"]])
+        _bt_ok(f"{T} 切 1 年再回測：期間鈕變 {on3}、交易次數 {n1} → {n3} 變少（期間縮短訊號變少）", on3 == ["1 年"] and not r3["err"] and 0 <= n3 < n1, [r1["n"], r3["n"], r3["err"]])
 
     # ---------------------------------------------------------- 加基本面條件 → 回測鈕反灰、寫原因
     fid = "pepct"   # F 批後 roe／gm 等已能回測、G 批後 pe pb dy dv exd 也可回測；本益比位置（pepct）仍反灰

@@ -272,7 +272,7 @@
     const c = ST.draft ? ST.draft.c : ST.edit >= 0 ? conds(cat)[ST.edit] : null;
     if (!c) {
       ST.edit = -1;
-      if (pane) { pop.classList.add('cb-idle'); pop.innerHTML = '<p class="cb-idle-t">從左邊選面向、再選一個指標，這裡會出現它的參數設定；設好按「加入」才會多一條條件。點下方條件鏈上的字卡，也會在這裡修改它的參數。</p>'; pop.hidden = false; }
+      if (pane) { pop.classList.add('cb-idle'); pop.innerHTML = '<p class="cb-idle-t">從左邊選面向、再勾一個指標＝直接加入條件（用預設參數），再點一次＝取消。要改參數，點條件清單上的字卡，會在這裡修改。</p>'; pop.hidden = false; }
       else { pop.hidden = true; pop.innerHTML = ''; }
       return;
     }
