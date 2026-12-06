@@ -28,3 +28,5 @@
 6. 法遵複審第三輪修改處（作者無法派代理，未做）；第二、三輪修改處三方複看。
 7. 待決：成片字幕維持原句（與音軌一致）；ig.txt 第 13 行、threads.txt 第 8 行內文仍「光罩往往得再做一次」、ig 有「再花一遍」，是否統一成新說法。
 - 12-06：主控定案：成片字幕維持原句；IG／Threads 內文已由主控統一（777eccf6e）；法遵複審由主控派；本室收尾，Andy 核准後由第八棒照本檔接手。
+- 12-06：✅ 抖動第二次修（IC-2 抖動再修子室）：真正根因＝幕 5 卡片文字貼圖奇偶幀字型粗細交替（Remotion 兩分頁一個字型未載入就快取細體）。v3＝ai-mp4 claude/tech-ic-spec-fix2 e283dcb（程式 7309dfc），videos/tech-ic-spec/ci/tech-ic-spec-voiced-v3.mp4，md5 5a3f28edcd8bd05f966ebcbd8b3bd113，67.67 秒、2030 幀；幕 5 奇偶交替 O 53.42→0.47；撕裂 0；音軌封包 md5 與核准版相同 bc819508951651d18a433ef9d8098fce。flicker-check 第二道對 v2 判不過（s5、s9）。lessons #139（main 451b3b5f）。主控改為②第九棒 session_018gakVUzfJJinNf18YKMznM。
+- 待辦：flicker-check 第二道對片尾卡 s9 誤報（合法快速運動，O 10.44；v2／v3 一樣，相鄰幀差 1.88 < 隔一幀差 2.54＝運動）→ 建議加「同區塊連續交替 ≥4 幀」持續性條件或比照 E 不查 s9；Andy 核准 v3 後照上方待辦入佇列（影片改用 v3）。
