@@ -126,14 +126,14 @@
   function statsHTML(trades, nm, code) {
     const closed = trades.filter((t) => t.status === 'closed'), tot = trades.reduce((a, t) => a * (1 + (t.net || 0)), 1) - 1;
     const win = closed.length ? closed.filter((t) => t.net > 0).length / closed.length : null, hold = trades.reduce((a, t) => a + (t.hold_days || 0), 0) / (trades.length || 1);
-    const c = (l, v, id, tip) => `<div title="${esc(tip)}"><dt>${l}</dt><dd${id ? ` id="${id}"` : ''}>${v}</dd></div>`;
+    const c = (l, v, id, tip, cls) => `<div class="xb-sc ${cls}" title="${esc(tip)}"><dt>${l}</dt><dd${id ? ` id="${id}"` : ''}>${v}</dd></div>`;
     return `<div class="xb-sh"><b>${esc(nm)}</b> <small>${esc(code)}</small><a class="xb-sp" href="#stock/${esc(code)}">個股頁</a></div>
       <dl class="xb-sst" id="xbSst" aria-label="${esc(nm)} 統計">
-        ${c('筆數', `${trades.length}<small>已出場 ${closed.length}</small>`, '', '這一檔的交易筆數（含持股已滿、未進入組合的訊號）')}
-        ${c('累積報酬', `<span class="${sgn(tot)}">${tot > 0 ? '+' : ''}${pct(tot)}</span>`, 'xbDTot', '各筆漲幅（已扣手續費、證交稅、滑價）連乘；只做這一檔，不是組合績效')}
-        ${c('勝率', `${win == null ? '—' : pct(win, 0)}<small>樣本 ${closed.length} 筆</small>`, '', '已出場交易中賺錢的比例，樣本少參考性低')}
-        ${c('均持有', `${hold.toFixed(0)}<small>交易日</small>`, '', '每筆從進場到出場平均經過的交易日')}
-        ${c('該檔年化', '…', 'xbDAnn', '只做這一檔、空手時淨值不動，把累積報酬依整段回測期間年化；期間不足 180 天不算')}
+        ${c('筆數', `${trades.length}<small>已出場 ${closed.length}</small>`, '', '這一檔的交易筆數（含持股已滿、未進入組合的訊號）', 'sc-n')}
+        ${c('累積報酬', `<span class="${sgn(tot)}">${tot > 0 ? '+' : ''}${pct(tot)}</span>`, 'xbDTot', '各筆漲幅（已扣手續費、證交稅、滑價）連乘；只做這一檔，不是組合績效', 'sc-r')}
+        ${c('勝率', `${win == null ? '—' : pct(win, 0)}<small>樣本 ${closed.length} 筆</small>`, '', '已出場交易中賺錢的比例，樣本少參考性低', 'sc-w')}
+        ${c('均持有', `${hold.toFixed(0)}<small>交易日</small>`, '', '每筆從進場到出場平均經過的交易日', 'sc-h')}
+        ${c('該檔年化', '…', 'xbDAnn', '只做這一檔、空手時淨值不動，把累積報酬依整段回測期間年化；期間不足 180 天不算', 'sc-a')}
         ${c('最大回撤', '…', 'xbDMdd', '只做這一檔的淨值從高點跌到最低點的最大跌幅（不是組合回撤）')}
       </dl>`;
   }
@@ -168,7 +168,7 @@
   function fillStats() {
     if (!ST || !ST.ps) return; const ps = ST.ps, ann = $('#xbDAnn'), mdd = $('#xbDMdd');
     if (ann) { ann.innerHTML = `<span class="${sgn(ps.annual)}">${pct(ps.annual)}</span>${ps.annual == null ? '<small>期間不足半年</small>' : ''}`; }
-    if (mdd) mdd.innerHTML = `<span class="down">${pct(ps.mdd)}</span>`;
+    if (mdd) mdd.innerHTML = `<span class="xb-ddv2">${pct(ps.mdd)}</span>`;
     markRows();   // 分頁切走再切回來表格重畫，選取色要補回
   }
   function destroy() {

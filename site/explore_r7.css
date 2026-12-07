@@ -1,0 +1,61 @@
+/* ============================================================================
+   策略選股 v2 第七輪（Andy 12-07）：R 每筆狀況排序／篩選、S 全部清單靠左＋內距、T 儲存策略鈕、U 統計卡片化、V 績效參數表不重疊。
+   桌機與共用規則寫這裡；手機（≤640）專用的寫 site/m4/20261207-explore-v2-r7-m.css（手機改動不准影響桌機）。載入順序在 explore_r6.css 之後。
+   ============================================================================ */
+
+/* ---- S「全部」股票清單：標題與內容一律靠左（Andy：「對齊靠左」，覆蓋第六輪 N 的數字欄靠右）；左右內距 ≥12px 不貼欄邊 ---- */
+#v-explore .xb-5 table.xb-ltbl thead th,#v-explore .xb-5 table.xb-ltbl thead th.num,#v-explore .xb-5 table.xb-ltbl tbody td,#v-explore .xb-5 table.xb-ltbl tbody td.num{text-align:left}
+#v-explore .xb-5 table.xb-ltbl th,#v-explore .xb-5 table.xb-ltbl td{padding-left:14px;padding-right:14px}
+#v-explore .xb-5 table.xb-ltbl th:first-child,#v-explore .xb-5 table.xb-ltbl td:first-child{padding-left:16px}
+#v-explore .xb-5 table.xb-ltbl th:last-child,#v-explore .xb-5 table.xb-ltbl td:last-child{padding-right:16px}
+
+/* ---- R 每筆狀況：篩選列＋可排序表頭 ---- */
+#v-explore .xb-flt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 var(--sp-2);flex:none;font-size:12px;color:var(--ink-3)}
+#v-explore .xb-flt label{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+#v-explore .xb-flt select,#v-explore .xb-flt input[type=date],#v-explore .xb-flt button{height:28px;border:1px solid var(--line-2);border-radius:6px;background:var(--panel-2);color:var(--ink);font-size:12px;padding:0 6px}
+#v-explore .xb-flt input[type=date]{width:118px;padding:0 4px}
+#v-explore .xb-flt .xb-fclr{cursor:pointer;color:var(--cyan);border-color:var(--cyan)}
+#v-explore .xb-flt .xb-fclr:disabled{opacity:.4;cursor:default;color:var(--ink-3);border-color:var(--line-2)}
+#v-explore .xb-flt .xb-fn{margin-left:auto;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+#v-explore .xb-flt .xb-fm{display:none}   /* 桌機用點表頭排序；手機卡片版沒有表頭，才顯示這組下拉（見 m4 檔） */
+#v-explore .xb-dtbl th .xb-sk{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:3px;font:inherit;color:inherit;white-space:normal;line-height:1.25}
+#v-explore .xb-dtbl th .xb-sk:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:3px}
+#v-explore .xb-dtbl th .xb-sk i{font-style:normal;font-size:12px;opacity:.45}
+#v-explore .xb-dtbl th .xb-sk.on{color:var(--cyan);font-weight:700} #v-explore .xb-dtbl th .xb-sk.on i{opacity:1}
+#v-explore .xb-dtbl tr.xb-fnone td{text-align:center;color:var(--ink-3);padding:18px 8px;white-space:normal}
+
+/* ---- T 儲存策略鈕（與匯出 CSV 同一列右側） ---- */
+#v-explore .xb-dact .xb-save{margin-left:auto;height:34px;padding:0 var(--sp-4);border:1px solid var(--amber,#f5a623);border-radius:8px;background:var(--amber,#f5a623);color:#1a1405;font-size:13px;font-weight:700;cursor:pointer}
+#v-explore .xb-dact .xb-save[aria-disabled="true"]{opacity:.45;cursor:not-allowed;background:var(--panel-2);color:var(--ink-3);border-color:var(--line-2)}
+#v-explore .xb-dact .xb-savemsg{flex:1 0 100%;font-size:12px;color:var(--ink-3);order:5}
+#v-explore .xb-dact .xb-savemsg:empty{display:none}
+#v-explore .xb-dact .xb-savemsg.ok{color:var(--cyan)} #v-explore .xb-dact .xb-savemsg.bad{color:var(--amber,#f5a623)}
+
+/* ---- U 個股統計：區塊化卡片，數值置中，依意義上色 ---- */
+#v-explore .xb-sst{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#v-explore .xb-sst .xb-sc{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:7px 4px 8px;border:1px solid var(--line-2);border-top-width:3px;border-radius:8px;background:var(--panel-2,var(--panel));min-width:0}
+#v-explore .xb-sst .xb-sc dt{font-size:12px;line-height:1.2;color:var(--ink-3);margin:0}
+#v-explore .xb-sst .xb-sc dd{margin:0;font-size:18px;line-height:1.25;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+#v-explore .xb-sst .xb-sc dd small{display:block;margin:0;font-size:12px;font-weight:400;color:var(--ink-3);white-space:normal;line-height:1.2}
+#v-explore .xb-sst .sc-n{border-top-color:var(--ink-3)} #v-explore .xb-sst .sc-n dd{color:var(--ink)}
+#v-explore .xb-sst .sc-r{border-top-color:var(--up,#e5484d)} #v-explore .xb-sst .sc-a{border-top-color:var(--up,#e5484d)}
+#v-explore .xb-sst .sc-w{border-top-color:var(--cyan)} #v-explore .xb-sst .sc-w dd{color:var(--cyan)}
+#v-explore .xb-sst .sc-h{border-top-color:#b388ff} #v-explore .xb-sst .sc-h dd{color:#b388ff}
+#v-explore .xb-sst .sc-d{border-top-color:var(--amber,#f5a623)} #v-explore .xb-sst .sc-d dd,#v-explore .xb-sst .xb-ddv2{color:var(--amber,#f5a623)}
+
+/* ---- V 回測績效參數表（Andy 圖5）----
+   根因：站上全域規則 index.html `th{position:sticky;top:0}`（讓所有表的表頭捲動時固定）也套到這張表的「列標題格」（tbody 裡的 th），
+   所以一捲動，被捲到最上面那列的 th 就釘在容器頂端、蓋在下一列上面（圖5「總報酬」壓在「年化報酬」上）。這張表沒有表頭列，th 一律改回一般流排。
+   順手優化：標籤與數值垂直置中、列最小高度一致、整列（th＋td）同一條分隔線貫穿、數值欄一律靠右。 */
+#v-explore .xb-itbl tbody th{position:static;z-index:auto;top:auto;cursor:default;letter-spacing:0;font-size:13px;vertical-align:middle;text-align:left}
+#v-explore .xb-ibody .xb-itbl tbody th,#v-explore .xb-ibody .xb-itbl tbody td{vertical-align:middle;height:34px;padding-top:5px;padding-bottom:5px;box-sizing:border-box}
+#v-explore .xb-ibody .xb-itbl tbody td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#v-explore .xb-ibody .xb-itbl tbody td.num small{display:block;text-align:right}
+#v-explore .xb-ibody .xb-itbl tbody tr:first-child th,#v-explore .xb-ibody .xb-itbl tbody tr:first-child td{border-top:0}
+#v-explore .xb-ibody .xb-itbl{border-collapse:collapse}
+/* 分隔線：th 與 td 同一條（顏色、粗細、位置一致），整列貫穿；舊規則 th 底線較深、td 較淡，看起來左欄線短 */
+#v-explore .xb-ibody .xb-itbl tbody tr+tr th,#v-explore .xb-ibody .xb-itbl tbody tr+tr td,
+#v-explore .xb-ibody .xb-itbl tbody tr:first-child th,#v-explore .xb-ibody .xb-itbl tbody tr:first-child td{border-top:0;border-bottom:1px solid var(--line-2)}
+#v-explore .xb-ibody .xb-itbl tbody tr:last-child th,#v-explore .xb-ibody .xb-itbl tbody tr:last-child td{border-bottom:0}
+#v-explore .xb-ibody .xb-itbl tbody tr+tr{border-top:0}
+#v-explore .xb-ibody .xb-itbl tbody th{box-shadow:none}   /* 全站 th 預設帶一條 inset 底線陰影，疊在 border 上讓左欄線比右欄深 */

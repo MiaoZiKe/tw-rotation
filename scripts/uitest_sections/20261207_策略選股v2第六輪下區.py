@@ -150,7 +150,7 @@ def _r6b(b, base, code, w=1440, h=900, mobile=False):
           hs.forEach((h, i) => { const c = cs[i], hh = getComputedStyle(h), cc = getComputedStyle(c); out.push({ al: hh.textAlign === cc.textAlign, pl: Math.min(parseFloat(hh.paddingLeft), parseFloat(cc.paddingLeft)), pr: Math.min(parseFloat(hh.paddingRight), parseFloat(cc.paddingRight)), a: cc.textAlign, num: c.classList.contains('num'), cut: c.scrollWidth > c.clientWidth + 1 }); }); return out; }""", sel)
 
     def nchk(sel, lab):
-        r = tbl(sel); okk = bool(r) and all(x["al"] and x["pl"] >= 8 and x["pr"] >= 8 for x in r) and all((x["a"] == "right") == x["num"] for x in r)
+        r = tbl(sel); okk = bool(r) and all(x["al"] and x["pl"] >= 8 and x["pr"] >= 8 for x in r) and (all(x["a"] in ("left", "start") for x in r) if sel == "#xbTbl" else all((x["a"] == "right") == x["num"] for x in r))   # 第七輪 Andy：全部清單表改一律靠左
         ok(f"{T} N {lab}：標題與內容同對齊、數字欄右對齊文字欄左對齊、左右內距 ≥ 8px", okk, r)
     if not mobile:   # 手機的每筆狀況已改卡片（沒有欄標題），對齊／內距由「策略選股v2第六輪M手機」驗
         nchk("#xbDTbl", "每筆狀況表")

@@ -40,7 +40,7 @@ def _r6nop(b, base, code, w=1440, h=900):
     if t and len(t) == 5:
         ok(f"{T} N 各欄左右內距 ≥ 8px", all(x["pl"] >= 8 and x["pr"] >= 8 for x in t), [(x["t"], x["pl"], x["pr"]) for x in t])
         ok(f"{T} N 首欄左內距 ≥ 16px、末欄右內距 ≥ 16px（不貼框邊）", t[0]["pl"] >= 16 and t[-1]["pr"] >= 16, [t[0]["pl"], t[-1]["pr"]])
-        ok(f"{T} N 數字欄（筆數／累積報酬／勝率／均持有日）內容與標題都靠右、股票欄靠左", all(x["cal"] == "right" and x["hal"] == "right" for x in t[1:]) and t[0]["cal"] == "left" and t[0]["hal"] == "left", [(x["t"], x["hal"], x["cal"]) for x in t])
+        ok(f"{T} N 每欄內容與標題都靠左（第七輪 Andy 12-07 改：原第六輪數字欄靠右，以第七輪「對齊靠左」為準）", all(x["cal"] in ("left", "start") and x["hal"] in ("left", "start") for x in t), [(x["t"], x["hal"], x["cal"]) for x in t])
         ok(f"{T} N 沒有任何欄被截斷（無「…」）", not any(x["cut"] for x in t), [(x["t"], x["cut"]) for x in t])
         ok(f"{T} N 欄寬不再偏斜：最窄欄 ≥ 56px、最寬欄 ≤ 表寬 35%", min(x["w"] for x in t) >= 56 and max(x["w"] for x in t) <= t[0]["tw"] * 0.35, [(x["t"], x["w"]) for x in t])
     ok(f"{T} N 股票欄名稱與代號同一行（列高 ≤ 40px）", pg.evaluate("() => { const r = document.querySelector('#xbTbl tbody tr'); return !!r && r.getBoundingClientRect().height <= 40; }"))

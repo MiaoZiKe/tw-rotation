@@ -523,7 +523,8 @@
       const why = XT().why(); if (why) return { ok: false, msg: why };
       const cs = window.TwCombo ? window.TwCombo.conds(tabKey()) : []; if (!cs.length) return { ok: false, msg: '目前沒有任何條件可以儲存' };
       const t = XT().add('回測策略', JSON.parse(JSON.stringify(cs))); if (!t) return { ok: false, msg: XT().why() || '儲存失敗' };
-      paintTabs(); paintHome(); return { ok: true, name: t.name, id: t.id };
+      paintTabs(); if (!ST.tab) paintHome();   /* 在我的策略頁（回測區所在）不能重畫 #xpBody，會把剛跑好的回測結果與提示一起洗掉；主頁清單回主頁時會重畫 */
+      return { ok: true, name: t.name, id: t.id };
     } });
   const btRHTML = () => (window.TwXBt && window.TwXBt.htmlR ? window.TwXBt.htmlR() : '');
   /* 12-06 Andy 圖5 版面：上區三欄（面向｜指標｜參數）＋下緣一列工具；下區兩欄（左：回測參數＋條件鏈＋名單；右：回測績效）。
