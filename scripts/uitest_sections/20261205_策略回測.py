@@ -226,7 +226,7 @@ def t_strat_bt_1205(b, base, code):
       return { open: document.querySelector('#xbTog').getAttribute('aria-expanded'), vis: !document.querySelector('#xbBody').hidden, hx: document.documentElement.scrollWidth - document.documentElement.clientWidth, small }; }""")
     _bt_ok(f"{T} 手機 390：點「回測」標題展開、無橫向捲軸、字不小於 11px（{m2['small']}）", m2["open"] == "true" and m2["vis"] and m2["hx"] <= 0 and not m2["small"], m2)
     xp_face(pg, "tech")
-    pg.evaluate("() => { const b = document.querySelector('.xp-ind[data-ind=\"ma_pos\"]'); if (b) b.click(); const a = document.querySelector('#cbDraftAdd'); if (a) a.click(); }"); pg.wait_for_timeout(1500)
+    pg.evaluate("() => { const b = document.querySelector('.xp-ind[data-ind=\"ma_pos\"] .xp-ck'); if (b) b.click(); const a = document.querySelector('#cbDraftAdd'); if (a) a.click(); }"); pg.wait_for_timeout(1500)
     _bt_wait_ready(pg)
     mr = _bt_run(pg)
     if mr["err"] or not mr["rows"]:

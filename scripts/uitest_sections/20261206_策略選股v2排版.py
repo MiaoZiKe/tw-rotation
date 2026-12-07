@@ -73,16 +73,16 @@ def t_strat_v2_1206(b, base, code):
     ind = pg.evaluate("() => { const b = document.querySelector('#xpInds .xp-ind'); return { id: b.dataset.ind, txt: b.textContent.trim(), n: document.querySelectorAll('#xpInds .xp-ind').length, col: getComputedStyle(document.querySelector('#xpInds')).flexDirection }; }")
     ok(f"{T} 點面向「技術面」→ 中欄換成技術面指標直排清單（{ind['n']} 個）", ind["n"] >= 5 and ind["col"] == "column", ind)
     k0 = pg.evaluate("() => document.querySelectorAll('#cbChips .cb-card[data-i]').length")
-    pg.click(f"#xpInds .xp-ind[data-ind='{ind['id']}']"); pg.wait_for_timeout(500)
+    pg.click(f"#xpInds .xp-ind[data-ind='{ind['id']}'] .xp-ck"); pg.wait_for_timeout(500)
     pn = pg.evaluate("""(k0) => { const p = document.querySelector('#cbPop'); return { rows: p.querySelectorAll('.cb-r[data-i="-1"]').length, add: !!p.querySelector('#cbDraftAdd'), idle: p.classList.contains('cb-idle'),
       chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, on: !!document.querySelector('#xpInds .xp-ind.on'), inCol: p.getBoundingClientRect().left > document.querySelector('#xpInds').getBoundingClientRect().right - 2 }; }""", k0)
     # 12-07 第四輪（Andy 圖2「勾選即加入」）：點指標＝直接加入條件鏈、指標打勾，不再有草稿＋「加入」鈕
     ok(f"{T} 點指標 → 直接加入條件鏈（{k0}→{pn['chips']}）、指標打勾", pn["chips"] == k0 + 1 and pg.evaluate(f"() => document.querySelector('#xpInds .xp-ind[data-ind=\"{ind['id']}\"]').classList.contains('chosen')"), pn)
     # 12-07 第四輪（Andy 圖2「再次點擊可以取消」）：舊草稿「取消」鈕 #cbDraftX 已拿掉 → 改驗再點同一指標＝移除該條、勾勾消失
-    pg.click(f"#xpInds .xp-ind[data-ind='{ind['id']}']"); pg.wait_for_timeout(500)
+    pg.click(f"#xpInds .xp-ind[data-ind='{ind['id']}'] .xp-ck"); pg.wait_for_timeout(500)
     k2 = pg.evaluate(f"() => ({{ chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, chosen: document.querySelector('#xpInds .xp-ind[data-ind=\"{ind['id']}\"]').classList.contains('chosen') }})")
     ok(f"{T} 再點同一個指標＝取消：條件鏈 {pn['chips']}→{k2['chips']}、指標勾勾消失", k2["chips"] == k0 and not k2["chosen"], k2)
-    pg.click(f"#xpInds .xp-ind[data-ind='{ind['id']}']"); pg.wait_for_timeout(500)   # 加回來，下一步要點條件鏈上的字卡
+    pg.click(f"#xpInds .xp-ind[data-ind='{ind['id']}'] .xp-ck"); pg.wait_for_timeout(500)   # 加回來，下一步要點條件鏈上的字卡
     pg.click("#cbChips .cb-card[data-i='0'] .cb-cbody"); pg.wait_for_timeout(300)
     k3 = pg.evaluate("() => ({ rows: document.querySelectorAll('#cbPop .cb-r[data-i=\"0\"]').length, done: !!document.querySelector('#cbDone') })")
     ok(f"{T} 點條件鏈上的字卡 → 在參數欄修改它（有「完成」鈕）", k3["rows"] == 1 and k3["done"], k3)
@@ -119,7 +119,7 @@ def t_strat_v2_1206(b, base, code):
         hx: document.documentElement.scrollWidth - document.documentElement.clientWidth }; }""")
     ok(f"{T} 手機我的策略：面向→指標 逐層上下排；未選指標時參數欄收起；無橫向捲軸", Q["f"] and Q["i"] and Q["i"][1] >= Q["f"][2] - 2 and Q["popHidden"] and Q["hx"] <= 1, Q)
     # 12-07 第四輪（Andy 圖2「點擊後就是加入」）：點指標＝直接加入（預設參數），要改參數再點條件字卡，參數欄在指標下方展開
-    pg.click("#xpInds .xp-ind"); pg.wait_for_timeout(500)
+    pg.click("#xpInds .xp-ind .xp-ck"); pg.wait_for_timeout(500)
     P0 = pg.evaluate("() => ({ chips: document.querySelectorAll('#cbChips .cb-card[data-i]').length, chosen: !!document.querySelector('#xpInds .xp-ind.chosen') })")
     ok(f"{T} 手機：點指標 → 直接加入條件鏈（{P0['chips']} 條）、指標打勾", P0["chips"] == 1 and P0["chosen"], P0)
     pg.click("#cbChips .cb-card[data-i='0'] .cb-cbody"); pg.wait_for_timeout(500)

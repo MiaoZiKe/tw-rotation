@@ -38,7 +38,7 @@ def t_strat_v2_r3(b, base, code):
     pg.click(".xp-fb[data-face='tech']"); pg.wait_for_timeout(200)
     def add(face, ind):
         pg.click(f".xp-fb[data-face='{face}']"); pg.wait_for_timeout(150)
-        pg.click(f"#xpInds .xp-ind[data-ind='{ind}']"); pg.wait_for_timeout(300)
+        pg.click(f"#xpInds .xp-ind[data-ind='{ind}'] .xp-ck"); pg.wait_for_timeout(300)
         (pg.is_visible("#cbDraftAdd") and pg.click("#cbDraftAdd")); pg.wait_for_timeout(700)
     add("tech", "ma_pos"); add("tech", "kd_cross"); add("fund", "roe")
     cnt = lambda: pg.evaluate("() => document.querySelectorAll('#cbChips .cb-card[data-i]').length")
@@ -49,10 +49,10 @@ def t_strat_v2_r3(b, base, code):
       badge: document.querySelector('.xp-fb[data-face="tech"] em').textContent }; }""")
     ok(f"{T} 已選指標打勾＋換色（和未選不同色）、面向顯示已選數量", st["chosen"] and st["ck"] == "✓" and st["bg"] != st["bg2"] and "2" in st["badge"], st)
     # 12-07 第四輪（Andy 圖2「再次點擊可以取消」）：舊口徑「再點→跳到該條編輯」已取代 → 再點＝移除該條、勾勾消失；再點一次加回
-    pg.click("#xpInds .xp-ind[data-ind='ma_pos']"); pg.wait_for_timeout(400)
+    pg.click("#xpInds .xp-ind[data-ind='ma_pos'] .xp-ck"); pg.wait_for_timeout(400)
     ed = pg.evaluate("() => ({ n: document.querySelectorAll('#cbChips .cb-card[data-i]').length, chosen: document.querySelector('#xpInds .xp-ind[data-ind=\"ma_pos\"]').classList.contains('chosen') })")
     ok(f"{T} 同一指標再點＝取消：條件 3→{ed['n']} 條、MA 勾勾消失", ed["n"] == 2 and not ed["chosen"], ed)
-    pg.click("#xpInds .xp-ind[data-ind='ma_pos']"); pg.wait_for_timeout(500)
+    pg.click("#xpInds .xp-ind[data-ind='ma_pos'] .xp-ck"); pg.wait_for_timeout(500)
     ok(f"{T} 再點一次＝加回（條件 {cnt()} 條）", cnt() == 3, cnt())
 
     # ---- 圖5 條件清單兩層
@@ -65,7 +65,7 @@ def t_strat_v2_r3(b, base, code):
     for f_, i_ in (("tech", "ma_pos"), ("tech", "kd_cross"), ("fund", "roe")):   # 把剛刪掉的那條加回（點已勾的會變取消，所以只點沒勾的）
         pg.click(f".xp-fb[data-face='{f_}']"); pg.wait_for_timeout(150)
         if not pg.evaluate(f"() => document.querySelector('#xpInds .xp-ind[data-ind=\"{i_}\"]').classList.contains('chosen')"):
-            pg.click(f"#xpInds .xp-ind[data-ind='{i_}']"); pg.wait_for_timeout(600)
+            pg.click(f"#xpInds .xp-ind[data-ind='{i_}'] .xp-ck"); pg.wait_for_timeout(600)
 
     # ---- 圖4／圖6／圖7 版面
     L = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; };
@@ -123,7 +123,7 @@ def t_strat_v2_r3(b, base, code):
             pg.click("#xpNew"); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 40000); pg.wait_for_timeout(500)
             for face, ind in (("tech", "ma_pos"), ("fund", "roe")):
                 pg.tap(f".xp-fb[data-face='{face}']"); pg.wait_for_timeout(150)
-                pg.tap(f"#xpInds .xp-ind[data-ind='{ind}']"); pg.wait_for_timeout(300)
+                pg.tap(f"#xpInds .xp-ind[data-ind='{ind}'] .xp-ck"); pg.wait_for_timeout(300)
                 (pg.is_visible("#cbDraftAdd") and pg.tap("#cbDraftAdd")); pg.wait_for_timeout(700)
             sh(pg, "我的策略390")
         pg.close(); c.close()
@@ -158,7 +158,7 @@ def t_strat_v2_r3_verify(b, base, code):
     ok(f"{T} 指標清單（真引擎）：融資餘額變化 mb、本益比歷史位置 pepct 標「不可回測」；融資 5 日變化 mg5、ROE、MA 沒有", tc.get("mb") is True and tc.get("mg5") is False and tf.get("pepct") is True and tf.get("roe") is False and not any(tt.values()), [tc.get("mb"), tc.get("mg5"), tf.get("pepct"), tf.get("roe"), tt])
     def add(face, ind):
         pg.click(f".xp-fb[data-face='{face}']"); pg.wait_for_timeout(150)
-        pg.click(f"#xpInds .xp-ind[data-ind='{ind}']"); pg.wait_for_timeout(300)
+        pg.click(f"#xpInds .xp-ind[data-ind='{ind}'] .xp-ck"); pg.wait_for_timeout(300)
         (pg.is_visible("#cbDraftAdd") and pg.click("#cbDraftAdd")); pg.wait_for_timeout(600)
     for f_, i_ in (("tech", "ma_pos"), ("chip", "mb"), ("fund", "roe"), ("fund", "pepct")):
         add(f_, i_)
@@ -262,7 +262,7 @@ def t_strat_v2_r3_mobile(b, base, code):
     sh(pg, "我的策略首屏390")
     def add(face, ind):
         pg.tap(f".xp-fb[data-face='{face}']"); pg.wait_for_timeout(150)
-        pg.tap(f"#xpInds .xp-ind[data-ind='{ind}']"); pg.wait_for_timeout(300)
+        pg.tap(f"#xpInds .xp-ind[data-ind='{ind}'] .xp-ck"); pg.wait_for_timeout(300)
         (pg.is_visible("#cbDraftAdd") and pg.tap("#cbDraftAdd")); pg.wait_for_timeout(600)
     for f_, i_ in (("tech", "ma_pos"), ("fund", "roe"), ("chip", "mb")):
         add(f_, i_)
@@ -340,7 +340,7 @@ def t_strat_v2_r3_consistent(b, base, code):
         inds = pg.evaluate("() => [...document.querySelectorAll('#xpInds .xp-ind')].map(e => [e.dataset.ind, e.textContent, !!e.querySelector('.xb-tag')])")
         for ind, txt, lt in inds:
             pg.click(f".xp-fb[data-face='{face}']"); pg.wait_for_timeout(120)
-            pg.click(f"#xpInds .xp-ind[data-ind='{ind}']"); pg.wait_for_timeout(200)
+            pg.click(f"#xpInds .xp-ind[data-ind='{ind}'] .xp-ck"); pg.wait_for_timeout(200)
             (pg.is_visible("#cbDraftAdd") and pg.click("#cbDraftAdd"))
             try:
                 wait_until(pg, "() => document.querySelectorAll('#cbChips .cb-card[data-i]').length === 1 && !!window.TwXBt", 8000)

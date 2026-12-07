@@ -476,10 +476,11 @@
     const ab = (id) => (window.TwCombo ? window.TwCombo.abbrId(id) : id);
     const un = (ST.unbt && ST.unbt[f]) || {};
     /* 指標卡：左側勾選小框（已加入＝打勾、整張換色，再點＝跳到那一條編輯），只顯示簡稱，完整名放 title；不可回測的指標掛醒目標籤 */
-    const btn = ([id, t]) => { const full = t.replace('（可選期間）', ''), on = chosen.has(id), bad = un[id];
-      return `<button type="button" class="xp-ind${sel === id ? ' on' : ''}${on ? ' chosen' : ''}${bad ? ' unbt' : ''}" data-ind="${esc(id)}" aria-pressed="${on}"${lim && !on ? ' disabled' : ''} title="${esc((lim && !on ? '條件數已達上限' : on ? `「${full}」已加入，再點一下取消` : `勾選「${full}」直接加入（預設參數）`) + (bad ? `（不可回測：${bad}）` : ''))}"><span class="xp-ck" aria-hidden="true">${on ? '✓' : ''}</span><span class="xp-ia">${esc(ab(id))}</span>${bad ? '<b class="xb-tag" role="note">⚠ 不可回測</b>' : ''}</button>`; };
+    /* 12-07 第五輪（Andy 圖2）：只有點左側「小方框」才勾選／取消；點列上的文字＝在右側參數欄看這個指標的參數說明與指標解說（不加入） */
+    const btn = ([id, t]) => { const full = t.replace('（可選期間）', ''), on = chosen.has(id), bad = un[id], dis = lim && !on;
+      return `<div class="xp-ind${sel === id ? ' on' : ''}${on ? ' chosen' : ''}${bad ? ' unbt' : ''}${dis ? ' dis' : ''}" data-ind="${esc(id)}"><button type="button" class="xp-ck" role="checkbox" aria-checked="${on}" aria-label="${esc(on ? `取消「${full}」` : `加入「${full}」`)}"${dis ? ' disabled' : ''} title="${esc((dis ? '條件數已達上限' : on ? `「${full}」已加入，點小方框取消` : `點小方框加入「${full}」（預設參數）`) + (bad ? `（不可回測：${bad}）` : ''))}">${on ? '✓' : ''}</button><button type="button" class="xp-ia" aria-pressed="${sel === id}" title="${esc(`看「${full}」的參數說明與指標解說`)}">${esc(ab(id))}</button>${bad ? '<b class="xb-tag" role="note">⚠ 不可回測</b>' : ''}</div>`; };
     return `<div class="xp-col xp-c1"><div class="xp-cl">面向</div><div class="xp-faces" id="xpFaces" role="tablist" aria-label="四個面向">${FACES.map(([k, zh]) => `<button type="button" class="xp-fb${f === k ? ' on' : ''}" role="tab" aria-selected="${f === k}" data-face="${k}"><span class="sl-ici sl-c-${k}">${icon(k)}</span><span class="xpn">${zh}</span>${faceCount(k) ? `<em>已選 ${faceCount(k)} 條</em>` : '<em class="z">已選 0 條</em>'}</button>`).join('')}</div></div>
-      <div class="xp-col xp-c2"><div class="xp-cl">${esc(fz)}指標（勾選加入）</div><div class="xp-inds" id="xpInds" aria-label="${esc(fz)}指標">${faceList(f).map(btn).join('')}</div></div>`;
+      <div class="xp-col xp-c2"><div class="xp-cl">${esc(fz)}指標（點小框勾選，點名稱看說明）</div><div class="xp-inds" id="xpInds" aria-label="${esc(fz)}指標">${faceList(f).map(btn).join('')}</div></div>`;
   }
   /* 哪些指標不可回測：用每個指標的預設條件問回測引擎一次（非同步），回來後重畫指標清單 */
   async function loadUnbt() {
@@ -554,7 +555,9 @@
   /* ★ 2026-12-04 組合篩選區塊（site/strategy_combo.js）。v2：每個「我的策略」頁籤一份條件，cat＝'tab:<id>' */
   const comboCtx = () => ({ asof: () => ASOF, cat: () => (ST.tab ? tabKey() : 'all'), App, R: () => R, logo, spark, chgCls, chgTxt, upgrade, condsOf,
     strategies: () => S_, tabGet: (id) => XT().get(id), tabSave: (id) => { const t = XT().get(id); if (t) XT().setConds(id, t.conds); paintFaces(); paintTabs(); if (window.TwXBt) window.TwXBt.refresh(); },
-    tabName: (id) => { const t = XT().get(id); return t ? t.name : '我的策略'; }, mid: btHTML, layout: layoutHTML, draftChanged: () => { ST.indSel = window.TwCombo && window.TwCombo.hasDraft() ? ST.indSel : null; paintFaces(); } });
+    tabName: (id) => { const t = XT().get(id); return t ? t.name : '我的策略'; }, mid: btHTML, layout: layoutHTML, draftChanged: () => { paintFaces(); },
+    /* 參數欄沒有在編輯條件時：顯示目前點選指標的說明（沒點過就回 ''，由 strategy_combo 顯示預設提示） */
+    idle: () => { const s = ST.indSel; if (!s || !window.TwXInd) return ''; return window.TwXInd.html(s.face, s.id, chosenSet(s.face).has(s.id)); } });
   /* 名單變動通知：不進選股頁也能比對（combo 開著通知時，網站載入後在背景呼叫） */
   async function bootCheck() { try { if (!R.length) await loadAll(); window.TwCombo.checkAll(comboCtx()); } catch (e) { /* 略 */ } }
   function paintCard(id) {
@@ -671,13 +674,20 @@
     /* ---- 我的策略頁：四面向切換、指標加入 ---- */
     const fb = e.target.closest('.xp-fb'); if (fb) { ST.face = fb.dataset.face; paintFaces(); return; }
     const ind = e.target.closest('.xp-ind'); if (ind) {
-      if (ind.disabled || !window.TwCombo) return;
-      /* 12-07 第四輪（Andy 圖2）：勾選＝直接用預設參數加入；已勾再點＝取消（移除該條）。要改參數點條件卡 */
-      if (ind.classList.contains('chosen')) { window.TwCombo.dropId(ST.face, ind.dataset.ind); ST.indSel = null; paintFaces(); }
-      else if (window.TwCombo.draftStart(ST.face, ind.dataset.ind) === true) { window.TwCombo.draftAdd(); ST.indSel = null; paintFaces(); }
-      if (window.matchMedia && window.matchMedia('(max-width:640px)').matches) { const pn = $('#cbPop'); if (pn && pn.scrollIntoView) pn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      if (!window.TwCombo) return;
+      const id = ind.dataset.ind, mob = window.matchMedia && window.matchMedia('(max-width:640px)').matches;
+      if (e.target.closest('.xp-ck')) {
+        /* 小方框：勾選＝直接用預設參數加入；已勾再點＝取消（移除該條）。要改參數點條件卡或說明裡的「修改這一條的參數」 */
+        const bt = e.target.closest('.xp-ck'); if (bt.disabled) return;
+        ST.indSel = { face: ST.face, id };
+        if (ind.classList.contains('chosen')) window.TwCombo.dropId(ST.face, id);
+        else if (window.TwCombo.draftStart(ST.face, id) === true) window.TwCombo.draftAdd();
+        paintFaces();
+      } else { ST.indSel = { face: ST.face, id }; window.TwCombo.showIdle(); paintFaces(); }
+      if (mob) { const pn = $('#cbPop'); if (pn && pn.scrollIntoView) pn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
       return;
     }
+    const xe = e.target.closest('[data-xedit]'); if (xe && window.TwCombo) { window.TwCombo.editId(ST.face, xe.dataset.xedit); return; }
     const ib = e.target.closest('.sl-i'); if (ib) {
       const id = ib.dataset.i, was = ST.info[id]; closePop(); if (was) return;
       ST.info[id] = true; ib.classList.add('on'); ib.setAttribute('aria-expanded', 'true');

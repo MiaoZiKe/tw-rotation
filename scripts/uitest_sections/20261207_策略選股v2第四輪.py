@@ -42,14 +42,14 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
     # 圖2 勾選即加入、再點取消
     cnt = lambda: pg.evaluate("() => document.querySelectorAll('#cbChips .cb-card[data-i]').length")
     pg.click(".xp-fb[data-face='tech']"); pg.wait_for_timeout(200)
-    pg.click("#xpInds .xp-ind[data-ind='ma_pos']"); pg.wait_for_timeout(600)
+    pg.click("#xpInds .xp-ind[data-ind='ma_pos'] .xp-ck"); pg.wait_for_timeout(600)
     ok(f"{T} 圖2 點勾選框＝直接加入（條件 1 條、打勾）", cnt() == 1 and pg.evaluate("() => document.querySelector('#xpInds .xp-ind[data-ind=\"ma_pos\"]').classList.contains('chosen')"), cnt())
-    pg.click("#xpInds .xp-ind[data-ind='ma_pos']"); pg.wait_for_timeout(600)
+    pg.click("#xpInds .xp-ind[data-ind='ma_pos'] .xp-ck"); pg.wait_for_timeout(600)
     ok(f"{T} 圖2 再點一次＝取消（條件 0 條、取消打勾）", cnt() == 0 and not pg.evaluate("() => document.querySelector('#xpInds .xp-ind[data-ind=\"ma_pos\"]').classList.contains('chosen')"), cnt())
     for ind in ["ma_pos", "kd_cross", "rsi", "macd"]:
-        pg.click(f"#xpInds .xp-ind[data-ind='{ind}']"); pg.wait_for_timeout(350)
+        pg.click(f"#xpInds .xp-ind[data-ind='{ind}'] .xp-ck"); pg.wait_for_timeout(350)
     pg.click(".xp-fb[data-face='fund']"); pg.wait_for_timeout(200)
-    pg.click("#xpInds .xp-ind[data-ind='roe']"); pg.wait_for_timeout(500)
+    pg.click("#xpInds .xp-ind[data-ind='roe'] .xp-ck"); pg.wait_for_timeout(500)
     if not mobile:
         g = pg.evaluate("""() => { const l = document.querySelector('.xp-b1l').getBoundingClientRect(), r = document.querySelector('.xp-b1r').getBoundingClientRect(), w = document.querySelector('#xpChW'),
           tb = document.querySelector('.xp-b1l .xp-tb').getBoundingClientRect(), ch = document.querySelector('.xp-b1l .xp-cl2').getBoundingClientRect();

@@ -1,0 +1,55 @@
+/* ============================================================================
+   策略選股 v2 第五輪「上區」樣式（Andy 12-07 圖1、圖2）。桌機＋共用；手機（≤640）另寫在 site/m4/20261207-explore-v2-r5-up.css。
+   為什麼獨立一檔：下區（回測績效）同時有人在改 explore.css，分檔避免合併衝突。
+   ============================================================================ */
+/* ---- A 滿版 ----
+   1) 「我的策略」頁原本在分頁框（xp-body）裡又包一層 sl-combo 外框（邊框＋18px 內距），內容左右各被多推 19px，
+      上區與條件區看起來沒吃滿；外框拿掉，區塊自己有框。
+   2) 區塊一左欄（回測設定＋條件清單）改成「高度跟內容走」，右欄名單用 contain:size 讓出自己的內容高度、跟左欄等高，
+      不再固定 720px —— 固定高度造成四個面向字卡下面一大片空白（圖1 紅框）。 */
+#v-explore .xp-my>.sl-combo{border:0;padding:0;background:none;box-shadow:none;border-radius:0}
+#v-explore .xp-top{grid-template-columns:minmax(170px,.55fr) minmax(210px,.8fr) minmax(360px,2fr)}
+@media (min-width:641px){
+  #v-explore .xp-b1{height:auto;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:minmax(440px,auto)}
+  #v-explore .xp-b1l{overflow:visible}
+  #v-explore .xp-chw{flex:none;max-height:440px;overflow:auto}
+  #v-explore .xp-b1r{contain:size;overflow:hidden}
+  #v-explore .cb-grps{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2)}
+  #v-explore .cb-grp{padding:var(--sp-2)}
+  #v-explore .xp-bt{width:auto}
+}
+
+/* ---- B 指標清單：小方框＝勾選，名稱＝看說明 ---- */
+#v-explore .xp-inds{max-height:420px}
+#v-explore .xp-ind{display:flex;align-items:center;gap:var(--sp-2);height:36px;padding:0 var(--sp-2) 0 var(--sp-2);cursor:default}
+#v-explore .xp-ind .xp-ck{flex:none;position:relative;width:20px;height:20px;padding:0;margin:0;cursor:pointer;border:1.5px solid var(--ink-3,var(--line-2));border-radius:4px;background:var(--panel);color:#fff;font:700 14px/1 var(--sans,inherit)}
+#v-explore .xp-ind .xp-ck:hover:not(:disabled){border-color:var(--cyan)}
+#v-explore .xp-ind .xp-ck:disabled{cursor:not-allowed}
+#v-explore .xp-ind.chosen .xp-ck{background:var(--amber,#f5a623);border-color:var(--amber,#f5a623)}
+#v-explore .xp-ind .xp-ia{flex:1;min-width:0;height:100%;padding:0 4px;margin:0;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-explore .xp-ind .xp-ia:hover{color:var(--cyan)}
+#v-explore .xp-ind .xp-ia:focus-visible,#v-explore .xp-ind .xp-ck:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+#v-explore .xp-ind.on{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 10%,var(--panel));color:var(--cyan);font-weight:700}
+#v-explore .xp-ind.on.chosen{border-color:var(--amber,#f5a623);background:color-mix(in srgb,var(--amber,#f5a623) 18%,var(--panel));color:var(--ink)}
+#v-explore .xp-ind.dis{opacity:.45}
+
+/* ---- B 右欄：參數說明表＋指標解說 ---- */
+#v-explore .xp-pane .cb-pop{max-height:420px}
+#v-explore .xp-pane .cb-pop.cb-doc{border-style:solid;padding:var(--sp-3);line-height:1.6;color:var(--ink)}
+#v-explore .xi-h{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;margin:0 0 var(--sp-2)}
+#v-explore .xi-h b{font-size:15px}
+#v-explore .xi-h em{font-style:normal;font-size:12px;color:var(--ink-3)}
+#v-explore .xi-h em.xi-on{color:var(--amber,#f5a623);font-weight:700}
+#v-explore .xi-s{margin:var(--sp-2) 0 4px;font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.02em}
+#v-explore .xi-tw{overflow-x:auto;border:1px solid var(--line-2);border-radius:8px}
+#v-explore .xi-t{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5}
+#v-explore .xi-t th,#v-explore .xi-t td{padding:5px 8px;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+#v-explore .xi-t tbody tr:last-child>*{border-bottom:0}
+#v-explore .xi-t thead th{position:static;background:var(--panel);color:var(--ink-3);font-weight:700;white-space:nowrap}
+#v-explore .xi-t tbody th{font-weight:700;white-space:nowrap;color:var(--ink)}
+#v-explore .xi-t td:nth-child(2){min-width:150px}
+#v-explore .xi-edit{margin:var(--sp-2) 0 0;height:30px}
+#v-explore .xi-d{margin:0;font-size:13px}
+#v-explore .xi-d dt{margin:var(--sp-2) 0 2px;font-size:12px;font-weight:700;color:var(--cyan)}
+#v-explore .xi-d dd{margin:0;color:var(--ink-2)}
+#v-explore .xi-l{margin:var(--sp-2) 0 0;font-size:12px;color:var(--ink-3)}

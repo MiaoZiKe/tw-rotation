@@ -51,7 +51,7 @@ def xp_add(pg, val, wait=1500):
     else:
         ind = val
     n0 = pg.evaluate("() => document.querySelectorAll('#cbChips .cb-card[data-i]').length")
-    pg.click(f".xp-ind[data-ind=\"{ind}\"]")
+    pg.click(f".xp-ind[data-ind=\"{ind}\"] .xp-ck")
     pg.wait_for_timeout(300)
     (pg.is_visible("#cbDraftAdd") and pg.click("#cbDraftAdd"))     # 12-06 三欄版面：點指標只是在參數欄設定，按「加入」才多一條條件
     pg.wait_for_timeout(wait)
@@ -210,10 +210,10 @@ def t_strat_v2_1205(b, base, code):
     xp_open(pg, base, "tech", new=True)
     for v in ("tech:ma_pos", "tech:rsi", "fund:roey", "chip:fi"):
         xp_add(pg, v, 1000); pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
-    lm = pg.evaluate("() => ({ n: document.querySelectorAll('#cbChips .cb-card[data-i]').length, dis: [...document.querySelectorAll('.xp-ind:not(.chosen)')].every(e => e.disabled), cap: document.querySelector('#cbCap').textContent, modal: !!document.querySelector('.qcard, .qcov, .modal.on') })")
+    lm = pg.evaluate("() => ({ n: document.querySelectorAll('#cbChips .cb-card[data-i]').length, dis: [...document.querySelectorAll('.xp-ind:not(.chosen) .xp-ck')].every(e => e.disabled), cap: document.querySelector('#cbCap').textContent, modal: !!document.querySelector('.qcard, .qcov, .modal.on') })")
     ok(f"{T} 註冊會員條件 4 條（這一頁四個面向合計）：加滿後所有指標按鈕反灰＋小字「{lm['cap']}」、沒跳卡", lm["n"] == 4 and lm["dis"] and "4／上限 4" in lm["cap"] and not lm["modal"], lm)
     xp_open(pg, base, "tech", new=True)
-    l2 = pg.evaluate("() => ({ n: document.querySelectorAll('#cbChips .cb-card[data-i]').length, dis: [...document.querySelectorAll('.xp-ind')].some(e => e.disabled) })")
+    l2 = pg.evaluate("() => ({ n: document.querySelectorAll('#cbChips .cb-card[data-i]').length, dis: [...document.querySelectorAll('.xp-ind .xp-ck')].some(e => e.disabled) })")
     ok(f"{T} 第二個頁籤條件各自計算：新頁籤 0 條、指標按鈕可按", l2["n"] == 0 and not l2["dis"], l2)
     pg.close(); c.close()
 

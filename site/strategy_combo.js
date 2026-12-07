@@ -272,11 +272,16 @@
     const c = ST.draft ? ST.draft.c : ST.edit >= 0 ? conds(cat)[ST.edit] : null;
     if (!c) {
       ST.edit = -1;
-      if (pane) { pop.classList.add('cb-idle'); pop.innerHTML = '<p class="cb-idle-t">從左邊選面向、再勾一個指標＝直接加入條件（用預設參數），再點一次＝取消。要改參數，點條件清單上的字卡，會在這裡修改。</p>'; pop.hidden = false; }
+      if (pane) {
+        /* 12-07 第五輪：右欄在沒編輯條件時＝顯示左側點選指標的「參數說明＋指標解說」（TwXInd）；沒點過才顯示操作提示 */
+        const doc = CTX.idle ? CTX.idle() : '';
+        pop.classList.toggle('cb-idle', !doc); pop.classList.toggle('cb-doc', !doc ? false : true);
+        pop.innerHTML = doc || '<p class="cb-idle-t">左邊點指標名稱＝在這裡看它的參數說明與指標解說；點名稱左邊的小方框＝加入條件（用預設參數），再點一次＝取消。要改參數，點條件清單上的字卡，會在這裡修改。</p>'; pop.hidden = false;
+      }
       else { pop.hidden = true; pop.innerHTML = ''; }
       return;
     }
-    pop.classList.remove('cb-idle');
+    pop.classList.remove('cb-idle', 'cb-doc');
     pop.innerHTML = popHTML(c, ST.draft ? -1 : ST.edit, cat); pop.hidden = false; placePop();
   }
   function paintAll(cat) {
@@ -428,6 +433,13 @@
     cs.splice(i, 1); ST.draft = null; ST.edit = -1; persist(); paintAll(cat); refresh(cat);
     if (CTX.draftChanged) CTX.draftChanged(); return true;
   }
+  /* 12-07 第五輪：右欄說明裡「修改這一條的參數」→ 打開該指標已加入那一條的編輯；沒加入則回 false */
+  function editId(face, id) {
+    const cat = CTX.cat(), i = conds(cat).findIndex((x) => idOf(x) === id && faceOf(x) === face);
+    if (i < 0) return false; ST.draft = null; ST.edit = i; paintView(cat); paintPop(cat); return true;
+  }
+  /* 回到「看說明」狀態（點指標名稱）：收掉編輯／草稿，右欄改畫 ctx.idle() */
+  function showIdle() { const cat = CTX.cat(); ST.draft = null; ST.edit = -1; paintView(cat); paintPop(cat); }
   function draftCancel() { ST.draft = null; ST.edit = -1; const cat = CTX.cat(); paintView(cat); paintPop(cat); if (CTX.draftChanged) CTX.draftChanged(); }
   /* 這一頁的條件已達上限？（指標按鈕要不要反灰） */
   function full() { if (!CTX) return false; const c = cap(); return (c !== Infinity && total() >= c) || conds(CTX.cat()).length >= MAXC; }
@@ -450,5 +462,5 @@
   }
   /* 開著通知的面向：網站載入約 5 秒後在背景載入選股資料並比對（不必先進選股頁） */
   setTimeout(() => { try { if (Object.keys(nf()).some((k) => nf()[k] && nf()[k].on) && window.TwExplore && window.TwExplore.bootCheck) window.TwExplore.bootCheck(); } catch (e) { /* 略 */ } }, 5000);
-  window.TwCombo = { abbrId, idOf, checkAll, mount, draftStart, draftAdd, dropId, draftCancel, hasDraft: () => !!ST.draft, conds: (cat) => conds(cat), run, cap, addCond, full, repaint: (cat) => { paintAll(cat); refresh(cat); } };
+  window.TwCombo = { abbrId, idOf, checkAll, mount, draftStart, draftAdd, dropId, draftCancel, editId, showIdle, hasDraft: () => !!ST.draft, conds: (cat) => conds(cat), run, cap, addCond, full, repaint: (cat) => { paintAll(cat); refresh(cat); } };
 })();

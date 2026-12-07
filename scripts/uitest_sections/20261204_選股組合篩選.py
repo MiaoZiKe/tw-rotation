@@ -184,10 +184,10 @@ def t_strat_combo_1204(b, base, code):
     go(pg, "#explore/tech/custom")
     for v in ("tech:ma_pos", "tech:rsi", "fund:roey", "fund:ryy"):
         xp_add(pg, v, 900); pg.keyboard.press("Escape")
-    st = pg.evaluate("() => ({ n: document.querySelectorAll('#cbChips .cb-card[data-i]').length, add: [...document.querySelectorAll('.xp-ind:not(.chosen)')].every(e => e.disabled), cap: document.querySelector('#cbCap').textContent, pop: !!document.querySelector('#slPop') })")
+    st = pg.evaluate("() => ({ n: document.querySelectorAll('#cbChips .cb-card[data-i]').length, add: [...document.querySelectorAll('.xp-ind:not(.chosen) .xp-ck')].every(e => e.disabled), cap: document.querySelector('#cbCap').textContent, pop: !!document.querySelector('#slPop') })")
     ok(f"{T} 註冊會員 4 條（這一頁四個面向合計）：技術 2＋基本 2 後未勾的指標按鈕全反灰（已勾的留著可再點取消，Andy 圖2）＋小字「{st['cap']}」、沒跳卡", st["n"] == 4 and st["add"] and "4" in st["cap"] and "四個面向合計" in st["cap"] and not st["pop"], st)
     xp_face(pg, "chip")
-    ok(f"{T} 換到籌碼面（自己 0 條）一樣因這一頁合計滿 4 條而反灰", pg.evaluate("() => [...document.querySelectorAll('.xp-ind:not(.chosen)')].every(e => e.disabled)"), None)
+    ok(f"{T} 換到籌碼面（自己 0 條）一樣因這一頁合計滿 4 條而反灰", pg.evaluate("() => [...document.querySelectorAll('.xp-ind:not(.chosen) .xp-ck')].every(e => e.disabled)"), None)
     pg.close(); c.close()
 
     c = _p12_ctx(b, plan="plus", feats=PLUS)

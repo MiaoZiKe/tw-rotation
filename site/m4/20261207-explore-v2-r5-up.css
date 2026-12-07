@@ -1,0 +1,18 @@
+/* 12-07 策略選股 v2 第五輪上區（Andy 圖2）手機（≤640）：小方框點擊區放大到 44px、說明表可橫捲、參數欄不限高。不影響桌機。 */
+@media (max-width:640px){
+  :root.m4 #v-explore .xp-ind{height:44px}
+  :root.m4 #v-explore .xp-ind .xp-ck::after{content:"";position:absolute;inset:-12px}
+  :root.m4 #v-explore .xp-inds{max-height:260px}
+  :root.m4 #v-explore .xp-pane .cb-pop.cb-doc{max-height:none}
+  :root.m4 #v-explore .xi-t{font-size:12px}
+  /* 說明表手機版：一個參數一張小卡（欄名接在每格前面），不用橫捲 */
+  :root.m4 #v-explore .xi-t thead{display:none}
+  :root.m4 #v-explore .xi-t,:root.m4 #v-explore .xi-t tbody,:root.m4 #v-explore .xi-t tr,:root.m4 #v-explore .xi-t th,:root.m4 #v-explore .xi-t td{display:block;width:auto;min-width:0}
+  :root.m4 #v-explore .xi-t tr{padding:6px 8px;border-bottom:1px solid var(--line)}
+  :root.m4 #v-explore .xi-t tbody tr:last-child{border-bottom:0}
+  :root.m4 #v-explore .xi-t th,:root.m4 #v-explore .xi-t td{padding:1px 0;border:0;height:auto;min-height:0;background:none}
+  :root.m4 #v-explore .xi-t td:nth-child(2){min-width:0}
+  :root.m4 #v-explore .xi-t td::before{content:attr(data-l) "：";color:var(--ink-3);font-weight:700}
+  :root.m4 #v-explore .xi-edit{height:44px}
+  :root.m4 #v-explore .xp-b1r{contain:none;max-height:560px}
+}
