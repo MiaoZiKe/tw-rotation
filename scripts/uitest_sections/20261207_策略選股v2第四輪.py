@@ -90,7 +90,8 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
         fb = pg.evaluate("""() => { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); const c = document.querySelector('.xb-list .xb-cnt'), f = document.querySelector('.supfab'),
           cell = document.querySelector('.xb-list'); if (!c) return { cnt: false }; [cell, cell.parentElement].forEach(e => { e.scrollTop = 0; }); cell.scrollIntoView({ block: 'end', behavior: 'instant' });   /* 第五輪四區：清單格不在頁尾 → 把「清單格底部」捲到視窗底（使用者捲到這格最下面的情況）；overflow:hidden 的格子先歸零，避免 scrollIntoView 把格內捲掉造成假紅 */ const a = c.getBoundingClientRect(), g = f && getComputedStyle(f).display !== 'none' ? f.getBoundingClientRect() : null;
           return { cnt: true, pad: parseFloat(getComputedStyle(cell).paddingBottom), hit: !!g && !(a.right < g.left || a.left > g.right || a.bottom < g.top || a.top > g.bottom), fab: !!g, a: [a.left, a.top, a.right, a.bottom].map(Math.round), g: g && [g.left, g.top, g.right, g.bottom].map(Math.round) }; }""")
-        ok(f"{T} 圖9 清單下方說明不被右下角客服鈕遮住（底部留 {fb.get('pad')}px、客服鈕{'在' if fb.get('fab') else '未出現'}）", fb["cnt"] and fb["pad"] >= 96 and not fb["hit"], fb)
+        # 第六輪 O：不再用 104px 底部留白（右下會空一大塊），改讓說明列右側讓出客服鈕寬度，所以只驗「說明列沒被客服鈕蓋到」
+        ok(f"{T} 圖9 清單下方說明不被右下角客服鈕遮住（底部留 {fb.get('pad')}px、客服鈕{'在' if fb.get('fab') else '未出現'}）", fb["cnt"] and not fb["hit"], fb)
         if shot and not mobile:   # 重截：交易最多的一檔（精英 2331 若在清單就用它）與筆數 ≤ 12 的一檔，供親眼比對
             _xb_all(pg)
             for tag, js in (("多筆", "() => { const r = [...document.querySelectorAll('#xbTbl tbody tr')]; const e = r.find(x => x.dataset.code === '2331') || r.sort((a, b) => b.children[1].textContent - a.children[1].textContent)[0]; return e && e.dataset.code; }"),

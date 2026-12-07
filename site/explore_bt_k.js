@@ -52,7 +52,7 @@
     const rows = trades.map((t, i) => `<tr data-ti="${i}" class="xb-trow${t.in_portfolio ? '' : ' xb-skip'}"${t.in_portfolio ? ' title="游標移過＝K 線標示這一筆；點一下＝K 線跳到這一筆"' : ' title="持股已滿，未進入組合（不計入組合績效）"'}><td class="num" title="${esc(t.entry_date)}">${sd(t.entry_date)}</td><td class="num">${px(t.entry_px)}</td>
       <td class="num"${t.status === 'open' ? '' : ` title="${esc(t.exit_date)}"`}>${t.status === 'open' ? '仍持有' : sd(t.exit_date)}</td><td class="num">${px(t.exit_px)}</td>
       <td class="num ${sgn(t.net)}"><b>${t.net > 0 ? '+' : ''}${pct(t.net)}</b></td><td class="num">${t.hold_days}</td><td class="xb-rs">${esc(REASON[t.reason] || t.reason)}</td></tr>`).join('');
-    return `<div class="xb-tw"><table class="xb-tbl xb-dtbl" id="xbDTbl"><colgroup><col><col><col><col><col><col><col></colgroup><thead><tr><th>進場日</th><th>進場價</th><th>出場日</th><th>出場價</th><th>漲幅（已扣成本）</th><th>持有天數</th><th>出場原因</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<div class="xb-tw"><table class="xb-tbl xb-dtbl" id="xbDTbl"><colgroup><col><col><col><col><col><col><col></colgroup><thead><tr><th class="num">進場日</th><th class="num">進場價</th><th class="num">出場日</th><th class="num">出場價</th><th class="num">漲幅（已扣成本）</th><th class="num">持有天數</th><th>出場原因</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
 
   /* 12-07 第四輪（Andy 圖9）：拆成兩格——中上＝K 線＋同軸回撤（htmlK）；中下＝該檔每筆狀況（htmlT，與 K 線連動）。html() 保留＝兩格接在一起 */
@@ -111,9 +111,11 @@
     if (!ST || !ST.ps) return; const ps = ST.ps, ann = $('#xbDAnn'), mdd = $('#xbDMdd');
     if (ann) { ann.innerHTML = `<span class="${sgn(ps.annual)}">${pct(ps.annual)}</span>${ps.annual == null ? '<small>期間不足半年</small>' : ''}`; }
     if (mdd) mdd.innerHTML = `<span class="down">${pct(ps.mdd)}</span>`;
+    markRows();   // 分頁切走再切回來表格重畫，選取色要補回
   }
   function destroy() {
     if (!ST) return;
+    try { ST.ro && ST.ro.disconnect(); ST.offScroll && ST.offScroll(); clearTimeout(ST.rt); } catch (e) { /* 已銷毀 */ }
     try { ST.draw && ST.draw.destroy(); } catch (e) { /* 已銷毀 */ }
     try { ST.k && ST.k.remove(); } catch (e) { /* 已銷毀 */ }
     try { ST.d && ST.d.remove(); } catch (e) { /* 已銷毀 */ }
@@ -144,7 +146,7 @@
       localization: { locale: 'zh-TW' }
     });
     const k = mine.k = LWC.createChart(kEl, common(false)), dchart = mine.d = LWC.createChart(dEl, common(true));
-    const candle = k.addSeries(LWC.CandlestickSeries, { upColor: C.up, downColor: C.down, borderUpColor: C.up, borderDownColor: C.down, wickUpColor: C.up, wickDownColor: C.down, priceLineVisible: false });
+    const candle = k.addSeries(LWC.CandlestickSeries, { upColor: C.up, downColor: C.down, borderUpColor: C.up, borderDownColor: C.down, wickUpColor: C.up, wickDownColor: C.down, priceLineVisible: false, lastValueVisible: false });   // 第六輪 P：最新價標籤會蓋住右側刻度，關掉（最新價看十字線或下方清單）
     const cdata = bars.dates.map((d, i) => ({ time: d, open: bars.o[i], high: bars.h[i], low: bars.l[i], close: bars.c[i] }));
     candle.setData(cdata);
     const ma = KI.sma(bars.c, 20), maS = k.addSeries(LWC.LineSeries, { color: C.ma[0], lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
@@ -152,8 +154,8 @@
     /* 標記：進場一筆一個；出場只標已出場的（仍持有沒有出場日）。同一天進出多筆也各自一個，所以標記數＝交易數 */
     const set = new Set(bars.dates), marks = [];
     trades.forEach((t) => {
-      if (set.has(t.entry_date)) { marks.push({ time: t.entry_date, position: 'belowBar', shape: 'arrowUp', color: C.ma[0], text: 'Buy' }); mine.nEntry++; }
-      if (t.status === 'closed' && set.has(t.exit_date)) { marks.push({ time: t.exit_date, position: 'aboveBar', shape: 'arrowDown', color: t.net > 0 ? C.up : C.down, text: 'Sell' }); mine.nExit++; }
+      if (set.has(t.entry_date)) { marks.push({ ti: trades.indexOf(t), time: t.entry_date, position: 'belowBar', shape: 'arrowUp', color: C.ma[0], text: 'Buy' }); mine.nEntry++; }
+      if (t.status === 'closed' && set.has(t.exit_date)) { marks.push({ ti: trades.indexOf(t), time: t.exit_date, position: 'aboveBar', shape: 'arrowDown', color: t.net > 0 ? C.up : C.down, text: 'Sell' }); mine.nExit++; }
     });
     marks.sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0));
     /* 12-07 第八輪 Andy 圖9：交易一多（64 筆）Buy／Sell 字糊成一團。三角形一律保留（滑過仍有十字線與下方清單可看詳情）；
@@ -169,7 +171,11 @@
         return true;
       });
       mine.lbl = marks.map((m, i) => ({ time: m.time, pos: m.position, x: xs[i], text: m.text, shown: text[i] }));
-      try { plug.setMarkers(marks.map((m, i) => (text[i] ? m : Object.assign({}, m, { text: '' })))); } catch (e) { /* 舊版沒有 setMarkers */ }
+      try {   // 第六輪 M：被選取那一筆的進出場標記放大（size 3）並一定標字（Buy／Sell＋價），其他維持原樣
+        plug.setMarkers(marks.map((m, i) => { const o = { time: m.time, position: m.position, shape: m.shape, color: m.color, text: text[i] ? m.text : '' };
+          if (mine.focus != null && m.ti === mine.focus) { o.size = 3; o.text = `${m.text} ${px(m.position === 'belowBar' ? trades[m.ti].entry_px : trades[m.ti].exit_px)}`; }
+          return o; }));
+      } catch (e) { /* 舊版沒有 setMarkers */ }
     };
     mine.relabel = relabel;
     const dds = dchart.addSeries(LWC.BaselineSeries, { baseValue: { type: 'price', price: 0 }, topLineColor: C.down, topFillColor1: 'rgba(0,0,0,0)', topFillColor2: 'rgba(0,0,0,0)',
@@ -182,7 +188,9 @@
     link(k, dchart); link(dchart, k);
     const sh = Math.max(0, n - 260); k.timeScale().setVisibleLogicalRange({ from: sh, to: n - 1 }); dchart.timeScale().setVisibleLogicalRange({ from: sh, to: n - 1 });
     k.timeScale().subscribeVisibleLogicalRangeChange(() => relabel()); relabel();
-    mine.candle = candle; mine.dds = dds; mine.ix = {}; bars.dates.forEach((d, i) => { mine.ix[d] = i; }); mine.hl = k.addSeries(LWC.LineSeries, { color: C.ma[0], lineWidth: 6, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+    mine.candle = candle; mine.dds = dds; mine.ix = {}; bars.dates.forEach((d, i) => { mine.ix[d] = i; }); mine.hl = k.addSeries(LWC.HistogramSeries, { priceScaleId: 'xbband', priceLineVisible: false, lastValueVisible: false, base: 0, autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 1 } }) });
+    try { k.priceScale('xbband').applyOptions({ scaleMargins: { top: 0, bottom: 0 }, visible: false }); } catch (e) { /* 舊版 */ }   // 第六輪 M：整段半透明底色帶（值固定 1、獨立隱藏刻度，鋪滿整個圖高）
+    mine.plug = plug; mine.marks = marks; mine.C = C;
     mine.bc = bars;
     /* 12-07 第五輪（Andy 02:20「K線圖需要具備一般個股繪圖功能」）：重用 site/drawtools.js（DECISIONS #289），不另寫一套。
        這張圖是直接用 LightweightCharts 建的，不是 KChart，所以給 Drawings 一個只含它會用到的欄位的轉接物件（chart／candle／el／data／opts）。
@@ -208,6 +216,34 @@
         if (window.TwXBtK.onCross) window.TwXBtK.onCross(mine.cdate);   // 績效圖（含回撤格）同一天顯示垂直線與數值
       });
     } catch (e) { /* 舊版沒有 */ }
+    /* 第六輪 J：K 線使用者拉／縮／平移 → 通知績效圖同步期間。程式自己設的範圍（setWin／focus／初始）記在 lastAB，值一樣就不回報，避免來回無限迴圈 */
+    mine.cw = kEl.clientWidth; mine.lastAB = [sh, n - 1]; mine.quiet = Date.now() + 500;   // 剛畫好、剛縮放視窗時的範圍變動不是使用者拉的，不回報
+    k.timeScale().subscribeVisibleLogicalRangeChange((r) => {
+      if (!r || !mine.ready || Date.now() < mine.quiet) return; const a = Math.max(0, Math.round(r.from)), b = Math.min(n - 1, Math.round(r.to));
+      if (kEl.clientWidth !== mine.cw) { mine.cw = kEl.clientWidth; mine.lastAB = [a, b]; return; }   // 容器寬度變了（視窗縮放）造成的範圍改變不是使用者拉的
+      if (mine.lastAB && mine.lastAB[0] === a && mine.lastAB[1] === b) return;
+      mine.lastAB = [a, b]; clearTimeout(mine.rt);
+      mine.rt = setTimeout(() => { if (ST === mine && window.TwXBtK.onRange && b - a >= 1) { window.TwXBtK.win = [bars.dates[a], bars.dates[b]]; window.TwXBtK.onRange(bars.dates[a], bars.dates[b]); } }, 60);
+    });
+    /* 第六輪 K：游標離開 K 線／回撤圖（或頁面捲動）→ 十字線與同步的績效圖提示框一起收掉 */
+    const leave = () => { try { k.clearCrosshairPosition(); dchart.clearCrosshairPosition(); } catch (e) { /* 已銷毀 */ } mine.cdate = null; if (window.TwXBtK.onCross) window.TwXBtK.onCross(null); };
+    [kEl, dEl].forEach((e) => ['mouseleave', 'pointerleave'].forEach((t) => e.addEventListener(t, leave))); window.addEventListener('scroll', leave, { passive: true });
+    mine.offScroll = () => window.removeEventListener('scroll', leave);
+    /* 第六輪 I（Andy 圖2）：瀏覽器縮放／視窗改寬時 autoSize 偶爾跟不上（容器 0×0 或剛換版面）→ 自己再量一次、強制 resize，
+       範圍若被清掉（null）就補回目前記錄的範圍，K 線與回撤圖不會空白或錯位 */
+    if (window.ResizeObserver) {
+      let lastW = 0, lastH = 0;
+      mine.ro = new ResizeObserver(() => {
+        const w = kEl.clientWidth, h = kEl.clientHeight, dw = dEl.clientWidth, dh = dEl.clientHeight; if (!(w > 0 && h > 0)) return;
+        if (w === lastW && h === lastH) return; lastW = w; lastH = h; mine.quiet = Date.now() + 400;
+        try {
+          k.resize(w, h); dchart.resize(dw, dh);
+          if (!k.timeScale().getVisibleLogicalRange()) { const ab = mine.lastAB || [sh, n - 1]; k.timeScale().setVisibleLogicalRange({ from: ab[0], to: ab[1] }); dchart.timeScale().setVisibleLogicalRange({ from: ab[0], to: ab[1] }); }
+          relabel();
+        } catch (e) { /* 圖已銷毀 */ }
+      });
+      mine.ro.observe(kEl); mine.ro.observe(dEl);
+    }
     mine.bars = n; mine.ps = ps; mine.dates = bars.dates; mine.ready = true;
     if (window.TwXBtK.win) setWin(window.TwXBtK.win[0], window.TwXBtK.win[1]);   // 績效圖下方拉 Bar 已經縮過 → 換股後 K 線仍停在同一段期間
     msg.innerHTML = `共 ${n} 根日 K・進場標記 <b id="xbDEn">${mine.nEntry}</b> 個、出場標記 <b>${mine.nExit}</b> 個（對應 ${trades.length} 筆交易）`;
@@ -216,20 +252,36 @@
 
   /* 12-07 第四輪（Andy 圖8）：每筆狀況列 → 游標移過＝K 線十字線落在進場日、進出區間畫一條粗線高亮；點擊＝K 線跳到並置中該筆區間 */
   function span(t) { if (!ST || !ST.ix) return null; const a = ST.ix[t.entry_date], b = t.status === 'open' ? ST.bars - 1 : ST.ix[t.exit_date]; return a == null ? null : { a, b: b == null ? a : b }; }
+  /* 底色帶：持有期間（進場日～出場日；仍持有到最後一根）整段半透明。hover＝淡、選取＝濃 */
+  function band(i, strong) {
+    const t = ST.trades[i], r = t && span(t); if (!r) { ST.hl.setData([]); return false; }
+    const B = ST.bc, col = strong ? 'rgba(245,166,35,.34)' : 'rgba(245,166,35,.16)';
+    ST.hl.setData(B.dates.slice(r.a, r.b + 1).map((d) => ({ time: d, value: 1, color: col }))); return true;
+  }
   function hl(i) {
     if (!ST || !ST.ready) return; const t = ST.trades[i], r = t && span(t);
-    if (!r) { ST.hl.setData([]); try { ST.k.clearCrosshairPosition(); } catch (e) { /* 舊版 */ } ST.hi = null; return; }
-    const B = ST.bc, top = Math.max(...B.h.slice(r.a, r.b + 1)) * 1.03;
-    ST.hl.setData(B.dates.slice(r.a, r.b + 1).map((d) => ({ time: d, value: top })));
-    try { ST.k.setCrosshairPosition(B.c[r.a], B.dates[r.a], ST.candle); } catch (e) { /* 舊版 */ }
+    if (!r) { if (ST.focus == null) ST.hl.setData([]); try { ST.k.clearCrosshairPosition(); } catch (e) { /* 舊版 */ } ST.hi = null; return; }
+    band(i, ST.focus === i);
     ST.hi = i;
   }
+  /* 進出場價水平虛線（只有被選取那筆才畫） */
+  function priceLines(i) {
+    (ST.pl || []).forEach((l) => { try { ST.candle.removePriceLine(l); } catch (e) { /* 已移除 */ } }); ST.pl = [];
+    const t = i == null ? null : ST.trades[i]; if (!t) return;
+    const mk = (price, title, color) => { try { ST.pl.push(ST.candle.createPriceLine({ price, color, lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title })); } catch (e) { /* 舊版 */ } };
+    mk(t.entry_px, '進場', ST.C.ma[0]); if (t.status === 'closed' && t.exit_px != null) mk(t.exit_px, '出場', t.net > 0 ? ST.C.up : ST.C.down);
+  }
+  function markRows() { document.querySelectorAll('#xbDTbl tbody tr').forEach((x) => x.classList.toggle('xb-sel', ST && ST.focus != null && +x.dataset.ti === ST.focus)); }
+  /* 第六輪 M：點某一筆＝選取（底色帶＋放大標記＋進出場價虛線＋清單選取色＋K 線平移到該筆）；點另一筆換過去；再點同一筆取消 */
   function focus(i) {
-    if (!ST || !ST.ready) return; const t = ST.trades[i], r = t && span(t); if (!r) return;
+    if (!ST || !ST.ready) return;
+    if (ST.focus === i) { ST.focus = null; ST.hl.setData([]); ST.hi = null; priceLines(null); markRows(); try { ST.k.clearCrosshairPosition(); } catch (e) { /* 舊版 */ } ST.relabel && ST.relabel(); return; }
+    const t = ST.trades[i], r = t && span(t); if (!r) return;
     const w = Math.max(40, (r.b - r.a) * 3), c = (r.a + r.b) / 2;
     let from = Math.round(c - w / 2), to = Math.round(c + w / 2); if (from < 0) { to -= from; from = 0; } if (to > ST.bars - 1) { from = Math.max(0, from - (to - ST.bars + 1)); to = ST.bars - 1; }
-    ST.k.timeScale().setVisibleLogicalRange({ from, to }); hl(i); ST.focus = i;
-    document.querySelectorAll('#xbDTbl tbody tr').forEach((x) => x.classList.toggle('xb-sel', +x.dataset.ti === i));
+    ST.focus = i; ST.lastAB = [from, to];
+    ST.k.timeScale().setVisibleLogicalRange({ from, to }); band(i, true); ST.hi = i; priceLines(i); markRows(); ST.relabel && ST.relabel();
+    const row = document.querySelector(`#xbDTbl tbody tr[data-ti="${i}"]`); if (row && row.scrollIntoView) row.scrollIntoView({ block: 'nearest' });
   }
   /* 績效圖拉 Bar → K 線（與其回撤圖，兩張同軸）縮放到同一段日期；日期換算成這檔 K 線的邏輯索引 */
   /* 拖拉 Bar 時事件很密：K 線與回撤圖互相同步是非同步的，連續快速設定會讓舊範圍被回填蓋掉 → 只在停手 50ms 後套用最後一次 */
@@ -240,7 +292,7 @@
       if (!ST || !ST.ready) return; const ds = ST.dates; let a = 0, b = ds.length - 1;
       while (a < ds.length && ds[a] < d1) a++; while (b >= 0 && ds[b] > d2) b--;
       if (b - a < 1) return;
-      try { ST.k.timeScale().setVisibleLogicalRange({ from: a, to: b }); ST.d.timeScale().setVisibleLogicalRange({ from: a, to: b }); ST.winSet = [ds[a], ds[b]]; } catch (e) { /* 圖已銷毀 */ }
+      try { ST.lastAB = [a, b]; ST.k.timeScale().setVisibleLogicalRange({ from: a, to: b }); ST.d.timeScale().setVisibleLogicalRange({ from: a, to: b }); ST.winSet = [ds[a], ds[b]]; } catch (e) { /* 圖已銷毀 */ }
     }, 50);
   }
   /* 績效圖游標在某天 → K 線與回撤圖同一天出現十字線（該天這檔沒有價格就清掉） */

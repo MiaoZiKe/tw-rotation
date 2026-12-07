@@ -658,7 +658,7 @@
 #v-explore .xb-qw{position:relative;display:inline-block;vertical-align:middle}
 #v-explore .xb-q{width:18px;height:18px;padding:0;border:1px solid var(--line-2);border-radius:50%;background:transparent;color:var(--ink-3);font-size:11px;line-height:16px;cursor:help}
 #v-explore .xb-q[aria-expanded="true"],#v-explore .xb-q:hover{border-color:var(--cyan);color:var(--cyan)}
-#v-explore .xb-qx{position:absolute;z-index:20;left:0;top:calc(100% + 4px);width:min(320px,80vw);padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);color:var(--ink-2);font-size:12px;font-weight:400;line-height:1.5;white-space:normal;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#v-explore .xb-qx{position:fixed;z-index:400;left:8px;top:8px;max-width:calc(100vw - 16px);width:min(320px,80vw);padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);color:var(--ink-2);font-size:12px;font-weight:400;line-height:1.5;white-space:normal;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #v-explore .xb-noteq{font-size:12px;color:var(--ink-3)}
 /* 12-07 第五輪（Andy 圖10）：面向分頁列最右「＋ 新增策略」＋我的策略分頁（字卡同款） */
 #v-explore .sl-c-my{color:var(--amber,#ffb454)}
@@ -713,7 +713,7 @@
 #v-explore .xb-eh{margin:var(--sp-2) 0 4px;flex:none}
 #v-explore .xb-dact{flex:none}
 @media (min-width:641px){
-  #v-explore .xb-5.xb-4{display:grid;grid-template-columns:minmax(0,1fr) clamp(440px,38%,560px);grid-template-rows:490px 520px;grid-template-areas:"perf info" "k list";gap:0;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);overflow:hidden}
+  #v-explore .xb-5.xb-4{display:grid;grid-template-columns:minmax(0,1fr) clamp(480px,38%,560px);grid-template-rows:490px 520px;grid-template-areas:"perf info" "k list";gap:0;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);overflow:hidden}
   #v-explore .xb-4 .xb-perf,#v-explore .xb-4 .xb-kc{border-right:1px solid var(--line-2)}
   #v-explore .xb-4 .xb-perf,#v-explore .xb-4 .xb-info{border-bottom:1px solid var(--line-2)}
   #v-explore .xb-4 .xb-info .xb-h{flex:none}
@@ -748,3 +748,40 @@
 #v-explore .xp-tbs .xp-x:hover,#v-explore .xp-tbs .xp-x:focus-visible{color:var(--fall-warn,#ff6b7a)}
 #v-explore .xpedit input.bad{border-color:var(--fall-warn,#ff6b7a)}
 @media (max-width:640px){#v-explore .xp-tbs .xp-x{width:32px;min-width:32px;height:34px}}
+#v-explore .xb-4 .xb-cell.xb-list{padding-bottom:var(--sp-3)}   /* 第六輪 O：原本留 104px 躲客服鈕，造成右下一大片空白；改正常內距，清單在框內捲動，最後幾列捲到底就不會被擋 */
+
+/* ============ 12-07 第六輪（Andy 圖2～圖5）下區 ============ */
+/* M 每筆狀況：選取列＝琥珀底＋左側粗線＋粗體（深淺色主題都靠 color-mix 疊在面板色上，對比夠） */
+#v-explore .xb-dtbl tbody tr.xb-sel td,#v-explore .xb-5 .xb-dtbl tbody tr.xb-sel td{background:color-mix(in srgb,var(--amber,#f5a623) 30%,var(--panel));font-weight:700;color:var(--ink)}
+#v-explore .xb-dtbl tbody tr.xb-sel td:first-child{box-shadow:inset 4px 0 0 var(--amber,#f5a623)}
+/* N／O 表格：數字欄右對齊、文字欄左對齊，標題與內容同對齊，儲存格左右內距 ≥ 8px */
+@media (min-width:641px){
+  #v-explore .xb-4 .xb-dtbl th,#v-explore .xb-4 .xb-dtbl td,#v-explore .xb-5 .xb-dtbl th,#v-explore .xb-5 .xb-dtbl td{padding:7px 8px;font-size:12px}
+  #v-explore .xb-5 .xb-ltbl th,#v-explore .xb-5 .xb-ltbl td{padding:7px 8px;font-size:12.5px}
+  #v-explore .xb-5 .xb-ltbl th{font-size:12px}
+  #v-explore .xb-5 .xb-ltbl col.c-nm{width:32%} #v-explore .xb-5 .xb-ltbl col.c-n{width:12%} #v-explore .xb-5 .xb-ltbl col.c-r{width:24%} #v-explore .xb-5 .xb-ltbl col.c-w{width:14%} #v-explore .xb-5 .xb-ltbl col.c-h{width:18%}
+  #v-explore .xb-5 .xb-dtbl th:nth-child(1),#v-explore .xb-5 .xb-dtbl th:nth-child(3){width:17%}
+  #v-explore .xb-5 .xb-dtbl th:nth-child(2),#v-explore .xb-5 .xb-dtbl th:nth-child(4){width:12%}
+  #v-explore .xb-5 .xb-dtbl th:nth-child(5){width:15%} #v-explore .xb-5 .xb-dtbl th:nth-child(6){width:11%} #v-explore .xb-5 .xb-dtbl th:nth-child(7){width:16%}
+}
+#v-explore .xb-5 .xb-dtbl th.num,#v-explore .xb-5 .xb-dtbl td.num{text-align:right}
+#v-explore .xb-5 .xb-dtbl th:last-child,#v-explore .xb-5 .xb-dtbl td:last-child,#v-explore .xb-5 .xb-ltbl th:first-child,#v-explore .xb-5 .xb-ltbl td:first-child{text-align:left}
+@media (max-width:640px){
+  #v-explore .xb-4 .xb-dtbl th,#v-explore .xb-4 .xb-dtbl td{padding:6px 8px}
+  #v-explore .xb-5 table.xb-dtbl{min-width:620px}   /* 內距加到 8px 後欄寬要跟著放寬，標題才不會被「…」截掉；超出在框內橫捲 */
+  #v-explore .xb-5 .xb-dtbl th{overflow:visible;text-overflow:clip}
+  #v-explore .xb-5 .xb-ltbl th,#v-explore .xb-5 .xb-ltbl td{padding:6px 8px}
+}
+/* O 個股分頁統計：3 欄×2 列緊湊格，標籤在上、數值在下，副說明縮小同行 */
+@media (min-width:641px){
+  #v-explore .xb-sst{gap:4px var(--sp-3);margin:6px 0 4px}
+  #v-explore .xb-sst dd{font-size:14px;line-height:1.3;white-space:nowrap} #v-explore .xb-sst dt{font-size:11.5px;line-height:1.3}
+  #v-explore .xb-sst dd small{display:inline;margin-left:4px;font-size:11px}
+  #v-explore .xb-eh{margin:6px 0 4px}
+}
+@media (min-width:641px){#v-explore .xb-4 .xb-rpane>.xb-scr,#v-explore .xb-4 .xb-rpane>.xb-tw.xb-scr{flex:1 1 0;min-height:0}}
+#v-explore .xb-cnt{margin:6px 0 0;font-size:12px;color:var(--ink-3);flex:none}
+/* 第六輪 L：績效參數表第一欄 th 是 sticky（自成層疊）；「?」展開時把這一格抬高，說明框才不會被下一列的 th 壓住 */
+#v-explore .xb-itbl th:has(.xb-qx:not([hidden])),#v-explore .xb-itbl td:has(.xb-qx:not([hidden])){z-index:60}
+/* 第六輪 O：底部不再留 104px 空白躲客服鈕；改成清單下方的說明列右側讓出客服鈕寬度，文字不會被擋 */
+#v-explore .xb-4 .xb-list .xb-cnt,#v-explore .xb-4 .xb-list .xb-dact{margin-right:84px}

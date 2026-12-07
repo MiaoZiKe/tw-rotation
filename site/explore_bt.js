@@ -320,8 +320,8 @@
       grid: [{ left: GRID_L, right: GRID_R, top: 10, height: mob ? '46%' : '48%' }, { left: GRID_L, right: GRID_R, top: mob ? '62%' : '65%', height: '15%' }],
       axisPointer: { link: [{ xAxisIndex: 'all' }] },
       tooltip: { trigger: 'axis', confine: true, axisPointer: { type: 'line', lineStyle: { color: mut, opacity: 0.6 } }, valueFormatter: (v) => (v == null ? '—' : Number(v).toFixed(2)) },
-      xAxis: [{ type: 'category', data: se.dates, gridIndex: 0, axisLabel: { show: false }, axisTick: { show: false }, boundaryGap: false }, { type: 'category', data: se.dates, gridIndex: 1, boundaryGap: false, axisLabel: { color: mut, fontSize: 11, hideOverlap: true } }],
-      yAxis: [{ type: 'value', scale: true, gridIndex: 0, axisLabel: { color: mut, fontSize: 11 }, splitLine: { lineStyle: { opacity: .25 } } },
+      xAxis: [{ type: 'category', data: se.dates, gridIndex: 0, axisLabel: { show: false }, axisTick: { show: false }, boundaryGap: false }, { type: 'category', data: se.dates, gridIndex: 1, boundaryGap: false, axisLabel: { color: mut, fontSize: 11, hideOverlap: true, margin: 10 } }],
+      yAxis: [{ type: 'value', scale: true, gridIndex: 0, axisLabel: { color: mut, fontSize: 11, margin: 8, formatter: (v) => (Math.abs(v) >= 1000 ? String(Math.round(v)) : String(+Number(v).toFixed(1))) }, splitLine: { lineStyle: { opacity: .25 } } },
         { type: 'value', gridIndex: 1, max: 0, splitNumber: 2, axisLabel: { color: mut, fontSize: 11, formatter: (v) => `${(v * 100).toFixed(0)}%` }, splitLine: { lineStyle: { opacity: .25 } } }],
       dataZoom: [{ type: 'slider', xAxisIndex: [0, 1], filterMode: 'filter', startValue: a0, endValue: b0, left: GRID_L, right: GRID_R, bottom: 4, height: mob ? 22 : 14, showDetail: false, brushSelect: false,
         borderColor: 'transparent', backgroundColor: 'rgba(155,168,196,.16)', fillerColor: 'rgba(143,178,242,.30)', handleSize: mob ? 30 : 18, handleStyle: { color: cy, borderColor: 'transparent' },
@@ -343,10 +343,21 @@
       if (ai && ai.value != null) d = typeof ai.value === 'number' ? se.dates[Math.round(ai.value)] : ai.value;
       XS.eq = d || null; if (window.TwXBtK && window.TwXBtK.crossAt) window.TwXBtK.crossAt(d || null);
     });
+    /* 第六輪 K（Andy 圖3）：游標離開績效圖（或頁面捲動）提示框與 K 線上同步出現的十字線一律收掉，不可殘留 */
+    if (!el._leave) { el._leave = () => { XS.eq = null; try { const c = echarts.getInstanceByDom(el); c && c.dispatchAction({ type: 'hideTip' }); } catch (e) { /* 已銷毀 */ } if (window.TwXBtK && window.TwXBtK.crossAt) window.TwXBtK.crossAt(null); };
+      ['mouseleave', 'pointerleave'].forEach((t) => el.addEventListener(t, el._leave)); window.addEventListener('scroll', el._leave, { passive: true }); }
     const zr = ch.getZr(); zr.off('globalout'); zr.on('globalout', () => { if (XS.lock) return; XS.eq = null; if (window.TwXBtK && window.TwXBtK.crossAt) window.TwXBtK.crossAt(null); });
     rngText(a0, b0, n, se.dates);
   }
   const XS = { lock: false, eq: null, k: null };
+  /* 第六輪 J：K 線拉／縮 → 績效圖下方拉 Bar 同步到同一段期間。dispatchAction 之後 datazoom 事件會再走 setWin(fromBar) 呼叫 K.setWin，
+     K 那邊比對「這段已經是現在的範圍」就不再動，所以不會無限來回 */
+  function winFromK(d1, d2) {
+    const st = S(), res = st.res, el = $('#xbEq'); if (!res || !res.series || !el) return; const ds = res.series.dates, n = ds.length;
+    let a = 0, b = n - 1; while (a < n && ds[a] < d1) a++; while (b >= 0 && ds[b] > d2) b--; if (b - a < 1) return;
+    setWin(ds[a], ds[b], a, b, false);
+    try { const ch = echarts.getInstanceByDom(el); if (ch) ch.dispatchAction({ type: 'dataZoom', dataZoomIndex: 0, startValue: a, endValue: b }); } catch (e) { /* 圖已銷毀 */ }
+  }
   function rngText(a, b, n, dates) { const e = $('#xbRng'); if (e) e.textContent = (a === 0 && b === n - 1) ? `檢視全期間 ${dates[0]} ～ ${dates[n - 1]}（${n} 個交易日）・拖曳上圖下方拉 Bar 兩端可縮放期間` : `檢視 ${dates[a]} ～ ${dates[b]}（${b - a + 1} 個交易日）・拖兩端調整、拖中間平移`; }
   /* 拉 Bar 範圍變了：記下視窗、更新說明字，並讓 K 線（與它的回撤圖）跟著縮放到同一段日期 */
   function setWin(d1, d2, a, b, fromBar) {
@@ -369,8 +380,21 @@
   /* 局部重畫：不重建整個 #xpBt，免得輸入框失焦 */
   function repaintSet() { const e = $('#xbSet'); if (e) e.innerHTML = settingHTML(); const b = $('#xbBlk'), h = blockHTML(); if (b) b.outerHTML = h || '<span id="xbBlk" hidden></span>'; else if (h) { const s = $('#xbSet'); if (s) s.insertAdjacentHTML('afterend', h); } sum(); }
   /* 單檔明細（第 E 批，site/explore_bt_k.js）：選了哪一檔記在狀態裡，重畫結果區時跟著回來 */
-  function mountDet() { const st = S(); if (window.TwXBtK) { window.TwXBtK.onCross = eqShow; if (st.sel && st.res && st.res.byCode[st.sel]) window.TwXBtK.mount(st.sel, st.res, nameOf); else window.TwXBtK.destroy(); } }
-  function togQ(b) { const x = b.parentNode.querySelector('.xb-qx'); if (!x) return; x.hidden = !x.hidden; b.setAttribute('aria-expanded', String(!x.hidden)); }
+  function mountDet() { const st = S(); if (window.TwXBtK) { window.TwXBtK.onCross = eqShow; window.TwXBtK.onRange = winFromK; if (st.sel && st.res && st.res.byCode[st.sel]) window.TwXBtK.mount(st.sel, st.res, nameOf); else window.TwXBtK.destroy(); } }
+  /* 12-07 第六輪 L（Andy 圖4）：「?」說明框原本 position:absolute 掛在格子裡，格子 overflow:hidden 把它裁掉。
+   * 改成 position:fixed（CSS）＋ 開啟時用按鈕座標算位置：左右夾在視窗內、下方放不下就翻到按鈕上方；捲動、改視窗大小、點外面都收起。 */
+  function closeQ(except) { document.querySelectorAll('.xb-qx:not([hidden])').forEach((x) => { if (x === except) return; x.hidden = true; const b = x.parentNode && x.parentNode.querySelector('.xb-q'); if (b) b.setAttribute('aria-expanded', 'false'); }); }
+  function placeQ(b, x) {
+    const vw = document.documentElement.clientWidth || window.innerWidth, vh = window.innerHeight, r = b.getBoundingClientRect(), w = x.offsetWidth, h = x.offsetHeight;
+    x.style.left = `${Math.round(Math.max(8, Math.min(r.left, vw - w - 8)))}px`;
+    let top = r.bottom + 4; if (top + h > vh - 8) top = Math.max(8, r.top - 4 - h);
+    x.style.top = `${Math.round(top)}px`;
+  }
+  function togQ(b) {
+    const x = b.parentNode.querySelector('.xb-qx'); if (!x) return;
+    closeQ(x); x.hidden = !x.hidden; b.setAttribute('aria-expanded', String(!x.hidden));
+    if (!x.hidden) placeQ(b, x);
+  }
   /* 點個股清單（或點分頁）：K 線換成那一檔；右下分頁沒有就新增、並切過去。同一檔再點只切分頁，K 線不重畫。 */
   function repaintRt() { const e = $('#xbRt'), st = S(); if (e && st.res) e.innerHTML = rtHTML(st.res); }
   function pick(code) {
@@ -511,6 +535,11 @@
 
   function bind() {
     if (bound) return; bound = true;
+    document.addEventListener('click', (e) => { if (!(e.target.closest && e.target.closest('.xb-qw'))) closeQ(); });   // 第六輪 L：點「?」以外任何地方收起說明框
+    /* 捲動／改視窗大小：說明框跟著按鈕重新定位（按鈕捲出畫面才收起）。不能一捲就收：手機上 scrollIntoView 的捲動事件會晚於點擊，點開就被收掉 */
+    const reQ = (e) => { if (e && e.target && e.target.closest && e.target.closest('.xb-qx')) return; document.querySelectorAll('.xb-qx:not([hidden])').forEach((x) => { const b = x.parentNode.querySelector('.xb-q'), r = b.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) closeQ(); else placeQ(b, x); }); };
+    window.addEventListener('resize', reQ); document.addEventListener('scroll', reQ, true);
     document.addEventListener('click', (e) => {
       const root = e.target.closest && e.target.closest('#xpBt, #xpBtR'); if (!root) return;
       const st = S(), t = e.target;
