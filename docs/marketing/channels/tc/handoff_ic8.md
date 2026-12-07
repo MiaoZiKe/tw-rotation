@@ -29,3 +29,8 @@
 - 念到的公司是否都有 LOGO：待填
 - 中文正確、英文備註對得上：待填
 - 旁白只交一版、md5、秒數、是否最新：待填
+
+## 第二棒進度（12-07）
+- 念稿 v1 已寫：`docs/marketing/channels/tc/ic8/script.md`（146 字、s1 為提問句、封面為提問句無小字）。
+- 卡點：`add_repo` 加 `MiaoZiKe/ai-mp4` 被權限分類器擋下，需 Andy 在本室同意；交接檔寫的 `claude/tech-ic-tapeout-logo`、規範分支 `claude/nifty-goodall-syke8a-1548` 在遠端不存在（遠端僅 `claude/tech-ic-arch`、`claude/tech-ic-flow`），影片模板與規範原文需從 ai-mp4 取。
+- 未做：配音、渲染、有聲預覽、pending_approvals 登記（沒有預覽檔，不登記）。
