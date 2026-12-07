@@ -1,6 +1,8 @@
 ---
 channel: tc
 status: draft
+andy_approved: 2026-12-05（「核准 OK 了 目前這影片OK」）
+blocked_by: 出處待點開（內部處理，不問 Andy；見末段）
 scheduled_at: 2027-01-19T18:00+08:00
 weekday: 二
 platforms: ig, threads
