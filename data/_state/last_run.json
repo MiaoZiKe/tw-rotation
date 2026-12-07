@@ -157,14 +157,14 @@
       "rows": 6
     },
     "fut_inst": {
-      "stored": 0
+      "stored": 9
     },
     "mktfut.fut_inst": {
       "ok": true,
-      "rows": 54
+      "rows": 63
     },
     "fut_oi": {
-      "stored": 3
+      "stored": 0
     },
     "mktfut.fut_oi": {
       "ok": true,
@@ -185,7 +185,7 @@
     "finmind.institutional": {
       "ok": false,
       "rows": 0,
-      "seconds": 5.9
+      "seconds": 8.7
     },
     "inst_flags": {
       "rebuild": false,
@@ -203,9 +203,9 @@
   "gaps": [],
   "rebuilt": [],
   "phase": "inst",
-  "started_at": "2026-12-07T06:50:01.878180+00:00",
-  "finished_at": "2026-12-07T06:50:23.676442+00:00",
-  "duration_seconds": 21.8,
+  "started_at": "2026-12-07T07:20:19.674837+00:00",
+  "finished_at": "2026-12-07T07:20:54.455938+00:00",
+  "duration_seconds": 34.8,
   "trade_date": "2026-12-04",
   "complete": true,
   "finmind_budget_left": 474
