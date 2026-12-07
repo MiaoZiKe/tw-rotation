@@ -37,10 +37,10 @@ def _r5b(b, base, code, w=1440, h=900, mobile=False):
     wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop') && !!window.TwBt", 40000); pg.wait_for_timeout(600)
     pg.click(".xp-fb[data-face='tech']"); pg.wait_for_timeout(200)
     for ind in ["ma_pos", "rsi"]:
-        pg.click(f"#xpInds .xp-ind[data-ind='{ind}'] .xp-ck"); pg.wait_for_timeout(350)
+        pg.click(f"#xpInds .xp-ind[data-ind='{ind}'] .xp-ck"); pg.wait_for_timeout(350)   # 第五輪 B：只有點小框才勾選
     if pg.evaluate("() => { const b = document.querySelector('#xbBody'); return !!b && b.hidden; }"):
         pg.click("#xbTog"); pg.wait_for_timeout(300)
-    wait_until(pg, "() => { const b = document.querySelector('#xbRun'); return b && b.getAttribute('aria-disabled') !== 'true'; }", 30000)
+    wait_until(pg, "() => { const b = document.querySelector('#xbRun'); return b && !b.hasAttribute('aria-disabled'); }", 30000)
     pg.evaluate("() => document.querySelector('#xbRun').scrollIntoView({block:'center'})")
     pg.click("#xbRun")
     wait_until(pg, "() => { const r = document.querySelector('#xbRes'); return !!r && +r.dataset.n > 0 && !document.querySelector('#xbProg'); }", 180000)
