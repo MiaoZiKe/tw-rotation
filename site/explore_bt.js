@@ -588,6 +588,10 @@
       const root = $('#slCombo');
       if (root && window.MutationObserver) { obs = new MutationObserver(() => decorate()); obs.observe(root, { childList: true, subtree: true }); }
       drawChart(); recheck();
+      /* 第六輪 I（Andy 圖2）根因：explore.js 的 paintMy 會把整個分頁區重畫（縮放、視窗改寬觸發重新路由、切到別的分頁再切回），
+         resultHTML 會連 K 線格的外殼一起印出來（只有「載入 K 線中…」），但原本這裡不重掛 K 線 → 新外殼永遠空白，
+         舊的 K 線物件還指著已被移除的元素。這裡補上：有結果就把目前那檔的 K 線重新掛進新外殼。 */
+      mountDet();
     },
     refresh, _state: () => S(), eqShow, _xs: XS, _cmpStat: () => S().cmpEq,
     /* 驗收用：把人造結果塞進目前頁籤的畫面（測警示旗標分支），不動引擎也不扣額度 */
