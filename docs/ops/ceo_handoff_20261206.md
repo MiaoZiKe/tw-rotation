@@ -100,3 +100,11 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - 12-07 21:47 資料監工：全部正常。
 - 待 Andy：①封存規則親口確認（確認後封存：②十九棒 VUPNkn、舊總主控 VSSJKh、監工十一棒 VRzbz9、IC-8 八棒〔需無退件〕，並寫進 CLAUDE.md＋andy_comm_rules）②選股 v2 可否上（⑤十四棒；推前補桌機守門1008）③②候選題與輪播四項 ④連接器是否關好。
 - 七日額度 allowed_warning 到 12-11 07:00：只換棒不開新題。
+
+## 12-08 02:20 總主控 VUwHeU 到 24.8 萬交棒（補 12-07 22:20 段）
+- 主控 5 排程現綁本室：trig_01UKSE1D97CkCzSfPWUYFt9P（Token 15:17）、trig_01EFcaZvrC9YAMB8E5th2Bsh（資料監工 21:47）、trig_015R7xyrVz7oawamXkbQxaoF（備份 23:23）、trig_01BvoP2Nii3Uf4wsMAwpeTGx（週報 週六）、trig_01ERYnpXjNnFXPGuQm3fu211（Meta 12-17）→ 新總主控改綁自己並停用這 5 條。
+- 用量監工現役第十三棒 session_018gakVRyZyiBNyUBrxLHLZz（trig_015KCD9ogLuQ8SeRXgiuXrSJ）；十一棒 VRzbz9、十二棒 VTJx5r 待封存。
+- 12-07 備份已同步 Drive 7 份（3519434e、8e2b9538）；資料監工 21:47 全正常。
+- ⑤第十四棒 VRo7SN：選股 v2 第八輪「適當寬度」已交（preview bf41d6f25，兩站 ✅），仍待 Andy 說「選股 v2 可以上」＋P 項＋推前補桌機守門1008；⑤前文 22.4 萬，近換棒。
+- ②第二十棒 VVVKDu：IC-8 Andy 已核准（經十九棒），本週不開影片；IC-9／T-1～T-8 排下週。
+- 待 Andy：①封存規則親口確認→封存 IC-8 八棒 VV6He2、②十九棒 VUPNkn、舊總主控 VSSJKh、本室 VUwHeU、監工十一／十二棒，並寫進 CLAUDE.md＋andy_comm_rules ②連接器關閉（docs/ops/connector_trim_20261207.html，純開工 121,086）③選股 v2 ④②候選題與輪播四項。
