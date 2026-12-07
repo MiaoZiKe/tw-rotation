@@ -48,3 +48,17 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - Andy 已令各頻道沒用的聊天室關閉，已全數封存（含 5 間 Andy 個人問答，可解除封存救回）；保留「AI 辦公室收件 CEO」session_018gakVR9GMmyV91M26DzgTQ。
 - 待 Andy：IC-5／IC-4 重做片耳聽與語速、音高裁示；IC-7 允許重配；⑤選股 v2 等；④12/7 rentcpi 甲乙；總主控換不換（本室已逾 25 萬）。
 - 12-06 雲端硬碟備份已同步（daf473ff6）。
+
+## 12-07 15:00 現役（以此為準）
+
+| 角色 | session | 排程 |
+|---|---|---|
+| ②主控 第十七棒 | session_018gakVTcz38xBss5FW3q1xN | trig_01NvP1ekX1vHPKmjtTdnei2v、trig_0111mAJyXaLc6x4BfM2wxDtp、trig_01CH6RRBB2BtN52Smpi3bjpi |
+| ②IC-8 第五棒 | session_018gakVUF9QWtMoLDRSxEySX | — |
+| ②輪播 第三棒 | session_018gakVTxbkZnjEvdyYTzwwV | — |
+| ④主控（停擺，Andy 12-07 10:31） | session_018gakVSegDHFfZ7wiJzysMT | 四條已停用，post_quota live=false |
+| ⑤主控 第十二棒 | session_018gakVTfvPrCA7GquX4tpzd | 無 |
+| 用量監工 第十棒 | session_018gakVRnGb8KBrbf1grAvRM | trig_01GwMFMbwozSBVuk6JQmaoZo |
+| 總主控 | session_018gakVQmd7boUT35cKJ2c3M | 五條（見登記表「主控」） |
+
+待 Andy：①選股 v2 第五輪「可以上」（對照 docs/site_plan/explore_v2_1206/r5_對照.html，預覽 /preview/explore-v2/）②② 週報候選題 1～4 ③輪播四項（docs/marketing/channels/tc/carousel_handoff_view_20261207.html 第六節）④在總主控室說「封存」：⑤第十一棒 VVGK8z、②第十六棒 VVCFZi、⑤第十棒 VTvnrV、②第十五棒 VVY2gw、②第十四棒 VUrYe1、鉤子修正室 VTG4wu ⑤說「換」換總主控。
