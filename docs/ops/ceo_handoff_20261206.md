@@ -108,3 +108,8 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - ⑤第十四棒 VRo7SN：選股 v2 第八輪「適當寬度」已交（preview bf41d6f25，兩站 ✅），仍待 Andy 說「選股 v2 可以上」＋P 項＋推前補桌機守門1008；⑤前文 22.4 萬，近換棒。
 - ②第二十棒 VVVKDu：IC-8 Andy 已核准（經十九棒），本週不開影片；IC-9／T-1～T-8 排下週。
 - 待 Andy：①封存規則親口確認→封存 IC-8 八棒 VV6He2、②十九棒 VUPNkn、舊總主控 VSSJKh、本室 VUwHeU、監工十一／十二棒，並寫進 CLAUDE.md＋andy_comm_rules ②連接器關閉（docs/ops/connector_trim_20261207.html，純開工 121,086）③選股 v2 ④②候選題與輪播四項。
+
+## 12-08 02:25 總主控 VTMDm6（session_018gakVTMDm63tHfS8BtRNRj）接手
+- 主控 5 排程改綁本室：trig_0194f2…（Token 15:17）、trig_01DSBv…（資料監工 21:47）、trig_01BUVv…（備份 23:23）、trig_013ryc…（週報 週六）、trig_016YLx…（Meta 12-17）；舊 5 條（01UKSE／01EFca／015R7x／01BvoP／01ERYn）已停用；登記表 8c4557c5。
+- 已通知監工十三棒 VRyZyi、②二十棒 VVVKDu、⑤十四棒 VRo7SN 新 id；⑤到 25 萬由其寫交接後本室開新棒改綁。
+- 待 Andy 四項同 02:20 段，未變。
