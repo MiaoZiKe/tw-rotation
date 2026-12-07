@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聊天室上限評估</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1f;--mute:#6b6b70;--line:#e3e3e0;--ok:#1a7f37;--bad:#c4302b;--hl:#fff4d6}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--card:#222326;--ink:#ececec;--mute:#a0a0a6;--line:#35363a;--ok:#4ac26b;--bad:#ff6b63;--hl:#3a3220}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}h1{font-size:22px;margin:0}
+h2{font-size:18px;margin:28px 0 10px;border-left:4px solid #b25e00;padding-left:8px}
+.sub{color:var(--mute);font-size:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+.big{background:var(--hl);font-size:17px}table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left}th{background:var(--bg)}.wrap{overflow-x:auto}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+</style></head><body><main>
+<h1>聊天室 25 萬上限評估</h1>
+<div class="sub">2026-12-07（台北）｜總主控｜網站 <a href="https://liguligu-puipui.com/">https://liguligu-puipui.com/</a></div>
+
+<div class="card big"><b>結論：25 萬不算太少，單純調高會更燒；真正讓人頻繁換棒的，是「一開聊天室就先吃掉 13 萬」。</b><br>
+建議：上限維持 25 萬，改去砍開工成本＋讓子室做完手上這件再換。</div>
+
+<h2>一、為什麼調高上限會更燒</h2>
+<div class="card">聊天室每做一步，都要把「前面全部內容」重讀一次（有快取折扣，但仍按長度計費）。所以：<br>
+・前文 13 萬時，每一步讀 13 萬；前文 40 萬時，每一步讀 40 萬——<b>同樣一件事，越後面做越貴</b>。<br>
+・換新聊天室的代價：開工先讀 13 萬（工具清單＋規範＋各連接器說明，11-30 實測），再讀交接約 15 步。<br>
+兩者取平衡，就是「每一步平均要付多少」。</div>
+
+<div class="wrap"><table>
+<tr><th>上限</th><th>每間可做幾步</th><th>每步平均成本（萬 token）</th><th>對比現在</th><th>換棒頻率</th></tr>
+<tr><td>15 萬</td><td>約 13 步</td><td>29</td><td class="bad">貴 36%</td><td>非常頻繁</td></tr>
+<tr><td>20 萬</td><td>約 47 步</td><td>20.6</td><td class="ok">省 4%</td><td>較頻繁</td></tr>
+<tr><td><b>25 萬（現在）</b></td><td>約 80 步</td><td><b>21.4</b></td><td>—</td><td>基準</td></tr>
+<tr><td>40 萬</td><td>約 180 步</td><td>27.6</td><td class="bad">貴 29%</td><td>少一半以上</td></tr>
+<tr><td>60 萬</td><td>約 310 步</td><td>37.1</td><td class="bad">貴 73%</td><td>少四分之三</td></tr>
+</table></div>
+<p class="sub">算法：開工 13 萬、每步前文增加約 0.15 萬、開工讀交接 15 步。最省的點落在約 21 萬，25 萬已在最佳區附近。數字是估算，實際依每間做的事不同會上下浮動。</p>
+
+<h2>二、調高還有兩個隱藏代價</h2>
+<div class="card">
+1. <b>越長越容易忘規則</b>：今天 IC-8 第五棒跑到 36.8 萬還停不下來；12-07 補 LOGO 室 40 分鐘衝到 36.4 萬。前文太長時，前面交代的規則容易被稀釋。<br>
+2. <b>閒置後重新快取更貴</b>：主控室常閒置等你回覆，超過 1 小時快取失效，下一步要整段重寫快取；前文越長，這筆越大。</div>
+
+<h2>三、換棒太頻繁的真正原因與解法</h2>
+<div class="wrap"><table>
+<tr><th>#</th><th>做法</th><th>效果</th><th>狀態</th></tr>
+<tr><td>1</td><td><b>砍開工成本</b>：開工 13 萬裡大半是用不到的工具說明（例如 Adobe、Canva、Figma、Gmail 等連接器每間都載入）。若降到約 7 萬，同樣 25 萬上限可做的事多約 50%，每步也更便宜。</td><td>換棒次數少約三分之一，且更省</td><td>🛠️ 我接著量出各項佔多少，再告訴你哪些可以關、要點哪裡（逐格寫清楚）</td></tr>
+<tr><td>2</td><td><b>子室「做完手上這件再換」</b>：現在子室 15 萬收尾、22 萬硬停，常卡在半途交接（IC-8 第四棒 17 分鐘衝到 22.3 萬、沒產出就交棒）。改成：15 萬起不接新件，手上這件做完再換，硬上限 30 萬。</td><td>少掉「半成品交接」的重工</td><td>等你點頭（會改用量監工的判定）</td></tr>
+<tr><td>3</td><td><b>主控室維持 25 萬</b>：主控要長期記事，20 萬先寫好交接、25 萬換，現行不變。</td><td>—</td><td>維持現狀</td></tr>
+</table></div>
+
+<p class="sub">⚠️ 未完成：第三節第 1 項尚在量測；第 2 項等你回「照建議」才改。</p>
+</main></body></html>
