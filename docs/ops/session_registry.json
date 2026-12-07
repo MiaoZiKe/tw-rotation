@@ -74,19 +74,21 @@
    "children": {}
   },
   "②頻道主控": {
-   "session_id": "session_018gakVSqowBLHsTqFRC2TxF",
-   "since": "2026-12-07T15:47+08:00",
+   "session_id": "session_018gakVUPNknVjkpQyj132Uh",
+   "since": "2026-12-07T17:57+08:00",
    "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
    "children": {
     "②輪播第三棒": "session_018gakVTxbkZnjEvdyYTzwwV（12-07 02:26 開，sonnet，用量監工第八棒放行；增量 15 萬換、上限 22 萬；Andy 排題前不動工）",
     "②IC-8 製作第七棒": "session_018gakVQiy8CsdsRmvXQje5W（12-07 17:39 第十八棒開，Opus；自行判斷做完、不問 Andy、審片 ≥8 才交件）"
    },
    "triggers": {
-    "trig_011H3z6bEL9dvEbJk67NCSXW": "②發文監工 17:47／18:47／22:47",
-    "trig_01KG9PRKMDZptAftRzj6fraR": "②到點補發 18:07",
-    "trig_01FKX4EXJKk9L2jg7YULuPsb": "②每週一檢討會 10:07"
+    "trig_01KVTZT7e8NguAjZFDaTUbVt": "②發文監工 17:47／18:47／22:47",
+    "trig_01FfFwoks2teUU6rwKse9H2T": "②到點補發 18:07",
+    "trig_01ETbmusEqdDMHfWjtRTUUST": "②每週一檢討會 10:07",
+    "trig_01URU7kEfeGBLNKz3wALCpNs": "②追 IC-8 第七棒進度（12-08 16:05 一次性）"
    },
    "previous": [
+    "session_018gakVSqowBLHsTqFRC2TxF（第十八棒，前文約 25 萬交棒，12-07 換棒；提醒 trig_01YEmH74… 已停用、改綁第十九棒 trig_01URU7kEfeGBLNKz3wALCpNs）",
     "session_018gakVVY2gwaMtWUGrQnan7（第十五棒，前文約 24 萬交棒，12-07 封存）",
     "session_018gakVUrYe1nc2Pd3rj5smu（第十四棒，前文約 22.5 萬交棒，12-07 封存；排程三個由總主控改綁第十五棒）",
     "session_018gakVRfRKsx69Ua57XuLBm",
@@ -149,7 +151,12 @@
    },
    "note": "12-07 第十八棒接手（第十七棒被 Andy 撤換）；排程三個由總主控新建改綁、舊三個（trig_01NvP…／trig_0111m…／trig_01CH6…）已停用",
    "child_model_rule": "12-07 Andy：②子室預設 Opus（sonnet 遇事停下來問 Andy）",
-   "week_rule": "12-07 17:50 Andy：「影片這週做到IC-8就好」→ 本週（～12-13）只完成 IC-8；IC-9、T-1～T-8 下週一檢討會後才開室，本週不開新影片室"
+   "week_rule": "12-07 17:50 Andy：「影片這週做到IC-8就好」→ 本週（～12-13）只完成 IC-8；IC-9、T-1～T-8 下週一檢討會後才開室，本週不開新影片室",
+   "previous_triggers": [
+    "trig_01FKX4EXJKk9L2jg7YULuPsb（②每週一檢討會 10:07，12-07 第十九棒接手時停用）",
+    "trig_01KG9PRKMDZptAftRzj6fraR（②到點補發 18:07，12-07 第十九棒接手時停用）",
+    "trig_011H3z6bEL9dvEbJk67NCSXW（②發文監工 17:47／18:47／22:47，12-07 第十九棒接手時停用）"
+   ]
   },
   "④頻道主控": {
    "session_id": "session_018gakVSegDHFfZ7wiJzysMT",
