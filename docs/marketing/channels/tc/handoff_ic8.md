@@ -34,3 +34,10 @@
 - 念稿 v1 已寫：`docs/marketing/channels/tc/ic8/script.md`（146 字、s1 為提問句、封面為提問句無小字）。
 - 卡點：`add_repo` 加 `MiaoZiKe/ai-mp4` 被權限分類器擋下，需 Andy 在本室同意；交接檔寫的 `claude/tech-ic-tapeout-logo`、規範分支 `claude/nifty-goodall-syke8a-1548` 在遠端不存在（遠端僅 `claude/tech-ic-arch`、`claude/tech-ic-flow`），影片模板與規範原文需從 ai-mp4 取。
 - 未做：配音、渲染、有聲預覽、pending_approvals 登記（沒有預覽檔，不登記）。
+
+## 第二棒收尾（12-07，用量到 15 萬換棒線）
+- Andy 已在本室同意加入 ai-mp4；已 add_repo＋register_repo_root，淺層複製在 `/home/user/ai-mp4`（容器會回收，新室要重做：add_repo → 複製前 `find . -maxdepth 1 -name '*:*'` → `git clone --depth 1`）。
+- 遠端分支 `claude/tech-ic-tapeout-logo` 在 ai-mp4 存在（先前誤以為不存在，是因為在 tw-rotation 找）。已在本地從它開出 `claude/tech-ic-bringup`，**未改檔、未推送**。
+- 念稿 v1 在 tw-rotation 的 `docs/marketing/channels/tc/ic8/script.md`；新室第 2 步：複製 `videos/tech-ic-tapeout/` 為 `videos/tech-ic-bringup/`，把幕表換成念稿 v1（genscript.py 約 20 KB、gen-model.mjs 約 91 KB，分段讀）。
+- 規範原文分支 `claude/nifty-goodall-syke8a-1548` 在 ai-mp4 也請先用 `git ls-remote --heads origin` 確認，別在 tw-rotation 找。
+- 配音、渲染、有聲預覽、pending_approvals 登記：全部未做。
