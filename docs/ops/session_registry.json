@@ -64,7 +64,7 @@
    "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
    "children": {
     "②輪播第三棒": "session_018gakVTxbkZnjEvdyYTzwwV（12-07 02:26 開，sonnet，用量監工第八棒放行；增量 15 萬換、上限 22 萬；Andy 排題前不動工）",
-    "②IC-8 製作第四棒": "session_018gakVUceELByy59MRmMewG（12-07 14:38 開，sonnet，ai-mp4 claude/tech-ic-bringup，Andy 退件重作；用量監工放行，15 萬收尾、22 萬上限）"
+    "②IC-8 製作第五棒": "session_018gakVUF9QWtMoLDRSxEySX（12-07 14:56 開，sonnet，ai-mp4 claude/tech-ic-bringup，改審片 9 項＋重配 1 次；用量監工放行，12 萬收尾、22 萬上限）"
    },
    "triggers": {
     "trig_01NvP1ekX1vHPKmjtTdnei2v": "②發文監工 17:47／18:47／22:47",
@@ -123,7 +123,8 @@
     "②IC-7 入佇列": "session_018gakVRq1YLPaojTDQTa4N2（c03add7a1 兩站 ✅，approved 2027-01-31 18:00；12-07 請總主控封存）",
     "②IC-8 製作第一棒": "session_018gakVRwhs15ohJBDV6jpyn（讀規範達換棒線未開做，交接 8068a75e3，請總主控封存）",
     "②IC-8 製作第二棒": "session_018gakVQnNmAbNtLvwwveDS2（念稿 v1 推 main，15 萬交棒，已封存）",
-    "②IC-8 製作第三棒": "session_018gakVQprLfWQ5Yh9HrKyYf（96b53e0 被 Andy 退件；門檻卡＋tech-preflight d538731；用量到線，12-07 請總主控封存）"
+    "②IC-8 製作第三棒": "session_018gakVQprLfWQ5Yh9HrKyYf（96b53e0 被 Andy 退件；門檻卡＋tech-preflight d538731；用量到線，12-07 請總主控封存）",
+    "②IC-8 製作第四棒": "session_018gakVUceELByy59MRmMewG（審片 6/10 未渲染，交接 82cbb04；17 分鐘到 22.3 萬，12-07 請總主控封存）"
    },
    "child_triggers": {
     "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
