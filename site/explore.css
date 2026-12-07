@@ -740,3 +740,11 @@
   #v-explore .xb-4 .xb-dtbl th,#v-explore .xb-4 .xb-dtbl td{padding:6px 4px;font-size:12px}
 }
 #v-explore .xb-4 .xb-cell.xb-list{padding-bottom:104px}   /* 客服鈕在右下角，個股分頁最下面的說明不被擋（桌機手機都留） */
+
+/* 12-07 第六輪 H：分頁框內「×」刪除（取代 ⋯ 選單）；× 與分頁名連成同一個頁籤框 */
+#v-explore .xp-tbs .xp-tb1[data-tab]{border-right:0;border-radius:10px 0 0 0;padding-right:var(--sp-2)}
+#v-explore .xp-tbs .xp-x{display:inline-flex;align-items:center;justify-content:center;width:28px;min-width:28px;height:36px;margin-left:-1px;margin-right:6px;padding:0;border:1px solid var(--line-2);border-left:0;border-bottom:none;border-radius:0 10px 0 0;background:var(--panel-2,var(--panel));color:var(--ink-3);font-size:17px;line-height:1;cursor:pointer}
+#v-explore .xp-tbs .xp-tb1.on[data-tab]+.xp-x{border-color:var(--cyan);background:var(--panel);box-shadow:inset 0 3px 0 var(--cyan)}
+#v-explore .xp-tbs .xp-x:hover,#v-explore .xp-tbs .xp-x:focus-visible{color:var(--fall-warn,#ff6b7a)}
+#v-explore .xpedit input.bad{border-color:var(--fall-warn,#ff6b7a)}
+@media (max-width:640px){#v-explore .xp-tbs .xp-x{width:32px;min-width:32px;height:34px}}

@@ -318,7 +318,7 @@
       <div class="xp-tabw" id="xpTabW"><div class="xp-tabs" id="xpTabs"></div>
         <div class="xp-tnote" id="xpTNote" role="note"></div></div>
       <div class="nbbody xp-body" id="xpBody"></div>`;
-    root.onclick = onClick; root.ondblclick = onDbl; root.onkeydown = onKey;
+    root.onclick = onClick; root.ondblclick = onDbl; root.onpointerdown = onPD; root.onpointerup = root.onpointercancel = root.onpointermove = onPU; root.onkeydown = onKey;
   }
   /* 12-06 Andy：「頁籤列 主頁｜我的策略1 ⋯｜＋ 改成一個下拉清單」：一顆按鈕顯示目前頁，點開清單＝主頁、每個我的策略、＋新增、（我的策略頁才有）重新命名／刪除。
      順序＝建立順序、新增接最後，不重排（12-02 站主排好的順序固定規則）；數量上限仍是 explore.my.n。 */
@@ -328,44 +328,47 @@
     const lim = XT().why(), cap = XT().cap();
     const cname = ct ? ct.name : '主頁';
     /* 12-07 第四輪（Andy 圖1「上方是分頁式」）：橫向分頁［主頁］［策略1］［策略2…］［＋］，點分頁切換、點＋新增；
-       作用中的我的策略分頁右邊黏「⋯」（#xpSel，打開重新命名／刪除）。順序＝建立順序、新增接最後，不重排（12-02 規則）。 */
+       每個我的策略分頁框內有「×」刪除（第六輪 H 取代「⋯」）。順序＝建立順序、新增接最後，不重排（12-02 規則）。 */
     const tb = (on, attr, label, sub) => `<button type="button" class="xp-tb1${on ? ' on' : ''}" role="tab" aria-selected="${on}" ${attr}><span class="xpn">${label}</span>${sub}</button>`;
     const inner = `<div class="xp-tbs" role="tablist" aria-label="策略頁">${tb(!cur, 'data-home="1"', '主頁', '<em>預設</em>')}${tabs.map((t) => (ST.editing === t.id
         ? `<span class="xpedit"><input id="xpRename" value="${esc(t.name)}" maxlength="${XT().MAX_NAME}" aria-label="新的策略名稱"></span>`
-        : tb(cur === t.id, `data-tab="${esc(t.id)}"`, esc(t.name), `<em>${t.conds.length} 條</em>`) + (cur === t.id ? `<button type="button" class="xp-sel xp-more" id="xpSel" aria-haspopup="menu" aria-expanded="${ST.menu}" aria-controls="xpMenu" title="重新命名或刪除這一頁">⋯</button>` : ''))).join('')}
+        : tb(cur === t.id, `data-tab="${esc(t.id)}"`, esc(t.name), `<em>${t.conds.length} 條</em>`) + `<button type="button" class="xp-x" data-xdel="${esc(t.id)}" title="刪除「${esc(t.name)}」（可復原）" aria-label="刪除「${esc(t.name)}」">×</button>`)).join('')}
       <button type="button" class="xp-tb1 xp-add xpnew" id="xpNew" ${lim ? 'aria-disabled="true" disabled' : ''} title="${esc(lim || '新增一個我的策略')}" aria-label="新增我的策略">＋</button></div>`;
     void cname;
-    bar.innerHTML = `${inner}
-      <div class="xp-menu" id="xpMenu" role="menu" aria-label="這一頁的操作" hidden>
-        ${ct ? `<button type="button" role="menuitem" class="xpi" data-xren="1">重新命名這一頁</button><button type="button" role="menuitem" class="xpi danger" data-xdel="1">刪除這一頁</button>` : ''}
-      </div>`;
+    /* 12-07 第六輪 H（Andy 圖1）：拿掉「⋯」選單；每個我的策略分頁框內直接有「×」刪除，雙擊（手機長按）分頁名＝就地改名；主頁不可刪不可改名 */
+    bar.innerHTML = inner;
     const note = $('#xpTNote');
     if (note) {
       const nOk = !lim ? (cap !== Infinity ? `已建立 ${tabs.length}／${cap} 個我的策略` : '') : lim;
       note.innerHTML = `${ST.undo ? `<span class="xp-undo" id="xpUndo">已刪除「${esc(ST.undo.tab.name)}」<button type="button" id="xpUndoGo">復原</button></span>` : ''}${ST.msg ? `<span class="xp-msg" role="status">${esc(ST.msg)}</span>` : ''}<span class="xp-lim">${esc(nOk)}</span>`;
     }
-    if (ST.menu) openMenu();
-    const ri = $('#xpRename'); if (ri) { ri.focus({ preventScroll: true }); ri.select(); ri.addEventListener('blur', () => finishRename(true)); }
+    const ri = $('#xpRename'); if (ri) { ri.focus({ preventScroll: true }); ri.select(); ri.addEventListener('blur', () => setTimeout(() => { if (ri.isConnected && $('#xpRename') === ri) finishRename('blur'); }, 0)); }   // 輸入框被重畫換掉時的 blur 不算失焦確定
   }
-  function openMenu() {
-    const m = $('#xpMenu'), b = $('#xpSel'); if (!m || !b) { ST.menu = false; return; }
-    ST.menu = true; m.hidden = false; b.setAttribute('aria-expanded', 'true');
-    const a = App(); if (a.dismissable) a.dismissable(m, closeMenu, { also: [b] });
-  }
-  function closeMenu() { ST.menu = false; const m = $('#xpMenu'), b = $('#xpSel'); if (m) m.hidden = true; if (b) b.setAttribute('aria-expanded', 'false'); }
+  function closeMenu() { ST.menu = false; }   // ⋯ 選單已移除；保留空殼讓其他呼叫點不必改
   function finishRename(save) {
     const id = ST.editing; if (!id) return;
-    const inp = $('#xpRename'); ST.editing = null;
-    if (save && inp) XT().rename(id, inp.value);
+    const inp = $('#xpRename');
+    /* 空白不收：按 Enter 時名稱是空的就留在輸入框（不關、不存）；失焦時空白＝放棄、保留原名 */
+    if (save && inp && !inp.value.trim()) { if (save === 'enter') { inp.classList.add('bad'); inp.focus(); return; } save = false; }
+    ST.editing = null;
+    if (save && inp) XT().rename(id, inp.value.trim());
     paintTabs();
   }
+  function startRename(id) { if (!id || !XT().get(id)) return; ST.editing = id; closeMenu(); paintTabs(); }
   function onDbl(e) {
-    const t = e.target.closest('#xpSel, .xp-tb1.on[data-tab]'); if (!t || !ST.tab) return;
-    ST.editing = ST.tab; closeMenu(); paintTabs();
+    const t = e.target.closest('.xp-tb1[data-tab]'); if (!t) return;
+    e.preventDefault(); ST.pendRen = t.dataset.tab; setTimeout(() => { ST.pendRen = null; }, 800); startRename(t.dataset.tab);
   }
+  /* 手機雙擊不好按：長按分頁名 0.6 秒也能改名（觸控才算，避免滑鼠按住誤觸） */
+  let lpT = 0, lpFired = 0;
+  function onPD(e) {
+    const t = e.target.closest('.xp-tb1[data-tab]'); if (!t || e.pointerType === 'mouse') return;
+    clearTimeout(lpT); lpT = setTimeout(() => { lpFired = Date.now(); startRename(t.dataset.tab); }, 600);
+  }
+  function onPU() { clearTimeout(lpT); }
   function onKey(e) {
     if (e.target.id === 'xpRename') {
-      if (e.key === 'Enter') { e.preventDefault(); finishRename(true); }
+      if (e.key === 'Enter') { e.preventDefault(); finishRename('enter'); }
       else if (e.key === 'Escape') { e.preventDefault(); finishRename(false); }
     }
   }
@@ -375,11 +378,11 @@
     ST.undo = null; ST.editing = null; closeMenu();
     location.hash = tabHash(t.id); return t;
   }
-  function delTab() {
-    const id = ST.tab; if (!id) return;
+  function delTab(id) {
+    id = id || ST.tab; if (!id) return;
     const r = XT().remove(id); closeMenu(); if (!r) return;
     ST.undo = r; clearTimeout(ST.undoT); ST.undoT = setTimeout(() => { ST.undo = null; paintTabs(); }, 12000);
-    location.hash = HOME_HASH;
+    if (id === ST.tab) location.hash = HOME_HASH; else paintTabs();
   }
 
   /* ---------------- 主頁：四個面向 2×2（唯讀）----------------
@@ -649,12 +652,10 @@
   function onClick(e) {
     /* ---- v2 頁籤列 ---- */
     if (e.target.closest('#xpUndoGo')) { const r = ST.undo; ST.undo = null; if (r && XT().restore(r)) { location.hash = tabHash(r.tab.id); } else paintTabs(); return; }
-    const t1 = e.target.closest('.xp-tb1[data-home], .xp-tb1[data-tab]'); if (t1) { closePop(); closeMenu(); const id = t1.dataset.tab || null; if (id !== ST.tab) location.hash = id ? tabHash(id) : HOME_HASH; return; }
+    const t1 = e.target.closest('.xp-tb1[data-home], .xp-tb1[data-tab]'); if (t1) { if (Date.now() - lpFired < 700) return; closePop(); closeMenu(); const id = t1.dataset.tab || null; if (id !== ST.tab) location.hash = id ? tabHash(id) : HOME_HASH; return; }
     const hm = e.target.closest('.xpi[data-home]'); if (hm) { closePop(); closeMenu(); if (ST.tab) location.hash = HOME_HASH; else paintTabs(); return; }
     const tb = e.target.closest('.xpi[data-tab]'); if (tb) { closePop(); closeMenu(); if (tb.dataset.tab !== ST.tab) location.hash = tabHash(tb.dataset.tab); else paintTabs(); return; }
-    if (e.target.closest('#xpSel')) { if (ST.menu) closeMenu(); else openMenu(); return; }
-    if (e.target.closest('[data-xren]')) { closeMenu(); ST.editing = ST.tab; paintTabs(); return; }
-    if (e.target.closest('[data-xdel]')) { delTab(); return; }
+    const xd = e.target.closest('.xp-x[data-xdel]'); if (xd) { delTab(xd.dataset.xdel); return; }
     if (e.target.closest('#xpNew')) { if (!XT().why()) newTab(); return; }
     /* ---- 主頁面向標頭的篩選標籤：點了只留該標籤的策略卡，再點取消；「全部」清除 ---- */
     const ht = e.target.closest('.xp-ht-b'); if (ht) { setHFace(ht.dataset.hface); return; }
@@ -733,7 +734,7 @@
       if (CBY[sub] && CBY[sub][0] !== 'all') ST.cat = sub;
       ST.tab = null;
     }
-    closePop(); closeMenu(); ST.editing = null;
+    closePop(); closeMenu(); ST.editing = (ST.pendRen && XT().get(ST.pendRen)) ? ST.pendRen : null;   // 雙擊的第一下已切頁，改名狀態要接得住
     if (!$('#xpTabs')) shell(root);
     paintTabs();
     if (ST.tab) paintMy(); else paintHome();

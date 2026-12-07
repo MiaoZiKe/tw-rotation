@@ -115,9 +115,9 @@ def t_strat_v2_1205(b, base, code):
     ok(f"{T} 再按「＋」→ 預設名稱依序「我的策略1、我的策略2」：{names}", names == ["我的策略1", "我的策略2"], names)
     # ⋯ → 重新命名（名稱最多 12 字）
     xp_menu(pg); pg.wait_for_timeout(300)
-    mv = pg.evaluate("() => { const m = document.querySelector('#xpMenu'); return { vis: !m.hidden, items: [...m.querySelectorAll('button')].map(x => x.textContent.trim()) }; }")
-    ok(f"{T} 開下拉清單 → 含「重新命名這一頁」「刪除這一頁」（我的策略頁才有）：{mv['items']}", mv["vis"] and any("重新命名" in x for x in mv["items"]) and any("刪除" in x for x in mv["items"]), mv)
-    pg.click("#xpMenu [data-xren]"); pg.wait_for_timeout(300)
+    # 12-07 第六輪 H：「⋯」選單已拿掉，改雙擊分頁名就地改名
+    ok(f"{T} 沒有「⋯」選單（#xpSel／#xpMenu 不存在）", pg.evaluate("() => !document.querySelector('#xpSel') && !document.querySelector('#xpMenu')"), None)
+    pg.dblclick(".xp-tb1.on[data-tab]"); pg.wait_for_timeout(300)
     pg.fill("#xpRename", "短線波段策略甲乙丙丁戊己庚辛"); pg.keyboard.press("Enter"); pg.wait_for_timeout(400)
     nm = pg.evaluate("() => document.querySelector('.xp-tb1.on .xpn').textContent")
     stored = pg.evaluate("() => JSON.parse(localStorage.getItem('tw.explore.tabs.v1')).tabs.map(t => t.name)")
@@ -127,7 +127,7 @@ def t_strat_v2_1205(b, base, code):
     pg.fill("#xpRename", "我的第二套"); pg.keyboard.press("Enter"); pg.wait_for_timeout(300)
     ok(f"{T} 雙擊改名後頁籤文字變「我的第二套」", pg.evaluate("() => document.querySelector('.xp-tb1.on .xpn').textContent") == "我的第二套", None)
     # 刪除這一頁 → 消失；復原放回原位
-    xp_menu(pg); pg.click("#xpMenu [data-xdel]"); pg.wait_for_timeout(600)
+    pg.click(".xp-tb1.on[data-tab] + .xp-x"); pg.wait_for_timeout(600)
     d1 = pg.evaluate("() => ({ names: [...document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]')].map(e => e.querySelector('.xpn').textContent), h: location.hash, undo: (document.querySelector('#xpUndo') || {}).textContent || '' })")
     ok(f"{T} 「⋯」→ 刪除這一頁 → 該頁消失、回主頁、出現「已刪除… 復原」：{d1['names']}／{d1['undo']}", "我的第二套" not in d1["names"] and d1["h"] == "#explore" and "已刪除" in d1["undo"] and "復原" in d1["undo"], d1)
     pg.click("#xpUndoGo"); pg.wait_for_timeout(600)

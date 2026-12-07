@@ -50,11 +50,11 @@ def t_strat_v2_1206(b, base, code):
     on = lambda: pg.evaluate("() => { const e = document.querySelector('.xp-tbs .xp-tb1.on .xpn'); return e ? e.textContent : ''; }")
     d = pg.evaluate("""() => { const hd = document.querySelector('#v-explore .sl-head'), tb = document.querySelector('#xpTabs'), ts = document.querySelector('.xp-tbs');
       return { tabs: [...document.querySelectorAll('.xp-tbs .xp-tb1')].map(e => e.textContent.trim().slice(0, 6)), drop: !!document.querySelector('select#xpSel, .xp-sel:not(.xp-more)'),
-        below: tb.getBoundingClientRect().top >= hd.getBoundingClientRect().bottom - 1, menuHidden: document.querySelector('#xpMenu').hidden }; }""")
+        below: tb.getBoundingClientRect().top >= hd.getBoundingClientRect().bottom - 1, menuHidden: !document.querySelector('#xpMenu') }; }""")
     ok(f"{T} 頁籤列是橫向分頁（主頁…＋）、沒有下拉；列在標題下方不被壓住", d["tabs"][0].startswith("主頁") and d["tabs"][-1] == "＋" and not d["drop"] and d["below"] and d["menuHidden"], d)
     pg.click("#xpNew"); wait_until(pg, "() => /^#explore\\/my\\//.test(location.hash) && !!document.querySelector('#slCombo #cbPop')", 40000); pg.wait_for_timeout(500)
     ok(f"{T} 按「＋」→ 開出新的我的策略，作用中分頁顯示它的名稱", "我的策略" in on() and pg.evaluate("() => TwXTabs.list().length") >= 1, on())
-    pg.click("#xpSel"); pg.click("#xpMenu [data-xren]"); pg.wait_for_timeout(300)
+    pg.dblclick(".xp-tb1.on[data-tab]"); pg.wait_for_timeout(300)
     pg.fill("#xpRename", "排版驗收"); pg.keyboard.press("Enter"); pg.wait_for_timeout(300)
     ok(f"{T} 「⋯」→「重新命名這一頁」→ 輸入新名 Enter → 分頁顯示「排版驗收」", "排版驗收" in on() and pg.evaluate("() => TwXTabs.list().some(t => t.name === '排版驗收')"), on())
     pg.click(".xp-tb1[data-home]"); wait_until(pg, "() => location.hash === '#explore' && !!document.querySelector('.xp-blk')", 20000)
