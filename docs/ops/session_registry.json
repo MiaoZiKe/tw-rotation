@@ -19,10 +19,11 @@
    ]
   },
   "⑤網站": {
-   "session_id": "session_018gakVTfvPrCA7GquX4tpzd",
-   "since": "2026-12-07T13:20+08:00",
+   "session_id": "session_018gakVTeUaPEiGhFnA3tvqD",
+   "since": "2026-12-07T15:42+08:00",
    "triggers": {},
    "previous": [
+    "session_018gakVTfvPrCA7GquX4tpzd（第十二棒，前文 24 萬交棒，12-07 封存）",
     "session_018gakVVGK8zceGUzuzqDDzg（第十一棒，前文 25 萬交棒，12-07 封存）",
     "session_018gakVTvnrVQGsU7bGZcyb1（第十棒，前文 24 萬交棒，12-07 封存）",
     "session_018gakVUstWMxWrSKrURN3YV（第九棒，前文 25 萬交棒，12-07 封存）",
@@ -32,7 +33,7 @@
     "session_018gakVQocBEmQGJGLmDR1t5",
     "session_018gakVRG5PKJHS9yxk9sEA7"
    ],
-   "note": "12-07 第十二棒接手；現役子室 0 間；待重驗第五輪下區、對照 HTML 交 Andy",
+   "note": "12-07 第十三棒接手；現役子室 0 間；待確認 preview/explore-v2 28856955、第六輪對照 HTML 交 Andy",
    "archived_children": {
     "⑤-私訊連結訪客放行": "session_018gakVRox2uP3K7rc6D9bbr（main 334a6f72，12-05 封存）",
     "⑤-策略選股 v2 接續": "session_018gakVQjLTGG5zpdQqY8iPd（工作由接續三承接，12-05 封存）",
