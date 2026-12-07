@@ -1,0 +1,22 @@
+/* ============================================================================
+   策略選股 v2 第八輪（Andy 12-07 圖1「幫我調整 適當寬度」）：上排兩欄的分界要對齊下排兩欄。
+   為什麼這樣做：下排是「回測（左，1.1fr）｜符合 N 家（右，1fr）」兩個各自有框的面板；
+   上排原本是一個大框裡塞三欄（面向／指標／參數），欄界和下排完全對不上，右側參數框還比結果框窄一截、左邊留大片空白。
+   作法：桌機上排改成和下排「同一組欄寬」的兩個面板（外框拿掉，改成各自有框）：
+     左＝面向＋技術面指標（寬度＝下排回測框）、右＝參數設定（左右緣＝下排結果框）。
+   只寫在 min-width:641px 以上；手機（≤640）規則一律不動（手機另有 site/m4/ 檔）。
+   ============================================================================ */
+@media (min-width:641px){
+  #v-explore .xp-top{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--sp-3);padding:0;border:0;border-radius:0;background:none;align-items:stretch}
+  /* 左面板：和下排 .xp-b1l 同框同內距；裡面面向窄、指標吃剩下的寬度（清單跟著變寬，不留空白） */
+  #v-explore .xp-top>.xp-fw{display:grid;grid-template-columns:minmax(150px,.42fr) minmax(0,1fr);gap:var(--sp-3);min-width:0;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);padding:var(--sp-3)}
+  /* 右面板：和下排 .xp-b1r 同框同內距 */
+  #v-explore .xp-top>.xp-pane{min-width:0;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);padding:var(--sp-3)}
+  /* 右面板變成和結果框同寬後，參數說明表在 1280～1440 會把「預設／範圍／單位」擠成一字一行；
+     給後三欄保底寬度、意義欄吃剩下的（原本 overflow-wrap:anywhere 會逐字拆開）。 */
+  #v-explore .xp-top .xi-t{font-size:12px} #v-explore .xp-top .xi-t th,#v-explore .xp-top .xi-t td{padding:5px 5px}
+  #v-explore .xp-top .xi-t td:nth-child(2){min-width:96px}
+  #v-explore .xp-top .xi-t td:nth-child(3){min-width:3.2em;overflow-wrap:normal}
+  #v-explore .xp-top .xi-t td:nth-child(4){min-width:5.2em;overflow-wrap:normal}
+  #v-explore .xp-top .xi-t td:nth-child(5){min-width:7.4em;overflow-wrap:normal}
+}
