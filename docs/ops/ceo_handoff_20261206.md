@@ -62,3 +62,10 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 | 總主控 | session_018gakVQmd7boUT35cKJ2c3M | 五條（見登記表「主控」） |
 
 待 Andy：①選股 v2 第五輪「可以上」（對照 docs/site_plan/explore_v2_1206/r5_對照.html，預覽 /preview/explore-v2/）②② 週報候選題 1～4 ③輪播四項（docs/marketing/channels/tc/carousel_handoff_view_20261207.html 第六節）④在總主控室說「封存」：⑤第十一棒 VVGK8z、②第十六棒 VVCFZi、⑤第十棒 VTvnrV、②第十五棒 VVY2gw、②第十四棒 VUrYe1、鉤子修正室 VTG4wu ⑤說「換」換總主控。
+
+## 12-07 16:40 總主控（session_018gakVS7ht3eqGs4vtFnn9G）交接備用
+- 現役見 docs/ops/session_registry.json（12-07 16:00 版）：②第十八棒 session_018gakVSqowBLHsTqFRC2TxF（三排程已改綁）、IC-8 第六棒 session_018gakVTBwQUm8eTVALzw8KU（12-08 16:05 由②叫醒）、⑤第十三棒 session_018gakVTeUaPEiGhFnA3tvqD（選股 v2 第六輪，7 項未完成＋9 項缺截圖）、用量監工第十棒。
+- Andy 已說「已交接後的聊天室記得關閉」，舊總主控已封存 7 間；剩②第十七棒 VTcz38、IC-8 第五棒 VUF9QW 待 Andy 在總主控室說「封存」（自動模式擋代封存）。
+- 12-07 Andy「照建議」（回聊天室上限評估 docs/ops/context_limit_eval_20261207.html）：子室 15 萬起不接新工作、做完手上這件再換、硬上限 30 萬；主控維持 25 萬。已改 context_guard.py、token_saving.md，已通知用量監工、②、⑤。
+- 進行中：「砍開工成本」量測（已請用量監工量新室起始前文），量完逐格告訴 Andy 哪些連接器可關。
+- 待 Andy：②週報候選題（andy_pending_20261207.html）、輪播四項（Andy 的「照建議」不是回輪播）、封存 2 間。
