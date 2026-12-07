@@ -1,0 +1,42 @@
+/* 12-07 策略選股 v2 第六輪 M（Andy H4、Q）：手機（≤640）專用，桌機不受影響
+   H4 上方分頁列（主頁＋我的策略…＋＋）不橫捲：分頁縮字縮內距、名稱太長就省略、放不下換行；× 觸控區 ≥28px
+   Q 每筆狀況改卡片（每筆一張三欄小卡），不橫捲；點一筆仍走原本的選取（tr[data-ti]） */
+@media (max-width:640px){
+  /* ---- H4 分頁列 ---- */
+  html #v-explore .xp-tbs{flex-wrap:wrap;overflow:visible;row-gap:4px;gap:2px}
+  /* 手機版 JS 會把 role=tablist 掛上 .m4seg／.m4bleed（不換行、橫捲、拓寬、右緣淡出）；這條列要換行不橫捲，用兩個 ID 的權重蓋回 */
+  :root.m4 #v-explore #xpTabs .xp-tbs{flex-wrap:wrap!important;overflow:visible!important;width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+  html #v-explore .xp-tb1{height:34px;padding:0 8px;font-size:13px;gap:4px;min-width:0;max-width:100%}
+  html #v-explore .xp-tb1 .xpn{display:inline-block;max-width:7.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html #v-explore .xp-tb1 em{display:none}   /* 「預設」字樣收起；主頁仍靠「主頁」二字辨識 */
+  html #v-explore .xp-tbs .xp-tb1[data-tab]{padding-right:4px}
+  html #v-explore .xp-tbs .xp-x{width:30px;min-width:30px;height:34px;margin-right:4px;font-size:16px}
+  html #v-explore .xp-tbs .xp-tb1.xp-add{min-width:40px;padding:0 8px}
+
+  /* ---- Q 每筆狀況：卡片式，不橫捲 ---- */
+  html #v-explore .xb-tw:has(> .xb-dtbl){overflow-x:visible;border:0}
+  html #v-explore .xb-5 table.xb-dtbl.xb-tbl,html #v-explore .xb-4 table.xb-dtbl.xb-tbl{min-width:0;width:100%;display:block;border:0}
+  html #v-explore .xb-dtbl colgroup,html #v-explore .xb-dtbl thead{display:none}
+  html #v-explore .xb-dtbl tbody{display:block}
+  html #v-explore .xb-dtbl tbody tr{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:2px 8px;padding:8px 10px;margin-bottom:6px;border:1px solid var(--line-2);border-radius:10px;background:var(--panel-2,var(--panel));cursor:pointer}
+  html #v-explore .xb-5 .xb-dtbl tbody td,html #v-explore .xb-4 .xb-dtbl tbody td{width:auto!important;display:block;padding:0!important;border:0!important;background:none;text-align:left!important;font-size:13px;line-height:1.35;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+  html #v-explore .xb-dtbl tbody td::before{display:block;font-size:12px;color:var(--ink-3);font-weight:400}
+  html #v-explore .xb-dtbl tbody td:nth-child(1){grid-area:1/1}
+  html #v-explore .xb-dtbl tbody td:nth-child(1)::before{content:"進場日"}
+  html #v-explore .xb-dtbl tbody td:nth-child(3){grid-area:1/2}
+  html #v-explore .xb-dtbl tbody td:nth-child(3)::before{content:"出場日"}
+  html #v-explore .xb-dtbl tbody td:nth-child(5){grid-area:1/3;text-align:right!important}
+  html #v-explore .xb-dtbl tbody td:nth-child(5)::before{content:"漲幅（扣成本）"}
+  html #v-explore .xb-dtbl tbody td:nth-child(5) b{font-size:16px}
+  html #v-explore .xb-dtbl tbody td:nth-child(2){grid-area:2/1}
+  html #v-explore .xb-dtbl tbody td:nth-child(2)::before{content:"進場價"}
+  html #v-explore .xb-dtbl tbody td:nth-child(4){grid-area:2/2}
+  html #v-explore .xb-dtbl tbody td:nth-child(4)::before{content:"出場價"}
+  html #v-explore .xb-dtbl tbody td:nth-child(6){grid-area:2/3;text-align:right!important}
+  html #v-explore .xb-dtbl tbody td:nth-child(6)::before{content:"持有天數"}
+  html #v-explore .xb-dtbl tbody td:nth-child(7){grid-area:3/1/4/4;margin-top:2px}
+  html #v-explore .xb-dtbl tbody td:nth-child(7)::before{content:"出場原因"}
+  /* 選取：整張卡琥珀底＋左粗線（桌機的 td 底色規則在卡片內不用） */
+  html #v-explore .xb-dtbl tbody tr.xb-sel{background:color-mix(in srgb,var(--amber,#f5a623) 30%,var(--panel));border-color:var(--amber,#f5a623);box-shadow:inset 4px 0 0 var(--amber,#f5a623)}
+  html #v-explore .xb-dtbl tbody tr.xb-sel td,html #v-explore .xb-dtbl tbody tr.xb-sel td:first-child{background:none;font-weight:700;box-shadow:none}
+}
