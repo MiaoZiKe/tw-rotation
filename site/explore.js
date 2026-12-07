@@ -350,7 +350,7 @@
     const inp = $('#xpRename');
     /* 空白不收：按 Enter 時名稱是空的就留在輸入框（不關、不存）；失焦時空白＝放棄、保留原名 */
     if (save && inp && !inp.value.trim()) { if (save === 'enter') { inp.classList.add('bad'); inp.focus(); return; } save = false; }
-    ST.editing = null;
+    ST.editing = null; ST.pendRen = null;   // 改名結束就清掉「雙擊接續」旗標，免得 0.8 秒內切頁又跳回改名框
     if (save && inp) XT().rename(id, inp.value.trim());
     paintTabs();
   }
@@ -747,7 +747,7 @@
       if (CBY[sub] && CBY[sub][0] !== 'all') ST.cat = sub;
       ST.tab = null;
     }
-    closePop(); closeMenu(); ST.editing = (ST.pendRen && XT().get(ST.pendRen)) ? ST.pendRen : null;   // 雙擊的第一下已切頁，改名狀態要接得住
+    closePop(); closeMenu(); ST.editing = (ST.pendRen && ST.pendRen === ST.tab && XT().get(ST.pendRen)) ? ST.pendRen : null;   // 雙擊的第一下已切頁，改名狀態要接得住
     if (!$('#xpTabs')) shell(root);
     paintTabs();
     if (ST.tab) paintMy(); else paintHome();
