@@ -85,8 +85,7 @@
    "since": "2026-12-07T19:15+08:00",
    "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
    "children": {
-    "②輪播第三棒": "session_018gakVTxbkZnjEvdyYTzwwV（12-07 02:26 開，sonnet，用量監工第八棒放行；增量 15 萬換、上限 22 萬；Andy 排題前不動工）",
-    "②IC-8 製作第八棒": "session_018gakVV6He27WwDB6DW8ysk（12-07 19:57 交件 ✅：審片 r8 8.0、渲染 run 47811598862 全過、55.6 秒，已傳 Andy；續做配音三項修正，做完再封存）"
+    "②輪播第三棒": "session_018gakVTxbkZnjEvdyYTzwwV（12-07 02:26 開，sonnet，用量監工第八棒放行；增量 15 萬換、上限 22 萬；Andy 排題前不動工）"
    },
    "triggers": {
     "trig_01Sgec3uanMSzof16sPfUoKf": "②發文監工 17:47／18:47／22:47",
@@ -152,7 +151,8 @@
     "②IC-8 製作第三棒": "session_018gakVQprLfWQ5Yh9HrKyYf（96b53e0 被 Andy 退件；門檻卡＋tech-preflight d538731；用量到線，12-07 請總主控封存）",
     "②IC-8 製作第四棒": "session_018gakVUceELByy59MRmMewG（審片 6/10 未渲染，交接 82cbb04；17 分鐘到 22.3 萬，12-07 請總主控封存）",
     "②IC-8 製作第五棒": "session_018gakVUF9QWtMoLDRSxEySX（前文 36.8 萬超限，總主控中斷；交接 01c5ee6、審片 7.3；待 Andy 說「封存」）",
-    "②IC-8 製作第六棒": "session_018gakVTBwQUm8eTVALzw8KU（sonnet 一直問 Andy、7.3 分送渲染，Andy 要求改回 Opus；交接後待 Andy 說「封存」）"
+    "②IC-8 製作第六棒": "session_018gakVTBwQUm8eTVALzw8KU（sonnet 一直問 Andy、7.3 分送渲染，Andy 要求改回 Opus；交接後待 Andy 說「封存」）",
+    "②IC-8 製作第八棒": "session_018gakVV6He27WwDB6DW8ysk（12-07 交件 ✅ 已傳 Andy；配音三修 28fd7afa 在 AI-Mp4 claude/tech-ic-bringup；12-07 請總主控封存）"
    },
    "child_triggers": {
     "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
@@ -169,7 +169,8 @@
     "trig_01FKX4EXJKk9L2jg7YULuPsb（②每週一檢討會 10:07，12-07 第十九棒接手時停用）",
     "trig_01KG9PRKMDZptAftRzj6fraR（②到點補發 18:07，12-07 第十九棒接手時停用）",
     "trig_011H3z6bEL9dvEbJk67NCSXW（②發文監工 17:47／18:47／22:47，12-07 第十九棒接手時停用）"
-   ]
+   ],
+   "next_video_branch_rule": "AI-Mp4 main 與製作分支無共同祖先，配音修正不併 main；IC-9 起一律從 AI-Mp4 claude/tech-ic-bringup 最新（28fd7afa）開分支"
   },
   "④頻道主控": {
    "session_id": "session_018gakVSegDHFfZ7wiJzysMT",
