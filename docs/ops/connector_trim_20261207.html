@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>砍開工成本：連接器關閉清單</title>
+<style>
+:root{--bg:#fff;--fg:#1d2433;--mut:#5b6475;--line:#dde2ea;--ok:#0a7d3b;--off:#b42318;--hl:#fff7e0}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--fg:#e8ebf0;--mut:#9aa3b2;--line:#2c323d;--ok:#4ade80;--off:#f87171;--hl:#2b2614}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Noto Sans TC",sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 8px}
+.mut{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--hl)}.off{color:var(--off);font-weight:700}.ok{color:var(--ok);font-weight:700}
+ol li{margin:6px 0}code{background:var(--hl);padding:1px 4px;border-radius:4px}
+.box{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--hl)}
+@media (max-width:640px){table{font-size:14px}th,td{padding:6px}}
+</style></head><body><main>
+<h1>砍開工成本：哪些連接器可以關</h1>
+<div class="mut">12-07 20:20 台北｜總主控整理｜依據：本室實際載入的連接器、repo 全文搜尋這些服務被誰用到</div>
+
+<h2>一、為什麼要關</h2>
+<p>每開一間聊天室，所有連接器的工具清單與使用說明都會先塞進前文。用量監工量到新室接手後前文約 15～22 萬（含接手閱讀＋第一件工作），其中一大塊是用不到的連接器。關掉後每間新室都會變便宜、能做更久才換棒。</p>
+<p class="mut">⚠️ 每間能省多少目前是估計：平台只在一輪結束時回報前文。關閉後由用量監工實測新室開工數字，再補進本頁。</p>
+
+<h2>二、逐項清單</h2>
+<table>
+<tr><th>連接器</th><th>載入工具數</th><th>誰在用（repo 搜尋結果）</th><th>建議</th></tr>
+<tr><td>Adobe（Express／Acrobat／Firefly）</td><td>約 112 個＋很長的說明</td><td>沒有任何排程或腳本用到</td><td class="off">關閉</td></tr>
+<tr><td>Figma</td><td>51 個＋很長的說明</td><td>沒有；之前試產圖時連線就失敗</td><td class="off">關閉</td></tr>
+<tr><td>Canva</td><td>41 個</td><td>沒有排程用到；之前試產圖時高解析下載被擋</td><td class="off">關閉</td></tr>
+<tr><td>Gmail</td><td>31 個</td><td>沒有。備份通知信是你電腦上的 <code>tw-ops</code> 排程自己寄的，不靠這個連接器</td><td class="off">關閉</td></tr>
+<tr><td>Claude Docs（文件）</td><td>約 8 個</td><td>沒有</td><td class="off">關閉</td></tr>
+<tr><td>Google Drive</td><td>15 個</td><td><b>每晚 23:23「規範備份同步」排程</b>要用它更新雲端備份</td><td class="ok">保留，不要動</td></tr>
+</table>
+<p class="mut">不是連接器、不用動：GitHub、OpenAI 產圖、Gemini、Buffer、tw-account 與 AI 辦公室這幾個，是環境的網路金鑰，不佔開工前文。</p>
+
+<h2>三、要點哪裡（逐步）</h2>
+<ol>
+<li>用瀏覽器打開 <a href="https://claude.ai/customize/connectors">https://claude.ai/customize/connectors</a>（連接器設定頁）。</li>
+<li>在清單找到 <b>Adobe</b>，點進去，選「中斷連線」（或把它關掉）。</li>
+<li>同樣做 <b>Figma</b>、<b>Canva</b>、<b>Gmail</b>、<b>Claude Docs</b>。</li>
+<li><b>Google Drive 不用動。</b></li>
+<li>做完回我一句「連接器關好了」。我會請用量監工下一間新室實測開工前文，並把數字補進本頁。</li>
+</ol>
+<div class="box">我看不到你的畫面。如果頁面上的按鈕名稱和第 2 步寫的不一樣，請截圖給我，我照你的畫面重寫每一步。<br>之後要用時，隨時可以回同一頁重新連線，不會刪掉你在 Adobe、Canva、Figma、Gmail 裡的任何資料。</div>
+
+<h2>四、會不會擋到工作</h2>
+<table>
+<tr><th>工作</th><th>受影響嗎</th></tr>
+<tr><td>網站盤後資料、部署</td><td class="ok">不受影響（走 GitHub Actions）</td></tr>
+<tr><td>四個頻道自動發文</td><td class="ok">不受影響（走 Actions 與 Meta 權杖）</td></tr>
+<tr><td>AI 產圖</td><td class="ok">不受影響（用 OpenAI／Gemini 金鑰）</td></tr>
+<tr><td>每晚規範備份到雲端硬碟</td><td class="ok">不受影響（Google Drive 保留）</td></tr>
+</table>
+</main></body></html>
