@@ -1,6 +1,6 @@
 {
  "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
- "updated_at": "2026-12-07T20:16+08:00",
+ "updated_at": "2026-12-08T02:15+08:00",
  "roles": {
   "主控": {
    "session_id": "session_018gakVUwHeUjFrjrVjCRW6V",
@@ -196,12 +196,14 @@
    "triggers": {}
   },
   "用量監工": {
-   "session_id": "session_018gakVTJx5rrn4raJy15fp5",
-   "since": "2026-12-07T20:16+08:00",
+   "session_id": "session_018gakVRyZyiBNyUBrxLHLZz",
+   "since": "2026-12-08T02:15+08:00",
    "triggers": {
-    "trig_01Nm4rh2Bjrm67PjQ212MCdM": "用量監工 每 2 小時 :13（第十二棒常駐室，下次 22:13）"
+    "trig_015KCD9ogLuQ8SeRXgiuXrSJ": "用量監工 每 2 小時 :13（第十三棒常駐室，下次 10:13）"
    },
    "previous_triggers": [
+    "trig_01Nm4rh2Bjrm67PjQ212MCdM（已停用：第十二棒）",
+    "session_018gakVTJx5rrn4raJy15fp5（第十二棒，前文 19.2 萬交棒，12-08 02:15；待封存）",
     "trig_0129LHQfC5fZ4GMCTdJzQMkE（已停用：第十一棒）",
     "session_018gakVRzbz9fFV7cefzCq6w（第十一棒，前文 20.1 萬交棒，12-07 20:16；待封存）",
     "trig_01GwMFMbwozSBVuk6JQmaoZo（已停用：第十棒）",
