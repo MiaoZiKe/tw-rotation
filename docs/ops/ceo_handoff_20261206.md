@@ -92,3 +92,11 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - ⑤第十四棒交件選股 v2 第六＋七輪：17 項 ✅、P（主觀優化）⚠️ 待 Andy 看；對照頁 docs/site_plan/explore_v2_1206/r6r7_對照.html 已傳 Andy；Andy 說「選股 v2 可以上」才推 main（同 commit 補 features.json＋explore.bt.cmp／explore.bt.save 功能鍵；推前補跑桌機守門1008）。
 - 新規（CLAUDE.md）：影片室做到完才關，中途不換棒。
 - 新總主控第一件事：把 5 個主控排程（trig_01F7Qd…／trig_011CTW…／trig_014kVQ…／trig_01Bhbk…／trig_01GmmS…）改綁自己、停舊、更新登記表「主控」。
+
+## 12-07 22:20 總主控 VUwHeU（session_018gakVUwHeUjFrjrVjCRW6V）交接備用
+- 已做：5 主控排程改綁本室（trig_01UKSE…／01EFca…／015R7x…／01BvoP…／01ERYn…），舊 5 條停用；用量監工換第十二棒 session_018gakVTJx5rrn4raJy15fp5，排程 trig_01Nm4rh2Bjrm67PjQ212MCdM，舊 trig_0129LH… 停用；登記表 main 9aec2628。
+- 砍開工成本：docs/ops/connector_trim_20261207.html 已傳 Andy（建議關 Adobe／Figma／Canva／Gmail／Claude Docs，保留 Drive）；純開工成本實測 121,086（連接器未關），Andy 關完後請監工新室再量對照。
+- IC-8：成片已交 Andy；第八棒 VV6He2 收工，等 Andy 看片無退件才封存。IC-9 從 claude/tech-ic-bringup 28fd7afa 開分支。
+- 12-07 21:47 資料監工：全部正常。
+- 待 Andy：①封存規則親口確認（確認後封存：②十九棒 VUPNkn、舊總主控 VSSJKh、監工十一棒 VRzbz9、IC-8 八棒〔需無退件〕，並寫進 CLAUDE.md＋andy_comm_rules）②選股 v2 可否上（⑤十四棒；推前補桌機守門1008）③②候選題與輪播四項 ④連接器是否關好。
+- 七日額度 allowed_warning 到 12-11 07:00：只換棒不開新題。
