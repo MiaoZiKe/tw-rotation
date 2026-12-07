@@ -555,6 +555,16 @@
       }
       if (t.closest('#xbRun')) { if (t.closest('#xbRun').getAttribute('aria-disabled') === 'true') { const w = $('#xbWhy'); if (w) w.textContent = whyNo(); return; } run(); return; }
       if ((b = t.closest('#xbDetX'))) { unpick(); return; }
+      /* 第七輪 T（Andy 圖3）：儲存策略——只有真的按下這顆才存（回測、改條件都不會自動存）；存成「我的策略」新分頁，頂端分頁與主頁清單同步出現 */
+      if ((b = t.closest('#xbSave'))) {
+        const msg = $('#xbSaveMsg'), say = (m, bad) => { if (msg) { msg.textContent = m; msg.classList.toggle('bad', !!bad); msg.classList.toggle('ok', !bad); } };
+        if (b.getAttribute('aria-disabled') === 'true') { say('註冊會員以上可儲存策略', true); return; }
+        if (!CTX || !CTX.save) { say('目前無法儲存', true); return; }
+        const sig = JSON.stringify(conds()); st.saved = st.saved || {};
+        if (st.saved[sig]) { say(`這組條件已經存成「${st.saved[sig]}」了，不會重複新增`, false); return; }
+        const r = CTX.save(); if (!r || !r.ok) { say((r && r.msg) || '儲存失敗', true); return; }
+        st.saved[sig] = r.name; say(`已儲存為「${r.name}」，可在上方分頁與主頁的「我的策略」找到`, false); return;
+      }
       if (t.closest('a')) return;   // 「個股頁」連結照常跳轉
       if ((b = t.closest('[data-itab]'))) { st.itab = b.dataset.itab; const w = $('#xbIWrap'); if (w && st.res) w.innerHTML = infoHTML(st.res); return; }
       if ((b = t.closest('[data-rx]'))) { closeTab(b.dataset.rx); return; }

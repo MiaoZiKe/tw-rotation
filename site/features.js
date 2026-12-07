@@ -495,6 +495,9 @@
     /* ★ 2026-12-05 策略選股 v2 第 E 批 explore.bt.csv：回測單檔明細的「匯出 CSV」（逐筆交易）：訪客 0／註冊 0／Plus 可／Pro 可（⚠ 待 Andy 拍板，暫照規劃書「進階功能 Plus 以上」） */
     { id: 'explore.bt.csv', name: '回測逐筆交易匯出 CSV', cat: 'explore', def: false, defBy: { plus: true, pro: true }, kind: 'bool',
       desc: '策略選股回測結果點某一檔展開單檔明細後，「匯出 CSV」把該檔逐筆交易（進出場日價、漲幅、持有天數、出場原因）存成 Excel 能開的檔案', veil: [], mark: [], block: [] },
+    /* ★ 2026-12-07 第七輪 T explore.bt.save：回測區「儲存策略」鈕（存成「我的策略」新分頁；張數仍受 explore.my.n 限制）：訪客 0／註冊 可／Plus 可／Pro 可；體驗額度不預設 */
+    { id: 'explore.bt.save', name: '回測後儲存策略', cat: 'explore', def: false, defBy: { free: true, plus: true, pro: true }, kind: 'bool',
+      desc: '策略選股回測結果右下的「儲存策略」：只有按下才把目前條件存成一個新的「我的策略」分頁，顯示在頁首分頁與主頁；可存幾個仍看「我的策略頁籤數」', veil: [], mark: [], block: [] },
     pickF('explore.bt.span', 'explore', '回測期間上限', '年', 5, [0, 1, 3, 5], 0, 1, '策略選股「我的策略」回測最長可選幾年（指定日期的起訖跨度也受限）'),
     pickF('explore.combo.custom', 'explore', '自訂組合篩選可用條件數（每個我的策略頁四個面向合計）', '條', 999, [0, 1, 4, 8, 12, 999], 0, 4, '選股策略「自訂組合篩選」：四個面向（基本／技術／籌碼／消息）所有條件加總最多幾條（含時間週期／期間）'),
     pickF('explore.combo.notify', 'explore', '自訂組合名單變動通知', '個分頁', 5, [0, 1, 5], 0, 5, '選股策略「自訂組合篩選」的「符合名單有變動時通知我」：最多可對幾個分頁（四個面向＋全部）開啟（新進／移出公司時推鈴鐺通知）'),

@@ -517,7 +517,14 @@
   /* 回測區塊（第 D 批）：內容在 site/explore_bt.js（TwXBt）；沒載入時退回舊佔位框，免得整頁壞掉 */
   let NMAP = null, NMAP_N = -1;
   const nameOf = (code) => { if (!NMAP || NMAP_N !== R.length) { NMAP = {}; R.forEach((r) => { NMAP[r.code] = r.name; }); NMAP_N = R.length; } return NMAP[code] || NALL[code] || ''; };
-  const btCtx = () => ({ tabId: () => ST.tab || '', conds: () => (window.TwCombo ? window.TwCombo.conds(tabKey()) : []), nameOf });
+  const btCtx = () => ({ tabId: () => ST.tab || '', conds: () => (window.TwCombo ? window.TwCombo.conds(tabKey()) : []), nameOf,
+    /* 第七輪 T：回測區「儲存策略」→ 複製目前這頁的條件成新的「我的策略」頁籤（上限同 explore.my.n，超過就回原因、不存）。不切頁，留在原處看結果 */
+    save: () => {
+      const why = XT().why(); if (why) return { ok: false, msg: why };
+      const cs = window.TwCombo ? window.TwCombo.conds(tabKey()) : []; if (!cs.length) return { ok: false, msg: '目前沒有任何條件可以儲存' };
+      const t = XT().add('回測策略', JSON.parse(JSON.stringify(cs))); if (!t) return { ok: false, msg: XT().why() || '儲存失敗' };
+      paintTabs(); paintHome(); return { ok: true, name: t.name, id: t.id };
+    } });
   const btRHTML = () => (window.TwXBt && window.TwXBt.htmlR ? window.TwXBt.htmlR() : '');
   /* 12-06 Andy 圖5 版面：上區三欄（面向｜指標｜參數）＋下緣一列工具；下區兩欄（左：回測參數＋條件鏈＋名單；右：回測績效）。
      手機（≤640）由 site/m4/20261206-explore-v2-layout.css 改成單欄逐層。 */

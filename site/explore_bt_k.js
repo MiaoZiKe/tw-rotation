@@ -48,11 +48,66 @@
   }
 
   const sd = (d) => String(d || '').slice(2);   // 12-07 第八輪：2024-05-22 → 24-05-22，7 欄在桌機 1440 不必橫捲；完整日期放 title 與 CSV
-  function tableHTML(trades) {
-    const rows = trades.map((t, i) => `<tr data-ti="${i}" class="xb-trow${t.in_portfolio ? '' : ' xb-skip'}"${t.in_portfolio ? ' title="游標移過＝K 線標示這一筆；點一下＝K 線跳到這一筆"' : ' title="持股已滿，未進入組合（不計入組合績效）"'}><td class="num" title="${esc(t.entry_date)}">${sd(t.entry_date)}</td><td class="num">${px(t.entry_px)}</td>
+  /* ---- 12-07 第七輪 R（Andy 圖1）：每筆狀況加排序與篩選 ----
+   * 設計：row 的 data-ti 永遠是「這筆在 trades 陣列的原始序號」，所以排序、篩選之後 hover／點選／K 線標示全部沿用原本的邏輯，
+   * 不必另外對照；篩選後被濾掉的列不在 DOM 裡，也就點不到。篩選狀態依代號記在 FSM（切走再切回、換版重畫都保留）。
+   * 手機版表頭收起（卡片版），所以多一個「排序」下拉＋方向鈕（桌機隱藏、手機顯示），兩邊共用同一份狀態。 */
+  const SORTS = [['entry', '進場日', (t) => t.entry_date], ['entp', '進場價', (t) => t.entry_px], ['exit', '出場日', (t) => (t.status === 'open' ? '9999-99-99' : t.exit_date)],
+    ['exp', '出場價', (t) => t.exit_px], ['net', '漲幅（已扣成本）', (t) => t.net], ['hold', '持有天數', (t) => t.hold_days], ['rs', '出場原因', (t) => REASON[t.reason] || t.reason]];
+  const FSM = {};   // 代號 → { key, dir, reason, sign, d1, d2 }
+  const fsOf = (code) => (FSM[code] = FSM[code] || { key: '', dir: 1, reason: '', sign: '', d1: '', d2: '' });
+  /* 回傳通過篩選並排好序的原始序號 */
+  function viewIdx(trades, f) {
+    let ix = trades.map((t, i) => i).filter((i) => { const t = trades[i];
+      if (f.reason && t.reason !== f.reason) return false;
+      if (f.sign === 'win' && !(t.net > 0)) return false;
+      if (f.sign === 'loss' && !(t.net <= 0)) return false;
+      if (f.d1 && t.entry_date < f.d1) return false;
+      if (f.d2 && t.entry_date > f.d2) return false;
+      return true; });
+    const sk = SORTS.find((x) => x[0] === f.key);
+    if (sk) ix.sort((a, b) => { const va = sk[2](trades[a]), vb = sk[2](trades[b]); const c = va == null ? (vb == null ? 0 : 1) : vb == null ? -1 : va < vb ? -1 : va > vb ? 1 : 0; return c ? c * f.dir : a - b; });
+    return ix;
+  }
+  function rowsHTML(trades, ix) {
+    if (!ix.length) return '<tr class="xb-fnone"><td colspan="7">沒有符合篩選條件的交易，按「清除篩選」看全部</td></tr>';
+    return ix.map((i) => { const t = trades[i]; return `<tr data-ti="${i}" class="xb-trow${t.in_portfolio ? '' : ' xb-skip'}"${t.in_portfolio ? ' title="游標移過＝K 線標示這一筆；點一下＝K 線跳到這一筆"' : ' title="持股已滿，未進入組合（不計入組合績效）"'}><td class="num" title="${esc(t.entry_date)}">${sd(t.entry_date)}</td><td class="num">${px(t.entry_px)}</td>
       <td class="num"${t.status === 'open' ? '' : ` title="${esc(t.exit_date)}"`}>${t.status === 'open' ? '仍持有' : sd(t.exit_date)}</td><td class="num">${px(t.exit_px)}</td>
-      <td class="num ${sgn(t.net)}"><b>${t.net > 0 ? '+' : ''}${pct(t.net)}</b></td><td class="num">${t.hold_days}</td><td class="xb-rs">${esc(REASON[t.reason] || t.reason)}</td></tr>`).join('');
-    return `<div class="xb-tw"><table class="xb-tbl xb-dtbl" id="xbDTbl"><colgroup><col><col><col><col><col><col><col></colgroup><thead><tr><th class="num">進場日</th><th class="num">進場價</th><th class="num">出場日</th><th class="num">出場價</th><th class="num">漲幅（已扣成本）</th><th class="num">持有天數</th><th>出場原因</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      <td class="num ${sgn(t.net)}"><b>${t.net > 0 ? '+' : ''}${pct(t.net)}</b></td><td class="num">${t.hold_days}</td><td class="xb-rs">${esc(REASON[t.reason] || t.reason)}</td></tr>`; }).join('');
+  }
+  const isFiltered = (f) => !!(f.reason || f.sign || f.d1 || f.d2);
+  function theadHTML(f) {
+    const th = (k, label, num) => { const on = f.key === k; return `<th${num ? ' class="num"' : ''} aria-sort="${on ? (f.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="xb-sk${on ? ' on' : ''}" data-sk="${k}" title="點一下排序：升冪→降冪→回到原順序">${label}<i aria-hidden="true">${on ? (f.dir > 0 ? '▲' : '▼') : '↕'}</i></button></th>`; };
+    return `<tr>${SORTS.map((x, i) => th(x[0], x[1], i < 6)).join('')}</tr>`;
+  }
+  function fltHTML(trades, f, shown) {
+    const rs = []; trades.forEach((t) => { if (rs.indexOf(t.reason) < 0) rs.push(t.reason); });
+    return `<div class="xb-flt" id="xbFlt" role="group" aria-label="篩選與排序每筆狀況">
+      <label>出場原因<select id="xbFR"><option value="">全部</option>${rs.map((r) => `<option value="${esc(r)}"${f.reason === r ? ' selected' : ''}>${esc(REASON[r] || r)}</option>`).join('')}</select></label>
+      <label>漲幅<select id="xbFS"><option value="">全部</option><option value="win"${f.sign === 'win' ? ' selected' : ''}>賺（漲幅為正）</option><option value="loss"${f.sign === 'loss' ? ' selected' : ''}>賠（漲幅為負或持平）</option></select></label>
+      <label class="xb-fd">進場日<input type="date" id="xbFD1" value="${esc(f.d1)}" aria-label="進場日起"><span aria-hidden="true">～</span><input type="date" id="xbFD2" value="${esc(f.d2)}" aria-label="進場日迄"></label>
+      <label class="xb-fm">排序<select id="xbFSort"><option value="">原順序（進場日）</option>${SORTS.map((x) => `<option value="${x[0]}"${f.key === x[0] ? ' selected' : ''}>${x[1]}</option>`).join('')}</select><button type="button" id="xbFDir" aria-label="排序方向" title="切換升冪／降冪">${f.dir > 0 ? '升冪 ▲' : '降冪 ▼'}</button></label>
+      <button type="button" id="xbFClr" class="xb-fclr"${isFiltered(f) || f.key ? '' : ' disabled'}>清除篩選與排序</button>
+      <span class="xb-fn" id="xbFN" role="status" aria-live="polite" data-n="${shown}" data-total="${trades.length}">${shown}／${trades.length} 筆</span></div>`;
+  }
+  function tableHTML(trades, code) {
+    const f = fsOf(code), ix = viewIdx(trades, f);
+    return `<div class="xb-tw"><table class="xb-tbl xb-dtbl" id="xbDTbl"><colgroup><col><col><col><col><col><col><col></colgroup><thead id="xbDHead">${theadHTML(f)}</thead><tbody>${rowsHTML(trades, ix)}</tbody></table></div>`;
+  }
+  /* 條件變了 → 只重畫表頭／列／計數與 K 線標記，不動 K 線範圍；被濾掉的那一筆若正被選取就取消選取 */
+  function applyFlt() {
+    if (!ST) return; const trades = ST.trades, f = fsOf(ST.code), ix = viewIdx(trades, f);
+    ST.vis = new Set(ix);
+    const tb = $('#xbDTbl tbody'), th = $('#xbDHead'), n = $('#xbFN');
+    if (tb) tb.innerHTML = rowsHTML(trades, ix);
+    if (th) th.innerHTML = theadHTML(f);
+    if (n) { n.textContent = `${ix.length}／${trades.length} 筆`; n.dataset.n = String(ix.length); }
+    const so = $('#xbFSort'); if (so) so.value = f.key; const dr = $('#xbFDir'); if (dr) dr.textContent = f.dir > 0 ? '升冪 ▲' : '降冪 ▼';
+    const cl = $('#xbFClr'); if (cl) cl.disabled = !(isFiltered(f) || f.key);
+    if (ST.focus != null && !ST.vis.has(ST.focus)) focus(ST.focus);   // focus(同一筆)＝取消選取
+    ST.hi = null; try { if (ST.hl) { if (ST.focus != null) band(ST.focus, true); else ST.hl.setData([]); } } catch (e) { /* 已銷毀 */ }
+    markRows(); ST.relabel && ST.relabel();
+    const kEl = $('#xbK'); if (kEl) kEl.dataset.visMarks = String((ST.marks || []).filter((m) => ST.vis.has(m.ti)).length);
   }
 
   /* 12-07 第四輪（Andy 圖9）：拆成兩格——中上＝K 線＋同軸回撤（htmlK）；中下＝該檔每筆狀況（htmlT，與 K 線連動）。html() 保留＝兩格接在一起 */
@@ -82,12 +137,15 @@
         ${c('最大回撤', '…', 'xbDMdd', '只做這一檔的淨值從高點跌到最低點的最大跌幅（不是組合回撤）')}
       </dl>`;
   }
+  /* 第七輪 T：儲存策略鈕（功能鍵 explore.bt.save）。只有按下才存，邏輯在 explore_bt.js（它握有目前頁籤的條件）；這裡只畫鈕與提示位置 */
+  const canSave = () => { try { return !!(window.TwPerm && window.TwPerm.can('explore.bt.save')); } catch (e) { return false; } };
+  const saveBtn = () => `<button type="button" class="xb-save" id="xbSave"${canSave() ? '' : ' aria-disabled="true"'} title="把目前這組選股條件存成一個新的「我的策略」分頁（按了才會存）">儲存策略</button><span class="xb-savemsg" id="xbSaveMsg" role="status" aria-live="polite">${canSave() ? '' : '註冊會員以上可儲存策略'}</span>`;
   function htmlT(code, res, nameOf) {
     const trades = tradesOf(code, res), nm = (nameOf && nameOf(code)) || code, closed = trades.filter((t) => t.status === 'closed').length;
     const allow = can();
     return `${statsHTML(trades, nm, code)}<h4 class="xb-h xb-eh">每筆狀況<small class="xb-hs">　${trades.length} 筆（已出場 ${closed}）・游標移過或點一列，左邊 K 線同步</small></h4>
-      <div class="xb-scr">${tableHTML(trades)}</div>
-      <div class="xb-dact"><button type="button" class="xb-csv" id="xbCsv"${allow ? '' : ' aria-disabled="true"'}>匯出 CSV</button><span class="xb-why" id="xbCsvWhy">${allow ? '逐筆交易，內容與上表一致（Excel 可直接開）' : 'Plus 以上可匯出 CSV'}</span></div>`;
+      ${fltHTML(trades, fsOf(code), viewIdx(trades, fsOf(code)).length)}<div class="xb-scr">${tableHTML(trades, code)}</div>
+      <div class="xb-dact"><button type="button" class="xb-csv" id="xbCsv"${allow ? '' : ' aria-disabled="true"'}>匯出 CSV</button><span class="xb-why" id="xbCsvWhy">${allow ? '逐筆交易，內容與上表一致（Excel 可直接開）' : 'Plus 以上可匯出 CSV'}</span>${saveBtn()}</div>`;
   }
   const html = (code, res, nameOf) => htmlK(code, res, nameOf) + htmlT(code, res, nameOf);
 
@@ -161,9 +219,12 @@
     /* 12-07 第八輪 Andy 圖9：交易一多（64 筆）Buy／Sell 字糊成一團。三角形一律保留（滑過仍有十字線與下方清單可看詳情）；
        文字只在「同一側、相鄰標記水平距離 ≥ LBL_GAP」才畫，交易 > 12 筆一律不畫字。距離隨縮放變，所以縮放／拖曳後重算。 */
     const LBL_GAP = 32, LBL_MAX = 12;
-    const plug = LWC.createSeriesMarkers(candle, marks.map((m) => Object.assign({}, m, { text: '' })));
+    mine.vis = new Set(viewIdx(trades, fsOf(code)));
+    const allMarks = marks;
+    const plug = LWC.createSeriesMarkers(candle, allMarks.filter((m) => mine.vis.has(m.ti)).map((m) => Object.assign({}, m, { text: '' })));
     const relabel = () => {
-      let on = marks.length <= LBL_MAX * 2 && trades.length <= LBL_MAX;
+      const marks = allMarks.filter((m) => mine.vis.has(m.ti));   // 第七輪 R：K 線標記只畫篩選後的列
+      let on = marks.length <= LBL_MAX * 2 && mine.vis.size <= LBL_MAX;
       const xs = marks.map((m) => { const x = k.timeScale().timeToCoordinate(m.time); return x == null ? null : x; });
       const text = marks.map((m, i) => {
         if (!on || xs[i] == null) return false;
@@ -190,7 +251,7 @@
     k.timeScale().subscribeVisibleLogicalRangeChange(() => relabel()); relabel();
     mine.candle = candle; mine.dds = dds; mine.ix = {}; bars.dates.forEach((d, i) => { mine.ix[d] = i; }); mine.hl = k.addSeries(LWC.HistogramSeries, { priceScaleId: 'xbband', priceLineVisible: false, lastValueVisible: false, base: 0, autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 1 } }) });
     try { k.priceScale('xbband').applyOptions({ scaleMargins: { top: 0, bottom: 0 }, visible: false }); } catch (e) { /* 舊版 */ }   // 第六輪 M：整段半透明底色帶（值固定 1、獨立隱藏刻度，鋪滿整個圖高）
-    mine.plug = plug; mine.marks = marks; mine.C = C;
+    mine.plug = plug; mine.marks = allMarks; mine.C = C;
     mine.bc = bars;
     /* 12-07 第五輪（Andy 02:20「K線圖需要具備一般個股繪圖功能」）：重用 site/drawtools.js（DECISIONS #289），不另寫一套。
        這張圖是直接用 LightweightCharts 建的，不是 KChart，所以給 Drawings 一個只含它會用到的欄位的轉接物件（chart／candle／el／data／opts）。
@@ -247,7 +308,7 @@
     mine.bars = n; mine.ps = ps; mine.dates = bars.dates; mine.ready = true;
     if (window.TwXBtK.win) setWin(window.TwXBtK.win[0], window.TwXBtK.win[1]);   // 績效圖下方拉 Bar 已經縮過 → 換股後 K 線仍停在同一段期間
     msg.innerHTML = `共 ${n} 根日 K・進場標記 <b id="xbDEn">${mine.nEntry}</b> 個、出場標記 <b>${mine.nExit}</b> 個（對應 ${trades.length} 筆交易）`;
-    kEl.dataset.entries = String(mine.nEntry); kEl.dataset.exits = String(mine.nExit); kEl.dataset.trades = String(trades.length);
+    kEl.dataset.entries = String(mine.nEntry); kEl.dataset.exits = String(mine.nExit); kEl.dataset.trades = String(trades.length); kEl.dataset.visMarks = String(allMarks.filter((m) => mine.vis.has(m.ti)).length);
   }
 
   /* 12-07 第四輪（Andy 圖8）：每筆狀況列 → 游標移過＝K 線十字線落在進場日、進出區間畫一條粗線高亮；點擊＝K 線跳到並置中該筆區間 */
@@ -311,6 +372,20 @@
     document.addEventListener('mouseover', (e) => { const r = e.target.closest && e.target.closest('#xbDTbl tbody tr[data-ti]'); if (r && ST && ST.hi !== +r.dataset.ti) hl(+r.dataset.ti); });
     document.addEventListener('mouseout', (e) => { const r = e.target.closest && e.target.closest('#xbDTbl tbody'); if (r && !(e.relatedTarget && r.contains(e.relatedTarget)) && ST) { if (ST.focus != null) hl(ST.focus); else hl(-1); } });
     document.addEventListener('click', (e) => { const r = e.target.closest && e.target.closest('#xbDTbl tbody tr[data-ti]'); if (r) focus(+r.dataset.ti); });
+    /* 第七輪 R：點表頭排序（升冪→降冪→回原順序）、篩選控制項、清除 */
+    document.addEventListener('click', (e) => {
+      const t = e.target; if (!ST || !t.closest) return; const f = fsOf(ST.code);
+      const sk = t.closest('.xb-sk');
+      if (sk) { const k = sk.dataset.sk; if (f.key !== k) { f.key = k; f.dir = 1; } else if (f.dir > 0) f.dir = -1; else { f.key = ''; f.dir = 1; } applyFlt(); return; }
+      if (t.closest('#xbFDir')) { f.dir = -f.dir; if (!f.key) f.key = 'entry'; applyFlt(); return; }
+      if (t.closest('#xbFClr')) { FSM[ST.code] = null; const g = fsOf(ST.code); ['xbFR', 'xbFS', 'xbFD1', 'xbFD2'].forEach((id) => { const el = $('#' + id); if (el) el.value = ''; }); void g; applyFlt(); }
+    });
+    document.addEventListener('change', (e) => {
+      const t = e.target; if (!ST || !t.id) return; const f = fsOf(ST.code);
+      if (t.id === 'xbFR') f.reason = t.value; else if (t.id === 'xbFS') f.sign = t.value; else if (t.id === 'xbFD1') f.d1 = t.value; else if (t.id === 'xbFD2') f.d2 = t.value;
+      else if (t.id === 'xbFSort') { f.key = t.value; f.dir = 1; } else return;
+      applyFlt();
+    });
     document.addEventListener('click', (e) => {
       const b = e.target.closest && e.target.closest('#xbCsv'); if (!b || !ST) return;
       if (b.getAttribute('aria-disabled') === 'true') { const w = $('#xbCsvWhy'); if (w) w.textContent = 'Plus 以上可匯出 CSV；目前方案不能匯出'; return; }
@@ -324,7 +399,7 @@
     hl, focus, fillStats, setWin, crossAt, win: null, onCross: null,
     html: (code, res, nameOf) => { bind(); window.TwXBtK._nameOf = nameOf; return html(code, res, nameOf); },
     mount: (code, res, nameOf) => { window.TwXBtK._nameOf = nameOf; return mount(code, res, nameOf); },
-    destroy, csvText, perStock, _st: () => ST,
+    destroy, csvText, perStock, _st: () => ST, _fs: (c) => fsOf(c),
     /* 驗收用：兩張圖目前的可視邏輯範圍 */
     _ranges: () => (ST && ST.k && ST.d ? { k: ST.k.timeScale().getVisibleLogicalRange(), d: ST.d.timeScale().getVisibleLogicalRange() } : null)
   };
