@@ -86,7 +86,7 @@
    "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
    "children": {
     "②輪播第三棒": "session_018gakVTxbkZnjEvdyYTzwwV（12-07 02:26 開，sonnet，用量監工第八棒放行；增量 15 萬換、上限 22 萬；Andy 排題前不動工）",
-    "②IC-8 製作第八棒": "session_018gakVV6He27WwDB6DW8ysk（12-07 交件 ✅ 已傳 Andy；配音修正 28fd7afa；停手待 Andy 看片無退件＋確認封存規則後由總主控封存）"
+    "②IC-8 製作第八棒": "session_018gakVV6He27WwDB6DW8ysk（12-07 Andy 核准「IC-8 核准 先這樣 剩下的下週做」；配音修正 28fd7afa 已完成；無退件，待總主控確認封存規則後封存）"
    },
    "triggers": {
     "trig_01Sgec3uanMSzof16sPfUoKf": "②發文監工 17:47／18:47／22:47",
@@ -159,7 +159,7 @@
    },
    "note": "12-07 19:15 第二十棒接手；排程三個由總主控改綁、IC-8 提醒自行改綁",
    "child_model_rule": "12-07 Andy：②子室預設 Opus（sonnet 遇事停下來問 Andy）",
-   "week_rule": "12-07 17:50 Andy：「影片這週做到IC-8就好」→ 本週（～12-13）只完成 IC-8；IC-9、T-1～T-8 下週一檢討會後才開室，本週不開新影片室",
+   "week_rule": "12-07 17:50 Andy：「影片這週做到IC-8就好」→ 本週（～12-13）只完成 IC-8；IC-9、T-1～T-8 下週一檢討會後才開室，本週不開新影片室；12-07 Andy：「IC-8 核准 先這樣 剩下的下週做」→ 本週影片結束，IC-8 入佇列與其餘影片排下週",
    "previous_triggers": [
     "trig_01A5qzSUqwVZx6FgcLVLSqwR（②追 IC-8 一次性提醒，IC-8 已交件，12-07 停用）",
     "trig_01KVTZT7e8NguAjZFDaTUbVt（②發文監工，12-07 第二十棒接手時停用）",
