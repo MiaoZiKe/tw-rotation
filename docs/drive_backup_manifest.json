@@ -3,36 +3,36 @@
   "folder": "1rIT3-MXx8HdD0f7QKsejSISs6zs6SidL",
   "files": {
     "00_總索引_SYSTEM_PLAYBOOK.md": {
-      "id": "1Jsbw9KBu8rInSVD3A3lmvBuC7M_UZsGZ",
-      "sha256": "a0076226d1f96f2e141f37f9ce9e6edbc3dc16d1b983eea2e2768c0ca99860c1"
+      "id": "1_XV9kZ29apVG5_m3WWc0e4tcmTT8LLIe",
+      "sha256": "58dea95b974d760b84b5844502aec4864c41ea7adbd90f938145718d7d7b46a6"
     },
     "A_入口與總規則.md": {
-      "id": "15yDeqm_EzlnHImgrqdOHupEuB77TvzZF",
-      "sha256": "4ae61477f281a42455fcc474b2cbbf9d8c6e5c551d7e5d4e01f8bd0957f4694a"
+      "id": "1CLY8rek8yz5yx-Ej9_A-rUf0e3KEqXXW",
+      "sha256": "82ab7e28de82864293ba25850ebf57035492629b86934d9bab610e13cb771b3e"
     },
     "B_網站系統與資料管線.md": {
       "id": "1BZPH1MnBobFV80fnFOr14UWFv7FvGjfL",
       "sha256": "34bddb9b290d4b9d9212ef03b91043027f7264453f4a33b8ddcd4a20af5b3033"
     },
     "C_前端與 UI 規範.md": {
-      "id": "1Jrd9G7Myj8GpU47wUiKfkqLLD8BGnYPI",
-      "sha256": "4187b8890cac65131ba3674c9fd92937c9278dbe3d553ffbd28b1678b84d89f4"
+      "id": "1-Dqt5iIHSg3Ukj2PDLKhCGO1ypaFXOlP",
+      "sha256": "a1fe258b3ab7f6e9f822d64a57a13ba85b7439d5487bc5207105e65f8d46f3a3"
     },
     "D_專家 Agent 與技能.md": {
       "id": "1rxeVREdKkYYy3W8AbLolOvex723UC3Sl",
       "sha256": "d465c9fed13a5c78b7d84621a2fc05921824ffc7e52f8af1dd1f8faa656e9760"
     },
     "E_社群發文.md": {
-      "id": "1VVSsG6rRrxbs4E5IC8bjjX4fKi79zuUA",
-      "sha256": "ca8b9c393d5bff2bbac2077b4d9d433eb7b724bd92c7ad9c9316c5e700b00063"
+      "id": "1C5UnQA0aRrZG1x1UwhxYghIxSSQaY0Ff",
+      "sha256": "50b47eefa0a94403efaae3149fc637d48d95ea7a7abf1ea08c267fb39ab72605"
     },
     "F-1_頻道①哩股哩股.md": {
       "id": "1821uLjlJFC34fy9KWUuZLZdMA8C3QYJb",
       "sha256": "e41eef30ef2de5db0e779a6475d12a9810dd489c8f8edd87468e80089e52ac40"
     },
     "F-2_頻道②科技透明圈.md": {
-      "id": "1ln9lW_sAsIKtFCcBbPJ_2e8j8SxMMNb0",
-      "sha256": "1ffdb01d28ea36ece05f85089f2e8aa9f6bae081f7839a9c7f7d4b8cfdf195d4"
+      "id": "1_wCHZXS5coIsLXaMcnfIECBYeJTdIxiq",
+      "sha256": "0e6aadaa0e39b4ab74831f8df71f15ed947c09a8a3b31b8d3d56ca48c3fa01b5"
     },
     "F-3_頻道③CaffAIne.md": {
       "id": "1wyaIMfdOyu-FlHs1cJzTYWQoBnF9yuRz",
@@ -43,12 +43,12 @@
       "sha256": "1f282db4ce963bfe93efdc370884e612eae5a1b23c80103441cbf4177b6fd868"
     },
     "G_影片製作.md": {
-      "id": "1ZBtBGyqRLTw_VNd95KAGcXrVJjPRhdHk",
-      "sha256": "f523e62d5ae6e4d73ce4d750027cf50a78e222efc8468bbd9a0b8b242fa3f146"
+      "id": "1GmgtLgstRyZBhUqc6zd4SUVKzGhpAWIO",
+      "sha256": "52c235defd854fff0956b21c9e667b767cd8b87fff05768468e6f1a591b1d13e"
     },
     "H_組織與對話管理.md": {
-      "id": "1kvYjuKO8jfgvmAlskhAo4kKoH0EdrOs8",
-      "sha256": "a67c76be059a1158041d66277a7facc57a27392625ae72df3f8c3e481feff387"
+      "id": "1SUaTRrvJblJ4wwy8G50sTkGFz3d5Iq2a",
+      "sha256": "01ad031eace048c6b19795d4195bb0a3b9a674c8b4a490d77a4bd75933fd6fca"
     },
     "I_影片製作_ai-mp4_CaffAIne分支.md": {
       "id": "1z8toiRhL05sgLRRgpVRBR5qv6ejR5qCJ",
