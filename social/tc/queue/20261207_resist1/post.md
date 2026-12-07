@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-12-07T17:00+08:00
 weekday: 一
 platforms: ig, threads
@@ -9,6 +9,22 @@ video: tech-resist1.mp4
 images: cover.jpg
 title: 科技透明圈影片：光阻-1，照到光就會變的膠（tech-resist1 v5）
 hook_type: 問句（接上一支）＋冷知識（#1）
+urls_ig: https://www.instagram.com/reel/DgpES1MiYm4/
+ids_ig: 18113552309244286
+verified_ig: VIDEO
+urls_threads: https://www.threads.com/@tech_01010909/post/DgpEYcnhpsn
+ids_threads: 18087932456687887
+ids_threads_reply: 18124039892062538
+verified_threads: VIDEO
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/DgpEfoEm6BA
+ids_fb: 1707800567538397
+urls_fb: https://www.facebook.com/reel/1707800567538397/
+fb_posted_at: 2026-12-07T17:05+08:00
+fb_error: 
+done: ig, threads
+urls: https://www.instagram.com/reel/DgpES1MiYm4/ https://www.threads.com/@tech_01010909/post/DgpEYcnhpsn https://www.threads.com/@tech_01010909/post/DgpEfoEm6BA
+posted_at: 2026-12-07T17:05+08:00
+error: 
 ---
 # 頻道②「科技透明圈」：影片「光阻-1：照到光就會變的膠」
 
