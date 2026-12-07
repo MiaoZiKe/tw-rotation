@@ -1,6 +1,6 @@
 {
  "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
- "updated_at": "2026-12-07T16:00+08:00",
+ "updated_at": "2026-12-07T17:40+08:00",
  "roles": {
   "主控": {
    "session_id": "session_018gakVS7ht3eqGs4vtFnn9G",
@@ -73,7 +73,7 @@
    "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
    "children": {
     "②輪播第三棒": "session_018gakVTxbkZnjEvdyYTzwwV（12-07 02:26 開，sonnet，用量監工第八棒放行；增量 15 萬換、上限 22 萬；Andy 排題前不動工）",
-    "②IC-8 製作第六棒": "session_018gakVTBwQUm8eTVALzw8KU（12-07 16:00 第十八棒開，sonnet，不重配、達 8 分才渲染、12 萬收尾；用量監工放行）"
+    "②IC-8 製作第七棒": "session_018gakVQiy8CsdsRmvXQje5W（12-07 17:39 第十八棒開，Opus；自行判斷做完、不問 Andy、審片 ≥8 才交件）"
    },
    "triggers": {
     "trig_011H3z6bEL9dvEbJk67NCSXW": "②發文監工 17:47／18:47／22:47",
@@ -135,12 +135,14 @@
     "②IC-8 製作第二棒": "session_018gakVQnNmAbNtLvwwveDS2（念稿 v1 推 main，15 萬交棒，已封存）",
     "②IC-8 製作第三棒": "session_018gakVQprLfWQ5Yh9HrKyYf（96b53e0 被 Andy 退件；門檻卡＋tech-preflight d538731；用量到線，12-07 請總主控封存）",
     "②IC-8 製作第四棒": "session_018gakVUceELByy59MRmMewG（審片 6/10 未渲染，交接 82cbb04；17 分鐘到 22.3 萬，12-07 請總主控封存）",
-    "②IC-8 製作第五棒": "session_018gakVUF9QWtMoLDRSxEySX（前文 36.8 萬超限，總主控中斷；交接 01c5ee6、審片 7.3；待 Andy 說「封存」）"
+    "②IC-8 製作第五棒": "session_018gakVUF9QWtMoLDRSxEySX（前文 36.8 萬超限，總主控中斷；交接 01c5ee6、審片 7.3；待 Andy 說「封存」）",
+    "②IC-8 製作第六棒": "session_018gakVTBwQUm8eTVALzw8KU（sonnet 一直問 Andy、7.3 分送渲染，Andy 要求改回 Opus；交接後待 Andy 說「封存」）"
    },
    "child_triggers": {
     "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
    },
-   "note": "12-07 第十八棒接手（第十七棒被 Andy 撤換）；排程三個由總主控新建改綁、舊三個（trig_01NvP…／trig_0111m…／trig_01CH6…）已停用"
+   "note": "12-07 第十八棒接手（第十七棒被 Andy 撤換）；排程三個由總主控新建改綁、舊三個（trig_01NvP…／trig_0111m…／trig_01CH6…）已停用",
+   "child_model_rule": "12-07 Andy：②子室預設 Opus（sonnet 遇事停下來問 Andy）"
   },
   "④頻道主控": {
    "session_id": "session_018gakVSegDHFfZ7wiJzysMT",
