@@ -419,15 +419,17 @@
     const s = { id, tabId: t.id, cat: 'my', name: t.name, en: `我的策略・${t.conds.length} 條條件`, zh: t.name, src: [], tags: [], key: ['成交值', (r) => r.tv, TV_FMT] };
     SBY[id] = s; delete memo[id]; return s;
   }
-  function paintMyCard(k) {
-    const el = $(`.xp-blk[data-cat="${k}"] .xp-bs`); if (!el) return;
-    const t = XT().get(k.slice(3)); if (!t) { el.innerHTML = ''; return; }
-    el.innerHTML = cardHTML(myStrat(t)); upgrade(el);
+  /* 12-07 第五輪 G（Andy 圖5「策略分頁只需要有一個，而不同策略寫在這分頁內即可」）：面向列只留一個「我的策略」分頁，所有自訂策略的卡都列在這頁 */
+  function paintMyCard() {
+    const el = $('.xp-blk[data-cat="my"] .xp-bs'); if (!el) return;
+    const list = XT().list();
+    el.innerHTML = list.map((t) => cardHTML(myStrat(t))).join('') || '<div class="sl-none">還沒有自訂策略，按上面「＋ 新增策略」建立</div>'; upgrade(el);
+    const n = $('.xp-blk[data-cat="my"] .sl-secn'); if (n) n.textContent = `${list.length} 個策略`;
   }
   function addMyHome() {
     if (XT().why()) return;
     const t = XT().add(); if (!t) return;
-    ST.hface = `my:${t.id}`; paintTabs(); paintHome();
+    ST.hface = 'my'; paintTabs(); paintHome();
   }
   /* 12-06 第三輪（Andy 圖1）：主頁改分頁式——一排面向分頁（各附策略數），一次只顯示一個面向的策略卡（多欄格狀）；四個面向的卡仍都畫在 DOM，只是非作用中的 hidden */
   function setHFace(k) {
@@ -439,21 +441,22 @@
     const body = $('#xpBody'); if (!body) return;
     const cats = CATS.filter((c) => c[0] !== 'all');
     const mys = XT().list(), mlim = XT().why(), mcap = XT().cap();
-    if (ST.hface && ST.hface.startsWith('my:') && !XT().get(ST.hface.slice(3))) ST.hface = 'fund';
-    const myBtn = (t) => `<button type="button" class="xp-ht-b xp-ht-my" role="tab" data-hface="my:${esc(t.id)}" title="我的策略：${esc(t.name)}"><span class="sl-ici sl-c-my">${icon('my')}</span><span class="xpn">${esc(t.name)}</span><em>${t.conds.length} 條</em></button>`;
-    const myBlk = (t) => `<section class="xp-blk sl-sec xp-blk-my" data-cat="my:${esc(t.id)}" aria-label="${esc(t.name)}" role="tabpanel" hidden>
-        <div class="xp-bhw"><h3 class="sl-sech xp-bh"><em class="sl-secn">我的策略</em></h3></div>
-        <div class="xp-bs" role="region" aria-label="${esc(t.name)}策略卡"></div></section>`;
+    if (ST.hface && ST.hface.startsWith('my:')) ST.hface = 'my';
+    if (ST.hface === 'my' && !mys.length) ST.hface = 'fund';   // 還沒有任何自訂策略就不顯示「我的策略」分頁（維持舊的四個面向）
+    const myBtn = `<button type="button" class="xp-ht-b xp-ht-my" role="tab" data-hface="my" title="我的策略：所有自訂策略的卡片都在這頁"><span class="sl-ici sl-c-my">${icon('my')}</span><span class="xpn">我的策略</span><em>${mys.length}</em></button>`;
+    const myBlk = `<section class="xp-blk sl-sec xp-blk-my" data-cat="my" aria-label="我的策略" role="tabpanel" hidden>
+        <div class="xp-bhw"><h3 class="sl-sech xp-bh"><em class="sl-secn">${mys.length} 個策略</em></h3></div>
+        <div class="xp-bs" role="region" aria-label="我的策略卡"></div></section>`;
     const addT = mlim || `新增一個我的策略分頁${mcap !== Infinity ? `（已建立 ${mys.length}／${mcap}）` : ''}`;
-    body.innerHTML = `<div class="xp-ht" id="xpHT" role="tablist" aria-label="四個面向與我的策略">${cats.map(([k, en, zh, q]) => `<button type="button" class="xp-ht-b" role="tab" data-hface="${k}" title="${esc(q)}"><span class="sl-ici sl-c-${k}">${icon(k)}</span><span class="xpn">${esc(zh)}</span><em>${S_.filter((s) => s.cat === k).length}</em></button>`).join('')}${mys.map(myBtn).join('')}<button type="button" class="xp-ht-add" id="xpHAdd" ${mlim ? 'aria-disabled="true" disabled ' : ''}title="${esc(addT)}" aria-label="新增策略">＋ 新增策略${mcap !== Infinity && mcap > 0 ? `<em>${mys.length}／${mcap}</em>` : ''}</button></div>
-      <div class="xp-home" id="slGrid">${mys.map(myBlk).join('')}${cats.map(([k, en, zh, q]) => `<section class="xp-blk sl-sec" data-cat="${k}" aria-label="${esc(zh)}" role="tabpanel" hidden>
+    body.innerHTML = `<div class="xp-ht" id="xpHT" role="tablist" aria-label="四個面向與我的策略">${cats.map(([k, en, zh, q]) => `<button type="button" class="xp-ht-b" role="tab" data-hface="${k}" title="${esc(q)}"><span class="sl-ici sl-c-${k}">${icon(k)}</span><span class="xpn">${esc(zh)}</span><em>${S_.filter((s) => s.cat === k).length}</em></button>`).join('')}${mys.length ? myBtn : ''}<button type="button" class="xp-ht-add" id="xpHAdd" ${mlim ? 'aria-disabled="true" disabled ' : ''}title="${esc(addT)}" aria-label="新增策略">＋ 新增策略${mcap !== Infinity && mcap > 0 ? `<em>${mys.length}／${mcap}</em>` : ''}</button></div>
+      <div class="xp-home" id="slGrid">${mys.length ? myBlk : ''}${cats.map(([k, en, zh, q]) => `<section class="xp-blk sl-sec" data-cat="${k}" aria-label="${esc(zh)}" role="tabpanel" hidden>
         <div class="xp-bhw"><h3 class="sl-sech xp-bh" title="${esc(q)}"><em class="sl-secn">${S_.filter((s) => s.cat === k).length} 個策略</em></h3>
         <div class="xp-tags" role="group" aria-label="${esc(zh)}篩選標籤"></div></div>
         <div class="xp-bs" role="region" aria-label="${esc(zh)}策略卡"></div></section>`).join('')}</div>
       <p class="xp-foot xp-legal">名單僅為依上列條件機械篩出的統計結果，不是推薦標的，不代表任何買賣建議，也不表示這些股票未來表現較佳。</p>
       <p class="xp-foot">預設條件唯讀；想自己調，按卡片上的「複製到我的策略」，或按上面「＋」從空白開始</p>`;
     cats.forEach(([k]) => { ST.tagf[k] = ''; paintBlock(k); });
-    mys.forEach((t) => paintMyCard(`my:${t.id}`));
+    paintMyCard();
     setHFace(ST.hface || 'fund');
     if (TS().barsState() !== 'ok' && TS().barsState() !== 'fail') {
       const seq = SHOW_SEQ; await ensureBars();

@@ -24,11 +24,10 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
     h0 = pg.evaluate("() => ({ add: !!document.querySelector('#xpHT #xpHAdd'), last: [...document.querySelectorAll('#xpHT > button')].pop().id, top: document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]').length })")
     ok(f"{T} 圖10 面向分頁列最右邊有「＋ 新增策略」", h0["add"] and h0["last"] == "xpHAdd", h0)
     pg.click("#xpHAdd"); pg.wait_for_timeout(500)
-    h1 = pg.evaluate("""() => { const b = document.querySelector('#xpHT .xp-ht-my'), on = document.querySelector('#xpHT .xp-ht-b.on'), id = b && b.dataset.hface.slice(3);
-      const blk = id && document.querySelector(`.xp-blk[data-cat="my:${id}"]`), card = blk && blk.querySelector('.sl-card');
-      return { tab: !!b, on: on === b, name: b && b.querySelector('.xpn').textContent, vis: !!blk && !blk.hidden, card: !!card, i: !!(card && card.querySelector('.sl-i')), more: card && card.querySelector('.sl-more').getAttribute('href'),
-        top: [...document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]')].map(e => e.dataset.tab), id }; }""")
-    ok(f"{T} 圖10 新增後面向右側出現我的策略分頁＋同款字卡（i、›）", h1["tab"] and h1["on"] and h1["vis"] and h1["card"] and h1["i"], h1)
+    h1 = pg.evaluate("""() => { const b = document.querySelector('#xpHT .xp-ht-my'), on = document.querySelector('#xpHT .xp-ht-b.on'), top = [...document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]')].map(e => e.dataset.tab), id = top[top.length - 1];
+      const blk = document.querySelector('.xp-blk[data-cat="my"]'), card = blk && blk.querySelector('.sl-card');
+      return { tab: !!b, on: on === b, name: b && b.querySelector('.xpn').textContent, nTab: document.querySelectorAll('#xpHT .xp-ht-my').length, vis: !!blk && !blk.hidden, card: !!card, i: !!(card && card.querySelector('.sl-i')), more: card && card.querySelector('.sl-more').getAttribute('href'), top, id }; }""")
+    ok(f"{T} 圖10 新增後面向列出現唯一的「我的策略」分頁＋同款字卡（i、›）", h1["tab"] and h1["on"] and h1["vis"] and h1["card"] and h1["i"] and h1["nTab"] == 1 and h1["name"] == "我的策略", h1)
     ok(f"{T} 圖10 頁首分頁同步出現同一個策略、› 連到它的編輯頁", h1["id"] in h1["top"] and h1["more"] == f"#explore/my/{h1['id']}", h1)
     sh(pg, "圖10新增策略")
     pg.evaluate("(id) => { TwXTabs.remove(id); }", h1["id"]); pg.evaluate("() => { location.hash = '#explore/x'; location.hash = '#explore'; }"); pg.wait_for_timeout(600)
