@@ -7,6 +7,8 @@
   #v-explore .xp-b2 .xp-btr{padding:0;border:0;background:none;border-radius:0}
   #v-explore .xp-b2 .xb-hdr{min-height:28px;margin:0 0 var(--sp-2)}
   #v-explore .xb-5.xb-4{grid-template-columns:minmax(0,1fr) clamp(500px,40%,580px);grid-template-rows:420px 520px}
+  /* 績效格內容（標題＋比較標的列＋圖 300＋2 行說明文字）在 1360 寬以下比 420 高，固定列高會把說明文字壓到圖上、X 軸日期疊到拉 Bar（Andy 12-07 視窗 1152）→ 該寬度以下列高至少 420、不夠就往下長；1440 以上維持 420 不變 */
+  @media (max-width:1359px){#v-explore .xb-5.xb-4{grid-template-rows:minmax(420px,auto) 520px}}
 
   /* ---- O2 上列收緊：標題同高、參數表列高、比較標的列、說明文字 ---- */
   #v-explore .xb-4 .xb-info .xb-h,#v-explore .xb-4 .xb-perf .xb-h{margin:0;font-size:15px;line-height:1.3}
