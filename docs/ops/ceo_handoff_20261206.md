@@ -86,3 +86,9 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - 七日額度 allowed_warning，12-11 07:00 重置：不開新題室，只換棒。
 - 進行中：「砍開工成本」HTML 等監工 20:13 量 IC-8 八棒／⑤十四棒／監工十一棒起始前文（②十九棒首輪 12.98 萬）。
 - 待 Andy：封存規則確認；②候選題與輪播四項（docs/marketing/channels/tc/andy_pending_20261207.html）。
+
+## 12-07 19:55 總主控 VSSJKh 到 25.8 萬交棒（補 19:15 段）
+- ②第二十棒已接手完成（main 70bedb67）；第十九棒 VUPNkn 封存被自動模式擋（無 Andy 在本室親口授權），待 Andy 回「交接完就封存，寫進規則」後封存並寫入 CLAUDE.md／andy_comm_rules。
+- ⑤第十四棒交件選股 v2 第六＋七輪：17 項 ✅、P（主觀優化）⚠️ 待 Andy 看；對照頁 docs/site_plan/explore_v2_1206/r6r7_對照.html 已傳 Andy；Andy 說「選股 v2 可以上」才推 main（同 commit 補 features.json＋explore.bt.cmp／explore.bt.save 功能鍵；推前補跑桌機守門1008）。
+- 新規（CLAUDE.md）：影片室做到完才關，中途不換棒。
+- 新總主控第一件事：把 5 個主控排程（trig_01F7Qd…／trig_011CTW…／trig_014kVQ…／trig_01Bhbk…／trig_01GmmS…）改綁自己、停舊、更新登記表「主控」。
