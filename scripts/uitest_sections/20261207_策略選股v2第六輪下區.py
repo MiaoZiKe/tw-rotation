@@ -129,7 +129,7 @@ def _r6b(b, base, code, w=1440, h=900, mobile=False):
     pg.wait_for_timeout(200)
     i1, i2 = 0, min(2, nrows - 1)
     st = lambda: pg.evaluate("""() => { const s = TwXBtK._st(), rows = [...document.querySelectorAll('#xbDTbl tbody tr')], sel = rows.filter(r => r.classList.contains('xb-sel')),
-        bg = (e) => getComputedStyle(e.querySelector('td')).backgroundColor, other = rows.find(r => !r.classList.contains('xb-sel'));
+        bg = (e) => getComputedStyle(innerWidth <= 640 ? e : e.querySelector('td')).backgroundColor, other = rows.find(r => !r.classList.contains('xb-sel'));
         let bandN = 0; try { bandN = s.hl.data().length; } catch (e) {} return { focus: s.focus == null ? null : s.focus, sel: sel.map(r => +r.dataset.ti), bandN, pl: (s.pl || []).length, selBg: sel[0] ? bg(sel[0]) : null, otherBg: other ? bg(other) : null, sw: sel[0] ? getComputedStyle(sel[0].querySelector('td')).fontWeight : '0' }; }""")
     _cl(pg, f"#xbDTbl tbody tr[data-ti='{i1}']"); pg.wait_for_timeout(500)
     m1 = st(); sh(pg, "M選取一筆")
@@ -152,7 +152,8 @@ def _r6b(b, base, code, w=1440, h=900, mobile=False):
     def nchk(sel, lab):
         r = tbl(sel); okk = bool(r) and all(x["al"] and x["pl"] >= 8 and x["pr"] >= 8 for x in r) and all((x["a"] == "right") == x["num"] for x in r)
         ok(f"{T} N {lab}：標題與內容同對齊、數字欄右對齊文字欄左對齊、左右內距 ≥ 8px", okk, r)
-    nchk("#xbDTbl", "每筆狀況表")
+    if not mobile:   # 手機的每筆狀況已改卡片（沒有欄標題），對齊／內距由「策略選股v2第六輪M手機」驗
+        nchk("#xbDTbl", "每筆狀況表")
     if not mobile:
         ok(f"{T} N 每筆狀況表桌機日期與數字欄不被截斷（沒有「…」）", not any(x["cut"] for x in tbl("#xbDTbl") if x["num"]), tbl("#xbDTbl"))
     sh(pg, "N每筆狀況表")
