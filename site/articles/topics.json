@@ -1,6 +1,124 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-07",
  "topics": [
+  {
+   "id": "n_us_nfp_nov_1207",
+   "cat": "news",
+   "title": "非農減 6,000 人，失業率為何反降到 4%",
+   "why": "12/04 公布 11 月非農意外減少 6,000 人（預期約增 9 萬），前兩月合計下修 7.8 萬，失業率卻由 4.1% 降到 4.0%，主因勞動力縮減約 17.8 萬人（半島電視台 12/04、自由時報 12/04）；Fed 12/8～9 開會前，讀者會問就業變差、失業率怎麼反而下降",
+   "score": 5,
+   "format_hint": "兩者",
+   "added": "2026-12-07",
+   "site_links": [
+    "#overview"
+   ]
+  },
+  {
+   "id": "n_nvda_10q_delay_1207",
+   "cat": "news",
+   "title": "輝達一天跌近 8%：10-Q 為何延遲申報",
+   "why": "12/04 輝達因被報導將錯過 10-Q 期限，收跌約 7.8%（各家 7～9%，寫數字要註出處），盤後送出延遲申報通知並揭露內控重大缺失、預計 12/9 前補交，那斯達克同日 -2.37%（StockAnalysis 12/04、Motley Fool 12/04）；與 n_nvdaprobe_1203 出口管制調查是不同事件，讀者會問延遲申報代表什麼、台灣 AI 供應鏈怎麼反應",
+   "score": 5,
+   "format_hint": "兩者",
+   "added": "2026-12-07",
+   "site_links": [
+    "#overview",
+    "#flow"
+   ]
+  },
+  {
+   "id": "n_optical_5d_19pct_1207",
+   "cat": "news",
+   "title": "光模組族群一週漲 19%：資金為何回到光通訊",
+   "why": "11/27→12/04 光模組族群成交值加權 +19.4%、HBM 族群 +17.89%，同期 AI 伺服器代工族群 -1.92%（本站資料湖）；11/13 才寫過光通訊轉弱，讀者會問一週內資金為何又回流、跟伺服器代工為何走不同路",
+   "score": 4,
+   "format_hint": "兩者",
+   "added": "2026-12-07",
+   "site_links": [
+    "#flow",
+    "#industry/group/optical_module",
+    "#industry/group/hbm"
+   ]
+  },
+  {
+   "id": "i_compute_tray_1207",
+   "cat": "intro",
+   "title": "AI 運算托盤鏈：GPU、HBM、載板到板卡怎麼組",
+   "why": "既有 i_server_l6_l11 講組裝分段、k_nvlink_backplane 講托盤之間怎麼連，這篇往下拆一層：一片運算托盤上的 GPU、HBM、ABF 載板、PCB 與電源模組各從哪一段來、誰組起來；11/27→12/04 HBM 族群成交值加權 +17.89%（本站資料湖），只講環節不排受惠",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-07",
+   "site_links": [
+    "#industry/ai_server",
+    "#industry/group/hbm",
+    "#industry/group/ic_substrate"
+   ]
+  },
+  {
+   "id": "i_wafer_price_1207",
+   "cat": "intro",
+   "title": "晶圓代工報價怎麼傳：晶圓廠、IC 設計到終端品牌",
+   "why": "接續銅價、玻纖布、MLCC、DRAM 合約價的「報價怎麼傳」系列，這篇講代工漲價怎麼從晶圓廠傳到 IC 設計毛利、再到終端售價，誰先吸收誰後轉嫁；11/27→12/04 晶圓代工族群成交值加權 +8.6%（本站資料湖），只講環節不排受惠",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-07",
+   "site_links": [
+    "#industry/group/foundry",
+    "#industry/group/ip_asic"
+   ]
+  },
+  {
+   "id": "i_grid_leadtime_1207",
+   "cat": "intro",
+   "title": "重電設備交期鏈：變壓器、配電盤到機房併網",
+   "why": "既有 i_dc_power_grid 講供電分段、k_transformer 講變壓器原理，這篇改講交期：資料中心從下單到併網要等哪幾段設備、哪一段最卡；11/27→12/04 重電族群成交值加權 +9.44%（本站資料湖），只講環節不排受惠",
+   "score": 3,
+   "format_hint": "文章",
+   "added": "2026-12-07",
+   "site_links": [
+    "#industry/group/heavy_electric",
+    "#industry/group/wire_cable"
+   ]
+  },
+  {
+   "id": "k_power_mosfet_1207",
+   "cat": "know",
+   "title": "功率 MOSFET 是什麼？電源裡每秒開關幾十萬次",
+   "why": "文章＋3D 圖：用 three3d 的 server_psu（#industry/group/server_psu）指出功率開關所在的轉換段，再借 wide_bandgap（SiC 與 GaN 功率元件，#industry/group/wide_bandgap）比矽與 SiC 開關差在哪；既有 k_pfc_psu 講第一關、k_vrm 講降壓，這篇講那顆反覆開關的晶片；第三代半導體族群 5 日 +10.81%",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-07",
+   "site_links": [
+    "#industry/group/server_psu",
+    "#industry/group/wide_bandgap"
+   ]
+  },
+  {
+   "id": "k_sputter_target_1207",
+   "cat": "know",
+   "title": "濺鍍靶材是什麼？晶片裡的金屬膜從哪塊金屬來",
+   "why": "文章＋3D 圖：用 three3d 的 foundry（一顆電晶體與一個製程迴圈，#industry/group/foundry）指出金屬層沉積那一步；既有 k_thin_film_dep 講沉積方法，這篇講被打下來的那塊高純度金屬靶；前段製程材料族群 11/27→12/04 成交值加權 +11.26%（本站資料湖）",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-07",
+   "site_links": [
+    "#industry/group/fab_material",
+    "#industry/group/foundry"
+   ]
+  },
+  {
+   "id": "k_tosa_1207",
+   "cat": "know",
+   "title": "光發射次模組 TOSA 是什麼？雷射怎麼封進小金屬殼",
+   "why": "文章＋3D 圖：用 three3d 的 switch_wireless（交換器板卡＋800G 光模組＋CPO，#industry/group/switch_wireless）切到光模組內部指出 TOSA 位置；既有 k_eml_vcsel 講雷射晶粒、k_optical_dsp 講 DSP，這篇講雷射晶粒封裝成光源次模組那一段；光模組族群 11/27→12/04 成交值加權 +19.4%（本站資料湖）",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-07",
+   "site_links": [
+    "#industry/group/switch_wireless",
+    "#industry/group/optical_module"
+   ]
+  },
   {
    "id": "n_tw_drop1080_1204",
    "cat": "news",

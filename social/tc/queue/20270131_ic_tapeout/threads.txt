@@ -1,0 +1,16 @@
+【主文】
+💸 晶片還沒出生，錢怎麼先花了？
+
+設計驗收完交給晶圓廠，這一刻叫投片。工廠要先照檔案做光罩，像印刷用的底片，一層一片，整套備齊才能開工；要多少錢各家估計差很多，這裡只說是估計。
+
+小公司付不起整套？很多家拼同一套光罩一起做，像共乘分攤車資，叫多案共乘，台積電官網就有這項服務（我們的整理）。
+
+留言「投片」，我把完整解說回覆給你
+
+【第 1 則留言】
+出處（查證截至 2026/12/07）：
+・台積電官網 https://www.tsmc.com/english/dedicatedFoundry/services/cyberShuttle
+・WikiChip https://en.wikichip.org/wiki/multi-project_wafer
+・AnySilicon https://anysilicon.com/mpw-cost-explained/
+・印刷底片、共乘車資是我們的比喻
+本文僅說明產業分工，非投資建議。影片為示意動畫，非實際比例；商標屬各公司所有。

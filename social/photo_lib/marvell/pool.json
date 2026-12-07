@@ -70,6 +70,27 @@
    "review_note": "",
    "prescreen": "fail",
    "prescreen_note": "2026-10-28 工程初篩（v3）：不建議：LOGO／人物／車牌／他牌／舊照或主體不明"
+  },
+  {
+   "file": "photo_4.jpg",
+   "kind": "總部/廠房",
+   "slug": "marvell",
+   "name_en": "Marvell",
+   "query": "Marvell Technology headquarters",
+   "file_title": "File:Marvell Technology office in Santa Clara.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Marvell_Technology_office_in_Santa_Clara.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Marvell_Technology_office_in_Santa_Clara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Jason Zhang",
+   "credit": "Own work",
+   "description": "The global headquarters of Marvell Technology in Santa Clara, California. This photograph was taken from the San Tomas Aquino Creek Trail.",
+   "width": 1920,
+   "height": 1280,
+   "fetched_at": "2026-12-07T01:21:45+00:00",
+   "reviewed": false,
+   "reviewer": "",
+   "review_note": ""
   }
  ],
  "rejected": []

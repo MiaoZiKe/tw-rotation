@@ -1,0 +1,24 @@
+🔍 設計一顆晶片，最花時間的是什麼？
+
+答案常常不是畫，是檢查。
+
+藍圖寫完，工程師要在電腦裡模擬很多狀況，確認不管輸入什麼，結果都是對的。
+
+像出書前校對：寫完只是開始，一校二校三校，錯字抓得越晚，改起來越貴。晶片更狠，做出來才發現錯，就得重做光罩（印電路圖案的模板），再跑一輪，賠上的是時間和大筆費用。
+
+據 SemiAnalysis 等產業文章，檢查占的工時最高可達七成（這是上限，不是平均，依設計而異）。
+
+找錯用的也是設計軟體，新思（Synopsys）、益華（Cadence）、西門子（Siemens）都有在賣。
+
+確認沒錯，藍圖才能排成真正的電路。
+
+留言「晶片校對」，我把完整解說傳給你
+
+—
+出處（查證截至 2026/12/07）：
+・驗證、占工時最高可達七成＝SemiAnalysis〈The EDA Primer〉https://newsletter.semianalysis.com/p/the-eda-primer-from-rtl-to-silicon、Siemens Verification Horizons https://blogs.sw.siemens.com/verificationhorizons/、Cadence 部落格 https://community.cadence.com/cadence_blogs_8/b/fv/posts/shift-verification-left-ai-tools-for-faster-smarter-chip-design
+・做出來才發現錯要重做光罩＝WikiChip〈Respin〉https://en.wikichip.org/wiki/Respin
+・校對是我們的比喻
+影片為示意動畫，非實際比例；影片中的公司 LOGO 取自維基共享資源的公司標誌，商標屬各公司所有。
+
+#科技透明圈 #IC設計 #晶片 #半導體
