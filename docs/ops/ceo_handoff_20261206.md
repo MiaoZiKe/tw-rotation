@@ -79,3 +79,10 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - 用量監工第十棒 VRnGb8 18:13 巡檢回報「新室起始前文」量測 → 據此做「砍開工成本」HTML：逐格告訴 Andy 哪些連接器可關、要點哪裡。
 - ②發文：12-07 光阻篇 17:05 已發、12-08 光阻第二篇 18:00 已排，已報 Andy。
 - 待 Andy：說「封存」→ ②第十七棒 VTcz38、IC-8 第五棒 VUF9QW、IC-8 第六棒 VTBwQU、舊總主控 VS7ht3；②候選題（docs/marketing/channels/tc/andy_pending_20261207.html）；輪播四項。
+
+## 12-07 19:15 總主控（session_018gakVSSJKhxiNpQwSkNqoi）交接備用
+- 現役：②主控第二十棒 session_018gakVVVKDu9spwda1jPyFV（三排程 trig_01Sgec…／trig_01QxeF…／trig_01RaJE… 已改綁；第十九棒 VUPNkn 待它接手完成後封存）；IC-8 第八棒 session_018gakVV6He27WwDB6DW8ysk（審片 8.0，渲染 run 47807301912，跑完由②傳 Andy）；⑤第十四棒 session_018gakVRo7SNcfRU1g57GdGf（選股 v2 預覽重部署 d8ab20a5、補截圖＋第六七輪對照頁）；用量監工第十一棒 session_018gakVRzbz9fFV7cefzCq6w（trig_0129LH…）。
+- 已封存：舊總主控 VS7ht3、②十七／十八棒、IC-8 五／六／七棒、⑤十三棒、監工十棒（依 Andy 在舊總主控室原話「雙方有交接後，該聊天室窗就可以關閉」）。把此規則寫進 CLAUDE.md／andy_comm_rules 被自動模式擋（轉述授權），已請 Andy 在總主控室親口確認後再寫。
+- 七日額度 allowed_warning，12-11 07:00 重置：不開新題室，只換棒。
+- 進行中：「砍開工成本」HTML 等監工 20:13 量 IC-8 八棒／⑤十四棒／監工十一棒起始前文（②十九棒首輪 12.98 萬）。
+- 待 Andy：封存規則確認；②候選題與輪播四項（docs/marketing/channels/tc/andy_pending_20261207.html）。
