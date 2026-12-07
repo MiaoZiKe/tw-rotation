@@ -746,6 +746,14 @@
     paintTabs();
     if (ST.tab && window.TwCombo && $('#slCombo')) { window.TwCombo.repaint(tabKey()); paintFaces(); }
     else if ($('.xp-home')) ['fund', 'tech', 'chip', 'news'].forEach(paintBlock);
+    /* ★ 2026-12-07：主頁面向列的「＋ 新增策略」是 paintHome() 畫的；權限晚到時只重畫字卡會讓它停在訪客的反灰（註冊後可建立…），這裡跟著更新 */
+    const add = $('#xpHAdd');
+    if (add) {
+      const lim = XT().why(), cap = XT().cap(), n = XT().list().length;
+      add.disabled = !!lim; if (lim) add.setAttribute('aria-disabled', 'true'); else add.removeAttribute('aria-disabled');
+      add.title = lim || `新增一個我的策略分頁${cap !== Infinity ? `（已建立 ${n}／${cap}）` : ''}`;
+      add.innerHTML = `＋ 新增策略${cap !== Infinity && cap > 0 ? `<em>${n}／${cap}</em>` : ''}`;
+    }
   });
   window.TwExplore = {
     render, show, bootCheck, S: S_, SRC,

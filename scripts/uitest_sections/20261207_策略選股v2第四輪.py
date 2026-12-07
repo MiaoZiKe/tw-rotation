@@ -87,9 +87,9 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
         ok(f"{T} 圖9 K 線 Buy／Sell 文字框兩兩不重疊（{lb['n']} 筆、畫字 {len(shown)} 個）", not ovl and (int(lb["n"]) <= 12 or not shown), lb)
         if int(lb["n"]) > 12:
             ok(f"{T} 圖9 交易 > 12 筆 → 只畫三角形不畫字（標記仍 {len(lb['l'])} 個）", len(lb["l"]) > 0 and not shown)
-        fb = pg.evaluate("""() => { window.scrollTo(0, document.documentElement.scrollHeight); const c = document.querySelector('.xb-list .xb-cnt'), f = document.querySelector('.supfab'),
-          cell = document.querySelector('.xb-list'); if (!c) return { cnt: false }; c.scrollIntoView({ block: 'end' }); const a = c.getBoundingClientRect(), g = f && getComputedStyle(f).display !== 'none' ? f.getBoundingClientRect() : null;
-          return { cnt: true, pad: parseFloat(getComputedStyle(cell).paddingBottom), hit: !!g && !(a.right < g.left || a.left > g.right || a.bottom < g.top || a.top > g.bottom), fab: !!g }; }""")
+        fb = pg.evaluate("""() => { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); const c = document.querySelector('.xb-list .xb-cnt'), f = document.querySelector('.supfab'),
+          cell = document.querySelector('.xb-list'); if (!c) return { cnt: false }; [cell, cell.parentElement].forEach(e => { e.scrollTop = 0; }); cell.scrollIntoView({ block: 'end', behavior: 'instant' });   /* 第五輪四區：清單格不在頁尾 → 把「清單格底部」捲到視窗底（使用者捲到這格最下面的情況）；overflow:hidden 的格子先歸零，避免 scrollIntoView 把格內捲掉造成假紅 */ const a = c.getBoundingClientRect(), g = f && getComputedStyle(f).display !== 'none' ? f.getBoundingClientRect() : null;
+          return { cnt: true, pad: parseFloat(getComputedStyle(cell).paddingBottom), hit: !!g && !(a.right < g.left || a.left > g.right || a.bottom < g.top || a.top > g.bottom), fab: !!g, a: [a.left, a.top, a.right, a.bottom].map(Math.round), g: g && [g.left, g.top, g.right, g.bottom].map(Math.round) }; }""")
         ok(f"{T} 圖9 清單下方說明不被右下角客服鈕遮住（底部留 {fb.get('pad')}px、客服鈕{'在' if fb.get('fab') else '未出現'}）", fb["cnt"] and fb["pad"] >= 96 and not fb["hit"], fb)
         if shot and not mobile:   # 重截：交易最多的一檔（精英 2331 若在清單就用它）與筆數 ≤ 12 的一檔，供親眼比對
             _xb_all(pg)
@@ -120,13 +120,18 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
                 # 第五輪（Andy 02:20）：中上 K 線有個股頁同款繪圖工具列；畫趨勢線→換股→換回來線仍在→橡皮擦可刪
                 nsh = lambda: pg.evaluate("() => (TwXBtK._st() && TwXBtK._st().draw) ? TwXBtK._st().draw.shapes.length : -1")
                 ok(f"{T} 第五輪 K 線左側有繪圖工具列（趨勢線、水平線、橡皮擦…）", pg.evaluate("() => ['trend','hline','rect','text','measure','erase'].every(k => !!document.querySelector(`#xbDrawBar .dtool[data-t=\"${k}\"]`))") and nsh() == 0, nsh())
-                kb = pg.locator("#xbK").bounding_box()
-                pg.click("#xbDrawBar .dtool[data-t='trend']")
-                x1, y1, x2, y2 = kb["x"] + kb["width"] * 0.3, kb["y"] + kb["height"] * 0.6, kb["x"] + kb["width"] * 0.6, kb["y"] + kb["height"] * 0.35
-                pg.mouse.move(x1, y1); pg.mouse.down(); pg.mouse.up(); pg.wait_for_timeout(120)
-                pg.mouse.move(x2, y2); pg.mouse.down(); pg.mouse.up(); pg.wait_for_timeout(300)
-                if nsh() == 0:   # 有的工具是拖曳畫
-                    pg.mouse.move(x1, y1); pg.mouse.down(); pg.mouse.move(x2, y2, steps=8); pg.mouse.up(); pg.wait_for_timeout(300)
+                for _try in range(2):   # 第五輪四區：換股後 K 線還在收尾（拉 Bar 期間套用）時偶爾點不進去 → 重新捲動量位置再畫一次
+                    pg.evaluate("() => document.querySelector('#xbK').scrollIntoView({block: 'center'})"); pg.wait_for_timeout(300 + 500 * _try)   # K 線在下排，先捲進畫面再量位置，不然滑鼠點到畫面外
+                    kb = pg.locator("#xbK").bounding_box()
+                    if pg.evaluate("() => !(document.querySelector(\"#xbDrawBar .dtool[data-t='trend']\") || {}).classList?.contains('on')"):
+                        pg.click("#xbDrawBar .dtool[data-t='trend']")
+                    x1, y1, x2, y2 = kb["x"] + kb["width"] * 0.3, kb["y"] + kb["height"] * 0.6, kb["x"] + kb["width"] * 0.6, kb["y"] + kb["height"] * 0.35
+                    pg.mouse.move(x1, y1); pg.mouse.down(); pg.mouse.up(); pg.wait_for_timeout(120)
+                    pg.mouse.move(x2, y2); pg.mouse.down(); pg.mouse.up(); pg.wait_for_timeout(300)
+                    if nsh() == 0:   # 有的工具是拖曳畫
+                        pg.mouse.move(x1, y1); pg.mouse.down(); pg.mouse.move(x2, y2, steps=8); pg.mouse.up(); pg.wait_for_timeout(300)
+                    if nsh() >= 1:
+                        break
                 n1 = nsh()
                 ok(f"{T} 第五輪 畫一條趨勢線（存 localStorage key 含「選股回測」）", n1 >= 1 and pg.evaluate(f"() => Object.keys(localStorage).some(k => k.includes('選股回測') && k.includes('{second}'))"), n1)
                 _xb_all(pg); pg.click(f"#xbTbl tbody tr[data-code='{r['first']}'] .xb-pick")
@@ -139,7 +144,11 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
                 kb = pg.locator("#xbK").bounding_box()
                 x1, y1, x2, y2 = kb["x"] + kb["width"] * 0.3, kb["y"] + kb["height"] * 0.6, kb["x"] + kb["width"] * 0.6, kb["y"] + kb["height"] * 0.35
                 pg.click("#xbDrawBar .dtool[data-t='erase']")
-                pg.mouse.click((x1 + x2) / 2, (y1 + y2) / 2); pg.wait_for_timeout(400)
+                # 換股再換回後 K 線可視範圍可能不同 → 用線本身（時間、價格）換算出現在的螢幕位置，點線的中點
+                mid = pg.evaluate("""() => { const d = TwXBtK._st().draw, s = d.shapes[d.shapes.length - 1]; if (!s || !s.b) return null; const r = d.kc.el.getBoundingClientRect();
+                  const xa = d._x(s.a), xb = d._x(s.b), ya = d._y(s.a.p), yb = d._y(s.b.p); if ([xa, xb, ya, yb].some(v => v == null)) return null;
+                  return [r.left + (xa + xb) / 2, r.top + (ya + yb) / 2]; }""")
+                pg.mouse.click(*(mid or ((x1 + x2) / 2, (y1 + y2) / 2))); pg.wait_for_timeout(400)
                 ok(f"{T} 第五輪 橡皮擦點線＝刪除", nsh() == n1 - 1, nsh())
                 pg.click("#xbDrawBar .dtool[data-t='cursor']")
         if not mobile:
