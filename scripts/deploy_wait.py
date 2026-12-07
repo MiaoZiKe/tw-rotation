@@ -119,6 +119,15 @@ def main():
         runs = [r for r in runs if r["head_sha"] == sha]
         if runs:
             pushed = max(pushed, ts(min(r["created_at"] for r in runs)))
+        # 2026-12-07：預覽分支的 pages.yml 是該分支自己的舊版，中繼可能因 main 正在部署就不重叫，
+        # 而進行中那輪不含這次預覽 → 預覽永遠不上。這裡補保險：推送後若沒有「推送後才開始」或「排隊中」的 main 輪次，就自己排一輪。
+        mains = gh(f"repos/{REPO}/actions/workflows/pages.yml/runs?branch=main&per_page=10")["workflow_runs"]
+        ok = any(r["status"] in ("queued", "waiting", "pending", "requested")
+                 or ts(r.get("run_started_at") or r["created_at"]) >= pushed for r in mains)
+        if not ok:
+            r = subprocess.run(["gh", "api", "-X", "POST", f"repos/{REPO}/actions/workflows/pages.yml/dispatches",
+                                "-f", "ref=main"], capture_output=True, text=True)
+            print("   推送後沒有會帶到這次預覽的 main 部署 → 已自動排一輪" + ("" if r.returncode == 0 else f"（排入失敗：{r.stderr.strip()}）"), flush=True)
     else:
         subprocess.run(["git", "fetch", "-q", "origin", "main"], capture_output=True)
     url = ("https://miaozike.github.io/tw-rotation/" if a.branch == "main"
