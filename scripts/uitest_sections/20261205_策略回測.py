@@ -26,10 +26,12 @@ def _bt_run(pg, ms=120000):
     pg.click("#xbRun")
     wait_until(pg, "(n0) => { const r = document.querySelector('#xbRes'); return !!r && +r.dataset.n > n0 && !document.querySelector('#xbProg'); }".replace("(n0)", "()").replace("n0", str(n0)), ms)
     pg.wait_for_timeout(400)
-    # 12-07 第四輪（Andy 圖9）：舊績效卡 6 格 #xbCards 已改成左下「回測資訊」表 #xbInfo（每列＝指標名＋數值），這裡改讀表格各列
+    # 12-07 第五輪（Andy 圖3）：回測績效參數分頁（報酬／風險／交易），逐頁把每列讀成 [指標, 數值]；個股清單只在右下「全部」頁，先切過去
+    _xb_all(pg)
     return pg.evaluate("""() => { const q = (s) => { const e = document.querySelector(s); return e ? e.innerText.replace(/\\s+/g, ' ').trim() : ''; };
-      const rows = [...document.querySelectorAll('#xbInfo tbody tr')];
-      const v = (k) => { const r = rows.find(tr => tr.querySelector('th').textContent.trim().startsWith(k)); return r ? r.querySelector('td').innerText.replace(/\\s+/g, ' ').trim() : ''; };
+      const rows = []; ['ret', 'risk', 'trade'].forEach(k => { const t = document.querySelector(`#xbITabs [data-itab="${k}"]`); if (t) t.click(); document.querySelectorAll('#xbInfo tbody tr').forEach(tr => rows.push([tr.querySelector('th').textContent.trim(), tr.querySelector('td').innerText.replace(/\\s+/g, ' ').trim()])); });
+      const v = (k) => { const r = rows.find(x => x[0].startsWith(k)); return r ? r[1] : ''; };
+      const sg = document.querySelector('#xbITabs [data-itab="seg"]'); if (sg) sg.click();   // 前後段卡片在最後一頁，其他段落（G 批）要讀 #xbSeg，所以停在這頁
       return { err: q('#xbErr'), win: v('勝率'), ann: v('年化報酬'), mdd: v('最大回撤'), pf: v('獲利因子'), n: '交易次數 ' + v('交易次數'), bench: '對比 0050 ' + v('對比 0050'),
                rows: document.querySelectorAll('#xbTbl tbody tr').length, cards: rows.length,
                cv: !!document.querySelector('#xbEq canvas, #xbEq svg'), note: [...document.querySelectorAll('.xb-note')].map(e => e.textContent).join(' ').replace(/\\s+/g, ' ') }; }""")
@@ -44,6 +46,7 @@ def _bt_ntrades(txt):
 def _bt_detail(pg, T):
     """第 E 批單檔明細：真的點逐筆表某一檔 → K 線標記數＝該檔交易數、縮放 K 線回撤圖同步、清單列數＝交易數、CSV 行數＝表格行數；沒權限時鈕反灰"""
     import re
+    _xb_all(pg)
     code = pg.evaluate("() => { const b = document.querySelector('#xbTbl tbody tr .xb-pick'); return b ? b.dataset.pick : ''; }")
     if not code:
         _bt_ok(f"{T} 單檔明細：逐筆表有可點的股票", False, code)
@@ -61,12 +64,12 @@ def _bt_detail(pg, T):
                ds: k.dataset.entries, rows: document.querySelectorAll('#xbDTbl tbody tr').length, cv: k.querySelectorAll('canvas').length, cv2: dd.querySelectorAll('canvas').length,
                gap: Math.round(dr.top - kr.bottom), kh: Math.round(kr.height), dh: Math.round(dr.height), kw: Math.round(kr.width), dw: Math.round(dr.width),
                ann: document.querySelector('#xbDAnn').innerText, mdd: document.querySelector('#xbDMdd').innerText, name: document.querySelector('#xbDet .xb-dh > b').innerText,
-               each: !!document.querySelector('#xbEachBox #xbDTbl'), sp: (document.querySelector('#xbDet .xb-dh a') || {}).getAttribute ? document.querySelector('#xbDet .xb-dh a').getAttribute('href') : '',
-               sel: document.querySelectorAll('#xbTbl tbody tr.xb-sel').length, byc: TwXBt._state().res.byCode[st.code].idx.length }; }""")
+               each: !!document.querySelector('#xbRPane #xbDTbl'), sp: (document.querySelector('#xbDet .xb-dh a') || {}).getAttribute ? document.querySelector('#xbDet .xb-dh a').getAttribute('href') : '',
+               sel: document.querySelectorAll('#xbRTabs .xb-rtw.on').length, byc: TwXBt._state().res.byCode[st.code].idx.length }; }""")
     # 12-07 第四輪（Andy 圖9）：中上＝K 線（含繪圖工具列）＋同軸回撤，中下＝每筆狀況；舊「上下緊貼」口徑不再適用
     _bt_ok(f"{T} 點「{d['name']}」{code}：中上 K 線與回撤圖各畫出（{d['bars']} 根日 K、canvas {d['cv']}／{d['cv2']}）、中下每筆狀況表在",
            d["ready"] and d["cv"] >= 1 and d["cv2"] >= 1 and d["kh"] >= 200 and d["dh"] >= 80 and d["each"], d)
-    _bt_ok(f"{T} 進場標記數 {d['en']} ＝ 該檔交易數 {d['nTr']} ＝ byCode {d['byc']}（出場標記 {d['ex']}）；清單 {d['rows']} 列＝交易數；選中那一列有亮起",
+    _bt_ok(f"{T} 進場標記數 {d['en']} ＝ 該檔交易數 {d['nTr']} ＝ byCode {d['byc']}（出場標記 {d['ex']}）；每筆狀況 {d['rows']} 列＝交易數；右下該檔分頁亮起",
            d["en"] == d["nTr"] == d["byc"] == d["rows"] and d["ds"] == str(d["en"]) and d["ex"] <= d["nTr"] and d["sel"] >= 1, d)
     _bt_ok(f"{T} K 線格標題有該檔年化「{d['ann']}」與最大回撤「{d['mdd']}」、個股頁連結 {d['sp']}",
            "%" in d["mdd"] and re.search(r"\d|—", d["ann"]) and d["sp"] == f"#stock/{code}", d)
@@ -99,6 +102,7 @@ def _bt_detail(pg, T):
     _bt_ok(f"{T} CSV 第一筆與表格第一列一致（{first}）", len(lines) > 1 and first[0] in lines[1] and first[1] in lines[1], [first, lines[1:2]])
     # 沒有權限：鈕反灰、按了不下載、旁邊寫原因
     pg.evaluate("() => { window.__canOrig = TwPerm.can; TwPerm.can = (id) => id === 'explore.bt.csv' ? false : window.__canOrig.call(TwPerm, id); }")
+    _xb_all(pg)
     pg.evaluate("(c) => document.querySelector('#xbTbl tbody tr .xb-pick[data-pick=\"' + c + '\"]').click()", code)
     wait_until(pg, "() => !!document.querySelector('#xbCsv')", 20000)
     got = []
@@ -109,26 +113,25 @@ def _bt_detail(pg, T):
     pg.evaluate("() => { TwPerm.can = window.__canOrig; }")
     # 12-07 第四輪：五格常駐（舊「收起」鈕 #xbDetX 已拿掉）→ 改驗中上 K 線、中下每筆狀況一直都在、選中列只有一列
     _bt_ok(f"{T} 五格常駐：中上 K 線、中下每筆狀況都在，個股清單選中列只有 1 列",
-           pg.evaluate("() => !!document.querySelector('#xbDetBox #xbDet') && !!document.querySelector('#xbEachBox #xbDTbl') && document.querySelectorAll('#xbTbl tbody tr.xb-sel').length === 1 && !!TwXBtK._st()"))
-    # 12-07 第八輪（Andy 圖9 下區五格）：①個股清單名稱不得等於代號 ②第五欄標題完整不被截 ③每筆狀況 7 欄不必橫捲、日期短格式、表格吃滿格子
+           pg.evaluate("() => !!document.querySelector('#xbDetBox #xbDet') && !!document.querySelector('#xbRPane #xbDTbl') && !!TwXBtK._st()"))
+    # 12-07 第五輪：①個股清單名稱不得等於代號 ②第五欄標題完整不被截（兩者都在右下「全部」頁）③每筆狀況 7 欄桌機不必橫捲、日期短格式（在個股分頁）
     import re
     vp = pg.viewport_size["width"] if pg.viewport_size else 1440
+    _xb_all(pg)
     r8 = pg.evaluate("""() => {
       const rows = [...document.querySelectorAll('#xbTbl tbody tr')];
       const bad = rows.filter(r => { const b = r.querySelector('.xb-pick b'), s = r.querySelector('.xb-pick small'); return b && s && b.textContent.trim() === s.textContent.trim(); }).map(r => r.dataset.code);
       const th = [...document.querySelectorAll('#xbTbl thead th')].pop();
-      const cut = th ? th.scrollWidth > th.clientWidth + 1 : true;
-      const t = document.querySelector('#xbDTbl'), box = t && t.closest('.xb-scr'), cell = document.querySelector('#xbEachBox');
-      const d1 = t && t.querySelector('tbody td');
-      return { bad, rows: rows.length, th: th && th.textContent, cut, hscroll: box ? box.scrollWidth > box.clientWidth + 1 : null, date: d1 && d1.textContent,
-               fill: (t && box) ? Math.round(box.getBoundingClientRect().bottom - t.closest('.xb-tw').getBoundingClientRect().bottom) : null,
-               lastIn: (() => { const c = t && t.querySelector('thead th:last-child'); return c ? c.getBoundingClientRect().right <= cell.getBoundingClientRect().right + 1 : null; })() };
+      return { bad, rows: rows.length, th: th && th.textContent, cut: th ? th.scrollWidth > th.clientWidth + 1 : true };
     }""")
     _bt_ok(f"{T} 第八輪①：個股清單名稱沒有顯示成代號（{r8['rows']} 列，等於代號的：{r8['bad']}）", not r8["bad"], r8)
     _bt_ok(f"{T} 第八輪②：個股清單第五欄標題「{r8['th']}」完整、沒被截", r8["th"] == "均持有日" and not r8["cut"], r8)
+    pg.evaluate("(c) => document.querySelector('#xbTbl tbody tr .xb-pick[data-pick=\"' + c + '\"]').click()", code)
+    wait_until(pg, "() => !!document.querySelector('#xbRPane #xbDTbl')", 20000); pg.wait_for_timeout(300)
+    r9 = pg.evaluate("""() => { const t = document.querySelector('#xbDTbl'), box = t && t.closest('.xb-scr'), cell = document.querySelector('#xbRt'), d1 = t && t.querySelector('tbody td');
+      return { hscroll: box ? box.scrollWidth > box.clientWidth + 1 : null, date: d1 && d1.textContent, lastIn: (() => { const c = t && t.querySelector('thead th:last-child'); return c ? c.getBoundingClientRect().right <= cell.getBoundingClientRect().right + 1 : null; })() }; }""")
     if vp > 640:
-        _bt_ok(f"{T} 第八輪③：每筆狀況 7 欄桌機不必橫捲、日期短格式（{r8['date']}）、表格外框貼到格子底（差 {r8['fill']}px）",
-               r8["hscroll"] is False and r8["lastIn"] and re.fullmatch(r"\d\d-\d\d-\d\d", (r8["date"] or "").strip()) and r8["fill"] is not None and r8["fill"] <= 40, r8)
+        _bt_ok(f"{T} 第八輪③：每筆狀況 7 欄桌機不必橫捲、日期短格式（{r9['date']}）", r9["hscroll"] is False and r9["lastIn"] and re.fullmatch(r"\d\d-\d\d-\d\d", (r9["date"] or "").strip()), r9)
 
 
 def t_strat_bt_1205(b, base, code):

@@ -59,17 +59,33 @@
   function htmlK(code, res, nameOf) {
     const nm = (nameOf && nameOf(code)) || code;
     return `<section class="xb-det" id="xbDet" data-code="${esc(code)}" aria-label="${esc(nm)} K 線">
-      <div class="xb-dh"><h4 class="xb-h">個股 K 線</h4><b>${esc(nm)}</b> <small>${esc(code)}</small><a class="xb-sp" href="#stock/${esc(code)}">個股頁</a>
-        <span class="xb-dk">該檔年化 <b id="xbDAnn">…</b>・最大回撤 <b id="xbDMdd">…</b><em id="xbDTot"></em></span></div>
+      <div class="xb-dh"><h4 class="xb-h">個股 K 線</h4><b>${esc(nm)}</b> <small>${esc(code)}</small><a class="xb-sp" href="#stock/${esc(code)}">個股頁</a></div>
       <p class="xb-dleg" id="xbDLeg"><span class="xb-mk in">▲ Buy</span> 進場（訊號隔日開盤）・<span class="xb-mk up">▼ Sell</span> 賺錢出場・<span class="xb-mk down">▼ Sell</span> 賠錢出場；黃線＝20 日均線；下圖＝這檔回撤，同一條時間軸。</p>
       <div class="xb-kw"><div class="drawbar xb-drawbar" id="xbDrawBar" role="toolbar" aria-label="畫線工具"></div><div class="xb-kv" id="xbK" aria-label="K 線與進出場標記"></div></div>
       <div class="xb-ddv" id="xbDD" aria-label="該檔回撤曲線"></div>
       <p class="xb-dst" id="xbDSt" role="status">載入 K 線中…</p></section>`;
   }
+  /* 12-07 第五輪（Andy 圖3）：右下個股分頁的內容＝該股統計（筆數、累積報酬、勝率、均持有、該檔年化、最大回撤）＋每筆狀況＋匯出 CSV（原中下格併入）。
+   * 統計口徑：筆數／累積報酬／勝率／均持有＝該檔每一筆交易（含持股已滿未進組合的訊號）；累積報酬＝各筆漲幅（已扣成本）連乘。
+   * 該檔年化與最大回撤要等 K 線價格載入後才算得出來（見 mount），先顯示「…」。 */
+  function statsHTML(trades, nm, code) {
+    const closed = trades.filter((t) => t.status === 'closed'), tot = trades.reduce((a, t) => a * (1 + (t.net || 0)), 1) - 1;
+    const win = closed.length ? closed.filter((t) => t.net > 0).length / closed.length : null, hold = trades.reduce((a, t) => a + (t.hold_days || 0), 0) / (trades.length || 1);
+    const c = (l, v, id, tip) => `<div title="${esc(tip)}"><dt>${l}</dt><dd${id ? ` id="${id}"` : ''}>${v}</dd></div>`;
+    return `<div class="xb-sh"><b>${esc(nm)}</b> <small>${esc(code)}</small><a class="xb-sp" href="#stock/${esc(code)}">個股頁</a></div>
+      <dl class="xb-sst" id="xbSst" aria-label="${esc(nm)} 統計">
+        ${c('筆數', `${trades.length}<small>已出場 ${closed.length}</small>`, '', '這一檔的交易筆數（含持股已滿、未進入組合的訊號）')}
+        ${c('累積報酬', `<span class="${sgn(tot)}">${tot > 0 ? '+' : ''}${pct(tot)}</span>`, 'xbDTot', '各筆漲幅（已扣手續費、證交稅、滑價）連乘；只做這一檔，不是組合績效')}
+        ${c('勝率', `${win == null ? '—' : pct(win, 0)}<small>樣本 ${closed.length} 筆</small>`, '', '已出場交易中賺錢的比例，樣本少參考性低')}
+        ${c('均持有', `${hold.toFixed(0)}<small>交易日</small>`, '', '每筆從進場到出場平均經過的交易日')}
+        ${c('該檔年化', '…', 'xbDAnn', '只做這一檔、空手時淨值不動，把累積報酬依整段回測期間年化；期間不足 180 天不算')}
+        ${c('最大回撤', '…', 'xbDMdd', '只做這一檔的淨值從高點跌到最低點的最大跌幅（不是組合回撤）')}
+      </dl>`;
+  }
   function htmlT(code, res, nameOf) {
     const trades = tradesOf(code, res), nm = (nameOf && nameOf(code)) || code, closed = trades.filter((t) => t.status === 'closed').length;
     const allow = can();
-    return `<h4 class="xb-h">股票每筆狀況<small class="xb-hs">　${esc(nm)}・${trades.length} 筆（已出場 ${closed}）・游標移過或點一列，上方 K 線同步</small></h4>
+    return `${statsHTML(trades, nm, code)}<h4 class="xb-h xb-eh">每筆狀況<small class="xb-hs">　${trades.length} 筆（已出場 ${closed}）・游標移過或點一列，左邊 K 線同步</small></h4>
       <div class="xb-scr">${tableHTML(trades)}</div>
       <div class="xb-dact"><button type="button" class="xb-csv" id="xbCsv"${allow ? '' : ' aria-disabled="true"'}>匯出 CSV</button><span class="xb-why" id="xbCsvWhy">${allow ? '逐筆交易，內容與上表一致（Excel 可直接開）' : 'Plus 以上可匯出 CSV'}</span></div>`;
   }
@@ -90,6 +106,12 @@
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
 
+  /* 該檔年化與最大回撤填進個股分頁的統計列（分頁切走再切回來會重畫，所以獨立成函式，切回時再填一次） */
+  function fillStats() {
+    if (!ST || !ST.ps) return; const ps = ST.ps, ann = $('#xbDAnn'), mdd = $('#xbDMdd');
+    if (ann) { ann.innerHTML = `<span class="${sgn(ps.annual)}">${pct(ps.annual)}</span>${ps.annual == null ? '<small>期間不足半年</small>' : ''}`; }
+    if (mdd) mdd.innerHTML = `<span class="down">${pct(ps.mdd)}</span>`;
+  }
   function destroy() {
     if (!ST) return;
     try { ST.draw && ST.draw.destroy(); } catch (e) { /* 已銷毀 */ }
@@ -110,9 +132,7 @@
     if (!bars || !bars.dates.length) { msg.textContent = '沒有這檔的價格資料，無法畫 K 線（交易清單仍可看、可匯出）。'; kEl.classList.add('isempty'); dEl.classList.add('isempty'); return; }
     KU.refreshTheme(); const C = KU.colors, n = bars.dates.length;
     const ps = perStock(trades, bars, res.summary.period_days || 0);
-    const ann = $('#xbDAnn'), mdd = $('#xbDMdd'), tot = $('#xbDTot');
-    if (ann) { ann.innerHTML = `<span class="${sgn(ps.annual)}">${pct(ps.annual)}</span>`; tot.textContent = `累積 ${pct(ps.total)}${ps.annual == null ? '・期間不足半年不算年化' : ''}`; }
-    if (mdd) mdd.innerHTML = `<span class="down">${pct(ps.mdd)}</span>`;
+    mine.ps = ps; fillStats();
 
     const common = (visible) => ({
       autoSize: true, layout: { attributionLogo: false, background: { color: C.bg }, textColor: C.text, fontSize: 12 },
@@ -162,7 +182,7 @@
     link(k, dchart); link(dchart, k);
     const sh = Math.max(0, n - 260); k.timeScale().setVisibleLogicalRange({ from: sh, to: n - 1 }); dchart.timeScale().setVisibleLogicalRange({ from: sh, to: n - 1 });
     k.timeScale().subscribeVisibleLogicalRangeChange(() => relabel()); relabel();
-    mine.candle = candle; mine.ix = {}; bars.dates.forEach((d, i) => { mine.ix[d] = i; }); mine.hl = k.addSeries(LWC.LineSeries, { color: C.ma[0], lineWidth: 6, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+    mine.candle = candle; mine.dds = dds; mine.ix = {}; bars.dates.forEach((d, i) => { mine.ix[d] = i; }); mine.hl = k.addSeries(LWC.LineSeries, { color: C.ma[0], lineWidth: 6, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
     mine.bc = bars;
     /* 12-07 第五輪（Andy 02:20「K線圖需要具備一般個股繪圖功能」）：重用 site/drawtools.js（DECISIONS #289），不另寫一套。
        這張圖是直接用 LightweightCharts 建的，不是 KChart，所以給 Drawings 一個只含它會用到的欄位的轉接物件（chart／candle／el／data／opts）。
@@ -181,9 +201,15 @@
       if (kw && getComputedStyle(kw).flexDirection === 'row') { const off = bar.offsetWidth + (parseFloat(getComputedStyle(kw).columnGap) || 0); dEl.style.marginLeft = `${off}px`; dEl.style.width = `calc(100% - ${off}px)`; }
     } catch (e) { /* 對不齊不影響功能 */ }
     try {   // 十字游標同步：K 線上移到哪天，下面回撤圖也亮那一天
-      k.subscribeCrosshairMove((p) => { try { if (p && p.time) dchart.setCrosshairPosition(ps.dd[bars.dates.indexOf(p.time)], p.time, dds); else dchart.clearCrosshairPosition(); } catch (e) { /* 舊版沒有 */ } });
+      k.subscribeCrosshairMove((p) => {
+        try { if (p && p.time) dchart.setCrosshairPosition(ps.dd[bars.dates.indexOf(p.time)], p.time, dds); else dchart.clearCrosshairPosition(); } catch (e) { /* 舊版沒有 */ }
+        if (mine.sync) return;   // 這是績效圖叫我亮的，不要再回喊一次
+        mine.cdate = (p && p.time) ? String(p.time) : null;
+        if (window.TwXBtK.onCross) window.TwXBtK.onCross(mine.cdate);   // 績效圖（含回撤格）同一天顯示垂直線與數值
+      });
     } catch (e) { /* 舊版沒有 */ }
     mine.bars = n; mine.ps = ps; mine.dates = bars.dates; mine.ready = true;
+    if (window.TwXBtK.win) setWin(window.TwXBtK.win[0], window.TwXBtK.win[1]);   // 績效圖下方拉 Bar 已經縮過 → 換股後 K 線仍停在同一段期間
     msg.innerHTML = `共 ${n} 根日 K・進場標記 <b id="xbDEn">${mine.nEntry}</b> 個、出場標記 <b>${mine.nExit}</b> 個（對應 ${trades.length} 筆交易）`;
     kEl.dataset.entries = String(mine.nEntry); kEl.dataset.exits = String(mine.nExit); kEl.dataset.trades = String(trades.length);
   }
@@ -205,6 +231,28 @@
     ST.k.timeScale().setVisibleLogicalRange({ from, to }); hl(i); ST.focus = i;
     document.querySelectorAll('#xbDTbl tbody tr').forEach((x) => x.classList.toggle('xb-sel', +x.dataset.ti === i));
   }
+  /* 績效圖拉 Bar → K 線（與其回撤圖，兩張同軸）縮放到同一段日期；日期換算成這檔 K 線的邏輯索引 */
+  /* 拖拉 Bar 時事件很密：K 線與回撤圖互相同步是非同步的，連續快速設定會讓舊範圍被回填蓋掉 → 只在停手 50ms 後套用最後一次 */
+  let winTimer = 0;
+  function setWin(d1, d2) {
+    clearTimeout(winTimer);
+    winTimer = setTimeout(() => {
+      if (!ST || !ST.ready) return; const ds = ST.dates; let a = 0, b = ds.length - 1;
+      while (a < ds.length && ds[a] < d1) a++; while (b >= 0 && ds[b] > d2) b--;
+      if (b - a < 1) return;
+      try { ST.k.timeScale().setVisibleLogicalRange({ from: a, to: b }); ST.d.timeScale().setVisibleLogicalRange({ from: a, to: b }); ST.winSet = [ds[a], ds[b]]; } catch (e) { /* 圖已銷毀 */ }
+    }, 50);
+  }
+  /* 績效圖游標在某天 → K 線與回撤圖同一天出現十字線（該天這檔沒有價格就清掉） */
+  function crossAt(date) {
+    if (!ST || !ST.ready) return; if ((date || null) === ST.cdate) return; ST.cdate = date || null;
+    ST.sync = true;
+    try {
+      const i = date ? ST.ix[date] : undefined;
+      if (i != null) { ST.k.setCrosshairPosition(ST.bc.c[i], date, ST.candle); ST.d.setCrosshairPosition(ST.ps.dd[i], date, ST.dds); }
+      else { ST.k.clearCrosshairPosition(); ST.d.clearCrosshairPosition(); }
+    } catch (e) { /* 舊版沒有 */ } finally { ST.sync = false; }
+  }
   let bound = false;
   function bind() {
     if (bound) return; bound = true;
@@ -221,7 +269,7 @@
   window.TwXBtK = {
     htmlK: (code, res, nameOf) => { bind(); window.TwXBtK._nameOf = nameOf; return htmlK(code, res, nameOf); },
     htmlT: (code, res, nameOf) => { bind(); window.TwXBtK._nameOf = nameOf; return htmlT(code, res, nameOf); },
-    hl, focus,
+    hl, focus, fillStats, setWin, crossAt, win: null, onCross: null,
     html: (code, res, nameOf) => { bind(); window.TwXBtK._nameOf = nameOf; return html(code, res, nameOf); },
     mount: (code, res, nameOf) => { window.TwXBtK._nameOf = nameOf; return mount(code, res, nameOf); },
     destroy, csvText, perStock, _st: () => ST,

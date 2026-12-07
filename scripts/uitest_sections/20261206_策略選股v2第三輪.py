@@ -97,16 +97,15 @@ def t_strat_v2_r3(b, base, code):
       TwXBt._inject({ ok: true, summary: { n_closed: 40, win_rate: .5, annual: .1, cum_ret: .1, mdd: -.1, profit_factor: 1.2, payoff: 1.1, n_portfolio: 40, avg_hold: 5, bench_cum: .05, excess: .05, split: { first: sp(.1), second: sp(.05), warn: false, comparable: true, thin: false } },
         trades, byCode: { '2330': { idx: trades.map((_, i) => i) } }, cfg: {}, series: { dates, equity: dates.map((_, i) => 100 + i), bench_equity: null, drawdown: dates.map(() => 0) } }); }""")
     pg.wait_for_timeout(700)
-    # 12-07 第四輪（Andy 圖9 五格＋02:17「超出範圍就用拉 Bar」）：舊「逐筆交易在淨值圖正下方、績效卡在右」已取代
-    #   → 中下「股票每筆狀況」在中上 K 線正下方、左下回測資訊在左上績效正下方、個股清單在右；每筆狀況框內捲、表頭 sticky
-    G = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const perf = r('.xb-perf'), kc = r('.xb-kc'), li = r('.xb-list'), inf = r('.xb-info'), ea = r('.xb-each');
-      const tw = document.querySelector('.xb-each .xb-scr'), cs = getComputedStyle(tw);
-      return { below: ea.top >= kc.bottom - 2, sameLeft: Math.abs(ea.left - kc.left) < 4, infoBelow: inf.top >= perf.bottom - 2, listRight: li.left >= kc.right - 2 && li.left >= ea.right - 2, ov: cs.overflowY, scrollable: tw.scrollHeight > tw.clientHeight + 4, h: Math.round(tw.getBoundingClientRect().height),
+    # 12-07 第五輪（Andy 圖3）：回測下區改上下兩列四區——左上績效、右上績效參數、左下 K 線、右下個股分頁（預設開第一檔的每筆狀況）；每筆狀況框內捲、表頭 sticky
+    G = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const perf = r('.xb-perf'), kc = r('.xb-kc'), li = r('.xb-list'), inf = r('.xb-info');
+      const tw = document.querySelector('#xbRPane .xb-scr'), cs = getComputedStyle(tw);
+      return { below: kc.top >= perf.bottom - 2, sameLeft: Math.abs(kc.left - perf.left) < 4, infoRight: inf.left >= perf.right - 2, listRight: li.left >= kc.right - 2 && li.top >= inf.bottom - 2, ov: cs.overflowY, scrollable: tw.scrollHeight > tw.clientHeight + 4, h: Math.round(tw.getBoundingClientRect().height),
         sticky: getComputedStyle(tw.querySelector('thead th')).position }; }""")
-    ok(f"{T} 區塊二（圖9 五格）：每筆狀況在 K 線正下方、回測資訊在績效正下方、個股清單在右；每筆狀況框（高 {G['h']}）可框內捲、表頭 sticky",
-       G["below"] and G["sameLeft"] and G["infoBelow"] and G["listRight"] and G["ov"] in ("auto", "scroll") and G["scrollable"] and G["sticky"] == "sticky", G)
+    ok(f"{T} 區塊二（第五輪四區）：K 線在績效正下方、績效參數在績效右邊、個股分頁在績效參數正下方；每筆狀況框（高 {G['h']}）可框內捲、表頭 sticky",
+       G["below"] and G["sameLeft"] and G["infoRight"] and G["listRight"] and G["ov"] in ("auto", "scroll") and G["scrollable"] and G["sticky"] == "sticky", G)
     sh(pg, "我的策略1440")
-    tr = pg.evaluate("() => { const t = document.querySelector('.xb-each .xb-scr'); t.scrollTop = 200; return t.scrollTop; }")
+    tr = pg.evaluate("() => { const t = document.querySelector('#xbRPane .xb-scr'); t.scrollTop = 200; return t.scrollTop; }")
     ok(f"{T} 每筆狀況框真的能捲動（scrollTop {tr}）、整頁沒有橫向捲軸", tr > 0 and pg.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 2"), tr)
     pg.close(); c.close()
 
@@ -203,14 +202,15 @@ def t_strat_v2_r3_verify(b, base, code):
     d0 = _bt_run(pg, 180000)
     ok(f"{T} 真回測跑完有逐筆交易（{d0['rows']} 列）、績效卡 {d0['cards']} 張、無錯誤文字", d0["rows"] > 0 and d0["cards"] >= 4 and not d0["err"], d0)
     errs0 = len(errs)
+    _xb_all(pg)
     pk = pg.evaluate("() => { const b = document.querySelector('#xbTbl tbody tr .xb-pick'); return b ? b.dataset.pick : ''; }")
     pg.evaluate("(c) => { const b = [...document.querySelectorAll('#xbTbl tbody tr .xb-pick')].find(x => x.dataset.pick === c); if (b) b.scrollIntoView({block: 'center'}); }", pk)
     pg.click(f'#xbTbl tbody tr .xb-pick[data-pick="{pk}"]')
     wait_until(pg, "() => { const s = document.querySelector('#xbDSt'); return !!s && /根日 K|沒有這檔/.test(s.innerText); }", 60000); pg.wait_for_timeout(600)
     # 12-07 第四輪（Andy 圖9）：K 線在中上格（績效右邊、個股清單左邊），中下是該檔每筆狀況
-    G = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const det = r('#xbDet'), k = r('#xbK'), perf = r('.xb-perf'), li = r('.xb-list'), ea = r('#xbEachBox');
-      return { mid: det && perf && li && det.left >= perf.right - 2 && det.right <= li.left + 2, eachBelow: det && ea && ea.top >= det.bottom - 2, code: (document.querySelector('#xbDet') || { dataset: {} }).dataset.code, kh: k && Math.round(k.height), kw: k && Math.round(k.width), sw: document.documentElement.scrollWidth, iw: window.innerWidth }; }""")
-    ok(f"{T} 點個股清單某檔：K 線在中上格（績效右、清單左）、該檔每筆狀況在正下方、無橫向捲軸", G["mid"] and G["eachBelow"] and G["code"] == pk and G["kh"] >= 200 and G["sw"] <= G["iw"] + 2, G)
+    G = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const det = r('#xbDet'), k = r('#xbK'), perf = r('.xb-perf'), li = r('.xb-list');
+      return { mid: det && perf && li && det.top >= perf.bottom - 2 && det.right <= li.left + 2, listHas: !!document.querySelector('#xbRPane #xbDTbl'), code: (document.querySelector('#xbDet') || { dataset: {} }).dataset.code, kh: k && Math.round(k.height), kw: k && Math.round(k.width), sw: document.documentElement.scrollWidth, iw: window.innerWidth }; }""")
+    ok(f"{T} 點個股清單某檔：K 線在左下格（績效下、個股分頁左）、該檔每筆狀況在右下分頁、無橫向捲軸", G["mid"] and G["listHas"] and G["code"] == pk and G["kh"] >= 200 and G["sw"] <= G["iw"] + 2, G)
     if shot:
         pg.evaluate("() => document.querySelector('#xbDet').scrollIntoView({block:'start'})"); pg.wait_for_timeout(300)
         pg.screenshot(path=f"{shot}/r3v_K線展開1440.png")
@@ -291,11 +291,12 @@ def t_strat_v2_r3_mobile(b, base, code):
     pg.tap("#xbRun")
     wait_until(pg, f"() => {{ const r = document.querySelector('#xbRes'); return !!r && +r.dataset.n > {n0} && !document.querySelector('#xbProg'); }}", 180000); pg.wait_for_timeout(800)
     # 12-07 第四輪（Andy 圖9 五格；手機 ≤640 改單欄逐層：績效→K 線→個股清單→回測資訊→每筆狀況）
-    B = pg.evaluate("""() => { const cells = ['.xb-perf', '.xb-kc', '.xb-list', '.xb-info', '.xb-each'].map(s => document.querySelector(s).getBoundingClientRect()), eq = document.querySelector('#xbEq').getBoundingClientRect();
+    _xb_all(pg)
+    B = pg.evaluate("""() => { const cells = ['.xb-perf', '.xb-info', '.xb-kc', '.xb-list'].map(s => document.querySelector(s).getBoundingClientRect()), eq = document.querySelector('#xbEq').getBoundingClientRect();
       const tw = document.querySelector('#xbTbl').closest('.xb-tw'), twr = tw.getBoundingClientRect(), cs = getComputedStyle(tw);
       return { rows: document.querySelectorAll('#xbTbl tbody tr').length, eqW: Math.round(eq.width), stack: cells.every((c, i) => !i || c.top >= cells[i - 1].bottom - 2), twH: Math.round(twr.height), maxh: cs.maxHeight, ov: cs.overflowY,
         inW: cells.every(c => c.left >= -1 && c.right <= innerWidth + 1), sw: document.documentElement.scrollWidth }; }""")
-    ok(f"{T} 區塊二：五格單欄逐層（績效→K 線→個股清單→回測資訊→每筆狀況）、個股清單框（高 {B['twH']}px、max-height {B['maxh']}）框內捲、不超出螢幕", B["rows"] > 0 and B["stack"] and B["inW"] and B["eqW"] <= 392 and B["sw"] <= 392 and B["ov"] in ("auto", "scroll"), B)
+    ok(f"{T} 區塊二：四區單欄逐層（績效→績效參數→K 線→個股分頁）、個股清單框（高 {B['twH']}px、max-height {B['maxh']}）框內捲、不超出螢幕", B["rows"] > 0 and B["stack"] and B["inW"] and B["eqW"] <= 392 and B["sw"] <= 392 and B["ov"] in ("auto", "scroll"), B)
     S1 = pg.evaluate("() => { const t = document.querySelector('#xbTbl').closest('.xb-tw'); const y0 = window.scrollY; t.scrollTop = 150; return { top: t.scrollTop, y: window.scrollY === y0, sticky: getComputedStyle(t.querySelector('thead th')).position }; }")
     ok(f"{T} 個股清單框內能捲（scrollTop {S1['top']}）、表頭 sticky、整頁沒被帶動", S1["top"] > 0 and S1["sticky"] == "sticky", S1)
     pg.evaluate("() => document.querySelector('#xpBtR').scrollIntoView({block:'start'})"); pg.wait_for_timeout(300); sh(pg, "區塊二390")

@@ -70,12 +70,13 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
     pg.click("#xbRun")
     wait_until(pg, "() => { const r = document.querySelector('#xbRes'); return !!r && +r.dataset.n > 0 && !document.querySelector('#xbProg'); }", 180000)
     wait_until(pg, "() => window.TwXBtK && TwXBtK._st() && TwXBtK._st().ready || !!document.querySelector('#xbNone')", 60000); pg.wait_for_timeout(800)
+    _xb_all(pg)   # 第五輪：個股清單只在右下「全部」頁
     r = pg.evaluate("""() => { const st = TwXBt._state(), rows = [...document.querySelectorAll('#xbTbl tbody tr')];
       const tot = rows.map(e => parseFloat(e.children[2].textContent)); return { n: rows.length, sel: st.sel, first: rows[0] && rows[0].dataset.code, sorted: tot.every((v, i) => !i || v <= tot[i - 1] + 1e-9),
-      cells: ['xb-perf','xb-kc','xb-list','xb-info','xb-each'].map(k => !!document.querySelector('.' + k)), info: document.querySelectorAll('#xbInfo tbody tr').length,
-      infoQ: document.querySelectorAll('#xbInfo tbody .xb-q').length, k: !!document.querySelector('#xbK canvas') }; }""")
+      cells: ['xb-perf','xb-kc','xb-list','xb-info'].map(k => !!document.querySelector('.' + k)), info: (() => { let n = 0; ['ret','risk','trade'].forEach(k => { document.querySelector('#xbITabs [data-itab="' + k + '"]').click(); n += document.querySelectorAll('#xbInfo tbody tr').length; }); return n; })(),
+      infoQ: (() => { let n = 0; ['ret','risk','trade'].forEach(k => { document.querySelector('#xbITabs [data-itab="' + k + '"]').click(); n += document.querySelectorAll('#xbInfo tbody .xb-q').length; }); return n; })(), k: !!document.querySelector('#xbK canvas') }; }""")
     if r["n"]:
-        ok(f"{T} 圖9 五格齊全（績效、K 線、個股清單、回測資訊、每筆狀況）", all(r["cells"]), r)
+        ok(f"{T} 第五輪 四區齊全（績效、績效參數、K 線、個股分頁）", all(r["cells"]), r)
         ok(f"{T} 右上 K 線預設＝報酬最好的股票（清單第一檔 {r['first']}）", r["sel"] == r["first"] and r["sorted"] and r["k"], r)
         ok(f"{T} 回測資訊 ≥ 16 項、每項附「?」", r["info"] >= 16 and r["infoQ"] == r["info"], r)
         mk = pg.evaluate("() => TwXBtK._st().nEntry")
@@ -92,8 +93,10 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
           return { cnt: true, pad: parseFloat(getComputedStyle(cell).paddingBottom), hit: !!g && !(a.right < g.left || a.left > g.right || a.bottom < g.top || a.top > g.bottom), fab: !!g }; }""")
         ok(f"{T} 圖9 清單下方說明不被右下角客服鈕遮住（底部留 {fb.get('pad')}px、客服鈕{'在' if fb.get('fab') else '未出現'}）", fb["cnt"] and fb["pad"] >= 96 and not fb["hit"], fb)
         if shot and not mobile:   # 重截：交易最多的一檔（精英 2331 若在清單就用它）與筆數 ≤ 12 的一檔，供親眼比對
+            _xb_all(pg)
             for tag, js in (("多筆", "() => { const r = [...document.querySelectorAll('#xbTbl tbody tr')]; const e = r.find(x => x.dataset.code === '2331') || r.sort((a, b) => b.children[1].textContent - a.children[1].textContent)[0]; return e && e.dataset.code; }"),
                             ("少筆", "() => { const r = [...document.querySelectorAll('#xbTbl tbody tr')].filter(x => +x.children[1].textContent >= 3 && +x.children[1].textContent <= 12); return r[0] && r[0].dataset.code; }")):
+                _xb_all(pg)
                 cd = pg.evaluate(js)
                 if not cd: continue
                 pg.click(f"#xbTbl tbody tr[data-code='{cd}'] .xb-pick")
@@ -101,7 +104,7 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
                 pg.evaluate("() => window.scrollTo(0, document.documentElement.scrollHeight)"); pg.wait_for_timeout(300)
                 sh(pg, f"圖9_{tag}_{cd}")
                 pg.locator(".xb-kc").screenshot(path=f"{shot}/r4_圖9_K線_{tag}_{cd}.png")
-            pg.click(f"#xbTbl tbody tr[data-code='{r['first']}'] .xb-pick"); wait_until(pg, f"() => TwXBtK._st() && TwXBtK._st().code === '{r['first']}' && TwXBtK._st().ready", 30000); pg.wait_for_timeout(300)
+            _xb_all(pg); pg.click(f"#xbTbl tbody tr[data-code='{r['first']}'] .xb-pick"); wait_until(pg, f"() => TwXBtK._st() && TwXBtK._st().code === '{r['first']}' && TwXBtK._st().ready", 30000); pg.wait_for_timeout(300)
         if not mobile:
             z = pg.evaluate("() => { const t = TwXBtK._st().k.timeScale(); t.setVisibleLogicalRange({ from: -500, to: TwXBtK._st().bars + 500 }); return t.getVisibleLogicalRange(); }")
             pg.wait_for_timeout(200)
@@ -109,6 +112,7 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
             ok(f"{T} 圖7 K 線縮小到底左右不留白（範圍夾在資料首尾）", z["from"] >= -0.6 and z["to"] <= z["n"] - 0.4, z)
             sh(pg, "五格")
         if len(r) and r["n"] > 1:
+            _xb_all(pg)
             second = pg.evaluate("() => document.querySelectorAll('#xbTbl tbody tr')[1].dataset.code")
             pg.click(f"#xbTbl tbody tr[data-code='{second}'] .xb-pick")
             wait_until(pg, f"() => TwXBtK._st() && TwXBtK._st().code === '{second}' && TwXBtK._st().ready", 30000); pg.wait_for_timeout(300)
@@ -126,12 +130,15 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
                     pg.mouse.move(x1, y1); pg.mouse.down(); pg.mouse.move(x2, y2, steps=8); pg.mouse.up(); pg.wait_for_timeout(300)
                 n1 = nsh()
                 ok(f"{T} 第五輪 畫一條趨勢線（存 localStorage key 含「選股回測」）", n1 >= 1 and pg.evaluate(f"() => Object.keys(localStorage).some(k => k.includes('選股回測') && k.includes('{second}'))"), n1)
-                pg.click(f"#xbTbl tbody tr[data-code='{r['first']}'] .xb-pick")
+                _xb_all(pg); pg.click(f"#xbTbl tbody tr[data-code='{r['first']}'] .xb-pick")
                 wait_until(pg, f"() => TwXBtK._st() && TwXBtK._st().code === '{r['first']}' && TwXBtK._st().ready", 30000); pg.wait_for_timeout(300)
                 n_other = nsh()
-                pg.click(f"#xbTbl tbody tr[data-code='{second}'] .xb-pick")
+                _xb_all(pg); pg.click(f"#xbTbl tbody tr[data-code='{second}'] .xb-pick")
                 wait_until(pg, f"() => TwXBtK._st() && TwXBtK._st().code === '{second}' && TwXBtK._st().ready", 30000); pg.wait_for_timeout(400)
                 ok(f"{T} 第五輪 換股（別檔 0 條）→ 換回來線仍在", n_other == 0 and nsh() == n1, {"別檔": n_other, "換回": nsh()})
+                pg.evaluate("() => document.querySelector('#xbK').scrollIntoView({block: 'center'})"); pg.wait_for_timeout(300)   # 第五輪：中間點過右下分頁，頁面捲動位置變了 → 用現在的位置重算
+                kb = pg.locator("#xbK").bounding_box()
+                x1, y1, x2, y2 = kb["x"] + kb["width"] * 0.3, kb["y"] + kb["height"] * 0.6, kb["x"] + kb["width"] * 0.6, kb["y"] + kb["height"] * 0.35
                 pg.click("#xbDrawBar .dtool[data-t='erase']")
                 pg.mouse.click((x1 + x2) / 2, (y1 + y2) / 2); pg.wait_for_timeout(400)
                 ok(f"{T} 第五輪 橡皮擦點線＝刪除", nsh() == n1 - 1, nsh())
@@ -142,15 +149,15 @@ def _r4(b, base, code, w=1440, h=900, mobile=False):
             pg.click("#xbDTbl tbody tr[data-ti='0']"); pg.wait_for_timeout(300)
             fc = pg.evaluate("() => ({ f: TwXBtK._st().focus, sel: document.querySelector('#xbDTbl tbody tr[data-ti=\"0\"]').classList.contains('xb-sel') })")
             ok(f"{T} 圖8 每筆狀況：游標移過＝K 線同步標示、點擊＝K 線跳到該筆", hv == 0 and fc["f"] == 0 and fc["sel"], [hv, fc])
-            al = pg.evaluate("""() => { const t = document.querySelector('#xbInfo'), th = t.querySelector('thead th.num').getBoundingClientRect(), td = t.querySelector('tbody td.num').getBoundingClientRect();
+            al = pg.evaluate("""() => { const t = document.querySelector('#xbInfo'), td = t.querySelector('tbody td.num');
               const cells = [...document.querySelectorAll('.xb-cell')].map(e => [e.scrollHeight > e.clientHeight + 2 && getComputedStyle(e).overflowY !== 'hidden', Math.round(e.getBoundingClientRect().height)]);
-              const p = document.querySelector('.xb-perf').getBoundingClientRect(), k = document.querySelector('.xb-kc').getBoundingClientRect();
-              return { right: Math.abs(th.right - td.right) <= 2, align: getComputedStyle(t.querySelector('tbody td.num')).textAlign, sameH: Math.abs(p.height - k.height) <= 2, spill: cells.some(c => c[0]) }; }""")
-            ok(f"{T} 02:17 表格對齊（標題與數字同欄靠右）、上排格子等高、不溢出", al["right"] and al["align"] == "right" and al["sameH"] and not al["spill"], al)
-            # 第八輪：舊 .xb-tbl 的 min-width:560px 把窄格裡的回測資訊「數值」欄、個股清單「筆數～均持有日」擠到格外看不到 → 兩張表寬度不得超出所在框
-            fw = pg.evaluate("""() => ['#xbInfo', '#xbTbl.xb-ltbl'].map(s => { const t = document.querySelector(s), w = t.closest('.xb-scr') || t.parentElement, lr = t.querySelector('thead th:last-child').getBoundingClientRect(), wr = w.getBoundingClientRect();
+              const p = document.querySelector('.xb-perf').getBoundingClientRect(), k = document.querySelector('.xb-info').getBoundingClientRect(), l = document.querySelector('.xb-kc').getBoundingClientRect(), m = document.querySelector('.xb-list').getBoundingClientRect();
+              return { align: getComputedStyle(td).textAlign, sameH: Math.abs(p.height - k.height) <= 2 && Math.abs(l.height - m.height) <= 2, spill: cells.some(c => c[0]) }; }""")
+            ok(f"{T} 02:17 績效參數數字靠右、上排與下排各自等高、不溢出", al["align"] == "right" and al["sameH"] and not al["spill"], al)
+            _xb_all(pg)
+            fw = pg.evaluate("""() => ['#xbInfo', '#xbTbl.xb-ltbl'].map(s => { const t = document.querySelector(s), w = t.closest('.xb-scr') || t.parentElement, lr = t.querySelector('tr').lastElementChild.getBoundingClientRect(), wr = w.getBoundingClientRect();
               return { s, tw: Math.round(t.getBoundingClientRect().width), ww: Math.round(w.clientWidth), lastIn: lr.right <= wr.right + 1 && lr.width > 20 }; })""")
-            ok(f"{T} 回測資訊、個股清單：表寬不超出格子、最右欄（數值／均持有日）看得到（{[(x['tw'], x['ww']) for x in fw]}）", all(x["tw"] <= x["ww"] + 1 and x["lastIn"] for x in fw), fw)
+            ok(f"{T} 績效參數、個股清單：表寬不超出格子、最右欄（數值／均持有日）看得到（{[(x['tw'], x['ww']) for x in fw]}）", all(x["tw"] <= x["ww"] + 1 and x["lastIn"] for x in fw), fw)
             # 第八輪：繪圖工具列直排比格子高時，K 線下方的回撤圖曾被擠出中上格外（overflow hidden 看不到）
             kd = pg.evaluate("""() => { const c = document.querySelector('.xb-kc').getBoundingClientRect(), d = document.querySelector('#xbDD').getBoundingClientRect(), k = document.querySelector('#xbK').getBoundingClientRect();
               return { ddIn: d.top >= c.top && d.bottom <= c.bottom + 1, dh: Math.round(d.height), kh: Math.round(k.height), cb: Math.round(c.bottom), db: Math.round(d.bottom), dl: Math.round(d.left - k.left), dr: Math.round(d.right - k.right) }; }""")

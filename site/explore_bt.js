@@ -44,7 +44,7 @@
   /* 12-07 第四輪（Andy 圖5「回測策略先填 Default」）：預設＝期間 3 年（方案上限較短就取上限）、條件失效隔日出、停損 8%、停利 20%、最多持股 10 檔；
      一進頁有條件即可直接按回測。選這組的理由：3 年涵蓋多頭與修正、停損 8% 為常見風控上限、停利 20% 約 2.5 倍停損、10 檔分散單一個股風險。 */
   const defYears = () => { const c = spanCap(); return isFinite(c) ? ([5, 3, 1].find((y) => y <= Math.min(3, c)) || 1) : 3; };
-  const S = () => (BY[tabId()] || (BY[tabId()] = { years: defYears(), start: '', end: '', exit: 'cond', days: 10, stop: '8', take: '20', maxPos: 10, open: null, busy: false, prog: null, res: null, err: '', ck: null, shown: TRADE_PAGE, note: '' }));
+  const S = () => (BY[tabId()] || (BY[tabId()] = { years: defYears(), start: '', end: '', exit: 'cond', days: 10, stop: '8', take: '20', maxPos: 10, open: null, busy: false, prog: null, res: null, err: '', ck: null, shown: TRADE_PAGE, note: '', cmp: ['0050'], cmpEq: {}, itab: 'ret', tabs: null, rt: null, win: null }));
   const conds = () => (CTX && CTX.conds ? CTX.conds() : []);
   const pct = (v, d) => (v == null || !isFinite(v) ? '—' : `${(v * 100).toFixed(d == null ? 1 : d)}%`);
   const sgn = (v) => (v == null || !isFinite(v) ? '' : v > 0 ? 'up' : v < 0 ? 'down' : '');
@@ -183,7 +183,17 @@
       <td class="num">${x.n}</td><td class="num ${sgn(x.tot)}"><b>${x.tot > 0 ? '+' : ''}${pct(x.tot)}</b></td><td class="num">${x.win == null ? '—' : pct(x.win, 0)}</td><td class="num">${num(x.hold, 0)}</td></tr>`).join('')}</tbody></table></div>
       <p class="xb-cnt">共 ${l.length} 檔、${(res.trades || []).length} 筆；依累積報酬排序（非推薦名次）</p>`;
   }
-  /* 完整回測資訊：組合口徑（只算進組合的已出場交易）；夏普值用淨值日報酬年化（√252、無風險利率 0）；曝險＝持有部位的交易日比例 */
+  /* 12-07 第五輪（Andy 圖3）：回測績效參數改分頁（報酬／風險／交易／前後段），右欄寬度只放得下「指標＋數值」兩欄。
+   * 口徑統一：組合口徑＝只算進入組合的交易；淨值日報酬＝逐日盯市組合淨值的日變動；年化一律 √252（日報酬）或 365 日曆日（期間年化）。每項的「?」寫到單位與算法。 */
+  const IG = [['ret', '報酬'], ['risk', '風險'], ['trade', '交易'], ['seg', '前後段']];
+  const mddOfArr = (a) => { let pk = -Infinity, m = 0; a.forEach((v) => { if (v > pk) pk = v; const x = v / pk - 1; if (x < m) m = x; }); return m; };
+  /* 比較標的（買進持有）的報酬統計：arr 與 series.dates 對齊、起點 100 */
+  function cmpStat(res, arr) {
+    if (!arr || arr.length < 2) return null;
+    const days = res.summary.period_days || 0, cum = arr[arr.length - 1] / arr[0] - 1;
+    return { cum, annual: days >= 180 ? Math.pow(arr[arr.length - 1] / arr[0], 365 / days) - 1 : null, mdd: mddOfArr(arr) };
+  }
+  const cmpLabel = (c) => { const n = nameOf(c); return n ? `${c} ${n}` : c; };
   function infoRows(res) {
     const s = res.summary, se = res.series || {}, tr = (res.trades || []).filter((t) => t.in_portfolio !== false), cl = tr.filter((t) => t.status === 'closed');
     const nets = cl.map((t) => t.net), wins = nets.filter((v) => v > 0), loss = nets.filter((v) => v <= 0);
@@ -191,54 +201,90 @@
     let w = 0, l = 0, mw = 0, ml = 0; cl.slice().sort((a, b) => (a.exit_date < b.exit_date ? -1 : 1)).forEach((t) => { if (t.net > 0) { w++; l = 0; } else { l++; w = 0; } mw = Math.max(mw, w); ml = Math.max(ml, l); });
     const eq = se.equity || [], dts = se.dates || [], rets = []; for (let i = 1; i < eq.length; i++) if (eq[i - 1] > 0 && eq[i] != null) rets.push(eq[i] / eq[i - 1] - 1);
     const m = avg(rets), sd = rets.length > 1 ? Math.sqrt(rets.reduce((a, r) => a + (r - m) * (r - m), 0) / (rets.length - 1)) : 0;
-    const sharpe = sd > 0 ? (m / sd) * Math.sqrt(252) : null;
+    const sharpe = sd > 0 ? (m / sd) * Math.sqrt(252) : null, vol = sd > 0 ? sd * Math.sqrt(252) : null;
+    const calmar = s.annual != null && s.mdd ? s.annual / Math.abs(s.mdd) : null;
+    let pkv = -Infinity, run = 0, maxRun = 0; eq.forEach((v) => { if (v >= pkv) { pkv = v; run = 0; } else { run++; if (run > maxRun) maxRun = run; } });
     const at = {}; dts.forEach((d, i) => { at[d] = i; }); const held = new Uint8Array(dts.length);
     tr.forEach((t) => { const a = at[t.entry_date], b = t.status === 'open' ? dts.length - 1 : at[t.exit_date]; if (a == null || b == null) return; for (let i = a; i <= b; i++) held[i] = 1; });
     const expo = dts.length ? held.reduce((a, x) => a + x, 0) / dts.length : null;
     const yr = {}; dts.forEach((d, i) => { const y = String(d).slice(0, 4); if (!yr[y]) yr[y] = { a: i ? eq[i - 1] : eq[i], b: eq[i] }; else yr[y].b = eq[i]; });
     const bestT = nets.length ? Math.max(...nets) : null, worstT = nets.length ? Math.min(...nets) : null;
     const P = (v, d) => `<span class="${sgn(v)}">${v != null && v > 0 ? '+' : ''}${pct(v, d)}</span>`;
+    const R = (g, k, v, q) => [g, k, v, q];
     const rows = [
-      ['總報酬', P(s.cum_ret), '整段回測期間組合淨值的累計漲跌（起始 100）。組合最多同時持有 N 檔、每檔投入進場前一日淨值的 1/N，賺賠滾入下一筆（逐日盯市的複利淨值）；不是把每筆交易報酬相加或全部連乘。交易次數是所有訊號，實際進組合的筆數較少。'],
-      ['年化報酬', P(s.annual), '把總報酬換算成每年平均複利報酬，期間不同的策略才能比較。'],
-      ['最大回撤 MDD', `<span class="down">${pct(s.mdd)}</span>`, '淨值從最高點跌到最低點的最大跌幅；代表最糟情況要承受多大的帳面虧損。'],
-      ['對比 0050（買進持有）', s.bench_cum == null ? '—' : P(s.bench_cum), '同期間買進 0050 抱著不動的報酬（還原價：股利再投入、2025-06-18 一拆四已還原），用來比較策略有沒有比大盤好。'],
-      ['超額報酬', s.excess == null ? '—' : P(s.excess), '策略總報酬減掉 0050 同期報酬。'],
-      ['勝率', `${s.win_rate == null ? '—' : pct(s.win_rate, 0)} <small>樣本 ${s.n_closed} 筆</small>`, '已出場交易中賺錢的比例；樣本少於 30 筆參考性低。'],
-      ['獲利因子', num(s.profit_factor), '所有賺錢交易的總獲利 ÷ 所有賠錢交易的總虧損；大於 1 代表整體賺錢。'],
-      ['賺賠比', num(s.payoff), '平均每筆獲利 ÷ 平均每筆虧損。'],
-      ['交易次數', `${tr.length} <small>已出場 ${cl.length}</small>`, '進入組合的交易筆數（持股已滿沒進組合的訊號不算）。'],
-      ['平均每筆報酬', P(avg(nets), 2), '已出場交易的平均漲幅（已扣手續費、證交稅、滑價）。'],
-      ['平均獲利／平均虧損', `${P(avg(wins), 2)}／${P(avg(loss), 2)}`, '賺錢那幾筆的平均漲幅，與賠錢那幾筆的平均跌幅。'],
-      ['最佳／最差單筆', `${P(bestT)}／${P(worstT)}`, '單一筆交易的最大獲利與最大虧損。'],
-      ['平均持有天數', `${num(s.avg_hold, 0)} 日`, '每筆交易從進場到出場平均經過的交易日。'],
-      ['最大連勝／連敗', `${mw}／${ml} 筆`, '依出場順序連續賺錢、連續賠錢的最多筆數；連敗越長越考驗心理。'],
-      ['夏普值', num(sharpe), '每承擔一單位波動換到多少報酬（日報酬年化、無風險利率以 0 計）；越高越好，1 以上算不錯。'],
-      ['曝險時間比例', pct(expo, 0), '回測期間有持股的交易日比例；越低代表越多時間是空手。']
+      R('ret', '總報酬', P(s.cum_ret), '單位：%。整段回測期間組合淨值的累計漲跌（起始淨值 100）。組合最多同時持有 N 檔、每檔投入進場前一日淨值的 1/N，賺賠滾入下一筆（逐日盯市的複利淨值）；不是把每筆交易報酬相加或全部連乘，所以和下方「交易」分頁的單筆數字不能直接相加。已扣手續費、證交稅、滑價。'),
+      R('ret', '年化報酬', P(s.annual), '單位：%／年。把總報酬依回測期間的日曆天數（365 天為一年）換算成每年平均複利報酬：(1＋總報酬)^(365÷期間天數)－1，期間不同的策略才能比較。期間不足 180 天不算，顯示「—」。'),
+      R('ret', '期末淨值', num(eq.length ? eq[eq.length - 1] : null), '起始淨值為 100，期末淨值＝100×(1＋總報酬)；圖上「策略淨值」那條線的最後一個點。'),
+      ...Object.keys((S().cmp || []).reduce((o, c) => { o[c] = 1; return o; }, {})).map((c) => {
+        const d = S().cmpEq && S().cmpEq[c], st = d && d.eq ? (c === '0050' && s.bench_cum != null ? { cum: s.bench_cum, annual: s.bench_annual } : cmpStat(res, d.eq)) : null;
+        return R('ret', `對比 ${esc(cmpLabel(c))}`, !d ? '<span class="muted">載入中…</span>' : st ? `${P(st.cum)}${st.annual != null ? `<small>年化 ${pct(st.annual)}</small>` : ''}` : '<span class="muted">缺資料</span>',
+          `單位：%。同期間買進 ${esc(c)} 抱著不動的報酬，用還原價（股利再投入、除權息與分割已還原；與引擎成交用同一批價格），起點對齊回測第一天；用來比較策略有沒有比直接持有這檔好。`);
+      }),
+      ...(function () { const d = S().cmpEq && S().cmpEq['0050'], has = (S().cmp || []).indexOf('0050') >= 0; return has && s.excess != null && d && d.eq ? [R('ret', '超額報酬（對 0050）', P(s.excess), '單位：百分點。策略總報酬減掉 0050 同期總報酬；正數＝贏過買進持有 0050。')] : []; })(),
+      R('risk', '最大回撤 MDD', `<span class="down">${pct(s.mdd)}</span>`, '單位：%。組合淨值從歷史高點跌到之後最低點的最大跌幅（用逐日收盤淨值算，不含盤中）；代表持有這策略最糟曾經帳面虧多少。'),
+      R('risk', '最長未創高', `${maxRun} <small>交易日</small>`, '單位：交易日。淨值連續沒有創下新高的最長天數，也就是「套牢」最久的一段；越長越考驗耐心。'),
+      R('risk', '年化波動度', pct(vol), '單位：%／年。淨值日報酬的標準差 × √252；數字越大代表淨值上下起伏越劇烈。'),
+      R('risk', '夏普值', num(sharpe), '無單位。(日報酬平均 ÷ 日報酬標準差) × √252，無風險利率以 0 計；代表每承擔一單位波動換到多少報酬，越高越好，1 以上算不錯。'),
+      R('risk', '卡瑪比率', num(calmar), '無單位。年化報酬 ÷ |最大回撤|；代表每承受 1 單位最大虧損換到多少年化報酬；期間不足 180 天沒有年化就不算。'),
+      R('risk', '單日最佳／最差', `${P(rets.length ? Math.max(...rets) : null, 2)}／${P(rets.length ? Math.min(...rets) : null, 2)}`, '單位：%。組合淨值單一交易日的最大漲幅與最大跌幅（日報酬）。'),
+      R('risk', '曝險時間比例', pct(expo, 0), '單位：%。回測期間內「至少持有一檔」的交易日佔全部交易日的比例；越低代表越多時間是空手（空手時淨值不動）。'),
+      ...Object.keys((S().cmp || []).reduce((o, c) => { o[c] = 1; return o; }, {})).map((c) => {
+        const d = S().cmpEq && S().cmpEq[c], st = d && d.eq ? cmpStat(res, d.eq) : null;
+        return R('risk', `${esc(cmpLabel(c))} 最大回撤`, st ? `<span class="down">${pct(st.mdd)}</span>` : '<span class="muted">—</span>', `單位：%。同期間買進持有 ${esc(c)} 的最大回撤（還原價、逐日收盤），可與上面策略的最大回撤比較。`);
+      }),
+      R('trade', '交易次數', `${tr.length} <small>已出場 ${cl.length}</small>`, '單位：筆。進入組合的交易筆數（持股已滿沒進組合的訊號不算）；已出場＝已經賣出、有確定損益的筆數，仍持有的不算。'),
+      R('trade', '勝率', `${s.win_rate == null ? '—' : pct(s.win_rate, 0)} <small>樣本 ${s.n_closed} 筆</small>`, '單位：%。已出場交易中賺錢（扣成本後漲幅 > 0）的比例，旁邊一定附樣本數；樣本少於 30 筆參考性低。'),
+      R('trade', '獲利因子', num(s.profit_factor), '無單位。所有賺錢交易的總獲利 ÷ 所有賠錢交易的總虧損；大於 1 代表整體賺錢，1.5 以上算穩。'),
+      R('trade', '賺賠比', num(s.payoff), '無單位。平均每筆獲利 ÷ 平均每筆虧損（取絕對值）；勝率低的策略要靠賺賠比大才撐得住。'),
+      R('trade', '平均每筆報酬', P(avg(nets), 2), '單位：%。已出場交易的平均漲幅（已扣手續費、證交稅、滑價），也就是每做一筆的期望值。'),
+      R('trade', '平均獲利／平均虧損', `${P(avg(wins), 2)}／${P(avg(loss), 2)}`, '單位：%。賺錢那幾筆的平均漲幅，與賠錢那幾筆的平均跌幅（已扣成本）。'),
+      R('trade', '最佳／最差單筆', `${P(bestT)}／${P(worstT)}`, '單位：%。單一筆交易的最大獲利與最大虧損（已扣成本）。'),
+      R('trade', '平均持有天數', `${num(s.avg_hold, 0)} 日`, '單位：交易日。每筆交易從進場日到出場日平均經過的交易日數。'),
+      R('trade', '最大連勝／連敗', `${mw}／${ml} 筆`, '單位：筆。依出場日順序，連續賺錢、連續賠錢的最多筆數；連敗越長越考驗心理。')
     ];
-    const ys = Object.keys(yr).sort().map((y) => [`${y} 年報酬`, P(yr[y].a ? yr[y].b / yr[y].a - 1 : null), `${y} 年內組合淨值的漲跌（不完整年度只算有資料的那段）。`]);
+    const ys = Object.keys(yr).sort().map((y) => R('ret', `${y} 年報酬`, P(yr[y].a ? yr[y].b / yr[y].a - 1 : null), `單位：%。${y} 年內組合淨值的漲跌（上一年最後一天收盤→當年最後一天收盤）；不完整的年度只算有資料的那一段。`));
     return rows.concat(ys);
   }
   function infoHTML(res) {
-    return `<div class="xb-tw xb-scr"><table class="xb-tbl xb-itbl" id="xbInfo"><colgroup><col class="c-k"><col class="c-v"></colgroup><thead><tr><th>指標</th><th class="num">數值</th></tr></thead><tbody>
-      ${infoRows(res).map(([k, v, q]) => `<tr><th scope="row">${esc(k)} ${Q(q)}</th><td class="num">${v}</td></tr>`).join('')}</tbody></table>
-      ${segHTML(res)}</div>`;
+    const st = S(), g = st.itab || 'ret';
+    const tabs = IG.map(([k, l]) => `<button type="button" class="xb-it${g === k ? ' on' : ''}" data-itab="${k}" aria-pressed="${g === k}">${l}</button>`).join('');
+    const body = g === 'seg' ? segHTML(res)
+      : `<table class="xb-tbl xb-itbl" id="xbInfo"><colgroup><col class="c-k"><col class="c-v"></colgroup><tbody>${infoRows(res).filter((r) => r[0] === g).map(([, k, v, q]) => `<tr><th scope="row">${k.indexOf('<') < 0 ? esc(k) : k} ${Q(q)}</th><td class="num">${v}</td></tr>`).join('')}</tbody></table>`;
+    return `<div class="xb-tabs xb-itabs" id="xbITabs" role="group" aria-label="回測績效參數分類">${tabs}</div><div class="xb-scr xb-ibody" id="xbIBody" data-g="${g}">${body}</div>`;
+  }
+  /* ---- 12-07 第五輪（Andy 圖3）：下區改上下兩列四區，同一大區塊內用線條分隔（不是四個方框） ----
+   * 上左＝回測績效圖（策略淨值＋比較標的＋回撤＋下方拉 Bar）｜上右＝回測績效參數（分頁）｜下左＝個股 K 線｜下右＝個股分頁（全部／各股）。 */
+  const CMP_MAX = 3, CMP_COL = ['#f0b429', '#b388ff', '#4dd0e1'];
+  const cmpCol = (c) => CMP_COL[Math.max(0, (S().cmp || []).indexOf(c)) % CMP_COL.length];
+  function chipsHTML() {
+    const st = S();
+    return (st.cmp || []).map((c) => `<span class="xb-chip" data-cmp="${esc(c)}"><i style="background:${cmpCol(c)}"></i>${esc(cmpLabel(c))}${st.cmpEq[c] && st.cmpEq[c].eq === null ? '<em>缺資料</em>' : ''}<button type="button" class="xb-chipx" data-cmpx="${esc(c)}" aria-label="移除比較標的 ${esc(c)}">×</button></span>`).join('');
+  }
+  function cmpMsgTxt() { const n = (S().cmp || []).length; return n >= CMP_MAX ? `已選 ${n}／${CMP_MAX} 檔（已達上限，先移除一檔才能再加）` : `已選 ${n}／${CMP_MAX} 檔，可輸入代號或名稱再加`; }
+  function rtHTML(res) {
+    const st = S(), K = window.TwXBtK, tabs = st.tabs || [];
+    const bar = `<div class="xb-tabs xb-rtabs" id="xbRTabs" role="group" aria-label="個股分頁"><button type="button" class="xb-rt${st.rt === 'all' ? ' on' : ''}" data-rt="all" aria-pressed="${st.rt === 'all'}">全部</button>${tabs.map((c) => `<span class="xb-rtw${st.rt === c ? ' on' : ''}" data-rtw="${esc(c)}"><button type="button" class="xb-rt" data-rt="${esc(c)}" aria-pressed="${st.rt === c}"><b>${esc(nameOf(c) || c)}</b><small>${esc(c)}</small></button><button type="button" class="xb-rx" data-rx="${esc(c)}" aria-label="關閉 ${esc(nameOf(c) || c)} 分頁">×</button></span>`).join('')}</div>`;
+    const pane = st.rt === 'all' || !K ? `${listHTML(res)}` : K.htmlT(st.rt, res, nameOf);
+    return `${bar}<div class="xb-rpane" id="xbRPane" data-rt="${esc(st.rt)}">${pane}</div>`;
   }
   function resultHTML() {
     const st = S();
     if (st.err) return `<p class="xb-err" id="xbErr" role="alert">${esc(st.err)}</p>`;
     const res = st.res; if (!res) return '<p class="xb-hint" id="xbHint">預設參數已填好，有條件即可直接按「回測」：會用歷史資料模擬這組條件的進出場，並列出每一檔、每一筆交易。</p>';
     if (!st.sel || !res.byCode[st.sel]) st.sel = best(res);
+    if (!st.tabs) { st.tabs = st.sel ? [st.sel] : []; st.rt = st.sel || 'all'; }   // 預設自動開第二頁＝報酬最高那檔
     const K = window.TwXBtK, has = st.sel && K;
-    /* 12-07 第四輪（Andy 圖9 五格）：左上＝回測績效｜中上＝個股 K 線（預設報酬最好）｜右整欄＝個股清單｜左下＝回測資訊｜中下＝股票每筆狀況 */
     const ci = costInfo(res);
-    return `<div class="xb-5" id="xb5">
-      <section class="xb-cell xb-perf" aria-label="回測績效"><h4 class="xb-h">回測績效 ${Q(ci.txt + (ci.off ? '（未計入滑價，結果較樂觀）' : ''), 'xbCostQ')}</h4><div class="xb-ch"><div id="xbEq" class="xb-cv" aria-label="淨值曲線（起始 100）與回撤"></div></div>
+    return `<div class="xb-5 xb-4" id="xb5">
+      <section class="xb-cell xb-perf" aria-label="回測績效"><div class="xb-ph"><h4 class="xb-h">回測績效 ${Q(ci.txt + (ci.off ? '（未計入滑價，結果較樂觀）' : '') + ' 圖上線條都從回測第一天起算＝100；下方拉 Bar 拖兩端可縮放期間，K 線同步縮放。', 'xbCostQ')}</h4>
+        <div class="xb-cmp" id="xbCmp"><span class="xb-chip xb-c0"><i></i>策略淨值</span><span id="xbCmpChips" class="xb-chips">${chipsHTML()}</span>
+          <span class="xb-cadd"><input type="text" class="xb-in xb-cin" id="xbCmpIn" placeholder="比較標的：代號或名稱" aria-label="新增比較標的（代號或名稱）" maxlength="14" autocomplete="off"><button type="button" class="xb-p xb-cbtn" id="xbCmpAdd">加入</button></span><span class="xb-cmsg" id="xbCmpMsg" role="status">${esc(cmpMsgTxt())}</span></div></div>
+        <div class="xb-ch"><div id="xbEq" class="xb-cv" aria-label="淨值曲線（起始 100）、比較標的與回撤；下方拉 Bar 可縮放期間"></div></div>
+        <p class="xb-rng" id="xbRng" role="status"></p>
         <p class="xb-note xb-shortlegal" id="xbShortLegal">${LEGAL.short}</p></section>
+      <section class="xb-cell xb-info" aria-label="回測績效參數"><h4 class="xb-h">回測績效參數 ${Q('分成報酬、風險、交易、前後段四頁；滑過或點每一項的「?」看口徑與單位。組合口徑：只算進入組合的交易。')}</h4><div id="xbIWrap" class="xb-iwrap">${infoHTML(res)}</div></section>
       <section class="xb-cell xb-kc" id="xbDetBox" aria-label="個股 K 線">${has ? K.htmlK(st.sel, res, nameOf) : ''}</section>
-      <section class="xb-cell xb-list" aria-label="個股清單"><h4 class="xb-h">個股清單 ${Q('點一檔 → 中間的 K 線與每筆狀況換成那一檔。累積報酬＝該檔每一筆交易漲幅（已扣成本）連乘。')}</h4>${listHTML(res)}</section>
-      <section class="xb-cell xb-info" aria-label="回測資訊"><h4 class="xb-h">回測資訊 ${Q('組合口徑：只算進入組合的交易；滑過或點每一項的「?」看怎麼解讀。')}</h4>${infoHTML(res)}</section>
-      <section class="xb-cell xb-each" id="xbEachBox" aria-label="股票每筆狀況">${has ? K.htmlT(st.sel, res, nameOf) : ''}</section></div>`;
+      <section class="xb-cell xb-list" id="xbRt" aria-label="個股分頁">${rtHTML(res)}</section></div>`;
   }
   /* 12-06 排版（Andy 圖5）：左欄＝回測參數＋法遵說明（接著是條件鏈與名單，由 explore.js 排）；右欄＝績效卡、前後兩段、K 線與回撤、逐筆交易 */
   const bodyHTML = () => `<div class="xb-set" id="xbSet">${settingHTML()}</div>${blockHTML()}${condNoteHTML()}${progHTML()}<p class="xb-note xb-noteq">回測說明與限制 ${Q(NOTE, 'xbNoteQ')}<span class="xb-qfull" hidden>${NOTE}</span></p>`;
@@ -250,56 +296,160 @@
   }
   function htmlR() {
     const st = S(); if (st.open == null) st.open = (window.innerWidth || 1024) > 640;
-    return `<div class="xp-bt xp-btr" id="xpBtR" aria-label="回測績效"${st.open ? '' : ' hidden'}><div class="xb-hd xb-hdr"><b>回測績效</b><span>回測績效、個股 K 線、個股清單、回測資訊、每筆狀況</span></div>${bodyRHTML()}</div>`;
+    return `<div class="xp-bt xp-btr" id="xpBtR" aria-label="回測績效"${st.open ? '' : ' hidden'}><div class="xb-hd xb-hdr"><b>回測績效</b><span>回測績效圖、績效參數、個股 K 線、個股分頁</span></div>${bodyRHTML()}</div>`;
   }
   function summaryLine() {
     const st = S();
     return `${st.years === 'd' ? '指定日期' : st.years + ' 年'}・${st.exit === 'cond' ? '條件失效出場' : `持有 ${st.days} 日`}・最多 ${st.maxPos} 檔${st.res ? `・勝率 ${st.res.summary.win_rate == null ? '—' : pct(st.res.summary.win_rate, 0)}（${st.res.summary.n_closed} 筆）` : ''}`;
   }
 
-  /* 淨值（左軸）＋回撤（下方）簡圖；圖容器一律走 App.chart（掛 ResizeObserver） */
+  /* 淨值（上）＋比較標的＋回撤（下）＋最下方拉 Bar（同恐慌指數走勢那張的 dataZoom slider 樣式）；圖容器一律走 App.chart（掛 ResizeObserver）。
+   * 比較標的與策略共用同一條日期軸、起點都換算成 100；dataZoom 同時控兩個 grid，所以淨值與回撤一起縮放。 */
+  const GRID_L = 50, GRID_R = 14;
   function drawChart() {
     const st = S(), res = st.res, el = $('#xbEq'); if (!res || !res.series || !el) return;
     const A = window.App || {}, se = res.series, cs = getComputedStyle(document.documentElement);
-    const rise = cs.getPropertyValue('--rise').trim() || '#ff4d6d', fall = cs.getPropertyValue('--fall').trim() || '#2ee59d', cy = cs.getPropertyValue('--cyan').trim() || '#8fb2f2', mut = cs.getPropertyValue('--ink-3').trim() || '#9ba8c4';
-    const pair = (a) => se.dates.map((d, i) => [d, a ? a[i] : null]);
+    const fall = cs.getPropertyValue('--fall').trim() || '#2ee59d', cy = cs.getPropertyValue('--cyan').trim() || '#8fb2f2', mut = cs.getPropertyValue('--ink-3').trim() || '#9ba8c4';
+    const mob = (window.innerWidth || 1024) <= 640, n = se.dates.length;
+    const idx = (d) => { const i = se.dates.indexOf(d); return i < 0 ? null : i; };
+    let a0 = 0, b0 = n - 1;
+    if (st.win) { const a = idx(st.win[0]), b = idx(st.win[1]); if (a != null && b != null && b > a) { a0 = a; b0 = b; } }
+    const lines = (st.cmp || []).filter((c) => st.cmpEq[c] && st.cmpEq[c].eq).map((c) => ({ name: cmpLabel(c), type: 'line', showSymbol: false, data: st.cmpEq[c].eq, lineStyle: { width: 1.4, color: cmpCol(c), type: c === '0050' ? 'dashed' : 'solid' }, itemStyle: { color: cmpCol(c) } }));
     const opt = {
-      animation: false, grid: [{ left: 44, right: 12, top: 28, height: '48%' }, { left: 44, right: 12, top: '68%', height: '20%' }],
-      legend: { top: 0, textStyle: { color: mut, fontSize: 11 }, data: ['策略淨值', '0050'], selectedMode: false },
-      tooltip: { trigger: 'axis', valueFormatter: (v) => (v == null ? '—' : Number(v).toFixed(2)) },
-      xAxis: [{ type: 'category', data: se.dates, gridIndex: 0, axisLabel: { show: false }, axisTick: { show: false } }, { type: 'category', data: se.dates, gridIndex: 1, axisLabel: { color: mut, fontSize: 11 } }],
+      animation: false, m4dz: false, timeGrid: false,
+      grid: [{ left: GRID_L, right: GRID_R, top: 10, height: mob ? '46%' : '48%' }, { left: GRID_L, right: GRID_R, top: mob ? '62%' : '65%', height: '15%' }],
+      axisPointer: { link: [{ xAxisIndex: 'all' }] },
+      tooltip: { trigger: 'axis', confine: true, axisPointer: { type: 'line', lineStyle: { color: mut, opacity: 0.6 } }, valueFormatter: (v) => (v == null ? '—' : Number(v).toFixed(2)) },
+      xAxis: [{ type: 'category', data: se.dates, gridIndex: 0, axisLabel: { show: false }, axisTick: { show: false }, boundaryGap: false }, { type: 'category', data: se.dates, gridIndex: 1, boundaryGap: false, axisLabel: { color: mut, fontSize: 11, hideOverlap: true } }],
       yAxis: [{ type: 'value', scale: true, gridIndex: 0, axisLabel: { color: mut, fontSize: 11 }, splitLine: { lineStyle: { opacity: .25 } } },
-        { type: 'value', gridIndex: 1, max: 0, axisLabel: { color: mut, fontSize: 11, formatter: (v) => `${(v * 100).toFixed(0)}%` }, splitLine: { lineStyle: { opacity: .25 } } }],
-      series: [{ name: '策略淨值', type: 'line', showSymbol: false, data: se.equity, lineStyle: { width: 2, color: cy }, itemStyle: { color: cy } },
-        ...(se.bench_equity ? [{ name: '0050', type: 'line', showSymbol: false, data: se.bench_equity, lineStyle: { width: 1, color: mut, type: 'dashed' }, itemStyle: { color: mut } }] : []),
+        { type: 'value', gridIndex: 1, max: 0, splitNumber: 2, axisLabel: { color: mut, fontSize: 11, formatter: (v) => `${(v * 100).toFixed(0)}%` }, splitLine: { lineStyle: { opacity: .25 } } }],
+      dataZoom: [{ type: 'slider', xAxisIndex: [0, 1], filterMode: 'filter', startValue: a0, endValue: b0, left: GRID_L, right: GRID_R, bottom: 4, height: mob ? 22 : 14, showDetail: false, brushSelect: false,
+        borderColor: 'transparent', backgroundColor: 'rgba(155,168,196,.16)', fillerColor: 'rgba(143,178,242,.30)', handleSize: mob ? 30 : 18, handleStyle: { color: cy, borderColor: 'transparent' },
+        dataBackground: { lineStyle: { opacity: 0 }, areaStyle: { opacity: 0 } }, selectedDataBackground: { lineStyle: { opacity: 0 }, areaStyle: { opacity: 0 } }, moveHandleSize: 0 }],
+      series: [{ name: '策略淨值', type: 'line', showSymbol: false, data: se.equity, lineStyle: { width: 2, color: cy }, itemStyle: { color: cy } }, ...lines,
         { name: '回撤', type: 'line', xAxisIndex: 1, yAxisIndex: 1, showSymbol: false, data: se.drawdown, areaStyle: { color: fall, opacity: .25 }, lineStyle: { width: 1, color: fall }, itemStyle: { color: fall }, tooltip: { valueFormatter: (v) => `${(v * 100).toFixed(1)}%` } }]
     };
-    void rise; void pair;
-    if (A.chart) A.chart(el, opt);
+    const ch = A.chart ? A.chart(el, opt, { notMerge: true }) : null; if (!ch) return;   // 一定要整個重畫：比較標的移除時舊的線才會消失（合併模式會把舊系列留著）
+    ch.off('datazoom'); ch.on('datazoom', () => {
+      const o = ch.getOption(), z = o && o.dataZoom && o.dataZoom[0]; if (!z) return;
+      let a = z.startValue != null ? Math.round(+z.startValue) : Math.round(z.start / 100 * (n - 1)), b = z.endValue != null ? Math.round(+z.endValue) : Math.round(z.end / 100 * (n - 1));
+      a = Math.max(0, Math.min(n - 1, a)); b = Math.max(a, Math.min(n - 1, b));
+      setWin(se.dates[a], se.dates[b], a, b, true);
+    });
+    /* 十字線同步（Andy 圖3 補充）：這張圖游標到哪天 → 個股 K 線與它的回撤圖同一天亮起；反方向由 TwXBtK.onCross 接回 eqShow */
+    ch.off('updateAxisPointer'); ch.on('updateAxisPointer', (e) => {
+      if (XS.lock) return;
+      const ai = e && e.axesInfo && e.axesInfo[0]; let d = null;
+      if (ai && ai.value != null) d = typeof ai.value === 'number' ? se.dates[Math.round(ai.value)] : ai.value;
+      XS.eq = d || null; if (window.TwXBtK && window.TwXBtK.crossAt) window.TwXBtK.crossAt(d || null);
+    });
+    const zr = ch.getZr(); zr.off('globalout'); zr.on('globalout', () => { if (XS.lock) return; XS.eq = null; if (window.TwXBtK && window.TwXBtK.crossAt) window.TwXBtK.crossAt(null); });
+    rngText(a0, b0, n, se.dates);
+  }
+  const XS = { lock: false, eq: null, k: null };
+  function rngText(a, b, n, dates) { const e = $('#xbRng'); if (e) e.textContent = (a === 0 && b === n - 1) ? `檢視全期間 ${dates[0]} ～ ${dates[n - 1]}（${n} 個交易日）・拖曳上圖下方拉 Bar 兩端可縮放期間` : `檢視 ${dates[a]} ～ ${dates[b]}（${b - a + 1} 個交易日）・拖兩端調整、拖中間平移`; }
+  /* 拉 Bar 範圍變了：記下視窗、更新說明字，並讓 K 線（與它的回撤圖）跟著縮放到同一段日期 */
+  function setWin(d1, d2, a, b, fromBar) {
+    const st = S(), n = st.res && st.res.series ? st.res.series.dates.length : 0; if (!n) return;
+    st.win = (a === 0 && b === n - 1) ? null : [d1, d2];
+    rngText(a, b, n, st.res.series.dates);
+    if (window.TwXBtK) { window.TwXBtK.win = [d1, d2]; if (fromBar) window.TwXBtK.setWin(d1, d2); }
+  }
+  /* K 線 → 績效圖：K 線游標在某天，績效圖（含回撤格）同一天顯示垂直線與數值 */
+  function eqShow(date) {
+    const st = S(), res = st.res, el = $('#xbEq'); if (!res || !el || typeof echarts === 'undefined') return;
+    const ch = echarts.getInstanceByDom(el); if (!ch) return;
+    if ((date || null) === XS.k) return; XS.k = date || null;
+    const i = date ? res.series.dates.indexOf(date) : -1;
+    XS.lock = true;
+    try { if (i >= 0) ch.dispatchAction({ type: 'showTip', seriesIndex: 0, dataIndex: i }); else ch.dispatchAction({ type: 'hideTip' }); } catch (e) { /* 圖還沒好 */ } finally { XS.lock = false; }
+    XS.eq = i >= 0 ? date : null;
   }
 
   /* 局部重畫：不重建整個 #xpBt，免得輸入框失焦 */
   function repaintSet() { const e = $('#xbSet'); if (e) e.innerHTML = settingHTML(); const b = $('#xbBlk'), h = blockHTML(); if (b) b.outerHTML = h || '<span id="xbBlk" hidden></span>'; else if (h) { const s = $('#xbSet'); if (s) s.insertAdjacentHTML('afterend', h); } sum(); }
   /* 單檔明細（第 E 批，site/explore_bt_k.js）：選了哪一檔記在狀態裡，重畫結果區時跟著回來 */
-  function mountDet() { const st = S(); if (window.TwXBtK) { if (st.sel && st.res && st.res.byCode[st.sel]) window.TwXBtK.mount(st.sel, st.res, nameOf); else window.TwXBtK.destroy(); } }
+  function mountDet() { const st = S(); if (window.TwXBtK) { window.TwXBtK.onCross = eqShow; if (st.sel && st.res && st.res.byCode[st.sel]) window.TwXBtK.mount(st.sel, st.res, nameOf); else window.TwXBtK.destroy(); } }
   function togQ(b) { const x = b.parentNode.querySelector('.xb-qx'); if (!x) return; x.hidden = !x.hidden; b.setAttribute('aria-expanded', String(!x.hidden)); }
+  /* 點個股清單（或點分頁）：K 線換成那一檔；右下分頁沒有就新增、並切過去。同一檔再點只切分頁，K 線不重畫。 */
+  function repaintRt() { const e = $('#xbRt'), st = S(); if (e && st.res) e.innerHTML = rtHTML(st.res); }
   function pick(code) {
     const st = S(); if (!st.res || !st.res.byCode[code] || !window.TwXBtK) return;
-    st.sel = code;
-    const kb = $('#xbDetBox'), eb = $('#xbEachBox'); if (!kb || !eb) return;
-    kb.innerHTML = window.TwXBtK.htmlK(code, st.res, nameOf); eb.innerHTML = window.TwXBtK.htmlT(code, st.res, nameOf);
-    document.querySelectorAll('#xbTbl tbody tr').forEach((r) => r.classList.toggle('xb-sel', r.dataset.code === code));
-    window.TwXBtK.mount(code, st.res, nameOf);
-    /* 第八輪：手機單欄時 K 線格在清單上方，點了清單看不到換股 → 捲回 K 線格（桌機五格同屏不動） */
+    if (!st.tabs) st.tabs = [];
+    if (st.tabs.indexOf(code) < 0) st.tabs.push(code);
+    st.rt = code;
+    const changed = st.sel !== code; st.sel = code;
+    const kb = $('#xbDetBox'); if (!kb) return;
+    if (changed) kb.innerHTML = window.TwXBtK.htmlK(code, st.res, nameOf);
+    repaintRt();
+    if (changed) window.TwXBtK.mount(code, st.res, nameOf); else window.TwXBtK.fillStats();
+    /* 第八輪：手機單欄時 K 線格在清單上方，點了清單看不到換股 → 捲回 K 線格（桌機四區同屏不動） */
     if ((window.innerWidth || 1024) <= 640 && kb.getBoundingClientRect().top < 0) kb.scrollIntoView({ block: 'start' });
+  }
+  function showAll() { const st = S(); st.rt = 'all'; repaintRt(); }
+  function closeTab(code) {
+    const st = S(), i = (st.tabs || []).indexOf(code); if (i < 0) return;
+    st.tabs.splice(i, 1);
+    if (st.rt === code) { const nx = st.tabs[i] || st.tabs[i - 1]; if (nx) { pick(nx); return; } st.rt = 'all'; }
+    repaintRt();
   }
   function unpick() {
     const st = S(); st.sel = null; const box = $('#xbDetBox'); if (box) box.innerHTML = '';
     document.querySelectorAll('#xbTbl tbody tr.xb-sel').forEach((r) => r.classList.remove('xb-sel'));
     if (window.TwXBtK) window.TwXBtK.destroy();
   }
+  /* ---- 比較標的（Andy 圖4 補充：預設 0050，可自選最多 3 檔）----
+   * 0050 用回測引擎已算好的 series.bench_equity（還原價，與績效卡的「對比 0050」同一組數字）；
+   * 其他檔向 Worker 要同一批還原價（TwBt.bars，與引擎成交用的價格同源），日期對齊策略淨值的日期軸、缺值沿用前一日、起點換成 100——與 0050 基準同算法。 */
+  let NAMES = null;
+  async function nameIndex() {
+    if (NAMES) return NAMES;
+    try { const r = await fetch('data/stocks.json'); const a = r.ok ? await r.json() : []; NAMES = (a || []).filter((x) => x && x.code && x.name); } catch (e) { NAMES = []; }
+    return NAMES;
+  }
+  async function resolveCode(q) {
+    q = String(q || '').trim(); if (!q) return null;
+    if (/^[0-9A-Za-z]{3,7}$/.test(q) && (nameOf(q.toUpperCase()) || /^\d{4,6}[A-Za-z]?$/.test(q))) return q.toUpperCase();
+    const idx = await nameIndex(), hit = idx.find((x) => x.name === q) || idx.find((x) => x.name.indexOf(q) >= 0);
+    return hit ? hit.code : (/^[0-9A-Za-z]{3,7}$/.test(q) ? q.toUpperCase() : null);
+  }
+  async function loadCmp(code) {
+    const st = S(), res = st.res; if (!res || !res.series) return;
+    const se = res.series;
+    if (code === '0050') { st.cmpEq[code] = { eq: se.bench_equity || null }; return; }
+    let bars = null; try { bars = await window.TwBt.bars(code, se.dates[0], se.dates[se.dates.length - 1]); } catch (e) { bars = null; }
+    if (!bars || !bars.dates || bars.dates.length < 2) { st.cmpEq[code] = { eq: null }; return; }
+    const at = {}; bars.dates.forEach((d, i) => { at[d] = i; });
+    let last = null, base = null; const eq = [];
+    for (let i = 0; i < se.dates.length; i++) { const k = at[se.dates[i]]; if (k !== undefined) last = bars.c[k]; if (base == null && last != null) base = last; eq.push(last == null ? null : last / base * 100); }
+    st.cmpEq[code] = { eq: base == null ? null : eq };
+  }
+  function repaintCmp() {
+    const c = $('#xbCmpChips'); if (c) c.innerHTML = chipsHTML();
+    const m = $('#xbCmpMsg'); if (m && !m.dataset.keep) m.textContent = cmpMsgTxt();
+    drawChart(); const w = $('#xbIWrap'), st = S(); if (w && st.res) w.innerHTML = infoHTML(st.res);
+  }
+  async function ensureCmp() {
+    const st = S(), tid = tabId(), need = (st.cmp || []).filter((c) => !st.cmpEq[c]);
+    for (const c of need) { await loadCmp(c); }
+    if (tid === tabId() && need.length) repaintCmp();
+  }
+  async function addCmp() {
+    const st = S(), inp = $('#xbCmpIn'), msg = $('#xbCmpMsg'); if (!inp || !st.res) return;
+    const say = (t) => { if (msg) { msg.textContent = t; msg.dataset.keep = '1'; setTimeout(() => { if (msg) { delete msg.dataset.keep; msg.textContent = cmpMsgTxt(); } }, 4500); } };
+    if ((st.cmp || []).length >= CMP_MAX) { say(`最多 ${CMP_MAX} 檔比較標的，請先按標的旁的 × 移除一檔`); return; }
+    const raw = inp.value.trim(); if (!raw) { say('請先輸入股票代號或名稱'); return; }
+    const code = await resolveCode(raw);
+    if (!code) { say(`找不到「${raw}」，請輸入代號（例 0056、2330）或完整名稱`); return; }
+    if (st.cmp.indexOf(code) >= 0) { say(`${code} 已在比較標的裡`); return; }
+    st.cmp.push(code); inp.value = ''; repaintCmp();
+    await loadCmp(code);
+    if (!st.cmpEq[code] || !st.cmpEq[code].eq) { st.cmp = st.cmp.filter((c) => c !== code); delete st.cmpEq[code]; repaintCmp(); say(`${code} 在這段期間沒有回測用的股價資料（回測股價檔只含上市櫃股票，部分 ETF 可能沒有），沒有加入`); return; }
+    repaintCmp();
+  }
+  function rmCmp(code) { const st = S(); st.cmp = (st.cmp || []).filter((c) => c !== code); repaintCmp(); }
   function sum() { const e = $('#xbSum'); if (e) e.textContent = summaryLine(); }
-  function repaintRes() { const e = $('#xbRes'); if (!e) return; e.dataset.n = String(S().n || 0); e.innerHTML = resultHTML(); drawChart(); sum(); mountDet(); }
+  function repaintRes() { const e = $('#xbRes'); if (!e) return; e.dataset.n = String(S().n || 0); e.innerHTML = resultHTML(); drawChart(); sum(); mountDet(); ensureCmp(); }
   function repaintProg() { const p = $('#xbProg'), h = progHTML(); if (p) { if (h) p.outerHTML = h; else p.remove(); } else if (h) { const r = $('#xbCNote'); if (r) r.insertAdjacentHTML('afterend', h); } }
   function refreshRunBtn() { const b = $('#xbRun'), w = $('#xbWhy'); if (!b) return; const no = whyNo(); b.toggleAttribute('aria-disabled', !!no); if (b.getAttribute('aria-disabled') !== 'true') b.removeAttribute('aria-disabled'); if (w && no) w.textContent = no; }
 
@@ -353,7 +503,7 @@
     try {
       const res = await window.TwBt.run({ spec: { conds: cs }, period, cfg }, { onProgress: (p) => { BY[tid].prog = p; if (tid === tabId()) repaintProg(); } });
       BY[tid].busy = false; BY[tid].prog = null;
-      if (res && res.ok === false) { BY[tid].res = null; BY[tid].err = res.refused || '這組條件目前無法回測'; } else { BY[tid].res = res; BY[tid].shown = TRADE_PAGE; BY[tid].sel = null; }
+      if (res && res.ok === false) { BY[tid].res = null; BY[tid].err = res.refused || '這組條件目前無法回測'; } else { BY[tid].res = res; BY[tid].shown = TRADE_PAGE; BY[tid].sel = null; BY[tid].cmpEq = {}; BY[tid].tabs = null; BY[tid].rt = null; BY[tid].win = null; if (window.TwXBtK) window.TwXBtK.win = null; }
     } catch (e) { BY[tid].busy = false; BY[tid].prog = null; BY[tid].res = null; BY[tid].err = String((e && e.message) || e); }
     BY[tid].n = (BY[tid].n || 0) + 1;   // 第幾次回測完成（驗收靠它判斷「這一次」跑完了，不會讀到舊結果）
     if (tid === tabId()) { repaintProg(); repaintSet(); repaintRes(); }
@@ -377,6 +527,11 @@
       if (t.closest('#xbRun')) { if (t.closest('#xbRun').getAttribute('aria-disabled') === 'true') { const w = $('#xbWhy'); if (w) w.textContent = whyNo(); return; } run(); return; }
       if ((b = t.closest('#xbDetX'))) { unpick(); return; }
       if (t.closest('a')) return;   // 「個股頁」連結照常跳轉
+      if ((b = t.closest('[data-itab]'))) { st.itab = b.dataset.itab; const w = $('#xbIWrap'); if (w && st.res) w.innerHTML = infoHTML(st.res); return; }
+      if ((b = t.closest('[data-rx]'))) { closeTab(b.dataset.rx); return; }
+      if ((b = t.closest('#xbRTabs [data-rt]'))) { if (b.dataset.rt === 'all') showAll(); else pick(b.dataset.rt); return; }
+      if ((b = t.closest('[data-cmpx]'))) { rmCmp(b.dataset.cmpx); return; }
+      if (t.closest('#xbCmpAdd')) { addCmp(); return; }
       if ((b = t.closest('#xbTbl tbody tr[data-code]'))) { pick(b.dataset.code); return; }
       if (t.closest('#xbMore')) { st.shown += TRADE_PAGE; const r = $('#xbRes'); if (r) { const y = window.scrollY; repaintRes(); window.scrollTo(0, y); } }
     });
@@ -386,6 +541,7 @@
       else if (el.id === 'xbStart') { st.start = el.value; refreshRunBtn(); }
       else if (el.id === 'xbEnd') { st.end = el.value; refreshRunBtn(); }
     });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && e.target.id === 'xbCmpIn') { e.preventDefault(); addCmp(); } });
     document.addEventListener('input', (e) => {
       const el = e.target; if (!el.closest || !el.closest('#xbSet')) return; const st = S();
       const m = { xbDays: 'days', xbStop: 'stop', xbTake: 'take', xbMax: 'maxPos' }[el.id];
@@ -404,7 +560,7 @@
       if (root && window.MutationObserver) { obs = new MutationObserver(() => decorate()); obs.observe(root, { childList: true, subtree: true }); }
       drawChart(); recheck();
     },
-    refresh, _state: () => S(),
+    refresh, _state: () => S(), eqShow, _xs: XS, _cmpStat: () => S().cmpEq,
     /* 驗收用：把人造結果塞進目前頁籤的畫面（測警示旗標分支），不動引擎也不扣額度 */
     _inject(res) { const st = S(); st.res = res; st.err = ''; st.sig = JSON.stringify(conds()); st.n = (st.n || 0) + 1; repaintRes(); }
   };
