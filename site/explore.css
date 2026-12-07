@@ -785,3 +785,13 @@
 #v-explore .xb-itbl th:has(.xb-qx:not([hidden])),#v-explore .xb-itbl td:has(.xb-qx:not([hidden])){z-index:60}
 /* 第六輪 O：底部不再留 104px 空白躲客服鈕；改成清單下方的說明列右側讓出客服鈕寬度，文字不會被擋 */
 #v-explore .xb-4 .xb-list .xb-cnt,#v-explore .xb-4 .xb-list .xb-dact{margin-right:84px}
+
+/* 刪除分頁確認框（小型 modal） */
+.xp-dlg-back{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.5)}
+.xp-dlg{width:min(360px,100%);padding:20px;border:1px solid var(--line-2);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:0 16px 48px rgba(0,0,0,.4)}
+.xp-dlg h3{margin:0 0 8px;font-size:16px}
+.xp-dlg p{margin:0 0 16px;font-size:13.5px;color:var(--ink-2)}
+.xp-dlg-b{display:flex;justify-content:flex-end;gap:10px}
+.xp-dlg-b button{min-width:80px;height:40px;padding:0 16px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel-2,var(--panel));color:var(--ink);font-size:14px;cursor:pointer}
+.xp-dlg-b button.danger{background:#d8334a;border-color:#d8334a;color:#fff;font-weight:700}
+.xp-dlg-b button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}

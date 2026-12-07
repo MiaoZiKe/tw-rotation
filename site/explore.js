@@ -378,6 +378,19 @@
     ST.undo = null; ST.editing = null; closeMenu();
     location.hash = tabHash(t.id); return t;
   }
+  /* Andy 拍板：按 × 先跳確認框（站上沒有現成的，做小型 modal）；Esc／點遮罩＝取消、焦點預設在「取消」，確定才刪，刪後仍有「復原」提示列 */
+  function askDel(id) {
+    const t = XT().get(id); if (!t) return;
+    const old = document.getElementById('xpDelBox'); if (old) old.remove();
+    const back = document.createElement('div'); back.id = 'xpDelBox'; back.className = 'xp-dlg-back';
+    back.innerHTML = `<div class="xp-dlg" role="alertdialog" aria-modal="true" aria-labelledby="xpDelT" aria-describedby="xpDelD"><h3 id="xpDelT">刪除「${esc(t.name)}」？</h3><p id="xpDelD">此策略的條件設定會一併刪除</p><div class="xp-dlg-b"><button type="button" id="xpDelNo">取消</button><button type="button" id="xpDelYes" class="danger">刪除</button></div></div>`;
+    const prev = document.activeElement;
+    const close = () => { document.removeEventListener('keydown', kd, true); back.remove(); if (prev && prev.focus && prev.isConnected) prev.focus({ preventScroll: true }); };
+    const kd = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === $('#xpDelNo') ? $('#xpDelYes') : $('#xpDelNo')).focus(); } };
+    back.addEventListener('click', (e) => { if (e.target === back || e.target.id === 'xpDelNo') close(); else if (e.target.id === 'xpDelYes') { close(); delTab(id); } });
+    document.addEventListener('keydown', kd, true);
+    document.body.appendChild(back); $('#xpDelNo').focus();
+  }
   function delTab(id) {
     id = id || ST.tab; if (!id) return;
     const r = XT().remove(id); closeMenu(); if (!r) return;
@@ -655,7 +668,7 @@
     const t1 = e.target.closest('.xp-tb1[data-home], .xp-tb1[data-tab]'); if (t1) { if (Date.now() - lpFired < 700) return; closePop(); closeMenu(); const id = t1.dataset.tab || null; if (id !== ST.tab) location.hash = id ? tabHash(id) : HOME_HASH; return; }
     const hm = e.target.closest('.xpi[data-home]'); if (hm) { closePop(); closeMenu(); if (ST.tab) location.hash = HOME_HASH; else paintTabs(); return; }
     const tb = e.target.closest('.xpi[data-tab]'); if (tb) { closePop(); closeMenu(); if (tb.dataset.tab !== ST.tab) location.hash = tabHash(tb.dataset.tab); else paintTabs(); return; }
-    const xd = e.target.closest('.xp-x[data-xdel]'); if (xd) { delTab(xd.dataset.xdel); return; }
+    const xd = e.target.closest('.xp-x[data-xdel]'); if (xd) { askDel(xd.dataset.xdel); return; }
     if (e.target.closest('#xpNew')) { if (!XT().why()) newTab(); return; }
     /* ---- 主頁面向標頭的篩選標籤：點了只留該標籤的策略卡，再點取消；「全部」清除 ---- */
     const ht = e.target.closest('.xp-ht-b'); if (ht) { setHFace(ht.dataset.hface); return; }

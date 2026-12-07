@@ -127,7 +127,11 @@ def t_strat_v2_1205(b, base, code):
     pg.fill("#xpRename", "我的第二套"); pg.keyboard.press("Enter"); pg.wait_for_timeout(300)
     ok(f"{T} 雙擊改名後頁籤文字變「我的第二套」", pg.evaluate("() => document.querySelector('.xp-tb1.on .xpn').textContent") == "我的第二套", None)
     # 刪除這一頁 → 消失；復原放回原位
-    pg.click(".xp-tb1.on[data-tab] + .xp-x"); pg.wait_for_timeout(600)
+    pg.click(".xp-tb1.on[data-tab] + .xp-x"); pg.wait_for_timeout(300)
+    ok(f"{T} 點 × 先出現確認框、取消不刪", pg.evaluate("() => !!document.querySelector('#xpDelBox')"), None)
+    pg.click("#xpDelNo"); pg.wait_for_timeout(200)
+    ok(f"{T} 取消後分頁還在", pg.evaluate("() => !!document.querySelector('.xp-tb1.on[data-tab]')"), None)
+    pg.click(".xp-tb1.on[data-tab] + .xp-x"); pg.wait_for_timeout(300); pg.click("#xpDelYes"); pg.wait_for_timeout(600)
     d1 = pg.evaluate("() => ({ names: [...document.querySelectorAll('.xp-tbs .xp-tb1[data-tab]')].map(e => e.querySelector('.xpn').textContent), h: location.hash, undo: (document.querySelector('#xpUndo') || {}).textContent || '' })")
     ok(f"{T} 「⋯」→ 刪除這一頁 → 該頁消失、回主頁、出現「已刪除… 復原」：{d1['names']}／{d1['undo']}", "我的第二套" not in d1["names"] and d1["h"] == "#explore" and "已刪除" in d1["undo"] and "復原" in d1["undo"], d1)
     pg.click("#xpUndoGo"); pg.wait_for_timeout(600)
