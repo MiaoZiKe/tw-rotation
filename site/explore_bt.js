@@ -317,12 +317,12 @@
     const lines = (st.cmp || []).filter((c) => st.cmpEq[c] && st.cmpEq[c].eq).map((c) => ({ name: cmpLabel(c), type: 'line', showSymbol: false, data: st.cmpEq[c].eq, lineStyle: { width: 1.4, color: cmpCol(c), type: c === '0050' ? 'dashed' : 'solid' }, itemStyle: { color: cmpCol(c) } }));
     const opt = {
       animation: false, m4dz: false, timeGrid: false,
-      grid: [{ left: GRID_L, right: GRID_R, top: 10, height: mob ? '46%' : '48%' }, { left: GRID_L, right: GRID_R, top: mob ? '62%' : '65%', height: '15%' }],
+      grid: [{ left: GRID_L, right: GRID_R, top: 10, height: mob ? '46%' : '54%' }, { left: GRID_L, right: GRID_R, top: mob ? '62%' : '68%', height: mob ? '15%' : '16%' }],
       axisPointer: { link: [{ xAxisIndex: 'all' }] },
       tooltip: { trigger: 'axis', confine: true, axisPointer: { type: 'line', lineStyle: { color: mut, opacity: 0.6 } }, valueFormatter: (v) => (v == null ? '—' : Number(v).toFixed(2)) },
-      xAxis: [{ type: 'category', data: se.dates, gridIndex: 0, axisLabel: { show: false }, axisTick: { show: false }, boundaryGap: false }, { type: 'category', data: se.dates, gridIndex: 1, boundaryGap: false, axisLabel: { color: mut, fontSize: 11, hideOverlap: true, margin: 10 } }],
-      yAxis: [{ type: 'value', scale: true, gridIndex: 0, axisLabel: { color: mut, fontSize: 11, margin: 8, formatter: (v) => (Math.abs(v) >= 1000 ? String(Math.round(v)) : String(+Number(v).toFixed(1))) }, splitLine: { lineStyle: { opacity: .25 } } },
-        { type: 'value', gridIndex: 1, max: 0, splitNumber: 2, axisLabel: { color: mut, fontSize: 11, formatter: (v) => `${(v * 100).toFixed(0)}%` }, splitLine: { lineStyle: { opacity: .25 } } }],
+      xAxis: [{ type: 'category', data: se.dates, gridIndex: 0, axisLabel: { show: false }, axisTick: { show: false }, boundaryGap: false }, { type: 'category', data: se.dates, gridIndex: 1, boundaryGap: false, axisLabel: { color: mut, fontSize: mob ? 11 : 12, hideOverlap: true, margin: 10, alignMaxLabel: 'right', alignMinLabel: 'left' } }],
+      yAxis: [{ type: 'value', scale: true, gridIndex: 0, axisLabel: { color: mut, fontSize: mob ? 11 : 12, margin: 8, formatter: (v) => (Math.abs(v) >= 1000 ? String(Math.round(v)) : String(+Number(v).toFixed(1))) }, splitLine: { lineStyle: { opacity: .25 } } },
+        { type: 'value', gridIndex: 1, max: 0, splitNumber: 2, axisLabel: { color: mut, fontSize: mob ? 11 : 12, formatter: (v) => `${(v * 100).toFixed(0)}%` }, splitLine: { lineStyle: { opacity: .25 } } }],
       dataZoom: [{ type: 'slider', xAxisIndex: [0, 1], filterMode: 'filter', startValue: a0, endValue: b0, left: GRID_L, right: GRID_R, bottom: 4, height: mob ? 22 : 14, showDetail: false, brushSelect: false,
         borderColor: 'transparent', backgroundColor: 'rgba(155,168,196,.16)', fillerColor: 'rgba(143,178,242,.30)', handleSize: mob ? 30 : 18, handleStyle: { color: cy, borderColor: 'transparent' },
         dataBackground: { lineStyle: { opacity: 0 }, areaStyle: { opacity: 0 } }, selectedDataBackground: { lineStyle: { opacity: 0 }, areaStyle: { opacity: 0 } }, moveHandleSize: 0 }],
