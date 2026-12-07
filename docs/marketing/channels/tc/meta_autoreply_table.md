@@ -61,8 +61,8 @@
 | 1 | ic_flow | 晶片流程 | 謝謝留言！「一顆晶片從想法到量產，要過哪幾關」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-flow | 🆕🕒⚖️ |
 | 2 | ic_spec | 規格書 | 謝謝留言！「想清楚要做什麼：晶片的規格書」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-spec | 🆕🕒⚖️ |
 | 3 | ic_arch | 電路藍圖 | 謝謝留言！「畫藍圖：先分區，再用文字寫出電路，常用的買現成」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-arch | 🆕🕒⚖️ |
-| 4 | ic_verify | 驗證 | 謝謝留言！「反覆檢查：設計最花時間的一關」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-verify | 🆕🕒⚖️ |
-| 5 | ic_layout | 拉線 | 謝謝留言！「把藍圖排成電路圖：擺位置、拉線」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-layout | 🆕🕒⚖️ |
+| 4 | ic_verify | 晶片校對（保留「驗證」） | 謝謝留言！「反覆檢查：設計最花時間的一關」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-verify | 🆕🕒⚖️ |
+| 5 | ic_layout | 晶片排線（保留「拉線」） | 謝謝留言！「把藍圖排成電路圖：擺位置、拉線」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-layout | 🆕🕒⚖️ |
 | 6 | ic_signoff | 驗屋 | 謝謝留言！「交件前最後驗收：驗屋，順便預留體檢孔」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-signoff | 🆕🕒⚖️ |
 | 7 | ic_tapeout | 投片 | 謝謝留言！「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-tapeout | 🆕🕒⚖️ |
 | 8 | ic_bringup | 點亮 | 謝謝留言！「第一批晶片回來：點亮、找問題、改版」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-bringup | 🆕🕒⚖️ |

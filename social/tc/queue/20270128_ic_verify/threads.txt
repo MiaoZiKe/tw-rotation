@@ -1,0 +1,13 @@
+【主文】
+🔍 設計一顆晶片，最花時間的是什麼？答案常常不是畫，是檢查。
+
+藍圖寫完，要在電腦裡模擬很多狀況。像出書前校對，錯字抓得越晚越貴；晶片更狠，做出來才發現錯，就得重做光罩再跑一輪。產業文章指出，檢查占的工時最高可達七成（上限，不是平均）。檢查用的設計軟體，新思、益華、西門子都有在賣。
+
+留言「晶片校對」，我把完整解說回覆給你
+
+【第 1 則留言】
+出處（查證截至 2026/12/07）：
+・驗證、最高可達七成：SemiAnalysis https://newsletter.semianalysis.com/p/the-eda-primer-from-rtl-to-silicon、Siemens https://blogs.sw.siemens.com/verificationhorizons/
+・重做光罩：WikiChip https://en.wikichip.org/wiki/Respin
+・校對是我們的比喻
+影片為示意動畫，非實際比例；商標屬各公司所有。

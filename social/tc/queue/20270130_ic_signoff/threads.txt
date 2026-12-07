@@ -1,0 +1,16 @@
+【主文】
+🔍 電路圖排好了，能直接交給工廠嗎？還不行，要先過最後一關：簽核。
+
+要驗四件事：訊號會不會遲到、耗電有沒有超標、線和線有沒有靠太近、排出來的電路圖跟藍圖對不對得上。像交屋前驗屋，一項項打勾，全過才簽名；只要一項沒過，就不能交件。
+
+設計時還會先留測試用的電路，像牆上預留檢修孔，晶片做好以後要檢查，就從這裡下手；在哪一關放進去，各家做法不同（我們的整理）。
+
+留言「晶片驗收」，我把完整解說回覆給你
+
+【第 1 則留言】
+出處（查證截至 2026/12/06）：
+・簽核四項：Wikipedia https://en.wikipedia.org/wiki/Signoff_(electronic_design_automation)
+・間距、電路圖對照：Siemens EDA Calibre 部落格 https://blogs.sw.siemens.com/calibre/2025/10/06/design-rule-checking-in-todays-integrated-circuit-design-environment
+・可測試設計：新思科技 https://www.synopsys.com/glossary/what-is-design-for-test.html
+・驗屋、檢修孔是我們的比喻
+影片為示意動畫，非實際比例；商標屬各公司所有。

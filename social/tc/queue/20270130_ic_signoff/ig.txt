@@ -1,0 +1,24 @@
+🔍 電路圖排好了，能直接交給工廠嗎？
+
+還不行，要先過最後一關驗收，這一關叫簽核，要驗四件事：
+・訊號會不會遲到
+・耗電有沒有超標
+・線和線有沒有靠太近
+・排出來的電路圖，跟藍圖對不對得上
+
+像交屋前驗屋：水電、門窗一項項打勾，全過才簽名。晶片也一樣，只要一項沒過，就不能交件。
+
+設計時，還會先留一些測試用的電路，像在牆上預留檢修孔：晶片做好以後要檢查，就能從這裡下手（業界叫可測試設計）。這些電路在哪一關放進去，各家做法不同。
+
+驗收全過，檔案才能交給晶圓廠。
+
+留言「晶片驗收」，我把完整解說傳給你
+
+—
+出處（查證截至 2026/12/06）：
+・簽核＝交件前要通過的一系列驗證，含時序、耗電、製造規則（間距）、電路圖與設計對照＝Wikipedia〈Signoff (electronic design automation)〉https://en.wikipedia.org/wiki/Signoff_(electronic_design_automation)、Siemens EDA Calibre 部落格 https://blogs.sw.siemens.com/calibre/2025/10/06/design-rule-checking-in-todays-integrated-circuit-design-environment、Cadence 部落格 https://community.cadence.com/cadence_blogs_8/b/di/posts/tortoise-versus-hare-or-how-to-improve-your-time-to-tapeout-using-in-design-signoff
+・可測試設計＝設計時加入測試用電路（例如掃描鏈），讓做好的晶片能檢查內部＝新思科技〈What is Design for Test〉https://www.synopsys.com/glossary/what-is-design-for-test.html、Wikipedia〈Design for testing〉https://en.wikipedia.org/wiki/Design_for_testing
+・驗屋、檢修孔是我們的比喻
+影片為示意動畫，非實際比例；商標屬各公司所有。
+
+#科技透明圈 #IC設計 #晶片 #半導體

@@ -1,14 +1,14 @@
-# 總主控交接（2026-12-06 17:30 台北更新，備用）
+# 總主控交接（2026-12-06 18:40 台北更新，備用）
 
 本室 session_018gakVQmd7boUT35cKJ2c3M。Andy 尚未回覆「換／不換」總主控（先前說不換）。
 
 ## 現役
 | 角色 | session | 排程 |
 |---|---|---|
-| ②科技透明圈主控 第十棒 | session_018gakVSiiYncRCLR6HiuCVE | 監工 trig_011uVzjZ6wbrLuptx2QMAy4U、18:07 補發 trig_017dhyLJq72nknJ6Gi4k1ShQ、週一檢討 trig_01MSPeGFg8zRHUKiZjV3xpih |
+| ②科技透明圈主控 第十一棒 | session_018gakVT4rW3mMzje1BtoBEb | 監工 trig_011uVzjZ6wbrLuptx2QMAy4U、18:07 補發 trig_017dhyLJq72nknJ6Gi4k1ShQ、週一檢討 trig_01MSPeGFg8zRHUKiZjV3xpih |
 | ④談晴說礙主控 第二棒 | session_018gakVSegDHFfZ7wiJzysMT | 見登記表 |
-| ⑤網站主控 第七棒 | session_018gakVScAeDyzVyJr5JWLyV | 無 |
-| 用量監工 第四棒（sonnet） | session_018gakVSFYvJrX2i47acMweQ | trig_01XiLoAYNudPVW5FBjSmHnfm |
+| ⑤網站主控 第八棒 | session_018gakVSTqbCACMbdN8KogVc | 無 |
+| 用量監工 第五棒（sonnet） | session_018gakVV1FmpW5p5Q5q5JNYP | trig_01XiLoAYNudPVW5FBjSmHnfm |
 
 ②子室：見 ch2 交接檔最末段（IC-1～3 子室皆已封存；IC-3 已入佇列 2027-01-27；IC-2 入佇列中；IC-1 v2 待 Andy；Andy 已令 IC-4～6 開工，同時 ≤2）。②輪播 session_018gakVRukY2kw7Ci8xG7PvH。
 
@@ -20,3 +20,45 @@
 
 ## 換棒流程
 create_session → get_trigger→create_trigger（persistent_session_id 新室）→update_trigger 停用舊 → 新室更新 docs/ops/session_registry.json → 封存舊室。
+
+## 18:40 補記
+- IC-1 已入佇列（main 1b388bd8，approved 2027-01-25 18:00），兩間 IC-1 入佇列室已封存；②下一步問用量監工後開 IC-5。
+- 輪播第二棒 session_018gakVShSQFy4yBs6oaRcBa；舊輪播室 VRukY2 等 Andy 同意才封存。
+- IC-4 配音待 Andy 本人在 IC-4 室批准。
+- 7 天額度已回到 allowed。
+- 本室綁 5 排程：trig_016aEuATbSpxwmbQ6Kb1R4wf、trig_01XzuovA9wFyxnq2NaxYpv8X、trig_0182aXsBAKV5w2YiurCN69CR、trig_01SjG6GuwRvYAz8B6E2FEkAt、trig_013c1xib1zXHimNhWjgYSbiG；換棒時一起搬。
+
+## 22:50 現役（以此為準）
+| 角色 | session | 排程 |
+|---|---|---|
+| ②主控 第十三棒 | session_018gakVTBPv8jXt3yGLEjgku | trig_018udKtsj3VzDWDvDbG7j5nz、trig_01KbCGYZaBWJ1SKvhcxeaerp、trig_01TzrACMvpZY6AbceRRSLoBy |
+| ④主控 第二棒 | session_018gakVSegDHFfZ7wiJzysMT | 見登記表 |
+| ⑤主控 第九棒 | session_018gakVUstWMxWrSKrURN3YV | 無 |
+| 用量監工 第七棒 | session_018gakVSRCqSuZ8abhC7HmrY | trig_01KfTzxArpnbvQuapcxjTWmq |
+
+- ②子室：IC-7 session_018gakVRPYMkdoKB8iPqEx5B、鉤子修正室 session_018gakVTG4wuHi7k5c1FRA9s（hook-gate→IC-6 封面→IC-5、IC-4 重做）。
+- ⑤子室：選股 v2 第三輪 session_018gakVR88Py6J6SSY7Q7BFe。
+- 待 Andy 同意才封存（他看過的室）：②第十一棒 VT4rW3、②第十二棒 VRFMjL、⑤第八棒 VSTqbC、IC-4 室 VS3EFY、舊輪播 VRukY2。
+- 待 Andy：IC-6 新封面核准、IC-7 按允許、⑤選股 v2 預覽／法遵 8 項／回測門檻／截圖甲乙／Workers 付費、④12/7 rentcpi 甲乙（沒回照原稿）、總主控換不換。
+
+## 00:15 現役（以此為準，蓋過 22:50 段）
+- ②主控第十四棒 session_018gakVUrYe1nc2Pd3rj5smu（排程 trig_01NrDu2aezcYFogg2ainb88u、trig_01UKhfYzsAHDUWiC4QL6PWn5、trig_013qcTjjbSXWGkWQd2t3cnzs）；子室 IC-7 VRPYMk、鉤子修正室 VTG4wu。
+- ⑤主控第十棒 session_018gakVTvnrVQGsU7bGZcyb1；子室選股 v2 VR88Py。
+- ④主控 session_018gakVSegDHFfZ7wiJzysMT；用量監工第七棒 session_018gakVSRCqSuZ8abhC7HmrY（trig_01KfTzxArpnbvQuapcxjTWmq）。
+- Andy 已令各頻道沒用的聊天室關閉，已全數封存（含 5 間 Andy 個人問答，可解除封存救回）；保留「AI 辦公室收件 CEO」session_018gakVR9GMmyV91M26DzgTQ。
+- 待 Andy：IC-5／IC-4 重做片耳聽與語速、音高裁示；IC-7 允許重配；⑤選股 v2 等；④12/7 rentcpi 甲乙；總主控換不換（本室已逾 25 萬）。
+- 12-06 雲端硬碟備份已同步（daf473ff6）。
+
+## 12-07 15:00 現役（以此為準）
+
+| 角色 | session | 排程 |
+|---|---|---|
+| ②主控 第十七棒 | session_018gakVTcz38xBss5FW3q1xN | trig_01NvP1ekX1vHPKmjtTdnei2v、trig_0111mAJyXaLc6x4BfM2wxDtp、trig_01CH6RRBB2BtN52Smpi3bjpi |
+| ②IC-8 第五棒 | session_018gakVUF9QWtMoLDRSxEySX | — |
+| ②輪播 第三棒 | session_018gakVTxbkZnjEvdyYTzwwV | — |
+| ④主控（停擺，Andy 12-07 10:31） | session_018gakVSegDHFfZ7wiJzysMT | 四條已停用，post_quota live=false |
+| ⑤主控 第十二棒 | session_018gakVTfvPrCA7GquX4tpzd | 無 |
+| 用量監工 第十棒 | session_018gakVRnGb8KBrbf1grAvRM | trig_01GwMFMbwozSBVuk6JQmaoZo |
+| 總主控 | session_018gakVQmd7boUT35cKJ2c3M | 五條（見登記表「主控」） |
+
+待 Andy：①選股 v2 第五輪「可以上」（對照 docs/site_plan/explore_v2_1206/r5_對照.html，預覽 /preview/explore-v2/）②② 週報候選題 1～4 ③輪播四項（docs/marketing/channels/tc/carousel_handoff_view_20261207.html 第六節）④在總主控室說「封存」：⑤第十一棒 VVGK8z、②第十六棒 VVCFZi、⑤第十棒 VTvnrV、②第十五棒 VVY2gw、②第十四棒 VUrYe1、鉤子修正室 VTG4wu ⑤說「換」換總主控。
