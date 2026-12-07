@@ -71,69 +71,12 @@
         {
           "url": "https://openapi.twse.com.tw/v1/fund/MI_QFIIS_sort_20",
           "http": 200,
-          "head": "[ {\"Rank\":\"1\",\"Code\":\"2923\",\"Name\":\"鼎固-KY\",\"ShareNumber\":\"1740296982\",\"AvailableShare\":\"7235419\",\"SharesHeld\":\"1733061563\",\"AvailableInvestPer\":\"0.41\",\"SharesHeldPer\":\"99.58\",\"Upperlimit\":\"100.00\"}, {"
-        },
-        {
-          "url": "https://openapi.twse.com.tw/v1/fund/MI_QFIIS_sort_20",
-          "cols": [
-            "Rank",
-            "Code",
-            "Name",
-            "ShareNumber",
-            "AvailableShare",
-            "SharesHeld",
-            "AvailableInvestPer",
-            "SharesHeldPer",
-            "Upperlimit"
-          ],
-          "n": 20
+          "head": "æè¡,è­å¸ä»£è,è­å¸åç¨±,ç¼è¡è¡æ¸,å¤è³åé¸è³å°å¯æè³è¡æ¸,å¨é«å¤è³åé¸è³ææè¡æ¸,å¨é«å¤è³åé¸è³å°å¯æè³æ¯ç,å¨é«å¤è³åé¸è³æè¡æ¯ç,æ³ä»¤æè³"
         },
         {
           "market": "上市",
           "rows": 0,
           "parts": []
-        },
-        {
-          "url": "https://www.tpex.org.tw/openapi/swagger.json",
-          "http": 200,
-          "head": "{\"openapi\":\"3.0.0\",\"info\":{\"description\":\"\\u672c\\u5e73\\u81fa\\u63d0\\u4f9b\\u6ac3\\u6aaf\\u8cb7\\u8ce3\\u5e02\\u5834\\u8cc7\\u6599\\u670d\\u52d9API\\uff0c\\u5305\\u542b\\u4e0a\\u6ac3\\u3001\\u8208\\u6ac3\\u3001\\u5275\\u6ac"
-        },
-        {
-          "swagger": "https://www.tpex.org.tw/openapi/swagger.json",
-          "n_paths": 225,
-          "fund_paths": [
-            "/tpex_opfund_latest",
-            "/tpex_opfund_market_highlight",
-            "/tpex_opfund_recommended_dealer"
-          ]
-        },
-        {
-          "swagger_path": "/tpex_3insti_qfii",
-          "summary": "上櫃僑外資及陸資持股比例排行表"
-        },
-        {
-          "swagger_path": "/tpex_3insti_qfii_industry",
-          "summary": "上櫃各類股僑外資及陸資持股比例表"
-        },
-        {
-          "swagger_path": "/tpex_3insti_daily_trading",
-          "summary": "上櫃股票三大法人買賣明細資訊"
-        },
-        {
-          "swagger_path": "/tpex_3insti_dealer_trading",
-          "summary": "上櫃股票自營商買賣超彙總表"
-        },
-        {
-          "swagger_path": "/tpex_3insti_summary",
-          "summary": "上櫃股票三大法人買賣金額彙總表"
-        },
-        {
-          "swagger_path": "/tpex_3insti_trading",
-          "summary": "上櫃股票投信買賣超彙總表"
-        },
-        {
-          "swagger_path": "/tpex_3insti_qfii_trading",
-          "summary": "上櫃股票外資及陸資買賣超彙總表"
         },
         {
           "url": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
@@ -176,16 +119,16 @@
       "seconds": 0.3
     },
     "inst_daily": {
-      "stored": 465
+      "stored": 154
     },
     "institutional_codes": {
-      "requested": 467,
-      "returned": 465
+      "requested": 382,
+      "returned": 154
     },
     "finmind.institutional": {
       "ok": true,
-      "rows": 465,
-      "seconds": 78.4
+      "rows": 154,
+      "seconds": 29.2
     },
     "inst_flags": {
       "rebuild": true,
@@ -207,7 +150,7 @@
       "inst_daily": {
         "label": "個股三大法人",
         "latest": "2026-12-07",
-        "rows": 1334,
+        "rows": 1488,
         "median": 2223.5,
         "status": "pending",
         "reason": "thin"
@@ -249,10 +192,10 @@
     "warn_labels": []
   },
   "warn": [],
-  "started_at": "2026-12-07T08:51:02.918278+00:00",
-  "finished_at": "2026-12-07T08:52:43.695721+00:00",
-  "duration_seconds": 100.8,
+  "started_at": "2026-12-07T09:32:26.373887+00:00",
+  "finished_at": "2026-12-07T09:34:05.278677+00:00",
+  "duration_seconds": 98.9,
   "trade_date": "2026-12-07",
   "complete": true,
-  "finmind_budget_left": 35
+  "finmind_budget_left": 0
 }
