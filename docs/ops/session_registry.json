@@ -58,17 +58,17 @@
    "children": {}
   },
   "②頻道主控": {
-   "session_id": "session_018gakVVCFZitJpUBa2qJRPY",
-   "since": "2026-12-07T02:20+08:00",
+   "session_id": "session_018gakVTcz38xBss5FW3q1xN",
+   "since": "2026-12-07T11:10+08:00",
    "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
    "children": {
     "②輪播第三棒": "session_018gakVTxbkZnjEvdyYTzwwV（12-07 02:26 開，sonnet，用量監工第八棒放行；增量 15 萬換、上限 22 萬；Andy 排題前不動工）",
     "②IC-8 製作第三棒": "session_018gakVQprLfWQ5Yh9HrKyYf（12-07 11:04 開，sonnet，開在 ai-mp4 claude/tech-ic-tapeout-logo；待核准表由②主控代登記）"
    },
    "triggers": {
-    "trig_01Ffup9KNcpEq2m9LEGPDipJ": "②發文監工 17:47／18:47／22:47",
-    "trig_01FmVEEu6Jk5t3ERinhbXa93": "②到點補發 18:07",
-    "trig_01DAMjefrCTyRLoydiWcHc2Y": "②每週一檢討會 10:07"
+    "trig_01NvP1ekX1vHPKmjtTdnei2v": "②發文監工 17:47／18:47／22:47",
+    "trig_0111mAJyXaLc6x4BfM2wxDtp": "②到點補發 18:07",
+    "trig_01CH6RRBB2BtN52Smpi3bjpi": "②每週一檢討會 10:07"
    },
    "previous": [
     "session_018gakVVY2gwaMtWUGrQnan7（第十五棒，前文約 24 萬交棒，12-07 封存）",
@@ -87,7 +87,8 @@
     "session_018gakVSiiYncRCLR6HiuCVE（第十棒，前文約 24 萬交棒，12-06 封存；舊排程 trig_011uV…／trig_017dh…／trig_01MSP… 已停用）",
     "session_018gakVT4rW3mMzje1BtoBEb（第十一棒，前文到上限交棒，12-06 封存；舊排程 trig_012Ao…／trig_015QX…／trig_01BrF… 已由總主控改綁第十二棒）",
     "session_018gakVRFMjLg1bw51pp4H4s（第十二棒，前文約 23.5 萬交棒，12-06 封存；三個排程已由總主控改綁第十三棒）",
-    "session_018gakVTBPv8jXt3yGLEjgku（第十三棒，12-07 封存；三個排程已由總主控改綁第十四棒）"
+    "session_018gakVTBPv8jXt3yGLEjgku（第十三棒，12-07 封存；三個排程已由總主控改綁第十四棒）",
+    "session_018gakVVCFZitJpUBa2qJRPY（第十六棒，前文約 22.5 萬交棒，12-07 封存；三個排程已由總主控改綁第十七棒）"
    ],
    "video_rooms_rule": "2026-12-05 Andy：一個影片主題一個子聊天室，Andy 核准後封存；同時製作室最多 3 個；依序開 S-04→S-07；TTS 由②主控統一配給",
    "archived_children": {
@@ -120,12 +121,12 @@
     "②字幕去英文": "session_018gakVS8fRUHXVp4Qh73nN2（Andy 改裁「需要英文備註」，已停手，總主控封存）",
     "②IC-7 入佇列": "session_018gakVRq1YLPaojTDQTa4N2（c03add7a1 兩站 ✅，approved 2027-01-31 18:00；12-07 請總主控封存）",
     "②IC-8 製作第一棒": "session_018gakVRwhs15ohJBDV6jpyn（讀規範達換棒線未開做，交接 8068a75e3，請總主控封存）",
-    "②IC-8 製作第二棒": "session_018gakVQnNmAbNtLvwwveDS2（念稿 v1 推 main，15 萬交棒，請總主控封存）"
+    "②IC-8 製作第二棒": "session_018gakVQnNmAbNtLvwwveDS2（念稿 v1 推 main，15 萬交棒，已封存）"
    },
    "child_triggers": {
     "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
    },
-   "note": "12-06 16:05 第九棒接手；排程三個新建改綁、舊三個已停用；子室已通知改向本室回報"
+   "note": "12-07 第十七棒接手；排程三個由總主控新建改綁、舊三個已停用；子室已通知改向本室回報"
   },
   "④頻道主控": {
    "session_id": "session_018gakVSegDHFfZ7wiJzysMT",
