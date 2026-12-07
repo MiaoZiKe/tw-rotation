@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-08T00:07:06+08:00",
+  "checked_at": "2026-12-08T07:00:06+08:00",
   "today": "2026-12-08",
   "expected_price_date": "2026-12-07",
   "is_trading_day": true,
@@ -17,9 +17,12 @@
       "status": "pending",
       "gates": {
         "run": {
-          "ok": false,
-          "why": "social-live 窗口內沒有成功的執行（找到 0 次）",
-          "evidence": [],
+          "ok": true,
+          "why": "social-live 今天有成功執行 2 次",
+          "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47936964366",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47928900883"
+          ],
           "busy": false,
           "hard": false
         },
@@ -82,9 +85,9 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "daily.yml 今天有成功的 price／full 輪 4 次",
+          "why": "daily.yml 今天有成功的 price／full 輪 5 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47832810638"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47917689281"
           ],
           "busy": false,
           "hard": false,
@@ -271,9 +274,9 @@
           "ok": true,
           "why": "pages.yml 今天有成功執行 48 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47861871311",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47843335282",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47815048054"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47928877111",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47861876504",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47861871311"
           ],
           "busy": false,
           "hard": false
