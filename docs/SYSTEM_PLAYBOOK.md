@@ -80,13 +80,14 @@
 | `docs/tc/schema.md` | 科技透明圈 資料格式（site/tc/json/<產業id>.json） | 2026-11-23 |
 | `docs/weekly/2026-W45.md` | 網站週報 | 2026-11-23 |
 
-## C. 前端與 UI 規範（16 份）
+## C. 前端與 UI 規範（17 份）
 
 | 路徑（tw-rotation／main） | 管什麼 | 最後更新 |
 |---|---|---|
 | `docs/andy_ui_rules.md` | Andy 全部介面修正條目（第〇節 17 條） | 2026-11-23 |
 | `docs/style_guide.md` | 網站預設風格規範 | 2026-11-23 |
 | `docs/chart_library.md` | 圖表庫 A～E 款（附 docs/chart_library/*.png） | 2026-11-23 |
+| `docs/diagram_specs/_TEMPLATE.md` | 圖解規格書範本（先寫規格再開畫） | 2026-11-23 |
 | `docs/design_system_v2.md` | 設計系統 v2（Design System v2）：版面、字級、熱力圖、輪動時鐘、資金去向、同意條款與導覽 | 2026-11-23 |
 | `docs/design_title_icons.md` | 卡片標題小圖示（設計系統的一節） | 2026-11-23 |
 | `docs/mobile_ia.md` | 手機資訊架構：一屏可讀性稽核與改版（`docs/mobile_ia.md`） | 2026-11-23 |
@@ -337,10 +338,11 @@
 | `docs/marketing/channels/healing/templates_tqsa_v3/video/v9/SCRIPT_FORMAT.md` | ④影片 v9 腳本格式與插畫規範 | 2026-11-23 |
 | `docs/marketing/channels/healing/video_rules.md` | ④影片規則 30～33 彙整＋影片工具與半成品現況 | 2026-11-26 |
 
-## G. 影片製作（本 repo 內的規範）（17 份）
+## G. 影片製作（本 repo 內的規範）（18 份）
 
 | 路徑（tw-rotation／main） | 管什麼 | 最後更新 |
 |---|---|---|
+| `docs/anim/bibi_unit/README.md` | 比比動畫單位交付索引 | 2026-10-16 |
 | `docs/marketing/video_1010/bibi_host_spec.md` | 影片 v3/v4 腳本、版面規則(layout_rules 不重疊)、比比主持規格 | 2026-11-23 |
 | `docs/marketing/video_1010/compliance_check.md` | 影片 v3/v4 腳本、版面規則(layout_rules 不重疊)、比比主持規格 | 2026-11-23 |
 | `docs/marketing/video_1010/layout_rules.md` | 影片 v3/v4 腳本、版面規則(layout_rules 不重疊)、比比主持規格 | 2026-11-23 |
@@ -359,7 +361,7 @@
 | `docs/anim/README.md` | 動畫總說明 | 2026-11-23 |
 | `docs/anim/bibi_library/index.md` | 比比素材庫總表 | 2026-11-23 |
 
-## H. 組織與對話管理（14 份）
+## H. 組織與對話管理（16 份）
 
 | 路徑（tw-rotation／main） | 管什麼 | 最後更新 |
 |---|---|---|
@@ -368,6 +370,8 @@
 | `docs/ops/token_saving.md` | 省 token 五條＋用量監工（Andy 11-27） | 2026-11-27 |
 | `docs/ops/andy_comm_rules.md` | 跟 Andy 溝通規則、聊天室三層格式（第〇節，Andy 12-05） | 2026-12-05 |
 | `docs/ops/session_registry.json` | 現役聊天室 id 登記表（總主控、頻道主控、子聊天室） | 2026-12-05 |
+| `docs/ops/child_session_template.md` | 開子聊天室範本、影片室做到完才關（Andy 12-07） | 2026-12-07 |
+| `docs/ops/ceo_handoff_20261206.md` | 總主控換對話交接檔 | 2026-12-07 |
 | `docs/marketing/channels/handoff/healing_20261127.md` | 頻道④換對話交接檔 | 2026-11-27 |
 | `docs/marketing/channels/handoff/ch1_20261127.md` | 頻道①換對話交接檔 | 2026-11-27 |
 | `docs/marketing/channels/handoff/ch1_20261122.md` | 主控與各頻道換對話交接檔（含最新規則） | 2026-11-23 |
