@@ -69,3 +69,13 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - 12-07 Andy「照建議」（回聊天室上限評估 docs/ops/context_limit_eval_20261207.html）：子室 15 萬起不接新工作、做完手上這件再換、硬上限 30 萬；主控維持 25 萬。已改 context_guard.py、token_saving.md，已通知用量監工、②、⑤。
 - 進行中：「砍開工成本」量測（已請用量監工量新室起始前文），量完逐格告訴 Andy 哪些連接器可關。
 - 待 Andy：②週報候選題（andy_pending_20261207.html）、輪播四項（Andy 的「照建議」不是回輪播）、封存 2 間。
+
+## 12-07 17:52 新總主控（session_018gakVSSJKhxiNpQwSkNqoi）接手，補舊室 16:40 後
+- 主控 5 排程已改綁本室（trig_01F7Qd…／trig_011CTW…／trig_014kVQ…／trig_01Bhbk…／trig_01GmmS…），舊 5 條停用；登記表已更新。
+- ②第十八棒 session_018gakVSqowBLHsTqFRC2TxF；IC-8 第七棒 Opus session_018gakVQiy8CsdsRmvXQje5W（第六棒 VTBwQU sonnet 一直問 Andy 被換掉）。Andy 17:50「影片這週做到IC-8就好」：本週不開②新影片室。
+- Andy 新規已入 CLAUDE.md（main 89cee632）：問題必附避免方法；開子室照 docs/ops/child_session_template.md（預設 Opus、規則內自決）。
+- 上限：子室 15 萬起不接新工作、做完手上這件再換、硬上限 30 萬；主控 25 萬。
+- ⑤第十三棒 VTeUaP 已 23.1 萬，到 25 萬請總主控開第十四棒（照它交接檔最後兩段；選股 v2 第六輪已合併 claude/explore-v2-r6 未推預覽、第七輪 R～V 在 claude/explore-v2-r7），開完改綁它的排程、更新登記表。
+- 用量監工第十棒 VRnGb8 18:13 巡檢回報「新室起始前文」量測 → 據此做「砍開工成本」HTML：逐格告訴 Andy 哪些連接器可關、要點哪裡。
+- ②發文：12-07 光阻篇 17:05 已發、12-08 光阻第二篇 18:00 已排，已報 Andy。
+- 待 Andy：說「封存」→ ②第十七棒 VTcz38、IC-8 第五棒 VUF9QW、IC-8 第六棒 VTBwQU、舊總主控 VS7ht3；②候選題（docs/marketing/channels/tc/andy_pending_20261207.html）；輪播四項。
