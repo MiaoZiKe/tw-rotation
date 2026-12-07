@@ -1,6 +1,6 @@
 {
  "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
- "updated_at": "2026-12-07T10:46+08:00",
+ "updated_at": "2026-12-07T11:05+08:00",
  "roles": {
   "主控": {
    "session_id": "session_018gakVQmd7boUT35cKJ2c3M",
@@ -63,7 +63,7 @@
    "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
    "children": {
     "②輪播第三棒": "session_018gakVTxbkZnjEvdyYTzwwV（12-07 02:26 開，sonnet，用量監工第八棒放行；增量 15 萬換、上限 22 萬；Andy 排題前不動工）",
-    "②IC-8 製作第二棒": "session_018gakVQnNmAbNtLvwwveDS2（12-07 10:45 開，sonnet；只讀 handoff_ic8.md 開工）"
+    "②IC-8 製作第三棒": "session_018gakVQprLfWQ5Yh9HrKyYf（12-07 11:04 開，sonnet，開在 ai-mp4 claude/tech-ic-tapeout-logo；待核准表由②主控代登記）"
    },
    "triggers": {
     "trig_01Ffup9KNcpEq2m9LEGPDipJ": "②發文監工 17:47／18:47／22:47",
@@ -119,7 +119,8 @@
     "②輪播第二棒": "session_018gakVShSQFy4yBs6oaRcBa（已封存）",
     "②字幕去英文": "session_018gakVS8fRUHXVp4Qh73nN2（Andy 改裁「需要英文備註」，已停手，總主控封存）",
     "②IC-7 入佇列": "session_018gakVRq1YLPaojTDQTa4N2（c03add7a1 兩站 ✅，approved 2027-01-31 18:00；12-07 請總主控封存）",
-    "②IC-8 製作第一棒": "session_018gakVRwhs15ohJBDV6jpyn（讀規範達換棒線未開做，交接 8068a75e3，請總主控封存）"
+    "②IC-8 製作第一棒": "session_018gakVRwhs15ohJBDV6jpyn（讀規範達換棒線未開做，交接 8068a75e3，請總主控封存）",
+    "②IC-8 製作第二棒": "session_018gakVQnNmAbNtLvwwveDS2（念稿 v1 推 main，15 萬交棒，請總主控封存）"
    },
    "child_triggers": {
     "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
