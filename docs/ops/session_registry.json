@@ -86,13 +86,12 @@
    "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
    "children": {
     "②輪播第三棒": "session_018gakVTxbkZnjEvdyYTzwwV（12-07 02:26 開，sonnet，用量監工第八棒放行；增量 15 萬換、上限 22 萬；Andy 排題前不動工）",
-    "②IC-8 製作第八棒": "session_018gakVV6He27WwDB6DW8ysk（12-07 18:17 第十九棒開，Opus；AI-Mp4 claude/tech-ic-bringup @ d081af0 起；修 r6 剩 5 項畫面，不重配，審片 ≥8 才渲染）"
+    "②IC-8 製作第八棒": "session_018gakVV6He27WwDB6DW8ysk（12-07 19:57 交件 ✅：審片 r8 8.0、渲染 run 47811598862 全過、55.6 秒，已傳 Andy；續做配音三項修正，做完再封存）"
    },
    "triggers": {
     "trig_01Sgec3uanMSzof16sPfUoKf": "②發文監工 17:47／18:47／22:47",
     "trig_01QxeF4zHE3Bz95WgeENeEPU": "②到點補發 18:07",
-    "trig_01RaJEbiP3WJooPpnHC34Xkc": "②每週一檢討會 10:07",
-    "trig_01A5qzSUqwVZx6FgcLVLSqwR": "②追 IC-8 第八棒進度（12-08 16:05 一次性）"
+    "trig_01RaJEbiP3WJooPpnHC34Xkc": "②每週一檢討會 10:07"
    },
    "previous": [
     "session_018gakVUPNknVjkpQyj132Uh（第十九棒，前文約 24 萬交棒，12-07 19:10 換第二十棒；三個排程由總主控改綁、IC-8 提醒 trig_01URU7… 已停用改綁 trig_01A5qz…）",
@@ -162,6 +161,7 @@
    "child_model_rule": "12-07 Andy：②子室預設 Opus（sonnet 遇事停下來問 Andy）",
    "week_rule": "12-07 17:50 Andy：「影片這週做到IC-8就好」→ 本週（～12-13）只完成 IC-8；IC-9、T-1～T-8 下週一檢討會後才開室，本週不開新影片室",
    "previous_triggers": [
+    "trig_01A5qzSUqwVZx6FgcLVLSqwR（②追 IC-8 一次性提醒，IC-8 已交件，12-07 停用）",
     "trig_01KVTZT7e8NguAjZFDaTUbVt（②發文監工，12-07 第二十棒接手時停用）",
     "trig_01FfFwoks2teUU6rwKse9H2T（②到點補發，12-07 第二十棒接手時停用）",
     "trig_01ETbmusEqdDMHfWjtRTUUST（②每週一檢討會，12-07 第二十棒接手時停用）",
