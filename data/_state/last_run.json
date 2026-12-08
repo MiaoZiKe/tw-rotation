@@ -3,10 +3,10 @@
     "twse.price_daily": {
       "ok": true,
       "rows": 1342,
-      "seconds": 1.6
+      "seconds": 2.4
     },
     "price_daily": {
-      "stored": 2359
+      "stored": 0
     },
     "twse.valuation": {
       "ok": true,
@@ -14,7 +14,7 @@
       "seconds": 0.2
     },
     "valuation_daily": {
-      "stored": 1087
+      "stored": 0
     },
     "twse.index": {
       "ok": true,
@@ -22,7 +22,7 @@
       "seconds": 0.2
     },
     "index_daily": {
-      "stored": 266
+      "stored": 0
     },
     "twse.market": {
       "ok": true,
@@ -30,56 +30,48 @@
       "seconds": 0.2
     },
     "market_daily": {
-      "stored": 1
+      "stored": 0
     },
     "tpex.price_daily": {
       "ok": true,
       "rows": 1016,
-      "seconds": 16.1
+      "seconds": 11.0
     },
     "mis.date_check": {
       "mis_date": "2026-12-08",
       "openapi_date": "2026-12-07",
-      "lake_latest": "2026-12-07",
-      "twse_rows_on_mis_date": 0,
+      "lake_latest": "2026-12-08",
+      "twse_rows_on_mis_date": 1343,
       "min_needed": 800,
       "session_closed": true,
-      "will_fill": true
+      "will_fill": false
     },
     "mis.price_snapshot": {
       "ok": true,
-      "rows": 2359,
-      "seconds": 51.3
-    },
-    "mis.market_snapshot": {
-      "ok": true,
-      "rows": 1,
-      "seconds": 0.4
+      "rows": 0,
+      "seconds": 6.3,
+      "skipped": "mis 2026-12-08 不用補：上市已有 1343 檔"
     },
     "intraday.since": {
-      "since": "2026-12-07T13:00:00+08:00",
+      "since": "2026-12-08T13:00:00+08:00",
       "codes": 2047,
       "skipped_no_data": 0,
       "period": "8d",
-      "lake_last": "2026-12-07T13:00:00+08:00",
+      "lake_last": "2026-12-08T13:00:00+08:00",
       "got_codes": 2044,
-      "rows": 9155
+      "rows": 0
     },
     "yahoo.intraday_60m": {
       "ok": true,
-      "rows": 9155,
-      "seconds": 130.0
-    },
-    "intraday_60m": {
-      "stored": 9155
+      "rows": 0,
+      "seconds": 134.5,
+      "skipped": "Yahoo 回 2044 檔、都已在湖裡（湖最後一根 2026-12-08T13:00:00+08:00），沒有新的 60 分 K"
     },
     "yahoo.index_intraday": {
       "ok": true,
-      "rows": 46,
-      "seconds": 0.6
-    },
-    "index_intraday": {
-      "stored": 840
+      "rows": 0,
+      "seconds": 0.6,
+      "skipped": "Yahoo 回 138 列、都已在湖裡，沒有新的 60／15 分 K"
     },
     "tape.collect": {
       "ok": true,
@@ -90,26 +82,31 @@
     "mis.index_minute": {
       "ok": true,
       "rows": 840,
-      "seconds": 1.4
+      "seconds": 3.1
+    },
+    "index_intraday": {
+      "stored": 0
     },
     "news.collect": {
       "ok": true,
-      "rows": 36,
-      "seconds": 84.9
+      "rows": 125,
+      "seconds": 2.7
     },
     "news": {
-      "stored": 36
+      "stored": 102
     },
     "news.broker_views": {
       "ok": true,
-      "rows": 0,
-      "seconds": 0.0,
-      "skipped": "36 則新聞中沒有帶目標價的券商引述"
+      "rows": 3,
+      "seconds": 0.0
+    },
+    "broker_views": {
+      "stored": 3
     },
     "mops.material_news": {
       "ok": true,
       "rows": 90,
-      "seconds": 1.9
+      "seconds": 3.3
     },
     "material_news": {
       "stored": 0
@@ -117,10 +114,10 @@
     "risk.punish": {
       "ok": true,
       "rows": 22,
-      "seconds": 0.6
+      "seconds": 1.0
     },
     "risk_punish": {
-      "stored": 3
+      "stored": 0
     },
     "risk.notice": {
       "ok": true,
@@ -136,7 +133,7 @@
       "seconds": 0.8
     },
     "index_ohlc": {
-      "stored": 2
+      "stored": 0
     },
     "finmind.futures_ohlc": {
       "ok": true,
@@ -149,10 +146,7 @@
       "seconds": 0.2
     },
     "inst_market_daily": {
-      "stored": 1
-    },
-    "inst_market_first": {
-      "stored": 1
+      "stored": 0
     },
     "margin_total": {
       "stored": 0
@@ -162,14 +156,14 @@
       "rows": 6
     },
     "fut_inst": {
-      "stored": 9
+      "stored": 0
     },
     "mktfut.fut_inst": {
       "ok": true,
       "rows": 63
     },
     "fut_oi": {
-      "stored": 3
+      "stored": 0
     },
     "mktfut.fut_oi": {
       "ok": true,
@@ -177,11 +171,9 @@
     },
     "optivx.daily": {
       "ok": true,
-      "rows": 1,
-      "seconds": 0.5
-    },
-    "opt_ivx": {
-      "stored": 1
+      "rows": 0,
+      "seconds": 0.0,
+      "skipped": "湖裡已到 2026-12-08（今天 2026-12-08），窗內已處理過，不用再抓"
     },
     "margin_total_otc": {
       "stored": 0
@@ -206,7 +198,6 @@
   "gaps": [],
   "rebuilt": [],
   "phase": "price",
-  "provisional_date": "2026-12-08",
   "index_minute_days": {
     "FUT": [
       "2026-12-08"
@@ -218,9 +209,9 @@
       "2026-12-08"
     ]
   },
-  "started_at": "2026-12-08T07:12:16.033320+00:00",
-  "finished_at": "2026-12-08T07:39:18.376861+00:00",
-  "duration_seconds": 1622.3,
+  "started_at": "2026-12-08T07:55:12.611184+00:00",
+  "finished_at": "2026-12-08T08:28:19.243016+00:00",
+  "duration_seconds": 1986.6,
   "trade_date": "2026-12-07",
   "complete": true,
   "freshness": {
@@ -271,7 +262,7 @@
     "warn_labels": []
   },
   "warn": [],
-  "finmind_budget_left": 435,
+  "finmind_budget_left": 436,
   "tables": [
     {
       "table": "price_daily",
@@ -345,8 +336,8 @@
     },
     {
       "table": "paper/ledger",
-      "rows": 206,
-      "latest": "2026-12-07"
+      "rows": 213,
+      "latest": "2026-12-08"
     },
     {
       "table": "paper/satellite",
@@ -355,23 +346,23 @@
     },
     {
       "table": "paper/e2sat_holdings",
-      "rows": 255,
-      "latest": "2026-12-07"
+      "rows": 262,
+      "latest": "2026-12-08"
     },
     {
       "table": "paper/swing_signals",
-      "rows": 52,
-      "latest": "2026-12-07"
+      "rows": 60,
+      "latest": "2026-12-08"
     },
     {
       "table": "paper/swing_holdings",
-      "rows": 22,
-      "latest": "2026-11-05"
+      "rows": 24,
+      "latest": "2026-12-08"
     },
     {
       "table": "paper/swing_watch",
-      "rows": 472,
-      "latest": "2026-12-07"
+      "rows": 495,
+      "latest": "2026-12-08"
     },
     {
       "table": "risk_notice",
@@ -425,12 +416,12 @@
     },
     {
       "table": "news",
-      "rows": 17201,
+      "rows": 17303,
       "latest": "2026-12-08"
     },
     {
       "table": "broker_views",
-      "rows": 444,
+      "rows": 447,
       "latest": "2026-12-08"
     },
     {
