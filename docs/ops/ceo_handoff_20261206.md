@@ -116,3 +116,8 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - 02:30 ⑤第十四棒 VRo7SN 23.3 萬交棒（交接 2dfc25947）→ 總主控開第十五棒 session_018gakVSbhNQcC6Y5pgHzQJQ；⑤無排程不需改綁；十四棒待封存。
 - 12-08 11:15 Andy 在舊總主控 VSSJKh 室：②監控降頻→用量監工 trig_015KCD… 已改每 4 小時（10/14/18/22:13）＋第 0 步「無影片室在做就結束」，已核對 ✅，CLAUDE.md 第 48 行同步；①問「換棒改 /clear 好不好」→ 待 Andy 回覆同意後改 andy_comm_rules＋child_session_template。
 - 12-08 11:40 Andy（經舊室 VSSJKh 轉）①砍開工成本：CLAUDE.md 開工不准整份讀 HANDOFF／DECISIONS／AGENTS（186 萬字，估省 8～9 萬 token）、agent _README、子室範本已改（4e015510d）；connector_trim HTML 加第〇節並傳 Andy；改後實測待下一間新室或首次 /clear。②換棒雙軌寫進 andy_comm_rules 〇之一、範本、CLAUDE.md；下次主控室到上限先試 /clear。③依 Andy「雙方有交接後，該聊天室窗就可以關閉」封存 9 室：VSSJKh、VQmd7b、VS7ht3、VUwHeU、⑤十四 VRo7SN、②十九 VUPNkn、監工十一 VRzbz9、十二 VTJx5r、IC-8 八棒 VV6He2。
+
+## 12-08 15:25 總主控 VTMDm6 交接備用（前文 22.5 萬，到 25 萬依雙軌：Andy 在線請他 /clear，不在開新室）
+- 現役：總主控 VTMDm6（5 排程 trig_0194f2／01DSBv／01BUVv／013ryc／016YLx）；⑤第十五棒 VSbhNQ（選股 v2 第九輪 preview 44a153ab1 兩站 ✅，等「可以上」）；②二十棒 VVVKDu；用量監工十三棒 VRyZyi（trig_015KCD 每 4 小時、無影片室即結束）。
+- 12-08 Token 每日檢查：24 小時 $118.23，ledger 10cbb2203；排程 0 不一致；全部 allowed_warning 到 12-11 07:00。
+- 待 Andy：連接器關閉（connector_trim HTML 已傳）、選股 v2 可否上、P 項、②候選題與輪播四項。/clear 首試結果要記進 andy_comm_rules 〇之一。
