@@ -1,6 +1,6 @@
 {
  "enabled": true,
- "at": "2026-12-08T01:04:47.573238+00:00",
+ "at": "2026-12-08T02:07:02.022937+00:00",
  "manual": {
   "files": 0,
   "applied": [],
@@ -21,7 +21,7 @@
  "sites": 1995,
  "have": 1767,
  "next_due": "2026-12-25",
- "seconds": 0.0,
+ "seconds": 0.1,
  "deadline_hit": false,
  "strategy": 4,
  "svg": true,
