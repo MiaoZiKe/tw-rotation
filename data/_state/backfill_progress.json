@@ -55765,13 +55765,182 @@
     "daytrade@fresh2026-12-08:8923": true,
     "daytrade@fresh2026-12-08:2012": true,
     "daytrade@fresh2026-12-08:2926": true,
-    "daytrade@fresh2026-12-08:6103": true
+    "daytrade@fresh2026-12-08:6103": true,
+    "margin@fresh2026-12-08:3583": true,
+    "margin@fresh2026-12-08:6781": true,
+    "margin@fresh2026-12-08:6217": true,
+    "margin@fresh2026-12-08:2633": true,
+    "margin@fresh2026-12-08:6191": true,
+    "margin@fresh2026-12-08:8050": true,
+    "margin@fresh2026-12-08:4967": true,
+    "margin@fresh2026-12-08:5876": true,
+    "margin@fresh2026-12-08:2474": true,
+    "margin@fresh2026-12-08:3149": true,
+    "margin@fresh2026-12-08:6944": true,
+    "margin@fresh2026-12-08:6282": true,
+    "margin@fresh2026-12-08:3680": true,
+    "margin@fresh2026-12-08:2441": true,
+    "margin@fresh2026-12-08:2606": true,
+    "margin@fresh2026-12-08:2801": true,
+    "margin@fresh2026-12-08:4915": true,
+    "margin@fresh2026-12-08:6789": true,
+    "margin@fresh2026-12-08:2834": true,
+    "margin@fresh2026-12-08:3030": true,
+    "margin@fresh2026-12-08:3227": true,
+    "margin@fresh2026-12-08:3019": true,
+    "margin@fresh2026-12-08:5340": true,
+    "margin@fresh2026-12-08:3714": true,
+    "margin@fresh2026-12-08:8033": true,
+    "margin@fresh2026-12-08:2351": true,
+    "margin@fresh2026-12-08:3055": true,
+    "margin@fresh2026-12-08:8027": true,
+    "margin@fresh2026-12-08:3221": true,
+    "margin@fresh2026-12-08:3265": true,
+    "margin@fresh2026-12-08:5469": true,
+    "margin@fresh2026-12-08:6829": true,
+    "margin@fresh2026-12-08:3673": true,
+    "margin@fresh2026-12-08:2353": true,
+    "margin@fresh2026-12-08:8086": true,
+    "margin@fresh2026-12-08:4908": true,
+    "margin@fresh2026-12-08:6548": true,
+    "margin@fresh2026-12-08:6933": true,
+    "margin@fresh2026-12-08:1513": true,
+    "margin@fresh2026-12-08:6643": true,
+    "margin@fresh2026-12-08:2472": true,
+    "margin@fresh2026-12-08:5243": true,
+    "margin@fresh2026-12-08:5425": true,
+    "margin@fresh2026-12-08:2478": true,
+    "margin@fresh2026-12-08:3376": true,
+    "margin@fresh2026-12-08:1717": true,
+    "margin@fresh2026-12-08:6588": true,
+    "margin@fresh2026-12-08:2332": true,
+    "margin@fresh2026-12-08:3357": true,
+    "margin@fresh2026-12-08:4772": true,
+    "daytrade@fresh2026-12-08:1626": true,
+    "daytrade@fresh2026-12-08:1463": true,
+    "daytrade@fresh2026-12-08:4523": true,
+    "daytrade@fresh2026-12-08:2616": true,
+    "daytrade@fresh2026-12-08:2736": true,
+    "daytrade@fresh2026-12-08:4153": true,
+    "daytrade@fresh2026-12-08:3666": true,
+    "daytrade@fresh2026-12-08:1906": true,
+    "daytrade@fresh2026-12-08:5481": true,
+    "daytrade@fresh2026-12-08:4430": true,
+    "daytrade@fresh2026-12-08:3646": true,
+    "daytrade@fresh2026-12-08:6671": true,
+    "daytrade@fresh2026-12-08:2109": true,
+    "daytrade@fresh2026-12-08:1453": true,
+    "daytrade@fresh2026-12-08:4432": true,
+    "daytrade@fresh2026-12-08:6961": true,
+    "daytrade@fresh2026-12-08:1233": true,
+    "daytrade@fresh2026-12-08:1541": true,
+    "daytrade@fresh2026-12-08:5906": true,
+    "daytrade@fresh2026-12-08:4121": true,
+    "daytrade@fresh2026-12-08:1324": true,
+    "daytrade@fresh2026-12-08:6982": true,
+    "daytrade@fresh2026-12-08:4420": true,
+    "daytrade@fresh2026-12-08:5516": true,
+    "daytrade@fresh2026-12-08:8940": true,
+    "daytrade@fresh2026-12-08:1203": true,
+    "daytrade@fresh2026-12-08:6542": true,
+    "daytrade@fresh2026-12-08:2722": true,
+    "daytrade@fresh2026-12-08:1465": true,
+    "daytrade@fresh2026-12-08:3465": true,
+    "daytrade@fresh2026-12-08:3252": true,
+    "daytrade@fresh2026-12-08:6916": true,
+    "daytrade@fresh2026-12-08:2239": true,
+    "daytrade@fresh2026-12-08:4711": true,
+    "daytrade@fresh2026-12-08:2904": true,
+    "daytrade@fresh2026-12-08:6114": true,
+    "daytrade@fresh2026-12-08:2939": true,
+    "daytrade@fresh2026-12-08:5488": true,
+    "daytrade@fresh2026-12-08:8488": true,
+    "daytrade@fresh2026-12-08:8472": true,
+    "daytrade@fresh2026-12-08:6735": true,
+    "daytrade@fresh2026-12-08:5604": true,
+    "daytrade@fresh2026-12-08:4433": true,
+    "daytrade@fresh2026-12-08:1220": true,
+    "daytrade@fresh2026-12-08:6506": true,
+    "daytrade@fresh2026-12-08:3492": true,
+    "daytrade@fresh2026-12-08:5455": true,
+    "daytrade@fresh2026-12-08:6158": true,
+    "daytrade@fresh2026-12-08:1813": true,
+    "daytrade@fresh2026-12-08:4535": true,
+    "daytrade@fresh2026-12-08:2702": true,
+    "daytrade@fresh2026-12-08:3232": true,
+    "daytrade@fresh2026-12-08:5398": true,
+    "daytrade@fresh2026-12-08:4406": true,
+    "daytrade@fresh2026-12-08:7782": true,
+    "daytrade@fresh2026-12-08:6730": true,
+    "daytrade@fresh2026-12-08:6654": true,
+    "daytrade@fresh2026-12-08:6965": true,
+    "daytrade@fresh2026-12-08:1725": true,
+    "daytrade@fresh2026-12-08:6655": true,
+    "daytrade@fresh2026-12-08:7820": true,
+    "daytrade@fresh2026-12-08:8908": true,
+    "daytrade@fresh2026-12-08:3313": true,
+    "daytrade@fresh2026-12-08:4174": true,
+    "daytrade@fresh2026-12-08:3228": "no_data",
+    "daytrade@fresh2026-12-08:6855": "no_data",
+    "daytrade@fresh2026-12-08:4726": "no_data",
+    "daytrade@fresh2026-12-08:4168": "no_data",
+    "daytrade@fresh2026-12-08:1516": "no_data",
+    "daytrade@fresh2026-12-08:3018": "no_data",
+    "daytrade@fresh2026-12-08:3419": "no_data",
+    "daytrade@fresh2026-12-08:6109": "no_data",
+    "daytrade@fresh2026-12-08:2349": "no_data",
+    "daytrade@fresh2026-12-08:3685": "no_data",
+    "daytrade@fresh2026-12-08:2007": "no_data",
+    "daytrade@fresh2026-12-08:2035": "no_data",
+    "daytrade@fresh2026-12-08:8444": "no_data",
+    "daytrade@fresh2026-12-08:6141": "no_data",
+    "daytrade@fresh2026-12-08:2429": "no_data",
+    "daytrade@fresh2026-12-08:2460": "no_data",
+    "daytrade@fresh2026-12-08:3325": "no_data",
+    "daytrade@fresh2026-12-08:6228": "no_data",
+    "daytrade@fresh2026-12-08:1721": "no_data",
+    "daytrade@fresh2026-12-08:1447": "no_data",
+    "daytrade@fresh2026-12-08:2924": "no_data",
+    "daytrade@fresh2026-12-08:8024": "no_data",
+    "daytrade@fresh2026-12-08:8038": "no_data",
+    "daytrade@fresh2026-12-08:7747": "no_data",
+    "daytrade@fresh2026-12-08:3122": "no_data",
+    "daytrade@fresh2026-12-08:5227": "no_data",
+    "daytrade@fresh2026-12-08:6838": "no_data",
+    "daytrade@fresh2026-12-08:6160": "no_data",
+    "daytrade@fresh2026-12-08:4139": "no_data",
+    "daytrade@fresh2026-12-08:8085": "no_data",
+    "daytrade@fresh2026-12-08:8450": "no_data",
+    "daytrade@fresh2026-12-08:8443": "no_data",
+    "daytrade@fresh2026-12-08:2712": "no_data",
+    "daytrade@fresh2026-12-08:4502": "no_data",
+    "daytrade@fresh2026-12-08:8937": "no_data",
+    "daytrade@fresh2026-12-08:6657": "no_data",
+    "daytrade@fresh2026-12-08:6210": "no_data",
+    "daytrade@fresh2026-12-08:6169": "no_data",
+    "daytrade@fresh2026-12-08:2726": "no_data",
+    "daytrade@fresh2026-12-08:6276": "no_data",
+    "daytrade@fresh2026-12-08:2258": "no_data",
+    "daytrade@fresh2026-12-08:2014": "no_data",
+    "daytrade@fresh2026-12-08:8121": "no_data",
+    "daytrade@fresh2026-12-08:3086": "no_data",
+    "daytrade@fresh2026-12-08:8059": "no_data",
+    "daytrade@fresh2026-12-08:9919": "no_data",
+    "daytrade@fresh2026-12-08:2022": "no_data",
+    "sbl@fresh2026-12-08:2330": true,
+    "sbl@fresh2026-12-08:2454": true,
+    "sbl@fresh2026-12-08:3037": true,
+    "sbl@fresh2026-12-08:3105": true,
+    "sbl@fresh2026-12-08:2383": true,
+    "sbl@fresh2026-12-08:3529": true,
+    "sbl@fresh2026-12-08:2308": true,
+    "sbl@fresh2026-12-08:3661": true
   },
-  "updated_at": "2026-12-08T20:48:52.624911+00:00",
+  "updated_at": "2026-12-08T21:09:53.849147+00:00",
   "complete": {
     "balance+financial+revenue": {
       "done": true,
-      "at": "2026-12-08T20:38:11.008479+00:00",
+      "at": "2026-12-08T21:05:54.619141+00:00",
       "codes": 500,
       "remaining": {
         "balance": 0,
@@ -55786,7 +55955,7 @@
     },
     "plan:default": {
       "done": true,
-      "at": "2026-12-08T20:48:52.624887+00:00",
+      "at": "2026-12-08T21:09:53.849104+00:00",
       "month": "2026-12",
       "week": "w2026-50a",
       "steps": {
@@ -55818,7 +55987,7 @@
     },
     "dividend+divresult": {
       "done": true,
-      "at": "2026-12-08T20:38:16.554976+00:00",
+      "at": "2026-12-08T21:05:59.793014+00:00",
       "codes": 500,
       "remaining": {
         "dividend": 0,
@@ -55831,7 +56000,7 @@
     },
     "holding+margin@2021-01-01": {
       "done": true,
-      "at": "2026-12-08T20:38:26.145263+00:00",
+      "at": "2026-12-08T21:06:07.955291+00:00",
       "codes": 500,
       "remaining": {
         "holding": 500,
@@ -55844,7 +56013,7 @@
     },
     "price@2000-01-01": {
       "done": true,
-      "at": "2026-12-08T20:38:29.962663+00:00",
+      "at": "2026-12-08T21:06:11.940728+00:00",
       "codes": 445,
       "remaining": {
         "price": 0
@@ -55941,16 +56110,16 @@
       "date": "2026-12-09",
       "latest": "2026-12-08",
       "codes": {
-        "daytrade": 657,
+        "daytrade": 311,
         "sbl": 1600,
         "margin": 1200,
         "inst": 158
       },
-      "at": "2026-12-08T20:48:52.592750+00:00"
+      "at": "2026-12-08T21:09:53.799062+00:00"
     },
     "inst@market": {
       "done": true,
-      "at": "2026-12-08T20:39:08.178868+00:00",
+      "at": "2026-12-08T21:06:48.449486+00:00",
       "codes": 1991,
       "remaining": {
         "inst": 0
@@ -55961,7 +56130,7 @@
     },
     "daytrade+sbl@2025-01-01@market": {
       "done": true,
-      "at": "2026-12-08T20:39:26.718180+00:00",
+      "at": "2026-12-08T21:07:06.504371+00:00",
       "codes": 1991,
       "remaining": {
         "daytrade": 0,
@@ -55974,7 +56143,7 @@
     },
     "dividend+divresult@2009-01-01@market": {
       "done": true,
-      "at": "2026-12-08T20:39:45.262138+00:00",
+      "at": "2026-12-08T21:07:24.549829+00:00",
       "codes": 1991,
       "remaining": {
         "dividend": 0,
@@ -56035,7 +56204,7 @@
         "marked_from_lake": 0
       },
       "stopped": null,
-      "at": "2026-12-08T20:38:04.889469+00:00"
+      "at": "2026-12-08T21:05:48.865852+00:00"
     },
     "dividend+divresult@m2026-10": {
       "done": true,
@@ -56140,7 +56309,7 @@
     },
     "price@2000-01-01@market": {
       "done": true,
-      "at": "2026-12-08T20:40:03.824969+00:00",
+      "at": "2026-12-08T21:07:42.560514+00:00",
       "codes": 1991,
       "remaining": {
         "price": 0
@@ -56164,7 +56333,7 @@
     },
     "price@2000-01-01@etf": {
       "done": true,
-      "at": "2026-12-08T20:40:17.745213+00:00",
+      "at": "2026-12-08T21:07:55.278033+00:00",
       "codes": 401,
       "remaining": {
         "price": 0
@@ -56188,7 +56357,7 @@
     },
     "dividend+divresult@etf2009@etf": {
       "done": true,
-      "at": "2026-12-08T20:40:08.461999+00:00",
+      "at": "2026-12-08T21:07:46.799422+00:00",
       "codes": 401,
       "remaining": {
         "dividend": 0,
@@ -56201,7 +56370,7 @@
     },
     "etfdiv@etfx2009@etf": {
       "done": true,
-      "at": "2026-12-08T20:40:13.095262+00:00",
+      "at": "2026-12-08T21:07:51.034078+00:00",
       "codes": 401,
       "remaining": {
         "etfdiv": 0
@@ -56840,7 +57009,7 @@
     },
     "inst@2012-01-01": {
       "done": true,
-      "at": "2026-12-08T20:38:35.537857+00:00",
+      "at": "2026-12-08T21:06:17.227873+00:00",
       "codes": 500,
       "remaining": {
         "inst": 0
@@ -56851,7 +57020,7 @@
     },
     "balance+financial+revenue@2012-01-01": {
       "done": true,
-      "at": "2026-12-08T20:38:41.089506+00:00",
+      "at": "2026-12-08T21:06:22.383939+00:00",
       "codes": 500,
       "remaining": {
         "balance": 0,
@@ -56878,7 +57047,7 @@
     },
     "inst@2012-01-01@pit": {
       "done": true,
-      "at": "2026-12-08T20:38:49.632925+00:00",
+      "at": "2026-12-08T21:06:30.329670+00:00",
       "codes": 789,
       "remaining": {
         "inst": 0
@@ -58139,7 +58308,7 @@
     },
     "dividend+divresult@m2026-12": {
       "done": true,
-      "at": "2026-12-08T20:40:21.575314+00:00",
+      "at": "2026-12-08T21:07:59.063707+00:00",
       "codes": 445,
       "remaining": {
         "dividend": 0,
@@ -58152,7 +58321,7 @@
     },
     "divresult@em2026-12@etf": {
       "done": true,
-      "at": "2026-12-08T20:40:26.225702+00:00",
+      "at": "2026-12-08T21:08:03.295163+00:00",
       "codes": 401,
       "remaining": {
         "divresult": 0
@@ -58356,7 +58525,7 @@
     },
     "etfdiv@w2026-50a@etf": {
       "done": true,
-      "at": "2026-12-08T20:40:30.856818+00:00",
+      "at": "2026-12-08T21:08:07.526419+00:00",
       "codes": 401,
       "remaining": {
         "etfdiv": 0
@@ -58411,7 +58580,7 @@
     },
     "margin@fresh2026-12-08": {
       "done": false,
-      "at": "2026-12-08T20:48:52.529677+00:00",
+      "at": "2026-12-08T21:09:53.741565+00:00",
       "codes": 1200,
       "remaining": {
         "margin": 1150
@@ -58422,7 +58591,7 @@
     },
     "inst@fresh2026-12-08": {
       "done": false,
-      "at": "2026-12-08T20:48:52.558727+00:00",
+      "at": "2026-12-08T21:09:53.768999+00:00",
       "codes": 158,
       "remaining": {
         "inst": 82
@@ -58432,22 +58601,22 @@
       }
     },
     "daytrade@fresh2026-12-08": {
-      "done": false,
-      "at": "2026-12-08T20:48:52.466754+00:00",
-      "codes": 657,
+      "done": true,
+      "at": "2026-12-08T21:09:45.796550+00:00",
+      "codes": 311,
       "remaining": {
-        "daytrade": 111
+        "daytrade": 0
       },
       "no_data": {
-        "daytrade": 0
+        "daytrade": 47
       }
     },
     "sbl@fresh2026-12-08": {
       "done": false,
-      "at": "2026-12-08T20:48:52.499604+00:00",
+      "at": "2026-12-08T21:09:53.712671+00:00",
       "codes": 1600,
       "remaining": {
-        "sbl": 1600
+        "sbl": 1592
       },
       "no_data": {
         "sbl": 0
@@ -58456,7 +58625,7 @@
   },
   "finmind_health": {
     "ok": true,
-    "at": "2026-12-08T20:38:05.402783+00:00",
+    "at": "2026-12-08T21:05:49.387324+00:00",
     "probe": "TaiwanStockPrice/2330 since 2026-11-29",
     "detail": ""
   },
@@ -58472,11 +58641,10 @@
   "quota_stopped": {
     "stopped": true,
     "steps": [
-      "daytrade",
       "sbl",
       "margin",
       "inst"
     ],
-    "at": "2026-12-08T20:48:52.588241+00:00"
+    "at": "2026-12-08T21:09:53.795547+00:00"
   }
 }
