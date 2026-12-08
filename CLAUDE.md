@@ -15,12 +15,13 @@
 - **★ 10-16 比比素材從 `docs/anim/bibi_library/` 取**，先讀 index.md。（§比比素材）
 - **★ 11-06 網站由 CEO 全權維護、自給自足**（「由你這全權維護 優化」）：維修、不改版面的優化不等他，做完回報（21:47 維修監工）；新功能週六提案記 `docs/feature_proposals.md`，點頭才做；金鑰、授權、付款、對外聯絡先問。（§全權維護）
 - **★ 12-05 聊天室三層格式**（「一個主控 下面是不同頻道主控 下方是不同頻道的業務 Reels 輪播」）：總主控開頻道主控、頻道主控自開 Reels／輪播子聊天室；排程綁頻道主控；現役 id 記 `docs/ops/session_registry.json`。（全文 `docs/ops/andy_comm_rules.md` 第〇節）
+- **★ 12-08 換棒雙軌**（「我人在的情況可以 clear…目前先嘗試 clear」）：Andy 在線→寫好交接推 main，請他在該室打 /clear，打完讀交接段接續（排程、登記表不動）；不在→照舊開新室改綁；細節 `docs/ops/andy_comm_rules.md` 第〇之一節。
 - **★ 12-07 影片室做到完才關**（「以後改成處理該影片 直到處理結束才可以關閉 不然太浪費時間了」）：一支影片一室，交件且沒退件才關，中途不換棒、不受 15／30 萬；見 `docs/ops/child_session_template.md`。
 - **★ 11-04 主控聊天室指令＝所有頻道一起執行**（「我這邊發號施令就會是所有頻道一起執行」），先判斷適用頻道。（§所有頻道一起執行）
 
 ## 開工依序讀
 
-`AGENTS.md`→`HANDOFF.md`→`DECISIONS.md`（已拍板不重議）→`docs/v3_sources_spec.md`→程式碼。
+**★ 12-08 砍開工成本**（「先做『砍開工成本』，省用量效果最大」）：只讀交辦指定的交接段；`AGENTS.md`、`HANDOFF.md`（93 萬字）、`DECISIONS.md`（87 萬字，已拍板不重議）、`docs/v3_sources_spec.md` **不准整份讀**，用 Grep 查需要的段落（子 agent 同樣適用，agent 檔要求「先讀 AGENTS／HANDOFF」一律改成搜尋）。
 
 ## 工作規則
 

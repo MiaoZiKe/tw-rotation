@@ -4,7 +4,7 @@ Andy 提需求 → CEO（主 session）判斷屬於哪個領域 → 用 Task 工
 每個 Agent 的完整職責、負責檔案、檢查標準都寫在 repo 根目錄的 `AGENTS.md`，
 這裡的檔案是「讓 Claude Code 真的叫得到它們」的定義檔。
 
-**每個 Agent 開工前一律先讀**：`CLAUDE.md` → `AGENTS.md`（自己那一節）→ `HANDOFF.md` → `DECISIONS.md`。
+**每個 Agent 開工前**：`CLAUDE.md`（自動載入）→ 只讀派工指定的段落；`AGENTS.md`（自己那一節）、`HANDOFF.md`、`DECISIONS.md` 一律用 Grep 搜尋需要的段落，**不准整份讀**（12-08 Andy「砍開工成本」；HANDOFF 93 萬字、DECISIONS 87 萬字）。各 agent 檔內「先讀 HANDOFF／DECISIONS」都照此解讀。
 這是硬規定：DECISIONS.md 裡已經拍板的事不重新討論、不「順手改回去」。
 
 ## 名單（2026-09-19 起十八個）
