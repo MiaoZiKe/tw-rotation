@@ -26,3 +26,5 @@ Andy 看第一版封面（social/tc/queue/20261208_talent1/1_cover.jpg）原話�
 - 本棒前文已近 30 萬硬上限，請由②主控開新室或請 Andy 在本室 /clear 後接手。
 ## 12-08 深夜：統計網頁完成
 研調員產出 docs/marketing/channels/tc/carousel_tech_talent_stats_20261208.html（已傳 Andy）。查證結論：瑞鼎 2022 中位數最高→不符（長榮 421.3、聯發科 374.7、瑞鼎 371.9 萬，瑞鼎第 3）；疫情前台積電與 IC 設計年薪差不多→不符（2019 台積電 159.6、聯詠 239.8、聯發科 233.9 萬，單一轉述來源）；AI 後調薪→部分成立（台積電 159.6→316.2 萬，2019～2025）；記憶體廠→因果查無；未來動向只列有出處預測。缺口：主計總處分業人數序列、證交所原檔（容器被擋 403，需 Actions 跑 nonmgr_salary.py）。-1～-4 輪播文案要依查證結果改寫（原假設不成立的兩條改成反轉題）。封面版面設計（art-director）仍在背景。
+## 12-08 深夜：版面設計完成（art-director）
+social/tc/queue/20261208_talent1/：cover_A（圖表主視覺）、cover_B（年代時間軸）、page_year／page_rank／page_future（內頁三型，佔位）、design_notes.md；重疊檢查全無。待 Andy 選 A 或 B、封面要不要換實景照。正式稿要拿掉「版面範例」橘章、LOGO 位換官方 LOGO。文案依統計查證結果改寫後再套版。第三棒已達 30 萬上限，請接手者從這裡開始。
