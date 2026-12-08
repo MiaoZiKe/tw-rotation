@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-08T07:00:06+08:00",
+  "checked_at": "2026-12-08T08:03:14+08:00",
   "today": "2026-12-08",
   "expected_price_date": "2026-12-07",
   "is_trading_day": true,
   "summary": {
     "fail": 0,
-    "pending": 4,
-    "ok": 2,
+    "pending": 2,
+    "ok": 4,
     "skip": 0,
     "disabled": 2
   },
@@ -36,11 +36,15 @@
           "hard": false
         },
         "publish": {
-          "ok": false,
-          "why": "pages.yml 正在部署中（還沒跑完）",
-          "evidence": [],
-          "busy": true,
-          "hard": false
+          "ok": true,
+          "why": "GitHub Pages（備援） 部署到 51703c8，已包含最新資料；Cloudflare 主站 部署到 51703c8，已包含最新資料",
+          "evidence": [
+            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19",
+            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19"
+          ],
+          "busy": false,
+          "hard": false,
+          "cf_ok": true
         }
       },
       "deadline": "2026-12-08T08:40:00+08:00",
@@ -68,11 +72,15 @@
           "hard": false
         },
         "publish": {
-          "ok": false,
-          "why": "pages.yml 正在部署中（還沒跑完）",
-          "evidence": [],
-          "busy": true,
-          "hard": false
+          "ok": true,
+          "why": "GitHub Pages（備援） 部署到 51703c8，已包含最新資料；Cloudflare 主站 部署到 51703c8，已包含最新資料",
+          "evidence": [
+            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19",
+            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19"
+          ],
+          "busy": false,
+          "hard": false,
+          "cf_ok": true
         }
       },
       "deadline": "2026-12-08T21:40:00+08:00",
@@ -81,7 +89,7 @@
     {
       "id": "data",
       "name": "每日資料更新（價量／法人／融資券／ETF）",
-      "status": "pending",
+      "status": "ok",
       "gates": {
         "run": {
           "ok": true,
@@ -129,8 +137,8 @@
           "deadline": "2026-12-07 18:40:00+08:00"
         },
         "screen": {
-          "ok": false,
-          "why": "主站讀不到（HTTP Error 403: Forbidden）；備援：總覽 2026-12-07／法人 2026-12-07／三大法人頁 2026-12-07（應有 2026-12-07）",
+          "ok": true,
+          "why": "主站 403（執行環境讀不到，改依 Cloudflare 部署紀錄：已含最新資料）；備援：總覽 2026-12-07／法人 2026-12-07／三大法人頁 2026-12-07（應有 2026-12-07）",
           "evidence": [],
           "busy": false,
           "hard": false,
@@ -165,19 +173,23 @@
           "deadline": "2026-12-07 21:40:00+08:00"
         },
         "etf_screen": {
-          "ok": false,
-          "why": "主站讀不到 ETF 檔（HTTP Error 403: Forbidden）；備援：ETF 頁 2026-12-07／成分股 2026-12-07（應有 2026-12-07）",
+          "ok": true,
+          "why": "主站 403（執行環境讀不到 ETF 檔，改依 Cloudflare 部署紀錄）；備援：ETF 頁 2026-12-07／成分股 2026-12-07（應有 2026-12-07）",
           "evidence": [],
           "busy": false,
           "hard": false,
           "deadline": "2026-12-07 21:40:00+08:00"
         },
         "publish": {
-          "ok": false,
-          "why": "pages.yml 正在部署中（還沒跑完）",
-          "evidence": [],
-          "busy": true,
-          "hard": false
+          "ok": true,
+          "why": "GitHub Pages（備援） 部署到 51703c8，已包含最新資料；Cloudflare 主站 部署到 51703c8，已包含最新資料",
+          "evidence": [
+            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19",
+            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19"
+          ],
+          "busy": false,
+          "hard": false,
+          "cf_ok": true
         }
       },
       "deadline": "2026-12-07T18:40:00+08:00",
@@ -268,15 +280,15 @@
     {
       "id": "website",
       "name": "網站部署（GitHub Pages＋Cloudflare 主站）",
-      "status": "pending",
+      "status": "ok",
       "gates": {
         "run": {
           "ok": true,
-          "why": "pages.yml 今天有成功執行 48 次",
+          "why": "pages.yml 今天有成功執行 49 次",
           "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47936944377",
             "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47928877111",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47861876504",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47861871311"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47861876504"
           ],
           "busy": false,
           "hard": false
@@ -290,11 +302,15 @@
           "deadline": "2026-12-07 18:40:00+08:00"
         },
         "publish": {
-          "ok": false,
-          "why": "pages.yml 正在部署中（還沒跑完）",
-          "evidence": [],
-          "busy": true,
-          "hard": false
+          "ok": true,
+          "why": "GitHub Pages（備援） 部署到 51703c8，已包含最新資料；Cloudflare 主站 部署到 51703c8，已包含最新資料",
+          "evidence": [
+            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19",
+            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19"
+          ],
+          "busy": false,
+          "hard": false,
+          "cf_ok": true
         }
       },
       "deadline": null,
