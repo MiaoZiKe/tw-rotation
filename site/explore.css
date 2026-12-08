@@ -284,3 +284,514 @@
 #v-explore .cb-ntn{margin:0 0 8px;font-size:12px;color:var(--ink-3)}
 #v-explore .cb-fc{font-style:normal;text-decoration:none;font-size:11px;font-weight:700;padding:0 6px;margin-right:5px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);vertical-align:1px}
 #v-explore .cb-fc-tech{color:#2f7de1;border-color:#2f7de1}#v-explore .cb-fc-fund{color:#18a05e;border-color:#18a05e}#v-explore .cb-fc-chip{color:#c26b00;border-color:#c26b00}#v-explore .cb-fc-news{color:#8a4fd1;border-color:#8a4fd1}
+
+/* ============================================================================
+   策略選股 v2（Andy 2026-12-05 第 A 批）：頁籤列＋主頁 2×2＋我的策略頁
+   頁籤列版型照自選頁（watchpage.js）：全站 .nbsw 資料夾頁籤、選中頁籤右邊「⋯」、最後一顆「＋」
+   ============================================================================ */
+#v-explore .xp-tabw{position:relative;margin-top:2px}
+#v-explore .xp-tabs{scroll-behavior:auto}
+#xpTabs>button .xpn{display:inline-block;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+#xpTabs>button.xptab.hasmore{border-top-right-radius:0;border-right:0;padding-right:var(--sp-1)}
+#xpTabs>button.xpmore{align-self:stretch;margin-top:0;margin-left:-3px;padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-1);background:var(--panel);color:var(--ink-2);font-weight:700;
+  border-color:var(--line);border-left:0;border-radius:0 9px 0 0;box-shadow:inset 0 3px 0 var(--cyan);min-width:30px;letter-spacing:1px}
+#xpTabs>button.xpmore:hover,#xpTabs>button.xpmore[aria-expanded="true"]{color:var(--cyan);background:var(--panel)}
+#xpTabs>button.xpnew{color:var(--cyan);font-weight:700;border-style:dashed;border-color:var(--cyan);background:none;min-width:40px}
+#xpTabs>button.xpnew:disabled{border-color:var(--line-2);color:var(--ink-3);cursor:not-allowed}
+#xpTabs>.xpedit{flex:0 0 auto;display:inline-flex;align-items:center;margin-top:0;padding:4px var(--sp-2);border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;
+  background:var(--panel);box-shadow:inset 0 3px 0 var(--cyan)}
+#xpTabs>.xpedit input{height:30px;width:9em;font-size:14px;border:1px solid var(--cyan);border-radius:7px;background:var(--panel-2);color:var(--ink);padding:0 8px}
+.xp-menu{position:absolute;z-index:30;min-width:150px;padding:4px 0;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r-sm,8px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.xp-menu[hidden]{display:none}
+.xp-menu button{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 14px;border:0;background:none;color:var(--ink);font-size:13.5px;cursor:pointer;text-align:left;white-space:nowrap}
+.xp-menu button:hover,.xp-menu button:focus-visible{background:var(--row-hover)}
+.xp-menu button.danger{color:var(--fall-warn,#ff6b7a)}
+/* 頁籤列下一行小字：已用幾個／上限原因／刪除後復原（不自成框；超過上限只顯示這一行，不跳卡） */
+#v-explore .xp-tnote{display:flex;align-items:center;gap:var(--sp-3);min-height:20px;margin:var(--sp-1) 2px var(--sp-2);font-size:12px;color:var(--ink-3)}
+#v-explore .xp-tnote:empty{display:none}
+#v-explore .xp-undo{display:inline-flex;align-items:center;gap:var(--sp-2);color:var(--ink)}
+#v-explore .xp-undo button{height:24px;padding:0 10px;border:1px solid var(--cyan);border-radius:6px;background:none;color:var(--cyan);font-size:12px;cursor:pointer}
+#v-explore .xp-msg{color:var(--amber)}
+#v-explore .xp-lim{margin-left:auto}
+/* 主頁 2×2：每塊同寬同高，區內放該面向全部策略卡、超出在塊內捲動（拉 Bar）；塊高跟著視窗，兩排剛好一屏 */
+#v-explore .xp-home{--xp-bh:clamp(300px,calc((100vh - 280px) / 2),460px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:var(--xp-bh);gap:var(--sp-3)}
+#v-explore .xp-blk{display:flex;flex-direction:column;min-width:0;min-height:0;margin:0;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);padding:var(--sp-3) var(--sp-3) 0;overflow:hidden}
+#v-explore .xp-bh{flex:none;margin:0 0 var(--sp-2);padding-bottom:var(--sp-2)}
+#v-explore .xp-bs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--sp-2);padding:0 var(--sp-1) var(--sp-3) 0;scrollbar-width:thin}
+#v-explore .xp-bs:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+#v-explore .xp-bs .sl-card{flex:none;height:auto;overflow:visible;padding:var(--sp-2) var(--sp-3) var(--sp-1);background:var(--panel-2)}
+#v-explore .xp-bs .sl-ch{height:auto;min-height:36px;align-items:center}
+#v-explore .xp-bs .sl-tt{flex:1;min-width:0}
+#v-explore .xp-bs .sl-rows{height:auto}
+#v-explore .xp-bs .sl-row{height:40px}
+#v-explore .xp-bs .sl-row.sl-blank{display:none}
+#v-explore .xp-copy{flex:none;height:28px;padding:0 10px;border:1px solid var(--cyan);border-radius:var(--r-sm,8px);background:none;color:var(--cyan);font-size:12px;cursor:pointer;white-space:nowrap}
+#v-explore .xp-copy:hover{background:var(--panel)}
+#v-explore .xp-copy[aria-disabled="true"]{border-color:var(--line-2);color:var(--ink-3);cursor:not-allowed}
+#v-explore .xp-foot{margin:var(--sp-2) 2px 0;font-size:12px;color:var(--ink-3)}
+/* 我的策略頁：四面向切換＋指標按鈕＋回測版位 */
+#v-explore .xp-my{display:flex;flex-direction:column;gap:var(--sp-3)}
+#v-explore .xp-faces{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+#v-explore .xp-fb{display:inline-flex;align-items:center;gap:var(--sp-2);height:36px;padding:0 var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-sm,8px);background:var(--panel-2);color:var(--ink-2);font-size:13.5px;cursor:pointer;white-space:nowrap}
+#v-explore .xp-fb em{font-style:normal;font-size:11.5px;color:var(--cyan)}
+#v-explore .xp-fb.on{background:var(--panel);color:var(--cyan);font-weight:700;border-color:var(--cyan)}
+#v-explore .xp-inds{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2);max-height:132px;overflow-y:auto;padding:2px}
+#v-explore .xp-ind{height:32px;padding:0 var(--sp-3);border:1px solid var(--line-2);border-radius:999px;background:var(--panel-2);color:var(--ink);font-size:13px;cursor:pointer;white-space:nowrap}
+#v-explore .xp-ind:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}
+#v-explore .xp-ind:disabled{opacity:.45;cursor:not-allowed}
+#v-explore .xp-bt{border:1px dashed var(--line-2);border-radius:12px;padding:var(--sp-3);margin:var(--sp-3) 0;background:var(--panel-2)}
+#v-explore .xp-bth{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-2);font-size:14px}
+#v-explore .xp-bth span{font-size:12px;color:var(--ink-3)}
+#v-explore .xp-bts{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2)}
+#v-explore .xp-bs1{display:flex;flex-direction:row;align-items:center;gap:var(--sp-3);min-height:36px;padding:var(--sp-2) var(--sp-3);border:1px dashed var(--line-2);border-radius:8px;color:var(--ink-3);font-size:12px}
+#v-explore .xp-bs1 b{font-size:13px;color:var(--ink-2)}
+#v-explore .xp-bs1{grid-column:1/-1}
+#v-explore #xpBtK{min-height:64px}
+#v-explore #xpBtDD{min-height:44px}
+@media (max-width:640px){
+  #v-explore .xp-home{--xp-bh:320px;grid-template-columns:minmax(0,1fr)}
+  #xpTabs>button{min-height:40px}
+  #xpTabs>button.xptab.on,#xpTabs>button.xpmore,#xpTabs>.xpedit{min-height:46px}
+  #xpTabs>button .xpn{max-width:7.5em}
+  .xp-menu button{height:44px;font-size:14px}
+  #v-explore .xp-faces{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #v-explore .xp-fb{height:40px}
+}
+
+/* ===== 2026-12-05 策略選股 v2 第 D 批：回測區塊（site/explore_bt.js） =====
+   原則：欄寬固定不被內容撐開；股票名稱單行省略、不壓到右欄；表格外層自己橫滑（不撐破頁面）。 */
+#v-explore .xp-bt-on{border-style:solid;padding:var(--sp-3)}
+#v-explore .xb-hd{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:36px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-align:left;font-size:14px}
+#v-explore .xb-hd b{font-size:15px}
+#v-explore .xb-hd span{flex:1;min-width:0;font-size:12px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-explore .xb-hd i{font-style:normal;font-size:12px;color:var(--cyan)}
+#v-explore .xb-body{margin-top:var(--sp-2)}
+#v-explore .xb-body[hidden]{display:none}
+#v-explore .xb-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-2);font-size:13px;color:var(--ink-2)}
+#v-explore .xb-l{font-weight:700;min-width:36px}
+#v-explore .xb-p{height:32px;padding:0 var(--sp-3);border:1px solid var(--line-2);border-radius:999px;background:var(--panel-2);color:var(--ink);font-size:13px;cursor:pointer}
+#v-explore .xb-p.on{border-color:var(--cyan);color:var(--cyan);font-weight:700}
+#v-explore .xb-p[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+#v-explore .xb-in{height:32px;padding:0 var(--sp-2);border:1px solid var(--line-2);border-radius:8px;background:var(--panel);color:var(--ink);font-size:13px;max-width:100%}
+#v-explore .xb-n{width:64px}
+#v-explore .xb-f{display:inline-flex;align-items:center;gap:var(--sp-1)}
+#v-explore .xb-run{height:36px;min-width:88px;padding:0 var(--sp-4);border:1px solid var(--cyan);border-radius:8px;background:var(--cyan);color:var(--bg,#0b1020);font-size:14px;font-weight:700;cursor:pointer}
+#v-explore .xb-run[aria-disabled="true"]{opacity:.4;cursor:not-allowed;background:var(--panel-2);color:var(--ink-3);border-color:var(--line-2)}
+#v-explore .xb-why{flex:1;min-width:0;font-size:12px;color:var(--ink-3)}
+#v-explore .xb-blk{margin:0 0 var(--sp-2);padding:var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-5,20px);border:1px solid var(--amber);border-radius:8px;font-size:12.5px;color:var(--ink-2)}
+#v-explore .xb-blk b{color:var(--amber)}
+#v-explore .cb-card.xb-no{opacity:.5;filter:grayscale(.7)}
+#v-explore .xb-prog{position:relative;height:22px;border-radius:8px;background:var(--panel-2);overflow:hidden;margin:var(--sp-2) 0}
+#v-explore .xb-prog i{position:absolute;left:0;top:0;bottom:0;background:var(--cyan);opacity:.35;transition:width .2s}
+#v-explore .xb-prog span{position:relative;display:block;line-height:22px;padding:0 var(--sp-2);font-size:12px}
+#v-explore .xb-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-2);margin:var(--sp-2) 0}
+#v-explore .xb-c{padding:var(--sp-2) var(--sp-3);border:1px solid var(--line-2);border-radius:10px;background:var(--panel);min-width:0}
+#v-explore .xb-c small{display:block;font-size:11.5px;color:var(--ink-3)}
+#v-explore .xb-c b{display:block;font-size:20px;line-height:1.3;font-variant-numeric:tabular-nums}
+#v-explore .xb-c em{display:block;font-style:normal;font-size:11.5px;color:var(--ink-3);overflow-wrap:anywhere}
+#v-explore .xb-c.low{border-color:var(--rise)}
+#v-explore .xb-c.low em{color:var(--rise);font-weight:700}
+#v-explore .xb-warn,#v-explore .xb-hint,#v-explore .xb-err{margin:var(--sp-2) 0;font-size:12.5px;color:var(--ink-3)}
+#v-explore .xb-err{color:var(--rise)}
+#v-explore .xb-cv{width:100%;height:300px}
+#v-explore .xb-h{margin:var(--sp-3) 0 var(--sp-2);font-size:14px}
+#v-explore .xb-tw{overflow-x:auto;border:1px solid var(--line-2);border-radius:10px}
+#v-explore .xb-tbl{width:100%;min-width:560px;table-layout:fixed;border-collapse:collapse;font-size:13px}
+#v-explore .xb-tbl th{padding:var(--sp-2);text-align:right;font-size:12px;color:var(--ink-3);font-weight:600;border-bottom:1px solid var(--line-2)}
+#v-explore .xb-tbl th:first-child,#v-explore .xb-tbl td:first-child{text-align:left}
+#v-explore .xb-tbl th:nth-child(1){width:26%}#v-explore .xb-tbl th:nth-child(2),#v-explore .xb-tbl th:nth-child(3){width:17%}#v-explore .xb-tbl th:nth-child(4){width:15%}#v-explore .xb-tbl th:nth-child(5){width:9%}#v-explore .xb-tbl th:nth-child(6){width:16%}
+#v-explore .xb-tbl td{padding:var(--sp-2);border-bottom:1px solid var(--line);text-align:right;vertical-align:top;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+#v-explore .xb-tbl td small{display:block;font-size:11.5px;color:var(--ink-3)}
+#v-explore .xb-nm a{color:var(--ink);text-decoration:none}
+#v-explore .xb-nm small{display:inline}
+#v-explore .xb-tbl td.xb-rs{font-size:12px;color:var(--ink-2)}
+#v-explore .xb-tbl tr.xb-skip td{opacity:.5}
+#v-explore .xb-more{display:block;margin:var(--sp-2) auto 0;height:34px;padding:0 var(--sp-4);border:1px solid var(--line-2);border-radius:8px;background:var(--panel-2);color:var(--cyan);font-size:13px;cursor:pointer}
+#v-explore .xb-cnt,#v-explore .xb-note{margin:var(--sp-2) 0 0;font-size:12px;color:var(--ink-3)}
+/* 12-07 第八輪：個股清單格底部的說明被右下角客服鈕（固定 right/bottom 20px、高 48～76px）擋住 → 只這格底部留出客服鈕的空間，不動客服鈕 */
+#v-explore .xb-cell.xb-list{padding-bottom:104px}
+/* 2026-12-05 第 G 批：前後兩段卡、估值自算與配股註記、警示旗標、法遵小字 */
+#v-explore .xb-cnote{margin:0 0 var(--sp-2);font-size:12px;color:var(--ink-3)}
+#v-explore .xb-cnote[hidden]{display:none}
+#v-explore .xb-cnote span{display:block}
+#v-explore .xb-seg{margin:var(--sp-2) 0;min-width:0;overflow-wrap:anywhere}
+#v-explore .xb-sg dl>div{min-width:0}
+#v-explore .xb-seg .xb-h,#v-explore .xb-seg .xb-hs{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%}
+#v-explore .xb-seg .xb-hs{display:block}
+#v-explore .xb-sgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+#v-explore .xb-sg{min-width:0;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line-2);border-radius:10px;background:var(--panel)}
+#v-explore .xb-sg h5{margin:0 0 var(--sp-2);font-size:14px}
+#v-explore .xb-sg h5 small{display:block;font-size:11.5px;font-weight:400;color:var(--ink-3)}
+#v-explore .xb-sg dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:var(--sp-2)}
+#v-explore .xb-sg dt{font-size:11.5px;color:var(--ink-3)}
+#v-explore .xb-sg dd{margin:0;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#v-explore .xb-sg dd small{display:block;font-size:11.5px;font-weight:400;color:var(--ink-3)}
+#v-explore .xb-segwarn{margin:var(--sp-2) 0 0;font-size:12.5px;color:var(--ink-3)}
+#v-explore .xb-segwarn.warn{padding:var(--sp-2) var(--sp-3);border:1px solid var(--amber);border-radius:8px;color:var(--ink-2)}
+#v-explore .xb-segwarn.warn b{color:var(--amber)}
+#v-explore .xb-cost{margin:var(--sp-2) 0 0;font-size:12px;color:var(--ink-3)}
+#v-explore .xb-opt{color:var(--amber);margin-left:var(--sp-2)}
+#v-explore .xb-shortlegal{margin:0 0 var(--sp-2)}
+#v-explore .cb-sum .cb-sub{display:block;margin-top:2px}
+/* 2026-12-05 第 E 批：單檔明細（site/explore_bt_k.js）。K 線與回撤圖同寬、上下相接（共用時間軸）；手機版在 site/m4/20261205-策略回測.css */
+#v-explore .xb-pick{background:none;border:0;padding:0;margin:0;color:var(--ink);font:inherit;cursor:pointer;text-align:left;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-explore .xb-pick:hover b{color:var(--cyan);text-decoration:underline}
+#v-explore .xb-sp{margin-left:var(--sp-2);font-size:11.5px;color:var(--cyan);text-decoration:none;white-space:nowrap}
+#v-explore .xb-tbl tr.xb-pk{cursor:pointer}
+#v-explore .xb-tbl tr.xb-sel td{background:var(--panel-2)}
+#v-explore .xb-hs{font-size:12px;font-weight:400;color:var(--ink-3)}
+#v-explore .xb-det{scroll-margin-top:72px;margin:var(--sp-3) 0;padding:var(--sp-3);border:1px solid var(--cyan);border-radius:12px;background:var(--panel)}
+#v-explore .xb-dh{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);font-size:15px}
+#v-explore .xb-dh small{font-size:12px;color:var(--ink-3)}
+#v-explore .xb-dh .xb-sp{margin-left:0}
+#v-explore .xb-x{margin-left:auto;height:32px;padding:0 var(--sp-3);border:1px solid var(--line-2);border-radius:8px;background:var(--panel-2);color:var(--ink);font-size:13px;cursor:pointer}
+#v-explore .xb-dcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2);margin:var(--sp-2) 0}
+#v-explore .xb-dleg{margin:0 0 var(--sp-2);font-size:12px;color:var(--ink-3);line-height:1.6}
+#v-explore .xb-mk{font-weight:700;white-space:nowrap}
+#v-explore .xb-mk.in{color:var(--amber)}
+#v-explore .xb-mk.up{color:var(--rise)}
+#v-explore .xb-mk.down{color:var(--fall)}
+#v-explore .xb-kv{width:100%;height:320px;border-radius:8px 8px 0 0;overflow:hidden}
+#v-explore .xb-ddv{width:100%;height:150px;border-radius:0 0 8px 8px;overflow:hidden;border-top:1px solid var(--line-2)}
+#v-explore .xb-kv.isempty,#v-explore .xb-ddv.isempty{height:0;border:0}
+#v-explore .xb-dst{margin:var(--sp-2) 0;font-size:12.5px;color:var(--ink-2)}
+#v-explore .xb-dtbl{min-width:600px}
+#v-explore .xb-dtbl th:nth-child(n),#v-explore .xb-dtbl td:nth-child(n){width:auto;text-align:right}
+#v-explore .xb-dtbl th:last-child,#v-explore .xb-dtbl td:last-child{text-align:left}
+#v-explore .xb-dact{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin-top:var(--sp-2)}
+#v-explore .xb-csv{height:34px;padding:0 var(--sp-4);border:1px solid var(--cyan);border-radius:8px;background:var(--panel-2);color:var(--cyan);font-size:13px;font-weight:700;cursor:pointer}
+#v-explore .xb-csv[aria-disabled="true"]{opacity:.45;cursor:not-allowed;color:var(--ink-3);border-color:var(--line-2)}
+
+
+/* ===== 2026-12-06 策略選股 v2 排版（Andy 12-06 截圖 圖1～圖5）=====
+   ① 主頁面向標頭右側放篩選標籤（一列橫向捲動，不換行撐高）；② 結果表撐滿容器；③ 頁籤列改單一下拉；
+   ④ 我的策略：上區三欄（面向｜指標｜參數）＋工具列，下區兩欄（左：回測參數＋條件鏈＋名單，右：回測績效）。
+   手機（≤640）在 site/m4/20261206-explore-v2-layout.css，這裡不寫手機規則（手機改動不得影響桌機）。 */
+#v-explore .xp-bhw{display:flex;align-items:center;gap:var(--sp-3);flex:none;min-width:0;margin:0 0 var(--sp-2);border-bottom:1px solid var(--line)}
+#v-explore .xp-bhw .xp-bh{flex:none;margin:0;border-bottom:0;padding-bottom:var(--sp-2)}
+#v-explore .xp-tags{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;padding:0 2px var(--sp-2);scrollbar-width:thin}
+#v-explore .xp-tg{flex:none;height:26px;padding:0 10px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel-2);color:var(--ink-2);font-size:12px;cursor:pointer;white-space:nowrap}
+#v-explore .xp-tg:hover{border-color:var(--cyan);color:var(--cyan)}
+#v-explore .xp-tg.on{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 12%,var(--panel));color:var(--cyan);font-weight:700}
+/* 結果表：跟上方容器同寬，條件欄依容器平均分配（不再 fit-content 只占一半） */
+#v-explore .cb-tw{width:100%}
+#v-explore .cb-t{width:100%;max-width:none}
+/* 頁籤下拉 */
+#v-explore .xp-tabw{display:block;margin:var(--sp-3) 0 var(--sp-2)}
+#v-explore .xp-tabs{position:relative;display:flex;align-items:center;gap:var(--sp-2);min-height:40px}
+#v-explore .xp-sl{font-size:13px;font-weight:700;color:var(--ink-2)}
+#v-explore .xp-sel{display:inline-flex;align-items:center;gap:var(--sp-2);height:36px;min-width:200px;max-width:320px;padding:0 var(--sp-3);border:1px solid var(--cyan);border-radius:var(--r-sm,8px);background:var(--panel);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+#v-explore .xp-sel .xpn{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-explore .xp-sel em{font-style:normal;font-size:12px;font-weight:400;color:var(--ink-3)}
+#v-explore .xp-sel i{font-style:normal;color:var(--cyan)}
+#v-explore .xpedit input{height:36px;width:220px;padding:0 var(--sp-3);border:1px solid var(--cyan);border-radius:var(--r-sm,8px);background:var(--panel);color:var(--ink);font-size:14px}
+#v-explore .xp-tabs .xp-menu{top:calc(100% + 4px);left:calc(var(--xp-slw,64px) + 8px);min-width:260px}
+#v-explore .xp-menu .xpi{flex-wrap:wrap;height:auto;min-height:36px;padding:6px 14px}
+#v-explore .xp-menu .xpi small{flex-basis:100%;font-size:11.5px;color:var(--ink-3)}
+#v-explore .xp-menu .xpi.on{color:var(--cyan);font-weight:700}
+#v-explore .xp-menu .xpi:disabled{opacity:.5;cursor:not-allowed}
+#v-explore .xp-menu .xp-sep{height:1px;margin:4px 0;background:var(--line-2)}
+#v-explore .xp-tabw .xp-tnote{display:inline-flex;margin:0 0 0 auto}
+#v-explore .xp-tabs{padding-right:0}
+/* 我的策略：上區三欄 */
+#v-explore .xp-top{display:grid;grid-template-columns:minmax(190px,.7fr) minmax(220px,1fr) minmax(300px,1.6fr);gap:var(--sp-3);padding:var(--sp-3);border:1px solid var(--line-2);border-radius:14px;background:var(--panel)}
+#v-explore .xp-fw{display:contents}
+#v-explore .xp-col{display:flex;flex-direction:column;min-width:0;min-height:0}
+#v-explore .xp-cl{flex:none;margin:0 0 var(--sp-2);font-size:12px;font-weight:700;color:var(--ink-3)}
+#v-explore .xp-faces{flex-direction:column;flex-wrap:nowrap;gap:var(--sp-2)}
+#v-explore .xp-fb{width:100%;height:44px;justify-content:flex-start}
+#v-explore .xp-fb .xpn{flex:1;text-align:left}
+#v-explore .xp-fb em.z{color:var(--ink-3)}
+#v-explore .xp-inds{flex-direction:column;flex-wrap:nowrap;gap:6px;margin:0;max-height:272px;padding:2px 4px 2px 2px}
+#v-explore .xp-ind{flex:none;width:100%;height:34px;border-radius:var(--r-sm,8px);text-align:left;overflow:hidden;text-overflow:ellipsis}
+#v-explore .xp-ind.on{border-color:var(--cyan);color:var(--cyan);font-weight:700;background:color-mix(in srgb,var(--cyan) 10%,var(--panel))}
+#v-explore .xp-pane .cb-pop{position:static;width:auto;box-shadow:none;border:1px solid var(--line-2);border-radius:10px;padding:var(--sp-3);background:var(--panel-2);flex:1;min-height:120px;max-height:272px;overflow-y:auto}
+#v-explore .xp-pane .cb-pop.cb-idle{border-style:dashed}
+#v-explore .xp-pane .cb-idle-t{margin:0;font-size:13px;line-height:1.7;color:var(--ink-3)}
+#v-explore .xp-pane .cb-go{border-color:var(--cyan);background:var(--cyan);color:var(--bg,#0b1020);font-weight:700}
+#v-explore .xp-tb{grid-column:1/-1;padding-top:var(--sp-2);border-top:1px solid var(--line)}
+#v-explore .xp-tb .cb-foot{margin:0}
+#v-explore .xp-tb .cb-ntn{margin:4px 0 0}
+/* 下區兩欄 */
+#v-explore .xp-bot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-3);margin-top:var(--sp-3);align-items:start}
+#v-explore .xp-bl,#v-explore .xp-br{min-width:0}
+#v-explore .xp-bl .xp-bt{margin-top:0}
+#v-explore .xp-br .xp-btr{margin:0}
+#v-explore .xp-br .xb-hdr{display:flex;align-items:center;gap:var(--sp-3);min-height:36px;cursor:default}
+#v-explore .xp-bl .xb-cv,#v-explore .xp-br .xb-cv{height:280px}
+#v-explore .xp-br .xb-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* 12-06 第二棒：我的策略兩欄後左欄只剩約一半寬，結果表條件欄被截（after_我的策略1440.png 右緣）。
+   只在桌機（≥641）左欄內：前四欄收窄、條件欄可換行（列高隨內容），每欄至少 170px；條件多時仍在 .cb-tw 內橫捲，不裁切。 */
+@media (min-width:641px){
+#v-explore .xp-bl .cb-tw{width:100%}
+#v-explore .xp-bl .cb-t{min-width:calc(330px + var(--cbn,1) * 170px)}
+#v-explore .xp-bl .cb-t col.cb-c-rk{width:34px}
+#v-explore .xp-bl .cb-t col.cb-c-co{width:126px}
+#v-explore .xp-bl .cb-t col.cb-c-px{width:82px}
+#v-explore .xp-bl .cb-t col.cb-c-sp{width:88px}
+#v-explore .xp-bl .cb-t th{white-space:normal;overflow-wrap:anywhere}
+#v-explore .xp-bl .cb-t td{height:auto;min-height:50px}
+#v-explore .xp-bl td.cb-v{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+}
+
+/* ===== 12-06 第三輪（Andy 22:22）：主頁分頁式、指標勾選小框、條件清單兩層、不可回測標籤、區塊一／二版面 ===== */
+/* 主頁：面向分頁列＋一次一個面向的策略卡（多欄格狀） */
+#v-explore .xp-ht{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin:0 0 var(--sp-3);border-bottom:1px solid var(--line-2);padding-bottom:0}
+#v-explore .xp-ht-b{display:inline-flex;align-items:center;gap:var(--sp-2);height:44px;padding:0 var(--sp-4,16px);border:1px solid var(--line-2);border-bottom:0;border-radius:10px 10px 0 0;background:var(--panel-2);color:var(--ink-2);font-size:14px;cursor:pointer;margin-bottom:-1px}
+#v-explore .xp-ht-b em{font-style:normal;font:600 12px var(--mono,monospace);padding:1px 8px;border-radius:999px;background:var(--panel);color:var(--ink-3)}
+#v-explore .xp-ht-b.on{background:var(--panel);color:var(--cyan);font-weight:700;border-color:var(--cyan)}
+#v-explore .xp-ht-b.on em{color:var(--cyan)}
+#v-explore .xp-home{display:block}
+#v-explore .xp-blk[hidden]{display:none}
+#v-explore .xp-blk{height:auto;padding-bottom:var(--sp-3)}
+#v-explore .xp-bs{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:var(--sp-3);overflow:visible;flex:none;align-items:start;padding:0}
+#v-explore .xp-bh .sl-secn{margin-left:0}
+/* 指標清單：勾選小框＋簡稱；已選＝整張換色 */
+#v-explore .xp-ind{display:flex;align-items:center;gap:var(--sp-2);position:relative}
+#v-explore .xp-ck{flex:none;width:18px;height:18px;border:1.5px solid var(--line-2);border-radius:4px;background:var(--panel);display:grid;place-items:center;font-size:13px;line-height:1;color:#fff;font-weight:700}
+#v-explore .xp-ia{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#v-explore .xp-ind.chosen{background:color-mix(in srgb,var(--amber,#f5a623) 18%,var(--panel));border-color:var(--amber,#f5a623);color:var(--ink);font-weight:700}
+#v-explore .xp-ind.chosen .xp-ck{background:var(--amber,#f5a623);border-color:var(--amber,#f5a623)}
+#v-explore .xp-ind.chosen:disabled{opacity:1}
+/* 不可回測：醒目標籤（橘紅底白字＋⚠＋邊框），全頁一致，不再反灰 */
+#v-explore .xb-tag{flex:none;display:inline-block;margin:0 0 0 auto;padding:1px 7px;border-radius:6px;border:1.5px solid #b3321c;background:#e8481f;color:#fff;font-size:11.5px;font-weight:700;line-height:1.5;white-space:nowrap}
+#v-explore .cb-card.xb-no{opacity:1;filter:none;border-color:#e8481f;border-width:1.5px}
+#v-explore .cb-cbody .xb-tag{margin:2px 0 0}
+/* 條件清單兩層：面向標題＋該面向已選指標簡稱（基本｜技術｜籌碼｜消息四欄） */
+#v-explore .xp-cl2{margin:var(--sp-3) 0 var(--sp-2)}
+#v-explore .cb-chips{flex-direction:column;align-items:stretch}
+#v-explore .cb-grps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2);width:100%}
+#v-explore .cb-grp{display:flex;flex-direction:column;gap:6px;min-width:0;padding:var(--sp-2);border:1px solid var(--line-2);border-radius:10px;background:var(--panel)}
+#v-explore .cb-gh{display:flex;align-items:center;gap:6px;margin:0 0 2px;font-size:12px}
+#v-explore .cb-gh .cb-fc{margin:0}
+#v-explore .cb-gn{font:600 12px var(--mono,monospace);color:var(--ink-3)}
+#v-explore .cb-g0{font-size:12px;color:var(--ink-3)}
+#v-explore .cb-grp .cb-card{display:flex;width:100%}
+#v-explore .cb-grp .cb-cbody{max-width:none;width:100%;padding:6px 26px 6px 8px}
+#v-explore .cb-ab{font-size:14px}
+#v-explore .cb-c0{align-self:flex-start;margin-bottom:var(--sp-2)}
+#v-explore .cb-no.cb-ck{border-radius:4px}
+/* 區塊一：左＝回測參數＋條件清單＋工具列；右＝符合公司（固定高、框內捲） */
+#v-explore .xp-top{grid-template-columns:minmax(190px,.7fr) minmax(220px,1fr) minmax(300px,1.6fr)}
+#v-explore .xp-b1{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--sp-3);margin-top:var(--sp-3);align-items:stretch}
+#v-explore .xp-b1l,#v-explore .xp-b1r{min-width:0;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);padding:var(--sp-3)}
+#v-explore .xp-b1l .xp-bt{margin:0 0 var(--sp-2)}
+#v-explore .xp-b1l .xp-tb{padding-top:var(--sp-2);margin-top:var(--sp-2);border-top:1px solid var(--line)}
+#v-explore .xp-b1r{display:flex;flex-direction:column;max-height:760px}
+#v-explore .xp-b1r .cb-res{flex:1;min-height:0;display:flex;flex-direction:column}
+#v-explore .xp-b1r .cb-tw{flex:1;min-height:260px;max-height:600px;overflow:auto}
+#v-explore .xp-b1r .cb-t{min-width:calc(330px + var(--cbn,1) * 170px)}
+#v-explore .xp-b1r .cb-t col.cb-c-rk{width:34px}
+#v-explore .xp-b1r .cb-t col.cb-c-co{width:126px}
+#v-explore .xp-b1r .cb-t col.cb-c-px{width:82px}
+#v-explore .xp-b1r .cb-t col.cb-c-sp{width:88px}
+#v-explore .xp-b1r .cb-t td{height:auto;min-height:50px}
+#v-explore .xp-b1r .cb-t th{white-space:normal;overflow-wrap:anywhere;z-index:1}
+#v-explore .xp-b1r td.cb-v{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+/* 區塊二：左＝K 線圖＋其正下方逐筆交易（固定高度框內捲）；右＝績效卡＋前後兩段 */
+#v-explore .xp-b2{margin-top:var(--sp-3)}
+#v-explore .xp-b2 .xp-btr{margin:0}
+#v-explore .xb-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--sp-3);align-items:start}
+#v-explore .xb-gl,#v-explore .xb-gr{min-width:0}
+#v-explore .xb-gr .xb-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+#v-explore .xb-gl .xb-cv{height:300px}
+#v-explore .xb-gl .xb-tw{max-height:320px;overflow:auto;resize:vertical;border:1px solid var(--line);border-radius:8px}
+#v-explore .xb-gl .xb-tbl thead th{position:sticky;top:0;background:var(--panel-2);z-index:1}
+
+/* ===== 12-07 第四輪（Andy 圖1～9）===== */
+/* 圖1 橫向分頁：［主頁］［策略1］…［＋］；作用中我的策略右邊黏「⋯」 */
+#v-explore .xp-tbs{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line-2);flex:1;min-width:0}
+#v-explore .xp-tb1{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 var(--sp-3);border:1px solid var(--line-2);border-bottom:none;border-radius:10px 10px 0 0;background:var(--panel-2,var(--panel));color:var(--ink-2);font-size:14px;cursor:pointer;white-space:nowrap}
+#v-explore .xp-tb1 em{font-style:normal;font-size:12px;color:var(--ink-3)}
+#v-explore .xp-tb1.on{background:var(--panel);color:var(--ink);font-weight:700;border-color:var(--cyan);box-shadow:inset 0 3px 0 var(--cyan)}
+#v-explore .xp-tb1.xp-add{min-width:40px;justify-content:center;font-size:18px;color:var(--cyan)}
+#v-explore .xp-tb1[disabled]{opacity:.45;cursor:not-allowed}
+#v-explore .xp-sel.xp-more{min-width:32px;width:32px;height:36px;padding:0;justify-content:center;border-radius:10px 10px 0 0;border-bottom:none;font-size:16px}
+#v-explore .xp-tabs .xp-menu{left:auto;right:0}
+@media (min-width:641px){
+  /* 圖3 條件清單框內捲、左右等高；圖4 工具列在條件清單標題上方 */
+  #v-explore .xp-b1{height:720px}
+  #v-explore .xp-b1l{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  #v-explore .xp-b1l .xp-tb{border-top:none;margin-top:0;padding-top:0;border-bottom:1px solid var(--line);padding-bottom:var(--sp-2);margin-bottom:var(--sp-2)}
+  #v-explore .xp-chw{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+  #v-explore .xp-b1r{max-height:none;min-height:0;overflow:hidden}
+  #v-explore .xp-b1r .cb-tw{max-height:none;min-height:0}
+  /* 圖9 回測五格：左上績效｜中上 K 線｜右整欄清單；左下資訊｜中下每筆狀況；格子等高、超出框內捲 */
+  #v-explore .xb-5{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.85fr);grid-template-rows:470px 420px;grid-template-areas:"perf k list" "info each list";gap:var(--sp-3)}
+  #v-explore .xb-cell{min-width:0;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);padding:var(--sp-3);overflow:hidden}
+  #v-explore .xb-perf{grid-area:perf} #v-explore .xb-kc{grid-area:k} #v-explore .xb-list{grid-area:list} #v-explore .xb-info{grid-area:info} #v-explore .xb-each{grid-area:each}
+  #v-explore .xb-perf .xb-ch{flex:1;min-height:0} #v-explore .xb-perf .xb-cv{height:100%;min-height:300px}
+  #v-explore .xb-kc .xb-det{display:flex;flex-direction:column;height:100%;margin:0;padding:0;border:none}
+  #v-explore .xb-kc .xb-kv{flex:1;min-height:200px} #v-explore .xb-kc .xb-ddv{height:90px;flex:none}
+  /* 第八輪：K 線外包繪圖工具列（.xb-kw）後，直排工具列比格子高，把下方回撤圖擠出格外 → 外包吃剩餘高度、工具列框內捲 */
+  #v-explore .xb-kc .xb-kw{flex:1;min-height:200px} #v-explore .xb-kc .xb-kw>.xb-kv{height:auto}
+  #v-explore .xb-kc .xb-drawbar{max-height:100%;overflow-y:auto;scrollbar-width:thin}
+  #v-explore .xb-scr{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+}
+#v-explore .xb-dh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} #v-explore .xb-dh .xb-h{margin:0}
+#v-explore .xb-dk{margin-left:auto;font-size:12px;color:var(--ink-3)} #v-explore .xb-dk em{font-style:normal;margin-left:6px}
+/* 表格對齊（Andy 02:17）：同欄同寬、數字靠右、標題與數字同欄、表頭黏頂 */
+#v-explore .xb-5 table.xb-tbl{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#v-explore .xb-5 .xb-tbl th,#v-explore .xb-5 .xb-tbl td{padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-explore .xb-5 .xb-tbl thead th{position:sticky;top:0;z-index:1;background:var(--panel);text-align:left}
+#v-explore .xb-5 .xb-tbl .num,#v-explore .xb-5 .xb-tbl thead th.num{text-align:right}
+#v-explore .xb-ltbl col.c-nm{width:38%} #v-explore .xb-ltbl col.c-n{width:12%} #v-explore .xb-ltbl col.c-r{width:20%} #v-explore .xb-ltbl col.c-w{width:14%} #v-explore .xb-ltbl col.c-h{width:16%}
+#v-explore .xb-itbl col.c-k{width:58%} #v-explore .xb-itbl col.c-v{width:42%}
+#v-explore .xb-5 table.xb-itbl,#v-explore .xb-5 table.xb-ltbl{min-width:0}   /* 第八輪：舊逐筆表的 min-width:560px 讓窄格裡的數值欄被擠出格外看不到 */
+#v-explore .xb-5 .xb-ltbl th,#v-explore .xb-5 .xb-ltbl td{padding:6px 3px} #v-explore .xb-5 .xb-ltbl th{font-size:11.5px} #v-explore .xb-5 .xb-ltbl col.c-nm{width:25%} #v-explore .xb-5 .xb-ltbl col.c-n{width:11%} #v-explore .xb-5 .xb-ltbl col.c-r{width:26%} #v-explore .xb-5 .xb-ltbl col.c-w{width:16%} #v-explore .xb-5 .xb-ltbl col.c-h{width:22%}
+#v-explore .xb-5 table.xb-dtbl{min-width:0}   /* 每筆狀況 7 欄：日期不截斷，超出格子用框內橫捲（Andy 02:17） */
+#v-explore .xb-itbl tbody th{font-weight:400;color:var(--ink-2);text-align:left;overflow:visible}
+#v-explore .xb-dtbl th,#v-explore .xb-dtbl td{width:14.28%}
+/* 第八輪：每筆狀況 7 欄桌機不橫捲（日期短格式、欄距縮）；表格外框吃滿格子高度，下面不留白。手機（≤640）維持原寬度用框內橫捲 */
+@media (min-width:641px){
+  #v-explore .xb-5 .xb-each .xb-scr{overflow-x:hidden;overflow-y:auto}
+  #v-explore .xb-5 .xb-each .xb-tw{min-height:100%;box-sizing:border-box;overflow:visible}
+  #v-explore .xb-5 .xb-dtbl th,#v-explore .xb-5 .xb-dtbl td{padding:6px 3px;font-size:12px}
+  #v-explore .xb-5 .xb-dtbl th{white-space:normal;line-height:1.25;vertical-align:bottom}
+  #v-explore .xb-5 .xb-dtbl th:nth-child(1),#v-explore .xb-5 .xb-dtbl th:nth-child(3){width:17%}
+  #v-explore .xb-5 .xb-dtbl th:nth-child(2),#v-explore .xb-5 .xb-dtbl th:nth-child(4){width:11%}
+  #v-explore .xb-5 .xb-dtbl th:nth-child(5){width:15%} #v-explore .xb-5 .xb-dtbl th:nth-child(6){width:11%} #v-explore .xb-5 .xb-dtbl th:nth-child(7){width:18%}
+}
+#v-explore .xb-dtbl tbody tr{cursor:pointer} #v-explore .xb-dtbl tbody tr:hover,#v-explore .xb-5 tr.xb-sel{background:color-mix(in srgb,var(--cyan) 14%,transparent)}
+#v-explore .xb-ltbl .xb-pick{all:unset;cursor:pointer;display:block;overflow:hidden;text-overflow:ellipsis}
+/* 「?」說明：點或滑過展開 */
+#v-explore .xb-qw{position:relative;display:inline-block;vertical-align:middle}
+#v-explore .xb-q{width:18px;height:18px;padding:0;border:1px solid var(--line-2);border-radius:50%;background:transparent;color:var(--ink-3);font-size:11px;line-height:16px;cursor:help}
+#v-explore .xb-q[aria-expanded="true"],#v-explore .xb-q:hover{border-color:var(--cyan);color:var(--cyan)}
+#v-explore .xb-qx{position:fixed;z-index:400;left:8px;top:8px;max-width:calc(100vw - 16px);width:min(320px,80vw);padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);color:var(--ink-2);font-size:12px;font-weight:400;line-height:1.5;white-space:normal;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#v-explore .xb-noteq{font-size:12px;color:var(--ink-3)}
+/* 12-07 第五輪（Andy 圖10）：面向分頁列最右「＋ 新增策略」＋我的策略分頁（字卡同款） */
+#v-explore .sl-c-my{color:var(--amber,#ffb454)}
+#v-explore .xp-ht-my.on{color:var(--amber,#ffb454);border-color:var(--amber,#ffb454)}
+#v-explore .xp-ht-my.on em{color:var(--amber,#ffb454)}
+#v-explore .xp-ht-add{display:inline-flex;align-items:center;gap:var(--sp-2);height:44px;padding:0 var(--sp-4,16px);margin-left:auto;border:1px dashed var(--line-2);border-bottom:0;border-radius:10px 10px 0 0;background:transparent;color:var(--cyan);font-size:14px;font-weight:600;cursor:pointer;margin-bottom:-1px}
+#v-explore .xp-ht-add em{font-style:normal;font:600 12px var(--mono,monospace);color:var(--ink-3)}
+#v-explore .xp-ht-add:hover:not([disabled]){background:var(--panel-2)}
+#v-explore .xp-ht-add[disabled]{color:var(--ink-3);cursor:not-allowed;opacity:.7}
+/* 12-07 第五輪：選股回測中上 K 線左側畫線工具列（drawtools.js 共用，同個股頁） */
+#v-explore .xb-kw{display:flex;gap:6px;align-items:stretch;min-width:0}
+#v-explore .xb-kw>.xb-kv{flex:1;min-width:0;position:relative}
+#v-explore .xb-drawbar{flex:none}
+@media (max-width:640px){#v-explore .xb-kw{flex-direction:column}#v-explore .xb-kw>.xb-kv{flex:none;height:260px}#v-explore .xb-drawbar{flex-direction:row;flex-wrap:wrap}}   /* 第八輪：直排時 flex:1 會把 K 線壓成 3px，手機改固定高 */
+/* ===== 12-07 第五輪（Andy 圖3）：回測下區改上下兩列四區，同一大區塊內「用線條分隔、不用方框」 ===== */
+/* 外面只有一個框；四區之間只有一條直線、一條橫線。左上＝回測績效圖｜右上＝績效參數分頁｜左下＝個股 K 線｜右下＝個股分頁 */
+#v-explore .xb-4 .xb-cell{border:none;border-radius:0;background:transparent;box-shadow:none}
+#v-explore .xb-4 .xb-qx{width:min(280px,70vw)}
+#v-explore .xb-ph{display:flex;flex-direction:column;gap:6px;flex:none} #v-explore .xb-ph .xb-h{margin:0}
+#v-explore .xb-cmp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;color:var(--ink-2)}
+#v-explore .xb-chips{display:contents}
+#v-explore .xb-chip{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 4px 0 9px;border:1px solid var(--line-2);border-radius:999px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+#v-explore .xb-chip i{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--cyan)}
+#v-explore .xb-chip em{font-style:normal;color:var(--ink-3);font-size:11px}
+#v-explore .xb-chip.xb-c0{padding-right:9px}
+#v-explore .xb-chipx{all:unset;box-sizing:border-box;cursor:pointer;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;color:var(--ink-3);font-size:15px}
+#v-explore .xb-chipx:hover{background:color-mix(in srgb,var(--cyan) 18%,transparent);color:var(--ink)}
+#v-explore .xb-cadd{display:inline-flex;gap:4px;align-items:center}
+#v-explore .xb-cin{width:150px;height:28px;font-size:12px}
+#v-explore .xb-cbtn{height:28px;padding:0 10px;font-size:12px}
+#v-explore .xb-cmsg{font-size:11.5px;color:var(--ink-3)}
+#v-explore .xb-rng{margin:2px 0 0;font-size:12px;color:var(--ink-3);flex:none}
+/* 分頁列（績效參數、個股分頁共用）：底線＋作用中那頁的青色底線，不是方框 */
+#v-explore .xb-tabs{display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line-2);overflow-x:auto;scrollbar-width:thin;flex:none;margin:var(--sp-2) 0}
+#v-explore .xb-it,#v-explore .xb-rt{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:baseline;gap:5px;height:34px;padding:0 var(--sp-3);font-size:13px;color:var(--ink-2);white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
+#v-explore .xb-it.on,#v-explore .xb-rtw.on .xb-rt,#v-explore .xb-rt.on{color:var(--ink);font-weight:700;border-bottom-color:var(--cyan)}
+#v-explore .xb-rt small{font-size:11px;color:var(--ink-3);font-weight:400}
+#v-explore .xb-rtw{display:inline-flex;align-items:center;flex:none}
+#v-explore .xb-rtw .xb-rt{padding-right:2px}
+#v-explore .xb-rx{all:unset;box-sizing:border-box;cursor:pointer;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;color:var(--ink-3);font-size:16px;margin:0 4px 3px 0}
+#v-explore .xb-rx:hover{background:color-mix(in srgb,var(--cyan) 18%,transparent);color:var(--ink)}
+#v-explore .xb-it:focus-visible,#v-explore .xb-rt:focus-visible,#v-explore .xb-rx:focus-visible,#v-explore .xb-chipx:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+#v-explore .xb-iwrap,#v-explore .xb-rpane{display:flex;flex-direction:column;flex:1;min-height:0}
+#v-explore .xb-ibody{flex:1;min-height:0}
+#v-explore .xb-ibody .xb-itbl th,#v-explore .xb-ibody .xb-itbl td{padding:7px 6px}
+#v-explore .xb-itbl td small{display:block;font-size:11.5px;font-weight:400;color:var(--ink-3)}
+/* 個股分頁：統計列＋每筆狀況 */
+#v-explore .xb-sh{display:flex;align-items:baseline;gap:8px;flex:none} #v-explore .xb-sh b{font-size:15px}
+#v-explore .xb-sst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px var(--sp-3);margin:var(--sp-2) 0;flex:none}
+#v-explore .xb-sst dt{font-size:11.5px;color:var(--ink-3)} #v-explore .xb-sst dd{margin:0;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+#v-explore .xb-sst dd small{display:block;font-size:11px;font-weight:400;color:var(--ink-3)}
+#v-explore .xb-eh{margin:var(--sp-2) 0 4px;flex:none}
+#v-explore .xb-dact{flex:none}
+@media (min-width:641px){
+  #v-explore .xb-5.xb-4{display:grid;grid-template-columns:minmax(0,1fr) clamp(480px,38%,560px);grid-template-rows:490px 520px;grid-template-areas:"perf info" "k list";gap:0;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);overflow:hidden}
+  #v-explore .xb-4 .xb-perf,#v-explore .xb-4 .xb-kc{border-right:1px solid var(--line-2)}
+  #v-explore .xb-4 .xb-perf,#v-explore .xb-4 .xb-info{border-bottom:1px solid var(--line-2)}
+  #v-explore .xb-4 .xb-info .xb-h{flex:none}
+}
+@media (max-width:640px){
+  /* 手機單欄逐層：績效圖 → 績效參數（分頁）→ K 線 → 個股分頁；整塊一個框，層與層之間一條線 */
+  #v-explore .xb-5.xb-4{border:1px solid var(--line-2);border-radius:12px;background:var(--panel);overflow:hidden}
+  #v-explore .xb-4 .xb-cell{padding:var(--sp-3)} #v-explore .xb-4 .xb-cell+.xb-cell{border-top:1px solid var(--line-2)}
+  #v-explore .xb-4 .xb-perf .xb-cv{height:340px}
+  #v-explore .xb-4 .xb-cin{width:120px}
+  #v-explore .xb-4 .xb-ibody{max-height:420px;overflow:auto}
+  #v-explore .xb-4 .xb-rpane .xb-scr{max-height:460px;overflow:auto}
+  #v-explore .xb-sst{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #v-explore .xb-it,#v-explore .xb-rt{height:40px}
+  #v-explore .xb-chipx,#v-explore .xb-rx{width:30px;height:30px;line-height:30px}
+}
+#v-explore .xb-ibody .xb-itbl tbody th,#v-explore .xb-ibody .xb-itbl tbody td{background:transparent}
+#v-explore .xb-ibody .xb-itbl tbody tr+tr{border-top:1px solid var(--line-2)}
+@media (min-width:641px){#v-explore .xb-4 .xb-dtbl th,#v-explore .xb-4 .xb-dtbl td{padding:6px 2px;font-size:11.5px}}
+#v-explore .xb-eh .xb-hs{display:block;white-space:normal;margin:2px 0 0}
+@media (max-width:640px){
+  /* 手機每筆狀況 7 欄：維持可讀寬度，超出就在表格框內橫捲（不擠成「2…」） */
+  #v-explore .xb-4 .xb-dtbl{min-width:500px}
+  #v-explore .xb-4 .xb-dtbl th,#v-explore .xb-4 .xb-dtbl td{padding:6px 4px;font-size:12px}
+}
+#v-explore .xb-4 .xb-cell.xb-list{padding-bottom:104px}   /* 客服鈕在右下角，個股分頁最下面的說明不被擋（桌機手機都留） */
+
+/* 12-07 第六輪 H：分頁框內「×」刪除（取代 ⋯ 選單）；× 與分頁名連成同一個頁籤框 */
+#v-explore .xp-tbs .xp-tb1[data-tab]{border-right:0;border-radius:10px 0 0 0;padding-right:var(--sp-2)}
+#v-explore .xp-tbs .xp-x{display:inline-flex;align-items:center;justify-content:center;width:28px;min-width:28px;height:36px;margin-left:-1px;margin-right:6px;padding:0;border:1px solid var(--line-2);border-left:0;border-bottom:none;border-radius:0 10px 0 0;background:var(--panel-2,var(--panel));color:var(--ink-3);font-size:17px;line-height:1;cursor:pointer}
+#v-explore .xp-tbs .xp-tb1.on[data-tab]+.xp-x{border-color:var(--cyan);background:var(--panel);box-shadow:inset 0 3px 0 var(--cyan)}
+#v-explore .xp-tbs .xp-x:hover,#v-explore .xp-tbs .xp-x:focus-visible{color:var(--fall-warn,#ff6b7a)}
+#v-explore .xpedit input.bad{border-color:var(--fall-warn,#ff6b7a)}
+@media (max-width:640px){#v-explore .xp-tbs .xp-x{width:32px;min-width:32px;height:34px}}
+#v-explore .xb-4 .xb-cell.xb-list{padding-bottom:var(--sp-3)}   /* 第六輪 O：原本留 104px 躲客服鈕，造成右下一大片空白；改正常內距，清單在框內捲動，最後幾列捲到底就不會被擋 */
+
+/* ============ 12-07 第六輪（Andy 圖2～圖5）下區 ============ */
+/* M 每筆狀況：選取列＝琥珀底＋左側粗線＋粗體（深淺色主題都靠 color-mix 疊在面板色上，對比夠） */
+#v-explore .xb-dtbl tbody tr.xb-sel td,#v-explore .xb-5 .xb-dtbl tbody tr.xb-sel td{background:color-mix(in srgb,var(--amber,#f5a623) 30%,var(--panel));font-weight:700;color:var(--ink)}
+#v-explore .xb-dtbl tbody tr.xb-sel td:first-child{box-shadow:inset 4px 0 0 var(--amber,#f5a623)}
+/* N／O 表格：數字欄右對齊、文字欄左對齊，標題與內容同對齊，儲存格左右內距 ≥ 8px */
+@media (min-width:641px){
+  #v-explore .xb-4 .xb-dtbl th,#v-explore .xb-4 .xb-dtbl td,#v-explore .xb-5 .xb-dtbl th,#v-explore .xb-5 .xb-dtbl td{padding:7px 8px;font-size:12px}
+  #v-explore .xb-5 .xb-ltbl th,#v-explore .xb-5 .xb-ltbl td{padding:7px 8px;font-size:12.5px}
+  #v-explore .xb-5 .xb-ltbl th{font-size:12px}
+  #v-explore .xb-5 .xb-ltbl col.c-nm{width:32%} #v-explore .xb-5 .xb-ltbl col.c-n{width:12%} #v-explore .xb-5 .xb-ltbl col.c-r{width:24%} #v-explore .xb-5 .xb-ltbl col.c-w{width:14%} #v-explore .xb-5 .xb-ltbl col.c-h{width:18%}
+  #v-explore .xb-5 .xb-dtbl th:nth-child(1),#v-explore .xb-5 .xb-dtbl th:nth-child(3){width:17%}
+  #v-explore .xb-5 .xb-dtbl th:nth-child(2),#v-explore .xb-5 .xb-dtbl th:nth-child(4){width:12%}
+  #v-explore .xb-5 .xb-dtbl th:nth-child(5){width:15%} #v-explore .xb-5 .xb-dtbl th:nth-child(6){width:11%} #v-explore .xb-5 .xb-dtbl th:nth-child(7){width:16%}
+}
+#v-explore .xb-5 .xb-dtbl th.num,#v-explore .xb-5 .xb-dtbl td.num{text-align:right}
+#v-explore .xb-5 .xb-dtbl th:last-child,#v-explore .xb-5 .xb-dtbl td:last-child,#v-explore .xb-5 .xb-ltbl th:first-child,#v-explore .xb-5 .xb-ltbl td:first-child{text-align:left}
+@media (max-width:640px){
+  #v-explore .xb-4 .xb-dtbl th,#v-explore .xb-4 .xb-dtbl td{padding:6px 8px}
+  #v-explore .xb-5 table.xb-dtbl{min-width:620px}   /* 內距加到 8px 後欄寬要跟著放寬，標題才不會被「…」截掉；超出在框內橫捲 */
+  #v-explore .xb-5 .xb-dtbl th{overflow:visible;text-overflow:clip}
+  #v-explore .xb-5 .xb-ltbl th,#v-explore .xb-5 .xb-ltbl td{padding:6px 8px}
+}
+/* O 個股分頁統計：3 欄×2 列緊湊格，標籤在上、數值在下，副說明縮小同行 */
+@media (min-width:641px){
+  #v-explore .xb-sst{gap:4px var(--sp-3);margin:6px 0 4px}
+  #v-explore .xb-sst dd{font-size:14px;line-height:1.3;white-space:nowrap} #v-explore .xb-sst dt{font-size:11.5px;line-height:1.3}
+  #v-explore .xb-sst dd small{display:inline;margin-left:4px;font-size:11px}
+  #v-explore .xb-eh{margin:6px 0 4px}
+}
+@media (min-width:641px){#v-explore .xb-4 .xb-rpane>.xb-scr,#v-explore .xb-4 .xb-rpane>.xb-tw.xb-scr{flex:1 1 0;min-height:0}}
+#v-explore .xb-cnt{margin:6px 0 0;font-size:12px;color:var(--ink-3);flex:none}
+/* 第六輪 L：績效參數表第一欄 th 是 sticky（自成層疊）；「?」展開時把這一格抬高，說明框才不會被下一列的 th 壓住 */
+#v-explore .xb-itbl th:has(.xb-qx:not([hidden])),#v-explore .xb-itbl td:has(.xb-qx:not([hidden])){z-index:60}
+/* 第六輪 O：底部不再留 104px 空白躲客服鈕；改成清單下方的說明列右側讓出客服鈕寬度，文字不會被擋 */
+#v-explore .xb-4 .xb-list .xb-cnt,#v-explore .xb-4 .xb-list .xb-dact{margin-right:84px}
+
+/* 刪除分頁確認框（小型 modal） */
+.xp-dlg-back{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.5)}
+.xp-dlg{width:min(360px,100%);padding:20px;border:1px solid var(--line-2);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:0 16px 48px rgba(0,0,0,.4)}
+.xp-dlg h3{margin:0 0 8px;font-size:16px}
+.xp-dlg p{margin:0 0 16px;font-size:13.5px;color:var(--ink-2)}
+.xp-dlg-b{display:flex;justify-content:flex-end;gap:10px}
+.xp-dlg-b button{min-width:80px;height:40px;padding:0 16px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel-2,var(--panel));color:var(--ink);font-size:14px;cursor:pointer}
+.xp-dlg-b button.danger{background:#d8334a;border-color:#d8334a;color:#fff;font-weight:700}
+.xp-dlg-b button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}

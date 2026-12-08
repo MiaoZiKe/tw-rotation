@@ -8,7 +8,7 @@
  *              t:'f'（F 批，基本面／籌碼面；{t:'f', f:欄位代號, op, v}，布林型 eps_pos／rec 用 op '>=' v 1）可回測的欄位 f：
  *                籌碼 bd td fd ftd（法人連買天數）mg5（融資 5 日變化 %）ssr（券資比 %）sbal（融券餘額 張）r5（股價 5 日漲跌 %）
  *                基本面 ry rs rec rm（月營收年增／連續年增月數／創高／月增）gm eps_pos debt roe（財報）。資料與可用日規則見 bt_hist.js 開頭。
- *                不能回測（TwBt.check 反灰附原因）：big bw bigw b400 b400w（集保）n7 nr bb（新聞重訊）conf confd（法說）thh thu（題材）exd npun ntc pe pepct pb dy dv
+ *                不能回測（TwBt.check 反灰附原因）：big bw bigw b400 b400w（集保）n7 nr bb（新聞重訊）conf confd（法說）thh thu（題材）npun ntc pepct；pe pb dy dv exd 自 G 批起可回測（本站自算，資料集 val）
  *              含 t:'f' 時 Worker 會依條件按需載入歷史面板（bt_manifest.json 的 hist）；回測起始日早於該資料起點（融資融券 2021-01）一律拒絕
  *              tf：'D' 日（預設）／'W' 週／'M' 月／'Q' 季／'Y' 年（只用已收完的 K 棒）；'H1'、'H4' 反灰
  *              op／v：數值型條件（k_level rsi vol_ratio ret_n vola bias）的比較與門檻

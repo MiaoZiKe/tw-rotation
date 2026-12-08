@@ -1,0 +1,24 @@
+/* 2026-12-05 策略選股 v2 第 D 批：回測區塊手機版（只限 ≤640 的 html.m4，桌機不動）。
+   績效卡改兩欄、設定列輸入加大到好點；逐筆交易表在表格外層自己橫滑；字不小於 11px。 */
+@media (max-width:640px){
+  :root.m4 #v-explore .xb-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :root.m4 #v-explore .xb-c b{font-size:18px}
+  :root.m4 #v-explore .xb-sgs{grid-template-columns:minmax(0,1fr)}
+  :root.m4 #v-explore .xb-in{height:36px;font-size:14px}
+  :root.m4 #v-explore .xb-p{height:34px}
+  :root.m4 #v-explore .xb-run{flex:1 1 100%;height:40px}
+  :root.m4 #v-explore .xb-why{flex-basis:100%}
+  :root.m4 #v-explore .xb-cv{height:240px}
+  :root.m4 #v-explore .xb-hd span{font-size:12px}
+  /* 第 E 批單檔明細：三格卡改一列三欄縮小字、K 線與回撤圖降高（首屏見主圖）、清單與按鈕全寬，整頁不橫向溢出 */
+  :root.m4 #v-explore .xb-det{padding:var(--sp-2)}
+  :root.m4 #v-explore .xb-dcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-1)}
+  :root.m4 #v-explore .xb-dcards .xb-c{padding:var(--sp-1) var(--sp-2)}
+  :root.m4 #v-explore .xb-dcards .xb-c b{font-size:16px}
+  :root.m4 #v-explore .xb-kv{height:230px}
+  :root.m4 #v-explore .xb-ddv{height:110px}
+  :root.m4 #v-explore .xb-csv{flex:1 1 100%;height:40px}
+  :root.m4 #v-explore .xb-x{height:36px}
+  :root.m4 #v-explore .xb-pick{min-height:34px}
+  :root.m4 #v-explore .xb-sp{display:inline-block;padding:var(--sp-2) 0;font-size:12px}
+}

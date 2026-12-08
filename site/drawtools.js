@@ -294,7 +294,8 @@
     }
     _tsec(pt) { const c = this._cache(); return tnum(pt.t) + (pt.o || 0) * c.step; }
     _paneH() { try { const ps = this.kc.chart.panes(); return ps && ps[0] ? ps[0].getHeight() : this.kc.el.clientHeight; } catch (e) { return this.kc.el.clientHeight; } }
-    _plotW() { try { return this.kc.chart.timeScale().width(); } catch (e) { return this.kc.el.clientWidth; } }
+    /* 12-07 選股回測 K 線把時間軸藏起來（下方回撤圖才顯示日期），這時 timeScale().width() 回 0 → 繪圖層以為圖寬 0、點了不收。寬 0 時改用容器寬扣右側價格軸寬。 */
+    _plotW() { try { const w = this.kc.chart.timeScale().width(); if (w > 0) return w; let ps = 0; try { ps = this.kc.chart.priceScale('right').width() || 0; } catch (e) { /* 舊版 */ } return Math.max(0, this.kc.el.clientWidth - ps); } catch (e) { return this.kc.el.clientWidth; } }
     _local(e) { const r = this.kc.el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
 
     // ---- 幾何：每種圖形在螢幕上的樣子（畫圖與命中測試共用同一份，不會「看到的」跟「點得到的」不一樣）

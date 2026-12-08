@@ -1,0 +1,13 @@
+/* 2026-12-06 策略選股 v2 第三輪（Andy 22:22）手機：主頁分頁列可橫捲、策略卡單欄；區塊一／二、條件清單單欄逐層。只限 ≤640，桌機不動。 */
+@media (max-width:640px){
+  :root.m4 #v-explore .xp-ht{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  :root.m4 #v-explore .xp-ht-b{flex:none;padding:0 12px}
+  :root.m4 #v-explore .xp-bs{grid-template-columns:minmax(0,1fr);max-height:min(560px,70vh);overflow-y:auto;overscroll-behavior:contain}
+  :root.m4 #v-explore .xp-bhw{flex-wrap:wrap}
+  :root.m4 #v-explore .xp-b1,:root.m4 #v-explore .xb-g{grid-template-columns:minmax(0,1fr)}
+  :root.m4 #v-explore .xp-b1r{max-height:560px}
+  :root.m4 #v-explore .cb-grps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :root.m4 #v-explore .xb-gr .xb-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :root.m4 #v-explore .xp-ind{height:44px}
+  :root.m4 #v-explore .xb-gl .xb-tw{max-height:280px}
+}

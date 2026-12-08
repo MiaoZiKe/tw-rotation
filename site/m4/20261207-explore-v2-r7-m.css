@@ -1,0 +1,25 @@
+/* 12-07 策略選股 v2 第七輪（Andy）手機（≤640）專用，桌機不受影響。桌機／共用規則在 site/explore_r7.css。
+   R 手機卡片版沒有表頭可點 → 顯示「排序」下拉＋方向鈕；篩選列每項獨佔一行好點
+   S 全部清單：每欄靠左、左右內距 12px，欄窄時標題換行、名稱與代號可折行（不用「…」截掉）
+   T 儲存策略鈕獨佔一行 */
+@media (max-width:640px){
+  html #v-explore .xb-flt{gap:8px;align-items:stretch}
+  html #v-explore .xb-flt label{flex:1 1 100%;justify-content:space-between;font-size:13px}
+  html #v-explore .xb-flt select,html #v-explore .xb-flt input[type=date],html #v-explore .xb-flt button{height:36px;font-size:14px}
+  html #v-explore .xb-flt select{flex:1;max-width:62%}
+  html #v-explore .xb-flt .xb-fd{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+  html #v-explore .xb-flt .xb-fd input[type=date]{min-width:0;width:100%;padding:0 2px;font-size:13px}
+  html #v-explore .xb-flt .xb-fm{display:inline-flex;gap:6px} html #v-explore .xb-flt .xb-fm select{max-width:none}
+  html #v-explore .xb-flt .xb-fclr{flex:1 1 auto}
+  html #v-explore .xb-flt .xb-fn{flex:1 1 auto;text-align:right;margin-left:0;align-self:center;font-size:14px}
+
+  html #v-explore .xb-5 table.xb-ltbl th,html #v-explore .xb-5 table.xb-ltbl td{padding:8px 12px;font-size:12.5px;white-space:normal;overflow:visible;text-overflow:clip}
+  html #v-explore .xb-5 table.xb-ltbl th{font-size:12px;line-height:1.25;vertical-align:bottom}
+  html #v-explore .xb-5 table.xb-ltbl col.c-nm{width:31%} html #v-explore .xb-5 table.xb-ltbl col.c-n{width:14%} html #v-explore .xb-5 table.xb-ltbl col.c-r{width:24%}
+  html #v-explore .xb-5 table.xb-ltbl col.c-w{width:14%} html #v-explore .xb-5 table.xb-ltbl col.c-h{width:17%}
+  html #v-explore .xb-5 .xb-ltbl .xb-pick{display:flex;flex-wrap:wrap;gap:0 6px;overflow:visible}
+  html #v-explore .xb-5 .xb-ltbl .xb-pick b{white-space:normal;overflow:visible}
+
+  html #v-explore .xb-dact .xb-save{flex:1 0 100%;margin-left:0;height:40px;font-size:14px}
+  html #v-explore .xb-sst .xb-sc dd{font-size:16px}
+}

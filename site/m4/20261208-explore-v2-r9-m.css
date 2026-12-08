@@ -1,0 +1,6 @@
+/* 策略選股 v2 第九輪（12-08）手機：「N／N 筆」計數從篩選列移到「每筆狀況」標題列右側，標題一行、說明換下一行 */
+@media (max-width:640px){
+  html #v-explore .xb-eh{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+  html #v-explore .xb-eh .xb-fn{order:2;margin-left:auto;font-size:14px}
+  html #v-explore .xb-eh .xb-hs{order:3;flex:1 0 100%}
+}

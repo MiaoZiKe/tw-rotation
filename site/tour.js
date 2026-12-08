@@ -313,12 +313,10 @@
       d: '表頭可以點來排序；每一列都點得進個股頁。' },
   ];
   const EXPLORE = [
-    { t: '策略分類', sel: ['#slChips', '#tabs .l4subtab[data-parent="explore"]'], union: true, route: '#explore', routeRe: /^#explore/, view: 'explore',
-      d: '基本面、技術面、籌碼面、消息面四個面向，每一面底下有幾組公開條件；點一個面向，下面換成那一面的策略卡。' },
-    { t: '條件標籤', sel: ['#slTags', '#slTagDd'],
-      d: '勾選標籤只看帶這些條件的策略卡；下拉看全部標籤。' },
-    { t: '策略卡', sel: ['#slGrid'],
-      d: '每張卡是一組條件與符合的個股；點一列看它符合哪幾條，點名稱進個股頁。' },
+    { t: '頁籤列', sel: ['#xpTabs'], route: '#explore', routeRe: /^#explore/, view: 'explore',
+      d: '「主頁」是四個面向的預設策略（唯讀）；按「＋」新增自己的策略頁籤，選中的頁籤右邊「⋯」可重新命名或刪除。' },
+    { t: '四個面向', sel: ['#slGrid'],
+      d: '基本面、技術面、籌碼面、消息面四塊同時看；每張卡是一組條件與符合的個股，點一列看它符合哪幾條，點名稱進個股頁，「複製到我的策略」可以拿去調整。' },
   ];
   const SEASON = [
     { t: '期間、口徑與圖型', sel: ['#seasonCtl', '#mSeasonBtn'], route: '#season', routeRe: /^#season/, view: 'season',

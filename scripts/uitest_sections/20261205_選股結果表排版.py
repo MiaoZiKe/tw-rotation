@@ -12,14 +12,14 @@ def t_strat_table_1205(b, base, code):
     shot_dir = _t1205_os.environ.get("TBL_SHOT_DIR", "")
 
     def go(pg, h):
-        pg.goto(base + h, wait_until="domcontentloaded")
-        wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwCombo", 20000)
-        wait_until(pg, "() => !!document.querySelector('#slCombo .cb-head')", 40000)
-        pg.wait_for_timeout(600)
+        # ★ 12-05 v2：結果表搬到「我的策略」頁籤；每次開一個全新頁籤（沒條件）
+        pg.goto(base + "#explore", wait_until="domcontentloaded")
+        wait_until(pg, "() => window.TwPerm && TwPerm.state().src === 'server' && !!window.TwXTabs && !!document.querySelector('#xpNew')", 40000)
+        pg.evaluate("() => TwXTabs.list().slice().forEach(t => TwXTabs.remove(t.id))")
+        xp_open(pg, base, "tech", new=True)
 
     def add(pg, val):
-        pg.select_option("#cbAdd", val)
-        pg.wait_for_timeout(1200)
+        xp_add(pg, val, 1200)
 
     CHECK = """() => {
       const out = { bad: [], rows: 0, cols: 0, tw: null };
@@ -67,16 +67,16 @@ def t_strat_table_1205(b, base, code):
         for theme in ("light", "dark"):
             if theme == "dark" and width != 1440:
                 continue
-            c = _p12_ctx(b, plan="plus", width=width, theme=theme)
+            c = _p12_ctx(b, plan="plus", width=width, theme=theme, feats=PLUS)
             pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
             pg.set_viewport_size({"width": width, "height": 900})
             for cat, adds in (("tech", ["ma_pos", "kd_cross", "rsi"]), ("all", None)):
-                pg.goto(base + "#explore/tech/custom", wait_until="domcontentloaded")
-                pg.evaluate("() => { try { localStorage.removeItem('tw.explore.combo.v1'); } catch (e) {} }")
                 go(pg, f"#explore/{cat}/custom")
                 if adds is None:
-                    opts = pg.evaluate("() => [...document.querySelectorAll('#cbAdd option')].map(o => o.value).filter(Boolean)")
-                    pick = [o for o in opts if o.startswith("tech:")][:1] + [o for o in opts if o.startswith("fund:")][:1] + [o for o in opts if o.startswith("chip:")][:1]
+                    pick = []
+                    for f in ("tech", "fund", "chip"):
+                        xp_face(pg, f)
+                        pick.append(f + ":" + pg.evaluate("() => document.querySelector('.xp-ind').dataset.ind"))
                     adds = pick
                 for a in adds:
                     add(pg, a)

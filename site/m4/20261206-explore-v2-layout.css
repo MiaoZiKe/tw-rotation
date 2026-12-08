@@ -1,0 +1,21 @@
+/* 2026-12-06 策略選股 v2 手機排版（Andy 12-06）：主頁四面向依序上下堆疊、各塊可收合（預設收起）；
+   我的策略三欄改單欄「面向→指標→參數」逐層，回測在下、績效在回測下方。只限 ≤640，桌機不動。 */
+@media (max-width:640px){
+  :root.m4 #v-explore .xp-home{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+  :root.m4 #v-explore .xp-blk{height:auto}
+  :root.m4 #v-explore .xp-tabs{flex-wrap:wrap}
+  :root.m4 #v-explore .xp-sel{flex:1;min-width:0;max-width:none;height:44px}
+  :root.m4 #v-explore .xp-tabw .xp-tnote{margin:0}
+  :root.m4 #v-explore .xp-tabs .xp-menu{left:0;right:0;min-width:0;top:calc(100% + 4px)}
+  :root.m4 #v-explore .xp-menu .xpi{min-height:44px}
+  :root.m4 #v-explore .xp-top{grid-template-columns:minmax(0,1fr);padding:var(--sp-2)}
+  :root.m4 #v-explore .xp-faces{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+  :root.m4 #v-explore .xp-fb{width:auto;flex:none;height:44px}
+  :root.m4 #v-explore .xp-inds{max-height:220px}
+  :root.m4 #v-explore .xp-ind{height:40px}
+  :root.m4 #v-explore .xp-pane .cb-pop{max-height:none}
+  :root.m4 #v-explore .xp-pane .cb-pop.cb-idle{display:none}
+  :root.m4 #v-explore .xp-pane:has(.cb-idle){display:none}
+  :root.m4 #v-explore .xp-bot{grid-template-columns:minmax(0,1fr)}
+  :root.m4 #v-explore .xp-br .xb-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

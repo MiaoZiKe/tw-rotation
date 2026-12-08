@@ -80,6 +80,7 @@
     divd: '<path d="M12 3v18M7 8c0-2 2-3 5-3s5 1 5 3-2 3-5 3-5 1-5 3 2 3 5 3 5-1 5-3"/>',
     mom: '<path d="M13 3L4 14h7l-1 7 9-11h-7z"/>',
     news: '<path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M7 9h7M7 13h7M7 16h4"/>',
+    my: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
   };
   const icon = (c) => `<svg class="sl-ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[c] || ''}</svg>`;
 
@@ -188,11 +189,9 @@
   const SBY = {}; S_.forEach((s) => { SBY[s.id] = s; });
 
   /* ---------------- 狀態與資料 ---------------- */
-  const ST = { sub: 'sys', cat: 'fund', tags: [], dd: false, open: {}, info: {} };
-  /* ★ 2026-12-04 可調參數：PRM.cards[策略 id]＝使用者改過的條件（沒改的卡不存，用預設）；存 localStorage（TwStrat.KEY） */
-  const PRM = { cards: {} };
+  const ST = { cat: 'fund', open: {}, info: {}, tab: null, face: 'tech', hface: 'fund', unbt: null, tagf: { fund: '', tech: '', chip: '', news: '' }, indSel: null, menu: false, editing: null, undo: null, msg: '' };
   const HAVE = { ex: false, cand: false, streak: false, inst: false, theme: false };
-  let R = [], RBY = {}, built = false, ASOF = '';
+  let R = [], RBY = {}, built = false, ASOF = '', NALL = {};
 
   async function loadAll() {
     const A = App();
@@ -221,6 +220,7 @@
     const td = {}; ((streak && streak.trust) || []).forEach((s) => { td[s.code] = s.streak_days; });
     const tot = {}; ((streak && streak.total) || []).forEach((s) => { tot[s.code] = s.streak_days; });
     const rows = [];
+    NALL = {}; (stocks || []).forEach((s) => { if (s && s.code && s.name) NALL[s.code] = s.name; });   // 12-07 第八輪：回測個股清單含低成交值股票（不在 R 內），名稱改查全市場表，否則顯示成代號
     (stocks || []).forEach((s) => {
       const f = fx[s.code] || {};
       if (!s.code || /^00/.test(s.code) || s.group_id === 'ind_ETF' || f.group_id === 'ind_ETF') return;
@@ -245,15 +245,13 @@
       });
     });
     R = rows; RBY = {}; rows.forEach((r) => { RBY[r.code] = r; });
-    try { PRM.cards = TS().load().cards; } catch (e) { PRM.cards = {}; }
     memo = {};
   }
 
   /* ★ 技術面用日 K（tech_bars.json）現算；沒載到就退回改版前的寫死算法（候選池／explore.json 欄位）並在畫面標示 */
   const useBars = (s) => s.cat === 'tech' && TS().barsOk();
-  const usable = (s) => (useBars(s) ? true : (!s.need || HAVE[s.need]));
-  const condsOf = (s) => PRM.cards[s.id] || TS().DEF[s.id];
-  const isCustom = (s) => !!PRM.cards[s.id];
+  const usable = (s) => (s.tabId ? condsOf(s).length > 0 : useBars(s) ? true : (!s.need || HAVE[s.need]));
+  const condsOf = (s) => (s.tabId ? ((XT().get(s.tabId) || {}).conds || []) : TS().DEF[s.id]);   // 2026-12-05 主頁預設條件唯讀（Andy：「主頁 Default 條件不可以改」），要調就複製到「我的策略」
   const OPS = { '>=': (a, b) => a >= b, '<=': (a, b) => a <= b, '>': (a, b) => a > b };
   /* 退回用的舊算法：只有技術面四張（有 s.conds 寫死的門檻）；其餘面向一律走通用條件 */
   function legacyCheck(s, r) {
@@ -276,21 +274,6 @@
     const out = usable(s) ? pool.filter((r) => { try { return passAll(s, r); } catch (e) { return false; } }).sort((a, b) => b.tv - a.tv) : [];
     memo[s.id] = out; return out;
   }
-  /* ---------- 權限：explore.params.n（可自訂參數的策略卡數）----------
-     「自訂」＝這張卡的條件跟預設不一樣；還原預設不佔額度。超過上限＝「調整參數」鈕反灰＋標題下一行小字（不跳卡）。 */
-  const GEAR = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>';
-  const capN = () => (window.TwQuota ? window.TwQuota.pick('explore.params.n') : Infinity);
-  const nCustom = () => Object.keys(PRM.cards).length;
-  function gearWhy(s) {
-    if (s.cat === 'tech' && !useBars(s)) return '技術面日 K 資料還沒載入，暫時不能調整參數';
-    const c = capN();
-    if (c !== Infinity && !isCustom(s) && nCustom() >= c) return c === 0 ? '目前方案不能自訂策略參數' : `已自訂 ${nCustom()} 張卡，達目前方案上限`;
-    return '';
-  }
-  const paramNote = () => {
-    const c = capN(); if (c === Infinity) return '';
-    return c === 0 ? '調整策略參數：註冊後可自訂 2 張策略卡' : `已自訂 ${nCustom()}／${c} 張策略卡・Plus 以上不限張數`;
-  };
   const keyOf = (s) => (useBars(s) && s.kb ? s.kb : s.key);
   const reasonLine = (c) => `${c.label} ${c.txt}${c.skip ? '' : ` ${c.thTxt}`} ${c.pass ? '✓' : '✗'}`;
   const chgCls = (v) => (v > 0 ? 'up' : v < 0 ? 'dn' : '');
@@ -309,8 +292,7 @@
   }
   function infoHTML(s) {
     return `<div class="sl-info" data-info="${s.id}">
-      <p><b>篩選條件：</b>${esc(condTxt(s))}。${isCustom(s) ? ' <span class="sl-cus">已自訂</span>' : ''}</p>
-      ${isCustom(s) ? `<p class="sl-cusnote">這是你自訂的條件；預設是「${esc(TS().DEF[s.id].map(TS().condText).join('，且 '))}」。到策略卡片牆按齒輪可以調整或還原預設。</p>` : ''}
+      <p><b>篩選條件：</b>${esc(condTxt(s))}。</p>
       <p><b>計算方式：</b>${esc(s.how)}</p>
       <p><b>共同門檻：</b>排除 ETF，以及近 20 日平均成交值低於 1,000 萬元的冷門股（成交太少，價格不可靠）。</p>
       <p class="sl-care"><b>要小心：</b>${esc(s.care)}</p></div>`;
@@ -324,38 +306,244 @@
      改成「頁名：這一區在看什麼」，免責那一行照舊掛在同一列（_uitest「標題重複普查」驗頁首與正文第一個標題不再相同）。*/
   const LEGAL_LINE = (window.App && window.App.DISC_LINE) || '以下為依公開資料統計計算之結果，不構成任何投資建議或參考';
   const LEGAL = `<small class="xp-legal" role="note" id="xpLegal" title="條件篩選結果僅供研究，不構成投資建議；本站非證券投資顧問。名單依成交值排序，不是好壞名次。">${LEGAL_LINE}</small>`;
-  function shellWall(root) {
+  /* ---------------- v2 外殼：頁籤列（主頁｜我的策略1 ⋯｜＋）----------------
+     Andy 12-05：「上面分頁改成像自選頁（自選1｜自選2 ⋯ 重新命名／刪除這一頁｜＋）那樣，打開後即可自訂策略」。
+     版型照 site/watchpage.js：全站共用 .nbsw 資料夾頁籤，選中頁籤右邊黏「⋯」（重新命名／刪除這一頁），最後一顆「＋」；
+     雙擊頁籤也能改名。順序＝建立順序、新分頁接在最後，不重置（12-02 站主排好的順序固定規則）。 */
+  const XT = () => window.TwXTabs;
+  const HOME_HASH = '#explore', tabHash = (id) => `#explore/my/${id}`;
+  function shell(root) {
     root.innerHTML = `
       <div class="sl-head"><h2>選股策略：四個面向的條件篩選 ${LEGAL}</h2></div>
-      <div class="nbsw sl-chips" id="slChips" role="tablist" aria-label="策略分類"></div>
-      <div class="sl-sub" id="slSub" role="tablist" aria-label="系統預設或自訂"></div>
-      <div class="nbbody sl-nb">${ST.sub === 'custom' ? '<section class="sl-combo" id="slCombo" aria-label="自訂組合篩選"></section>'
-        : '<div class="sl-tags" id="slTags"></div><div class="sl-wall" id="slGrid"></div>'}</div>`;
-    root.onclick = onClick;
-    if (!ST.ddDoc) { ST.ddDoc = true; document.addEventListener('pointerdown', (e) => { if (ST.dd && !e.target.closest('.sl-ddw')) { ST.dd = false; paintChips(); } }, true); }
+      <div class="xp-tabw" id="xpTabW"><div class="xp-tabs" id="xpTabs"></div>
+        <div class="xp-tnote" id="xpTNote" role="note"></div></div>
+      <div class="nbbody xp-body" id="xpBody"></div>`;
+    root.onclick = onClick; root.ondblclick = onDbl; root.onpointerdown = onPD; root.onpointerup = root.onpointercancel = root.onpointermove = onPU; root.onkeydown = onKey;
   }
-  /* ★ 2026-12-04 第二層分頁（Andy：每個面向再有兩個分頁，一個系統預設、一個自訂）：網址 #explore/<面向>[/custom]，重新整理停在原處 */
-  function paintSub() {
-    const el = $('#slSub'); if (!el) return;
-    el.innerHTML = [['sys', '系統預設'], ['custom', '自訂']].map(([k, t]) => `<button type="button" class="sl-sb${ST.sub === k ? ' on' : ''}" data-sub="${k}" role="tab" aria-selected="${ST.sub === k}">${t}${k === 'custom' ? ' <small>自己組條件</small>' : ' <small>系統整理的策略卡</small>'}</button>`).join('');
+  /* 12-06 Andy：「頁籤列 主頁｜我的策略1 ⋯｜＋ 改成一個下拉清單」：一顆按鈕顯示目前頁，點開清單＝主頁、每個我的策略、＋新增、（我的策略頁才有）重新命名／刪除。
+     順序＝建立順序、新增接最後，不重排（12-02 站主排好的順序固定規則）；數量上限仍是 explore.my.n。 */
+  function paintTabs() {
+    const bar = $('#xpTabs'); if (!bar) return;
+    const tabs = XT().list(), cur = ST.tab, ct = cur ? XT().get(cur) : null;
+    const lim = XT().why(), cap = XT().cap();
+    const cname = ct ? ct.name : '主頁';
+    /* 12-07 第四輪（Andy 圖1「上方是分頁式」）：橫向分頁［主頁］［策略1］［策略2…］［＋］，點分頁切換、點＋新增；
+       每個我的策略分頁框內有「×」刪除（第六輪 H 取代「⋯」）。順序＝建立順序、新增接最後，不重排（12-02 規則）。 */
+    const tb = (on, attr, label, sub) => `<button type="button" class="xp-tb1${on ? ' on' : ''}" role="tab" aria-selected="${on}" ${attr}><span class="xpn">${label}</span>${sub}</button>`;
+    const inner = `<div class="xp-tbs" role="tablist" aria-label="策略頁">${tb(!cur, 'data-home="1"', '主頁', '<em>預設</em>')}${tabs.map((t) => (ST.editing === t.id
+        ? `<span class="xpedit"><input id="xpRename" value="${esc(t.name)}" maxlength="${XT().MAX_NAME}" aria-label="新的策略名稱"></span>`
+        : tb(cur === t.id, `data-tab="${esc(t.id)}"`, esc(t.name), `<em>${t.conds.length} 條</em>`) + `<button type="button" class="xp-x" data-xdel="${esc(t.id)}" title="刪除「${esc(t.name)}」（可復原）" aria-label="刪除「${esc(t.name)}」">×</button>`)).join('')}
+      <button type="button" class="xp-tb1 xp-add xpnew" id="xpNew" ${lim ? 'aria-disabled="true" disabled' : ''} title="${esc(lim || '新增一個我的策略')}" aria-label="新增我的策略">＋</button></div>`;
+    void cname;
+    /* 12-07 第六輪 H（Andy 圖1）：拿掉「⋯」選單；每個我的策略分頁框內直接有「×」刪除，雙擊（手機長按）分頁名＝就地改名；主頁不可刪不可改名 */
+    bar.innerHTML = inner;
+    const note = $('#xpTNote');
+    if (note) {
+      const nOk = !lim ? (cap !== Infinity ? `已建立 ${tabs.length}／${cap} 個我的策略` : '') : lim;
+      note.innerHTML = `${ST.undo ? `<span class="xp-undo" id="xpUndo">已刪除「${esc(ST.undo.tab.name)}」<button type="button" id="xpUndoGo">復原</button></span>` : ''}${ST.msg ? `<span class="xp-msg" role="status">${esc(ST.msg)}</span>` : ''}<span class="xp-lim">${esc(nOk)}</span>`;
+    }
+    const ri = $('#xpRename'); if (ri) { ri.focus({ preventScroll: true }); ri.select(); ri.addEventListener('blur', () => setTimeout(() => { if (ri.isConnected && $('#xpRename') === ri) finishRename('blur'); }, 0)); }   // 輸入框被重畫換掉時的 blur 不算失焦確定
   }
-  const hashOf = (cat, sub) => `#explore/${cat}${sub === 'custom' ? '/custom' : ''}`;
-  function paintChips() {
-    paintSub();
-    if (!$('#slChips')) { ST.dd = false; return; }   // 2026-10-08：子標籤選單開著就換頁，document 的 pointerdown 還會叫到這裡 —— 卡片牆已經不在，不畫（以前丟 TypeError）
-    const cnt = (c) => (c === 'all' ? S_.length : S_.filter((s) => s.cat === c).length);
-    $('#slChips').innerHTML = CATS.map(([k, en, zh]) => `<button type="button" class="sl-chip${ST.cat === k ? ' on' : ''}" data-cat="${k}" role="tab" aria-selected="${ST.cat === k}" title="${esc(en)}">${esc(zh)} <em>${cnt(k)}</em></button>`).join('');
-    const tags = [...new Set(S_.filter((s) => ST.cat === 'all' || s.cat === ST.cat).flatMap((s) => s.tags))];
-    /* 分類＝資料夾分頁（沿用產業地圖的 .nbsw，Andy 10-05「上方的標籤改用分頁…統一」）；
-       子標籤＝一顆下拉多選（Andy 10-05「子標籤用下拉式清單篩選」）：只列目前分頁的子標籤，勾選即篩、可清除，按鈕一行不換行。
-       多選是「任一符合」—— 勾越多張卡越多，跟一般電商篩選一致。 */
-    ST.tags = ST.tags.filter((t) => tags.includes(t));
-    const lab = ST.tags.length ? (ST.tags.length <= 2 ? ST.tags.join('、') : `${ST.tags.slice(0, 2).join('、')} 等 ${ST.tags.length} 個`) : '不限';
-    if (!$('#slTags')) return;
-    $('#slTags').innerHTML = `<span class="sl-tl">子標籤</span><span class="sl-ddw"><button type="button" class="sl-dd${ST.tags.length ? ' on' : ''}" id="slTagDd" aria-haspopup="listbox" aria-expanded="${ST.dd}" title="${esc(lab)}">${esc(lab)} ▾</button>`
-      + (ST.dd ? `<div class="sl-ddm" id="slTagMenu" role="listbox" aria-multiselectable="true"><div class="sl-ddl">${tags.map((t) => `<label class="sl-tag${ST.tags.includes(t) ? ' on' : ''}"><input type="checkbox" data-tag="${esc(t)}" ${ST.tags.includes(t) ? 'checked' : ''}>${esc(t)}</label>`).join('')}</div>`
-        + `<div class="sl-ddf"><button type="button" class="sl-ddclr" ${ST.tags.length ? '' : 'disabled'}>清除</button><button type="button" class="sl-ddok">完成</button></div></div>` : '') + '</span>' + (paramNote() ? `<span class="sl-pnote" id="slPNote" role="note">${esc(paramNote())}</span>` : '');
+  function closeMenu() { ST.menu = false; }   // ⋯ 選單已移除；保留空殼讓其他呼叫點不必改
+  function finishRename(save) {
+    const id = ST.editing; if (!id) return;
+    const inp = $('#xpRename');
+    /* 空白不收：按 Enter 時名稱是空的就留在輸入框（不關、不存）；失焦時空白＝放棄、保留原名 */
+    if (save && inp && !inp.value.trim()) { if (save === 'enter') { inp.classList.add('bad'); inp.focus(); return; } save = false; }
+    ST.editing = null; ST.pendRen = null;   // 改名結束就清掉「雙擊接續」旗標，免得 0.8 秒內切頁又跳回改名框
+    if (save && inp) XT().rename(id, inp.value.trim());
+    paintTabs();
   }
+  function startRename(id) { if (!id || !XT().get(id)) return; ST.editing = id; closeMenu(); paintTabs(); }
+  function onDbl(e) {
+    const t = e.target.closest('.xp-tb1[data-tab]'); if (!t) return;
+    e.preventDefault(); ST.pendRen = t.dataset.tab; setTimeout(() => { ST.pendRen = null; }, 800); startRename(t.dataset.tab);
+  }
+  /* 手機雙擊不好按：長按分頁名 0.6 秒也能改名（觸控才算，避免滑鼠按住誤觸） */
+  let lpT = 0, lpFired = 0;
+  function onPD(e) {
+    const t = e.target.closest('.xp-tb1[data-tab]'); if (!t || e.pointerType === 'mouse') return;
+    clearTimeout(lpT); lpT = setTimeout(() => { lpFired = Date.now(); startRename(t.dataset.tab); }, 600);
+  }
+  function onPU() { clearTimeout(lpT); }
+  function onKey(e) {
+    if (e.target.id === 'xpRename') {
+      if (e.key === 'Enter') { e.preventDefault(); finishRename('enter'); }
+      else if (e.key === 'Escape') { e.preventDefault(); finishRename(false); }
+    }
+  }
+  /* 「＋」：新增一頁並開它；超過上限時鈕反灰（旁邊一行小字寫原因，不跳卡） */
+  function newTab(name, conds) {
+    const t = XT().add(name, conds); if (!t) return null;
+    ST.undo = null; ST.editing = null; closeMenu();
+    location.hash = tabHash(t.id); return t;
+  }
+  /* Andy 拍板：按 × 先跳確認框（站上沒有現成的，做小型 modal）；Esc／點遮罩＝取消、焦點預設在「取消」，確定才刪，刪後仍有「復原」提示列 */
+  function askDel(id) {
+    const t = XT().get(id); if (!t) return;
+    const old = document.getElementById('xpDelBox'); if (old) old.remove();
+    const back = document.createElement('div'); back.id = 'xpDelBox'; back.className = 'xp-dlg-back';
+    back.innerHTML = `<div class="xp-dlg" role="alertdialog" aria-modal="true" aria-labelledby="xpDelT" aria-describedby="xpDelD"><h3 id="xpDelT">刪除「${esc(t.name)}」？</h3><p id="xpDelD">此策略的條件設定會一併刪除</p><div class="xp-dlg-b"><button type="button" id="xpDelNo">取消</button><button type="button" id="xpDelYes" class="danger">刪除</button></div></div>`;
+    const prev = document.activeElement;
+    const close = () => { document.removeEventListener('keydown', kd, true); back.remove(); if (prev && prev.focus && prev.isConnected) prev.focus({ preventScroll: true }); };
+    const kd = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === $('#xpDelNo') ? $('#xpDelYes') : $('#xpDelNo')).focus(); } };
+    back.addEventListener('click', (e) => { if (e.target === back || e.target.id === 'xpDelNo') close(); else if (e.target.id === 'xpDelYes') { close(); delTab(id); } });
+    document.addEventListener('keydown', kd, true);
+    document.body.appendChild(back); $('#xpDelNo').focus();
+  }
+  function delTab(id) {
+    id = id || ST.tab; if (!id) return;
+    const r = XT().remove(id); closeMenu(); if (!r) return;
+    ST.undo = r; clearTimeout(ST.undoT); ST.undoT = setTimeout(() => { ST.undo = null; paintTabs(); }, 12000);
+    if (id === ST.tab) location.hash = HOME_HASH; else paintTabs();
+  }
+
+  /* ---------------- 主頁：四個面向 2×2（唯讀）----------------
+     Andy 12-05：「打開當前頁面又能同時看到 4 個面向的方塊區成 2x2；該面向超出的條件就用拉 Bar 滑動可以觀看；主頁 Default 條件不可以改」。
+     每塊內放該面向的策略卡（唯讀，沒有齒輪），超出用區內捲動；要調數字就按卡上「複製到我的策略」。 */
+  function copyWhy(s) {
+    const c = XT() && XT().why();
+    if (c) return c;
+    if (s.cat === 'tech' && !useBars(s)) return '技術面日 K 資料還沒載入，暫時不能複製';
+    return '';
+  }
+  function paintBlock(k) {
+    const el = $(`.xp-blk[data-cat="${k}"] .xp-bs`); if (!el) return;
+    const list = S_.filter((s) => s.cat === k);
+    if (k === 'tech' && TS().barsState() !== 'ok' && TS().barsState() !== 'fail') { el.innerHTML = '<div class="sl-none sl-loading">技術面日 K 載入中…</div>'; return; }
+    const tg = ST.tagf[k] || '', shown = tg ? list.filter((s) => (s.tags || []).includes(tg)) : list;
+    el.innerHTML = shown.map(cardHTML).join('') || '<div class="sl-none">這個標籤下沒有策略</div>';
+    el.scrollTop = 0; upgrade(el);
+    paintTagRow(k);
+  }
+  /* 面向標頭右邊的篩選標籤：取該面向內所有策略的條件類別（s.tags）去重，依出現順序排；一列可橫向捲動，不換行撐高標頭 */
+  function tagsOf(k) { const out = []; S_.filter((s) => s.cat === k).forEach((s) => (s.tags || []).forEach((t) => { if (!out.includes(t)) out.push(t); })); return out; }
+  function paintTagRow(k) {
+    const row = $(`.xp-blk[data-cat="${k}"] .xp-tags`); if (!row) return;
+    const cur = ST.tagf[k] || '';
+    row.innerHTML = `<button type="button" class="xp-tg${cur ? '' : ' on'}" data-cat="${k}" data-tag="" aria-pressed="${!cur}">全部</button>`
+      + tagsOf(k).map((t) => `<button type="button" class="xp-tg${cur === t ? ' on' : ''}" data-cat="${k}" data-tag="${esc(t)}" aria-pressed="${cur === t}">${esc(t)}</button>`).join('');
+    const n = $(`.xp-blk[data-cat="${k}"] .sl-secn`), all = S_.filter((s) => s.cat === k).length, sh = cur ? S_.filter((s) => s.cat === k && (s.tags || []).includes(cur)).length : all;
+    if (n) n.textContent = cur ? `${sh}／${all} 個策略` : `${all} 個策略`;
+  }
+  /* 12-07 第五輪（Andy 圖10「策略頁面新增 "新增策略功能"…在圖一右邊新增策略分頁 裡面的策略就是字卡方式表示 跟其他面向一樣」）：
+     面向分頁列最右邊「＋ 新增策略」；每個「我的策略」在面向分頁右側多一個分頁，內容是一張跟預設策略同款的字卡（符合家數、前 3 名、迷你走勢、i、›），
+     按「›」進該策略的編輯頁（＝頁首分頁那一頁）。資料與頁首分頁共用 TwXTabs，上限同 explore.my.n；順序＝建立順序（12-02 規則）。 */
+  const TV_FMT = (v) => (v >= 100 ? `${n1(v / 100, 1)} 億` : `${Math.round(v)} 百萬`);
+  function myStrat(t) {
+    const id = `my_${t.id}`;
+    const s = { id, tabId: t.id, cat: 'my', name: t.name, en: `我的策略・${t.conds.length} 條條件`, zh: t.name, src: [], tags: [], key: ['成交值', (r) => r.tv, TV_FMT] };
+    SBY[id] = s; delete memo[id]; return s;
+  }
+  /* 12-07 第五輪 G（Andy 圖5「策略分頁只需要有一個，而不同策略寫在這分頁內即可」）：面向列只留一個「我的策略」分頁，所有自訂策略的卡都列在這頁 */
+  function paintMyCard() {
+    const el = $('.xp-blk[data-cat="my"] .xp-bs'); if (!el) return;
+    const list = XT().list();
+    el.innerHTML = list.map((t) => cardHTML(myStrat(t))).join('') || '<div class="sl-none">還沒有自訂策略，按上面「＋ 新增策略」建立</div>'; upgrade(el);
+    const n = $('.xp-blk[data-cat="my"] .sl-secn'); if (n) n.textContent = `${list.length} 個策略`;
+  }
+  function addMyHome() {
+    if (XT().why()) return;
+    const t = XT().add(); if (!t) return;
+    ST.hface = 'my'; paintTabs(); paintHome();
+  }
+  /* 12-06 第三輪（Andy 圖1）：主頁改分頁式——一排面向分頁（各附策略數），一次只顯示一個面向的策略卡（多欄格狀）；四個面向的卡仍都畫在 DOM，只是非作用中的 hidden */
+  function setHFace(k) {
+    ST.hface = k;
+    $$('.xp-ht-b').forEach((b) => { const on = b.dataset.hface === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+    $$('.xp-blk').forEach((bl) => { bl.hidden = bl.dataset.cat !== k; });
+  }
+  async function paintHome() {
+    const body = $('#xpBody'); if (!body) return;
+    const cats = CATS.filter((c) => c[0] !== 'all');
+    const mys = XT().list(), mlim = XT().why(), mcap = XT().cap();
+    if (ST.hface && ST.hface.startsWith('my:')) ST.hface = 'my';
+    if (ST.hface === 'my' && !mys.length) ST.hface = 'fund';   // 還沒有任何自訂策略就不顯示「我的策略」分頁（維持舊的四個面向）
+    const myBtn = `<button type="button" class="xp-ht-b xp-ht-my" role="tab" data-hface="my" title="我的策略：所有自訂策略的卡片都在這頁"><span class="sl-ici sl-c-my">${icon('my')}</span><span class="xpn">我的策略</span><em>${mys.length}</em></button>`;
+    const myBlk = `<section class="xp-blk sl-sec xp-blk-my" data-cat="my" aria-label="我的策略" role="tabpanel" hidden>
+        <div class="xp-bhw"><h3 class="sl-sech xp-bh"><em class="sl-secn">${mys.length} 個策略</em></h3></div>
+        <div class="xp-bs" role="region" aria-label="我的策略卡"></div></section>`;
+    const addT = mlim || `新增一個我的策略分頁${mcap !== Infinity ? `（已建立 ${mys.length}／${mcap}）` : ''}`;
+    body.innerHTML = `<div class="xp-ht" id="xpHT" role="tablist" aria-label="四個面向與我的策略">${cats.map(([k, en, zh, q]) => `<button type="button" class="xp-ht-b" role="tab" data-hface="${k}" title="${esc(q)}"><span class="sl-ici sl-c-${k}">${icon(k)}</span><span class="xpn">${esc(zh)}</span><em>${S_.filter((s) => s.cat === k).length}</em></button>`).join('')}${mys.length ? myBtn : ''}<button type="button" class="xp-ht-add" id="xpHAdd" ${mlim ? 'aria-disabled="true" disabled ' : ''}title="${esc(addT)}" aria-label="新增策略">＋ 新增策略${mcap !== Infinity && mcap > 0 ? `<em>${mys.length}／${mcap}</em>` : ''}</button></div>
+      <div class="xp-home" id="slGrid">${mys.length ? myBlk : ''}${cats.map(([k, en, zh, q]) => `<section class="xp-blk sl-sec" data-cat="${k}" aria-label="${esc(zh)}" role="tabpanel" hidden>
+        <div class="xp-bhw"><h3 class="sl-sech xp-bh" title="${esc(q)}"><em class="sl-secn">${S_.filter((s) => s.cat === k).length} 個策略</em></h3>
+        <div class="xp-tags" role="group" aria-label="${esc(zh)}篩選標籤"></div></div>
+        <div class="xp-bs" role="region" aria-label="${esc(zh)}策略卡"></div></section>`).join('')}</div>
+      <p class="xp-foot xp-legal">名單僅為依上列條件機械篩出的統計結果，不是推薦標的，不代表任何買賣建議，也不表示這些股票未來表現較佳。</p>
+      <p class="xp-foot">預設條件唯讀；想自己調，按卡片上的「複製到我的策略」，或按上面「＋」從空白開始</p>`;
+    cats.forEach(([k]) => { ST.tagf[k] = ''; paintBlock(k); });
+    paintMyCard();
+    setHFace(ST.hface || 'fund');
+    if (TS().barsState() !== 'ok' && TS().barsState() !== 'fail') {
+      const seq = SHOW_SEQ; await ensureBars();
+      if (seq === SHOW_SEQ && $('.xp-home')) { paintBlock('tech'); }
+    }
+  }
+  /* ---------------- 我的策略頁：四面向切換＋指標＋條件字卡＋（回測佔位）＋結果表 ---------------- */
+  const FACES = [['fund', '基本面'], ['tech', '技術面'], ['chip', '籌碼面'], ['news', '消息面']];
+  function faceList(f) {
+    const T = TS();
+    return f === 'tech' ? T.TECH_ORDER.map((id) => [id, T.TYPES[id].name])
+      : [...T.SF_ORDER[f].map((id) => [id, `${T.SF[id].label}（可選期間）`]), ...T.FIELD_ORDER[f].map((id) => [id, T.FIELDS[id].label])];
+  }
+  const tabKey = () => `tab:${ST.tab}`;
+  function faceCount(f) { return (window.TwCombo ? window.TwCombo.conds(tabKey()) : []).filter((c) => TS().faceOf(c) === f).length; }
+  const chosenSet = (f) => new Set((window.TwCombo ? window.TwCombo.conds(tabKey()) : []).filter((c) => TS().faceOf(c) === f).map((c) => window.TwCombo.idOf(c)));
+  function facesHTML() {
+    const lim = window.TwCombo ? window.TwCombo.full() : false;
+    const f = ST.face, sel = ST.indSel && ST.indSel.face === f ? ST.indSel.id : '', chosen = chosenSet(f), fz = (FACES.find((x) => x[0] === f) || [])[1] || '';
+    const ab = (id) => (window.TwCombo ? window.TwCombo.abbrId(id) : id);
+    const un = (ST.unbt && ST.unbt[f]) || {};
+    /* 指標卡：左側勾選小框（已加入＝打勾、整張換色，再點＝跳到那一條編輯），只顯示簡稱，完整名放 title；不可回測的指標掛醒目標籤 */
+    /* 12-07 第五輪（Andy 圖2）：只有點左側「小方框」才勾選／取消；點列上的文字＝在右側參數欄看這個指標的參數說明與指標解說（不加入） */
+    const btn = ([id, t]) => { const full = t.replace('（可選期間）', ''), on = chosen.has(id), bad = un[id], dis = lim && !on;
+      return `<div class="xp-ind${sel === id ? ' on' : ''}${on ? ' chosen' : ''}${bad ? ' unbt' : ''}${dis ? ' dis' : ''}" data-ind="${esc(id)}"><button type="button" class="xp-ck" role="checkbox" aria-checked="${on}" aria-label="${esc(on ? `取消「${full}」` : `加入「${full}」`)}"${dis ? ' disabled' : ''} title="${esc((dis ? '條件數已達上限' : on ? `「${full}」已加入，點小方框取消` : `點小方框加入「${full}」（預設參數）`) + (bad ? `（不可回測：${bad}）` : ''))}">${on ? '✓' : ''}</button><button type="button" class="xp-ia" aria-pressed="${sel === id}" title="${esc(`看「${full}」的參數說明與指標解說`)}">${esc(ab(id))}</button>${bad ? '<b class="xb-tag" role="note">⚠ 不可回測</b>' : ''}</div>`; };
+    return `<div class="xp-col xp-c1"><div class="xp-cl">面向</div><div class="xp-faces" id="xpFaces" role="tablist" aria-label="四個面向">${FACES.map(([k, zh]) => `<button type="button" class="xp-fb${f === k ? ' on' : ''}" role="tab" aria-selected="${f === k}" data-face="${k}"><span class="sl-ici sl-c-${k}">${icon(k)}</span><span class="xpn">${zh}</span>${faceCount(k) ? `<em>已選 ${faceCount(k)} 條</em>` : '<em class="z">已選 0 條</em>'}</button>`).join('')}</div></div>
+      <div class="xp-col xp-c2"><div class="xp-cl">${esc(fz)}指標（點小框勾選，點名稱看說明）</div><div class="xp-inds" id="xpInds" aria-label="${esc(fz)}指標">${faceList(f).map(btn).join('')}</div></div>`;
+  }
+  /* 哪些指標不可回測：用每個指標的預設條件問回測引擎一次（非同步），回來後重畫指標清單 */
+  async function loadUnbt() {
+    if (ST.unbt || !window.TwBt || !window.TwBt.check) return;
+    const T = TS(), items = [];
+    FACES.forEach(([f]) => faceList(f).forEach(([id]) => { try { items.push([f, id, T.newComboCond(f, id)]); } catch (e) { /* 略 */ } }));
+    try {
+      const c = await window.TwBt.check(items.map((x) => JSON.parse(JSON.stringify(x[2]))));
+      const m = {}; FACES.forEach(([f]) => { m[f] = {}; });
+      c.status.forEach((st, i) => { if (st && !st.ok) m[items[i][0]][items[i][1]] = st.reason || '回測引擎不支援'; });
+      ST.unbt = m; paintFaces();
+    } catch (e) { /* 查不到就不標 */ }
+  }
+  function paintFaces() { const el = $('#xpFacesW'); if (el) el.innerHTML = facesHTML(); }
+  /* 回測區塊（第 D 批）：內容在 site/explore_bt.js（TwXBt）；沒載入時退回舊佔位框，免得整頁壞掉 */
+  let NMAP = null, NMAP_N = -1;
+  const nameOf = (code) => { if (!NMAP || NMAP_N !== R.length) { NMAP = {}; R.forEach((r) => { NMAP[r.code] = r.name; }); NMAP_N = R.length; } return NMAP[code] || NALL[code] || ''; };
+  const btCtx = () => ({ tabId: () => ST.tab || '', conds: () => (window.TwCombo ? window.TwCombo.conds(tabKey()) : []), nameOf,
+    /* 第七輪 T：回測區「儲存策略」→ 複製目前這頁的條件成新的「我的策略」頁籤（上限同 explore.my.n，超過就回原因、不存）。不切頁，留在原處看結果 */
+    save: () => {
+      const why = XT().why(); if (why) return { ok: false, msg: why };
+      const cs = window.TwCombo ? window.TwCombo.conds(tabKey()) : []; if (!cs.length) return { ok: false, msg: '目前沒有任何條件可以儲存' };
+      const t = XT().add('回測策略', JSON.parse(JSON.stringify(cs))); if (!t) return { ok: false, msg: XT().why() || '儲存失敗' };
+      paintTabs(); if (!ST.tab) paintHome();   /* 在我的策略頁（回測區所在）不能重畫 #xpBody，會把剛跑好的回測結果與提示一起洗掉；主頁清單回主頁時會重畫 */
+      return { ok: true, name: t.name, id: t.id };
+    } });
+  const btRHTML = () => (window.TwXBt && window.TwXBt.htmlR ? window.TwXBt.htmlR() : '');
+  /* 12-06 Andy 圖5 版面：上區三欄（面向｜指標｜參數）＋下緣一列工具；下區兩欄（左：回測參數＋條件鏈＋名單；右：回測績效）。
+     手機（≤640）由 site/m4/20261206-explore-v2-layout.css 改成單欄逐層。 */
+  /* 第三輪（Andy 圖6、圖7）：區塊一＝左（回測參數＋條件清單＋工具列）｜右（符合公司名單，固定高框內捲）；區塊二＝左（K 線圖＋其下逐筆交易框內捲）｜右（績效卡、前後兩段） */
+  const layoutHTML = (p) => `<div class="xp-top"><div class="xp-fw" id="xpFacesW">${facesHTML()}</div>
+      <div class="xp-col xp-c3 xp-pane"><div class="xp-cl">參數設定</div>${p.pop}</div></div>
+    <div class="xp-b1"><div class="xp-b1l">${btHTML()}<div class="xp-tb">${p.foot}</div><div class="xp-cl xp-cl2">條件清單（基本｜技術｜籌碼｜消息）</div><div class="xp-chw" id="xpChW">${p.chips}</div></div><div class="xp-b1r">${p.res}</div></div>
+    <div class="xp-b2">${btRHTML()}</div>`;
+  const btHTML = () => (window.TwXBt ? window.TwXBt.html(btCtx()) : '<div class="xp-bt" id="xpBt" aria-label="回測"><div class="xp-bth"><b>回測</b><span>載入中</span></div></div>');
+  async function paintMy() {
+    const body = $('#xpBody'); if (!body) return;
+    ST.indSel = null;
+    body.innerHTML = `<div class="xp-my"><section class="sl-combo" id="slCombo" aria-label="我的策略條件"></section></div>`;
+    if (window.TwCombo) window.TwCombo.mount(comboCtx());
+    if (window.TwXBt) window.TwXBt.mount();
+    loadUnbt();
+  }
+
   function rowHTML(s, r, i) {
     const k = keyOf(s), kv = k[1](r), open = ST.open[s.id] === r.code;
     return `<div class="sl-row${open ? ' open' : ''}" data-sid="${s.id}" data-code="${esc(r.code)}">
@@ -377,50 +565,26 @@
     return `<article class="sl-card" data-sid="${s.id}" data-cat="${s.cat}">
       <header class="sl-ch">
         <span class="sl-ici sl-c-${s.cat}">${icon(s.cat)}</span>
-        <div class="sl-tt" title="${esc(s.zh)}"><h3 class="sl-zh">${esc(s.name)}</h3><div class="sl-en">${esc(s.en)}${isCustom(s) ? ' <span class="sl-cus">已自訂</span>' : ''}</div></div>
-        <button type="button" class="sl-gear${ST.pm === s.id ? ' on' : ''}${isCustom(s) ? ' cus' : ''}" data-g="${s.id}" aria-label="調整參數" aria-expanded="${ST.pm === s.id}" title="${esc(gearWhy(s) || '調整參數：改條件的數字，或新增條件')}"${gearWhy(s) ? ' disabled' : ''}>${GEAR}</button>
+        <div class="sl-tt" title="${esc(s.zh)}"><h3 class="sl-zh">${esc(s.name)}</h3><div class="sl-en">${esc(s.en)}</div></div>
+        ${s.tabId ? '' : `<button type="button" class="xp-copy" data-copy="${s.id}" ${copyWhy(s) ? 'aria-disabled="true" ' : ''}title="${esc(copyWhy(s) || '複製這張卡的條件，到「我的策略」新增一頁來調整')}">複製到我的策略</button>`}
         <button type="button" class="sl-i${ST.info[s.id] ? ' on' : ''}" data-i="${s.id}" aria-expanded="${!!ST.info[s.id]}" aria-label="篩選條件">i</button>
-        <a class="sl-more" href="#explore/${s.id}" aria-label="看 ${esc(s.name)} 完整名單">›</a>
+        <a class="sl-more" href="${s.tabId ? tabHash(s.tabId) : `#explore/${s.id}`}" aria-label="${s.tabId ? `編輯 ${esc(s.name)}` : `看 ${esc(s.name)} 完整名單`}">›</a>
       </header>
-      <div class="sl-meta">${can ? `符合 <em class="sl-n">${m.length}</em> 家・${s.cat === 'tech' && !useBars(s) ? '日 K 未載入，用預設口徑' : '依成交值排序，非推薦名次'}` : '尚無資料'}</div>
+      <div class="sl-meta">${s.tabId && !can ? '還沒有條件，按「›」進去加入條件' : can ? `符合 <em class="sl-n">${m.length}</em> 家・依成交值排序，非推薦名次${s.cat === 'tech' && !useBars(s) ? '（日 K 未載入，用預設口徑）' : ''}` : '尚無資料'}</div>
       <div class="sl-rows">${can && m.length ? m.slice(0, 3).map((r, i) => rowHTML(s, r, i)).join('') + '<div class="sl-row sl-blank" aria-hidden="true"></div>'.repeat(Math.max(0, 3 - m.length))
         : `<div class="sl-none">${can ? '目前沒有符合的公司' : ''}</div>`}</div>
     </article>`;
-  }
-  /* ★ 第四版：卡片牆依四大面向分區 —— 每區一個區段標題（名稱＋這區在回答什麼＋幾個策略）＋該區卡片（三欄、同寬同高）。
-     點晶片只留那一區；「全部」就四區依序排。某區被子標籤篩到 0 張就整區不畫（不留空標題）。 */
-  function paintGrid() {
-    const cats = ST.cat === 'all' ? CATS.filter((c) => c[0] !== 'all') : [CBY[ST.cat] || CATS[1]];
-    $('#slGrid').innerHTML = cats.map(([k, en, zh, q]) => {
-      const list = S_.filter((s) => s.cat === k && (!ST.tags.length || ST.tags.some((t) => s.tags.includes(t))));
-      if (!list.length) return '';
-      return `<section class="sl-sec" data-cat="${k}" aria-label="${esc(zh)}">
-        <h3 class="sl-sech" title="${esc(q)}"><span class="sl-ici sl-c-${k}">${icon(k)}</span>${esc(zh)}
-          <em class="sl-secn">${list.length} 個策略</em></h3>
-        <div class="sl-grid">${list.map(cardHTML).join('')}</div></section>`;
-    }).join('');
-    upgrade($('#slGrid'));
   }
   /* 技術面：使用者進這個分頁才 lazy 載入日 K（tech_bars.json）；載完才畫，避免先畫舊口徑再跳成新口徑。載不到就用舊算法並標示 */
   async function ensureBars() {
     if (TS().barsState() === 'idle' || TS().barsState() === 'loading') { await TS().loadBars(App()); memo = {}; }
   }
-  async function paintWall() {
-    if (ST.sub === 'custom') { paintChips(); mountCombo(); return; }
-    if ((ST.cat === 'tech' || ST.cat === 'all') && TS().barsState() !== 'ok' && TS().barsState() !== 'fail') {
-      const g = $('#slGrid'); if (g) g.innerHTML = '<div class="sl-none sl-loading">技術面日 K 載入中…</div>';
-      await ensureBars();
-      if (!$('#slGrid')) return;
-    }
-    paintGrid(); paintChips();
-  }
-  /* ★ 2026-12-04 每個面向卡片牆下方的「自訂組合篩選」區塊（site/strategy_combo.js）：條件＋期間全部一起設定 */
-  const comboCtx = () => ({ asof: () => ASOF, cat: () => ST.cat, App, R: () => R, logo, spark, chgCls, chgTxt, upgrade, condsOf,
-    strategies: (c) => S_.filter((s) => c === 'all' || s.cat === c) });
-  function mountCombo() {
-    if (!window.TwCombo || !$('#slCombo')) return;
-    window.TwCombo.mount(comboCtx());
-  }
+  /* ★ 2026-12-04 組合篩選區塊（site/strategy_combo.js）。v2：每個「我的策略」頁籤一份條件，cat＝'tab:<id>' */
+  const comboCtx = () => ({ asof: () => ASOF, cat: () => (ST.tab ? tabKey() : 'all'), App, R: () => R, logo, spark, chgCls, chgTxt, upgrade, condsOf,
+    strategies: () => S_, tabGet: (id) => XT().get(id), tabSave: (id) => { const t = XT().get(id); if (t) XT().setConds(id, t.conds); paintFaces(); paintTabs(); if (window.TwXBt) window.TwXBt.refresh(); },
+    tabName: (id) => { const t = XT().get(id); return t ? t.name : '我的策略'; }, mid: btHTML, layout: layoutHTML, draftChanged: () => { paintFaces(); },
+    /* 參數欄沒有在編輯條件時：顯示目前點選指標的說明（沒點過就回 ''，由 strategy_combo 顯示預設提示） */
+    idle: () => { const s = ST.indSel; if (!s || !window.TwXInd) return ''; return window.TwXInd.html(s.face, s.id, chosenSet(s.face).has(s.id)); } });
   /* 名單變動通知：不進選股頁也能比對（combo 開著通知時，網站載入後在背景呼叫） */
   async function bootCheck() { try { if (!R.length) await loadAll(); window.TwCombo.checkAll(comboCtx()); } catch (e) { /* 略 */ } }
   function paintCard(id) {
@@ -439,9 +603,9 @@
      改成貼在按鈕旁的浮層（position:fixed，掛在 body 下），卡片高度永遠不動。點外面、Esc、換頁都會關；捲動時跟著按鈕重新定位。 */
   function closePop() {
     const p = $('#slPop'); if (p) p.remove();
-    ST.open = {}; ST.info = {}; ST.pm = null; WK.s = null;
+    ST.open = {}; ST.info = {};
     $$('#v-explore .sl-row.open').forEach((el) => el.classList.remove('open'));
-    $$('#v-explore .sl-rbtn[aria-expanded="true"],#v-explore .sl-i.on,#v-explore .sl-gear.on').forEach((el) => { el.setAttribute('aria-expanded', 'false'); el.classList.remove('on'); });
+    $$('#v-explore .sl-rbtn[aria-expanded="true"],#v-explore .sl-i.on').forEach((el) => { el.setAttribute('aria-expanded', 'false'); el.classList.remove('on'); });
   }
   function openPop(anchor, html, kind) {
     closePop();
@@ -468,157 +632,12 @@
     /* 浮層內的按鈕（新增／刪除／切均線）會重畫浮層，按下去的那顆在事件冒泡到 document 時已經脫離 DOM，closest 找不到 #slPop
        → 用事件發生當下的路徑（composedPath）判斷「點在浮層裡」，不然一按就被當成點外面而關掉 */
     const inPop = (e.composedPath ? e.composedPath() : []).some((n) => n && n.id === 'slPop');
-    if (e.target.closest('.sl-pop-x') || (!inPop && !e.target.closest('#slPop') && !e.target.closest('.sl-rbtn,.sl-i,.sl-gear'))) closePop();
+    if (e.target.closest('.sl-pop-x') || (!inPop && !e.target.closest('#slPop') && !e.target.closest('.sl-rbtn,.sl-i'))) closePop();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePop(); });
   window.addEventListener('scroll', placePop, { passive: true });
   window.addEventListener('resize', placePop);
   window.addEventListener('hashchange', closePop);
-
-  /* ---------------- 浮層：調整參數 ----------------
-     沿用 openPop 的浮層（position:fixed 掛在 body 下）：卡片高度不變（Andy：「版面都要固定大小」）。
-     WK＝正在編輯的草稿；每一條條件都通過 TwStrat.validate 才寫進 PRM（超出範圍的輸入擋下並在那一列提示，不套用）。
-     數字輸入 300ms debounce 後重算名單與「符合 N 家」；下拉、新增、刪除、還原預設立刻重算。 */
-  const WK = { s: null, conds: [] };
-  const MAX_CONDS = 10;
-  const optH = (opts, cur) => opts.map(([v, t]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`).join('');
-  function tokenHTML(c, i) {
-    const T = TS();
-    if (c.t === 'f') {
-      const f = T.FIELDS[c.f];
-      if (f.bool) return `<span class="sl-pl">${esc(f.label)}</span><span class="sl-pfix">＝ ${f.label === '已公告法說會（會議日）' ? '有' : '是'}</span>`;
-      return `<span class="sl-pl">${esc(f.label)}</span>${opSel(i, c.op)}${vInp(i, c.v, f.v)}`;
-    }
-    const d = T.TYPES[c.t];
-    return d.tpl.map((tk) => {
-      if (typeof tk === 'string') return `<span class="sl-pl">${esc(tk)}</span>`;
-      if (tk.op) return opSel(i, c.op);
-      if (tk.v) return vInp(i, c.v, d.v);
-      if (tk.when && !tk.when(c.p)) return '';
-      const q = d.params.find((x) => x.k === tk.k);
-      const pre = tk.pre ? `<span class="sl-pl">${esc(tk.pre)}</span>` : '', post = tk.post ? `<span class="sl-pl">${esc(tk.post)}</span>` : '';
-      if (q.kind === 'sel') return `${pre}<select class="sl-psel" data-i="${i}" data-k="${q.k}" aria-label="${esc(q.k)}">${optH(q.opts, c.p[q.k])}</select>${post}`;
-      if (q.kind === 'ns') {
-        const have = c.p.ns, all = [...new Set([...T.MA_STD, ...have])].sort((x, y) => x - y);
-        return `<span class="sl-ns" data-i="${i}">${all.map((n) => `<button type="button" class="sl-chp${have.includes(n) ? ' on' : ''}" data-nsto="${i}" data-n="${n}" aria-pressed="${have.includes(n)}">MA${n}</button>`).join('')}`
-          + `<input type="number" class="sl-pin sl-nsadd" data-nsin="${i}" min="2" max="250" step="1" placeholder="自訂" aria-label="自訂均線週期"><button type="button" class="sl-nsbtn" data-nsadd="${i}">加入</button></span>`;
-      }
-      return `${pre}<input type="number" class="sl-pin" inputmode="decimal" data-i="${i}" data-k="${q.k}" value="${c.p[q.k]}" min="${q.min}" max="${q.max}" step="${q.step}" aria-label="${esc(PARAM_LBL[q.k] || q.k)}">${post}`;
-    }).join('');
-  }
-  const PARAM_LBL = { n: '週期', m1: '平滑 1', m2: '平滑 2', k: '天數', a: '短均線週期', b: '長均線週期', f: '快線週期', s: '慢線週期', g: '訊號線週期', kx: 'K 上限' };
-  const opSel = (i, op) => `<select class="sl-psel sl-pop-op" data-i="${i}" data-op="1" aria-label="比較">${['>=', '<=', '>', '<'].map((o) => `<option value="${o}"${o === op ? ' selected' : ''}>${TS().OPT[o]}</option>`).join('')}</select>`;
-  const vInp = (i, v, sp) => `<input type="number" class="sl-pin sl-pv" inputmode="decimal" data-i="${i}" data-v="1" value="${v}" min="${sp.min}" max="${sp.max}" step="${sp.step}" aria-label="門檻"><span class="sl-pl">${esc((sp.unit || '').trim())}</span>`;
-  function paramsHTML(s) {
-    const T = TS(), list = s.cat === 'tech' ? T.TECH_ORDER.map((id) => [id, T.TYPES[id].name]) : T.FIELD_ORDER[s.cat].map((id) => [id, T.FIELDS[id].label]);
-    const n = WK.conds.length;
-    return `<div class="sl-wt">調整參數：${esc(s.name)}${isCustom(s) ? ' <span class="sl-cus">已自訂</span>' : ''}</div>
-      <p class="sl-phint">每一條都要成立才入選。數字改完 0.3 秒後自動重算；超出範圍會擋下並提示。</p>
-      <div class="sl-prows" id="slPRows">${WK.conds.map((c, i) => `<div class="sl-pr" data-i="${i}"><div class="sl-pt">${tokenHTML(c, i)}</div>
-        <button type="button" class="sl-pdel" data-del="${i}" aria-label="刪除這條條件" title="刪除這條條件"${n <= 1 ? ' disabled' : ''}>×</button>
-        <div class="sl-perr" role="alert"></div></div>`).join('')}</div>
-      <div class="sl-pfoot"><select class="sl-psel" id="slAdd" aria-label="新增條件"${n >= MAX_CONDS ? ' disabled' : ''}><option value="">＋ 新增條件</option>${list.map(([id, t]) => `<option value="${id}">${esc(t)}</option>`).join('')}</select>
-        <button type="button" class="sl-prst" id="slReset"${isCustom(s) ? '' : ' disabled'}>還原預設</button>
-        <span class="sl-pcnt" id="slPCnt" role="status"></span></div>
-      <p class="sl-pleg">依公開資料計算的篩選結果，非推薦名次，不構成投資建議。</p>`;
-  }
-  function pcnt() {
-    const s = WK.s, el = $('#slPCnt'); if (!s || !el) return;
-    el.innerHTML = `符合 <b>${matches(s).length}</b> 家`;
-  }
-  function openParams(btn, id) {
-    const was = ST.pm === id; closePop(); if (was) return;
-    const s = SBY[id]; if (!s || gearWhy(s)) return;
-    WK.s = s; WK.conds = TS().clone(condsOf(s)); ST.pm = id;
-    btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true');
-    const p = openPop(btn, '', 'params');
-    ST.pm = id; WK.s = s; btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true');      // openPop 開頭的 closePop 會清掉，這裡補回
-    p.addEventListener('input', onPInput); p.addEventListener('change', onPChange); p.addEventListener('click', onPClick);
-    fillParams();
-  }
-  function fillParams() {
-    const p = $('#slPop'); if (!p || !WK.s) return;
-    p.innerHTML = `<button type="button" class="sl-pop-x" aria-label="關閉">×</button>${paramsHTML(WK.s)}`;
-    pcnt(); placePop();
-  }
-  /* 檢查草稿；全部合格才寫進 PRM。回傳是否寫入 */
-  function commitParams(rowErr) {
-    const s = WK.s; if (!s) return false;
-    let bad = false;
-    WK.conds.forEach((c, i) => {
-      const e = TS().validate(c), row = $(`#slPRows .sl-pr[data-i="${i}"]`); if (!row) return;
-      $('.sl-perr', row).textContent = e; row.classList.toggle('bad', !!e); if (e) bad = true;
-    });
-    if (bad) return false;
-    const wasCus = isCustom(s), def = TS().DEF[s.id];
-    if (TS().same(WK.conds, def)) delete PRM.cards[s.id];
-    else {
-      if (!wasCus) { const c = capN(); if (c !== Infinity && nCustom() >= c) { const n = $('#slPop .sl-phint'); if (n) n.textContent = '已達目前方案可自訂的卡數上限，這張卡沒辦法再改。'; return false; } }
-      PRM.cards[s.id] = TS().clone(WK.conds);
-    }
-    TS().save(PRM); delete memo[s.id];
-    const nowCus = isCustom(s);
-    if (wasCus !== nowCus) { repaintAll(); } else { paintCard(s.id); const g = $(`.sl-card[data-sid="${s.id}"] .sl-gear`); if (g) { g.classList.add('on'); g.setAttribute('aria-expanded', 'true'); POP.anchor = g; } }
-    pcnt(); placePop();
-    const rs = $('#slReset'); if (rs) rs.disabled = !isCustom(s);
-    const hd = $('#slPop .sl-wt'); if (hd) hd.innerHTML = `調整參數：${esc(s.name)}${isCustom(s) ? ' <span class="sl-cus">已自訂</span>' : ''}`;
-    return true;
-  }
-  /* 自訂狀態改變（變成自訂／回預設）→ 其他卡的「調整參數」鈕可能要反灰或恢復、標題列小字也要改：整面重畫並把浮層錨點接回 */
-  function repaintAll() {
-    paintGrid(); paintChips();
-    const g = ST.pm ? $(`.sl-card[data-sid="${ST.pm}"] .sl-gear`) : null;
-    if (g) { g.classList.add('on'); g.setAttribute('aria-expanded', 'true'); POP.anchor = g; }
-  }
-  let pTimer = 0;
-  function onPInput(e) {
-    const el = e.target.closest('input.sl-pin'); if (!el || el.matches('.sl-nsadd')) return;
-    const c = WK.conds[+el.dataset.i]; if (!c) return;
-    const v = el.value === '' ? NaN : Number(el.value);
-    if (el.dataset.v) c.v = v; else c.p[el.dataset.k] = v;
-    // 先即時顯示錯誤（超出範圍要擋），合格才 debounce 套用
-    const row = el.closest('.sl-pr'), err = TS().validate(c);
-    $('.sl-perr', row).textContent = err; row.classList.toggle('bad', !!err); el.classList.toggle('bad', !!err);
-    clearTimeout(pTimer); if (!err) pTimer = setTimeout(() => commitParams(), 300);
-  }
-  function onPChange(e) {
-    const el = e.target;
-    if (el.id === 'slAdd') {
-      if (!el.value || WK.conds.length >= MAX_CONDS) return;
-      WK.conds.push(TS().newCond(WK.s.cat, el.value)); fillParams(); commitParams(); return;
-    }
-    if (el.matches('select.sl-psel')) {
-      const c = WK.conds[+el.dataset.i]; if (!c) return;
-      if (el.dataset.op) c.op = el.value; else c.p[el.dataset.k] = el.value;
-      fillParams(); commitParams();
-    }
-  }
-  function onPClick(e) {
-    const d = e.target.closest('.sl-pdel');
-    if (d && !d.disabled) { WK.conds.splice(+d.dataset.del, 1); fillParams(); commitParams(); return; }
-    const t = e.target.closest('.sl-chp');
-    if (t) {
-      const c = WK.conds[+t.dataset.nsto], n = +t.dataset.n, a = c.p.ns, k = a.indexOf(n);
-      if (k >= 0) a.splice(k, 1); else a.push(n);
-      a.sort((x, y) => x - y); fillParams(); commitParams(); return;
-    }
-    const ad = e.target.closest('.sl-nsbtn');
-    if (ad) {
-      const i = +ad.dataset.nsadd, inp = $(`.sl-nsadd[data-nsin="${i}"]`), n = Number(inp.value), c = WK.conds[i];
-      const row = ad.closest('.sl-pr'), err = $('.sl-perr', row);
-      if (!Number.isInteger(n) || n < 2 || n > 250) { err.textContent = '均線週期要是 2 到 250 的整數'; row.classList.add('bad'); return; }
-      if (c.p.ns.includes(n)) { err.textContent = '這條均線已經選了'; row.classList.add('bad'); return; }
-      if (c.p.ns.length >= 6) { err.textContent = '最多選 6 條均線'; row.classList.add('bad'); return; }
-      c.p.ns.push(n); c.p.ns.sort((x, y) => x - y); fillParams(); commitParams(); return;
-    }
-    if (e.target.closest('#slReset')) {
-      const s = WK.s, was = isCustom(s); WK.conds = TS().clone(TS().DEF[s.id]);
-      delete PRM.cards[s.id]; TS().save(PRM); delete memo[s.id];
-      if (was) repaintAll(); else paintCard(s.id);
-      const g = $(`.sl-card[data-sid="${s.id}"] .sl-gear`); if (g) { g.classList.add('on'); g.setAttribute('aria-expanded', 'true'); POP.anchor = g; }
-      fillParams();
-    }
-  }
 
   /* ---------------- 畫面：完整名單頁（#explore/<id>） ---------------- */
   const FULL = { n: 100 };
@@ -639,8 +658,8 @@
         <td class="sl-oth">${ot.length ? ot.map((x) => `<span>${esc(x)}</span>`).join('') : '—'}</td></tr>`;
     }).join('');
     root.innerHTML = `${LEGAL}
-      <div class="sl-fhead"><a href="#explore/${s.cat}" class="sl-back">‹ 選股策略</a>
-        <h2><span class="sl-ici sl-c-${s.cat}">${icon(s.cat)}</span>${esc(s.name)}${isCustom(s) ? ' <span class="sl-cus">已自訂</span>' : ''} <small>${esc(s.zh)}・${esc(s.en)}</small></h2></div>
+      <div class="sl-fhead"><a href="#explore" class="sl-back">‹ 選股策略</a>
+        <h2><span class="sl-ici sl-c-${s.cat}">${icon(s.cat)}</span>${esc(s.name)} <small>${esc(s.zh)}・${esc(s.en)}</small></h2></div>
       <div class="card sl-finfo"><h3>篩選條件 ${srcI(srcOf(s))}</h3>${infoHTML(s)}</div>
       <div class="card sl-ftbl"><h3>${can ? `符合的公司 <em class="sl-n" id="slFullN">${m.length}</em> 家 <small>依近 20 日平均成交值排序（流動性），不是好壞名次</small>` : '尚無資料'}</h3>
         ${can && m.length ? `<div class="sl-tw"><table class="sl-table" id="slTbl"><thead><tr><th>#</th><th>公司</th><th>現價／漲跌</th><th>走勢</th><th>${esc(keyOf(s)[0])}</th><th>為什麼入選（實際值／門檻）</th><th>也符合</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -652,21 +671,48 @@
 
   /* ---------------- 互動 ---------------- */
   function onClick(e) {
-    const ch = e.target.closest('.sl-chip'); if (ch) { closePop(); location.hash = hashOf(ch.dataset.cat, ST.sub); return; }
-    const sb = e.target.closest('.sl-sb'); if (sb) { closePop(); location.hash = hashOf(ST.cat, sb.dataset.sub); return; }
-    if (e.target.closest('#slTagDd')) { ST.dd = !ST.dd; paintChips(); return; }
-    const tg = e.target.closest('input[data-tag]');
-    if (tg) {
-      const t = tg.dataset.tag; const nx = tg.checked ? [...ST.tags, t] : ST.tags.filter((x) => x !== t);
-      /* 2026-10-08 權限矩陣 explore.filter：每一組不同的條件（分類＋勾選的子標籤，排序後）算一次；取消勾選回到更少條件也是一組條件，照算；全清掉不算 */
-      if (nx.length && window.TwQuota && !window.TwQuota.act('explore.filter', 'filter', ST.cat + '|' + nx.slice().sort().join(','))) { tg.checked = !tg.checked; return; }
-      ST.tags = nx; paintChips(); paintGrid(); return;
+    /* ---- v2 頁籤列 ---- */
+    if (e.target.closest('#xpUndoGo')) { const r = ST.undo; ST.undo = null; if (r && XT().restore(r)) { location.hash = tabHash(r.tab.id); } else paintTabs(); return; }
+    const t1 = e.target.closest('.xp-tb1[data-home], .xp-tb1[data-tab]'); if (t1) { if (Date.now() - lpFired < 700) return; closePop(); closeMenu(); const id = t1.dataset.tab || null; if (id !== ST.tab) location.hash = id ? tabHash(id) : HOME_HASH; return; }
+    const hm = e.target.closest('.xpi[data-home]'); if (hm) { closePop(); closeMenu(); if (ST.tab) location.hash = HOME_HASH; else paintTabs(); return; }
+    const tb = e.target.closest('.xpi[data-tab]'); if (tb) { closePop(); closeMenu(); if (tb.dataset.tab !== ST.tab) location.hash = tabHash(tb.dataset.tab); else paintTabs(); return; }
+    const xd = e.target.closest('.xp-x[data-xdel]'); if (xd) { askDel(xd.dataset.xdel); return; }
+    if (e.target.closest('#xpNew')) { if (!XT().why()) newTab(); return; }
+    /* ---- 主頁面向標頭的篩選標籤：點了只留該標籤的策略卡，再點取消；「全部」清除 ---- */
+    const ht = e.target.closest('.xp-ht-b'); if (ht) { setHFace(ht.dataset.hface); return; }
+    if (e.target.closest('#xpHAdd')) { addMyHome(); return; }
+    const tg = e.target.closest('.xp-tg'); if (tg) {
+      const k = tg.dataset.cat, v = tg.dataset.tag || '';
+      ST.tagf[k] = v && ST.tagf[k] !== v ? v : '';
+      paintBlock(k); return;
     }
-    if (e.target.closest('.sl-ddclr')) { ST.tags = []; paintChips(); paintGrid(); return; }
-    if (e.target.closest('.sl-ddok')) { ST.dd = false; paintChips(); return; }
-    if (e.target.closest('#slTagMenu')) return;
-    if (ST.dd) { ST.dd = false; paintChips(); }
-    const gb = e.target.closest('.sl-gear'); if (gb) { openParams(gb, gb.dataset.g); return; }
+    const cp = e.target.closest('.xp-copy'); if (cp) {
+      const s = SBY[cp.dataset.copy]; if (!s || copyWhy(s)) return;
+      closePop();
+      const room = window.TwCombo ? window.TwCombo.cap() : Infinity;
+      const cs = TS().clone(condsOf(s)).map((x) => { if (x.t !== 'f' && x.t !== 's') x.tf = 'D'; return x; });
+      const keep = room === Infinity ? cs : cs.slice(0, Math.max(0, room));
+      if (!keep.length) { ST.msg = '目前方案的條件數不夠，沒辦法複製這張卡'; paintTabs(); return; }
+      ST.msg = keep.length < cs.length ? `已複製前 ${keep.length} 條（目前方案條件數上限）` : '';
+      newTab(s.name, keep); return;
+    }
+    /* ---- 我的策略頁：四面向切換、指標加入 ---- */
+    const fb = e.target.closest('.xp-fb'); if (fb) { ST.face = fb.dataset.face; paintFaces(); return; }
+    const ind = e.target.closest('.xp-ind'); if (ind) {
+      if (!window.TwCombo) return;
+      const id = ind.dataset.ind, mob = window.matchMedia && window.matchMedia('(max-width:640px)').matches;
+      if (e.target.closest('.xp-ck')) {
+        /* 小方框：勾選＝直接用預設參數加入；已勾再點＝取消（移除該條）。要改參數點條件卡或說明裡的「修改這一條的參數」 */
+        const bt = e.target.closest('.xp-ck'); if (bt.disabled) return;
+        ST.indSel = { face: ST.face, id };
+        if (ind.classList.contains('chosen')) window.TwCombo.dropId(ST.face, id);
+        else if (window.TwCombo.draftStart(ST.face, id) === true) window.TwCombo.draftAdd();
+        paintFaces();
+      } else { ST.indSel = { face: ST.face, id }; window.TwCombo.showIdle(); paintFaces(); }
+      if (mob) { const pn = $('#cbPop'); if (pn && pn.scrollIntoView) pn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      return;
+    }
+    const xe = e.target.closest('[data-xedit]'); if (xe && window.TwCombo) { window.TwCombo.editId(ST.face, xe.dataset.xedit); return; }
     const ib = e.target.closest('.sl-i'); if (ib) {
       const id = ib.dataset.i, was = ST.info[id]; closePop(); if (was) return;
       ST.info[id] = true; ib.classList.add('on'); ib.setAttribute('aria-expanded', 'true');
@@ -698,21 +744,46 @@
       if (ST.cat === 'tech' && TS().barsState() !== 'ok' && TS().barsState() !== 'fail') { root.innerHTML = '<div class="card"><div class="empty">技術面日 K 載入中…</div></div>'; return ensureBars().then(() => { if (seq === SHOW_SEQ && location.hash.split('/')[1] === sub) { paintFull(root, SBY[sub]); window.scrollTo(0, 0); } }); }
       paintFull(root, SBY[sub]); window.scrollTo(0, 0); return;
     }
-    /* ★ 2026-10-10（Andy：「選股策略 分頁改成像 ETF 側邊欄位一樣 變成子分頁」）：#explore/<面向> 決定面向（電腦版側欄子項就是這四個網址）；
-       換面向時子標籤清空（跟點頁內分頁一樣）。#explore 不帶面向：電腦版＝基本面（側欄亮基本面，畫面要一致）；手機維持原本記在記憶體的面向。 */
-    const want = CBY[sub] ? sub : (document.documentElement.classList.contains('l4') ? 'all' : ST.cat);
-    if (want !== ST.cat) { ST.cat = want; ST.tags = []; ST.dd = false; }
-    ST.sub = CBY[sub] && sub2 === 'custom' ? 'custom' : 'sys';
-    closePop(); shellWall(root); paintChips();
-    if (ST.sub === 'custom') { paintWall(); } else if (ST.cat === 'tech' || ST.cat === 'all') { paintWall(); } else paintGrid();
+    /* ★ 2026-12-05 v2 路由：#explore＝主頁；#explore/my/<頁籤 id>＝我的策略；舊的 #explore/<面向>、#explore/all 一律當主頁；
+       舊的 #explore/<面向>/custom 轉去第一個我的策略（沒有就主頁）；#explore/<策略 id> 完整名單頁照舊。 */
+    if (sub === 'my') {
+      const t = XT().get(sub2);
+      if (!t) { location.replace(HOME_HASH); return; }
+      ST.tab = t.id; ST.msg = ST.msg || '';
+    } else {
+      if (CBY[sub] && sub2 === 'custom' && XT().list().length) { location.replace(tabHash(XT().list()[0].id)); return; }
+      if (CBY[sub] && CBY[sub][0] !== 'all') ST.cat = sub;
+      ST.tab = null;
+    }
+    closePop(); closeMenu(); ST.editing = (ST.pendRen && ST.pendRen === ST.tab && XT().get(ST.pendRen)) ? ST.pendRen : null;   // 雙擊的第一下已切頁，改名狀態要接得住
+    if (!$('#xpTabs')) shell(root);
+    paintTabs();
+    if (ST.tab) paintMy(); else paintHome();
+    const msg = ST.msg; ST.msg = ''; if (msg) setTimeout(() => { const n = $('#xpTNote .xp-msg'); if (n && n.textContent === msg) { n.remove(); } }, 6000);
   }
   let SHOW_SEQ = 0;
+  /* 權限晚到（會員資料回來、方案換了）→ 頁籤「＋」、複製鈕、指標鈕的上限狀態要跟著重畫；不然頁面先用訪客的 0 畫出來就一直反灰 */
+  window.addEventListener('tw:perm', () => {
+    if (!built || !$('#xpTabs')) return;
+    paintTabs();
+    if (ST.tab && window.TwCombo && $('#slCombo')) { window.TwCombo.repaint(tabKey()); paintFaces(); }
+    else if ($('.xp-home')) ['fund', 'tech', 'chip', 'news'].forEach(paintBlock);
+    /* ★ 2026-12-07：主頁面向列的「＋ 新增策略」是 paintHome() 畫的；權限晚到時只重畫字卡會讓它停在訪客的反灰（註冊後可建立…），這裡跟著更新 */
+    const add = $('#xpHAdd');
+    if (add) {
+      const lim = XT().why(), cap = XT().cap(), n = XT().list().length;
+      add.disabled = !!lim; if (lim) add.setAttribute('aria-disabled', 'true'); else add.removeAttribute('aria-disabled');
+      add.title = lim || `新增一個我的策略分頁${cap !== Infinity ? `（已建立 ${n}／${cap}）` : ''}`;
+      add.innerHTML = `＋ 新增策略${cap !== Infinity && cap > 0 ? `<em>${n}／${cap}</em>` : ''}`;
+    }
+  });
   window.TwExplore = {
     render, show, bootCheck, S: S_, SRC,
     /* 網址第二段 → 側欄要亮哪個面向（app.js route() 用）：面向本身、或完整名單頁的策略所屬面向；其餘＝基本面 */
     catOf: (sub) => (CBY[sub] ? sub : SBY[sub] ? SBY[sub].cat : 'fund'),
+    tabs: () => XT().list().map((t) => ({ id: t.id, name: t.name, n: t.conds.length })),
     /* 給 _uitest.py 對帳用：每個策略的符合清單（依成交值排序）與可用與否 */
-    debug: () => ({ n: R.length, have: Object.assign({}, HAVE), cat: ST.cat, bars: TS().barsState(), custom: Object.keys(PRM.cards),
+    debug: () => ({ n: R.length, have: Object.assign({}, HAVE), cat: ST.cat, bars: TS().barsState(),
       hits: Object.fromEntries(S_.map((s) => [s.id, matches(s).map((r) => r.code)])),
       usable: Object.fromEntries(S_.map((s) => [s.id, usable(s)])) }),
   };

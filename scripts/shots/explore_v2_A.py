@@ -39,7 +39,7 @@ def new_tab(pg, tap=False):
 
 def add_cond(pg, f, ind, val=None):
     face(pg, f)
-    pg.click(f'.xp-ind[data-ind="{ind}"]')
+    pg.click(f'.xp-ind[data-ind="{ind}"] .xp-ck')
     pg.wait_for_timeout(1500)
     if val is not None:
         pg.fill("#cbPop input.cb-v", str(val))

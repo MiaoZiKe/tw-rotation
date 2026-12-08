@@ -28,7 +28,8 @@
      四個方案都寫 true、不寫每日次數＝跟 features.js 的 def 一樣，套用建議方案不會讓任何人突然看不到文章；要限篇數在 #admin/perm 自己填。
    · ★ 2026-10-10（網頁手機同步稽核 7-3）：新鍵 stock.holdings（ETF 個股頁「成分股」分頁）四個方案都寫 true＝跟 features.js 的 def 一樣，只是把對應補齊，不改任何人看得到的東西。
    · ★ 2026-10-10（Andy：「選股策略」和「AI 分析」「開放 但需要限制次數」——回答 docs/launch_checklist_1009.md 第 30 行 B 類分級二選一）：
-     ★ 2026-12-04 新功能鍵 explore.params.n（選股策略可自訂參數的卡數）：訪客 0、註冊會員 2、Plus／Pro 999（不限）；體驗額度不預設。
+     ★ 2026-12-05 新功能鍵 explore.bt.run（我的策略回測每日次數：訪客 0／註冊 5／Plus 30／Pro 不寫＝不限）與 explore.bt.span（回測期間上限年：0／1／3／5）；體驗額度不預設。
+     ★ 2026-12-05 新功能鍵 explore.my.n（策略選股「我的策略」頁籤數）：訪客 0、註冊會員 2、Plus 5、Pro 10；體驗額度不預設。舊 explore.params.n 已併入、移除。
      ★ 2026-12-04 新功能鍵 explore.combo.custom（選股策略「自訂組合篩選」每個面向最多幾條條件）：四個面向「所有條件加總」計數：訪客 0（可看區塊與說明、不能加）、註冊 4、Plus 12、Pro 999（Andy 12-04 已拍板）；另 explore.combo.notify（可開名單變動通知的面向數）訪客 0、註冊／Plus／Pro 5（全開：四個面向＋全部）；體驗額度不預設。
        同日 Andy 拍板「選股策略可調參數，註冊會員改成 2 張」→ 註冊會員 1 → 2（features.js defBy free 同步）。
      註冊會員選股策略完整名單 explore.list.n 20 → 999（不再截前 20 檔，B 類內容不靠付費解鎖）；次數照舊限制：選股策略頁每日 5 次、篩選 5 次、AI 分析每日 3 次。
@@ -196,7 +197,11 @@ window.TW_PLAN_PRESETS = {
     "watch.alert": 0,
     "mkt.grp.pick": 5,
     "explore.list.n": 5,
-    "explore.params.n": 0,
+    "explore.my.n": 0,
+    "explore.bt.span": 0,
+    "explore.bt.csv": false,
+    "explore.bt.save": false,
+    "explore.bt.cmp": 0,
     "explore.combo.custom": 0,
     "explore.combo.notify": 0,
     "mkt.cand.n": 3,
@@ -221,6 +226,7 @@ window.TW_PLAN_PRESETS = {
     "flow.inst.filter": 5,
     "earn.tab": 3,
     "explore.filter": 2,
+    "explore.bt.run": 0,
     "etf.calendar.tab": 3,
     "etf.list.tab": 0,
     "etf.list.filter": 0,
@@ -367,7 +373,11 @@ window.TW_PLAN_PRESETS = {
     "watch.alert": 1,
     "mkt.grp.pick": 10,
     "explore.list.n": 999,
-    "explore.params.n": 2,
+    "explore.my.n": 2,
+    "explore.bt.span": 1,
+    "explore.bt.csv": false,
+    "explore.bt.save": true,
+    "explore.bt.cmp": 3,
     "explore.combo.custom": 4,
     "explore.combo.notify": 5,
     "mkt.cand.n": 10,
@@ -392,6 +402,7 @@ window.TW_PLAN_PRESETS = {
     "flow.inst.filter": 5,
     "earn.tab": 10,
     "explore.filter": 5,
+    "explore.bt.run": 5,
     "etf.calendar.tab": 10,
     "etf.list.tab": 3,
     "etf.list.filter": 3,
@@ -552,7 +563,11 @@ window.TW_PLAN_PRESETS = {
     "watch.alert": 5,
     "mkt.grp.pick": 30,
     "explore.list.n": 999,
-    "explore.params.n": 999,
+    "explore.my.n": 5,
+    "explore.bt.span": 3,
+    "explore.bt.csv": true,
+    "explore.bt.save": true,
+    "explore.bt.cmp": 3,
     "explore.combo.custom": 12,
     "explore.combo.notify": 5,
     "mkt.cand.n": 999,
@@ -570,6 +585,7 @@ window.TW_PLAN_PRESETS = {
     "flow.sankey.drill": 100,
     "flow.inst.filter": 100,
     "explore.filter": 30,
+    "explore.bt.run": 30,
     "heat.detail": 50,
     "ind.groups": 50,
     "ind.diagram": 50,
@@ -705,7 +721,11 @@ window.TW_PLAN_PRESETS = {
     "watch.alert": 20,
     "mkt.grp.pick": 999,
     "explore.list.n": 999,
-    "explore.params.n": 999,
+    "explore.my.n": 10,
+    "explore.bt.span": 5,
+    "explore.bt.csv": true,
+    "explore.bt.save": true,
+    "explore.bt.cmp": 3,
     "explore.combo.custom": 999,
     "explore.combo.notify": 5,
     "mkt.cand.n": 999,
