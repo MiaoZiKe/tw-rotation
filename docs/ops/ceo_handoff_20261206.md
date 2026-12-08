@@ -121,3 +121,8 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - 現役：總主控 VTMDm6（5 排程 trig_0194f2／01DSBv／01BUVv／013ryc／016YLx）；⑤第十五棒 VSbhNQ（選股 v2 第九輪 preview 44a153ab1 兩站 ✅，等「可以上」）；②二十棒 VVVKDu；用量監工十三棒 VRyZyi（trig_015KCD 每 4 小時、無影片室即結束）。
 - 12-08 Token 每日檢查：24 小時 $118.23，ledger 10cbb2203；排程 0 不一致；全部 allowed_warning 到 12-11 07:00。
 - 待 Andy：連接器關閉（connector_trim HTML 已傳）、選股 v2 可否上、P 項、②候選題與輪播四項。/clear 首試結果要記進 andy_comm_rules 〇之一。
+
+## 12-08 16:30 總主控 VTMDm6 到 25.9 萬（第一次試 /clear）
+- 讀這段＋上一段（15:25）即可接續。⑤現役第十六棒 VTRMnk（選股 v2 合 main 中，交件時會一併詳述 P 項）；⑤十五棒 VSbhNQ 已封存。
+- Andy 16:2x 問「待決四項詳細說明」→ 已答：連接器（connector_trim HTML 第三節）、P 項（交十六棒寫詳細）、②候選題 1～4 與輪播四項（docs/marketing/channels/tc/andy_pending_20261207.html）。Andy 回覆後：②的答案轉 ②二十棒 VVVKDu 執行。
+- /clear 首試：清完後確認①本檔與 git log 在②5 個排程（trig_0194f2…等）仍綁 session_018gakVTMDm63tHfS8BtRNRj③前文實際值，寫進 andy_comm_rules 〇之一。
