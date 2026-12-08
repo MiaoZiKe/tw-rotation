@@ -254,13 +254,15 @@
   }
   /* ---- 12-07 第五輪（Andy 圖3）：下區改上下兩列四區，同一大區塊內用線條分隔（不是四個方框） ----
    * 上左＝回測績效圖（策略淨值＋比較標的＋回撤＋下方拉 Bar）｜上右＝回測績效參數（分頁）｜下左＝個股 K 線｜下右＝個股分頁（全部／各股）。 */
-  const CMP_MAX = 3, CMP_COL = ['#f0b429', '#b388ff', '#4dd0e1'];
+  /* ★ 12-08 功能鍵 explore.bt.cmp：比較標的最多幾檔（訪客 0／註冊 3／Plus 3／Pro 3，與上線前行為一致；連不到會員伺服器時 3） */
+  const cmpCap = () => { try { const v = quota() ? quota().pick('explore.bt.cmp') : 3; return Number.isFinite(v) ? Math.max(0, Math.min(3, v)) : 3; } catch (e) { return 3; } };
+  const CMP_COL = ['#f0b429', '#b388ff', '#4dd0e1'];
   const cmpCol = (c) => CMP_COL[Math.max(0, (S().cmp || []).indexOf(c)) % CMP_COL.length];
   function chipsHTML() {
     const st = S();
     return (st.cmp || []).map((c) => `<span class="xb-chip" data-cmp="${esc(c)}"><i style="background:${cmpCol(c)}"></i>${esc(cmpLabel(c))}${st.cmpEq[c] && st.cmpEq[c].eq === null ? '<em>缺資料</em>' : ''}<button type="button" class="xb-chipx" data-cmpx="${esc(c)}" aria-label="移除比較標的 ${esc(c)}">×</button></span>`).join('');
   }
-  function cmpMsgTxt() { const n = (S().cmp || []).length; return n >= CMP_MAX ? `已選 ${n}／${CMP_MAX} 檔（已達上限，先移除一檔才能再加）` : `已選 ${n}／${CMP_MAX} 檔，可輸入代號或名稱再加`; }
+  function cmpMsgTxt() { const n = (S().cmp || []).length; return n >= cmpCap() ? `已選 ${n}／${cmpCap()} 檔（已達上限，先移除一檔才能再加）` : `已選 ${n}／${cmpCap()} 檔，可輸入代號或名稱再加`; }
   function rtHTML(res) {
     const st = S(), K = window.TwXBtK, tabs = st.tabs || [];
     const bar = `<div class="xb-tabs xb-rtabs" id="xbRTabs" role="group" aria-label="個股分頁"><button type="button" class="xb-rt${st.rt === 'all' ? ' on' : ''}" data-rt="all" aria-pressed="${st.rt === 'all'}">全部</button>${tabs.map((c) => `<span class="xb-rtw${st.rt === c ? ' on' : ''}" data-rtw="${esc(c)}"><button type="button" class="xb-rt" data-rt="${esc(c)}" aria-pressed="${st.rt === c}"><b>${esc(nameOf(c) || c)}</b><small>${esc(c)}</small></button><button type="button" class="xb-rx" data-rx="${esc(c)}" aria-label="關閉 ${esc(nameOf(c) || c)} 分頁">×</button></span>`).join('')}</div>`;
@@ -461,7 +463,7 @@
   async function addCmp() {
     const st = S(), inp = $('#xbCmpIn'), msg = $('#xbCmpMsg'); if (!inp || !st.res) return;
     const say = (t) => { if (msg) { msg.textContent = t; msg.dataset.keep = '1'; setTimeout(() => { if (msg) { delete msg.dataset.keep; msg.textContent = cmpMsgTxt(); } }, 4500); } };
-    if ((st.cmp || []).length >= CMP_MAX) { say(`最多 ${CMP_MAX} 檔比較標的，請先按標的旁的 × 移除一檔`); return; }
+    if ((st.cmp || []).length >= cmpCap()) { say(`最多 ${cmpCap()} 檔比較標的，請先按標的旁的 × 移除一檔`); return; }
     const raw = inp.value.trim(); if (!raw) { say('請先輸入股票代號或名稱'); return; }
     const code = await resolveCode(raw);
     if (!code) { say(`找不到「${raw}」，請輸入代號（例 0056、2330）或完整名稱`); return; }

@@ -3,13 +3,13 @@
 _PLUS_R9 = {"explore.my.n": 5, "explore.combo.custom": 12, "explore.bt.span": 3, "explore.bt.csv": True, "explore.bt.save": True}
 
 
-def _r9(b, base, code, w, h):
+def _r9(b, base, code, w, h, cmp=None):
     T = f"策略選股v2第九輪@{w}"
     import os as _o
     shot = _o.environ.get("R9_SHOT_DIR", "")
     mob = w <= 640
     errs: list = []
-    c = _p12_ctx(b, plan="plus", feats=_PLUS_R9)
+    c = _p12_ctx(b, plan="plus", feats=dict(_PLUS_R9, **({'explore.bt.cmp': cmp} if cmp is not None else {})))
     pg = c.new_page(); pg.set_viewport_size({"width": w, "height": h})
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(base + "#explore", wait_until="domcontentloaded")
@@ -81,8 +81,12 @@ def _r9(b, base, code, w, h):
     if shot:
         pg.evaluate("() => document.querySelector('#xb5').scrollIntoView({block:'start', behavior:'instant'})"); pg.wait_for_timeout(300)
         pg.screenshot(path=f"{shot}/r9_下區全景_{w}.png")
+    # 功能鍵 explore.bt.cmp：比較標的上限跟著方案走（預設 0050 佔 1 檔）
+    cm = pg.evaluate("() => (document.querySelector('#xbCmpMsg') || {}).textContent || ''")
+    want = cmp if cmp is not None else 3
+    ok(f"{T} 功能鍵 explore.bt.cmp 上限 {want} 檔生效（{cm}）", f"／{want} 檔" in cm and (want > 1 or "已達上限" in cm))
     ok(f"{T} 無 JS 錯誤", not errs, "; ".join(errs[:2]))
     pg.close(); c.close()
 
 
-register("策略選股v2第九輪", lambda pg, b, base, code: [_r9(b, base, code, w, 900) for w in (1280, 1440, 1790)] + [_r9(b, base, code, 390, 844)])
+register("策略選股v2第九輪", lambda pg, b, base, code: [_r9(b, base, code, w, 900) for w in (1280, 1440, 1790)] + [_r9(b, base, code, 390, 844, cmp=1)])
