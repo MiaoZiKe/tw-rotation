@@ -51,3 +51,5 @@ date,fetched_at,platform,status,followers,views,reach,profile_views,accounts_eng
 2026-12-06,2026-12-06T06:32:02+08:00,threads,ok,0,0,,,,0,0,0,0,,
 2026-12-07,2026-12-07T06:35:47+08:00,ig,partial,1,,,,,,,,,reach=permission;views=permission;profile_views=permission;accounts_engaged=permission;saved=permission;shares=permission;total_interactions=permission,instagram_manage_insights
 2026-12-07,2026-12-07T06:35:47+08:00,threads,ok,0,0,,,,0,0,0,0,,
+2026-12-08,2026-12-08T12:43:31+08:00,ig,partial,1,,,,,,,,,reach=permission;views=permission;profile_views=permission;accounts_engaged=permission;saved=permission;shares=permission;total_interactions=permission,instagram_manage_insights
+2026-12-08,2026-12-08T12:43:31+08:00,threads,ok,0,0,,,,0,0,0,0,,
