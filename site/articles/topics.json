@@ -1,6 +1,114 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "topics": [
+  {
+   "id": "n_openai_rev_miss_1208",
+   "cat": "news",
+   "title": "OpenAI 營收傳低於目標兩成：晶片股為何一起殺",
+   "why": "《華爾街日報》12-04 前後報導 OpenAI 11 月底年化營收約 500 億美元、比內部目標低約 20%，美股晶片股與費半同步重挫（路透稱無法獨立證實、OpenAI 反駁縮減算力）；讀者想問：一家未上市公司營收為何能拖垮整個 AI 硬體鏈。",
+   "score": 5,
+   "format_hint": "兩者",
+   "site_links": [
+    "#industry/ai_server",
+    "#flow"
+   ],
+   "added": "2026-12-08"
+  },
+  {
+   "id": "n_tw_crash_rebound_1208",
+   "cat": "news",
+   "title": "台股單日大跌後：急殺隔天反彈有多常見",
+   "why": "美股 AI 股殺盤後台股跟著大跌（實際點數以本站資料湖核對後再寫），讀者最想問「大跌隔天該不該接」；用本站歷史資料統計單日跌幅前段班之後 1／5／20 日的表現，不給買賣建議。",
+   "score": 4,
+   "format_hint": "貼文",
+   "site_links": [
+    "#overview"
+   ],
+   "added": "2026-12-08"
+  },
+  {
+   "id": "n_btc_below_50k_1208",
+   "cat": "news",
+   "title": "比特幣跌破 5 萬美元：AI 股殺盤為何也拖累幣圈",
+   "why": "比特幣 12-05 台北凌晨跌破 5 萬美元、為 2024 年 8 月以來首見（東方財富、Pasquale Pillitteri 分析兩來源）；讀者想問：科技股與加密貨幣為何同一週一起跌，風險資產的連動怎麼看。",
+   "score": 3,
+   "format_hint": "貼文",
+   "added": "2026-12-08"
+  },
+  {
+   "id": "i_csp_capex_1208",
+   "cat": "intro",
+   "title": "雲端資本支出怎麼傳：CSP、ODM 到零組件廠",
+   "why": "四大雲端業者資本支出是 AI 伺服器鏈的源頭，讀者常問「CSP 上修支出，錢會先流到哪一段」；用站內 AI 伺服器 3D 機櫃講 CSP→ODM→零組件的下單順序與時間差，不排誰受惠。",
+   "score": 4,
+   "format_hint": "文章",
+   "site_links": [
+    "#industry/ai_server",
+    "#industry/group/ai_server_odm"
+   ],
+   "added": "2026-12-08"
+  },
+  {
+   "id": "i_bullwhip_1208",
+   "cat": "intro",
+   "title": "電子業庫存怎麼傳：品牌、組裝廠到零件通路",
+   "why": "品牌砍單或追單時，越上游波動越大（長鞭效應）；讀者常問為何通路與零件廠營收起伏比品牌大，用 EMS 與 IC 通路兩條鏈講庫存怎麼一路放大。",
+   "score": 3,
+   "format_hint": "文章",
+   "site_links": [
+    "#industry/group/ems",
+    "#industry/group/ic_distribution"
+   ],
+   "added": "2026-12-08"
+  },
+  {
+   "id": "i_oil_price_1208",
+   "cat": "intro",
+   "title": "油價怎麼傳到塑化：原油、輕油到塑膠粒報價",
+   "why": "原油價格變動後，輕油、乙烯、塑膠粒報價各隔多久跟上是讀者常見疑問；接續既有石化鏈題，改講報價傳導與利差，不排誰受惠。",
+   "score": 3,
+   "format_hint": "文章",
+   "site_links": [
+    "#industry/group/petrochemical"
+   ],
+   "added": "2026-12-08"
+  },
+  {
+   "id": "k_liquid_crystal_1208",
+   "cat": "know",
+   "title": "液晶是什麼？面板裡那層液體怎麼控制透光",
+   "why": "文章＋3D 圖：用站內面板 3D 場景 panel（TFT-LCD 拆成十三層）指出液晶層位置；既有 TFT、偏光板、彩色濾光片、背光題都寫過，只缺中間這層液晶怎麼轉向控光。",
+   "score": 4,
+   "format_hint": "文章",
+   "site_links": [
+    "#industry/group/panel"
+   ],
+   "added": "2026-12-08"
+  },
+  {
+   "id": "k_sic_substrate_1208",
+   "cat": "know",
+   "title": "碳化矽基板是什麼？為何比矽晶圓難長很多",
+   "why": "文章＋3D 圖：用站內第三代半導體 3D 場景 wide_bandgap（SiC 與 GaN 功率元件）講基板層；讀者常問 SiC 為何貴、良率為何難拉，既有題只比較 SiC 與 GaN，沒講基板怎麼長。",
+   "score": 4,
+   "format_hint": "文章",
+   "site_links": [
+    "#industry/group/wide_bandgap"
+   ],
+   "added": "2026-12-08"
+  },
+  {
+   "id": "k_batio3_1208",
+   "cat": "know",
+   "title": "鈦酸鋇是什麼？MLCC 上千層陶瓷從哪來",
+   "why": "文章＋3D 圖：用站內 MLCC 3D 場景 mlcc（切開近角）指出介電層；讀者知道 MLCC 疊很多層，但不知道那層陶瓷粉體是什麼、為何粒徑越細越能疊更多層。",
+   "score": 3,
+   "format_hint": "文章",
+   "site_links": [
+    "#industry/group/mlcc"
+   ],
+   "added": "2026-12-08"
+  },
   {
    "id": "n_us_nfp_nov_1207",
    "cat": "news",
