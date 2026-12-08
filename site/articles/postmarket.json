@@ -1,6 +1,51 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "days": [
+  {
+   "date": "2026-12-08",
+   "items": [
+    {
+     "cat": "科技",
+     "title": "TrendForce 產業趨勢分析：2027 年 AI 續寫科技新變局",
+     "url": "https://technews.tw/2026/12/08/2027-ai-continuation-tech-changes/",
+     "source": "科技新報",
+     "time": "2026-12-08T14:37:28+08:00",
+     "desc": "全球市場研究機構 TrendForce 針對 2027 年科技產業發展，整理十大重點趨勢如下。 GPU與ASI"
+    },
+    {
+     "cat": "新聞",
+     "title": "台塑化營收／11月717億元年增53.4% 累計7,379億元、年增28.74%",
+     "url": "https://money.udn.com/money/story/5710/9927343",
+     "source": "聯合新聞網",
+     "time": "2026-12-08T14:47:08+08:00",
+     "desc": "台塑化（6505）8日公告11月營收717.98億元，年增53.4%、月減7.4%；前十一月累計營收7,379.76億元，年增28.74%。"
+    },
+    {
+     "cat": "科技",
+     "title": "民主黨尚未接掌國會 已盯上馬斯克、資料中心",
+     "url": "https://technews.tw/2026/12/08/us-democrats-turn-their-attention-to-musk-and-data-centers/",
+     "source": "科技新報",
+     "time": "2026-12-08T15:10:38+08:00",
+     "desc": "美國民主黨尚未正式接掌下屆國會，已將億萬富豪馬斯克（Elon Musk）及其資料中心建設列為調查對象。即將出任"
+    },
+    {
+     "cat": "新聞",
+     "title": "台股高檔震盪父母逆勢布局 主動式 ETF 登小孩布局前五強",
+     "url": "https://money.udn.com/money/story/5607/9927325",
+     "source": "聯合新聞網",
+     "time": "2026-12-08T14:42:47+08:00",
+     "desc": "台股近期歷經高檔震盪，反而成為父母替孩子「低檔布局」的時機。永豐金證券觀察，繼今年8月揭露未成年帳戶平均庫存達77萬元後，自10月高點以來大盤波段修正最高逼近三…"
+    },
+    {
+     "cat": "事件",
+     "title": "跨廠工會遲未獲准，美光工會幹部在桃園市府前絕食抗議",
+     "url": "https://technews.tw/2026/12/08/micron-taiwan-union-leaders-launch-indefinite-hunger-strike-targeting-taoyuan-city-hall/",
+     "source": "科技新報",
+     "time": "2026-12-08T14:10:21+08:00",
+     "desc": "美光（Micron）台灣工會幹部 12 月 7 日起在桃園市政府外展開無限期絕食，訴求對象不是美光，而是遲未核"
+    }
+   ]
+  },
   {
    "date": "2026-12-07",
    "items": [
