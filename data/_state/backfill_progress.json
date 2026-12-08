@@ -57958,13 +57958,297 @@
     "sbl@fresh2026-12-07:3632": true,
     "sbl@fresh2026-12-07:4550": true,
     "sbl@fresh2026-12-07:6222": true,
-    "sbl@fresh2026-12-07:8443": true
+    "sbl@fresh2026-12-07:8443": true,
+    "margin@fresh2026-12-07:3357": true,
+    "margin@fresh2026-12-07:6640": true,
+    "margin@fresh2026-12-07:1314": true,
+    "margin@fresh2026-12-07:8926": true,
+    "margin@fresh2026-12-07:4915": true,
+    "margin@fresh2026-12-07:6739": true,
+    "margin@fresh2026-12-07:2605": true,
+    "margin@fresh2026-12-07:2845": true,
+    "margin@fresh2026-12-07:8043": true,
+    "margin@fresh2026-12-07:3014": true,
+    "margin@fresh2026-12-07:2439": true,
+    "margin@fresh2026-12-07:6706": true,
+    "margin@fresh2026-12-07:3033": true,
+    "margin@fresh2026-12-07:3362": true,
+    "margin@fresh2026-12-07:2393": true,
+    "margin@fresh2026-12-07:3675": true,
+    "margin@fresh2026-12-07:2061": true,
+    "margin@fresh2026-12-07:2072": true,
+    "margin@fresh2026-12-07:4939": true,
+    "margin@fresh2026-12-07:8422": true,
+    "margin@fresh2026-12-07:1528": true,
+    "margin@fresh2026-12-07:6693": true,
+    "margin@fresh2026-12-07:8131": true,
+    "margin@fresh2026-12-07:4768": true,
+    "margin@fresh2026-12-07:3088": true,
+    "margin@fresh2026-12-07:6438": true,
+    "margin@fresh2026-12-07:6579": true,
+    "margin@fresh2026-12-07:8081": true,
+    "margin@fresh2026-12-07:5234": true,
+    "margin@fresh2026-12-07:3010": true,
+    "margin@fresh2026-12-07:3141": true,
+    "margin@fresh2026-12-07:6227": true,
+    "margin@fresh2026-12-07:8114": true,
+    "margin@fresh2026-12-07:6753": true,
+    "margin@fresh2026-12-07:8454": true,
+    "margin@fresh2026-12-07:3551": true,
+    "margin@fresh2026-12-07:1312": true,
+    "margin@fresh2026-12-07:3515": true,
+    "margin@fresh2026-12-07:1609": true,
+    "margin@fresh2026-12-07:2428": true,
+    "margin@fresh2026-12-07:3013": true,
+    "margin@fresh2026-12-07:6138": true,
+    "margin@fresh2026-12-07:5285": true,
+    "margin@fresh2026-12-07:6588": true,
+    "margin@fresh2026-12-07:3587": true,
+    "margin@fresh2026-12-07:3289": true,
+    "margin@fresh2026-12-07:3592": true,
+    "margin@fresh2026-12-07:3236": true,
+    "margin@fresh2026-12-07:5443": true,
+    "margin@fresh2026-12-07:6752": true,
+    "sbl@fresh2026-12-07:6169": true,
+    "sbl@fresh2026-12-07:5345": true,
+    "sbl@fresh2026-12-07:7743": true,
+    "sbl@fresh2026-12-07:1418": true,
+    "sbl@fresh2026-12-07:6020": true,
+    "sbl@fresh2026-12-07:6210": true,
+    "sbl@fresh2026-12-07:6728": true,
+    "sbl@fresh2026-12-07:1538": true,
+    "sbl@fresh2026-12-07:4527": true,
+    "sbl@fresh2026-12-07:6144": true,
+    "sbl@fresh2026-12-07:2712": true,
+    "sbl@fresh2026-12-07:4609": true,
+    "sbl@fresh2026-12-07:6615": true,
+    "sbl@fresh2026-12-07:3171": true,
+    "sbl@fresh2026-12-07:4190": true,
+    "sbl@fresh2026-12-07:9960": true,
+    "sbl@fresh2026-12-07:4568": true,
+    "sbl@fresh2026-12-07:6680": true,
+    "sbl@fresh2026-12-07:3085": true,
+    "sbl@fresh2026-12-07:6899": true,
+    "sbl@fresh2026-12-07:1423": true,
+    "sbl@fresh2026-12-07:4806": true,
+    "sbl@fresh2026-12-07:4530": true,
+    "sbl@fresh2026-12-07:8102": true,
+    "sbl@fresh2026-12-07:9950": true,
+    "sbl@fresh2026-12-07:6246": true,
+    "sbl@fresh2026-12-07:3064": true,
+    "sbl@fresh2026-12-07:5520": true,
+    "sbl@fresh2026-12-07:8444": true,
+    "sbl@fresh2026-12-07:4413": true,
+    "sbl@fresh2026-12-07:4305": true,
+    "sbl@fresh2026-12-07:6212": true,
+    "sbl@fresh2026-12-07:8917": true,
+    "sbl@fresh2026-12-07:6904": true,
+    "sbl@fresh2026-12-07:5223": true,
+    "sbl@fresh2026-12-07:2910": true,
+    "sbl@fresh2026-12-07:5547": true,
+    "sbl@fresh2026-12-07:5703": true,
+    "sbl@fresh2026-12-07:8416": "no_data",
+    "sbl@fresh2026-12-07:6556": "no_data",
+    "sbl@fresh2026-12-07:6198": "no_data",
+    "sbl@fresh2026-12-07:2258": "no_data",
+    "sbl@fresh2026-12-07:6855": "no_data",
+    "sbl@fresh2026-12-07:8038": "no_data",
+    "sbl@fresh2026-12-07:6576": "no_data",
+    "sbl@fresh2026-12-07:7747": "no_data",
+    "sbl@fresh2026-12-07:2923": "no_data",
+    "sbl@fresh2026-12-07:2227": "no_data",
+    "margin@fresh2026-12-07:2329": true,
+    "margin@fresh2026-12-07:1514": true,
+    "margin@fresh2026-12-07:3059": true,
+    "margin@fresh2026-12-07:3380": true,
+    "margin@fresh2026-12-07:5328": true,
+    "margin@fresh2026-12-07:6757": true,
+    "margin@fresh2026-12-07:3526": true,
+    "margin@fresh2026-12-07:6206": true,
+    "margin@fresh2026-12-07:8050": true,
+    "margin@fresh2026-12-07:6153": true,
+    "margin@fresh2026-12-07:3048": true,
+    "margin@fresh2026-12-07:3479": true,
+    "margin@fresh2026-12-07:3221": true,
+    "margin@fresh2026-12-07:3580": true,
+    "margin@fresh2026-12-07:6215": true,
+    "margin@fresh2026-12-07:8091": true,
+    "margin@fresh2026-12-07:6244": true,
+    "margin@fresh2026-12-07:8390": true,
+    "margin@fresh2026-12-07:2838": true,
+    "margin@fresh2026-12-07:6525": true,
+    "margin@fresh2026-12-07:2399": true,
+    "margin@fresh2026-12-07:6756": true,
+    "margin@fresh2026-12-07:7749": true,
+    "margin@fresh2026-12-07:6435": true,
+    "margin@fresh2026-12-07:6205": true,
+    "margin@fresh2026-12-07:6937": true,
+    "margin@fresh2026-12-07:4585": true,
+    "margin@fresh2026-12-07:6279": true,
+    "margin@fresh2026-12-07:3094": true,
+    "margin@fresh2026-12-07:2897": true,
+    "margin@fresh2026-12-07:6284": true,
+    "margin@fresh2026-12-07:3028": true,
+    "margin@fresh2026-12-07:4739": true,
+    "margin@fresh2026-12-07:6613": true,
+    "margin@fresh2026-12-07:2636": true,
+    "margin@fresh2026-12-07:4755": true,
+    "margin@fresh2026-12-07:2342": true,
+    "margin@fresh2026-12-07:3311": true,
+    "margin@fresh2026-12-07:6869": true,
+    "margin@fresh2026-12-07:3708": true,
+    "margin@fresh2026-12-07:6155": true,
+    "margin@fresh2026-12-07:3402": true,
+    "margin@fresh2026-12-07:2208": true,
+    "margin@fresh2026-12-07:3504": true,
+    "margin@fresh2026-12-07:3645": true,
+    "margin@fresh2026-12-07:3545": true,
+    "margin@fresh2026-12-07:6104": true,
+    "margin@fresh2026-12-07:5608": true,
+    "margin@fresh2026-12-07:3483": true,
+    "margin@fresh2026-12-07:1608": true,
+    "margin@fresh2026-12-07:2617": true,
+    "margin@fresh2026-12-07:2607": true,
+    "margin@fresh2026-12-07:7728": true,
+    "margin@fresh2026-12-07:3354": true,
+    "margin@fresh2026-12-07:6175": true,
+    "margin@fresh2026-12-07:5607": true,
+    "margin@fresh2026-12-07:4721": true,
+    "margin@fresh2026-12-07:4976": true,
+    "margin@fresh2026-12-07:6143": true,
+    "margin@fresh2026-12-07:3577": true,
+    "margin@fresh2026-12-07:2641": true,
+    "margin@fresh2026-12-07:8215": true,
+    "margin@fresh2026-12-07:1304": true,
+    "margin@fresh2026-12-07:6224": true,
+    "margin@fresh2026-12-07:2612": true,
+    "margin@fresh2026-12-07:2630": true,
+    "margin@fresh2026-12-07:2836": true,
+    "margin@fresh2026-12-07:6603": true,
+    "margin@fresh2026-12-07:3003": true,
+    "margin@fresh2026-12-07:6854": true,
+    "margin@fresh2026-12-07:8088": true,
+    "margin@fresh2026-12-07:8473": true,
+    "margin@fresh2026-12-07:2601": true,
+    "margin@fresh2026-12-07:3338": true,
+    "margin@fresh2026-12-07:2611": true,
+    "margin@fresh2026-12-07:5321": true,
+    "margin@fresh2026-12-07:6894": true,
+    "margin@fresh2026-12-07:3323": true,
+    "margin@fresh2026-12-07:5609": true,
+    "margin@fresh2026-12-07:3437": true,
+    "margin@fresh2026-12-07:2613": true,
+    "margin@fresh2026-12-07:6275": true,
+    "margin@fresh2026-12-07:6642": true,
+    "margin@fresh2026-12-07:2608": true,
+    "margin@fresh2026-12-07:9955": true,
+    "margin@fresh2026-12-07:6558": true,
+    "margin@fresh2026-12-07:6230": true,
+    "margin@fresh2026-12-07:5603": true,
+    "margin@fresh2026-12-07:2643": true,
+    "margin@fresh2026-12-07:1583": true,
+    "margin@fresh2026-12-07:2642": true,
+    "margin@fresh2026-12-07:8367": true,
+    "margin@fresh2026-12-07:5601": true,
+    "margin@fresh2026-12-07:2468": true,
+    "margin@fresh2026-12-07:1802": true,
+    "margin@fresh2026-12-07:2471": true,
+    "margin@fresh2026-12-07:3029": true,
+    "margin@fresh2026-12-07:2355": true,
+    "margin@fresh2026-12-07:6446": true,
+    "margin@fresh2026-12-07:2466": true,
+    "margin@fresh2026-12-07:6925": true,
+    "margin@fresh2026-12-07:6199": true,
+    "margin@fresh2026-12-07:6531": true,
+    "margin@fresh2026-12-07:6148": true,
+    "margin@fresh2026-12-07:8099": true,
+    "margin@fresh2026-12-07:4919": true,
+    "margin@fresh2026-12-07:6140": true,
+    "margin@fresh2026-12-07:6416": true,
+    "margin@fresh2026-12-07:3293": true,
+    "margin@fresh2026-12-07:5871": true,
+    "margin@fresh2026-12-07:6614": true,
+    "margin@fresh2026-12-07:6919": true,
+    "margin@fresh2026-12-07:5490": true,
+    "margin@fresh2026-12-07:8227": true,
+    "margin@fresh2026-12-07:9933": true,
+    "margin@fresh2026-12-07:8021": true,
+    "margin@fresh2026-12-07:1216": true,
+    "margin@fresh2026-12-07:2480": true,
+    "margin@fresh2026-12-07:6190": true,
+    "margin@fresh2026-12-07:3147": true,
+    "margin@fresh2026-12-07:6834": true,
+    "margin@fresh2026-12-07:2413": true,
+    "margin@fresh2026-12-07:2905": true,
+    "margin@fresh2026-12-07:3701": true,
+    "margin@fresh2026-12-07:6112": true,
+    "margin@fresh2026-12-07:1416": true,
+    "margin@fresh2026-12-07:7767": true,
+    "margin@fresh2026-12-07:2027": true,
+    "margin@fresh2026-12-07:2316": true,
+    "margin@fresh2026-12-07:6456": true,
+    "margin@fresh2026-12-07:1101": true,
+    "margin@fresh2026-12-07:4174": true,
+    "margin@fresh2026-12-07:7799": true,
+    "margin@fresh2026-12-07:1476": true,
+    "margin@fresh2026-12-07:2426": true,
+    "margin@fresh2026-12-07:2002": true,
+    "margin@fresh2026-12-07:5314": true,
+    "margin@fresh2026-12-07:2254": true,
+    "margin@fresh2026-12-07:4927": true,
+    "margin@fresh2026-12-07:7717": true,
+    "margin@fresh2026-12-07:7788": true,
+    "margin@fresh2026-12-07:1569": true,
+    "margin@fresh2026-12-07:6538": true,
+    "margin@fresh2026-12-07:6150": true,
+    "margin@fresh2026-12-07:6472": true,
+    "margin@fresh2026-12-07:2453": true,
+    "margin@fresh2026-12-07:3305": true,
+    "margin@fresh2026-12-07:2912": true,
+    "margin@fresh2026-12-07:6163": true,
+    "margin@fresh2026-12-07:1477": true,
+    "margin@fresh2026-12-07:1102": true,
+    "margin@fresh2026-12-07:1709": true,
+    "margin@fresh2026-12-07:4577": true,
+    "margin@fresh2026-12-07:6697": true,
+    "margin@fresh2026-12-07:3051": true,
+    "margin@fresh2026-12-07:1711": true,
+    "margin@fresh2026-12-07:9904": true,
+    "margin@fresh2026-12-07:2548": true,
+    "margin@fresh2026-12-07:2221": true,
+    "margin@fresh2026-12-07:2485": true,
+    "margin@fresh2026-12-07:8415": true,
+    "margin@fresh2026-12-07:8042": true,
+    "margin@fresh2026-12-07:1402": true,
+    "margin@fresh2026-12-07:6221": true,
+    "margin@fresh2026-12-07:7768": true,
+    "margin@fresh2026-12-07:2385": true,
+    "margin@fresh2026-12-07:4971": true,
+    "margin@fresh2026-12-07:6727": true,
+    "margin@fresh2026-12-07:2207": true,
+    "margin@fresh2026-12-07:6957": true,
+    "margin@fresh2026-12-07:5439": true,
+    "margin@fresh2026-12-07:2498": true,
+    "margin@fresh2026-12-07:2458": true,
+    "margin@fresh2026-12-07:8464": true,
+    "margin@fresh2026-12-07:7795": true,
+    "margin@fresh2026-12-07:6108": true,
+    "margin@fresh2026-12-07:4533": true,
+    "margin@fresh2026-12-07:4566": true,
+    "margin@fresh2026-12-07:6782": true,
+    "margin@fresh2026-12-07:3441": true,
+    "margin@fresh2026-12-07:4903": true,
+    "margin@fresh2026-12-07:1229": true,
+    "margin@fresh2026-12-07:4763": true,
+    "margin@fresh2026-12-07:6620": true,
+    "margin@fresh2026-12-07:3356": true,
+    "margin@fresh2026-12-07:2489": true
   },
-  "updated_at": "2026-12-08T00:17:26.338929+00:00",
+  "updated_at": "2026-12-08T01:09:43.089915+00:00",
   "complete": {
     "balance+financial+revenue": {
       "done": true,
-      "at": "2026-12-08T00:03:31.519969+00:00",
+      "at": "2026-12-08T01:04:56.114315+00:00",
       "codes": 500,
       "remaining": {
         "balance": 0,
@@ -57979,7 +58263,7 @@
     },
     "plan:default": {
       "done": true,
-      "at": "2026-12-08T00:17:26.338899+00:00",
+      "at": "2026-12-08T01:09:43.089878+00:00",
       "month": "2026-12",
       "week": "w2026-50a",
       "steps": {
@@ -58011,7 +58295,7 @@
     },
     "dividend+divresult": {
       "done": true,
-      "at": "2026-12-08T00:03:37.371337+00:00",
+      "at": "2026-12-08T01:05:01.247058+00:00",
       "codes": 500,
       "remaining": {
         "dividend": 0,
@@ -58024,7 +58308,7 @@
     },
     "holding+margin@2021-01-01": {
       "done": true,
-      "at": "2026-12-08T00:03:47.886033+00:00",
+      "at": "2026-12-08T01:05:09.124441+00:00",
       "codes": 500,
       "remaining": {
         "holding": 500,
@@ -58037,7 +58321,7 @@
     },
     "price@2000-01-01": {
       "done": true,
-      "at": "2026-12-08T00:03:51.915866+00:00",
+      "at": "2026-12-08T01:05:13.158624+00:00",
       "codes": 445,
       "remaining": {
         "price": 0
@@ -58135,15 +58419,15 @@
       "latest": "2026-12-07",
       "codes": {
         "daytrade": 278,
-        "sbl": 505,
+        "sbl": 48,
         "margin": 1200,
         "inst": 169
       },
-      "at": "2026-12-08T00:17:26.293665+00:00"
+      "at": "2026-12-08T01:09:43.058445+00:00"
     },
     "inst@market": {
       "done": true,
-      "at": "2026-12-08T00:04:31.894783+00:00",
+      "at": "2026-12-08T01:05:49.560001+00:00",
       "codes": 1991,
       "remaining": {
         "inst": 0
@@ -58154,7 +58438,7 @@
     },
     "daytrade+sbl@2025-01-01@market": {
       "done": true,
-      "at": "2026-12-08T00:04:51.273423+00:00",
+      "at": "2026-12-08T01:06:07.565141+00:00",
       "codes": 1991,
       "remaining": {
         "daytrade": 0,
@@ -58167,7 +58451,7 @@
     },
     "dividend+divresult@2009-01-01@market": {
       "done": true,
-      "at": "2026-12-08T00:05:10.645496+00:00",
+      "at": "2026-12-08T01:06:25.680555+00:00",
       "codes": 1991,
       "remaining": {
         "dividend": 0,
@@ -58228,7 +58512,7 @@
         "marked_from_lake": 0
       },
       "stopped": null,
-      "at": "2026-12-08T00:03:24.943670+00:00"
+      "at": "2026-12-08T01:04:50.390999+00:00"
     },
     "dividend+divresult@m2026-10": {
       "done": true,
@@ -58333,7 +58617,7 @@
     },
     "price@2000-01-01@market": {
       "done": true,
-      "at": "2026-12-08T00:05:30.003602+00:00",
+      "at": "2026-12-08T01:06:43.690389+00:00",
       "codes": 1991,
       "remaining": {
         "price": 0
@@ -58357,7 +58641,7 @@
     },
     "price@2000-01-01@etf": {
       "done": true,
-      "at": "2026-12-08T00:05:44.606870+00:00",
+      "at": "2026-12-08T01:06:56.402289+00:00",
       "codes": 401,
       "remaining": {
         "price": 0
@@ -58381,7 +58665,7 @@
     },
     "dividend+divresult@etf2009@etf": {
       "done": true,
-      "at": "2026-12-08T00:05:34.890430+00:00",
+      "at": "2026-12-08T01:06:47.943779+00:00",
       "codes": 401,
       "remaining": {
         "dividend": 0,
@@ -58394,7 +58678,7 @@
     },
     "etfdiv@etfx2009@etf": {
       "done": true,
-      "at": "2026-12-08T00:05:39.745078+00:00",
+      "at": "2026-12-08T01:06:52.189389+00:00",
       "codes": 401,
       "remaining": {
         "etfdiv": 0
@@ -59033,7 +59317,7 @@
     },
     "inst@2012-01-01": {
       "done": true,
-      "at": "2026-12-08T00:03:57.745690+00:00",
+      "at": "2026-12-08T01:05:18.506983+00:00",
       "codes": 500,
       "remaining": {
         "inst": 0
@@ -59044,7 +59328,7 @@
     },
     "balance+financial+revenue@2012-01-01": {
       "done": true,
-      "at": "2026-12-08T00:04:03.636152+00:00",
+      "at": "2026-12-08T01:05:23.683024+00:00",
       "codes": 500,
       "remaining": {
         "balance": 0,
@@ -59071,7 +59355,7 @@
     },
     "inst@2012-01-01@pit": {
       "done": true,
-      "at": "2026-12-08T00:04:12.499516+00:00",
+      "at": "2026-12-08T01:05:31.530267+00:00",
       "codes": 789,
       "remaining": {
         "inst": 0
@@ -60332,7 +60616,7 @@
     },
     "dividend+divresult@m2026-12": {
       "done": true,
-      "at": "2026-12-08T00:05:48.639622+00:00",
+      "at": "2026-12-08T01:07:00.182271+00:00",
       "codes": 445,
       "remaining": {
         "dividend": 0,
@@ -60345,7 +60629,7 @@
     },
     "divresult@em2026-12@etf": {
       "done": true,
-      "at": "2026-12-08T00:05:53.506443+00:00",
+      "at": "2026-12-08T01:07:04.414802+00:00",
       "codes": 401,
       "remaining": {
         "divresult": 0
@@ -60549,7 +60833,7 @@
     },
     "etfdiv@w2026-50a@etf": {
       "done": true,
-      "at": "2026-12-08T00:05:58.363972+00:00",
+      "at": "2026-12-08T01:07:08.680465+00:00",
       "codes": 401,
       "remaining": {
         "etfdiv": 0
@@ -60560,10 +60844,10 @@
     },
     "margin@fresh2026-12-07": {
       "done": false,
-      "at": "2026-12-08T00:17:26.201648+00:00",
+      "at": "2026-12-08T01:09:42.998840+00:00",
       "codes": 1200,
       "remaining": {
-        "margin": 1150
+        "margin": 964
       },
       "no_data": {
         "margin": 0
@@ -60571,7 +60855,7 @@
     },
     "inst@fresh2026-12-07": {
       "done": false,
-      "at": "2026-12-08T00:17:26.245082+00:00",
+      "at": "2026-12-08T01:09:43.026357+00:00",
       "codes": 169,
       "remaining": {
         "inst": 93
@@ -60582,7 +60866,7 @@
     },
     "daytrade@fresh2026-12-07": {
       "done": true,
-      "at": "2026-12-08T00:06:39.741277+00:00",
+      "at": "2026-12-08T01:07:53.586384+00:00",
       "codes": 278,
       "remaining": {
         "daytrade": 0
@@ -60592,20 +60876,20 @@
       }
     },
     "sbl@fresh2026-12-07": {
-      "done": false,
-      "at": "2026-12-08T00:17:26.158800+00:00",
-      "codes": 505,
+      "done": true,
+      "at": "2026-12-08T01:08:34.852198+00:00",
+      "codes": 48,
       "remaining": {
-        "sbl": 48
+        "sbl": 0
       },
       "no_data": {
-        "sbl": 0
+        "sbl": 10
       }
     }
   },
   "finmind_health": {
     "ok": true,
-    "at": "2026-12-08T00:03:25.590662+00:00",
+    "at": "2026-12-08T01:04:50.921961+00:00",
     "probe": "TaiwanStockPrice/2330 since 2026-11-28",
     "detail": ""
   },
@@ -60621,10 +60905,9 @@
   "quota_stopped": {
     "stopped": true,
     "steps": [
-      "sbl",
       "margin",
       "inst"
     ],
-    "at": "2026-12-08T00:17:26.288086+00:00"
+    "at": "2026-12-08T01:09:43.054895+00:00"
   }
 }
