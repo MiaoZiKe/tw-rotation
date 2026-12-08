@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-12-08T18:00+08:00
 weekday: 二
 platforms: ig, threads
@@ -9,6 +9,22 @@ video: tech-resist2.mp4
 images: cover.jpg
 title: 科技透明圈影片：光阻-2，塗上去、洗出來的機器（tech-resist2 v4）
 hook_type: 問句（接上一支）＋冷知識（#1）
+urls_ig: https://www.instagram.com/reel/Dgrv827B0g3/
+ids_ig: 18078123419742444
+verified_ig: VIDEO
+urls_threads: https://www.threads.com/@tech_01010909/post/DgrwEf3qipR
+ids_threads: 18175681861467682
+ids_threads_reply: 18186199483428099
+verified_threads: VIDEO
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/DgrwLc5m6BK
+ids_fb: 3339211569608716
+urls_fb: https://www.facebook.com/reel/3339211569608716/
+fb_posted_at: 2026-12-08T18:05+08:00
+fb_error: 
+done: ig, threads
+urls: https://www.instagram.com/reel/Dgrv827B0g3/ https://www.threads.com/@tech_01010909/post/DgrwEf3qipR https://www.threads.com/@tech_01010909/post/DgrwLc5m6BK
+posted_at: 2026-12-08T18:05+08:00
+error: 
 ---
 # 頻道②「科技透明圈」：影片「光阻-2：塗上去、洗出來的機器」
 

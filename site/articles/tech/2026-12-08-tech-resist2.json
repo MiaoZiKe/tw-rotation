@@ -204,6 +204,32 @@
    ]
   },
   {
+   "t": "h",
+   "text": "發布紀錄"
+  },
+  {
+   "t": "p",
+   "text": "這支影片已於台北時間 2026-12-08 18:05 發布到 Instagram、Threads、Facebook 粉專（帳號 @tech_01010909）。"
+  },
+  {
+   "t": "links",
+   "title": "影片公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/Dgrv827B0g3/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@tech_01010909/post/DgrwEf3qipR"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/reel/3339211569608716/"
+    }
+   ]
+  },
+  {
    "t": "rel",
    "title": "延伸閱讀",
    "items": [
@@ -258,5 +284,12 @@
  ],
  "confidence": "中高：機台原理為專利與設備資料（高）；市占為公司說法與付費報告摘要（中）；台灣供應鏈名單查不到，不寫",
  "status": "published",
- "video": "tech-resist2（科技透明圈每日短影片）"
+ "video": "tech-resist2（科技透明圈每日短影片）",
+ "social": {
+  "ig": "https://www.instagram.com/reel/Dgrv827B0g3/",
+  "threads": "https://www.threads.com/@tech_01010909/post/DgrwEf3qipR",
+  "fb": "https://www.facebook.com/reel/3339211569608716/",
+  "format": "video",
+  "queue": "20261208_resist2"
+ }
 }
