@@ -52,7 +52,7 @@ def _r9(b, base, code, w, h):
       const sv = document.querySelector('#xbSave'), sb = R(sv), cr = R(cell), cs = getComputedStyle(cell);
       const nTr = document.querySelectorAll('#xbDTbl tbody tr').length;
       const fl = document.querySelector('#xbFlt'), parts = [...fl.querySelectorAll('select,input,button')].filter(e => e.getClientRects().length).map(R);
-      fl.querySelectorAll('label').forEach(l => [...l.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).forEach(n => { const g = document.createRange(); g.selectNodeContents(n); parts.push(g.getBoundingClientRect()); }));
+      fl.querySelectorAll('label').forEach(l => [...l.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).forEach(n => { const g = document.createRange(); g.selectNodeContents(n); const q = g.getBoundingClientRect(); if (q.width > 0 && q.height > 0) parts.push(q); }));
       let fltOver = 0; for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) { const a = parts[i], z = parts[j]; if (Math.min(a.right, z.right) - Math.max(a.left, z.left) > 1 && Math.min(a.bottom, z.bottom) - Math.max(a.top, z.top) > 1) fltOver++; }
       const flR = R(fl), fltOut2 = parts.some(r => r.right > flR.right + 1 || r.left < flR.left - 1);
       return { cards: cards.length, cardRows: new Set(cards.map(r => Math.round(r.top))).size, sstH: Math.round(R(document.querySelector('#xbSst')).height),
