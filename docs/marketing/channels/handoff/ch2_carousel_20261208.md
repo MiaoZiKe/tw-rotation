@@ -19,3 +19,8 @@ Andy 原話：「改成幫我統計 中美貿易戰 到疫情 到AI 爆發 在�
 - 做法：已派背景研調員（第三棒開的）產出 docs/marketing/channels/tc/carousel_tech_talent_stats_20261208.html（人數統計、各時代黑馬公司、Andy 各主張逐條查證、下一個與未來動向、-1～-4 文案草稿）。Andy 的說法當待查證主張，查不到不編數字。
 - 接手第一件：看研調員回報與該 HTML；有檔就推 main（git 很慢，背景推並確認 origin/main）並用 SendUserFile 傳 Andy，同則寫「✅ 全部要求完成」或「⚠️ 未完成：第幾項＋原因」；文案也要直接貼在聊天室（Andy 12-08「我要在這裡看文案」）。
 - 前文已超過 25 萬，請在本室打 /clear 或由②主控開新室接手。
+## 12-08 深夜：封面版面退回重設計
+Andy 看第一版封面（social/tc/queue/20261208_talent1/1_cover.jpg）原話：「去找貼文版面 很多東西都錯了 不是叫你照抄 是格式風格一樣 但你需要找人來設計版面」。錯在把「單一公司」專屬元素（公司名圓環、透明說徽章、排名標籤）照搬到多公司主題。
+- 已派 art-director 背景設計：social/tc/queue/20261208_talent1/ 下 cover_A／cover_B、page_year／page_rank／page_future、design_notes.md（含上一版錯在哪、封面標題 vs #117 提問式的解法）。
+- 同時另有研調員在做統計網頁 carousel_tech_talent_stats_20261208.html。兩者都完成後：推 main（git 慢，背景推＋確認 origin/main）、SendUserFile 傳 Andy（封面圖逐張、統計網頁、design_notes 做成 HTML 或直接貼重點）、同則寫「✅ 全部要求完成」或「⚠️ 未完成」。
+- 本棒前文已近 30 萬硬上限，請由②主控開新室或請 Andy 在本室 /clear 後接手。
