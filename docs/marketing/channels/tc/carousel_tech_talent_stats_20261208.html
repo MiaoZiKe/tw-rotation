@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科技人才變化統計 研調報告 2026-12-08</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--line:#dcdcd2;--acc:#b3261e;--ok:#1b7a3a;--warn:#a96a00;--bad:#b3261e;--hi:#fff4d6}
+@media (prefers-color-scheme:dark){:root{--bg:#16161a;--fg:#ececea;--mut:#a0a09a;--card:#1f1f25;--line:#34343d;--acc:#ff7b72;--ok:#58c27a;--warn:#e0a63a;--bad:#ff7b72;--hi:#3a3220}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.4em 0}
+h2{font-size:1.25rem;margin:2em 0 .5em;padding-bottom:.25em;border-bottom:2px solid var(--acc)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em}
+p,li{margin:.4em 0}
+.meta{color:var(--mut);font-size:.9rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.hi{background:var(--hi)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.88rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:rgba(128,128,128,.12);white-space:nowrap}
+td.n{text-align:right;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:6px 0;caption-side:top}
+.t{display:inline-block;padding:0 8px;border-radius:99px;font-size:.78rem;font-weight:700;color:#fff;white-space:nowrap}
+.ok{background:var(--ok)}.pt{background:var(--warn)}.no{background:#777}.bad{background:var(--bad)}
+.hc{color:var(--ok);font-weight:700}.mc{color:var(--warn);font-weight:700}.lc{color:var(--bad);font-weight:700}
+.src{font-size:.8rem;color:var(--mut);word-break:break-all}
+a{color:var(--acc)}
+.small{font-size:.85rem;color:var(--mut)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+.logo{color:var(--warn);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+
+<h1>科技人才變化統計：中美貿易戰、疫情到 AI 爆發</h1>
+<p class="meta">頻道②「科技透明圈」輪播研調｜2026-12-08（台北）｜依 Andy 12-08 交辦「想的詳細越好」｜只講人才與薪資，不含任何買賣建議</p>
+
+<div class="box hi">
+<b>先講結論（讀完這段就能抓到重點）</b>
+<ol>
+<li><b>有官方口徑可比的年度數字從 2019 年才開始</b>（證交所「非擔任主管職務之全時員工薪資」，2019 年資料於 2020 年首度公布）。2018 年以前這個口徑<b>查無</b>，所以「中美貿易戰」那一段只有 2019 年一個時間點，不能畫趨勢。</li>
+<li><b>Andy 的說法有四條不完全對</b>：疫情前台積電中位數（159.6 萬）只有聯發科（233.9 萬）的約 68%，並非「差不多」；2022 年瑞鼎中位數 371.9 萬是上市第 3，不是最高。細節見第 4 節。</li>
+<li><b>最有料的新發現</b>：台積電非主管薪資中位數 2019→2025 年由 159.6 萬到 316.2 萬（約 2 倍），而聯發科同期只增約 52%、聯詠只增約 11%。台積電與聯發科的中位數比例由 2021 年 46%、回升到 2025 年 89%。<b>疫情當下 IC 設計賺最多，AI 時代追上來的是台積電</b>（本站計算，來源見表）。</li>
+<li><b>「人數變化」的官方分業年度序列這次沒拉到</b>（主計總處站台、證交所 OpenAPI 在本容器被擋），只拿到公司層級與零星官方轉述。補法見第 6 節。</li>
+</ol>
+</div>
+
+<h2>1. 總覽：三個時期、切點與口徑</h2>
+<div class="tw"><table>
+<caption>三個時期的切法</caption>
+<tr><th>時期</th><th>年份</th><th>切點理由</th><th>本報告拿得到的資料</th></tr>
+<tr><td>中美貿易戰</td><td>2018～2019</td><td>2018 起美方陸續加徵關稅，供應鏈開始調整；2019 前三季電子類股獲利仍居上市櫃首位（見下方「已知公開數字」）</td><td>只有 2019 年公司層級薪資；2018 年非主管薪資查無</td></tr>
+<tr><td>疫情</td><td>2020～2022</td><td>遠距、在家工作、晶片短缺帶動需求；2021 全體上市公司稅前淨利 5.02 兆、年增 74.03%</td><td>2021、2022 兩年榜單完整；2020 年完整榜單查無（只拿到零星排名）</td></tr>
+<tr><td>AI 爆發</td><td>2023～2026</td><td>2022 年底生成式 AI 問世後，雲端業者資本支出與 AI 伺服器、HBM、企業級儲存需求上升；2025 年上市櫃稅前 5.7515 兆</td><td>2023、2024、2025 年榜單；2026 年數字尚未公布（2026-06 底才會公布 2025 年度資料，已拿到）</td></tr>
+</table></div>
+
+<h3>數字口徑一覽（不同口徑不可並排比較）</h3>
+<div class="tw"><table>
+<tr><th>簡稱</th><th>意思</th><th>誰公布</th><th>能不能跟別的並排</th></tr>
+<tr><td>非主管中位數</td><td>非擔任主管職務之全時員工年薪的中位數（排除經理人與部分工時人員）</td><td>證交所、櫃買中心（公開資訊觀測站），每年 6 月底公布上一年度</td><td>只能跟同口徑的別家別年比</td></tr>
+<tr><td>非主管平均數</td><td>同上範圍的平均</td><td>同上</td><td>平均會被高薪拉高，與中位數分開看</td></tr>
+<tr><td>全體員工平均薪資費用</td><td>財報附註的全體員工平均，含經理人與約聘</td><td>證交所，每年 6 月初</td><td>與非主管口徑「不宜直接比較」（證交所原話）</td></tr>
+<tr><td>全球員工總體薪酬中位數（台積電）</td><td>台積電永續報告書口徑，不含退休金及福利</td><td>台積電</td><td>與證交所非主管口徑不同，另列</td></tr>
+<tr><td>受僱員工人數（總體）</td><td>主計總處／經濟部統計的行業別人數</td><td>政府統計</td><td>主計總處與經濟部口徑不同，不可互換</td></tr>
+</table></div>
+<p class="small">單位說明：榜單原文單位為「萬元」（新台幣，年薪）；證交所原始資料為「仟元」，本報告一律換成萬元（1 萬元＝10 仟元）。</p>
+
+<h3>已知公開數字（引用，非本次新查）</h3>
+<ul>
+<li>2019 前三季獲利前三類股：電子 6,290 億、金融保險 3,466 億、半導體 2,996 億（台灣經濟新報，經遠見轉述；<b>前三季口徑</b>）。</li>
+<li>2021 全體上市公司稅前淨利 5.02 兆、年增 74.03%（證交所；<b>稅前</b>）。</li>
+<li>2025 上市櫃稅前 5.7515 兆（金管會）、稅後 4.5 兆（經濟日報）；<b>稅前稅後分開，不並排</b>。</li>
+<li>104《2026 年科技業人才報告書》：軟體網路業每月徵才約 8 萬（2024 下半年）→約 6.3 萬（2026）；半導體約 2.7 萬→4.1 萬；人才缺口 19.3 萬。</li>
+<li>2024 年每月總薪資：金融保險 107,348、電子零組件 102,150（主計總處，媒體轉述；<b>月薪口徑</b>）。</li>
+</ul>
+
+<h2>2. 科技業人數變化統計</h2>
+<div class="box">
+<b>誠實說明：</b>主計總處「歷年各業受僱員工人數」（電子零組件製造業、電腦電子產品及光學製品製造業、資訊及通訊傳播業，2017～2025 逐年）這次<b>沒有拉到年度序列</b>。原因：本容器連不到 openapi.twse.com.tw（網路代理回 403），主計總處、證交所原始表格頁也無法開啟，repo 的 data/ 目錄也沒有薪資或員工人數表（只有 pipeline/sources/nonmgr_salary.py 這支尚未累積資料的收集程式）。以下只列拿得到、且能標清楚來源的數字。
+</div>
+
+<h3>2-1 官方／官方轉述的產業人數（只有單一時點，不是序列）</h3>
+<div class="tw"><table>
+<caption>產業層級（時點資料，不可當趨勢）</caption>
+<tr><th>項目</th><th>數字</th><th>時點</th><th>口徑與來源</th><th>信心</th></tr>
+<tr><td>資訊電子產業從業人員</td><td class="n">約 85.0 萬人（電子零組件業 60.5 萬、電腦電子產品及光學製品業 24.5 萬；占製造業 29.1%）</td><td>文章 2026-07 發布，內文對照「今年 4 月底」全體受僱員工 856.7 萬</td><td>經濟部統計，經濟日報轉載、104 部落格轉貼。<span class="src">https://blog.104.com.tw/?p=238495</span></td><td class="mc">中</td></tr>
+<tr><td>製造業受僱員工／電子零組件製造業</td><td class="n">287.4 萬人／約 65 萬人（電子零組件年增 2.64%）</td><td>2025 年 9 月</td><td>主計總處，中央社報導（搜尋摘要）。與上列經濟部口徑不同（60.5 對 65），<b>不可並排</b>。<span class="src">https://www.cna.com.tw/news/afe/202409120311.aspx（我方無法開頁，僅搜尋摘要）</span></td><td class="lc">低</td></tr>
+<tr><td>資訊電子工業受僱人數</td><td class="n">2026 年 1～7 月年增 3.5 萬人</td><td>2026-01～07</td><td>主計總處，104 部落格轉述。<span class="src">https://blog.104.com.tw/?p=248381</span></td><td class="mc">中</td></tr>
+</table></div>
+
+<h3>2-2 公司層級人數：年底總員工數（全體口徑，各公司自行揭露）</h3>
+<div class="tw"><table>
+<caption>單位：人。「查無」表示本次沒拉到，不是零</caption>
+<tr><th>公司</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+<tr><td>台積電（全球員工）</td><td class="n">查無</td><td class="n">51,297</td><td class="n">56,831</td><td class="n">65,152</td><td class="n">查無</td><td class="n">77,045</td><td class="n">84,512</td><td class="n">91,487</td></tr>
+<tr><td>緯穎</td><td class="n">查無</td><td class="n">查無</td><td class="n">查無</td><td class="n">4,725</td><td class="n">查無</td><td class="n">7,257</td><td class="n">10,635</td><td class="n">查無</td></tr>
+<tr><td>慧榮（美國 20-F，全球）</td><td class="n">1,307</td><td colspan="7">2019～2025 查無（只拿到 2016：1,122、2017：1,250、2018：1,307）</td></tr>
+</table></div>
+<p class="src">台積電：2019 底 51,297、2020 底 56,831（https://finance.technews.tw/2021/06/30/median-salary-of-tsmc-employees/ 與 2020 年中央社報導）；2021 底 65,152（中央社 2022-06-30，轉載 https://www.gvm.com.tw/article/91499）；2023 底 77,045（2024-08 報導，搜尋摘要）；2024 底 84,512（台積電 2024 永續報告書精華，搜尋摘要）；2025 底 91,487（2026 年報導，搜尋摘要）。緯穎：各年度永續報告書（搜尋摘要，https://www.wiwynn.com/hubfs/ESG/2023/reports/2023_sustainability_report_CH.pdf 等）。慧榮：SEC 20-F FY2018 Item 6.D（https://www.sec.gov/Archives/edgar/data/1329394/000119312519147977/d653643d20f.htm）。</p>
+<p><b>信心：</b>台積電 2019～2021 為<span class="hc">高</span>（多篇互證）；2023～2025 與緯穎為<span class="mc">中</span>（只有搜尋摘要、未開到原報告）。<br>
+<b>自算：</b>台積電 2019→2025 全球員工 +78%（51,297→91,487）；緯穎 2021→2024 +125%（4,725→10,635）。</p>
+
+<h3>2-3 2025 年度非主管全時員工人數（證交所／櫃買口徑，最新一年）</h3>
+<div class="tw"><table>
+<tr><th>公司</th><th>非主管全時員工人數</th><th>備註</th></tr>
+<tr><td>台積電</td><td class="n">74,988</td><td>全體口徑平均薪資榜列 76,907 人（含經理人等，不同口徑）</td></tr>
+<tr><td>聯發科</td><td class="n">11,823</td><td>全體口徑 12,298</td></tr>
+<tr><td>瑞昱</td><td class="n">5,408</td><td>全體口徑 5,536</td></tr>
+<tr><td>群聯（上櫃）</td><td class="n">3,917</td><td>全體口徑 3,966</td></tr>
+<tr><td>聯詠</td><td class="n">3,266</td><td>全體口徑 3,303</td></tr>
+<tr><td>瑞鼎</td><td class="n">查無（全體口徑 967）</td><td>本次沒找到非主管人數</td></tr>
+</table></div>
+<p class="src">來源：104 部落格《2026 最新》上市櫃非主管薪資中位數 https://blog.104.com.tw/2026-median-salary-listed-company/（轉載證交所／櫃買 2026-06-30 公布）；全體口徑：https://blog.104.com.tw/?p=233941、https://blog.104.com.tw/salary-rankings-of-listed-companies-in-2025/（114 年平均薪資榜）。信心：<span class="mc">中</span>。</p>
+
+<h3>2-4 人才需求端（104 報告，已知）</h3>
+<p>半導體每月徵才約 2.7 萬（2024 下半年）→約 4.1 萬（2026，約 +52%，本站計算）；軟體網路業約 8 萬→約 6.3 萬（約 -21%，本站計算）；人才缺口 19.3 萬。來源：104《2026 年科技業人才報告書》（Andy 提供，本次未重驗原文）。<b>這是徵才職缺數，不是在職人數。</b></p>
+
+<h2>3. 每個時代的「黑馬公司」</h2>
+<p>黑馬的挑法：同口徑下排名躍升、中位數漲幅最大、或該年榜首換人。表中「非主管中位數」皆為證交所／櫃買口徑，單位萬元。</p>
+
+<h3>3-1 核心公司 非主管薪資中位數逐年（上市；萬元）</h3>
+<div class="tw"><table>
+<caption>2019～2025 年度（年度＝薪資所屬年度，隔年 6 月底公布）。「—」＝查無或未入榜，不是零</caption>
+<tr><th>公司</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+<tr><td>台積電 2330</td><td class="n">159.6</td><td class="n">查無</td><td class="n">185.1</td><td class="n">243.5</td><td class="n">224.8</td><td class="n">264.5</td><td class="n">316.2</td></tr>
+<tr><td>聯發科 2454</td><td class="n">233.9</td><td class="n">查無</td><td class="n">399.2</td><td class="n">374.7</td><td class="n">309.4</td><td class="n">343.8</td><td class="n">355.2</td></tr>
+<tr><td>聯詠 3034</td><td class="n">239.8</td><td class="n">查無</td><td class="n">401.8</td><td class="n">322.2</td><td class="n">302.8</td><td class="n">286.5</td><td class="n">265.2</td></tr>
+<tr><td>瑞昱 2379</td><td class="n">前十名，金額查無</td><td class="n">查無</td><td class="n">327.0</td><td class="n">306.9</td><td class="n">259.3</td><td class="n">324.6</td><td class="n">319.3</td></tr>
+<tr><td>瑞鼎 3592</td><td class="n">查無</td><td class="n">查無</td><td class="n">未入前 30（低於 172.9）</td><td class="n">371.9</td><td class="n">213.9</td><td class="n">261.2</td><td class="n">查無</td></tr>
+<tr><td>鴻海 2317</td><td class="n">查無</td><td class="n">查無</td><td class="n">182.9</td><td class="n">176.8</td><td class="n">177.2</td><td class="n">193.7</td><td class="n">202.8</td></tr>
+<tr><td>華邦電 2344</td><td class="n">查無</td><td class="n">查無</td><td class="n">185.8</td><td class="n">未入前 30（低於 163.4）</td><td class="n">未入前 30（低於 157.8）</td><td class="n">未入前 30（低於 167.4）</td><td class="n">查無</td></tr>
+<tr><td>群聯 8299（上櫃）</td><td class="n">上櫃前十名，金額查無</td><td class="n">查無</td><td class="n">查無</td><td class="n">查無</td><td class="n">查無</td><td class="n">213.7</td><td class="n">246.9</td></tr>
+<tr><td>廣達 2382</td><td colspan="4" class="n">查無</td><td class="n">查無</td><td class="n">149（電腦週邊業第 4）</td><td class="n">查無</td></tr>
+<tr><td>緯創 3231</td><td colspan="4" class="n">查無</td><td class="n">查無</td><td class="n">約 125.3（第二來源未驗）</td><td class="n">查無</td></tr>
+<tr><td>緯穎 6669</td><td colspan="4" class="n">查無</td><td class="n">約 91.0（第三方網站）</td><td class="n">查無（推論低於 106.4）</td><td class="n">227.0（電腦週邊業第 1）</td></tr>
+<tr><td>南亞科 2408</td><td colspan="4" class="n">查無</td><td class="n">約 105.4（第三方網站）</td><td class="n">查無</td><td class="n">查無</td></tr>
+<tr><td>慧榮</td><td colspan="7">不適用：慧榮在美國納斯達克掛牌，不在證交所／櫃買「非主管薪資」揭露範圍內（我方未驗證是否另有台灣口徑揭露，視為查無）</td></tr>
+</table></div>
+<p class="src">來源：2019：https://technews.tw/?p=618925（首度公布，聯詠 239 萬）與 Bnext/經濟日報轉述（聯詠 239.8、聯發科 233.9、台積電 159.6；<b>另一篇報導把台積電列第 17、一篇列第 11，名次不一致，金額 159.6 取自單一轉述</b>）｜2021：https://blog.104.com.tw/2022-median-salary-listed-company/｜2022：https://blog.104.com.tw/2023-median-salary-listed-company/｜2023：https://blog.104.com.tw/2024-median-salary-listed-company/｜2024：https://blog.104.com.tw/2025-median-salary-listed-company/ 與 https://blog.104.com.tw/?p=206651｜2025：https://blog.104.com.tw/2026-median-salary-listed-company/、https://blog.104.com.tw/?p=236785（皆為 104 整理證交所／櫃買公開資訊）。緯穎、南亞科 2023 與緯創 2024 為 goodjob 或搜尋摘要，未回到證交所核對。</p>
+<p><b>信心：</b>榜單內的公司（台積電、聯發科、聯詠、瑞昱、瑞鼎、鴻海、華邦電 2021、群聯 2024～2025）為<span class="mc">中偏高</span>（104 轉載證交所，多年交叉一致，但未開證交所原檔）；標「第三方網站／摘要」者為<span class="lc">低</span>。</p>
+
+<h3>3-2 自算指標：台積電 對 聯發科 的中位數比例</h3>
+<div class="tw"><table>
+<tr><th>年度</th><th>台積電 ÷ 聯發科</th><th>算式</th></tr>
+<tr><td>2019</td><td class="n">68%</td><td>159.6 ÷ 233.9</td></tr>
+<tr><td>2021</td><td class="n">46%</td><td>185.1 ÷ 399.2</td></tr>
+<tr><td>2022</td><td class="n">65%</td><td>243.5 ÷ 374.7</td></tr>
+<tr><td>2023</td><td class="n">73%</td><td>224.8 ÷ 309.4</td></tr>
+<tr><td>2024</td><td class="n">77%</td><td>264.5 ÷ 343.8</td></tr>
+<tr><td>2025</td><td class="n">89%</td><td>316.2 ÷ 355.2</td></tr>
+</table></div>
+<p class="small">本站計算；2020 年查無，圖上空一格。台積電員工約 7.5 萬人、聯發科約 1.2 萬人，樣本規模差六倍以上，中位數代表的人群不同。</p>
+
+<h3>3-3 各時代黑馬</h3>
+<div class="tw"><table>
+<tr><th>時代</th><th>黑馬</th><th>證據（同口徑）</th><th>信心</th></tr>
+<tr><td>中美貿易戰（2019）</td><td>聯詠、聯發科、鴻準</td><td>2019 非主管中位數：聯詠 239.8（上市第 1）、鴻準 238.8、聯發科 233.9；台積電 159.6。首度公布年，沒有前一年可比，所以只能說「領先者」，不能說「黑馬」</td><td class="mc">中</td></tr>
+<tr><td>疫情（2020～2021）</td><td>晶豪科</td><td>2020 中位數約 196（排名第 6）→ 2021 為 433.3（第 1），約 +121%（本站計算；2020 數字來自經濟日報報導摘要）。2021 前三名：晶豪科 433.3、聯詠 401.8、聯發科 399.2。2020 年第 1 名為鴻準（金額查無）</td><td class="mc">中</td></tr>
+<tr><td>疫情（2022）</td><td>瑞鼎</td><td>中位數 371.9 萬，上市第 3（長榮 421.3、聯發科 374.7 之後）；2021 年未進前 30（門檻 172.9）；2023 年跌到 213.9。平均數方面，經濟日報報導 2022 聯發科 486.7、瑞鼎 486.6（僅單一來源）。<b>瑞鼎是「上市 IC 設計第二」，不是第一；若論平均數，與聯發科幾乎並列</b></td><td class="mc">中（中位數）／<span class="lc">低</span>（平均數）</td></tr>
+<tr><td>AI 初期（2023）</td><td>聯德、聯詠、創意</td><td>聯德 374.9（第 1，但平均 358.1 低於中位數，常見於人數少或薪資結構特殊，不作為 AI 受惠證據）；聯發科 309.4、聯詠 302.8。台積電 224.8，較 2022 的 243.5 下降</td><td class="mc">中</td></tr>
+<tr><td>AI 擴張（2024）</td><td>達發、台積電</td><td>達發 304.9（2023：234.7，約 +30%，本站計算）；台積電 264.5（+17.7% 對 2023，本站計算）</td><td class="mc">中</td></tr>
+<tr><td>AI 擴張（2025）</td><td>祥碩、台積電、緯穎、群聯</td><td>祥碩 337.4（上市第 2；2022：188.2→2023：205.4→2024：248.6→2025：337.4）；台積電 316.2（年增 19.55%，報導值）；緯穎為電腦週邊業第 1（227.0）；群聯 246.9（上櫃第 7，2024：213.7，+15.5% 本站計算）；新上市的鴻勁 266.7（602 人）</td><td class="mc">中</td></tr>
+</table></div>
+<p class="src">2022 祥碩 188.2 來自 2022 榜（第 19）；其餘見 3-1 來源。晶豪科 2020 數字：經濟日報 https://www.ctee.com.tw/news/20220701700166-430298（搜尋摘要，我方無法開頁）。</p>
+
+<h3>3-4 平均數（與中位數分開看）</h3>
+<div class="tw"><table>
+<caption>非主管全時員工薪資平均數，萬元</caption>
+<tr><th>公司</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+<tr><td>聯發科</td><td class="n">486.7（單一來源）</td><td class="n">375.4</td><td class="n">431</td><td class="n">446.5</td></tr>
+<tr><td>瑞鼎</td><td class="n">486.6（單一來源）</td><td class="n">255.6</td><td class="n">查無</td><td class="n">289.6</td></tr>
+<tr><td>聯詠</td><td class="n">查無</td><td class="n">371.2</td><td class="n">查無</td><td class="n">324.6</td></tr>
+<tr><td>瑞昱</td><td class="n">查無</td><td class="n">314.9</td><td class="n">查無</td><td class="n">387.1</td></tr>
+<tr><td>台積電</td><td class="n">查無</td><td class="n">284.2</td><td class="n">339.1</td><td class="n">407.2（年增 20.08%）</td></tr>
+<tr><td>鴻海</td><td class="n">查無</td><td class="n">251.7</td><td class="n">查無</td><td class="n">查無</td></tr>
+<tr><td>群聯（上櫃）</td><td class="n">查無</td><td class="n">查無</td><td class="n">查無</td><td class="n">286.2</td></tr>
+</table></div>
+<p class="src">來源：2022：經濟日報轉述（搜尋摘要）；2023：https://blog.104.com.tw/2024-median-salary-listed-company/；2024：https://technews.tw/2025/06/30/non-supervisory/；2025：https://money.udn.com/money/story/5607/9598305（聯發科、台積電、瑞鼎、聯詠、瑞昱）、https://udn.com/news/story/7254/9598130（群聯）。<b>注意：</b>另有「全體員工平均薪資費用」口徑（2025 台積電 409.3、聯發科 459.9、瑞昱 451.2、瑞鼎 290.6、群聯 292.4、緯穎 243.6、廣達 221.8、鴻海 255.0；https://blog.104.com.tw/salary-rankings-of-listed-companies-in-2025/ 與 https://blog.104.com.tw/?p=233941），與上表口徑不同，不可並排。</p>
+
+<h3>3-5 台積電自家口徑：全球員工總體薪酬中位數（不含退休金及福利）</h3>
+<div class="tw"><table>
+<tr><th>年度</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+<tr><td>萬元</td><td class="n">163</td><td class="n">181</td><td class="n">206</td><td class="n">233</td><td class="n">250</td><td class="n">約 246（待核）</td><td class="n">約 295</td></tr>
+</table></div>
+<p class="src">來源：技術新報／中央社歷年報導（2019：https://technews.tw/?p=616323；2020：https://finance.technews.tw/2021/06/30/median-salary-of-tsmc-employees/；2021：https://finance.technews.tw/2022/06/30/tsmc-2021-sustainability-report/；2022：https://technews.tw/?p=1089585；2023：https://technews.tw/?p=1261501；2024、2025：搜尋摘要，標題為「中位數 295 萬年增 49 萬」，由此反推 2024 約 246 萬，與 2023 的 250 萬不同向，<b>未回到永續報告書核對，信心低</b>）。2019～2022 信心<span class="hc">高</span>（原文開過）。</p>
+
+<h2>4. Andy 主張逐條查證結果</h2>
+<div class="tw"><table>
+<tr><th>#</th><th>Andy 說法</th><th>結論</th><th>證據</th></tr>
+<tr><td>①</td><td>2022 年瑞鼎薪資中位數最高</td><td><span class="t no">不符</span><br>（部分成立）</td><td>2022（111 年度）上市非主管中位數：長榮 421.3、聯發科 374.7、<b>瑞鼎 371.9（第 3）</b>。限縮到 IC 設計，瑞鼎是上市第二，仍輸聯發科 2.8 萬。若看平均數，瑞鼎 486.6 與聯發科 486.7 幾乎相同（單一來源，信心低）。2022 年上櫃榜與全體含上櫃的比較，本次沒查到，所以「含上櫃的 IC 設計第一」無法排除。若 Andy 指的是「2022 年公布的 2021 年度資料」，當時瑞鼎未進前 30，榜首是晶豪科 433.3</td></tr>
+<tr><td>②</td><td>疫情前台積電與 IC 設計年薪差不多</td><td><span class="t bad">不符</span></td><td>2019 非主管中位數：台積電 159.6，聯詠 239.8、聯發科 233.9，台積電約為聯發科的 68%、低約 74 萬。2018 年此口徑查無，所以「疫情前」只能用 2019。若用全體員工平均口徑，本次沒拉到 2018／2019 的數字，無法驗證。「又不會太操」屬主觀說法，查無統計可證（只有主計總處加班工時資料，本次未查）</td></tr>
+<tr><td>③</td><td>疫情後＋AI 後，台積電、鴻海、廣達、緯創、緯穎優先調升</td><td><span class="t pt">部分成立</span></td><td><b>台積電：成立。</b>非主管中位數 159.6（2019）→185.1（2021）→243.5（2022）→224.8（2023）→264.5（2024）→316.2（2025），2019→2025 約 +98%。<b>鴻海：幅度小。</b>182.9（2021）→202.8（2025），約 +11%。<b>廣達、緯創：</b>只有 2024 單點（149、約 125），逐年查無。<b>緯穎：</b>2025 為電腦週邊業第 1（227.0），2023 約 91（第三方網站），若屬實大幅上升，但資料信心低，列待查。「調薪幅度」口徑（公司公告的調薪百分比）本次未查</td></tr>
+<tr><td>④</td><td>文字轉影片需求帶動記憶體廠（群聯、華邦電、南亞科、慧榮）發得很好</td><td><span class="t no">因果查無</span><br>相關事實部分成立</td><td>群聯非主管中位數 213.7（2024）→246.9（2025）、平均 286.2、全體 292.4，上櫃第 7，成立。<b>華邦電：</b>2021 為 185.8，之後三年均未進上市前 30，沒有證據支持「發得很好」。<b>南亞科：</b>僅 2023 單點 105.4（第三方）。<b>慧榮：</b>不在證交所口徑。<b>因果：</b>TrendForce 把近年 NAND／企業級 SSD 需求歸因於 AI 推論與資料中心（QLC SSD、近線硬碟缺貨），<b>沒有提到文字轉影片</b>；唯一把 Sora 與記憶體需求連起來的是一篇財經評論，屬作者推論。依規定不寫因果</td></tr>
+<tr><td>⑤</td><td>下一個會是什麼</td><td><span class="t pt">只能列預測</span></td><td>見第 5 節，皆為研調機構預測，標明年份出處，非事實</td></tr>
+</table></div>
+<p class="small">補充「疫情後優先加薪」的另一組證據：台積電自家口徑全球員工總體薪酬中位數 163（2019）→181→206→233→250（2023），逐年增，信心高（見 3-5）。</p>
+
+<h2>5. 下一個會是什麼？未來產業動向（皆為預測）</h2>
+<div class="box hi"><b>讀法：</b>以下全是研調機構或公司的「預測」，會變動，也可能不準。本報告不判斷對股價的意義，只整理對「需要什麼人才」的線索。</div>
+<div class="tw"><table>
+<tr><th>主題</th><th>預測內容</th><th>預測者／日期</th><th>與人才的關係（本站推論，非原文）</th></tr>
+<tr><td>雲端業者資本支出</td><td>全球九大雲端業者資本支出 2026 年年增幅翻倍；2027 年預期再成長 60%，達逾 1.5 兆美元</td><td>TrendForce「AI Next–2027 科技產業大預測」，2026-11-05</td><td>伺服器、機櫃、散熱、電源的製造與工程人力</td></tr>
+<tr><td>AI 伺服器</td><td>2027 年整體 AI 伺服器市場成長率可達 36%；整體伺服器出貨 2026 年年增 17%，2027 年幅度更大</td><td>TrendForce，2026-11-05、2026-07-30</td><td>組裝、系統整合、韌體</td></tr>
+<tr><td>晶圓代工</td><td>2027 年全球晶圓代工仍成長約 3 成，延續 2026 年超過 3 成；排除台積電後其他廠約近 2 成</td><td>TrendForce，2026-11</td><td>製程、先進封裝（CoWoS）、設備維護</td></tr>
+<tr><td>記憶體</td><td>DRAM：HBM 占產能，新廠多在 2027 下半年放量、顯著貢獻在 2028 年，供需缺口擴大；NAND：2027 下半年轉寬鬆，價格恐面臨修正壓力</td><td>TrendForce，2026-07-30</td><td>記憶體廠人才需求短期偏緊，NAND 端有轉折風險，預測之一</td></tr>
+<tr><td>人型機器人</td><td>2026 年為商用化元年，2027 年是商業價值驗證關鍵年；機器人 SoC、AI 加速器、記憶體重要性提升；影響 2030 年全球出貨能否破百萬台</td><td>TrendForce，2026-11</td><td>嵌入式、控制、感測、機構整合</td></tr>
+<tr><td>AR 眼鏡</td><td>2026 年全球出貨約 131 萬台，2030 年約 3,211 萬台（複合成長 122.5%）</td><td>TrendForce，2026-11</td><td>光學、顯示、系統軟體</td></tr>
+<tr><td>CPO／矽光子</td><td>MLCC 與 AI 伺服器供應鏈把 CPO、CoWoS 視為潛在機會；有報導稱高塔半導體規劃日本新廠供應矽光子 PIC，2029 年量產</td><td>TrendForce 分析師看法；報導（搜尋摘要）</td><td>光通訊設計、封裝測試</td></tr>
+<tr><td>設備與全球市場</td><td>12 吋晶圓廠設備支出 2026 年約 1,330 億美元（+18%）、2027 年再 +14% 並首度突破 1,500 億美元；測試設備 2026 年 +31% 至 153 億美元</td><td>SEMI（經媒體轉述，搜尋摘要，我方未開原文，信心低）</td><td>設備、測試工程師需求</td></tr>
+<tr><td>科技業人才</td><td>半導體每月徵才約 2.7 萬→4.1 萬；人才缺口 19.3 萬；軟體網路業徵才下滑</td><td>104《2026 年科技業人才報告書》（Andy 提供）</td><td>需求在硬體與半導體，軟體網路相對降溫</td></tr>
+</table></div>
+<p class="src">來源：https://technews.tw/2026/11/06/trendforce-2027-annual-forecast-ar-mlcc-ai-server-robot/（已開頁）｜https://technews.tw/2026/07/30/2027-dram-nand-flash-market/（已開頁）｜https://udn.com/news/story/7240/9660689（已開頁）｜SEMI 數字：搜尋摘要（https://udn.com/news/story/7240/9418685 等，未開頁）。</p>
+<p><b>對輪播的建議：</b>「下一個」不給單一答案。比較有支撐的說法是「預測顯示需求在雲端資本支出、先進封裝與記憶體、機器人驗證年」，同時列出 TrendForce 自己提醒的風險（需持續觀察現金流與資料中心基礎設施成本是否造成訂單遞延）。</p>
+
+<h2>6. 資料缺口清單與補法</h2>
+<div class="tw"><table>
+<tr><th>缺口</th><th>影響</th><th>補法</th><th>優先</th></tr>
+<tr><td>主計總處電子零組件／電腦電子產品及光學製品／資訊及通訊傳播業 2017～2025 年受僱員工人數與每月薪資序列</td><td>第 2 節沒有產業趨勢圖，只有時點</td><td>人工開 <a href="https://earnings.dgbas.gov.tw/query_payroll_C.aspx">薪情平臺查詢系統</a> 與主計總處《薪資與生產力統計年報》（歷年各業受僱員工人數），匯出 CSV 貼進本表</td><td>1</td></tr>
+<tr><td>證交所 ESG 人力發展（t187ap46）原始 JSON，2019～2025 逐年、全部公司</td><td>本報告公司數字皆為媒體轉載；緯創、廣達、南亞科、華邦電 2022 以後多為空格</td><td>在 GitHub Actions（可連 openapi.twse.com.tw）跑 pipeline/sources/nonmgr_salary.py 並累積成資料表；本容器連線被擋，無法在此執行</td><td>1</td></tr>
+<tr><td>2018 年非主管薪資（疫情前基準）</td><td>無法做貿易戰起點</td><td>各公司 2018 年報「員工薪資」附註（全體口徑）；或勞動部職類別薪資調查（全國職類，不是公司）。口徑不同，需分開標示</td><td>2</td></tr>
+<tr><td>2020 年完整榜單（109 年度，2021-06 底公布）</td><td>疫情第一年空格</td><td>公開資訊觀測站彙總報表；或 104 部落格 2021 年版文章（本次未找到）</td><td>2</td></tr>
+<tr><td>廣達、緯創、緯穎、南亞科、華邦電、慧榮 逐年中位數與人數</td><td>Andy 主張③④無法逐年驗證</td><td>各公司年報／永續報告書「員工人數、非擔任主管全時員工薪資」；慧榮看美國 SEC 20-F Item 6.D</td><td>2</td></tr>
+<tr><td>2022 上櫃榜（瑞鼎以外有無更高的 IC 設計）</td><td>主張①無法完全排除</td><td>櫃買中心同年度彙總</td><td>3</td></tr>
+<tr><td>台積電 2022、2024 年底員工數；2024 全體口徑中位數</td><td>人數表有空格；3-5 的 2024 值待核</td><td>台積電各年永續報告書</td><td>3</td></tr>
+<tr><td>公司公告「調薪幅度」（例如年度調薪百分比）</td><td>主張③「調薪幅度」只能用中位數代替</td><td>公司公告、年報董事會報告、媒體引用公司說法</td><td>3</td></tr>
+<tr><td>文字轉影片與記憶體需求的直接因果</td><td>主張④因果無法寫</td><td>TrendForce／IDC 專題報告；雲端業者說明會；若有第二來源再寫</td><td>3</td></tr>
+</table></div>
+<details><summary>本次查過的關鍵字與來源類型（至少 3 組、3 類）</summary>
+<ul>
+<li>官方開放資料：openapi.twse.com.tw（容器被擋，403）、data.gov.tw 155869／156379（未開）、主計總處 stat.gov.tw（只開到目錄頁）、SEC EDGAR（慧榮 20-F，開到 FY2018）。</li>
+<li>公司報告：台積電永續報告書（透過技術新報／中央社轉述）、緯穎永續報告書（搜尋摘要）。</li>
+<li>媒體與人力銀行：104 部落格、經濟日報（udn）、技術新報、中央社、Bnext、Dcard（403）、goodjob（無法連線）。</li>
+<li>研調機構：TrendForce、SEMI（經媒體轉述）。</li>
+<li>關鍵字例：「非擔任主管職務 全時員工 薪資中位數 2019 台積電 聯發科」「2022 瑞鼎 非主管 薪資中位數」「緯穎 非主管 薪資」「群聯 華邦電 南亞科 非主管 薪資」「電子零組件製造業 受僱員工 萬人」「台積電 員工人數 歷年」「慧榮 員工人數 20-F」「Sora 記憶體 需求 NAND」「TrendForce 2027 預測」。</li>
+</ul>
+<p class="small">提醒：本次網路搜尋摘要曾出現名次不一致（例如 2019 台積電名次、2024 台積電薪酬中位數），所以凡是只有單一轉述的數字，上表一律標「中／低」。</p>
+</details>
+
+<h2>7. 輪播文案草稿（建議結構，待 Andy 與 CEO 拍板）</h2>
+<div class="box">
+<b>共通規則：</b>留言關鍵字「人才變化」｜公司名出現處備註「此頁需放該公司 LOGO（台股附個股連結）」｜每頁一個重點、數字附來源｜不給買賣建議｜口徑不同的數字不放同一頁。<br>
+<span class="small">備註：比比不出現在社群貼文與新 LOGO（11-02 規定）。</span>
+</div>
+
+<h3>科技人才變化-1　中美貿易戰到疫情前（2018～2019）</h3>
+<div class="box">
+<p><b>封面主句：</b>疫情前的台積電，薪水跟 IC 設計差不多嗎？</p>
+<ol>
+<li><b>字卡 1</b>：2019 年證交所首度公布「非主管薪資中位數」。這之前，大家只能猜。（來源：證交所，2020 年公布 2019 年資料）</li>
+<li><b>字卡 2</b>：2019 年中位數：聯詠 239.8 萬、聯發科 233.9 萬。<span class="logo">此頁需放聯詠、聯發科 LOGO（台股附個股連結）</span></li>
+<li><b>字卡 3</b>：同年台積電 159.6 萬，約聯發科的 68%。<span class="logo">此頁需放台積電 LOGO（台股附個股連結）</span></li>
+<li><b>字卡 4</b>：同期獲利前三類股：電子 6,290 億、金融保險 3,466 億、半導體 2,996 億（2019 前三季，台灣經濟新報）。</li>
+<li><b>字卡 5</b>：2018 年這個口徑查無。我們只拿得到 2019 一個點，不亂畫趨勢。</li>
+<li><b>結尾卡</b>：你當年的薪水，跟哪一類公司比較接近？留言「人才變化」。</li>
+</ol>
+<p><b>貼文說明（精簡）：</b>疫情前台積電的薪水，真的跟 IC 設計差不多嗎？2019 年證交所第一次公布非主管薪資中位數：聯詠 239.8 萬、聯發科 233.9 萬、台積電 159.6 萬。口徑是非主管全時員工，不含經理人。2018 年之前沒有這個數字。留言「人才變化」，我把整份對照表傳給你。</p>
+</div>
+
+<h3>科技人才變化-2　疫情（2020～2022）</h3>
+<div class="box">
+<p><b>封面主句：</b>疫情那幾年，誰的薪水衝最快？</p>
+<ol>
+<li><b>字卡 1</b>：2021 年薪資中位數榜：晶豪科 433.3 萬、聯詠 401.8 萬、聯發科 399.2 萬。（104 整理證交所公開資訊）<span class="logo">此頁需放晶豪科、聯詠、聯發科 LOGO（台股附個股連結）</span></li>
+<li><b>字卡 2</b>：晶豪科 2020 年約 196 萬、排第 6，2021 年排第 1（約 +121%）。</li>
+<li><b>字卡 3</b>：2021 全體上市公司稅前淨利 5.02 兆、年增 74.03%（證交所；稅前）。</li>
+<li><b>字卡 4</b>：2022 年：長榮 421.3、聯發科 374.7、瑞鼎 371.9 萬，瑞鼎是上市第 3。<span class="logo">此頁需放長榮、聯發科、瑞鼎 LOGO（台股附個股連結）</span></li>
+<li><b>字卡 5</b>：同期台積電中位數 159.6（2019）→185.1（2021）→243.5 萬（2022），還沒追上 IC 設計。<span class="logo">此頁需放台積電 LOGO（台股附個股連結）</span></li>
+<li><b>字卡 6</b>：台積電全球員工 56,831（2020）→65,152 人（2021）。（台積電永續報告書，全體口徑）</li>
+<li><b>結尾卡</b>：2020 年完整榜單、2018 年起點還在補，補到再更新。留言「人才變化」。</li>
+</ol>
+<p><b>貼文說明：</b>疫情那兩年，誰的薪水衝最快？證交所公布的非主管薪資中位數，2021 年是晶豪科 433.3 萬，從前一年的約 196 萬、第 6 名跳到第 1；2022 年瑞鼎 371.9 萬，上市第 3。這兩年的黑馬都是 IC 設計。台積電同期還在 185 到 243 萬。留言「人才變化」，領完整表。</p>
+</div>
+
+<h3>科技人才變化-3　AI 爆發（2023～2026）</h3>
+<div class="box">
+<p><b>封面主句：</b>AI 來了，誰追上了 IC 設計的薪水？</p>
+<ol>
+<li><b>字卡 1</b>：台積電非主管薪資中位數：2022 年 243.5 萬 → 2025 年 316.2 萬。（證交所，2025 年度 2026-06-30 公布）<span class="logo">此頁需放台積電 LOGO（台股附個股連結）</span></li>
+<li><b>字卡 2</b>：台積電 ÷ 聯發科：2021 年 46% → 2025 年 89%（本站計算）。<span class="logo">此頁需放台積電、聯發科 LOGO（台股附個股連結）</span></li>
+<li><b>字卡 3</b>：同期聯詠：2021 年 401.8 → 2025 年 265.2 萬，下降。<span class="logo">此頁需放聯詠 LOGO（台股附個股連結）</span></li>
+<li><b>字卡 4</b>：緯穎 2025 年是電腦週邊業第 1（227.0 萬）；全球員工 2021 年 4,725 → 2024 年 10,635 人。<span class="logo">此頁需放緯穎 LOGO（台股附個股連結）</span></li>
+<li><b>字卡 5</b>：群聯 2024 年 213.7 → 2025 年 246.9 萬，上櫃第 7，非主管 3,917 人。<span class="logo">此頁需放群聯 LOGO（台股附個股連結）</span></li>
+<li><b>字卡 6</b>：記憶體需求為何上升？TrendForce 說是 AI 推論與資料中心，沒有提到文字轉影片。我們不寫因果。</li>
+<li><b>字卡 7</b>：104 報告：半導體每月徵才約 2.7 萬 → 4.1 萬，人才缺口 19.3 萬。</li>
+<li><b>結尾卡</b>：你的公司在這張表上嗎？留言「人才變化」。</li>
+</ol>
+<p><b>貼文說明：</b>AI 時代，誰把薪水追上來了？台積電非主管薪資中位數 2022 年 243.5 萬、2025 年 316.2 萬，和聯發科的差距從 46% 縮到 89%（我們自己算的）。聯詠則從 401.8 萬降到 265.2 萬。同口徑、同來源，不含經理人。想看逐年表，留言「人才變化」。</p>
+</div>
+
+<h3>科技人才變化-4　下一個與未來動向</h3>
+<div class="box">
+<p><b>封面主句：</b>下一個缺人的是哪裡？</p>
+<ol>
+<li><b>字卡 1</b>：預測，不是事實。以下全部標預測者與日期。</li>
+<li><b>字卡 2</b>：九大雲端業者資本支出：2026 年翻倍，2027 年預期再 +60%，逾 1.5 兆美元（TrendForce，2026-11）。</li>
+<li><b>字卡 3</b>：2027 年 AI 伺服器市場成長率可達 36%；晶圓代工仍成長約 3 成（TrendForce，2026-11）。</li>
+<li><b>字卡 4</b>：記憶體：DRAM 供給偏緊，NAND 2027 下半年轉寬鬆（TrendForce，2026-07-30）。</li>
+<li><b>字卡 5</b>：人型機器人：2026 商用化元年，2027 驗證關鍵年（TrendForce，2026-11）。</li>
+<li><b>字卡 6</b>：風險：TrendForce 提醒要看現金流與資料中心成本是否造成訂單遞延。</li>
+<li><b>結尾卡</b>：你想往哪個方向轉？留言「人才變化」。</li>
+</ol>
+<p><b>貼文說明：</b>下一個缺人的是哪裡？研調機構的預測：2027 年雲端業者資本支出再成長約 60%、AI 伺服器市場成長 36%、機器人進入驗證年。這是預測，不是保證，風險也一起放進圖卡。留言「人才變化」領完整資料。</p>
+</div>
+
+<p class="small">資料取得日 2026-12-08（台北）。本報告不含持股、成本價或任何買賣建議。數字皆附來源；標「低」者請勿直接上圖卡，補到第二來源再用。</p>
+</main>
+</body>
+</html>

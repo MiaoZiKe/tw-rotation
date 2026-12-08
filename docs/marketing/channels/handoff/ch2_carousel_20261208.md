@@ -24,3 +24,5 @@ Andy 看第一版封面（social/tc/queue/20261208_talent1/1_cover.jpg）原話�
 - 已派 art-director 背景設計：social/tc/queue/20261208_talent1/ 下 cover_A／cover_B、page_year／page_rank／page_future、design_notes.md（含上一版錯在哪、封面標題 vs #117 提問式的解法）。
 - 同時另有研調員在做統計網頁 carousel_tech_talent_stats_20261208.html。兩者都完成後：推 main（git 慢，背景推＋確認 origin/main）、SendUserFile 傳 Andy（封面圖逐張、統計網頁、design_notes 做成 HTML 或直接貼重點）、同則寫「✅ 全部要求完成」或「⚠️ 未完成」。
 - 本棒前文已近 30 萬硬上限，請由②主控開新室或請 Andy 在本室 /clear 後接手。
+## 12-08 深夜：統計網頁完成
+研調員產出 docs/marketing/channels/tc/carousel_tech_talent_stats_20261208.html（已傳 Andy）。查證結論：瑞鼎 2022 中位數最高→不符（長榮 421.3、聯發科 374.7、瑞鼎 371.9 萬，瑞鼎第 3）；疫情前台積電與 IC 設計年薪差不多→不符（2019 台積電 159.6、聯詠 239.8、聯發科 233.9 萬，單一轉述來源）；AI 後調薪→部分成立（台積電 159.6→316.2 萬，2019～2025）；記憶體廠→因果查無；未來動向只列有出處預測。缺口：主計總處分業人數序列、證交所原檔（容器被擋 403，需 Actions 跑 nonmgr_salary.py）。-1～-4 輪播文案要依查證結果改寫（原假設不成立的兩條改成反轉題）。封面版面設計（art-director）仍在背景。
