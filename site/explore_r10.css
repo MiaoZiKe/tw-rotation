@@ -1,0 +1,4 @@
+/* 12-08 Andy「新增篩除功能 有個小XX」：主頁「我的策略」每張卡右上一顆小 ×，按下先跳確認框、刪後可復原（共用分頁 × 的 askDel） */
+#v-explore .sl-card .xp-cx{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;margin:0;padding:0;border:1px solid var(--line-2);border-radius:50%;background:var(--panel);color:var(--ink-3);font-size:16px;line-height:1;cursor:pointer}
+#v-explore .sl-card .xp-cx:hover,#v-explore .sl-card .xp-cx:focus-visible{color:var(--fall-warn,#ff6b7a);border-color:currentColor}
+@media (max-width:640px){#v-explore .sl-card .xp-cx{width:32px;height:32px}}

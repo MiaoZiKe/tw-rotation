@@ -395,7 +395,7 @@
     id = id || ST.tab; if (!id) return;
     const r = XT().remove(id); closeMenu(); if (!r) return;
     ST.undo = r; clearTimeout(ST.undoT); ST.undoT = setTimeout(() => { ST.undo = null; paintTabs(); }, 12000);
-    if (id === ST.tab) location.hash = HOME_HASH; else paintTabs();
+    if (id === ST.tab) location.hash = HOME_HASH; else { paintTabs(); if (!ST.tab) paintHome(); }   // 12-08 Andy：在主頁刪了，「我的策略」卡也要一起消失（原本只重畫分頁列，卡片殘留）
   }
 
   /* ---------------- 主頁：四個面向 2×2（唯讀）----------------
@@ -568,6 +568,7 @@
         <div class="sl-tt" title="${esc(s.zh)}"><h3 class="sl-zh">${esc(s.name)}</h3><div class="sl-en">${esc(s.en)}</div></div>
         ${s.tabId ? '' : `<button type="button" class="xp-copy" data-copy="${s.id}" ${copyWhy(s) ? 'aria-disabled="true" ' : ''}title="${esc(copyWhy(s) || '複製這張卡的條件，到「我的策略」新增一頁來調整')}">複製到我的策略</button>`}
         <button type="button" class="sl-i${ST.info[s.id] ? ' on' : ''}" data-i="${s.id}" aria-expanded="${!!ST.info[s.id]}" aria-label="篩選條件">i</button>
+        ${s.tabId ? `<button type="button" class="xp-x xp-cx" data-xdel="${s.tabId}" aria-label="刪除 ${esc(s.name)}" title="刪除這個策略">×</button>` : ''}
         <a class="sl-more" href="${s.tabId ? tabHash(s.tabId) : `#explore/${s.id}`}" aria-label="${s.tabId ? `編輯 ${esc(s.name)}` : `看 ${esc(s.name)} 完整名單`}">›</a>
       </header>
       <div class="sl-meta">${s.tabId && !can ? '還沒有條件，按「›」進去加入條件' : can ? `符合 <em class="sl-n">${m.length}</em> 家・依成交值排序，非推薦名次${s.cat === 'tech' && !useBars(s) ? '（日 K 未載入，用預設口徑）' : ''}` : '尚無資料'}</div>
@@ -672,7 +673,7 @@
   /* ---------------- 互動 ---------------- */
   function onClick(e) {
     /* ---- v2 頁籤列 ---- */
-    if (e.target.closest('#xpUndoGo')) { const r = ST.undo; ST.undo = null; if (r && XT().restore(r)) { location.hash = tabHash(r.tab.id); } else paintTabs(); return; }
+    if (e.target.closest('#xpUndoGo')) { const r = ST.undo; ST.undo = null; if (r && XT().restore(r)) { if (ST.tab) location.hash = tabHash(r.tab.id); else { ST.hface = 'my'; paintTabs(); paintHome(); } } else paintTabs(); return; }   // 12-08：主頁按復原留在主頁、卡片回來
     const t1 = e.target.closest('.xp-tb1[data-home], .xp-tb1[data-tab]'); if (t1) { if (Date.now() - lpFired < 700) return; closePop(); closeMenu(); const id = t1.dataset.tab || null; if (id !== ST.tab) location.hash = id ? tabHash(id) : HOME_HASH; return; }
     const hm = e.target.closest('.xpi[data-home]'); if (hm) { closePop(); closeMenu(); if (ST.tab) location.hash = HOME_HASH; else paintTabs(); return; }
     const tb = e.target.closest('.xpi[data-tab]'); if (tb) { closePop(); closeMenu(); if (tb.dataset.tab !== ST.tab) location.hash = tabHash(tb.dataset.tab); else paintTabs(); return; }
