@@ -114,3 +114,4 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - 已通知監工十三棒 VRyZyi、②二十棒 VVVKDu、⑤十四棒 VRo7SN 新 id；⑤到 25 萬由其寫交接後本室開新棒改綁。
 - 待 Andy 四項同 02:20 段，未變。
 - 02:30 ⑤第十四棒 VRo7SN 23.3 萬交棒（交接 2dfc25947）→ 總主控開第十五棒 session_018gakVSbhNQcC6Y5pgHzQJQ；⑤無排程不需改綁；十四棒待封存。
+- 12-08 11:15 Andy 在舊總主控 VSSJKh 室：②監控降頻→用量監工 trig_015KCD… 已改每 4 小時（10/14/18/22:13）＋第 0 步「無影片室在做就結束」，已核對 ✅，CLAUDE.md 第 48 行同步；①問「換棒改 /clear 好不好」→ 待 Andy 回覆同意後改 andy_comm_rules＋child_session_template。
