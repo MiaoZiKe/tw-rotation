@@ -28,3 +28,10 @@ Andy 看第一版封面（social/tc/queue/20261208_talent1/1_cover.jpg）原話�
 研調員產出 docs/marketing/channels/tc/carousel_tech_talent_stats_20261208.html（已傳 Andy）。查證結論：瑞鼎 2022 中位數最高→不符（長榮 421.3、聯發科 374.7、瑞鼎 371.9 萬，瑞鼎第 3）；疫情前台積電與 IC 設計年薪差不多→不符（2019 台積電 159.6、聯詠 239.8、聯發科 233.9 萬，單一轉述來源）；AI 後調薪→部分成立（台積電 159.6→316.2 萬，2019～2025）；記憶體廠→因果查無；未來動向只列有出處預測。缺口：主計總處分業人數序列、證交所原檔（容器被擋 403，需 Actions 跑 nonmgr_salary.py）。-1～-4 輪播文案要依查證結果改寫（原假設不成立的兩條改成反轉題）。封面版面設計（art-director）仍在背景。
 ## 12-08 深夜：版面設計完成（art-director）
 social/tc/queue/20261208_talent1/：cover_A（圖表主視覺）、cover_B（年代時間軸）、page_year／page_rank／page_future（內頁三型，佔位）、design_notes.md；重疊檢查全無。待 Andy 選 A 或 B、封面要不要換實景照。正式稿要拿掉「版面範例」橘章、LOGO 位換官方 LOGO。文案依統計查證結果改寫後再套版。第三棒已達 30 萬上限，請接手者從這裡開始。
+## 12-09 四篇貼文（tc-channel-lead）
+Andy 12-08 深夜原話：「A 我很喜歡，但是幫我再多點變化…需要發布 4 篇：一篇總結，另外三篇是該時期，且封面依該時期做對應標色…幫我評估總結是否最後發布好點。先幫我做出貼文吧，需要豐富的圖表，以及有邏輯性和詳細的數據。」
+- 產出：social/tc/queue/20261209_talent_series/（series_render.py、design_notes.md、review_3party.md；ep1_trade 7 張、ep2_covid 7 張、ep3_ai 8 張、ep4_summary 7 張，各有 post.md、ai_review.md、overlap_report.json）。給 Andy 的總覽：docs/marketing/channels/tc/carousel_talent_series_20261209.html（內嵌全部縮圖、每頁說明、出處、信心、評估、待補）。
+- 編號定案：-1 貿易戰、-2 疫情、-3 AI 爆發、-4 總結（建議總結最後發；備案＝先發「預告」第 0 篇）。時期色：紫／青／品牌藍，總結三期全亮。
+- 兩個前提照實寫成反轉題（瑞鼎 2022 第 3；2019 台積電＝聯發科 68%，12-09 補到第二來源）。記憶體因果不寫。
+- 重疊檢查 29 張全無；三方審核為頻道負責人照清單自審（子執行緒無派子 agent 工具），⚠️ 正式三個子 agent 複審待②主控派。
+- 待補：主計總處分業人數序列、台積電與緯穎 2022 員工數、三家 LOGO 過小與兩家待核、私訊文章正文、dm_config 關鍵字（核准時登記）。全部 status: draft、scheduled_at 2099，資料夾在第二層不會被 tc_post.py 掃到；未排程、未發出。
