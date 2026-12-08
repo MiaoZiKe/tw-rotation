@@ -80,15 +80,17 @@
     const th = (k, label, num) => { const on = f.key === k; return `<th${num ? ' class="num"' : ''} aria-sort="${on ? (f.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="xb-sk${on ? ' on' : ''}" data-sk="${k}" title="點一下排序：升冪→降冪→回到原順序">${label}<i aria-hidden="true">${on ? (f.dir > 0 ? '▲' : '▼') : '↕'}</i></button></th>`; };
     return `<tr>${SORTS.map((x, i) => th(x[0], x[1], i < 6)).join('')}</tr>`;
   }
+  /* 第九輪 X2：「N／N 筆」計數從篩選列移到「每筆狀況」標題列右側，篩選列才壓得成一排（id 不變，applyFlt 照樣更新） */
+  const fnHTML = (shown, total) => `<span class="xb-fn" id="xbFN" role="status" aria-live="polite" data-n="${shown}" data-total="${total}">${shown}／${total} 筆</span>`;
   function fltHTML(trades, f, shown) {
     const rs = []; trades.forEach((t) => { if (rs.indexOf(t.reason) < 0) rs.push(t.reason); });
     return `<div class="xb-flt" id="xbFlt" role="group" aria-label="篩選與排序每筆狀況">
-      <label>出場原因<select id="xbFR"><option value="">全部</option>${rs.map((r) => `<option value="${esc(r)}"${f.reason === r ? ' selected' : ''}>${esc(REASON[r] || r)}</option>`).join('')}</select></label>
+      <label title="出場原因">出場<select id="xbFR" aria-label="出場原因"><option value="">全部</option>${rs.map((r) => `<option value="${esc(r)}"${f.reason === r ? ' selected' : ''}>${esc(REASON[r] || r)}</option>`).join('')}</select></label>
       <label>漲幅<select id="xbFS"><option value="">全部</option><option value="win"${f.sign === 'win' ? ' selected' : ''}>賺（漲幅為正）</option><option value="loss"${f.sign === 'loss' ? ' selected' : ''}>賠（漲幅為負或持平）</option></select></label>
-      <label class="xb-fd">進場日<input type="date" id="xbFD1" value="${esc(f.d1)}" aria-label="進場日起"><span aria-hidden="true">～</span><input type="date" id="xbFD2" value="${esc(f.d2)}" aria-label="進場日迄"></label>
+      <label class="xb-fd" title="進場日區間">進場<input type="date" id="xbFD1" value="${esc(f.d1)}" aria-label="進場日起"><span aria-hidden="true">～</span><input type="date" id="xbFD2" value="${esc(f.d2)}" aria-label="進場日迄"></label>
       <label class="xb-fm">排序<select id="xbFSort"><option value="">原順序（進場日）</option>${SORTS.map((x) => `<option value="${x[0]}"${f.key === x[0] ? ' selected' : ''}>${x[1]}</option>`).join('')}</select><button type="button" id="xbFDir" aria-label="排序方向" title="切換升冪／降冪">${f.dir > 0 ? '升冪 ▲' : '降冪 ▼'}</button></label>
-      <button type="button" id="xbFClr" class="xb-fclr"${isFiltered(f) || f.key ? '' : ' disabled'}>清除篩選與排序</button>
-      <span class="xb-fn" id="xbFN" role="status" aria-live="polite" data-n="${shown}" data-total="${trades.length}">${shown}／${trades.length} 筆</span></div>`;
+      <button type="button" id="xbFClr" class="xb-fclr" title="清除篩選與排序" aria-label="清除篩選與排序"${isFiltered(f) || f.key ? '' : ' disabled'}>清除</button>
+      </div>`;
   }
   function tableHTML(trades, code) {
     const f = fsOf(code), ix = viewIdx(trades, f);
@@ -143,7 +145,7 @@
   function htmlT(code, res, nameOf) {
     const trades = tradesOf(code, res), nm = (nameOf && nameOf(code)) || code, closed = trades.filter((t) => t.status === 'closed').length;
     const allow = can();
-    return `${statsHTML(trades, nm, code)}<h4 class="xb-h xb-eh">每筆狀況<small class="xb-hs">　${trades.length} 筆（已出場 ${closed}）・游標移過或點一列，左邊 K 線同步</small></h4>
+    return `${statsHTML(trades, nm, code)}<h4 class="xb-h xb-eh">每筆狀況<small class="xb-hs">　${trades.length} 筆（已出場 ${closed}）・游標移過或點一列，左邊 K 線同步</small>${fnHTML(viewIdx(trades, fsOf(code)).length, trades.length)}</h4>
       ${fltHTML(trades, fsOf(code), viewIdx(trades, fsOf(code)).length)}<div class="xb-scr">${tableHTML(trades, code)}</div>
       <div class="xb-dact"><button type="button" class="xb-csv" id="xbCsv"${allow ? '' : ' aria-disabled="true"'}>匯出 CSV</button><span class="xb-why" id="xbCsvWhy">${allow ? '逐筆交易，內容與上表一致（Excel 可直接開）' : 'Plus 以上可匯出 CSV'}</span>${saveBtn()}</div>`;
   }

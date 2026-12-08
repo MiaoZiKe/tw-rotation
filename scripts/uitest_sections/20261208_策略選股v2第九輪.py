@@ -40,6 +40,8 @@ def _r9(b, base, code, w, h):
         r = pg.evaluate("(s) => { const e = document.querySelector(s).getBoundingClientRect(); return { x: Math.max(0, e.left - 8), y: Math.max(0, e.top - 8), w: Math.min(e.width + 16, innerWidth), h: Math.min(e.height + 16, innerHeight - 8) }; }", sel)
         pg.screenshot(path=f"{shot}/{name}_{w}.png", clip={"x": r["x"], "y": r["y"], "width": r["w"], "height": r["h"]})
 
+    pg.evaluate("() => { const a = document.querySelector('#xbRTabs [data-rt=\"all\"]'); if (a) { a.scrollIntoView({block:'center', behavior:'instant'}); a.click(); } }"); pg.wait_for_timeout(600)
+    wait_until(pg, "() => !!document.querySelector('#xbTbl .xb-pick')", 30000)
     pg.evaluate("() => { const t = document.querySelector('#xbTbl .xb-pick'); t.scrollIntoView({block:'center', behavior:'instant'}); t.click(); }"); pg.wait_for_timeout(1500)
     wait_until(pg, "() => !!document.querySelector('#xbRPane #xbSst') && !!document.querySelector('#xbDTbl')", 30000); pg.wait_for_timeout(600)
     pg.evaluate("() => document.querySelector('#xbRPane').scrollIntoView({block:'center', behavior:'instant'})"); pg.wait_for_timeout(300)
@@ -49,17 +51,22 @@ def _r9(b, base, code, w, h):
       const rows = [...document.querySelectorAll('#xbDTbl tbody tr')].map(R).filter(r => r.top >= th.bottom - 1 && r.bottom <= sr.bottom + 1).length;
       const sv = document.querySelector('#xbSave'), sb = R(sv), cr = R(cell), cs = getComputedStyle(cell);
       const nTr = document.querySelectorAll('#xbDTbl tbody tr').length;
+      const fl = document.querySelector('#xbFlt'), parts = [...fl.querySelectorAll('select,input,button')].filter(e => e.getClientRects().length).map(R);
+      fl.querySelectorAll('label').forEach(l => [...l.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).forEach(n => { const g = document.createRange(); g.selectNodeContents(n); parts.push(g.getBoundingClientRect()); }));
+      let fltOver = 0; for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) { const a = parts[i], z = parts[j]; if (Math.min(a.right, z.right) - Math.max(a.left, z.left) > 1 && Math.min(a.bottom, z.bottom) - Math.max(a.top, z.top) > 1) fltOver++; }
+      const flR = R(fl), fltOut2 = parts.some(r => r.right > flR.right + 1 || r.left < flR.left - 1);
       return { cards: cards.length, cardRows: new Set(cards.map(r => Math.round(r.top))).size, sstH: Math.round(R(document.querySelector('#xbSst')).height),
-        fltRows: new Set(flt.map(r => Math.round(r.top + r.height / 2))).size, fltH: Math.round(R(document.querySelector('#xbFlt')).height), fltOut: flt.some(r => r.right > R(document.querySelector('#xbFlt')).right + 1),
+        fltRows: new Set(flt.map(r => Math.round(r.top + r.height / 2))).size, fltH: Math.round(R(document.querySelector('#xbFlt')).height), fltOut: flt.some(r => r.right > R(document.querySelector('#xbFlt')).right + 1) || fltOut2, fltOver,
         rows, nTr, scrH: Math.round(sr.height), hx: scr.scrollWidth - scr.clientWidth,
         saveRight: Math.round(cr.right - parseFloat(cs.paddingRight) - sb.right), saveBottom: Math.round(cr.bottom - parseFloat(cs.paddingBottom) - sb.bottom), saveBelowTbl: sb.top >= sr.bottom - 1 }; }"""
     m = pg.evaluate(J)
     print("R9", w, m)
     if not mob:
         ok(f"{T} X1 統計 6 卡一排（{m['cards']} 卡、{m['cardRows']} 排、高 {m['sstH']}px）", m["cards"] == 6 and m["cardRows"] == 1 and m["sstH"] <= 56)
-        ok(f"{T} X2 篩選列一排不出界（{m['fltRows']} 排、高 {m['fltH']}px）", m["fltRows"] == 1 and m["fltH"] <= 32 and not m["fltOut"])
+        ok(f"{T} X2 篩選列一排不出界不重疊（{m['fltRows']} 排、高 {m['fltH']}px、重疊 {m['fltOver']} 處）", m["fltRows"] == 1 and m["fltH"] <= 32 and not m["fltOut"] and m["fltOver"] == 0)
         ok(f"{T} X3 逐筆表露出 {m['rows']} 列（共 {m['nTr']} 筆、框高 {m['scrH']}px）", m["rows"] >= min(6, m["nTr"]) and m["hx"] <= 1)
         ok(f"{T} X4 儲存策略在右下角（距右緣 {m['saveRight']}px、距底 {m['saveBottom']}px）", abs(m["saveRight"]) <= 2 and abs(m["saveBottom"]) <= 4 and m["saveBelowTbl"])
+        ok(f"{T} X2 計數「N／N 筆」在每筆狀況標題列", pg.evaluate("() => !!document.querySelector('.xb-eh #xbFN')"))
         snap("#xbRPane", "r9_個股分頁")
         pg.evaluate("() => { const s = document.querySelector('#xbRPane .xb-scr'); s.scrollTop = 90; }"); pg.wait_for_timeout(250)
         st = pg.evaluate("""() => { const s = document.querySelector('#xbRPane .xb-scr'), h = document.querySelector('#xbDHead th').getBoundingClientRect(), r = s.getBoundingClientRect();

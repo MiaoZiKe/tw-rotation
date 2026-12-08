@@ -20,16 +20,17 @@
 
   /* 每筆狀況標題＋說明併成一行（說明過長就「…」，完整內容在 title） */
   #v-explore .xb-4 .xb-eh{display:flex;align-items:baseline;gap:6px;margin:4px 0 3px;white-space:nowrap;min-width:0}
+  #v-explore .xb-4 .xb-eh .xb-fn{flex:none;margin-left:auto;font-size:12px}
   #v-explore .xb-4 .xb-eh .xb-hs{display:inline;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-  /* X2：篩選列一排 */
+  /* X2：篩選列一排（標籤縮成「出場／漲幅／進場」、清除鈕縮成「清除」、計數移到標題列右側；控制項定寬不互相擠壓） */
   #v-explore .xb-4 .xb-flt{flex-wrap:nowrap;gap:5px;margin:0 0 4px;font-size:11.5px;min-width:0}
-  #v-explore .xb-4 .xb-flt label{gap:3px;min-width:0;flex:0 1 auto}
-  #v-explore .xb-4 .xb-flt select{height:26px;width:62px;min-width:46px;flex:0 1 62px;padding:0 2px;font-size:11.5px}
-  #v-explore .xb-4 .xb-flt input[type=date]{height:26px;width:98px;min-width:84px;flex:0 1 98px;padding:0 2px;font-size:11.5px}
+  #v-explore .xb-4 .xb-flt label{gap:3px;flex:none}
+  #v-explore .xb-4 .xb-flt select{height:26px;width:56px;flex:none;padding:0 2px;font-size:11.5px}
+  #v-explore .xb-4 .xb-flt input[type=date]{height:26px;width:102px;flex:none;padding:0 2px;font-size:11.5px}
+  #v-explore .xb-4 .xb-flt input[type=date]::-webkit-calendar-picker-indicator{margin:0;padding:0}
   #v-explore .xb-4 .xb-flt .xb-fd{gap:2px}
-  #v-explore .xb-4 .xb-flt .xb-fclr{height:26px;padding:0 6px;font-size:11.5px;flex:none}
-  #v-explore .xb-4 .xb-flt .xb-fn{flex:none;font-size:11.5px}
+  #v-explore .xb-4 .xb-flt .xb-fclr{height:26px;padding:0 8px;font-size:11.5px;flex:none;margin-left:auto}
 
   /* X3＋X5：表格框吃滿剩餘高度、只有框內上下捲；表格外包不再自成捲動容器，表頭才會黏在框頂 */
   #v-explore .xb-4 .xb-rpane>.xb-scr{flex:1 1 0;min-height:0;overflow-x:hidden;overflow-y:auto}
@@ -44,3 +45,5 @@
   #v-explore .xb-4 .xb-dact .xb-save{flex:none;margin-left:auto;height:32px;order:3}
   #v-explore .xb-4 .xb-dact .xb-savemsg{order:2;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
 }
+/* 計數移到標題列後的共通外觀（桌機手機都用；手機版面在 m4/20261208-explore-v2-r9-m.css） */
+#v-explore .xb-eh .xb-fn{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
