@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-08T08:03:14+08:00",
+  "checked_at": "2026-12-08T11:13:09+08:00",
   "today": "2026-12-08",
   "expected_price_date": "2026-12-07",
   "is_trading_day": true,
   "summary": {
     "fail": 0,
-    "pending": 2,
-    "ok": 4,
+    "pending": 1,
+    "ok": 5,
     "skip": 0,
     "disabled": 2
   },
@@ -14,12 +14,13 @@
     {
       "id": "premarket",
       "name": "盤前消息（交易日 08:40 前）",
-      "status": "pending",
+      "status": "ok",
       "gates": {
         "run": {
           "ok": true,
-          "why": "social-live 今天有成功執行 2 次",
+          "why": "social-live 今天有成功執行 3 次",
           "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47952866853",
             "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47936964366",
             "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47928900883"
           ],
@@ -27,20 +28,20 @@
           "hard": false
         },
         "content": {
-          "ok": false,
-          "why": "盤前消息日期 2026-12-07、5 則",
+          "ok": true,
+          "why": "盤前消息日期 2026-12-08、5 則",
           "evidence": [
-            "2026-12-07"
+            "2026-12-08"
           ],
           "busy": false,
           "hard": false
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 51703c8，已包含最新資料；Cloudflare 主站 部署到 51703c8，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 6f00aed，已包含最新資料；Cloudflare 主站 部署到 6f00aed，已包含最新資料",
           "evidence": [
-            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19",
-            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19"
+            "6f00aedbcd5404fe8014d3c1dac1cd2e95aee5db",
+            "6f00aedbcd5404fe8014d3c1dac1cd2e95aee5db"
           ],
           "busy": false,
           "hard": false,
@@ -73,10 +74,10 @@
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 51703c8，已包含最新資料；Cloudflare 主站 部署到 51703c8，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 6f00aed，已包含最新資料；Cloudflare 主站 部署到 6f00aed，已包含最新資料",
           "evidence": [
-            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19",
-            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19"
+            "6f00aedbcd5404fe8014d3c1dac1cd2e95aee5db",
+            "6f00aedbcd5404fe8014d3c1dac1cd2e95aee5db"
           ],
           "busy": false,
           "hard": false,
@@ -182,10 +183,10 @@
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 51703c8，已包含最新資料；Cloudflare 主站 部署到 51703c8，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 6f00aed，已包含最新資料；Cloudflare 主站 部署到 6f00aed，已包含最新資料",
           "evidence": [
-            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19",
-            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19"
+            "6f00aedbcd5404fe8014d3c1dac1cd2e95aee5db",
+            "6f00aedbcd5404fe8014d3c1dac1cd2e95aee5db"
           ],
           "busy": false,
           "hard": false,
@@ -286,9 +287,9 @@
           "ok": true,
           "why": "pages.yml 今天有成功執行 49 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47936944377",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47928877111",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47861876504"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47971663845",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47971651583",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/47953423314"
           ],
           "busy": false,
           "hard": false
@@ -303,10 +304,10 @@
         },
         "publish": {
           "ok": true,
-          "why": "GitHub Pages（備援） 部署到 51703c8，已包含最新資料；Cloudflare 主站 部署到 51703c8，已包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 6f00aed，已包含最新資料；Cloudflare 主站 部署到 6f00aed，已包含最新資料",
           "evidence": [
-            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19",
-            "51703c8cf083c8b5a510b4f882b9bc6bad5ead19"
+            "6f00aedbcd5404fe8014d3c1dac1cd2e95aee5db",
+            "6f00aedbcd5404fe8014d3c1dac1cd2e95aee5db"
           ],
           "busy": false,
           "hard": false,
