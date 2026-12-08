@@ -73,7 +73,7 @@ def test_ig_dm_readonly_warns_when_not_applied(tmp_path, monkeypatch, capsys):
     assert rc == 0 and res["unhandled"] == {"20261208_resist2": 1}
     assert "unhandled=20261208_resist2" in out
     log = capsys.readouterr().out
-    assert "::warning::" in log and "安靜跳過" not in log
+    assert "::warning::" in log and "安靜跳過" not in log and "改用保底" not in log and "public" not in res
     assert "u1" not in log and "a" + "\n" not in log           # 不印帳號
     assert not (tmp_path / "state.json").exists()
 

@@ -171,9 +171,10 @@ def run(env: dict, now: datetime, dry_run: bool, config_path: Path = CONFIG, sta
             T.log(f"⚠️ IG 私訊：{why}；public_fallback 關閉 → 本程式發不了私訊，只讀留言檢查有沒有人沒被處理"
                   "（私訊改由 Meta Business Suite 規則負責，套用登記在 social/tc/meta_rules_applied.json）")
             readonly = True
-        T.log(f"IG 私訊：{why} → 改用保底：公開回覆留言＋連結")
-        public = True
-        res["public"] = 0
+        else:
+            T.log(f"IG 私訊：{why} → 改用保底：公開回覆留言＋連結")
+            public = True
+            res["public"] = 0
     else:
         CTX.clear()
         CTX.update(ctx)
