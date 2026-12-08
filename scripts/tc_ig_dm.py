@@ -25,7 +25,11 @@ follow_gate（2026-11-09 法遵審後加的開關，預設 true）：
   讀留言走 graph.facebook.com 的 /{media}/comments（權杖有 instagram_manage_comments）。
   但私訊（Private Reply、回覆私訊、查追蹤）在 Facebook 這條路上是 Messenger Platform：要「IG 連結的粉絲專頁」與
   「專頁權杖」，端點是 /{page-id}/messages、/{page-id}/conversations?platform=instagram。
-  權杖看得到連結本帳號的粉絲專頁 → 用專頁權杖照樣跑兩段式；看不到 → **做不到**，只記錄「需要粉絲專頁」，安靜跳過（不紅燈）。
+  權杖看得到連結本帳號的粉絲專頁 → 用專頁權杖照樣跑兩段式；看不到 → **做不到**。
+  ★ 2026-12-08 起看不到時不再安靜跳過（Andy：「為什麼最新發的文章底下人留言，我卻沒有傳私訊給他」）：
+    改成「只讀」——照樣讀留言、數命中關鍵字的則數，比對 social/tc/meta_rules_applied.json（Business Suite 規則套用登記）：
+    該篇沒登記套用、或留言早於套用時間（規則不會回頭處理舊留言）→ 算「沒人處理」，印 ::warning:: 黃燈寫明原因，
+    並把貼文代號寫進 GITHUB_OUTPUT unhandled（tc_comments.yml 拿去開 issue）。只記則數，不印帳號與留言內容（repo 公開、log 公開）。
 
 去重與隱私：state/tc/ig_dm.json 只存 sha256 雜湊（留言 id、使用者 id）、時間與結果，不存留言內容、帳號名稱、私訊內容。
 上限：每則留言 1 次（Meta 也只准 1 次）；每人每天 per_user_per_day 次私訊；每輪 max_per_minute 則（輪詢一輪當一分鐘算）。
@@ -60,11 +64,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import tc_dm_keys as K  # noqa: E402
+import tc_meta_rules_check as MR  # noqa: E402
 import tc_post as T  # noqa: E402
 
 CONFIG = ROOT / "social" / "tc" / "dm_config.json"
 STATE = ROOT / "state" / "tc" / "ig_dm.json"
 POSTED = ROOT / "state" / "tc" / "posted.json"
+REGISTRY = ROOT / "social" / "tc" / "meta_rules_applied.json"   # Business Suite 規則套用登記（2026-12-08）
 REPLY_WINDOW = timedelta(days=7)
 KEEP_DAYS = 30
 NOT_FOLLOW_MAX_PER_DAY = 3
@@ -132,7 +138,7 @@ def send(uid: str, tok: str, recipient: dict, text: str) -> None:
 
 
 def run(env: dict, now: datetime, dry_run: bool, config_path: Path = CONFIG, state_path: Path = STATE,
-        posted_path: Path = POSTED) -> tuple[int, dict]:
+        posted_path: Path = POSTED, registry_path: Path = REGISTRY) -> tuple[int, dict]:
     cfg = T.load_json(config_path, {})
     d = cfg.get("ig_dm") or {}
     res = {"prompted": 0, "delivered": 0, "not_following": 0, "would": 0, "skipped": 0}
@@ -155,12 +161,16 @@ def run(env: dict, now: datetime, dry_run: bool, config_path: Path = CONFIG, sta
         T.log(f"✗ IG 私訊：{e}")
         return 1, res
     ctx, why = messaging_ctx(uid, tok)
-    public = False
+    public = readonly = False
+    registry = T.load_json(registry_path, {})
+    unhandled: dict[str, int] = {}
     if ctx is None:
         res["unsupported"] = why
         if d.get("public_fallback", True) is False:
-            T.log(f"IG 私訊：{why} → 安靜跳過（public_fallback 關閉；讀留言、發文不受影響）")
-            return 0, res
+            # 2026-12-08：不再安靜跳過。照樣讀留言，命中關鍵字卻沒有 Business Suite 規則接手的 → 黃燈。
+            T.log(f"⚠️ IG 私訊：{why}；public_fallback 關閉 → 本程式發不了私訊，只讀留言檢查有沒有人沒被處理"
+                  "（私訊改由 Meta Business Suite 規則負責，套用登記在 social/tc/meta_rules_applied.json）")
+            readonly = True
         T.log(f"IG 私訊：{why} → 改用保底：公開回覆留言＋連結")
         public = True
         res["public"] = 0
@@ -227,6 +237,20 @@ def run(env: dict, now: datetime, dry_run: bool, config_path: Path = CONFIG, sta
             who = str((c.get("from") or {}).get("id") or "")
             if not c.get("id") or not who or who == uid or not has_kw(c.get("text", ""), kws):
                 continue
+            if readonly:
+                # 只看這篇「專屬」關鍵字（通用「透明」由 Business Suite 常駐規則接）；check_since 前的貼文套用狀態查不到，不追溯
+                own = K.pick(cfg.get("post_keywords"), post) if post != "default" else None
+                own = [own] if isinstance(own, str) else (own or [])
+                since = str(registry.get("check_since") or "2026-12-08").replace("-", "")
+                if not own or not has_kw(c.get("text", ""), own) or (post not in (registry.get("posts") or {}) and post[:8] < since):
+                    continue
+                t = ts(c.get("timestamp"))
+                if t and now - t > REPLY_WINDOW:
+                    continue
+                at = MR.applied_at(registry, post)
+                if at is None or (t and t < at):
+                    unhandled[post] = unhandled.get(post, 0) + 1
+                continue
             ck, uk = h("c", c["id"]), h("u", who)
             pk = h("up", who, m["id"])
             if ck in comments or (public and pk in comments):
@@ -277,7 +301,7 @@ def run(env: dict, now: datetime, dry_run: bool, config_path: Path = CONFIG, sta
     # ---- 第 2 段：對方回「好了」→ 查追蹤 → 送內容（私訊接不通時沒有第 2 段）----
     convs: list = []
     try:
-        if not public:
+        if not public and not readonly:
             convs = T.api("ig", "GET", CTX["conv"], CTX["tok"],
                           {"platform": "instagram", "fields": "id,updated_time", "limit": "20"}).get("data") or []
     except T.PostError as e:
@@ -326,6 +350,20 @@ def run(env: dict, now: datetime, dry_run: bool, config_path: Path = CONFIG, sta
             break
     if public:
         T.log(f"IG 保底公開回覆：{res['public']} 則")
+    if readonly:
+        res["unhandled"] = unhandled
+        if unhandled:
+            for p, n in unhandled.items():
+                T.log(f"::warning::IG 貼文 {p} 有 {n} 則含關鍵字的留言沒人私訊：本程式發不了私訊（{why[:60]}…），"
+                      "且這篇在 social/tc/meta_rules_applied.json 沒登記 Business Suite 規則已套用（或留言早於套用時間）。"
+                      "照 docs/marketing/channels/tc/meta_rule_apply_guide.md 套用規則並手動補私訊")
+        else:
+            T.log("IG 私訊（只讀）：7 天內含關鍵字的留言都有 Business Suite 規則登記接手")
+        gh = os.environ.get("GITHUB_OUTPUT")
+        if gh and not dry_run:
+            with open(gh, "a", encoding="utf-8") as f:
+                f.write(f"unhandled={' '.join(sorted(unhandled))}\n")
+        return 0, res
     T.log(f"IG 私訊：第 1 段私回 {res['prompted']}、送出整理 {res['delivered']}、提醒追蹤 {res['not_following']}、只記錄 {res['would']}")
     if not dry_run:
         state_path.parent.mkdir(parents=True, exist_ok=True)

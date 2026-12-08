@@ -4,6 +4,9 @@ name: tc_comments
 # 從 tc_post.yml 拆出來（原本綁在發文工作流的 15 分鐘排程後面，GitHub 排程 6～9 小時才跑一次）：
 # 主力是 gh-cron Worker 每 4 小時派一次（Andy 2026-11-20：「檢查頻率改成每 4 小時一次」）（xx:x9，dry_run=false）；下面的 GitHub 排程只是保底。
 # 設定 social/tc/dm_config.json；紀錄 state/tc/（ig_dm.json、threads_replies 等，只存雜湊）。
+# 2026-12-08 Andy：「為什麼最新發的文章底下人留言，我卻沒有傳私訊給他」→ 加「私訊規則套用檢查」：
+#   IG 私訊由 Meta Business Suite 規則負責，每篇發出後要有人去套用並登記在 social/tc/meta_rules_applied.json；
+#   發文超過 1 小時沒登記、或有含關鍵字的留言沒人接 → 輸出 ⚠️ 並開 issue（Andy 的 GitHub 通知會寄信）；登記套用後自動關。
 on:
   schedule:
     - cron: "19 1,5,9,13,17,21 * * *"
@@ -15,6 +18,7 @@ on:
         default: true
 permissions:
   contents: write
+  issues: write    # 私訊規則未套用 → 開 issue 通知（2026-12-08）
 concurrency:
   group: tc-comments
   cancel-in-progress: false
@@ -72,6 +76,52 @@ jobs:
           args=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" != "false" ]; then args="--dry-run"; fi
           python scripts/tc_ig_dm.py $args
+      - name: 私訊規則套用檢查（發文超過 1 小時沒在 Business Suite 套用 → ⚠️）
+        id: metarules
+        continue-on-error: true
+        run: python scripts/tc_meta_rules_check.py
+      - name: 規則沒套用或有留言沒人接 → 開 issue 通知；已登記套用 → 關 issue
+        if: always() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run != false)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          MISSING: ${{ steps.metarules.outputs.ids }}
+          OK_IDS: ${{ steps.metarules.outputs.ok_ids }}
+          PROBLEMS: ${{ steps.metarules.outputs.problems }}
+          UNHANDLED: ${{ steps.igdm.outputs.unhandled }}
+        run: |
+          PREFIX="⚠️ 頻道② IG 私訊規則未套用："
+          IDS=$(echo "$MISSING $UNHANDLED" | tr ' ' '\n' | grep -E '^[0-9]{8}_[A-Za-z0-9_]+$' | sort -u || true)
+          for id in $IDS; do
+            T="${PREFIX}${id}"
+            echo "⚠️ $T"
+            N=$(gh issue list -R "$REPO" --state open --search "in:title \"$T\"" --json number,title \
+                  -q "[.[]|select(.title==\"$T\")][0].number // empty" || true)
+            if [ -n "$N" ]; then echo "已有 issue #$N，不重複開"; continue; fi
+            case " $UNHANDLED " in *" $id "*) U="這篇已有含關鍵字的留言沒人私訊（則數見執行 log「IG 留言關鍵字 → 私訊」那步）。" ;; *) U="" ;; esac
+            gh issue create -R "$REPO" --title "$T" --body "IG 留言私訊由 Meta Business Suite 規則負責（程式發不了私訊），這篇發文超過 1 小時還沒登記套用。${U}
+
+          $(echo "$PROBLEMS" | grep -F "$id" || true)
+
+          | 步驟 | 做什麼 |
+          |---|---|
+          | 1 | 照 docs/marketing/channels/tc/meta_rule_apply_guide.md 在 Business Suite 套用這篇的規則 |
+          | 2 | 手動補私訊給套用前已留言的人（規則不會回頭處理舊留言） |
+          | 3 | social/tc/meta_rules_applied.json 這篇改 applied=true、填 applied_at（套用後下一輪自動關這則） |
+
+          這次執行：${RUN_URL}（repo 公開，這裡不放留言者帳號）" || echo "::warning::開 issue 失敗"
+          done
+          for id in $OK_IDS; do
+            T="${PREFIX}${id}"
+            N=$(gh issue list -R "$REPO" --state open --search "in:title \"$T\"" --json number,title \
+                  -q "[.[]|select(.title==\"$T\")][0].number // empty" || true)
+            case " $UNHANDLED " in *" $id "*) continue ;; esac
+            [ -n "$N" ] && gh issue close "$N" -R "$REPO" -c "已登記套用（social/tc/meta_rules_applied.json），自動關閉。${RUN_URL}" || true
+          done
+          [ -z "$IDS" ] && echo "✅ 近期已發貼文的私訊規則都已登記套用"
+          exit 0
       - name: 回寫留言紀錄（只 add state/tc）
         if: always() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run != false)
         run: |

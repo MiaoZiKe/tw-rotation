@@ -1,0 +1,43 @@
+{
+  "_note": "頻道②「科技透明圈」IG 私訊規則套用登記（2026-12-08 起）。IG 留言私訊由 Meta Business Suite「留言以傳送訊息給」規則負責（social/tc/dm_config.json ig_dm.public_fallback=false），程式發不了私訊，所以每篇發出後要有人到 Business Suite 把該篇規則套上，套好就在這裡把 applied 改 true、填 applied_at（台北時間 ISO，例如 2026-12-08T21:30+08:00）與 by。scripts/tc_meta_rules_check.py（tc_comments.yml 每次跑）比對 state/tc/posted.json：發文超過 1 小時還沒登記 applied=true → 亮 ⚠️ 並開 issue 通知。只有發文時間在 check_since 之後的貼文會被檢查（之前的套用狀態查不到，不追溯）。逐格步驟：docs/marketing/channels/tc/meta_rule_apply_guide.md。",
+  "check_since": "2026-12-08",
+  "grace_hours": 1,
+  "posts": {
+    "20261208_resist2": {
+      "rule": "科技-顯影",
+      "keyword": "顯影",
+      "ig": "https://www.instagram.com/reel/Dgrv827B0g3/",
+      "applied": false,
+      "applied_at": null,
+      "by": null,
+      "note": "2026-12-08 18:05 發出後沒人到 Business Suite 套用（Andy 12-08 問「為什麼最新發的文章底下人留言，我卻沒有傳私訊給他」）。套用後還要手動補私訊給套用前已留言的人（規則不會回頭處理舊留言）。"
+    },
+    "20261209_asml": {
+      "rule": "科技-ASML",
+      "keyword": "ASML",
+      "ig": null,
+      "applied": false,
+      "applied_at": null,
+      "by": null,
+      "note": "預定 2026-12-09（三）17:00 發。"
+    },
+    "20261210_amat": {
+      "rule": "科技-應材",
+      "keyword": "應材",
+      "ig": null,
+      "applied": false,
+      "applied_at": null,
+      "by": null,
+      "note": "預定 2026-12-10（四）18:00 發。"
+    },
+    "20261211_lam": {
+      "rule": "科技-科林",
+      "keyword": "科林",
+      "ig": null,
+      "applied": false,
+      "applied_at": null,
+      "by": null,
+      "note": "預定 2026-12-11（五）17:00 發。"
+    }
+  }
+}

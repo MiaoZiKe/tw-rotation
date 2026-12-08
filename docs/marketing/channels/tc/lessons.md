@@ -484,3 +484,9 @@
   ①連退三輪：子室範本「重複退件→先寫成自動檢查」；第八棒第一件先改版面檢查（空地板算空白）。
   ②配音卡三次，根因：(a) Gemini 配音每天約 10 次成功就撞上限（docs/tts-usage.md），一支 9 幕片重配一次就用光，再錯就得等隔天；(b)(c) 的修正（配音原檔自動備份 36e764d／826a2af、asr-gate 補靜音 22635ef）只在 claude/tech-ic-bringup 分支、沒進 AI-Mp4 main，下一支片照樣會再踩。處置：第八棒交件後把三個提交併進 AI-Mp4 main，並改成整支稿一次請求配音（9 次→1 次），tts-budget 在剩餘額度不夠整支時擋下、不准開錄。
   ③換棒：影片室做到完才關、不換棒（CLAUDE.md、child_session_template.md、token_saving.md、scripts/hooks/context_guard.py 同步改）。
+
+## #154（12-08 Andy：「為什麼最新發的文章底下人留言，我卻沒有傳私訊給他」）
+- 原因：IG 留言私訊 11-23 起改由 Meta Business Suite「留言以傳送訊息給」規則負責（`dm_config.json` 的 `ig_dm.public_fallback: false`），每篇發出後要有人去 Business Suite 把該篇規則套上；12-08 光阻第二篇（規則「科技-顯影」）發出後沒人套。程式端 `scripts/tc_ig_dm.py` 又因系統用戶權杖看不到 IG 連結的粉絲專頁，每輪「安靜跳過」（run 48056797130），連留言都沒讀，兩邊都沒接、也沒人知道。
+- 已處置：逐格步驟 `docs/marketing/channels/tc/meta_rule_apply_guide.md`（套「科技-顯影」＋手動補私訊＋12/9 起三篇規則表＋讓程式自己發私訊的授權評估）；登記檔 `social/tc/meta_rules_applied.json` 記 12-08 光阻第二篇＝未套用。
+- 避免方法（落檔）：① `scripts/tc_meta_rules_check.py` 由 `tc_comments.yml` 每輪跑：比對 `state/tc/posted.json` 與登記檔，發文超過 1 小時沒登記套用 → ⚠️＋開 issue「⚠️ 頻道② IG 私訊規則未套用：<代號>」，登記後自動關；② `tc_ig_dm.py` 權杖讀不到粉專時不再安靜跳過，改「只讀」：照樣讀留言，有含該篇專屬關鍵字、但沒登記套用（或留言早於套用時間）的 → `::warning::` 黃燈寫明原因，並併進同一則 issue（只記則數，不記帳號，repo 公開）；③ `tests/test_tc_meta_rules.py`。
+- 通則：任何「交給人手做」的環節（後台設定、規則套用）都要有登記檔＋程式比對＋逾時通知；程式做不到時要亮燈說原因，不准安靜跳過。
