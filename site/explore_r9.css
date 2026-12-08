@@ -1,0 +1,46 @@
+/* ============================================================================
+   策略選股 v2 第九輪（Andy 12-08 圖1）：回測下區右側「個股分頁」下方空間太小。
+   Andy 原話：「下方空間太小了 上方幫我所小 ，將設定參數濃縮一排」「儲存草稿功能 再右下角位置」
+             「抹比狀況 來未名稱需要凍結Title」
+   X1 個股統計 6 卡 → 一排精簡列（保留第七輪 U 的頂邊上色）
+   X2 每筆狀況的篩選列 → 一排（不換行，控制項縮窄）
+   X3 省下的高度全給逐筆表（表格框吃剩餘高度）
+   X4 「儲存策略」鈕固定在個股分頁右下角（匯出 CSV 那排最右、對齊右緣）
+   X5 逐筆表上下捲動時表頭凍結：只釘 thead 的 th（第七輪 V 教訓：tbody 裡的 th 不可被釘）
+   範圍：只動桌機（≥641px），手機（≤640）完全不碰（10-08「兩者不可侵犯」）。
+   ============================================================================ */
+@media (min-width:641px){
+  /* X1：6 卡一排，字級、內距縮小 */
+  #v-explore .xb-4 .xb-sst{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:4px 0 2px}
+  #v-explore .xb-4 .xb-sst .xb-sc{padding:3px 2px 4px;border-top-width:2px;border-radius:6px;gap:0;min-width:0}
+  #v-explore .xb-4 .xb-sst .xb-sc dt{font-size:11px;line-height:1.2}
+  #v-explore .xb-4 .xb-sst .xb-sc dd{font-size:13.5px;line-height:1.25}
+  #v-explore .xb-4 .xb-sst .xb-sc dd small{display:block;margin:0;font-size:10px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #v-explore .xb-4 .xb-sh{font-size:12px} #v-explore .xb-4 .xb-sh b{font-size:14px}
+
+  /* 每筆狀況標題＋說明併成一行（說明過長就「…」，完整內容在 title） */
+  #v-explore .xb-4 .xb-eh{display:flex;align-items:baseline;gap:6px;margin:4px 0 3px;white-space:nowrap;min-width:0}
+  #v-explore .xb-4 .xb-eh .xb-hs{display:inline;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* X2：篩選列一排 */
+  #v-explore .xb-4 .xb-flt{flex-wrap:nowrap;gap:5px;margin:0 0 4px;font-size:11.5px;min-width:0}
+  #v-explore .xb-4 .xb-flt label{gap:3px;min-width:0;flex:0 1 auto}
+  #v-explore .xb-4 .xb-flt select{height:26px;width:62px;min-width:46px;flex:0 1 62px;padding:0 2px;font-size:11.5px}
+  #v-explore .xb-4 .xb-flt input[type=date]{height:26px;width:98px;min-width:84px;flex:0 1 98px;padding:0 2px;font-size:11.5px}
+  #v-explore .xb-4 .xb-flt .xb-fd{gap:2px}
+  #v-explore .xb-4 .xb-flt .xb-fclr{height:26px;padding:0 6px;font-size:11.5px;flex:none}
+  #v-explore .xb-4 .xb-flt .xb-fn{flex:none;font-size:11.5px}
+
+  /* X3＋X5：表格框吃滿剩餘高度、只有框內上下捲；表格外包不再自成捲動容器，表頭才會黏在框頂 */
+  #v-explore .xb-4 .xb-rpane>.xb-scr{flex:1 1 0;min-height:0;overflow-x:hidden;overflow-y:auto}
+  #v-explore .xb-4 .xb-rpane>.xb-scr>.xb-tw{overflow:visible;min-height:100%;box-sizing:border-box}
+  #v-explore .xb-4 .xb-dtbl thead th{position:sticky;top:0;z-index:2;background:var(--panel);box-shadow:inset 0 -1px 0 var(--line-2)}
+  #v-explore .xb-4 .xb-dtbl tbody th{position:static}
+
+  /* X4：匯出 CSV 一排，「儲存策略」貼齊右下角 */
+  #v-explore .xb-4 .xb-list .xb-dact{margin-right:0;margin-top:6px;flex-wrap:nowrap;gap:8px;min-width:0}
+  #v-explore .xb-4 .xb-dact .xb-csv{flex:none}
+  #v-explore .xb-4 .xb-dact .xb-why{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px}
+  #v-explore .xb-4 .xb-dact .xb-save{flex:none;margin-left:auto;height:32px;order:3}
+  #v-explore .xb-4 .xb-dact .xb-savemsg{order:2;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+}
