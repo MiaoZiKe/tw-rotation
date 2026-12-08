@@ -1,6 +1,51 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "days": [
+  {
+   "date": "2026-12-08",
+   "items": [
+    {
+     "cat": "新聞",
+     "title": "營收速報 - 崇越(5434)11月營收86.17億元年增率高達50.13％",
+     "url": "https://news.cnyes.com/news/id/6683211",
+     "source": "鉅亨",
+     "time": "2026-12-07T18:51:30+08:00",
+     "desc": ""
+    },
+    {
+     "cat": "科技",
+     "title": "IBM 前執行長直指輝達治理盲點，董事會不應屈從白宮，黃仁勳也非不可取代",
+     "url": "https://technews.tw/2026/12/07/former-ibm-ceo-points-out-governance-blind-spots-at-nvidia/",
+     "source": "科技新報",
+     "time": "2026-12-07T10:00:22+08:00",
+     "desc": "IBM 前執行長山姆‧帕米薩諾（Sam Palmisano）近日針對輝達（NVIDIA）的企業治理提出嚴厲批評"
+    },
+    {
+     "cat": "科技",
+     "title": "2027股債投資迎新局 AI下半場開打 野村投信：股票加碼、債券重拾價值 掌握AI變現與高息債券契機",
+     "url": "https://news.cnyes.com/news/id/6679225",
+     "source": "鉅亨",
+     "time": "2026-12-07T14:22:30+08:00",
+     "desc": "野村投信看好2027年企業獲利維持雙位數成長，建議股加碼、債升至中性、降現金；AI投資焦點將從AI Build轉向AI Sell與AI Use，科技股評價仍具吸…"
+    },
+    {
+     "cat": "總經",
+     "title": "歐股盤前／歐元區及德國股指期貨走低AI股賣壓延續，市場等歐元區GDP",
+     "url": "https://news.cnyes.com/news/id/6682799",
+     "source": "鉅亨",
+     "time": "2026-12-07T15:30:06+08:00",
+     "desc": ""
+    },
+    {
+     "cat": "事件",
+     "title": "不想再被供應鏈掐住！歐盟擬祭關稅、出口限制 降低對中依賴",
+     "url": "https://news.cnyes.com/news/id/6683344",
+     "source": "鉅亨",
+     "time": "2026-12-07T19:30:06+08:00",
+     "desc": "歐盟擬推DiversifyEU，納入關稅、配額、最低價格與出口限制，降低對中國等高風險供應商依賴；草案點名835項高依賴進口品；首波聚焦磁鐵、逆變器，並擬與加、…"
+    }
+   ]
+  },
   {
    "date": "2026-12-07",
    "items": [
