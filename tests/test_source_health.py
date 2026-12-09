@@ -41,3 +41,33 @@ def test_meta_payload帶出連續失敗來源(monkeypatch, tmp_path):
     m = bp.meta_payload("2026-11-05", 10)
     assert [x["source"] for x in m["source_failing"]] == ["twse.price_daily"]
     assert m["last_run_errors"] == []
+
+
+def test_inst輪也要記_且狀態沒變時不算變動(tmp_path):
+    """2026-12-09 事故：inst 輪以前完全不寫健康紀錄。persist 的回傳值決定 inst 輪要不要 commit。"""
+    p = tmp_path / "source_health.json"
+    steps = {"finmind.institutional": {"ok": True, "rows": 800}, "inst_official": {"ok": True, "rows": 881, "date": "2026-12-08"}}
+    assert sh.persist(p, steps, "2026-12-08", now_iso="2026-12-08T08:15:00+00:00") is True   # 第一次寫入＝變動
+    assert sh.persist(p, steps, "2026-12-08", now_iso="2026-12-08T08:45:00+00:00") is False  # 只有 last_seen 變，不算
+    h = sh.load(p)
+    assert h["finmind.institutional"]["last_ok_date"] == "2026-12-08"
+    assert h["inst_official"]["last_ok_date"] == "2026-12-08"          # 步驟自帶的資料日優先
+    assert h["finmind.institutional"]["last_seen"] == "2026-12-08T08:45:00+00:00"
+
+
+def test_trade_date為空時用備用日_不把今天蓋上去():
+    """news 輪拿不到交易日時，備用日由呼叫端傳入（湖裡最新價量日），不是執行當天日期。"""
+    h = sh.update({}, {"mktfut.fut_inst": {"ok": True, "rows": 5}}, "2026-12-08")
+    assert h["mktfut.fut_inst"]["last_ok_date"] == "2026-12-08"
+    assert h["mktfut.fut_inst"]["last_ok_date"] != "2026-12-09"
+
+
+def test_跳過與失敗分開記_沒跑的不動():
+    h = {"finmind.otc_60m": {"last_ok_date": "2026-12-05", "consecutive_fail": 1, "last_fail_date": "2026-12-06",
+                             "last_error": "e", "last_seen": "x"}}
+    h = sh.update(h, {"finmind.otc_60m": {"ok": True, "rows": 0, "skipped": "已在湖裡"}}, "2026-12-07")
+    assert h["finmind.otc_60m"]["last_state"] == "skipped"
+    assert h["finmind.otc_60m"]["consecutive_fail"] == 0
+    h = sh.update(h, {"finmind.stock_info": {"ok": False, "rows": 0, "error": "HTTP 402"}}, "2026-12-07")
+    assert h["finmind.stock_info"]["last_state"] == "fail"
+    assert "finmind.otc_60m" in h and h["finmind.otc_60m"]["last_state"] == "skipped"  # 本輪沒出現的來源不動

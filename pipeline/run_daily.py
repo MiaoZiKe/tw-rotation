@@ -836,6 +836,24 @@ def _gh_output_last(key: str) -> str | None:
     return val
 
 
+def _persist_source_health(trade_date, now) -> bool:
+    """寫來源健康紀錄；回傳狀態欄位有沒有變。
+
+    備用資料日：拿不到本輪交易日時（news 輪）不能用執行當天台北日期——那會把「今天」蓋到不是今天抓的資料上（2026-12-09 事故）。
+    改用資料湖裡最新的價量日（那是真的有資料的日子）；湖也讀不到才退回台北今天。
+    """
+    try:
+        from datetime import timedelta as _td
+        from .util import source_health as _sh
+        day = trade_date or store.latest_date("price_daily") or (now + _td(hours=8)).date().isoformat()
+        day = str(day)[:10]
+        hp = config.STATE / "source_health.json"
+        return _sh.persist(hp, RESULT["steps"], day, now_iso=now.isoformat())
+    except Exception:  # noqa: BLE001 —— 健康紀錄寫不進去不能拖垮管線，但要留痕跡
+        log.exception("來源健康紀錄寫入失敗（不影響其他步驟）")
+        return False
+
+
 def run_inst_with_tape(args) -> int:
     """phase=inst 前先把盤中 5 分鐘快照落地（tape_5m）。
 
@@ -853,6 +871,17 @@ def run_inst_with_tape(args) -> int:
     except Exception:  # noqa: BLE001
         log.exception("inst 輪 tape 落地失敗（不影響法人）")
     rc = run_inst_phase(args)
+    # 2026-12-09：inst 輪以前完全不寫來源健康（finmind.institutional、inst_official 一天三輪都沒進紀錄）。
+    # 只有狀態欄位變動才讓工作流 commit（inst_new=true；rebuild／post 維持 false，不重算不部署）。
+    try:
+        if _persist_source_health(store.latest_date("price_daily"), datetime.now(timezone.utc)) \
+                and _gh_output_last("inst_new") == "false":
+            log.info("來源健康狀態有變動，inst_new 改為 true 讓健康紀錄被 commit（不重算、不部署）")
+            _set_gh_output("inst_new", "true")
+            _set_gh_output("rebuild", "false")
+            _set_gh_output("post", "false")
+    except Exception:  # noqa: BLE001
+        log.exception("inst 輪來源健康寫入失敗（不影響法人）")
     if n_tape > 0 and _gh_output_last("inst_new") == "false":
         log.info("tape_5m 新增 %d 列，inst_new 改為 true 讓資料湖被 commit（rebuild／post 維持 false）", n_tape)
         _set_gh_output("inst_new", "true")
@@ -1324,14 +1353,7 @@ def main() -> int:
                 "groups_health": loader.health(),
             })
         # 來源健康紀錄（跨執行累積，跟 data/ 一起 commit）：每次寫入都更新，同一天重複寫是冪等的（見 util/source_health.py）
-        try:
-            from datetime import timedelta as _td
-            from .util import source_health as _sh
-            day = trade_date or (now + _td(hours=8)).date().isoformat()
-            hp = config.STATE / "source_health.json"
-            _sh.save(hp, _sh.update(_sh.load(hp), RESULT["steps"], day, now_iso=now.isoformat()))
-        except Exception:  # noqa: BLE001 —— 健康紀錄寫不進去不能拖垮管線，但要留痕跡
-            log.exception("來源健康紀錄寫入失敗（不影響其他步驟）")
+        _persist_source_health(trade_date, now)
         (config.STATE / "last_run.json").write_text(
             json.dumps(RESULT, ensure_ascii=False, indent=2))
 
