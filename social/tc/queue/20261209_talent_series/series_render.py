@@ -240,7 +240,7 @@ def line_chart(pg, plot, years, series, ymin, ymax, labels, parent, shade=None, 
 
 # ---------------- 封面 ----------------
 
-def cover(n, era, l1, parts2, draw, btn="右滑看變化 ›››"):
+def cover(n, era, l1, parts2, draw, btn="右滑看變化 ›››", era_line=None, sub=None):
     pg = Page(1, 1)
     pg.era = era
     E = ERAS[era]
@@ -259,19 +259,26 @@ def cover(n, era, l1, parts2, draw, btn="右滑看變化 ›››"):
         pg.text(((x0 + x1) / 2, 735), e["name"], F(44, 900), c1, f"年代名{i}", f"年代{i}", anchor="mm")
         pg.text(((x0 + x1) / 2, 781), e["start"], F(30, 500), c2, f"年代年{i}", f"年代{i}", anchor="mm")
     tag = f"科技人才變化-{n}"
-    tw = pg.d.textlength(tag, font=F(32, 900)) + 72
-    pg.d.rounded_rectangle((40, 860, 40 + tw, 916), 28, fill=E["lt"])
-    pg.reg("系列標籤", "page", (40, 860, 40 + tw, 916))
-    pg.text((40 + tw / 2, 889), tag, F(32, 900), E["dk"], "系列標籤字", "系列標籤", anchor="mm")
+    tw = pg.d.textlength(tag, font=F(46, 900)) + 80
+    pg.d.rounded_rectangle((40, 836, 40 + tw, 916), 40, fill=E["lt"])
+    pg.reg("系列標籤", "page", (40, 836, 40 + tw, 916))
+    pg.text((40 + tw / 2, 876), tag, F(46, 900), E["dk"], "系列標籤字", "系列標籤", anchor="mm")
     wrap_check(pg, l1, F(96, 900), 1000)
-    pg.runs((40, 1040), [(l1, F(96, 900), INK)], "大字1")
-    pg.runs((40, 1160), [(s, F(96, 900), c) for s, c in parts2], "大字2")
+    if era_line:
+        pg.text((40, 964), era_line, F(40, 700), E["dk"], "時期小字", "page", anchor="lm")
+        y1, y2, by = 1088, 1194, 1280
+    else:
+        y1, y2, by = 1040, 1160, 1236
+    pg.runs((40, y1), [(l1, F(96, 900), INK)], "大字1")
+    pg.runs((40, y2), [(s, F(96, 900), c) for s, c in parts2], "大字2")
     if pg.boxes[-1][2][2] > 1040:
         raise SystemExit("封面大字太長")
+    if sub:
+        pg.text((40, 1238), sub, F(32, 700), SUB, "補充小字", "page", anchor="lm")
     bc = E["col"] if era != "sum" else BLUE
-    pg.d.rounded_rectangle((40, 1236, 440, 1304), 34, fill=WHITE, outline=bc, width=3)
-    pg.reg("右滑框", "page", (40, 1236, 440, 1304))
-    pg.text((240, 1270), btn, F(30, 700), bc, "右滑字", "右滑框", anchor="mm")
+    pg.d.rounded_rectangle((40, by, 440, by + 60), 30, fill=WHITE, outline=bc, width=3)
+    pg.reg("右滑框", "page", (40, by, 440, by + 60))
+    pg.text((240, by + 30), btn, F(30, 700), bc, "右滑字", "右滑框", anchor="mm")
     return pg
 
 
@@ -699,7 +706,7 @@ def ep1():
     T = 9
     CUR.update(i=1, T=T)
     out = []
-    out.append(("1_cover", cover(1, "trade", "疫情前，台積電跟", [("IC 設計", INK), ("差不多？", ORANGE_D)], draw_trade)))
+    out.append(("1_cover", cover(1, "trade", "近年科技變化，", [("從疫情前說起", ORANGE_D)], draw_trade, era_line="疫情前 2018～2019　貿易戰期", sub="半導體上中下游與系統廠：薪資、人才怎麼變")))
 
     pg = inner(2, T, "trade")
     title(pg, "貿易戰那兩年", "2018～2020・公開報導與證交所公告整理")
