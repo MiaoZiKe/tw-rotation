@@ -101,20 +101,21 @@
       "children": {}
     },
     "②頻道主控": {
-      "session_id": "session_018gakVRd6fweXUt4LF1TDpR",
-      "since": "2026-12-09T15:25+08:00",
+      "session_id": "session_018gakVSvSFcdvxwvvvwsfvq",
+      "since": "2026-12-09T22:55+08:00",
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
         "②IC-8 製作第八棒": "session_018gakVV6He27WwDB6DW8ysk（12-07 Andy 核准「IC-8 核准 先這樣 剩下的下週做」；配音修正 28fd7afa 已完成；無退件，待總主控確認封存規則後封存）",
         "②輪播第五棒": "session_018gakVR1EQtJdNkNjuw1S4E（12-09 16:00 開，sonnet：七日用量警戒；接 ch2_carousel_20261208.md「第四棒：Andy 新要求與未完成交接」，人才系列第 1 篇改寫、分紅數字、平台原文、LOGO；「1u0二劃」待總主控向 Andy 確認；12-09 16:22 Andy：「這輪播做完、我說 OK 才可以交棒，沒做完前超出上限一律先回報問我」→ 不換棒，續做新結構重做）"
       },
       "triggers": {
-        "trig_011jP9Ro5mZF6aTaj7DGYEsZ": "②發文監工 17:47／18:47／22:47",
-        "trig_01W1dp1zVqyLuUVFQEGiRGYn": "②到點補發 18:07",
-        "trig_01XjUu1XEaoAV7ZKvLH2DMa4": "②每週一檢討會 10:07",
-        "trig_01XSvtUSTwUNKFDA7krakKhy": "②每日 18:15 Meta 私訊規則提醒"
+        "trig_018L8wvYGd3dKeTHe1bx2CfQ": "②發文監工 17:47／18:47／22:47",
+        "trig_011WRS3ocaFTXXMEdQtiMLGi": "②到點補發 18:07",
+        "trig_01PHEusKNprw9vhNYXZ3RRXL": "②每週一檢討會 10:07",
+        "trig_01BrSRuGyAZ1xM7mjsajuZdD": "②每日 18:15 Meta 私訊規則提醒"
       },
       "previous": [
+        "session_018gakVRd6fweXUt4LF1TDpR（第二十一棒，前文 24 萬交棒、Andy 未上線，12-09 22:55 依換棒雙軌開第二十二棒；四排程停用改綁；已封存）",
         "session_018gakVVVKDu9spwda1jPyFV（第二十棒，前文 28.8 萬超限、Andy 未 /clear，12-09 總主控依換棒雙軌開第二十一棒；四排程停用改綁）",
         "session_018gakVUPNknVjkpQyj132Uh（第十九棒，前文約 24 萬交棒，12-07 19:10 換第二十棒；三個排程由總主控改綁、IC-8 提醒 trig_01URU7… 已停用改綁 trig_01A5qz…）",
         "session_018gakVQiy8CsdsRmvXQje5W（IC-8 第七棒，r6 7.7 未達 8、用量到線，12-07 18:17 封存）",
@@ -181,10 +182,14 @@
       "child_triggers": {
         "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
       },
-      "note": "12-09 15:25 第二十一棒接手；四排程自行改綁、輪播第四棒自開",
+      "note": "12-09 22:55 第二十二棒接手（總主控 VRr5Y2 開）；四排程自行改綁；②輪播第五棒續歸本棒管；12-11 07:00 前只換棒與照排程發文",
       "child_model_rule": "12-07 Andy：②子室預設 Opus（sonnet 遇事停下來問 Andy）",
       "week_rule": "12-07 17:50 Andy：「影片這週做到IC-8就好」→ 本週（～12-13）只完成 IC-8；IC-9、T-1～T-8 下週一檢討會後才開室，本週不開新影片室；12-07 Andy：「IC-8 核准 先這樣 剩下的下週做」→ 本週影片結束，IC-8 入佇列與其餘影片排下週",
       "previous_triggers": [
+        "trig_011jP9Ro5mZF6aTaj7DGYEsZ（②發文監工，12-09 第二十二棒接手時停用）",
+        "trig_01W1dp1zVqyLuUVFQEGiRGYn（②到點補發，12-09 第二十二棒接手時停用）",
+        "trig_01XjUu1XEaoAV7ZKvLH2DMa4（②每週一檢討會，12-09 第二十二棒接手時停用）",
+        "trig_01XSvtUSTwUNKFDA7krakKhy（②18:15 Meta 規則提醒，12-09 第二十二棒接手時停用）",
         "trig_01NTZJaMhXk3myW94gmyV79f（②18:15 Meta 規則提醒，12-09 第二十一棒接手時停用）",
         "trig_01RaJEbiP3WJooPpnHC34Xkc（②每週一檢討會，12-09 第二十一棒接手時停用）",
         "trig_01QxeF4zHE3Bz95WgeENeEPU（②到點補發，12-09 第二十一棒接手時停用）",
