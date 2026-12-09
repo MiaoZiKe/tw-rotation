@@ -1,7 +1,18 @@
-# 非本科進科技圈比例增加，核心原因為何（draft，不排程）
+---
+channel: tc
 status: draft
+scheduled_at: 2099-12-31T11:30+08:00
+weekday: 四
+platforms: ig, threads
+images: 1_cover.jpg, 2_ratio.jpg, 3_output.jpg, 4_jobs.jpg, 5_shortage.jpg, 6_pay.jpg, 7_entry.jpg
+title: 非本科進科技圈比例增加，核心原因為何？
 hook_type: 問題式
-keyword: 跨科系（待 Andy OK 後登記 social/tc/dm_config.json）
+dm_keyword: 跨科系
+---
+
+> 草稿：不排程、不發出（scheduled_at 2099 只為防誤發，tc_post --check 要求必填）；status 不准由製作者改。
+
+# 非本科進科技圈比例增加，核心原因為何（draft，不排程）
 
 ## 貼文
 ☕ 非本科進科技圈比例增加，核心原因為何？
