@@ -136,6 +136,8 @@ jobs:
     outputs:
       # phase=inst 沒新資料時為 false → deploy 整個跳過（其他 phase 這個值是空的，照常部署）
       inst_new: ${{ steps.fetch.outputs.inst_new }}
+      # 來源健康狀態有變（inst 輪）：只讓「回寫資料湖」執行，不代表有新法人資料
+      health_changed: ${{ steps.fetch.outputs.health_changed }}
       # 2026-10-29 加速：phase=inst 沒有新增「今天的法人」時為 false → 不整站重算、不部署（其他 phase 是空的，照常）
       rebuild: ${{ steps.fetch.outputs.rebuild }}
     steps:
@@ -244,8 +246,10 @@ jobs:
         continue-on-error: true
         run: python -m pipeline.compute.crosscheck
 
+      # 2026-12-09：health_changed＝只有來源健康狀態欄位變動（inst 輪）。只開放「回寫資料湖」這一步，
+      #   前向驗證、盤後消息、部署都仍只看 inst_new，所以健康變動不會多產文章、不會多跑帳本、不會重算部署。
       - name: 回寫資料湖
-        if: steps.fetch.outputs.inst_new != 'false'
+        if: steps.fetch.outputs.inst_new != 'false' || steps.fetch.outputs.health_changed == 'true'
         run: |
           git config user.name  "tw-rotation-bot"
           git config user.email "actions@github.com"

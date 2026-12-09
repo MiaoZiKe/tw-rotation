@@ -874,12 +874,11 @@ def run_inst_with_tape(args) -> int:
     # 2026-12-09：inst 輪以前完全不寫來源健康（finmind.institutional、inst_official 一天三輪都沒進紀錄）。
     # 只有狀態欄位變動才讓工作流 commit（inst_new=true；rebuild／post 維持 false，不重算不部署）。
     try:
-        if _persist_source_health(store.latest_date("price_daily"), datetime.now(timezone.utc)) \
-                and _gh_output_last("inst_new") == "false":
-            log.info("來源健康狀態有變動，inst_new 改為 true 讓健康紀錄被 commit（不重算、不部署）")
-            _set_gh_output("inst_new", "true")
-            _set_gh_output("rebuild", "false")
-            _set_gh_output("post", "false")
+        # 只輸出 health_changed，不動 inst_new：inst_new 的語意是「法人有新資料」，會連帶觸發前向驗證與盤後消息。
+        # daily.yml 只讓「回寫資料湖」在 health_changed=true 時跑，這一步才會把健康檔 commit 出去。
+        if _persist_source_health(store.latest_date("price_daily"), datetime.now(timezone.utc)):
+            log.info("來源健康狀態有變動：health_changed=true（只存檔，不觸發盤後消息、前向驗證、部署）")
+            _set_gh_output("health_changed", "true")
     except Exception:  # noqa: BLE001
         log.exception("inst 輪來源健康寫入失敗（不影響法人）")
     if n_tape > 0 and _gh_output_last("inst_new") == "false":
