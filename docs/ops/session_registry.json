@@ -219,12 +219,14 @@
       "triggers": {}
     },
     "用量監工": {
-      "session_id": "session_018gakVRyZyiBNyUBrxLHLZz",
-      "since": "2026-12-08T02:15+08:00",
+      "session_id": "session_018gakVTpfGKzbgF4oUPFJsH",
+      "since": "2026-12-09T18:18+08:00",
       "triggers": {
-        "trig_015KCD9ogLuQ8SeRXgiuXrSJ": "用量監工 每 2 小時 :13（第十三棒常駐室，下次 10:13）"
+        "trig_014UpLCtfWM12N41D7fWGCpT": "用量監工 每 4 小時（台北 10/14/18/22 點 :13），只在有影片室製作時巡檢（第十四棒）"
       },
       "previous_triggers": [
+        "trig_015KCD9ogLuQ8SeRXgiuXrSJ（已停用：第十三棒）",
+        "session_018gakVRyZyiBNyUBrxLHLZz（第十三棒，前文 21.3 萬交棒，12-09 18:18；已封存）",
         "trig_01Nm4rh2Bjrm67PjQ212MCdM（已停用：第十二棒）",
         "session_018gakVTJx5rrn4raJy15fp5（第十二棒，前文 19.2 萬交棒，12-08 02:15；待封存）",
         "trig_0129LHQfC5fZ4GMCTdJzQMkE（已停用：第十一棒）",
