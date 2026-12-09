@@ -1,0 +1,52 @@
+{
+ "2_timeline.jpg": {
+  "overlap": 0,
+  "numbers": 3,
+  "min_font": 30
+ },
+ "3_why_taiwan.jpg": {
+  "overlap": 0,
+  "numbers": 2,
+  "min_font": 30
+ },
+ "4_impact.jpg": {
+  "overlap": 0,
+  "numbers": 2,
+  "min_font": 30
+ },
+ "5_ai_server.jpg": {
+  "overlap": 0,
+  "numbers": 4,
+  "min_font": 30
+ },
+ "6_cowos.jpg": {
+  "overlap": 0,
+  "numbers": 3,
+  "min_font": 30
+ },
+ "7_scale.jpg": {
+  "overlap": 0,
+  "numbers": 4,
+  "min_font": 30
+ },
+ "8_hiring.jpg": {
+  "overlap": 0,
+  "numbers": 3,
+  "min_font": 30
+ },
+ "9_median.jpg": {
+  "overlap": 0,
+  "numbers": 4,
+  "min_font": 30
+ },
+ "10_bonus.jpg": {
+  "overlap": 0,
+  "numbers": 3,
+  "min_font": 30
+ },
+ "11_next.jpg": {
+  "overlap": 0,
+  "numbers": 0,
+  "min_font": 30
+ }
+}

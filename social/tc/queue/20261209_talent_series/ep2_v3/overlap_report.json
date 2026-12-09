@@ -1,0 +1,52 @@
+{
+ "2_timeline.jpg": {
+  "overlap": 0,
+  "numbers": 3,
+  "min_font": 30
+ },
+ "3_demand.jpg": {
+  "overlap": 0,
+  "numbers": 3,
+  "min_font": 30
+ },
+ "4_shortage.jpg": {
+  "overlap": 0,
+  "numbers": 5,
+  "min_font": 30
+ },
+ "5_why_taiwan.jpg": {
+  "overlap": 0,
+  "numbers": 2,
+  "min_font": 30
+ },
+ "6_industry.jpg": {
+  "overlap": 0,
+  "numbers": 6,
+  "min_font": 30
+ },
+ "7_export_orders.jpg": {
+  "overlap": 0,
+  "numbers": 6,
+  "min_font": 30
+ },
+ "8_tsmc.jpg": {
+  "overlap": 0,
+  "numbers": 4,
+  "min_font": 30
+ },
+ "9_cooldown.jpg": {
+  "overlap": 0,
+  "numbers": 4,
+  "min_font": 30
+ },
+ "10_talent.jpg": {
+  "overlap": 0,
+  "numbers": 5,
+  "min_font": 30
+ },
+ "11_next.jpg": {
+  "overlap": 0,
+  "numbers": 1,
+  "min_font": 30
+ }
+}
