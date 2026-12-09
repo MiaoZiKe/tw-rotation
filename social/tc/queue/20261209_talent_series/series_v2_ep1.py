@@ -47,7 +47,7 @@ def draw_port(pg):
     d.rectangle((72, 560, 1008, 676), fill=(214, 224, 240))
     for k in range(6):
         y = 584 + k * 16
-        for x in range(96, 1000, 120):
+        for x in range(96, 900, 120):
             d.line((x + (k % 2) * 40, y, x + 60 + (k % 2) * 40, y), fill=(190, 204, 226), width=4)
     # 碼頭堆場（左）
     cols = [PUR, PUR_L, SLATE, SLATE_L, BLUE, (147, 197, 253)]
