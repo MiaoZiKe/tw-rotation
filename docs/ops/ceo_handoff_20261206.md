@@ -152,3 +152,4 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - ②：已開②主控第二十二棒 session_018gakVSvSFcdvxwvvvwsfvq（opus），由它改綁②四排程（trig_011jP9／01W1dp／01XjUu／01XSvt）、更新登記表、封存二十一棒 VRd6；②輪播第五棒 VR1EQt 歸它管。12-11 07:00 前只換棒不開新題。結果待二十二棒回報補記。
 - 已通知新 id：⑤十六棒 VTRMnk、用量監工十四棒 VTpfGK、②二十二棒。
 - 待 Andy（不動）：ASML IG 私訊規則回「套好了」→轉②登記；「疫情前公司 1u0二劃」原意→轉②輪播五棒；其餘見 15:20、15:45 段。週六週報處理部署包 6.85 GB（deploy-pages 偶發逾時）。
+- 22:56 補記：②主控第二十二棒 VSvSFc 改綁完成：發文監工 trig_018L8wvYGd3dKeTHe1bx2CfQ、到點補發 trig_011WRS3ocaFTXXMEdQtiMLGi、週一檢討 trig_01PHEusKNprw9vhNYXZ3RRXL、18:15 Meta 提醒 trig_01BrSRuGyAZ1xM7mjsajuZdD；舊四條已停用；登記表 21f8594c；二十一棒 VRd6 已封存；輪播五棒已通知。⑤十六棒已改回報新 id。
