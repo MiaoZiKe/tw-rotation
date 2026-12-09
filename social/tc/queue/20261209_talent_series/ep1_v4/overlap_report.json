@@ -1,0 +1,33 @@
+{
+ "1_cover.jpg": "複製 research/cover_v16/ep1_cover.jpg（cover_v16.py audit 通過）",
+ "2_why.jpg": {
+  "overlap": 0,
+  "numbers": 2,
+  "min_font": 30
+ },
+ "3_orders.jpg": {
+  "overlap": 0,
+  "numbers": 6,
+  "min_font": 30
+ },
+ "4_industry.jpg": {
+  "overlap": 0,
+  "numbers": 2,
+  "min_font": 30
+ },
+ "5_pay.jpg": {
+  "overlap": 0,
+  "numbers": 6,
+  "min_font": 30
+ },
+ "6_people.jpg": {
+  "overlap": 0,
+  "numbers": 6,
+  "min_font": 30
+ },
+ "7_next.jpg": {
+  "overlap": 0,
+  "numbers": 0,
+  "min_font": 30
+ }
+}
