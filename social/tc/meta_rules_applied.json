@@ -7,19 +7,19 @@
       "rule": "科技-顯影",
       "keyword": "顯影",
       "ig": "https://www.instagram.com/reel/Dgrv827B0g3/",
-      "applied": false,
-      "applied_at": null,
-      "by": null,
-      "note": "2026-12-08 18:05 發出後沒人到 Business Suite 套用（Andy 12-08 問「為什麼最新發的文章底下人留言，我卻沒有傳私訊給他」）。套用後還要手動補私訊給套用前已留言的人（規則不會回頭處理舊留言）。"
+      "applied": true,
+      "applied_at": "2026-12-08T22:45+08:00",
+      "by": "Andy（截圖確認，第二十棒交接 12-08 22:45 補記）",
+      "note": "2026-12-08 18:05 發出後沒人到 Business Suite 套用（Andy 12-08 問「為什麼最新發的文章底下人留言，我卻沒有傳私訊給他」）。套用後還要手動補私訊給套用前已留言的人（規則不會回頭處理舊留言）。 12-08 22:45 Andy 截圖確認「科技-顯影」已套用且測試留言觸發；套用前留言者 blau.nh 已給 Andy 手動補發文字。"
     },
     "20261209_asml": {
       "rule": "科技-ASML",
       "keyword": "ASML",
-      "ig": null,
+      "ig": "https://www.instagram.com/reel/DguN0UDztN3/",
       "applied": false,
       "applied_at": null,
       "by": null,
-      "note": "預定 2026-12-09（三）17:00 發。"
+      "note": "2026-12-09 17:04 發出；12-09 18:15 已請總主控轉 Andy 套用。"
     },
     "20261210_amat": {
       "rule": "科技-應材",
