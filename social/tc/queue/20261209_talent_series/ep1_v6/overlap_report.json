@@ -1,0 +1,297 @@
+{
+ "1_cover.jpg": "複製 research/cover_v18/ep1_cover.jpg（封面階段圖塊不是公司 LOGO，不改）",
+ "logo_rule": "LOGO 不畫框：白底由外緣轉透明、等比放進固定槽（10 家頁 118×40、5 家頁 132×50）、垂直置中",
+ "no_logo": {
+  "2458": "repo 內無 2458 LOGO 檔",
+  "4919": "data/logos/4919.png 只有 32×4 px，放大不可辨識"
+ },
+ "2_shift.jpg": {
+  "overlap": 0,
+  "numbers": 1,
+  "min_font": 30,
+  "num_limit": 6
+ },
+ "3_ic_design.jpg": {
+  "overlap": 0,
+  "numbers": 40,
+  "min_font": 30,
+  "num_limit": "放寬（啞鈴圖）",
+  "rows": [
+   {
+    "code": "3006",
+    "name": "晶豪科",
+    "salary_2019": 156.8,
+    "salary_2021": 433.3,
+    "salary_chg": "+176%",
+    "people_2019": 433,
+    "people_2021": 472,
+    "people_chg": "+9%",
+    "logo": "data/logos/3006.png"
+   },
+   {
+    "code": "8016",
+    "name": "矽創",
+    "salary_2019": 165.5,
+    "salary_2021": 388.5,
+    "salary_chg": "+135%",
+    "people_2019": 385,
+    "people_2021": 363,
+    "people_chg": "−6%",
+    "logo": "data/logos/8016.png"
+   },
+   {
+    "code": "2379",
+    "name": "瑞昱",
+    "salary_2019": 181.9,
+    "salary_2021": 327.0,
+    "salary_chg": "+80%",
+    "people_2019": 3582,
+    "people_2021": 4446,
+    "people_chg": "+24%",
+    "logo": "data/logos/hd/2379_official.png"
+   },
+   {
+    "code": "2454",
+    "name": "聯發科",
+    "salary_2019": 233.9,
+    "salary_2021": 399.2,
+    "salary_chg": "+71%",
+    "people_2019": 8218,
+    "people_2021": 9094,
+    "people_chg": "+11%",
+    "logo": "data/logos/hd/2454_commons1.png"
+   },
+   {
+    "code": "3034",
+    "name": "聯詠",
+    "salary_2019": 239.8,
+    "salary_2021": 401.8,
+    "salary_chg": "+68%",
+    "people_2019": 2112,
+    "people_2021": 2463,
+    "people_chg": "+17%",
+    "logo": "data/logos/3034.png"
+   },
+   {
+    "code": "4961",
+    "name": "天鈺",
+    "salary_2019": 117.5,
+    "salary_2021": 183.6,
+    "salary_chg": "+56%",
+    "people_2019": 387,
+    "people_2021": 416,
+    "people_chg": "+7%",
+    "logo": "data/logos/4961.png"
+   },
+   {
+    "code": "4919",
+    "name": "新唐",
+    "salary_2019": 109.7,
+    "salary_2021": 134.1,
+    "salary_chg": "+22%",
+    "people_2019": 1367,
+    "people_2021": 1405,
+    "people_chg": "+3%",
+    "logo": "無（只寫名稱）"
+   },
+   {
+    "code": "8299",
+    "name": "群聯",
+    "salary_2019": 190.5,
+    "salary_2021": 217.6,
+    "salary_chg": "+14%",
+    "people_2019": 1621,
+    "people_2021": 2403,
+    "people_chg": "+48%",
+    "logo": "data/logos/8299.png"
+   },
+   {
+    "code": "2458",
+    "name": "義隆電子",
+    "salary_2019": 159.4,
+    "salary_2021": 179.8,
+    "salary_chg": "+13%",
+    "people_2019": 863,
+    "people_2021": 1015,
+    "people_chg": "+18%",
+    "logo": "無（只寫名稱）"
+   },
+   {
+    "code": "3443",
+    "name": "創意",
+    "salary_2019": 175.6,
+    "salary_2021": 185.6,
+    "salary_chg": "+6%",
+    "people_2019": 565,
+    "people_2021": 644,
+    "people_chg": "+14%",
+    "logo": "data/logos/3443.png"
+   }
+  ]
+ },
+ "4_foundry_vendor.jpg": {
+  "overlap": 0,
+  "numbers": 23,
+  "min_font": 30,
+  "num_limit": "放寬（啞鈴圖）",
+  "rows": {
+   "foundry": [
+    {
+     "code": "5347",
+     "name": "世界先進",
+     "salary_2019": 91.7,
+     "salary_2021": 118.4,
+     "salary_chg": "+29%",
+     "people_2019": 4959,
+     "people_2021": 4915,
+     "people_chg": "−1%",
+     "logo": "site/articles/logos/5347.svg"
+    },
+    {
+     "code": "2303",
+     "name": "聯電",
+     "salary_2019": 97.1,
+     "salary_2021": 115.0,
+     "salary_chg": "+18%",
+     "people_2019": 13580,
+     "people_2021": 12987,
+     "people_chg": "−4%",
+     "logo": "site/articles/logos/2303.svg"
+    },
+    {
+     "code": "3707",
+     "name": "漢磊",
+     "salary_2019": 68.9,
+     "salary_2021": 80.6,
+     "salary_chg": "+17%",
+     "people_2019": 1524,
+     "people_2021": 816,
+     "people_chg": "−46%",
+     "logo": "data/logos/3707.png"
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "salary_2019": 159.6,
+     "salary_2021": 185.1,
+     "salary_chg": "+16%",
+     "people_2019": 43430,
+     "people_2021": 53212,
+     "people_chg": "+23%",
+     "logo": "data/logos/hd/2330_commons2.png"
+    },
+    {
+     "code": "3105",
+     "name": "穩懋",
+     "salary_2019": 89.3,
+     "salary_2021": 92.6,
+     "salary_chg": "+4%",
+     "people_2019": 2675,
+     "people_2021": 3146,
+     "people_chg": "+18%",
+     "logo": "data/logos/3105.png"
+    }
+   ],
+   "vendors": [
+    {
+     "code": "ASML",
+     "name": "艾司摩爾",
+     "values": {
+      "2024": 132.9,
+      "2025": 134.7
+     },
+     "unit": "萬元，在台平均年薪，比薪水平台"
+    },
+    {
+     "code": "AMAT",
+     "name": "應用材料",
+     "value": "查無"
+    },
+    {
+     "code": "LRCX",
+     "name": "科林研發",
+     "value": "查無"
+    },
+    {
+     "code": "KLAC",
+     "name": "科磊",
+     "value": "查無"
+    },
+    {
+     "code": "8035",
+     "name": "東京威力",
+     "value": "查無"
+    }
+   ]
+  }
+ },
+ "5_system.jpg": {
+  "overlap": 0,
+  "numbers": 21,
+  "min_font": 30,
+  "num_limit": "放寬（啞鈴圖）",
+  "rows": [
+   {
+    "code": "2317",
+    "name": "鴻海",
+    "salary_2019": 153.8,
+    "salary_2021": 182.9,
+    "salary_chg": "+19%",
+    "people_2019": 3590,
+    "people_2021": 3611,
+    "people_chg": "+1%",
+    "logo": "site/articles/logos/2317.svg"
+   },
+   {
+    "code": "2382",
+    "name": "廣達",
+    "salary_2019": 115.1,
+    "salary_2021": 117.4,
+    "salary_chg": "+2%",
+    "people_2019": 7019,
+    "people_2021": 9164,
+    "people_chg": "+31%",
+    "logo": "site/articles/logos/2382.svg"
+   },
+   {
+    "code": "4938",
+    "name": "和碩",
+    "salary_2019": 98.9,
+    "salary_2021": 98.4,
+    "salary_chg": "−1%",
+    "people_2019": 7202,
+    "people_2021": 8418,
+    "people_chg": "+17%",
+    "logo": "site/articles/logos/4938.svg"
+   },
+   {
+    "code": "3231",
+    "name": "緯創",
+    "salary_2019": 111.4,
+    "salary_2021": 110.1,
+    "salary_chg": "−1%",
+    "people_2019": 7409,
+    "people_2021": 9674,
+    "people_chg": "+31%",
+    "logo": "social/tc/queue/20261209_talent_series/logo_src/3231.png"
+   },
+   {
+    "code": "2324",
+    "name": "仁寶",
+    "salary_2019": 107.9,
+    "salary_2021": 105.9,
+    "salary_chg": "−2%",
+    "people_2019": 6915,
+    "people_2021": 8214,
+    "people_chg": "+19%",
+    "logo": "site/articles/logos/2324.png"
+   }
+  ]
+ },
+ "6_next.jpg": {
+  "overlap": 0,
+  "numbers": 0,
+  "min_font": 30,
+  "num_limit": 6
+ }
+}
