@@ -1,0 +1,612 @@
+{
+ "1_cover.jpg": "複製 research/cover_v20/ep1_B_semi.jpg（Andy 12-09 定 B 案）",
+ "logo_rule": "LOGO 不畫框：白底由外緣轉透明（4919 先裁到內容）、等比放進 112×38 槽、垂直置中",
+ "no_logo": {},
+ "min_label_gap_rule_px": 24,
+ "2_shift.jpg": {
+  "overlap": 0,
+  "numbers": 1,
+  "min_font": 30,
+  "num_limit": 6
+ },
+ "3_ic_design.jpg": {
+  "overlap": 0,
+  "numbers": 45,
+  "min_font": 30,
+  "num_limit": "放寬（啞鈴圖）",
+  "rows": [
+   {
+    "code": "3006",
+    "name": "晶豪科",
+    "salary_2019": 156.8,
+    "salary_2020": 196.4,
+    "salary_chg": "+25%",
+    "people_2019": 433,
+    "people_2020": 450,
+    "people_chg": "+4%",
+    "label_gap_px": 138.16601204128438,
+    "logo": "data/logos/3006.png"
+   },
+   {
+    "code": "8299",
+    "name": "群聯",
+    "salary_2019": 190.5,
+    "salary_2020": 233.2,
+    "salary_chg": "+22%",
+    "people_2019": 1621,
+    "people_2020": 1921,
+    "people_chg": "+19%",
+    "label_gap_px": 85.0075258027523,
+    "logo": "data/logos/8299.png"
+   },
+   {
+    "code": "4961",
+    "name": "天鈺",
+    "salary_2019": 117.5,
+    "salary_2020": 136.5,
+    "salary_chg": "+16%",
+    "people_2019": 387,
+    "people_2020": 390,
+    "people_chg": "+1%",
+    "label_gap_px": 224.693004587156,
+    "logo": "data/logos/4961.png"
+   },
+   {
+    "code": "3034",
+    "name": "聯詠",
+    "salary_2019": 239.8,
+    "salary_2020": 273.2,
+    "salary_chg": "+14%",
+    "people_2019": 2112,
+    "people_2020": 2293,
+    "people_chg": "+9%",
+    "label_gap_px": 27.2265625,
+    "logo": "data/logos/3034.png"
+   },
+   {
+    "code": "2454",
+    "name": "聯發科",
+    "salary_2019": 233.9,
+    "salary_2020": 264.1,
+    "salary_chg": "+13%",
+    "people_2019": 8218,
+    "people_2020": 8741,
+    "people_chg": "+6%",
+    "label_gap_px": 40.37173165137608,
+    "logo": "data/logos/hd/2454_commons1.png"
+   },
+   {
+    "code": "8016",
+    "name": "矽創",
+    "salary_2019": 165.5,
+    "salary_2020": 183.1,
+    "salary_chg": "+11%",
+    "people_2019": 385,
+    "people_2020": 375,
+    "people_chg": "−3%",
+    "label_gap_px": 157.3781823394495,
+    "logo": "data/logos/8016.png"
+   },
+   {
+    "code": "2379",
+    "name": "瑞昱",
+    "salary_2019": 181.9,
+    "salary_2020": 194.6,
+    "salary_chg": "+7%",
+    "people_2019": 3582,
+    "people_2020": 3984,
+    "people_chg": "+11%",
+    "label_gap_px": 151.76615538990825,
+    "logo": "data/logos/hd/2379_official.png"
+   },
+   {
+    "code": "4919",
+    "name": "新唐",
+    "salary_2019": 109.7,
+    "salary_2020": 109.8,
+    "salary_chg": "±0%",
+    "people_2019": 1367,
+    "people_2020": 1379,
+    "people_chg": "+1%",
+    "label_gap_px": 267.26179759174306,
+    "logo": "social/tc/queue/20261209_talent_series/logo_user/4919_nuvoton_andy.png"
+   },
+   {
+    "code": "3443",
+    "name": "創意",
+    "salary_2019": 175.6,
+    "salary_2020": 170.5,
+    "salary_chg": "−3%",
+    "people_2019": 565,
+    "people_2020": 601,
+    "people_chg": "+6%",
+    "label_gap_px": 182.21211295871558,
+    "logo": "data/logos/3443.png"
+   },
+   {
+    "code": "2458",
+    "name": "義隆電子",
+    "salary_2019": 159.4,
+    "salary_2020": 149.3,
+    "salary_chg": "−6%",
+    "people_2019": 863,
+    "people_2020": 1014,
+    "people_chg": "+17%",
+    "label_gap_px": 205.61340309633033,
+    "logo": "social/tc/queue/20261209_talent_series/logo_user/2458_elan_andy.png"
+   }
+  ],
+  "min_label_gap_px": 27.2265625,
+  "why": [
+   [
+    "晶豪科",
+    "利基記憶體",
+    "代工產能吃緊 → 利基 DRAM 第四季起漲"
+   ],
+   [
+    "群聯",
+    "SSD 控制 IC",
+    "控制晶片出貨增 82% → 2020 營收創新高"
+   ],
+   [
+    "天鈺",
+    "驅動 IC",
+    "2020 年遠距帶旺螢幕、電視 → 營收增 18%"
+   ],
+   [
+    "聯詠",
+    "驅動 IC",
+    "TDDI、大尺寸驅動 IC 需求旺 → EPS 創新高"
+   ],
+   [
+    "聯發科",
+    "手機晶片",
+    "5G 晶片放量、華為禁令前拉貨 → 營收增 31%"
+   ],
+   [
+    "瑞昱",
+    "音訊、WiFi 晶片",
+    "2020 年遠距帶旺 Chromebook → 營收增 28%"
+   ]
+  ]
+ },
+ "4_foundry.jpg": {
+  "overlap": 0,
+  "numbers": 45,
+  "min_font": 30,
+  "num_limit": "放寬（啞鈴圖）",
+  "rows": [
+   {
+    "code": "2330",
+    "name": "台積電",
+    "salary_2019": 159.6,
+    "salary_2020": 181.9,
+    "salary_chg": "+14%",
+    "people_2019": 43430,
+    "people_2020": 47314,
+    "people_chg": "+9%",
+    "label_gap_px": 27.2265625,
+    "logo": "data/logos/hd/2330_commons2.png"
+   },
+   {
+    "code": "2303",
+    "name": "聯電",
+    "salary_2019": 97.1,
+    "salary_2020": 107.1,
+    "salary_chg": "+10%",
+    "people_2019": 13580,
+    "people_2020": 12926,
+    "people_chg": "−5%",
+    "label_gap_px": 174.20027818219637,
+    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2303.png"
+   },
+   {
+    "code": "2342",
+    "name": "茂矽",
+    "salary_2019": 61.7,
+    "salary_2020": 67.1,
+    "salary_chg": "+9%",
+    "people_2019": 591,
+    "people_2020": 571,
+    "people_chg": "−3%",
+    "label_gap_px": 282.7958480657238,
+    "logo": "social/tc/queue/20261209_talent_series/logo_user/2342_mosel_andy.png"
+   },
+   {
+    "code": "5347",
+    "name": "世界先進",
+    "salary_2019": 91.7,
+    "salary_2020": 99.5,
+    "salary_chg": "+9%",
+    "people_2019": 4959,
+    "people_2020": 4851,
+    "people_chg": "−2%",
+    "label_gap_px": 219.1334364600666,
+    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/5347.png"
+   },
+   {
+    "code": "3016",
+    "name": "嘉晶",
+    "salary_2019": 67.7,
+    "salary_2020": 71.9,
+    "salary_chg": "+6%",
+    "people_2019": 647,
+    "people_2020": 615,
+    "people_chg": "−5%",
+    "label_gap_px": 273.3643796797005,
+    "logo": "data/logos/3016.png"
+   },
+   {
+    "code": "3707",
+    "name": "漢磊",
+    "salary_2019": 68.9,
+    "salary_2020": 72.3,
+    "salary_chg": "+5%",
+    "people_2019": 1524,
+    "people_2020": 1475,
+    "people_chg": "−3%",
+    "label_gap_px": 272.5784239808652,
+    "logo": "data/logos/3707.png"
+   },
+   {
+    "code": "3105",
+    "name": "穩懋",
+    "salary_2019": 89.3,
+    "salary_2020": 92.4,
+    "salary_chg": "+3%",
+    "people_2019": 2675,
+    "people_2020": 2919,
+    "people_chg": "+9%",
+    "label_gap_px": 233.08415011439274,
+    "logo": "data/logos/3105.png"
+   },
+   {
+    "code": "2455",
+    "name": "全新",
+    "salary_2019": 64.4,
+    "salary_2020": 65.4,
+    "salary_chg": "+2%",
+    "people_2019": 227,
+    "people_2020": 230,
+    "people_chg": "+1%",
+    "label_gap_px": 286.1361597857737,
+    "logo": "social/tc/queue/20261209_talent_series/logo_user/2455_vpec_andy.png"
+   },
+   {
+    "code": "8086",
+    "name": "宏捷科",
+    "salary_2019": 66.2,
+    "salary_2020": 66.8,
+    "salary_chg": "+1%",
+    "people_2019": 494,
+    "people_2020": 603,
+    "people_chg": "+22%",
+    "label_gap_px": 283.38531483985025,
+    "logo": "data/logos/8086.png"
+   },
+   {
+    "code": "3081",
+    "name": "聯亞",
+    "salary_2019": 80.1,
+    "salary_2020": 76.5,
+    "salary_chg": "−4%",
+    "people_2019": 304,
+    "people_2020": 306,
+    "people_chg": "+1%",
+    "label_gap_px": 259.2522878535774,
+    "logo": "social/tc/queue/20261209_talent_series/logo_user/3081_uigc_andy.png"
+   }
+  ],
+  "min_label_gap_px": 27.2265625,
+  "why": [
+   [
+    "台積電",
+    "晶圓代工",
+    "5 奈米放量 → 2020 營收 1.34 兆創新高"
+   ],
+   [
+    "聯電",
+    "成熟製程",
+    "Wi-Fi、電視、MCU 需求 → 產能利用率 99%"
+   ],
+   [
+    "穩懋",
+    "砷化鎵代工",
+    "5G 手機多用功率放大器 → 營收增 19%"
+   ],
+   [
+    "漢磊",
+    "功率元件",
+    "電動車、太陽能需求 → 第三類半導體占營收約兩成"
+   ]
+  ]
+ },
+ "5_equipment.jpg": {
+  "overlap": 0,
+  "numbers": 40,
+  "min_font": 30,
+  "num_limit": "放寬（啞鈴圖）",
+  "rows": [
+   {
+    "code": "3680",
+    "name": "家登",
+    "salary_2019": 43.0,
+    "salary_2020": 61.5,
+    "salary_chg": "+43%",
+    "people_2019": 239,
+    "people_2020": 274,
+    "people_chg": "+15%",
+    "label_gap_px": 282.522925204918,
+    "logo": "data/logos/3680.png"
+   },
+   {
+    "code": "3413",
+    "name": "京鼎",
+    "salary_2019": 90.6,
+    "salary_2020": 101.6,
+    "salary_chg": "+12%",
+    "people_2019": 303,
+    "people_2020": 299,
+    "people_chg": "−1%",
+    "label_gap_px": 133.72177254098358,
+    "logo": "social/tc/queue/20261209_talent_series/logo_user/3413_fiti_andy.png"
+   },
+   {
+    "code": "6196",
+    "name": "帆宣",
+    "salary_2019": 95.9,
+    "salary_2020": 105.8,
+    "salary_chg": "+10%",
+    "people_2019": 738,
+    "people_2020": 745,
+    "people_chg": "+1%",
+    "label_gap_px": 120.12663934426234,
+    "logo": "data/logos/6196.png"
+   },
+   {
+    "code": "2404",
+    "name": "漢唐",
+    "salary_2019": 122.9,
+    "salary_2020": 134.5,
+    "salary_chg": "+9%",
+    "people_2019": 691,
+    "people_2020": 750,
+    "people_chg": "+9%",
+    "label_gap_px": 38.2265625,
+    "logo": "data/logos/hd/2404_official.png"
+   },
+   {
+    "code": "3131",
+    "name": "弘塑",
+    "salary_2019": 120.2,
+    "salary_2020": 130.9,
+    "salary_chg": "+9%",
+    "people_2019": 149,
+    "people_2020": 148,
+    "people_chg": "−1%",
+    "label_gap_px": 49.87953381147531,
+    "logo": "data/logos/3131.png"
+   },
+   {
+    "code": "3583",
+    "name": "辛耘",
+    "salary_2019": 66.6,
+    "salary_2020": 70.7,
+    "salary_chg": "+6%",
+    "people_2019": 528,
+    "people_2020": 527,
+    "people_chg": "±0%",
+    "label_gap_px": 263.7431096311475,
+    "logo": "data/logos/3583.png"
+   },
+   {
+    "code": "2467",
+    "name": "志聖",
+    "salary_2019": 84.0,
+    "salary_2020": 84.6,
+    "salary_chg": "+1%",
+    "people_2019": 330,
+    "people_2020": 316,
+    "people_chg": "−4%",
+    "label_gap_px": 218.74969262295087,
+    "logo": "data/logos/2467.png"
+   },
+   {
+    "code": "6139",
+    "name": "亞翔",
+    "salary_2019": 70.2,
+    "salary_2020": 68.9,
+    "salary_chg": "−2%",
+    "people_2019": 378,
+    "people_2020": 404,
+    "people_chg": "+7%",
+    "label_gap_px": 267.36157786885246,
+    "logo": "data/logos/6139.png"
+   },
+   {
+    "code": "5443",
+    "name": "均豪",
+    "salary_2019": 95.4,
+    "salary_2020": 89.9,
+    "salary_chg": "−6%",
+    "people_2019": 404,
+    "people_2020": 386,
+    "people_chg": "−4%",
+    "label_gap_px": 185.7907786885246,
+    "logo": "social/tc/queue/20261209_talent_series/logo_user/5443_gpm_andy.png"
+   },
+   {
+    "code": "5536",
+    "name": "聖暉",
+    "salary_2019": 108.0,
+    "salary_2020": 101.5,
+    "salary_chg": "−6%",
+    "people_2019": 226,
+    "people_2020": 242,
+    "people_chg": "+7%",
+    "label_gap_px": 127.00537909836066,
+    "logo": "data/logos/5536.png"
+   }
+  ],
+  "min_label_gap_px": 38.2265625,
+  "why": [
+   [
+    "家登",
+    "EUV 光罩盒",
+    "EUV 光罩盒需求 → 約占 2020 營收一半"
+   ]
+  ]
+ },
+ "6_system.jpg": {
+  "overlap": 0,
+  "numbers": 42,
+  "min_font": 30,
+  "num_limit": "放寬（啞鈴圖）",
+  "rows": [
+   {
+    "code": "2353",
+    "name": "宏碁",
+    "salary_2019": 112.2,
+    "salary_2020": 129.6,
+    "salary_chg": "+16%",
+    "people_2019": 1513,
+    "people_2020": 1539,
+    "people_chg": "+2%",
+    "label_gap_px": 141.4373076641266,
+    "logo": "data/logos/2353.png"
+   },
+   {
+    "code": "2377",
+    "name": "微星",
+    "salary_2019": 110.5,
+    "salary_2020": 121.5,
+    "salary_chg": "+10%",
+    "people_2019": 2221,
+    "people_2020": 2651,
+    "people_chg": "+19%",
+    "label_gap_px": 166.7134561840562,
+    "logo": "data/logos/2377.png"
+   },
+   {
+    "code": "2317",
+    "name": "鴻海",
+    "salary_2019": 153.8,
+    "salary_2020": 166.2,
+    "salary_chg": "+8%",
+    "people_2019": 3590,
+    "people_2020": 3567,
+    "people_chg": "−1%",
+    "label_gap_px": 38.2265625,
+    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2317.png"
+   },
+   {
+    "code": "2357",
+    "name": "華碩",
+    "salary_2019": 117.3,
+    "salary_2020": 124.3,
+    "salary_chg": "+6%",
+    "people_2019": 5426,
+    "people_2020": 5716,
+    "people_chg": "+5%",
+    "label_gap_px": 168.9760221277843,
+    "logo": "data/logos/2357.png"
+   },
+   {
+    "code": "4938",
+    "name": "和碩",
+    "salary_2019": 98.9,
+    "salary_2020": 98.7,
+    "salary_chg": "±0%",
+    "people_2019": 7202,
+    "people_2020": 7773,
+    "people_chg": "+8%",
+    "label_gap_px": 262.23703106682296,
+    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/4938.png"
+   },
+   {
+    "code": "3231",
+    "name": "緯創",
+    "salary_2019": 111.4,
+    "salary_2020": 108.5,
+    "salary_chg": "−3%",
+    "people_2019": 7409,
+    "people_2020": 8803,
+    "people_chg": "+19%",
+    "label_gap_px": 212.23062902989443,
+    "logo": "social/tc/queue/20261209_talent_series/logo_src/3231.png"
+   },
+   {
+    "code": "2382",
+    "name": "廣達",
+    "salary_2019": 115.1,
+    "salary_2020": 111.2,
+    "salary_chg": "−3%",
+    "people_2019": 7019,
+    "people_2020": 8295,
+    "people_chg": "+18%",
+    "label_gap_px": 200.68473402696372,
+    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2382.png"
+   },
+   {
+    "code": "2324",
+    "name": "仁寶",
+    "salary_2019": 107.9,
+    "salary_2020": 102.6,
+    "salary_chg": "−5%",
+    "people_2019": 6915,
+    "people_2020": 7991,
+    "people_chg": "+16%",
+    "label_gap_px": 223.15242160023445,
+    "logo": "site/articles/logos/2324.png"
+   },
+   {
+    "code": "2356",
+    "name": "英業達",
+    "salary_2019": 92.0,
+    "salary_2020": 80.9,
+    "salary_chg": "−12%",
+    "people_2019": 4315,
+    "people_2020": 5323,
+    "people_chg": "+23%",
+    "label_gap_px": 279.76856499120754,
+    "logo": "data/logos/2356.png"
+   },
+   {
+    "code": "6669",
+    "name": "緯穎",
+    "salary_2019": 130.2,
+    "salary_2020": 88.1,
+    "salary_chg": "−32%",
+    "people_2019": 603,
+    "people_2020": 1359,
+    "people_chg": "+125%",
+    "label_gap_px": 142.56500036635407,
+    "logo": "social/tc/queue/20261209_talent_series/logo_src/6669.png"
+   }
+  ],
+  "min_label_gap_px": 38.2265625,
+  "why": [
+   [
+    "宏碁",
+    "筆電",
+    "2020 年遠距教學帶旺 Chromebook → EPS 近 10 年新高"
+   ],
+   [
+    "微星",
+    "電競、顯示卡",
+    "2020 年英特爾與 NVIDIA 新品供不應求、板卡漲價 → EPS 創 19 年高"
+   ],
+   [
+    "華碩",
+    "筆電、電競",
+    "2020 年居家辦公、遠距教學 → EPS 創新高"
+   ]
+  ]
+ },
+ "7_next.jpg": {
+  "overlap": 0,
+  "numbers": 0,
+  "min_font": 30,
+  "num_limit": 6
+ }
+}
