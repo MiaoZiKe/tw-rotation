@@ -48,7 +48,21 @@ def ic_salary_growth():
 
 
 A19, A21, GROWTH = ic_salary_growth()
-HEROES = [("半導體人才需求", "+44.4%"), ("IC 設計薪資成長", f"+{GROWTH:.0f}%")]
+# Andy 12-09：「不能只有 IC，是整體」→ 改為四環節（IC 設計、晶圓代工、台廠設備、系統廠）各前十名、
+# 2019 與 2021 兩年都有申報者共 39 家，非主管薪資中位數平均 116.5→153.9 萬，+32%（inner_v7_ep1 名單）。
+def overall_growth():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("v7", str(Path(__file__).resolve().parent / "inner_v7_ep1.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    cs = [c for L in (m.IC10, m.FD10, m.EQ10, m.SYS10) for c, _ in L if 2019 in m.DATA.get(c, {}) and 2021 in m.DATA.get(c, {})]
+    a = sum(m.DATA[c][2019][1] for c in cs) / len(cs)
+    b = sum(m.DATA[c][2021][1] for c in cs) / len(cs)
+    return len(cs), a, b, (b / a - 1) * 100
+
+
+N_ALL, ALL19, ALL21, ALL_G = overall_growth()
+HEROES = [("半導體人才需求", "+44.4%"), ("科技業薪資成長", f"+{ALL_G:.0f}%")]
 
 
 def card2(pg, top, _hero):
