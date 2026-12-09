@@ -1,6 +1,118 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "topics": [
+  {
+   "id": "n_odm_halt_rumor_1209",
+   "cat": "news",
+   "title": "AI 伺服器暫停出貨傳聞：兩家 ODM 為何急澄清",
+   "why": "12-06 兩家伺服器 ODM 先後發重訊否認外媒「輝達要求暫停出貨」報導，但輝達對部分受管制產品的重審確實存在；12-07 台股收跌 5.07%。讀者想問：傳聞是真是假、AI 伺服器供應鏈是需求變差還是合規變嚴（TechNews 12-06、PeopleNews 12-06）。",
+   "score": 5,
+   "format_hint": "兩者",
+   "site_links": [
+    "#industry/ai_server",
+    "#industry/group/ai_server_odm"
+   ],
+   "added": "2026-12-09"
+  },
+  {
+   "id": "n_tpu_asic_shift_1209",
+   "cat": "news",
+   "title": "TPU 訂單傳轉單：ASIC 分工為何牽動博通",
+   "why": "11-20 供應鏈分析師稱 Google 2027 年 TPU 出貨在兩家 ASIC 夥伴間調整（傳聞，Google 與博通未證實），博通當天跌約 11%；博通 12-09 美股盤後公布財報，讀者想問客製 AI 晶片訂單怎麼分、是不是 AI 需求轉弱（StockAnalysis 11-20、UAnalyze 11 月）。",
+   "score": 4,
+   "format_hint": "文章",
+   "site_links": [
+    "#industry/group/ip_asic"
+   ],
+   "added": "2026-12-09"
+  },
+  {
+   "id": "n_highprice_selloff_1209",
+   "cat": "news",
+   "title": "台股單日跌 2,077 點：高價股為何跌最重",
+   "why": "12-07 加權指數收 38,886 點、跌 2,077 點（-5.07%），權值高價股跌幅居前；讀者想問高價股先倒是基本面出事，還是權重與槓桿被一起砍（今周刊 12-07、PeopleNews 12-07）。跟 12-08「急殺隔天反彈」不同，這題講跌幅結構。",
+   "score": 4,
+   "format_hint": "兩者",
+   "site_links": [
+    "#overview",
+    "#flow"
+   ],
+   "added": "2026-12-09"
+  },
+  {
+   "id": "i_nand_contract_1209",
+   "cat": "intro",
+   "title": "NAND 報價怎麼傳：原廠、主控到 SSD 模組廠",
+   "why": "既有 i_dram_contract_1203 只講 DRAM 合約價；NAND 的晶圓價、主控與模組廠庫存節奏不同，讀者常問「快閃記憶體漲價先反映在哪一環」，站內記憶體模組族群頁可對照。",
+   "score": 3,
+   "format_hint": "文章",
+   "site_links": [
+    "#industry/group/memory_module",
+    "#industry/group/nor_niche_memory"
+   ],
+   "added": "2026-12-09"
+  },
+  {
+   "id": "i_power_tariff_1209",
+   "cat": "intro",
+   "title": "電價怎麼傳：發電、輸配電到用電大戶的成本鏈",
+   "why": "AI 機房用電量大增，電價與電網投資成為熱門話題；拆開發電、輸配電設備、電纜到用電大戶，說明電價調整與重電訂單各落在哪一段，站內重電與電線電纜族群頁可對照。",
+   "score": 3,
+   "format_hint": "文章",
+   "site_links": [
+    "#industry/group/heavy_electric",
+    "#industry/group/wire_cable"
+   ],
+   "added": "2026-12-09"
+  },
+  {
+   "id": "i_rate_lifeins_1209",
+   "cat": "intro",
+   "title": "利率怎麼傳到壽險：債券殖利率、避險成本到損益",
+   "why": "央行利率與美債殖利率變動時，讀者常問壽險為何跟著漲跌；拆開保費收入、債券投資、匯率避險到損益認列，講清楚每一段怎麼受利率影響，不排誰受惠。",
+   "score": 3,
+   "format_hint": "文章",
+   "site_links": [
+    "#industry/group/life_fhc"
+   ],
+   "added": "2026-12-09"
+  },
+  {
+   "id": "k_nvme_protocol_1209",
+   "cat": "know",
+   "title": "NVMe 是什麼？SSD 為何改走 PCIe 通道",
+   "why": "文章＋3D 圖：用站內 3D 場景 ssd（M.2 2280 NVMe 切開，#industry/semiconductor/dg/memory_module）；既有 k_ssd、k_ssd_controller、k_pcie5_ssd_heat 講結構與散熱，這題講傳輸協定：佇列數與指令從 SATA 時代怎麼變。",
+   "score": 4,
+   "format_hint": "文章＋3D 圖",
+   "site_links": [
+    "#industry/semiconductor/dg/memory_module"
+   ],
+   "added": "2026-12-09"
+  },
+  {
+   "id": "k_llc_converter_1209",
+   "cat": "know",
+   "title": "LLC 諧振轉換是什麼？伺服器電源的第二關",
+   "why": "文章＋3D 圖：用站內 3D 場景 server_psu（PSU 拆開到晶片核心電壓，#industry/group/server_psu）；接續 k_pfc_psu_1204（第一關 PFC），講第二關怎麼把高壓直流降到 48V／12V、鈦金級效率靠什麼。",
+   "score": 4,
+   "format_hint": "文章＋3D 圖",
+   "site_links": [
+    "#industry/group/server_psu"
+   ],
+   "added": "2026-12-09"
+  },
+  {
+   "id": "k_alignment_layer_1209",
+   "cat": "know",
+   "title": "配向膜是什麼？液晶分子為何會乖乖排隊",
+   "why": "文章＋3D 圖：用站內 3D 場景 panel（TFT-LCD 拆成十三層，#industry/group/panel）；既有液晶、TFT、偏光板、彩色濾光片、背光已各寫一層，配向膜是剩下關鍵的一層，講摩擦配向與光配向。",
+   "score": 3,
+   "format_hint": "文章＋3D 圖",
+   "site_links": [
+    "#industry/group/panel"
+   ],
+   "added": "2026-12-09"
+  },
   {
    "id": "n_openai_rev_miss_1208",
    "cat": "news",
