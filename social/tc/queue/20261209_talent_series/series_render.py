@@ -42,14 +42,27 @@ NAMES = {"3034": "聯詠", "2454": "聯發科", "2330": "台積電", "2354": "�
 
 # ---------------- 共用 ----------------
 
+NAMEMARK = {"6191": "精成", "2385": "群光", "3231": "緯創"}   # 圖上方塊放不下或無標誌素材 → 公司名字標（待補官方 LOGO）
+LOGO_SRC = HERE / "logo_src"   # 由 site/articles/logos/*.svg 轉出的高解析 PNG（來源見 SOURCES.md）
+
+
 def logo(pg, code, x, y, size, parent):
-    if code in LOGO_PLACEHOLDER or not (LOGO_DIR / f"{code}.png").exists():
-        pg.d.rounded_rectangle((x, y, x + size, y + size), 12, fill=(241, 245, 249), outline=GREY_L, width=2)
+    if code in NAMEMARK or not ((LOGO_SRC / f"{code}.png").exists() or (LOGO_DIR / f"{code}.png").exists()):
+        nm = NAMEMARK.get(code, NAMES.get(code, code)[:2])
+        pg.d.rounded_rectangle((x, y, x + size, y + size), 12, fill=WHITE, outline=(203, 213, 225), width=2)
         pg.reg(f"LOGO{code}", parent, (x, y, x + size, y + size))
-        pg.text((x + size / 2, y + size / 2), "待補", F(28 if size >= 60 else 24, 700), GREY, f"LOGO字{code}", f"LOGO{code}", anchor="mm")
+        fs = min(28, int((size - 8) / 2))
+        pg.text((x + size / 2, y + size / 2), nm, F(fs, 900), INK, f"LOGO字{code}", f"LOGO{code}", anchor="mm")
         return
-    im = Image.open(LOGO_DIR / f"{code}.png").convert("RGBA").resize((size, size), Image.LANCZOS)
-    pg.im.paste(im, (int(x), int(y)), im)
+    src = LOGO_SRC / f"{code}.png" if (LOGO_SRC / f"{code}.png").exists() else LOGO_DIR / f"{code}.png"
+    im = Image.open(src).convert("RGBA")
+    bb = im.getbbox()
+    if bb:
+        im = im.crop(bb)
+    r = min(size / im.width, size / im.height)
+    w, h = max(1, int(im.width * r)), max(1, int(im.height * r))
+    im = im.resize((w, h), Image.LANCZOS)
+    pg.im.paste(im, (int(x + (size - w) / 2), int(y + (size - h) / 2)), im)
     pg.reg(f"LOGO{code}", parent, (x, y, x + size, y + size))
 
 
@@ -132,7 +145,8 @@ def hbars(pg, box, rows, vmax, head=None, label_w=300, rh=None, vfont=44):
         pg.reg(f"軌{i}", "長條卡", tr)
         if r.get("v") is not None:
             L = (bx1 - bx0) * r["v"] / vmax
-            pg.d.rounded_rectangle((bx0, cy - 26, bx0 + max(L, 24), cy + 26), 12, fill=r["col"])
+            pg.d.rounded_rectangle((bx0, cy - 26, bx0 + max(L, 24), cy + 26), 12, fill=r["col"],
+                                   outline=INK if r.get("mark") else None, width=5 if r.get("mark") else 0)
         pg.text((x1 - 36, cy), r["txt"], F(vfont, 900), r.get("tcol", r["col"]), f"值{i}", "長條卡", anchor="rm")
 
 
@@ -629,7 +643,7 @@ def ep3_chain(out):
             pg.reg(f"對條{i}{j}", "對照卡", (bx0, yy, bx0 + L, yy + 38))
             pg.text((bx0 + L + 12, yy + 19), f"{v:.1f}", F(28, 900), SUB if j == 0 else E["dk"], f"對值{i}{j}", "對照卡", anchor="lm")
         pg.text((1000, y + 52), ch, F(40, 900), ORANGE_D, f"對變{i}", "對照卡", anchor="rm")
-    read_box(pg, 1064, "怎麼讀", [("漢唐四年 +70%，連五年上升", True), ("起訖年不同，只比方向，不排名次", False)])
+    read_box(pg, 1064, "怎麼讀", [("漢唐 2021→2025 +70%，四次都上升", True), ("起訖年不同，只比方向，不排名次", False)])
     out.append(("x_risers", pg))
 
     pg = inner(0, 0, "ai")
@@ -870,7 +884,7 @@ def ep2():
     items = [("2019", 51297, GREY, "51,297", ""), ("2020", 56831, E["col"], "56,831", ""), ("2021", 65152, E["col"], "65,152", "")]
     columns(pg, (424, 318, 1040, 860), items, 70000, head="台積電全球員工", vfont=32, xfont=30)
     logo(pg, "2330", 952, 346, 56, "柱卡")
-    read_box(pg, 884, "對你代表什麼", [("疫情那幾年，IC 設計給得最多", True), ("台積電兩年多了 1.4 萬人", False),
+    read_box(pg, 884, "對你代表什麼", [("2021 年前三名都是 IC 設計", True), ("台積電兩年多了 1.4 萬人", False),
                                      ("下一集：AI 來了，誰追上來？", True), ("留言「人才變化」，私訊完整對照表", False)], y1=1310)
     out.append(("7_scale", pg))
     return out
@@ -903,7 +917,7 @@ def ep3():
     out.append(("2_tsmc", pg))
 
     pg = inner(3, T, "ai")
-    title(pg, "差距從 46% 縮到 89%", "台積電÷聯發科・非主管薪資中位數，本站計算")
+    title(pg, "比例從 46% 升到 89%", "台積電÷聯發科・非主管薪資中位數，本站計算")
     items = [("2019", 68, GREY, "68%", ""), ("2020", None, GREY, "", "查無"), ("2021", 46, GREY, "46%", ""),
              ("2022", 65, GREY, "65%", ""), ("2023", 73, E["col"], "73%", ""), ("2024", 77, E["col"], "77%", ""),
              ("2025", 89, E["col"], "89%", "")]
@@ -937,20 +951,20 @@ def ep3():
     pg = inner(5, T, "ai")
     title(pg, "2025 年，誰給多少", "2025 年度・非主管薪資中位數，本站挑 8 家")
     hbars(pg, (40, 318, 1040, 1096), [
-        dict(code="2454", label="聯發科", v=355.2, txt="355.2", col=GREY, tcol=SUB),
-        dict(code="5269", label="祥碩", v=337.4, txt="337.4", col=ORANGE, tcol=ORANGE_D),
+        dict(code="2454", label="聯發科", v=355.2, txt="355.2", col=MTK_C, tcol=ORANGE_D),
+        dict(code="5269", label="祥碩", v=337.4, txt="337.4", col=GREY, tcol=INK, mark=True),
         dict(code="2379", label="瑞昱", v=319.3, txt="319.3", col=GREY, tcol=SUB),
-        dict(code="2330", label="台積電", v=316.2, txt="316.2", col=ORANGE, tcol=ORANGE_D),
+        dict(code="2330", label="台積電", v=316.2, txt="316.2", col=TSMC_C, tcol=INK, mark=True),
         dict(code="3034", label="聯詠", v=265.2, txt="265.2", col=GREY, tcol=SUB),
-        dict(code="8299", label="群聯", v=246.9, txt="246.9", col=ORANGE, tcol=ORANGE_D),
+        dict(code="8299", label="群聯", v=246.9, txt="246.9", col=GREY, tcol=INK, mark=True),
         dict(code="6669", label="緯穎", v=227.0, txt="227.0", col=GREY, tcol=SUB),
-        dict(code="2317", label="鴻海", v=202.8, txt="202.8", col=GREY, tcol=SUB)],
+        dict(code="2317", label="鴻海", v=202.8, txt="202.8", col=GREY, tcol=INK, mark=True)],
         380, head="單位：萬元／年；群聯為上櫃", vfont=40)
-    read_box(pg, 1120, "怎麼讀", [("橘色＝本集點名、中位數上升的公司", True)])
+    read_box(pg, 1120, "怎麼讀", [("粗黑框＝本集點名、中位數上升的公司", True)])
     out.append(("5_rank2025", pg))
 
     pg = inner(6, T, "ai")
-    title(pg, "AI 這三年，中位數漲最多：祥碩", "2022～2025 年度・非主管薪資中位數")
+    title(pg, "AI 這三年，祥碩中位數 +79%", "2022～2025 年度・非主管薪資中位數")
     items = [("2022", 188.2, GREY, "188.2", ""), ("2023", 205.4, E["col"], "205.4", ""),
              ("2024", 248.6, E["col"], "248.6", ""), ("2025", 337.4, E["col"], "337.4", "")]
     columns(pg, (40, 318, 640, 900), items, 360, head="祥碩", name="祥碩卡", vfont=32, xfont=28)
@@ -968,11 +982,11 @@ def ep3():
              ("2022", None, GREY, "", "查無"), ("2023", 77045, E["col"], "7.7萬", ""), ("2024", 84512, E["col"], "8.5萬", ""),
              ("2025", 91487, E["col"], "9.1萬", "")]
     columns(pg, (40, 318, 1040, 740), items, 100000, head="台積電", name="台積卡", vfont=30, xfont=28)
-    logo(pg, "2330", 952, 342, 56, "台積卡")
+    logo(pg, "2330", 916, 334, 92, "台積卡")
     items = [("2021", 4725, GREY, "4,725", ""), ("2022", None, GREY, "", "查無"), ("2023", 7257, E["col"], "7,257", ""),
              ("2024", 10635, E["col"], "10,635", "")]
     columns(pg, (40, 760, 1040, 1110), items, 12000, head="緯穎", name="緯穎卡", vfont=30, xfont=28, base_pad=56)
-    logo(pg, "6669", 952, 784, 56, "緯穎卡")
+    logo(pg, "6669", 916, 776, 92, "緯穎卡")
     read_box(pg, 1130, "怎麼讀", [("台積電 6 年 +78%，緯穎 3 年 +125%", True)], y1=1310)
     out.append(("7_headcount", pg))
 
@@ -999,7 +1013,7 @@ def ep3():
     pg.text((110, 800), "報告估人才缺口", F(34, 700), INK, "缺口標", "缺口框", anchor="lm")
     pg.text((970, 800), "19.3 萬", F(44, 900), ORANGE_D, "缺口值", "缺口框", anchor="rm")
     read_box(pg, 884, "對你代表什麼", [("職缺往半導體走，軟體網路降溫", True), ("這是徵才數，不是在職人數", False),
-                                     ("下一集總結：三波浪潮後，下一個在哪？", True), ("留言「人才變化」，私訊完整對照表", False)], y1=1310)
+                                     ("下一集總結：下一個人才缺口在哪？", True), ("留言「人才變化」，私訊完整對照表", False)], y1=1310)
     out.append(("8_demand", pg))
     return out
 
@@ -1060,7 +1074,7 @@ def ep4():
     plot = (80, 350, 1000, 980)
     pg.reg("象限區", "象限卡", plot)
     px0, py0, px1, py1 = 190, 360, 990, 900
-    X = lambda v: px0 + (px1 - px0) * (v - 160) / (460 - 160)  # noqa: E731
+    X = lambda v: px0 + (px1 - px0) * (v - 160) / (560 - 160)  # noqa: E731
     Y = lambda p: py1 - (py1 - py0) * (p + 45) / (80 + 45)  # noqa: E731
     pg.d.rectangle((px0, py0, X(300), Y(0)), fill=(255, 247, 237))
     pg.d.rectangle((X(300), Y(0), px1, py1), fill=(241, 245, 249))
@@ -1074,8 +1088,8 @@ def ep4():
     pg.text((px0 + 10, 924), "← 2021 中位數低", F(28, 700), SUB, "軸x1", "象限區")
     pg.text((px1 - 10, 924), "2021 中位數高 →", F(28, 700), SUB, "軸x2", "象限區", anchor="ra")
     pts = [("2330", "台積電 +71%", 185.1, 70.8, "r", 0), ("2317", "鴻海 +11%", 182.9, 10.9, "r", 0),
-           ("2379", "瑞昱 -2%", 327.0, -2.4, "r", -34), ("2454", "聯發科 -11%", 399.2, -11.0, "l", 0),
-           ("3034", "聯詠 -34%", 401.8, -34.0, "l", 0)]
+           ("2379", "瑞昱 -2%", 327.0, -2.4, "r", 0), ("2454", "聯發科 -11%", 399.2, -11.0, "r", 40),
+           ("3034", "聯詠 -34%", 401.8, -34.0, "r", 10)]
     for i, (code, s_, x, y, side, dy) in enumerate(pts):
         cx, cy = X(x), Y(y)
         pg.d.ellipse((cx - 10, cy - 10, cx + 10, cy + 10), fill=ORANGE if y > 0 else GREY)
@@ -1083,6 +1097,8 @@ def ep4():
         uw = 48 + 10 + tw
         ux0 = cx + 20 if side == "r" else cx - 20 - uw
         uy = cy + dy
+        if dy:
+            pg.d.line((cx, cy, ux0 - 6, uy), fill=GREY, width=2)
         pg.d.rounded_rectangle((ux0 - 6, uy - 30, ux0 + uw + 6, uy + 30), 12, fill=WHITE)
         pg.reg(f"點單元{i}", "象限區", (ux0 - 6, uy - 30, ux0 + uw + 6, uy + 30))
         logo(pg, code, ux0, uy - 24, 48, f"點單元{i}")

@@ -19,7 +19,7 @@ NAMES = {"3034": "聯詠", "2454": "聯發科", "2330": "台積電", "2354": "�
          "2404": "漢唐", "7769": "鴻勁", "3131": "弘塑", "6223": "旺矽", "2385": "群光", "2308": "台達電", "6191": "精成科",
          "2382": "廣達", "2357": "華碩", "2377": "微星", "2303": "聯電", "2324": "仁寶", "3231": "緯創", "4938": "和碩",
          "2356": "英業達", "6526": "達發", "3711": "日月光投控", "6239": "力成", "2449": "京元電子", "3017": "奇鋐"}
-NO_LOGO = {"6191", "3231", "2385"}
+NO_LOGO = {"6191", "2385"}
 CAL = "口徑：證交所／櫃買中心「非擔任主管職務之全時員工薪資」中位數，萬元／年；年度＝薪資所屬年度。"
 
 
@@ -32,7 +32,9 @@ def img(p, w=720):
 
 
 def logo64(code):
-    p = REPO / "data" / "logos" / f"{code}.png"
+    p = HERE / "logo_src" / f"{code}.png"
+    if not p.exists():
+        p = REPO / "data" / "logos" / f"{code}.png"
     if code in NO_LOGO or not p.exists():
         return None
     return base64.b64encode(p.read_bytes()).decode()
@@ -49,7 +51,7 @@ def stocks(codes):
     out = []
     for c in codes:
         lg = logo64(c)
-        li = f'<img src="data:image/png;base64,{lg}" alt="{NAMES[c]} LOGO">' if lg else '<span class="ph">LOGO 待補</span>'
+        li = f'<img src="data:image/png;base64,{lg}" alt="{NAMES[c]} LOGO">' if lg else f'<span class="ph">{NAMES[c][:2]}</span>'
         out.append(f'<a class="stock" href="{SITE}#stock/{c}" target="_blank" rel="noopener">{li}<b>{NAMES[c]}</b><i>{c}</i></a>')
     return '<p class="sub"><b>相關公司（查資料用，非投資建議）</b></p><div class="stocks">' + "".join(out) + "</div>"
 
@@ -72,8 +74,8 @@ main{max-width:760px;margin:0 auto;padding:24px 16px 80px}h1{font-size:26px;line
 p{margin:8px 0}.sub{color:var(--sub);font-size:14px}figure{margin:12px 0}figure img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
 figcaption{font-size:13px;color:var(--sub)}.stocks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .stock{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;color:var(--ink);text-decoration:none}
-.stock img{width:32px;height:32px;object-fit:contain;background:#fff;border-radius:6px}.stock i{color:var(--sub);font-style:normal;font-size:13px}
-.ph{display:inline-block;width:32px;height:32px;border-radius:6px;background:#e2e8f0;color:#64748b;font-size:10px;line-height:32px;text-align:center}
+.stock img{height:32px;max-width:90px;object-fit:contain;background:#fff;border-radius:6px}.stock i{color:var(--sub);font-style:normal;font-size:13px}
+.ph{display:inline-block;width:32px;height:32px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;color:#0f172a;font-weight:900;font-size:11px;line-height:30px;text-align:center}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .kpi .v{font-size:24px;font-weight:900;color:var(--or)}.kpi .l{font-size:13px;color:var(--sub)}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
 td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.note{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--sub)}"""
@@ -161,7 +163,7 @@ EP["ep2_covid"] = ("科技人才變化-2　疫情（2020～2022）：疫情那�
          img="9_five.jpg", codes=["2382", "2324", "3231", "4938", "2356"]),
     dict(h="台積電還在追", p=["台積電 2019 年 159.6、2021 年 185.1、2022 年 243.5 萬；對聯發科的比例 68%→46%→65%。"],
          img="6_chase.jpg", codes=["2330", "2454"]),
-    dict(h="公司更賺，人也更多；對你代表什麼", p=["台積電全球員工 2019 年底 51,297 → 2020 年 56,831 → 2021 年 65,152 人，兩年多 1.4 萬人。疫情那幾年 IC 設計給最多，但高點不一定延續；換工作時看多年。下一集：AI 來了，誰追上來？"],
+    dict(h="公司更賺，人也更多；對你代表什麼", p=["台積電全球員工 2019 年底 51,297 → 2020 年 56,831 → 2021 年 65,152 人，兩年多 1.4 萬人。2021 年前三名都是 IC 設計，但高點不一定延續；換工作時看多年。下一集：AI 來了，誰追上來？"],
          img="10_scale.jpg", kpi=[("5.02 兆", "2021 上市公司稅前淨利"), ("+74.03%", "年增"), ("65,152 人", "台積電 2021 年底")]),
 ], [S21, S22, S23, S25,
     ("2022 非主管平均數（五哥）", "經濟日報 2023-11-21，104 轉載 https://blog.104.com.tw/quanta-raises-salary-by-6-for-all-employees/", "中"),
@@ -178,11 +180,11 @@ EP["ep3_ai"] = ("科技人才變化-3　AI 爆發（2023～2025）：AI 來了�
     dict(h="2025 年六個環節一張看（上市為主）", p=["IC 設計 265.2～355.2；晶圓代工台積電 316.2；設備材料旺矽 150.1～鴻勁 266.7；供應商鴻準 166.3～群光 192.0；系統廠華碩 153.9～緯穎 227.0 萬。封測：日月光投控、力成、京元電子都沒進上市前 30（該榜第 30 名為 171.3 萬）；若有申報，本站依名次推論低於此數，不是公司公布的數字，確切數字本次查無。IC 設計區間只含上市公司，未含上櫃（上櫃榜第 30 名為 145.6 萬）；旺矽、弘塑為上櫃。",
                                      "聯電 2025 年同樣未進上市前 30；聯電最近查得到的是 2022 年 165.6 萬（上市第 27）。"],
          img="8_range2025.jpg", codes=["2454", "3034", "2330", "7769", "6223", "2385", "2354", "2357", "6669", "3711", "6239", "2449", "2303"]),
-    dict(h="IC 設計以外的上升者", p=["漢唐（本站歸類為設備材料；104 職場力列其他電子業）119.0→202.4（2021→2025，+70%，連五年上升）；群光 148.2→192.0（+30%）；廣達 149.0→171.6（2024→2025，+15%）；鴻海 182.9→202.8（+11%）；台達電 154.3→166.5（2024→2025，+8%）。起訖年不同，只比方向。"],
+    dict(h="IC 設計以外的上升者", p=["漢唐（本站歸類為設備材料；104 職場力列其他電子業）119.0→202.4（2021→2025，+70%，四次都上升年上升）；群光 148.2→192.0（+30%）；廣達 149.0→171.6（2024→2025，+15%）；鴻海 182.9→202.8（+11%）；台達電 154.3→166.5（2024→2025，+8%）。起訖年不同，只比方向。"],
          img="9_risers.jpg", codes=["2404", "2385", "2382", "2317", "2308"]),
-    dict(h="人數和薪資，有沒有關係？", p=["從圖上 9 家看不出「人多就給得少」：台積電人多、中位數也高。樣本是本站挑選，不是完整名單。2025 年非主管人數：台積電 74,988、台達電 13,046、聯發科 11,823、廣達 10,886、華碩 7,237、鴻海 4,096、群聯 3,917、旺矽 1,955、緯穎 1,296、漢唐 838、鴻勁 602、弘塑 219 人。人數是上市公司本身申報，不是集團全球人數。"],
+    dict(h="人數和薪資，有沒有關係？", p=["從圖上 9 家看不出「人多就給得少」：台積電人多、中位數也高。樣本是本站挑選，不是完整名單。圖上 9 家的 2025 年非主管人數：台積電 74,988、台達電 13,046、聯發科 11,823、廣達 10,886、鴻海 4,096、緯穎 1,296、漢唐 838、鴻勁 602、弘塑 219 人；另有華碩 7,237、群聯 3,917、旺矽 1,955 人未畫在圖上。人數是上市公司本身申報，不是集團全球人數。"],
          img="10_scatter.jpg", codes=["2330", "2308", "2454", "2382", "2357", "2317", "8299", "6223", "6669", "2404", "7769", "3131"]),
-    dict(h="AI 這三年漲最多的公司與記憶體廠", p=["祥碩 188.2→337.4（2022→2025，+79%）；群聯 213.7→246.9（+15.5%，上櫃第 7）。華邦電 2022～2024 年都沒進上市前 30。記憶體需求上升，TrendForce 歸因於 AI 推論與資料中心；「文字轉影片帶動記憶體廠」查無資料，不寫因果。",
+    dict(h="AI 這三年中位數上升的公司與記憶體廠", p=["祥碩 188.2→337.4（2022→2025，+79%）；群聯 213.7→246.9（+15.5%，上櫃第 7）。華邦電 2022～2024 年都沒進上市前 30。記憶體需求上升，TrendForce 歸因於 AI 推論與資料中心；「文字轉影片帶動記憶體廠」查無資料，不寫因果。",
                                     "另一個口徑（全體員工平均薪資，含主管）：奇鋐 2025 年 391.0 萬、641 人，電腦及週邊設備業第一；它的非主管中位數未進上市前 30。兩個口徑不能並排比。"],
          img="6_darkhorse.jpg", codes=["5269", "8299", "2344", "3017"]),
     dict(h="2025 年一覽與人數變化", p=["台積電全球員工 51,297（2019）→91,487（2025），+78%；緯穎 4,725（2021）→10,635（2024），+125%。"],
