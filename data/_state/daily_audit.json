@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-09T20:04:04+08:00",
-  "today": "2026-12-09",
+  "checked_at": "2026-12-10T02:23:19+08:00",
+  "today": "2026-12-10",
   "expected_price_date": "2026-12-09",
   "is_trading_day": true,
   "summary": {
-    "fail": 3,
-    "pending": 1,
+    "fail": 2,
+    "pending": 2,
     "ok": 2,
     "skip": 0,
     "disabled": 2
@@ -14,21 +14,17 @@
     {
       "id": "premarket",
       "name": "盤前消息（交易日 08:40 前）",
-      "status": "fail",
+      "status": "pending",
       "gates": {
         "run": {
-          "ok": true,
-          "why": "social-live 今天有成功執行 16 次",
-          "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48295649351",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48292112840",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48286978762"
-          ],
+          "ok": false,
+          "why": "social-live 窗口內沒有成功的執行（找到 0 次）",
+          "evidence": [],
           "busy": false,
           "hard": false
         },
         "content": {
-          "ok": true,
+          "ok": false,
           "why": "盤前消息日期 2026-12-09、5 則",
           "evidence": [
             "2026-12-09"
@@ -38,27 +34,18 @@
         },
         "publish": {
           "ok": false,
-          "why": "GitHub Pages（備援） 部署到 0af2541，還沒包含最新資料；Cloudflare 主站 部署到 0af2541，還沒包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 4989596，還沒包含最新資料；Cloudflare 主站 部署到 4989596，還沒包含最新資料",
           "evidence": [
-            "0af25417d3d3b570caccc0a4fd5e68c75537e87c",
-            "0af25417d3d3b570caccc0a4fd5e68c75537e87c"
+            "4989596d44f48b8e3a9806e843ab5c117a3d9fc8",
+            "4989596d44f48b8e3a9806e843ab5c117a3d9fc8"
           ],
           "busy": false,
           "hard": false,
           "cf_ok": false
         }
       },
-      "deadline": "2026-12-09T08:40:00+08:00",
-      "remedy": {
-        "action": "dispatch",
-        "workflow": "social-live.yml",
-        "inputs": {
-          "kind": "premarket",
-          "dry_run": "false",
-          "force": "false"
-        }
-      },
-      "remedy_note": "已派出 social-live.yml（今天第 1 次）"
+      "deadline": "2026-12-10T08:40:00+08:00",
+      "remedy": null
     },
     {
       "id": "postmarket",
@@ -66,18 +53,14 @@
       "status": "pending",
       "gates": {
         "run": {
-          "ok": true,
-          "why": "daily.yml 今天有成功執行 4 次",
-          "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48272525981",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48264113711",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48253739064"
-          ],
+          "ok": false,
+          "why": "daily.yml 窗口內沒有成功的執行（找到 0 次）",
+          "evidence": [],
           "busy": false,
           "hard": false
         },
         "content": {
-          "ok": true,
+          "ok": false,
           "why": "盤後消息日期 2026-12-09、5 則",
           "evidence": [
             "2026-12-09"
@@ -87,17 +70,17 @@
         },
         "publish": {
           "ok": false,
-          "why": "GitHub Pages（備援） 部署到 0af2541，還沒包含最新資料；Cloudflare 主站 部署到 0af2541，還沒包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 4989596，還沒包含最新資料；Cloudflare 主站 部署到 4989596，還沒包含最新資料",
           "evidence": [
-            "0af25417d3d3b570caccc0a4fd5e68c75537e87c",
-            "0af25417d3d3b570caccc0a4fd5e68c75537e87c"
+            "4989596d44f48b8e3a9806e843ab5c117a3d9fc8",
+            "4989596d44f48b8e3a9806e843ab5c117a3d9fc8"
           ],
           "busy": false,
           "hard": false,
           "cf_ok": false
         }
       },
-      "deadline": "2026-12-09T21:40:00+08:00",
+      "deadline": "2026-12-10T21:40:00+08:00",
       "remedy": null
     },
     {
@@ -109,7 +92,7 @@
           "ok": false,
           "why": "daily.yml price／full 輪失敗（失敗步驟：Run actions/deploy-pages@v4），之後沒有成功的一輪",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48283250605"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48314585665"
           ],
           "busy": false,
           "hard": true,
@@ -132,8 +115,8 @@
           "deadline": "2026-12-09 17:15:00+08:00"
         },
         "margin": {
-          "ok": false,
-          "why": "融資券 2026-12-08（應有 2026-12-09）",
+          "ok": true,
+          "why": "融資券 2026-12-09（應有 2026-12-09）",
           "evidence": [],
           "busy": false,
           "hard": false,
@@ -188,7 +171,7 @@
         },
         "etf_screen": {
           "ok": false,
-          "why": "主站讀不到 ETF 檔（HTTP Error 403: Forbidden）；備援：ETF 頁 2026-12-09／成分股 2026-12-08（應有 2026-12-09）",
+          "why": "主站讀不到 ETF 檔（HTTP Error 403: Forbidden）；備援：ETF 頁 2026-12-09／成分股 2026-12-09（應有 2026-12-09）",
           "evidence": [],
           "busy": false,
           "hard": false,
@@ -196,10 +179,10 @@
         },
         "publish": {
           "ok": false,
-          "why": "GitHub Pages（備援） 部署到 0af2541，還沒包含最新資料；Cloudflare 主站 部署到 0af2541，還沒包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 4989596，還沒包含最新資料；Cloudflare 主站 部署到 4989596，還沒包含最新資料",
           "evidence": [
-            "0af25417d3d3b570caccc0a4fd5e68c75537e87c",
-            "0af25417d3d3b570caccc0a4fd5e68c75537e87c"
+            "4989596d44f48b8e3a9806e843ab5c117a3d9fc8",
+            "4989596d44f48b8e3a9806e843ab5c117a3d9fc8"
           ],
           "busy": false,
           "hard": false,
@@ -214,7 +197,7 @@
           "phase": "full"
         }
       },
-      "remedy_note": "本輪不派：daily.yml 已有 1 個排隊／執行中的 run，不疊上去"
+      "remedy_note": "已派出 daily.yml（今天第 1 次）"
     },
     {
       "id": "close_post",
@@ -305,17 +288,17 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "pages.yml 今天有成功執行 27 次",
+          "why": "pages.yml 今天有成功執行 25 次",
           "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48301213218",
             "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48280193956",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48272444375",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48262575802"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48272444375"
           ],
           "busy": false,
           "hard": false
         },
         "content": {
-          "ok": false,
+          "ok": true,
           "why": "價量／法人／融資券／來源健康（同每日資料關卡）",
           "evidence": [],
           "busy": false,
@@ -324,10 +307,10 @@
         },
         "publish": {
           "ok": false,
-          "why": "GitHub Pages（備援） 部署到 0af2541，還沒包含最新資料；Cloudflare 主站 部署到 0af2541，還沒包含最新資料",
+          "why": "GitHub Pages（備援） 部署到 4989596，還沒包含最新資料；Cloudflare 主站 部署到 4989596，還沒包含最新資料",
           "evidence": [
-            "0af25417d3d3b570caccc0a4fd5e68c75537e87c",
-            "0af25417d3d3b570caccc0a4fd5e68c75537e87c"
+            "4989596d44f48b8e3a9806e843ab5c117a3d9fc8",
+            "4989596d44f48b8e3a9806e843ab5c117a3d9fc8"
           ],
           "busy": false,
           "hard": false,
@@ -340,31 +323,21 @@
         "workflow": "pages.yml",
         "inputs": {}
       },
-      "remedy_note": "已派出 pages.yml（今天第 2 次）"
+      "remedy_note": "已派出 pages.yml（今天第 1 次）"
     }
   ],
   "errors": [],
   "remedies": {
     "website": {
-      "date": "2026-12-09",
-      "count": 2,
+      "date": "2026-12-10",
+      "count": 1,
       "attempts": [
         {
-          "at": "2026-12-09T04:33:47+08:00",
+          "at": "2026-12-10T02:23:19+08:00",
           "workflow": "pages.yml",
           "inputs": {},
           "ok": true,
-          "msg": "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48155274042",
-          "run_id": 48155274042,
-          "run_status": "completed",
-          "run_conclusion": "cancelled"
-        },
-        {
-          "at": "2026-12-09T20:04:04+08:00",
-          "workflow": "pages.yml",
-          "inputs": {},
-          "ok": true,
-          "msg": "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48297828802",
+          "msg": "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48373286626",
           "run_id": null,
           "run_status": null,
           "run_conclusion": null
@@ -392,9 +365,22 @@
       ]
     },
     "data": {
-      "date": "2026-12-09",
-      "count": 0,
-      "attempts": []
+      "date": "2026-12-10",
+      "count": 1,
+      "attempts": [
+        {
+          "at": "2026-12-10T02:23:19+08:00",
+          "workflow": "daily.yml",
+          "inputs": {
+            "phase": "full"
+          },
+          "ok": true,
+          "msg": "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48373281696",
+          "run_id": null,
+          "run_status": null,
+          "run_conclusion": null
+        }
+      ]
     }
   }
 }
