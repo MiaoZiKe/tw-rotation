@@ -89,3 +89,10 @@ Andy 12-09 新結構原話：「第一篇應該就是中美貿易，封面就這
 - 等 Andy 決定三件事：①封面方向 1／2／3 或併用；②接受拆頁到 11～12 頁或守原頁數；③封面鉤子縮到 64（或 80）與色系改同一藍色漸深。另待：總結篇保留（放第 5 篇）與否、第 4 篇 AI Agent 補查或改名「推理模型與文字生影片」、封面實景照有無。
 - 仍未完成：改版出圖、LOGO（官網被擋、維基限流，候選與查無清單見 logo_official/SOURCES.md）、三方複審、發文前回原文核對（財政部新聞稿、台積電法說、輝達 2023-05-24 新聞稿、104 報告）。
 - Andy 規定：做完他說 OK 才交棒；到上限先回報問他。本棒已到線，已回報待他回覆。
+
+## 12-09 晚 第五棒狀態（v3 四篇完稿草稿，等 Andy 審）
+- 系列名改「近年台灣科技發展」；封面定稿候選＝research/cover_v15/（階段圖塊方案 A，Andy 選定）；版型史 v4→v15 見 research/cover_v*.py 與 cover_v13_plan.md、cover_v12_plan.md。
+- 內頁 v3：共用元件 research/inner_v3_kit.py（說明 inner_v3_kit_README.md）＋各篇 research/inner_v3_ep1～4.py；成品 ep1_v3（11 頁）、ep2_v3（11 頁）、ep3_v3（11 頁）、ep4_v3（10 頁＋10_summary_B_backup.jpg），各附 post.md（draft、2099 排程、留言關鍵字「科技發展」）、ai_review.md、overlap_report.json、contact_sheet.jpg；全部 audit 通過；圖已全部傳 Andy 預覽。
+- 查核底稿：research/why_tradewar.md（中美貿易起因）、check_53146.md（53,146 口徑）。
+- 待 Andy 決定：留言關鍵字「科技發展」或「人才變化」；總結篇保留與否（ep4 最後頁 A／B）；LOGO 缺（中興、華為、中芯、DeepSeek、輝達高解析）；第 2 篇「8 吋代工」用字；第 3 篇緯穎員工數是否保留。
+- 未完成：art-director／finance-content-editor／legal-compliance 三方複審；發文前回原文核對（財政部、台積電法說、輝達 2023-05-24、104 報告、聯電稼動率）；dm_build.py 私訊文章尚未改成 v3 內容。全部 draft、不排程、不發出。
