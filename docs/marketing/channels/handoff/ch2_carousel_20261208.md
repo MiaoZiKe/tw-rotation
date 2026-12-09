@@ -57,3 +57,4 @@ Andy 12-09 原話：「做出這四篇，記得需要含蓋的統計，不只有
   4. 三方複審：art-director 只需看 ep3 p5、ep4 p4 與 LOGO 修改處；finance-content-editor、legal-compliance 待主控派。
   5. features.js 第 126 行（收費後個股卡投顧法疑慮）交主控，未動。
 - 狀態：全部 draft、未排程、未發出。第四棒到此收尾，無進行中工作。
+- Andy 12-09 補規定：「若前一棒有圖或是檔案，交棒後要附上」。接手棒須把前一棒的圖與檔案隨交棒一併傳給 Andy（SendUserFile）。本棒已補傳：總覽 HTML、四篇封面、article_review.md；全部 39 張圖在 social/tc/queue/20261209_talent_series/ep1～ep4 資料夾。
