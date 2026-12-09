@@ -7,7 +7,7 @@ platforms: ig, threads
 images: 1_cover.jpg, 2_shift.jpg, 3_ic_design.jpg, 4_foundry.jpg, 5_equipment.jpg, 6_system.jpg, 7_next.jpg
 title: 近年台灣科技發展 EP1：中美貿易戰開打，客戶為何轉單台灣？
 hook_type: 提問
-dm_keyword: 科技發展
+dm_keyword:
 ---
 
 > Andy 12-09 確認 v11 並指示排 12/10 12:00 發文（status 由本次依 Andy 指示改為 approved）。
