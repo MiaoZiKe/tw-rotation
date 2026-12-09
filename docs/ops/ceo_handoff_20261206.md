@@ -126,3 +126,9 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - 讀這段＋上一段（15:25）即可接續。⑤現役第十六棒 VTRMnk（選股 v2 合 main 中，交件時會一併詳述 P 項）；⑤十五棒 VSbhNQ 已封存。
 - Andy 16:2x 問「待決四項詳細說明」→ 已答：連接器（connector_trim HTML 第三節）、P 項（交十六棒寫詳細）、②候選題 1～4 與輪播四項（docs/marketing/channels/tc/andy_pending_20261207.html）。Andy 回覆後：②的答案轉 ②二十棒 VVVKDu 執行。
 - /clear 首試：清完後確認①本檔與 git log 在②5 個排程（trig_0194f2…等）仍綁 session_018gakVTMDm63tHfS8BtRNRj③前文實際值，寫進 andy_comm_rules 〇之一。
+
+## 12-09 15:20 總主控 VTV8kU（session_018gakVTV8kU1PDnncBWiEsB）接手
+- 舊 VTMDm6 前文 32 萬超限、Andy 未 /clear → 依換棒雙軌開新室；舊室已封存。5 排程改綁：trig_01KKcN（Token 15:17）、0185vt（維修監工 21:47）、01WbRF（備份 23:23）、01BhXN（週報 週六 10:23）、0135SH（Meta 權杖 12-17）；舊 5 條已停用；登記表 68b3978c。
+- 12-09 Token 每日檢查（舊室沒跑）已派 resource-auditor 補跑，結果補記於下。
+- ②：Andy 12-09 白天仍未上線 → 已開②主控第二十一棒 session_018gakVRd6fweXUt4LF1TDpR，由它改綁②四排程（含 18:15 Meta 規則提醒 trig_01NTZJ）、開②輪播第四棒、封存二十棒與輪播三棒；12-11 07:00 前只換棒不開新題。⑤十六棒 VTRMnk、用量監工十三棒 VRyZyi 已通知新 id。
+- 待 Andy：連接器關閉（只留 Google 雲端硬碟）；P 項（選股回測區圈出不滿意處或回「結案」）；②候選題 1～4、輪播四項、輪播封面 A/B；IG「科技-顯影」Meta 規則補套＋4 位漏私訊者手動補發；Actions 擴充等「Actions 做 1、2、3」；備份改 Actions 等「備份改 Actions」（需 Google 金鑰）；資料健檢檔 last_ok_date 停在 12-07 待查。
