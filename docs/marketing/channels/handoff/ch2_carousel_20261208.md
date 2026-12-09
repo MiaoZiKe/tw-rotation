@@ -35,3 +35,11 @@ Andy 12-08 深夜原話：「A 我很喜歡，但是幫我再多點變化…需�
 - 兩個前提照實寫成反轉題（瑞鼎 2022 第 3；2019 台積電＝聯發科 68%，12-09 補到第二來源）。記憶體因果不寫。
 - 重疊檢查 29 張全無；三方審核為頻道負責人照清單自審（子執行緒無派子 agent 工具），⚠️ 正式三個子 agent 複審待②主控派。
 - 待補：主計總處分業人數序列、台積電與緯穎 2022 員工數、三家 LOGO 過小與兩家待核、私訊文章正文、dm_config 關鍵字（核准時登記）。全部 status: draft、scheduled_at 2099，資料夾在第二層不會被 tc_post.py 掃到；未排程、未發出。
+## 12-09 供應鏈擴充（tc-channel-lead 第二輪）
+Andy 12-09 原話：「做出這四篇，記得需要含蓋的統計，不只有在 IC 設計，還有半導體中下游、Vender 和系統廠」。
+- 四篇新增 10 頁（ep1 +2、ep2 +3、ep3 +3、ep4 +2，共 39 張，重疊檢查全無）；ep4 有六環節 × 三時期矩陣與黑馬／落後名單。
+- 數字底稿：social/tc/queue/20261209_talent_series/chain_data.md（來源代號 A19～A25、查無清單、查過什麼）。封測三期中位數查無，2025 以「未進上市前 30（≤171.3）」表示。
+- 私訊完整文章：四篇 dm_article.html（dm_build.py 產生）。
+- 三方審核請求：review_request.md，⚠️ 待②主控派 art-director、finance-content-editor、legal-compliance。
+- 總覽 HTML 已更新（新增頁縮圖、跨環節摘要）。仍不排程、不發出。
+- 待補：goodinfo.tw／salary.tw／disp.cc 本環境連不到，完整逐年各公司數字要開放網站或在 GitHub Actions 抓官方彙總表；LOGO 精成科、緯創、群光待補。

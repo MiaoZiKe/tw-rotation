@@ -42,6 +42,11 @@ NAMES = {"3034": "聯詠", "2454": "聯發科", "2330": "台積電", "2354": "�
 # ---------------- 共用 ----------------
 
 def logo(pg, code, x, y, size, parent):
+    if code in LOGO_PLACEHOLDER or not (LOGO_DIR / f"{code}.png").exists():
+        pg.d.rounded_rectangle((x, y, x + size, y + size), 12, fill=(241, 245, 249), outline=GREY_L, width=2)
+        pg.reg(f"LOGO{code}", parent, (x, y, x + size, y + size))
+        pg.text((x + size / 2, y + size / 2), "待補", F(28 if size >= 60 else 24, 700), GREY, f"LOGO字{code}", f"LOGO{code}", anchor="mm")
+        return
     im = Image.open(LOGO_DIR / f"{code}.png").convert("RGBA").resize((size, size), Image.LANCZOS)
     pg.im.paste(im, (int(x), int(y)), im)
     pg.reg(f"LOGO{code}", parent, (x, y, x + size, y + size))
@@ -60,7 +65,12 @@ def dashed(pg, pts, col, w=6, dash=22, gap=14):
             t += dash + gap
 
 
-def inner(idx, total, era):
+CUR = {"i": 1, "T": 0}
+
+
+def inner(_idx, _total, era):
+    CUR["i"] += 1
+    idx, total = CUR["i"], CUR["T"]
     pg = Page(idx, total)
     E = ERAS[era]
     s = f"{idx} / {total}"
@@ -336,10 +346,347 @@ def draw_sum(pg):
             pg.text((x + 105, 610), "看預測", F(30, 700), ORANGE_D, "下一說b", "下一卡", anchor="mm")
 
 
+
+# ---------------- 12-09 擴充：整條供應鏈（IC 設計以外的環節） ----------------
+# 環節色只用在環節標籤，標籤一律附文字（不靠顏色辨識）
+SEG = {
+    "IC 設計": ((31, 111, 235), (232, 240, 253)),
+    "晶圓代工": ((14, 116, 144), (224, 244, 249)),
+    "封測": ((100, 116, 139), (241, 245, 249)),
+    "設備材料": ((161, 98, 7), (254, 243, 220)),
+    "供應商": ((124, 58, 237), (243, 237, 254)),
+    "系統廠": ((15, 23, 42), (226, 232, 240)),
+}
+SEG_ORDER = ["IC 設計", "晶圓代工", "封測", "設備材料", "供應商", "系統廠"]
+# 站上 data/logos 沒有，或圖檔不是公司標誌（群光為鍵盤照片）→ 中性佔位，列待補
+LOGO_PLACEHOLDER = {"6191", "3231", "2385"}
+NAMES.update({"2404": "漢唐", "7769": "鴻勁", "3131": "弘塑", "6223": "旺矽", "2385": "群光", "2308": "台達電",
+              "6191": "精成科", "3596": "智易", "2382": "廣達", "2357": "華碩", "2377": "微星", "2303": "聯電",
+              "2324": "仁寶", "3231": "緯創", "4938": "和碩", "2356": "英業達"})
+
+
+def seg_chip(pg, x, y, seg, parent, name, font=28, anchor_right=False):
+    col, lt = SEG[seg]
+    w = pg.d.textlength(seg, font=F(font, 900)) + 32
+    x0 = x - w if anchor_right else x
+    b = (x0, y, x0 + w, y + font + 20)
+    pg.d.rounded_rectangle(b, (font + 20) // 2, fill=lt)
+    pg.reg(name, parent, b)
+    pg.text(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), seg, F(font, 900), col, name + "字", name, anchor="mm")
+    return b
+
+
+def chain_matrix(pg, box, rows, head):
+    """rows: [(列名, 列色, [(環節, 公司, 值字) 或 (環節, None, '查無')])]；格子色深淺依值。"""
+    x0, y0, x1, y1 = box
+    pg.card(box, "矩陣卡")
+    pg.text((x0 + 30, y0 + 28), head, F(30, 900), INK, "矩陣標", "矩陣卡")
+    lw = 150
+    cw = (x1 - x0 - 40 - lw) / 6
+    hy = y0 + 92
+    for j, s in enumerate(SEG_ORDER):
+        cx = x0 + 20 + lw + cw * (j + 0.5)
+        pg.text((cx, hy + 20), s if s != "設備材料" else "設備", F(28, 900), SEG[s][0], f"欄{j}", "矩陣卡", anchor="mm")
+    rh = (y1 - (hy + 56) - 20) / len(rows)
+    for i, (rn, rcol, cells) in enumerate(rows):
+        ry = hy + 56 + rh * i
+        pg.text((x0 + 28, ry + rh / 2 - 18), rn[0], F(30, 900), rcol, f"列名{i}", "矩陣卡", anchor="lm")
+        pg.text((x0 + 28, ry + rh / 2 + 22), rn[1], F(28, 700), SUB, f"列年{i}", "矩陣卡", anchor="lm")
+        for j, (seg, co, vt) in enumerate(cells):
+            bx = x0 + 20 + lw + cw * j
+            b = (bx + 6, ry + 8, bx + cw - 6, ry + rh - 8)
+            if co:
+                v = float(vt)
+                a = min(1, max(0, (v - 100) / 340))
+                col, lt = SEG[seg]
+                fill = tuple(int(lt[k] + (col[k] - lt[k]) * a * 0.55) for k in range(3))
+                pg.d.rounded_rectangle(b, 14, fill=fill)
+                pg.reg(f"格{i}{j}", "矩陣卡", b)
+                tc = WHITE if a > 0.75 else INK
+                pg.text(((b[0] + b[2]) / 2, b[1] + rh * 0.32), co, F(28, 900), tc, f"格名{i}{j}", f"格{i}{j}", anchor="mm")
+                pg.text(((b[0] + b[2]) / 2, b[1] + rh * 0.66), vt, F(32, 900), tc, f"格值{i}{j}", f"格{i}{j}", anchor="mm")
+            else:
+                pg.d.rounded_rectangle(b, 14, fill=WHITE, outline=GREY_L, width=3)
+                pg.reg(f"格{i}{j}", "矩陣卡", b)
+                pg.text(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), vt, F(28, 700), GREY, f"格名{i}{j}", f"格{i}{j}", anchor="mm")
+
+
+def seg_rank(pg, box, rows, vmax, head):
+    """跨環節排行：每列＝LOGO＋公司＋環節籤＋長條＋值。rows: (code, 名, 環節, 值)。"""
+    x0, y0, x1, y1 = box
+    pg.card(box, "排行卡")
+    pg.text((x0 + 36, y0 + 28), head, F(30, 900), INK, "排行標", "排行卡")
+    top = y0 + 92
+    rh = (y1 - 20 - top) / len(rows)
+    for i, (code, nm, seg, v) in enumerate(rows):
+        cy = top + rh * i + rh / 2
+        logo(pg, code, x0 + 30, cy - 26, 52, "排行卡")
+        pg.text((x0 + 96, cy), nm, F(32, 900), INK, f"排名{i}", "排行卡", anchor="lm")
+        seg_chip(pg, x0 + 236, cy - 24, seg, "排行卡", f"排籤{i}")
+        bx0, bx1 = x0 + 400, x1 - 170
+        L = (bx1 - bx0) * v / vmax
+        pg.d.rounded_rectangle((bx0, cy - 20, bx0 + L, cy + 20), 10, fill=SEG[seg][0])
+        pg.reg(f"排條{i}", "排行卡", (bx0, cy - 20, bx0 + L, cy + 20))
+        pg.text((x1 - 30, cy), f"{v:.1f}", F(36, 900), SEG[seg][0], f"排值{i}", "排行卡", anchor="rm")
+
+
+def diverge(pg, box, rows, head, lim=60):
+    """正負分歧長條：rows: (code, 名, 環節, 起值字, 終值字, 變化%)。"""
+    x0, y0, x1, y1 = box
+    pg.card(box, "分歧卡")
+    pg.text((x0 + 36, y0 + 28), head, F(30, 900), INK, "分歧標", "分歧卡")
+    top = y0 + 92
+    mid = x0 + 660
+    half = 230
+    rh = (y1 - 20 - top) / len(rows)
+    pg.d.line((mid, top, mid, y1 - 20), fill=GREY, width=3)
+    for i, (code, nm, seg, a, b, ch) in enumerate(rows):
+        cy = top + rh * i + rh / 2
+        logo(pg, code, x0 + 30, cy - 26, 52, "分歧卡")
+        pg.text((x0 + 96, cy - 18), nm, F(32, 900), INK, f"分名{i}", "分歧卡", anchor="lm")
+        pg.text((x0 + 96, cy + 22), f"{a}→{b}", F(28, 700), SUB, f"分值{i}", "分歧卡", anchor="lm")
+        L = half * min(abs(ch), lim) / lim
+        col = ORANGE if ch > 0 else (148, 163, 184)
+        if ch >= 0:
+            r = (mid, cy - 22, mid + max(L, 6), cy + 22)
+            pg.d.rounded_rectangle(r, 8, fill=col)
+            pg.text((r[2] + 12, cy), f"+{ch:.0f}%", F(34, 900), ORANGE_D, f"分變{i}", "分歧卡", anchor="lm")
+        else:
+            r = (mid - max(L, 6), cy - 22, mid, cy + 22)
+            pg.d.rounded_rectangle(r, 8, fill=col)
+            pg.text((r[0] - 12, cy), f"{ch:.0f}%", F(34, 900), MUTE, f"分變{i}", "分歧卡", anchor="rm")
+        pg.reg(f"分條{i}", "分歧卡", r)
+
+
+def range_rows(pg, box, rows, head, lo=140, hi=370):
+    """區間圖：每環節一列，畫查到公司的最低到最高。rows: (環節, [(名, 值)] 或 [])。"""
+    x0, y0, x1, y1 = box
+    pg.card(box, "區間卡")
+    pg.text((x0 + 36, y0 + 28), head, F(30, 900), INK, "區間標", "區間卡")
+    top = y0 + 92
+    ax0, ax1 = x0 + 400, x0 + 790
+    X = lambda v: ax0 + (ax1 - ax0) * (v - lo) / (hi - lo)  # noqa: E731
+    rh = (y1 - 70 - top) / len(rows)
+    for k in range(lo, hi + 1, 50 if hi - lo > 150 else 25):
+        if k % 100 == 0:
+            pg.d.line((X(k), top, X(k), y1 - 64), fill=(236, 241, 247), width=2)
+            pg.text((X(k), y1 - 56), f"{k}", F(28, 700), SUB, f"刻{k}", "區間卡", anchor="mt")
+    for i, (seg, pts) in enumerate(rows):
+        cy = top + rh * i + rh / 2
+        seg_chip(pg, x0 + 30, cy - 24, seg, "區間卡", f"區籤{i}")
+        col = SEG[seg][0]
+        if not pts or isinstance(pts, str):
+            pg.text((X(250), cy), pts or "本次查無", F(30, 700), GREY, f"區無{i}", "區間卡", anchor="mm")
+            continue
+        pts = sorted(pts, key=lambda t: t[1])
+        a, b = pts[0], pts[-1]
+        if len(pts) > 1:
+            pg.d.rounded_rectangle((X(a[1]), cy - 10, X(b[1]), cy + 10), 10, fill=SEG[seg][1])
+        for nm, v in pts:
+            pg.d.ellipse((X(v) - 12, cy - 12, X(v) + 12, cy + 12), fill=col)
+        pg.text((X(b[1]) + 22, cy), f"{b[0]} {b[1]:.1f}", F(28, 900), col, f"區高{i}", "區間卡", anchor="lm")
+        if len(pts) > 1:
+            pg.text((X(a[1]) - 22, cy), f"{a[0]} {a[1]:.1f}", F(28, 700), SUB, f"區低{i}", "區間卡", anchor="rm")
+
+
+def scatter_log(pg, box, pts, head):
+    """散佈圖：x＝非主管人數（對數刻度）、y＝中位數。pts: (名, 人數, 值, 環節, dx, dy, anchor)。"""
+    x0, y0, x1, y1 = box
+    pg.card(box, "散佈卡")
+    pg.text((x0 + 36, y0 + 28), head, F(30, 900), INK, "散佈標", "散佈卡")
+    plot = (x0 + 30, y0 + 84, x1 - 30, y1 - 20)
+    pg.reg("散佈區", "散佈卡", plot)
+    px0, py0, px1, py1 = plot[0] + 70, plot[1] + 10, plot[2] - 20, plot[3] - 60
+    lx0, lx1 = math.log10(150), math.log10(120000)
+    X = lambda n: px0 + (px1 - px0) * (math.log10(n) - lx0) / (lx1 - lx0)  # noqa: E731
+    Y = lambda v: py1 - (py1 - py0) * (v - 130) / (380 - 130)  # noqa: E731
+    for v in (150, 200, 250, 300, 350):
+        pg.d.line((px0, Y(v), px1, Y(v)), fill=(236, 241, 247), width=2)
+        pg.text((px0 - 12, Y(v)), str(v), F(28, 700), SUB, f"y{v}", "散佈區", anchor="rm")
+    for n, s in ((1000, "1 千"), (10000, "1 萬"), (100000, "10 萬")):
+        pg.d.line((X(n), py0, X(n), py1), fill=(236, 241, 247), width=2)
+        pg.text((X(n), py1 + 14), s, F(28, 700), SUB, f"x{n}", "散佈區", anchor="mt")
+    pg.d.line((px0, py1, px1, py1), fill=GREY_L, width=3)
+    for i, (nm, n, v, seg, dx, dy, anc) in enumerate(pts):
+        cx, cy = X(n), Y(v)
+        pg.d.ellipse((cx - 13, cy - 13, cx + 13, cy + 13), fill=SEG[seg][0], outline=WHITE, width=3)
+        pg.text((cx + dx, cy + dy), nm, F(28, 900), SEG[seg][0], f"散名{i}", "散佈區", anchor=anc)
+
+
+def seg_legend(pg, x, y, segs, parent):
+    for i, s in enumerate(segs):
+        b = seg_chip(pg, x, y, s, parent, f"環例{i}")
+        x = b[2] + 12
+
+
+# ---- 各篇新增頁 ----
+
+def ep1_chain(out):
+    E = ERAS["trade"]
+    pg = inner(0, 0, "trade")
+    title(pg, "2019 六個環節，查到三格", "2019 年度・非主管全時員工薪資中位數，各環節查到的最高者")
+    card = (40, 318, 1040, 880)
+    pg.card(card, "拼圖卡")
+    tiles = [("IC 設計", "3034", "聯詠", "239.8 萬"), ("晶圓代工", "2330", "台積電", "159.6 萬"), ("封測", None, None, None),
+             ("設備材料", None, None, None), ("供應商", "2354", "鴻準", "238.8 萬"), ("系統廠", None, None, None)]
+    for k, (seg, code, nm, v) in enumerate(tiles):
+        c, r = k % 3, k // 3
+        b = (64 + c * 324, 346 + r * 262, 364 + c * 324, 590 + r * 262)
+        col, lt = SEG[seg]
+        pg.card(b, f"拼{k}", "拼圖卡", fill=lt if code else WHITE, r=20, outline=None if code else GREY_L)
+        pg.text((b[0] + 24, b[1] + 22), seg, F(30, 900), col, f"拼環{k}", f"拼{k}")
+        if code:
+            logo(pg, code, b[0] + 24, b[1] + 90, 56, f"拼{k}")
+            pg.text((b[0] + 96, b[1] + 118), nm, F(34, 900), INK, f"拼名{k}", f"拼{k}", anchor="lm")
+            pg.text((b[0] + 24, b[1] + 196), v, F(40, 900), col, f"拼值{k}", f"拼{k}", anchor="lm")
+        else:
+            pg.text(((b[0] + b[2]) / 2, b[1] + 150), "查無", F(44, 900), GREY, f"拼無{k}", f"拼{k}", anchor="mm")
+    read_box(pg, 904, "怎麼讀", [("封測、設備材料、系統廠 2019 查無", True), ("首年公開整理只列前段班，原始彙總表未取得", False),
+                                ("查到的三家裡，供應商鴻準跟 IC 設計同級", False)])
+    out.append(("x_chain2019", pg))
+
+    pg = inner(0, 0, "trade")
+    title(pg, "2019 前段班的供應商", "2019～2025 年度・鴻準非主管薪資中位數")
+    card = (40, 318, 1040, 940)
+    pg.card(card, "線卡")
+    legend(pg, 80, 346, [("鴻準", (124, 58, 237), (243, 237, 254), "2354")], "線卡")
+    seg_chip(pg, 1000, 346, "供應商", "線卡", "線籤", anchor_right=True)
+    years = list(range(2019, 2026))
+    fx = {2019: 238.8, 2021: 339.0, 2022: 163.4, 2023: 155.3, 2025: 166.3}
+    line_chart(pg, (60, 420, 1020, 920), years, [((124, 58, 237), fx)], 100, 380,
+               [(0, 2019, "238.8", 0, -40), (0, 2021, "339.0", 0, -40), (0, 2022, "163.4", 0, 40),
+                (0, 2023, "155.3", 0, 40), (0, 2025, "166.3", 0, -40)], "線卡", missing=(2020, 2024))
+    read_box(pg, 964, "怎麼讀", [("2021 衝到 339.0 萬，隔年少了一半以上", True), ("2020、2024 年本次查無，以虛線帶過", False),
+                                ("同一家公司，不同年可以差很多", False)])
+    out.append(("x_foxconntech", pg))
+
+
+def ep2_chain(out):
+    pg = inner(0, 0, "covid")
+    title(pg, "2021 年，各環節誰最高", "2021 年度・非主管全時員工薪資中位數，本站查到的公司")
+    seg_rank(pg, (40, 318, 1040, 1020), [
+        ("3006", "晶豪科", "IC 設計", 433.3), ("2354", "鴻準", "供應商", 339.0), ("2377", "微星", "系統廠", 193.5),
+        ("2330", "台積電", "晶圓代工", 185.1), ("2317", "鴻海", "系統廠", 182.9), ("6191", "精成科", "供應商", 178.7),
+        ("2404", "漢唐", "設備材料", 119.0)], 460, "單位：萬元／年")
+    read_box(pg, 1044, "怎麼讀", [("IC 設計最高，供應商鴻準第二", True), ("封測 2021 年中位數本次查無", False)])
+    out.append(("x_chain2021", pg))
+
+    pg = inner(0, 0, "covid")
+    title(pg, "疫情高點之後，誰掉最多", "2021→2022 年度・非主管薪資中位數變化，本站計算")
+    diverge(pg, (40, 318, 1040, 1000), [
+        ("2330", "台積電", "晶圓代工", "185.1", "243.5", 31.5), ("2404", "漢唐", "設備材料", "119.0", "127.7", 7.3),
+        ("2317", "鴻海", "系統廠", "182.9", "176.8", -3.3), ("2454", "聯發科", "IC 設計", "399.2", "374.7", -6.1),
+        ("2377", "微星", "系統廠", "193.5", "147.8", -23.6), ("2354", "鴻準", "供應商", "339.0", "163.4", -51.8)],
+        "右＝上升、左＝下降；單位：萬元")
+    read_box(pg, 1024, "怎麼讀", [("鴻準少了一半、微星少了約四分之一", True), ("同一年，台積電反而多了約三成", False)])
+    out.append(("x_after", pg))
+
+    pg = inner(0, 0, "covid")
+    title(pg, "系統廠五家差多少", "2022 年度・非主管全時員工平均數，非中位數")
+    hbars(pg, (40, 318, 1040, 980), [
+        dict(code="2382", label="廣達", v=150.1, txt="150.1 萬", col=(15, 23, 42), tcol=INK),
+        dict(code="2324", label="仁寶", v=135.2, txt="135.2 萬", col=(71, 85, 105), tcol=SUB),
+        dict(code="3231", label="緯創", v=131.8, txt="131.8 萬", col=(71, 85, 105), tcol=SUB),
+        dict(code="4938", label="和碩", v=129.9, txt="129.9 萬", col=(71, 85, 105), tcol=SUB),
+        dict(code="2356", label="英業達", v=102.4, txt="102.4 萬", col=(148, 163, 184), tcol=SUB)],
+        170, head="代工組裝五家，單位：萬元／年", vfont=40)
+    read_box(pg, 1004, "怎麼讀", [("同是系統廠，最高跟最低差 47.7 萬", True), ("這頁是平均數，不跟其他頁的中位數比", False)])
+    out.append(("x_five", pg))
+
+
+def ep3_chain(out):
+    pg = inner(0, 0, "ai")
+    title(pg, "2025 年，六個環節一張看", "2025 年度・非主管薪資中位數，本站查到的最低到最高")
+    range_rows(pg, (40, 318, 1040, 1040), [
+        ("IC 設計", [("聯詠", 265.2), ("瑞昱", 319.3), ("祥碩", 337.4), ("聯發科", 355.2)]),
+        ("晶圓代工", [("台積電", 316.2)]),
+        ("封測", "三家都未進上市前 30"),
+        ("設備材料", [("旺矽", 150.1), ("弘塑", 183.1), ("漢唐", 202.4), ("鴻勁", 266.7)]),
+        ("供應商", [("鴻準", 166.3), ("台達電", 166.5), ("精成科", 167.7), ("群光", 192.0)]),
+        ("系統廠", [("華碩", 153.9), ("廣達", 171.6), ("鴻海", 202.8), ("緯穎", 227.0)])],
+        "單位：萬元／年；點＝個別公司")
+    read_box(pg, 1064, "怎麼讀", [("IC 設計最高，台積電已進同一區間", True), ("封測三家未進前 30，即不高於 171.3 萬", False)])
+    out.append(("x_range2025", pg))
+
+    pg = inner(0, 0, "ai")
+    E = ERAS["ai"]
+    title(pg, "IC 設計以外的上升者", "非主管薪資中位數・起訖年依查得資料，本站計算")
+    card = (40, 318, 1040, 1040)
+    pg.card(card, "對照卡")
+    legend(pg, 80, 342, [("起始年", SUB, PH_BG, None), ("2025", E["dk"], E["lt"], None)], "對照卡")
+    rows = [("2404", "漢唐", "設備材料", "2021", 119.0, 202.4, "+70%"), ("2385", "群光", "供應商", "2021", 148.2, 192.0, "+30%"),
+            ("2382", "廣達", "系統廠", "2024", 149.0, 171.6, "+15%"), ("2317", "鴻海", "系統廠", "2021", 182.9, 202.8, "+11%"),
+            ("2308", "台達電", "供應商", "2024", 154.3, 166.5, "+8%")]
+    for i, (code, nm, seg, y0_, a, b, ch) in enumerate(rows):
+        y = 418 + i * 126
+        logo(pg, code, 80, y + 20, 56, "對照卡")
+        pg.text((150, y + 30), nm, F(32, 900), INK, f"對名{i}", "對照卡", anchor="lm")
+        pg.text((150, y + 76), f"{y0_}→2025", F(28, 700), SUB, f"對年{i}", "對照卡", anchor="lm")
+        bx0, bx1 = 340, 760
+        for j, (v, col) in enumerate([(a, GREY), (b, SEG[seg][0])]):
+            yy = y + 8 + j * 50
+            L = (bx1 - bx0) * v / 230
+            pg.d.rounded_rectangle((bx0, yy, bx0 + L, yy + 38), 10, fill=col)
+            pg.reg(f"對條{i}{j}", "對照卡", (bx0, yy, bx0 + L, yy + 38))
+            pg.text((bx0 + L + 12, yy + 19), f"{v:.1f}", F(28, 900), SUB if j == 0 else SEG[seg][0], f"對值{i}{j}", "對照卡", anchor="lm")
+        pg.text((1000, y + 52), ch, F(40, 900), ORANGE_D, f"對變{i}", "對照卡", anchor="rm")
+    read_box(pg, 1064, "怎麼讀", [("漢唐做無塵室與廠務工程，四年 +70%", True), ("起訖年不同，只比方向，不排名次", False)])
+    out.append(("x_risers", pg))
+
+    pg = inner(0, 0, "ai")
+    title(pg, "人多的公司，給比較少？", "2025 年度・非主管全時員工人數與薪資中位數")
+    pts = [("台積電", 74988, 316.2, "晶圓代工", 0, -30, "mb"), ("聯發科", 11823, 355.2, "IC 設計", 0, -30, "mb"),
+           ("台達電", 13046, 166.5, "供應商", 22, 22, "lt"), ("廣達", 10886, 171.6, "系統廠", -22, -22, "rb"),
+           ("華碩", 7237, 153.9, "系統廠", -22, 16, "rt"), ("鴻海", 4096, 202.8, "系統廠", -22, 0, "rm"),
+           ("群聯", 3917, 246.9, "IC 設計", 22, 0, "lm"), ("旺矽", 1955, 150.1, "設備材料", 22, 0, "lm"),
+           ("緯穎", 1296, 227.0, "系統廠", 22, 0, "lm"), ("漢唐", 838, 202.4, "設備材料", -22, 0, "rm"),
+           ("鴻勁", 602, 266.7, "設備材料", 22, 0, "lm"), ("弘塑", 219, 183.1, "設備材料", 22, 0, "lm")]
+    scatter_log(pg, (40, 318, 1040, 980), pts, "橫軸＝非主管人數，對數刻度；縱軸＝萬元")
+    read_box(pg, 1004, "怎麼讀", [("人數多不一定給得少：台積電 7.5 萬人仍有 316.2 萬", True),
+                                ("人數是上市公司本身申報，不是集團全球人數", False)])
+    out.append(("x_scatter", pg))
+
+
+def ep4_chain(out):
+    pg = inner(0, 0, "sum")
+    title(pg, "六環節 × 三時期", "非主管薪資中位數・各格為本站查到的最高者，萬元")
+    rows = [(("貿易戰", "2019"), ERAS["trade"]["dk"], [("IC 設計", "聯詠", "239.8"), ("晶圓代工", "台積電", "159.6"), ("封測", None, "查無"),
+                                                   ("設備材料", None, "查無"), ("供應商", "鴻準", "238.8"), ("系統廠", None, "查無")]),
+            (("疫情", "2021"), ERAS["covid"]["dk"], [("IC 設計", "晶豪科", "433.3"), ("晶圓代工", "台積電", "185.1"), ("封測", None, "查無"),
+                                                 ("設備材料", "漢唐", "119.0"), ("供應商", "鴻準", "339.0"), ("系統廠", "微星", "193.5")]),
+            (("AI 爆發", "2025"), ERAS["ai"]["dk"], [("IC 設計", "聯發科", "355.2"), ("晶圓代工", "台積電", "316.2"), ("封測", None, "未進前30"),
+                                                  ("設備材料", "鴻勁", "266.7"), ("供應商", "群光", "192.0"), ("系統廠", "緯穎", "227.0")])]
+    chain_matrix(pg, (40, 318, 1040, 1000), rows, "顏色越深＝越高；設備＝設備材料")
+    read_box(pg, 1024, "怎麼讀", [("IC 設計三期都最高；代工到 AI 期才接近", True), ("封測 2025 未進上市前 30；各格非完整排名", False)])
+    out.append(("x_matrix", pg))
+
+    pg = inner(0, 0, "sum")
+    title(pg, "黑馬與落後名單", "非主管薪資中位數變化・本站計算，起訖年見各列")
+    cols = [("黑馬", ORANGE_D, ORANGE_L, [("3006", "晶豪科", "20→21", "+121%"), ("2330", "台積電", "19→25", "+98%"),
+                                        ("5269", "祥碩", "22→25", "+79%"), ("2404", "漢唐", "21→25", "+70%"),
+                                        ("2354", "鴻準", "19→21", "+42%"), ("2385", "群光", "21→25", "+30%")]),
+            ("落後", MUTE, PH_BG, [("2354", "鴻準", "21→22", "-52%"), ("3592", "瑞鼎", "22→23", "-42%"),
+                                 ("3034", "聯詠", "21→25", "-34%"), ("2377", "微星", "21→22", "-24%"),
+                                 ("2454", "聯發科", "21→25", "-11%"), ("2317", "鴻海", "21→22", "-3%")])]
+    for k, (hd, col, lt, items) in enumerate(cols):
+        b = (40 + k * 512, 318, 528 + k * 512, 1040)
+        pg.card(b, f"名單{k}", fill=lt)
+        pg.text((b[0] + 30, 346), hd, F(40, 900), col, f"名單標{k}", f"名單{k}")
+        for i, (code, nm, yr, ch) in enumerate(items):
+            y = 430 + i * 100
+            logo(pg, code, b[0] + 28, y + 14, 52, f"名單{k}")
+            pg.text((b[0] + 96, y + 22), nm, F(32, 900), INK, f"名{k}{i}", f"名單{k}")
+            pg.text((b[0] + 96, y + 64), yr, F(28, 700), SUB, f"年{k}{i}", f"名單{k}")
+            pg.text((b[2] - 28, y + 40), ch, F(40, 900), col, f"變{k}{i}", f"名單{k}", anchor="rm")
+    read_box(pg, 1064, "怎麼讀", [("鴻準同時在兩邊：先衝高、再回落", True), ("一年衝高的常回落；漢唐、祥碩連年上升", False)])
+    out.append(("x_lists", pg))
+
+
 # ---------------- 第 1 篇：貿易戰 ----------------
 
 def ep1():
-    T = 7
+    T = 9
+    CUR.update(i=1, T=T)
     out = []
     out.append(("1_cover", cover(1, "trade", "疫情前，台積電跟", [("IC 設計", INK), ("差不多？", ORANGE_D)], draw_trade)))
 
@@ -433,6 +780,8 @@ def ep1():
                                  ("看薪水先問：中位還是平均、含不含主管", False)])
     out.append(("6_howto", pg))
 
+    ep1_chain(out)
+
     pg = inner(7, T, "trade")
     title(pg, "台積電的起點：5.1 萬人", "2019 年底・台積電全球員工數")
     items = [("2019", 51297, E["col"], "51,297", "")] + [(str(y), None, GREY, "", "？") for y in range(2020, 2026)]
@@ -446,7 +795,8 @@ def ep1():
 # ---------------- 第 2 篇：疫情 ----------------
 
 def ep2():
-    T = 7
+    T = 10
+    CUR.update(i=1, T=T)
     E = ERAS["covid"]
     out = [("1_cover", cover(2, "covid", "疫情那幾年，", [("誰的薪水", INK), ("衝最快？", ORANGE_D)], draw_covid))]
 
@@ -520,6 +870,8 @@ def ep2():
                                 ("2020 年完整榜單查無，虛線帶過", False)])
     out.append(("6_chase", pg))
 
+    ep2_chain(out)
+
     pg = inner(7, T, "covid")
     title(pg, "公司更賺，人也更多", "2019～2021・證交所、台積電永續報告書")
     k = (40, 318, 400, 860)
@@ -541,7 +893,8 @@ def ep2():
 # ---------------- 第 3 篇：AI 爆發 ----------------
 
 def ep3():
-    T = 8
+    T = 11
+    CUR.update(i=1, T=T)
     E = ERAS["ai"]
     out = [("1_cover", cover(3, "ai", "AI 來了，誰追上", [("IC 設計的", INK), ("薪水？", ORANGE_D)], draw_ai))]
 
@@ -637,6 +990,8 @@ def ep3():
     read_box(pg, 1130, "怎麼讀", [("台積電 6 年 +78%，緯穎 3 年 +125%", True)], y1=1310)
     out.append(("7_headcount", pg))
 
+    ep3_chain(out)
+
     pg = inner(8, T, "ai")
     title(pg, "缺人在哪？看徵才", "104《2026 年科技業人才報告書》，每月徵才數")
     card = (40, 318, 1040, 860)
@@ -666,7 +1021,8 @@ def ep3():
 # ---------------- 第 4 篇：總結 ----------------
 
 def ep4():
-    T = 7
+    T = 9
+    CUR.update(i=1, T=T)
     out = [("1_cover", cover(4, "sum", "三波浪潮下，", [("科技人才", INK), ("怎麼變？", ORANGE_D)], draw_sum))]
 
     pg = inner(2, T, "sum")
@@ -763,6 +1119,8 @@ def ep4():
     read_box(pg, 1104, "怎麼讀", [("台積電薪資約翻倍、人數多 78%", True)])
     out.append(("5_table", pg))
 
+    ep4_chain(out)
+
     pg = inner(6, T, "sum")
     title(pg, "下一個：先看預測", "2026 年 11 月・TrendForce 預測，不是事實")
     hbars(pg, (40, 318, 1040, 820), [
@@ -801,7 +1159,10 @@ if __name__ == "__main__":
         d = HERE / folder
         d.mkdir(exist_ok=True)
         rep = {}
-        for name, pg in fn():
+        for old in d.glob("*.jpg"):
+            old.unlink()
+        for k, (name, pg) in enumerate(fn()):
+            name = f"{k + 1}_{name.split('_', 1)[1]}"
             pg.save(d / f"{name}.jpg")
             res = check(pg)
             rep[name] = {"元素數": len(pg.boxes), "問題": res}
