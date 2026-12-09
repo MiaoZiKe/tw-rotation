@@ -154,3 +154,8 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - 待 Andy（不動）：ASML IG 私訊規則回「套好了」→轉②登記；「疫情前公司 1u0二劃」原意→轉②輪播五棒；其餘見 15:20、15:45 段。週六週報處理部署包 6.85 GB（deploy-pages 偶發逾時）。
 - 22:56 補記：②主控第二十二棒 VSvSFc 改綁完成：發文監工 trig_018L8wvYGd3dKeTHe1bx2CfQ、到點補發 trig_011WRS3ocaFTXXMEdQtiMLGi、週一檢討 trig_01PHEusKNprw9vhNYXZ3RRXL、18:15 Meta 提醒 trig_01BrSRuGyAZ1xM7mjsajuZdD；舊四條已停用；登記表 21f8594c；二十一棒 VRd6 已封存；輪播五棒已通知。⑤十六棒已改回報新 id。
 - 23:25～00:08 補記：規範備份 12-09 跑完（A／F-2／H 三份新版上傳，074807ca）。Andy 看到 Drive「移動舊版」確認框：「我不想要都這樣處理 幫我辦法 不然就別用了」→ 備份排程 trig_01Lr7o 已改成只用 create_file、不移動舊版（舊版 id 記 pending_move_old）；主控自己加免確認清單被系統擋（不能自行放寬權限），已給 Andy 一次性設定法。之後所有排程碰 Drive 一律只用 create_file。
+
+## 12-10 04:05 總主控 VRr5Y2 交接備用（前文 23 萬）
+- 現役：總主控 VRr5Y2（5 排程見 22:52 段；備份 trig_01Lr7o 已改只用 create_file）；②主控二十二棒 VSvSFc；②輪播 A 第六棒 session_018gakVSN741DmcvBHNCN1cm（非本科跨科技業，標題 Andy 已定、7 張草稿圖已預覽、第 6 頁口徑已修 77.6 萬、等 Andy OK 排程；檔頭格式錯誤已令補正）；②輪播 B 第七棒 session_018gakVR6nYLU89vnUuGSFP9（通膨 vs 薪資，9 張線框已預覽，等 Andy 選標題／OK 做正式稿）；⑤十六棒 VTRMnk（24.5 萬，下次有網站工作開十七棒）；用量監工十四棒 VTpfGK。
+- 輪播第五棒已封存（Andy「先做到這裏即可」，1762f90f）；EP1 排 12-10 12:00（只圖＋說明，無 hashtag／留言／關鍵字，lessons #156），②二十二棒 12:20 查發出；EP2～EP4 未重做，續做另開新室。
+- 待 Andy：主題 A OK、主題 B 標題；Drive 確認框選甲／乙／丙（建議甲不動）；其餘見 15:20、15:45 段。週六週報處理部署包 6.85 GB。
