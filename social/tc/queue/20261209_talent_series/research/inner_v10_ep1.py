@@ -86,7 +86,7 @@ WHY = {   # (公司, 主要業務, 具體驅動 → 結果)：v10 每家盡量�
            ("聯電", "成熟製程", "Wi-Fi、電視、MCU 需求 → 產能利用率 99%"),
            ("世界先進", "代工", "2020 年遠距使驅動 IC 缺貨 → 單季營收創新高"),
            ("穩懋", "砷化鎵代工", "5G 手機功率放大器用量倍增 → 營收增 19%"),
-           ("漢磊", "功率元件", "電動車、太陽能帶動碳化矽 → 轉虧為盈"),
+           ("漢磊", "功率元件", "電動車、太陽能帶動碳化矽 → 占營收衝到兩成"),
            ("全新", "磊晶", "手機射頻客戶拉貨 → 2020 年 12 月營收增 28%")],
     "eq": [("家登", "EUV 光罩盒", "台積電 EUV 量產 → 光罩盒占營收約一半"),
            ("京鼎", "設備模組", "美系設備商訂單增 → 2020 前 11 月營收增 40%")],
@@ -371,8 +371,8 @@ PAGES = [
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(HERE / "cover_v19" / "ep1_cover.jpg", OUT / "1_cover.jpg")
-    report = {"1_cover.jpg": "複製 research/cover_v19/ep1_cover.jpg",
+    shutil.copyfile(HERE / "cover_v20" / "ep1_B_semi.jpg", OUT / "1_cover.jpg")
+    report = {"1_cover.jpg": "複製 research/cover_v20/ep1_B_semi.jpg（Andy 12-09 定 B 案）",
               "logo_rule": "LOGO 不畫框：白底由外緣轉透明（4919 先裁到內容）、等比放進 112×38 槽、垂直置中",
               "no_logo": NO_LOGO, "min_label_gap_rule_px": MIN_GAP}
     paths = [OUT / "1_cover.jpg"]

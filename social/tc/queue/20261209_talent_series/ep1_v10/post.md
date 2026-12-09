@@ -45,7 +45,7 @@ P3～P6 排名頁共同口徑：
 ・聯電：Wi-Fi、電視、MCU、電源 IC 需求，2020 第四季產能利用率約 99%；2020 EPS 2.42 元 https://finance.technews.tw/2021/01/27/umc-full-year-financial-report-for-the-fourth-quarter-of-2020/
 ・世界先進：2020 年遠距辦公帶動面板驅動 IC、電源管理 IC 缺貨；2020 第四季營收 87.17 億元創單季新高、年增 18.9% https://finance.technews.tw/2021/02/02/vis-financial-report-at-2020q4/
 ・穩懋：5G 手機功率放大器用量倍增；2020 營收年增 18.8% https://technews.tw/?p=690786
-・漢磊：電動車、太陽能帶動碳化矽，4 吋產能滿載，第三類半導體占營收衝到兩成、轉虧為盈；2020 營收年增 5.9% https://finance.technews.tw/2021/01/11/episil-3707-202012-financial-report/ （轉盈時點各報導說法不一）
+・漢磊：電動車、太陽能帶動碳化矽，4 吋產能滿載，第三類半導體占營收衝到兩成、碳化矽占營收衝到兩成；2020 營收年增 5.9% https://finance.technews.tw/2021/01/11/episil-3707-202012-financial-report/ （轉盈時點各報導說法不一）
 ・全新：手機射頻客戶積極拉貨；2020 年 12 月營收年增 28.3%（全年僅 +4.5%） https://finance.technews.tw/2021/01/06/vpec-2455-202012-financial-report/ 、https://technews.tw/?p=690786
 ・家登：台積電 EUV 量產，EUV 光罩盒約占 2020 營收一半；2020 營收約 25 億元創新高 https://finance.technews.tw/2020/09/25/gudeng-outlook-at-2020-q3/ 、https://finance.technews.tw/2021/01/25/gudeng-outlook-at-2021/
 ・京鼎：美系設備大廠蝕刻、薄膜、研磨訂單優於預期；2020 年 1～11 月營收年增 39.7% https://finance.technews.tw/2020/12/10/fiti-3413-202011-financial-report/
