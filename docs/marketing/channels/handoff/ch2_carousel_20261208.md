@@ -96,3 +96,9 @@ Andy 12-09 新結構原話：「第一篇應該就是中美貿易，封面就這
 - 查核底稿：research/why_tradewar.md（中美貿易起因）、check_53146.md（53,146 口徑）。
 - 待 Andy 決定：留言關鍵字「科技發展」或「人才變化」；總結篇保留與否（ep4 最後頁 A／B）；LOGO 缺（中興、華為、中芯、DeepSeek、輝達高解析）；第 2 篇「8 吋代工」用字；第 3 篇緯穎員工數是否保留。
 - 未完成：art-director／finance-content-editor／legal-compliance 三方複審；發文前回原文核對（財政部、台積電法說、輝達 2023-05-24、104 報告、聯電稼動率）；dm_build.py 私訊文章尚未改成 v3 內容。全部 draft、不排程、不發出。
+
+## 12-09 深夜 第五棒收尾（Andy：「先做到這裏即可」）
+- ✅ EP1 已排程：social/tc/queue/20261210_tradewar_ep1，status approved，2026-12-10T12:00+08:00（四），ig＋threads，7 張圖（來源 20261209_talent_series/ep1_v11，製圖 research/inner_v11_ep1.py；封面 research/cover_v20/ep1_B_semi.jpg＝Andy 定 B 案）。單純發文：只有圖＋貼文說明主文，無 hashtag、無第 1 則留言、無留言關鍵字（lessons #156）。
+- 定稿元素（不得默改，lessons #155）：系列名「近年台灣科技發展」、封面 v20 B 案（半導體人才需求 +44.4%／科技業薪資成長 +32%）、四階段圖塊方案 A（2023 AI 爆發）、EP 章右上、啞鈴圖依 2019→2020 漲幅排序、LOGO 無框。
+- 未做：EP2（疫情）、EP3（AI 爆發）、EP4（AI Agent）尚未照 EP1 新方式（啞鈴圖前十名＋具體原因句、單純發文）重做；舊 v3 草稿在 ep2_v3～ep4_v3。EP1 2021 暴漲（疫情期）留給 EP2。原因查證底稿：research/reasons2020_*.md、reasons_*.md、ep1_v10_factcheck.md、ep1_v5_data.md。
+- 其他：tc_post.py --check 已改為遇壞檔頭跳過；20261210_crossover/post.md（第六棒草稿）缺檔頭待補。
