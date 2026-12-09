@@ -1,0 +1,52 @@
+{
+ "2_timeline.jpg": {
+  "overlap": 0,
+  "numbers": 5,
+  "min_font": 30
+ },
+ "3_why_taiwan.jpg": {
+  "overlap": 0,
+  "numbers": 0,
+  "min_font": 30
+ },
+ "4_segments.jpg": {
+  "overlap": 0,
+  "numbers": 6,
+  "min_font": 30
+ },
+ "5_server_forecast.jpg": {
+  "overlap": 0,
+  "numbers": 4,
+  "min_font": 30
+ },
+ "6_overtime.jpg": {
+  "overlap": 0,
+  "numbers": 5,
+  "min_font": 30
+ },
+ "7_jobs.jpg": {
+  "overlap": 0,
+  "numbers": 6,
+  "min_font": 30
+ },
+ "8_salary_2025.jpg": {
+  "overlap": 0,
+  "numbers": 6,
+  "min_font": 30
+ },
+ "9_salary_change.jpg": {
+  "overlap": 0,
+  "numbers": 6,
+  "min_font": 30
+ },
+ "10_summary.jpg": {
+  "overlap": 0,
+  "numbers": 0,
+  "min_font": 30
+ },
+ "10_summary_B_backup.jpg": {
+  "overlap": 0,
+  "numbers": 0,
+  "min_font": 30
+ }
+}
