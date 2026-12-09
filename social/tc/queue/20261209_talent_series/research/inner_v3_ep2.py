@@ -156,7 +156,7 @@ def p10_talent(pg):
 
 
 def p11_next(pg):
-    K.next_page(pg, EP, "2022 下半年訂單轉冷，", "同年 11 月，誰上線了？", "下一篇 EP3：GPT 問世",
+    K.next_page(pg, EP, "2022 下半年訂單轉冷，", "同年 11 月，誰上線了？", "下一篇 EP3：AI 爆發",
                 cta="追蹤，下一篇接著看", hot="誰上線了")
 
 
