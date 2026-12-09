@@ -43,3 +43,6 @@ Andy 12-09 原話：「做出這四篇，記得需要含蓋的統計，不只有
 - 三方審核請求：review_request.md，⚠️ 待②主控派 art-director、finance-content-editor、legal-compliance。
 - 總覽 HTML 已更新（新增頁縮圖、跨環節摘要）。仍不排程、不發出。
 - 待補：goodinfo.tw／salary.tw／disp.cc 本環境連不到，完整逐年各公司數字要開放網站或在 GitHub Actions 抓官方彙總表；LOGO 精成科、緯創、群光待補。
+## 12-09 三方審核後修正（tc-channel-lead 第三輪）
+- 依 article_review.md 三節一次修完四篇：環節色錯開、公司固定色、散佈圖與矩陣重做、評價性用語全移除（grep 0）、晶豪科 2020 名次拿掉（ep2 封面改 2021 前三名直柱）、ep4 漲跌對照統一 2021→2025、「≤171.3」標本站推論、預測頁加非投資建議。處理結果逐項寫在 article_review.md「tc-channel-lead 12-09 處理結果」。
+- 仍待：三家 LOGO 待補與 4 家待核、104 人才報告書原文重核、封面小字需 Andy 確認、三方複審。收費後個股卡的投顧法疑慮（features.js 第 126 行）未動，交主控。仍不排程、不發出。
