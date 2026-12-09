@@ -3,7 +3,7 @@ channel: tc
 status: draft
 scheduled_at: 2099-12-31T11:30+08:00
 platforms: ig, threads
-images: 1_cover.jpg, 2_rank2021.jpg, 3_esmt.jpg, 4_rank2022.jpg, 5_raydium.jpg, 6_chase.jpg, 7_chain2021.jpg, 8_after.jpg, 9_five.jpg, 10_scale.jpg
+images: 1_cover.jpg, 2_rank2021.jpg, 3_esmt.jpg, 4_rank2022.jpg, 5_raydium.jpg, 6_chase.jpg, 7_bonus.jpg, 8_chain2021.jpg, 9_after.jpg, 10_five.jpg, 11_scale.jpg
 title: 科技人才變化-2 疫情（2020～2022）：疫情那幾年，誰的薪水衝最快？
 hook_type: 提問＋反轉（瑞鼎 2022 不是第 1）
 dm_keyword: 人才變化
@@ -73,3 +73,6 @@ dm_keyword: 人才變化
 | 各環節 2021～2025 中位數與 2025 人數 | 104 職場力整理證交所／櫃買：2022～2026 年版（網址見 ../chain_data.md 來源代號 A21～A25） | 中偏高 |
 | 2025 上市 TOP30 門檻 171.3、上櫃 145.6（用來寫「未進前 30」） | https://blog.104.com.tw/?p=236785 | 中偏高 |
 | 2022 系統廠非主管平均數 | 經濟日報 2023-11-21，https://blog.104.com.tw/quanta-raises-salary-by-6-for-all-employees/ | 中 |
+
+## 12-09 第五棒補充：公司公布分紅（2020～2021）
+新增一頁 bonus 圖（平均每人分紅，新聞以員工數推算；不是個人實領）與私訊文章「公司公布的分紅」段；傳聞與推估只放私訊文章並標「未證實」。數字與 PTT Tech_Job 轉載貼文網址見 ../platform_bonus_research.md 第九節；貼文說明請在第一段後加一句：「另補公司公布的平均分紅（新聞推算，非個人實領）。」圖檔檔名因插頁後移，images 欄已依現有 jpg 順序更新。

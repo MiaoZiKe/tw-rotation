@@ -702,8 +702,16 @@ def ep4_chain(out):
 
 # ---------------- 第 1 篇：貿易戰 ----------------
 
+def bonus_page(era, title_t, sub, rows, vmax, lines, head):
+    pg = inner(0, 0, era)
+    title(pg, title_t, sub)
+    hbars(pg, (40, 318, 1040, 900), rows, vmax, head=head, label_w=330, vfont=40)
+    read_box(pg, 924, "怎麼讀", lines)
+    return pg
+
+
 def ep1():
-    T = 9
+    T = 10
     CUR.update(i=1, T=T)
     out = []
     out.append(("1_cover", cover(1, "trade", "近年科技變化，", [("從疫情前說起", ORANGE_D)], draw_trade, era_line="疫情前 2018～2019　貿易戰期", sub="半導體上中下游與系統廠：薪資、人才怎麼變")))
@@ -736,32 +744,32 @@ def ep1():
         dict(code="2454", label="聯發科", v=233.9, txt="233.9 萬", col=MTK_C, tcol=ORANGE_D),
         dict(code="2330", label="台積電", v=159.6, txt="159.6 萬", col=TSMC_C)],
         260, head="單位：萬元／年")
-    read_box(pg, 924, "怎麼讀", [("聯詠是 2019 年榜單居首", True), ("台積電 159.6 萬，比聯詠少 80.2 萬", True),
-                                ("聯詠、鴻準、聯發科都在 233 萬以上", False)])
+    read_box(pg, 924, "怎麼讀", [("聯詠是 2019 年榜單居首", True), ("IC 設計、供應商、代工都有公司進榜", False),
+                                ("同口徑看各環節，下一頁看 2019→2025 怎麼變", False)])
     out.append(("3_rank2019", pg))
 
     pg = inner(4, T, "trade")
-    title(pg, "台積電＝聯發科的 68%", "2019 年度・非主管薪資中位數，本站計算比例")
-    card = (40, 318, 1040, 880)
-    pg.card(card, "比例卡")
-    cx, cy, r = 280, 600, 190
-    pg.d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=GREY_L, width=44)
-    pg.d.arc((cx - r, cy - r, cx + r, cy + r), start=-90, end=-90 + 360 * 0.68, fill=TSMC_C, width=44)
-    pg.reg("環", "比例卡", (cx - r, cy - r, cx + r, cy + r))
-    pg.text((cx, cy - 10), "68%", F(84, 900), TSMC_C, "環字", "環", anchor="mm")
-    pg.text((cx, cy + 62), "台積電÷聯發科", F(28, 700), SUB, "環說", "環", anchor="mm")
-    for i, (code, nm, v, col) in enumerate([("2454", "聯發科", "233.9 萬", ORANGE_D), ("2330", "台積電", "159.6 萬", TSMC_C)]):
-        y = 400 + i * 150
-        logo(pg, code, 530, y, 64, "比例卡")
-        pg.text((612, y + 32), nm, F(36, 900), INK, f"比名{i}", "比例卡", anchor="lm")
-        pg.text((1000, y + 32), v, F(48, 900), col, f"比值{i}", "比例卡", anchor="rm")
-    pg.d.rounded_rectangle((530, 700, 1000, 800), 20, fill=ORANGE_L)
-    pg.reg("差框", "比例卡", (530, 700, 1000, 800))
-    pg.text((560, 750), "相差", F(34, 700), INK, "差標", "差框", anchor="lm")
-    pg.text((976, 750), "74.3 萬", F(48, 900), ORANGE_D, "差值", "差框", anchor="rm")
-    read_box(pg, 904, "常聽到的說法", [("「疫情前台積電跟 IC 設計差不多」", True), ("同口徑一比：少約三成，並不接近", True),
-                                     ("比較的是非主管員工的中位數", False)])
-    out.append(("4_ratio", pg))
+    title(pg, "上中下游與系統廠，變不一樣", "非主管薪資中位數，本站計算變動幅度；灰色＝下降")
+    SGC = {"IC 設計": (124, 58, 237), "晶圓代工": TSMC_C, "供應商": (157, 23, 77), "系統廠": (180, 83, 9)}
+    hbars(pg, (40, 318, 1040, 900), [
+        dict(code="2330", label="代工 台積電", v=98.1, txt="+98%", col=SGC["晶圓代工"]),
+        dict(code="2454", label="IC 設計 聯發科", v=52, txt="+52%", col=SGC["IC 設計"]),
+        dict(code="3034", label="IC 設計 聯詠", v=11, txt="+11%", col=SGC["IC 設計"]),
+        dict(code="2317", label="系統廠 鴻海", v=10.9, txt="+11%", col=SGC["系統廠"]),
+        dict(code="2354", label="供應商 鴻準", v=30.4, txt="-30%", col=GREY, tcol=SUB)],
+        100, head="2019→2025（鴻海為 2021→2025）", label_w=380, vfont=40)
+    read_box(pg, 924, "怎麼讀", [("同樣 6 年，各環節差很多", True), ("代工翻倍、IC 設計小漲、供應商下降", True),
+                                ("系統廠只查到 2021 起，不與 2019 並排", False), ("2019→2025 的完整環節對照看後面兩集", False)])
+    out.append(("4_chains", pg))
+
+    out.append(("4b_bonus", bonus_page("trade", "公司公布的分紅，2017～2019", "平均每人分紅・新聞以員工數推算，單位：萬元", [
+        dict(code="2330", label="台積電 2017", v=107.06, txt="107.1", col=TSMC_C),
+        dict(code="2330", label="台積電 2018", v=109.62, txt="109.6", col=TSMC_C),
+        dict(code="2330", label="台積電 2019", v=102.96, txt="103.0", col=TSMC_C),
+        dict(label="大立光 2016", v=90, txt="約 90", col=GREY, tcol=SUB)], 130,
+        [("台積電三年都在 103～110 萬", True), ("2019 年減約 6%，總額 463.3 億", False),
+         ("平均＝總額÷員工數的推算，不是每人實領", False), ("2018 年度這個薪資口徑查無，分紅有公布", False)],
+        "會計年度（隔年 2 月董事會公告）")))
 
     pg = inner(5, T, "trade")
     title(pg, "那一年，電子最賺", "2019 年前三季・台灣經濟新報，上市櫃類股獲利")
@@ -813,7 +821,7 @@ def ep1():
 # ---------------- 第 2 篇：疫情 ----------------
 
 def ep2():
-    T = 10
+    T = 11
     CUR.update(i=1, T=T)
     E = ERAS["covid"]
     out = [("1_cover", cover(2, "covid", "疫情那幾年，", [("誰的薪水", INK), ("衝最快？", ORANGE_D)], draw_covid))]
@@ -877,6 +885,15 @@ def ep2():
                                 ("2020 年完整榜單查無，虛線帶過", False)])
     out.append(("6_chase", pg))
 
+    out.append(("6b_bonus", bonus_page("covid", "公司公布的分紅，疫情兩年", "平均每人分紅・新聞以員工數推算，單位：萬元", [
+        dict(code="2330", label="台積電 2020", v=139, txt="139.0", col=TSMC_C),
+        dict(code="2330", label="台積電 2021", v=124.9, txt="124.9", col=TSMC_C),
+        dict(code="2303", label="聯電 2020", v=16.6, txt="16.6", col=(14, 116, 144)),
+        dict(code="2303", label="聯電 2021", v=31.8, txt="31.8", col=(14, 116, 144))], 160,
+        [("台積電 2020 年 139 萬，比前年多 36 萬", True), ("聯電 2021 年分紅幾乎翻倍", True),
+         ("2021 台積電 124.9 萬以約 5.7 萬人推算，口徑與前年不同", False), ("平均不等於個人實領", False)],
+        "會計年度（隔年 2 月董事會公告）")))
+
     ep2_chain(out)
 
     pg = inner(7, T, "covid")
@@ -900,7 +917,7 @@ def ep2():
 # ---------------- 第 3 篇：AI 爆發 ----------------
 
 def ep3():
-    T = 11
+    T = 12
     CUR.update(i=1, T=T)
     E = ERAS["ai"]
     out = [("1_cover", cover(3, "ai", "AI 來了，誰追上", [("IC 設計的", INK), ("薪水？", ORANGE_D)], draw_ai))]
@@ -996,6 +1013,17 @@ def ep3():
     logo(pg, "6669", 916, 776, 92, "緯穎卡")
     read_box(pg, 1130, "怎麼讀", [("台積電 6 年 +78%，緯穎 3 年 +125%", True)], y1=1310)
     out.append(("7_headcount", pg))
+
+    out.append(("7b_bonus", bonus_page("ai", "公司公布的分紅，AI 三年", "平均每人分紅・新聞以員工數推算，單位：萬元", [
+        dict(code="2330", label="台積電 2022", v=186.77, txt="186.8", col=TSMC_C),
+        dict(code="2330", label="台積電 2023", v=149.52, txt="149.5", col=TSMC_C),
+        dict(code="2330", label="台積電 2024", v=200.84, txt="200.8", col=TSMC_C),
+        dict(code="2303", label="聯電 2023", v=41.8, txt="41.8", col=(29, 78, 160)),
+        dict(code="3008", label="大立光 2022", v=56, txt="約 56", col=GREY, tcol=SUB),
+        dict(code="3008", label="大立光 2024", v=58.3, txt="58.3", col=GREY, tcol=SUB)], 230,
+        [("台積電 2023 年降 20%、2024 年回升到 200.8 萬", True), ("聯電、大立光是公司公告總額÷員工數推算", False),
+         ("2025 年度：總額 2,061 億（104 職場力，平均約 264 萬）", False), ("平均不等於個人實領", False)],
+        "會計年度（隔年 2 月董事會公告）")))
 
     ep3_chain(out)
 

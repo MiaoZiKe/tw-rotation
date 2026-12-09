@@ -3,7 +3,7 @@ channel: tc
 status: draft
 scheduled_at: 2099-12-31T11:30+08:00
 platforms: ig, threads
-images: 1_cover.jpg, 2_tsmc.jpg, 3_ratio.jpg, 4_shift.jpg, 5_rank2025.jpg, 6_darkhorse.jpg, 7_headcount.jpg, 8_range2025.jpg, 9_risers.jpg, 10_scatter.jpg, 11_demand.jpg
+images: 1_cover.jpg, 2_tsmc.jpg, 3_ratio.jpg, 4_shift.jpg, 5_rank2025.jpg, 6_darkhorse.jpg, 7_headcount.jpg, 8_bonus.jpg, 9_range2025.jpg, 10_risers.jpg, 11_scatter.jpg, 12_demand.jpg
 title: 科技人才變化-3 AI 爆發（2023～2025）：AI 來了，誰追上 IC 設計的薪水？
 hook_type: 提問＋反差（台積電由 46% 追到 89%）
 dm_keyword: 人才變化
@@ -77,3 +77,6 @@ AI 來了，誰追上 IC 設計的薪水？
 | 各環節 2021～2025 中位數與 2025 人數 | 104 職場力整理證交所／櫃買：2022～2026 年版（網址見 ../chain_data.md 來源代號 A21～A25） | 中偏高 |
 | 2025 上市 TOP30 門檻 171.3、上櫃 145.6（用來寫「未進前 30」） | https://blog.104.com.tw/?p=236785 | 中偏高 |
 | 2022 系統廠非主管平均數 | 經濟日報 2023-11-21，https://blog.104.com.tw/quanta-raises-salary-by-6-for-all-employees/ | 中 |
+
+## 12-09 第五棒補充：公司公布分紅（2022～2024）
+新增一頁 bonus 圖（平均每人分紅，新聞以員工數推算；不是個人實領）與私訊文章「公司公布的分紅」段；傳聞與推估只放私訊文章並標「未證實」。數字與 PTT Tech_Job 轉載貼文網址見 ../platform_bonus_research.md 第九節；貼文說明請在第一段後加一句：「另補公司公布的平均分紅（新聞推算，非個人實領）。」圖檔檔名因插頁後移，images 欄已依現有 jpg 順序更新。
