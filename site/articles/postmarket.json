@@ -6,35 +6,43 @@
    "items": [
     {
      "cat": "科技",
-     "title": "傳三星 Z Flip9 維持「祖傳 1,000 萬畫素自拍鏡頭」",
-     "url": "https://technews.tw/2026/12/09/samsung-z-flip-9-10mp-selfie-camera/",
-     "source": "科技新報",
-     "time": "2026-12-09T13:30:53+08:00",
-     "desc": "三星電子（Samsung Electronics）旗下貝殼式摺疊機 Galaxy Z Flip 系列先前傳出可"
-    },
-    {
-     "cat": "新聞",
-     "title": "測試介面族群第四季營收開始分化旺矽、精測創高 穎崴回升",
-     "url": "https://news.cnyes.com/news/id/6685882",
-     "source": "鉅亨",
-     "time": "2026-12-09T13:30:13+08:00",
-     "desc": ""
-    },
-    {
-     "cat": "科技",
-     "title": "MiniMax開源MFlashKV技術：用中國產SSD替代HBM 降低99%快取成本",
-     "url": "https://news.cnyes.com/news/id/6685866",
-     "source": "鉅亨",
-     "time": "2026-12-09T13:40:06+08:00",
-     "desc": "MiniMax 開源旗艦大模型 M4 依賴的加速元件 MFlashKV，支援 GPU 直接與本機或遠端 NVMe SSD 異步讀寫 KV Cache；採本地 S…"
+     "title": "台股收盤／跌343.52點收38,633.29點 台積電收2,120元跌0.46%",
+     "url": "https://money.udn.com/money/story/12509/9929528",
+     "source": "聯合新聞網",
+     "time": "2026-12-09T13:47:53+08:00",
+     "desc": "台股9日開低走低，加權指數開盤38,756.66點，盤中最高38,967.33點、最低38,323.2點，終場收在38,633.29點，下跌343.52點，跌幅…"
     },
     {
      "cat": "事件",
-     "title": "川普幕僚致函聯準會理事要求降息，罕見直接施壓央行",
-     "url": "https://finance.technews.tw/2026/12/09/trump-aide-natalie-harp-emailed-fed-board-members-to-demand-interest-rate-cuts/",
+     "title": "川普揚言對晶片課高關稅，韓國：赴美投資應由企業決定",
+     "url": "https://technews.tw/2026/12/09/south-korean-trade-minister-says-us-chip-investment-decisions-should-be-left-to-firms/",
      "source": "科技新報",
-     "time": "2026-12-09T13:40:30+08:00",
-     "desc": "外媒報導，美國總統川普的行政助理哈普週末曾致函聯準會理事，轉達川普要求降息的訊息；聯準會將於美東時間9日公布利"
+     "time": "2026-12-09T13:50:16+08:00",
+     "desc": "韓國產業通商部通商交涉本部長朴貞誠（Park Jung-sung）表示，考量半導體投資計畫所需資金規模龐大，因"
+    },
+    {
+     "cat": "新聞",
+     "title": "直擊台塑化 4.2 億德國氣送系統！麥寮廠「固體再生燃料」去化雲林垃圾",
+     "url": "https://finance.technews.tw/2026/12/09/srf/",
+     "source": "科技新報",
+     "time": "2026-12-09T15:12:42+08:00",
+     "desc": "台灣推動固體再生燃料（SRF）政策多年，卻始終卡在「缺乏大型工業使用端」與「家戶垃圾前處理難度高」兩大難關，台"
+    },
+    {
+     "cat": "科技",
+     "title": "2025 年全球通路 SSD 出貨量年減 19%，前十大模組廠囊括 95% 市場",
+     "url": "https://technews.tw/2026/12/09/2025-global-channel-ssd-shipments-drop-top-modules-capture-market/",
+     "source": "科技新報",
+     "time": "2026-12-09T14:05:56+08:00",
+     "desc": "根據 TrendForce 最新記憶體產業研究，2025 年全球通路 client SSD 市場呈現「量縮價揚"
+    },
+    {
+     "cat": "總經",
+     "title": "觀望Fed升息及輝達財報 台股收跌343點量縮至5395億元",
+     "url": "https://money.udn.com/money/story/5607/9929713",
+     "source": "聯合新聞網",
+     "time": "2026-12-09T14:46:04+08:00",
+     "desc": "市場觀望美國聯邦準備理事會（Fed）利率決策與輝達（NVIDIA）財報結果，台股今天盤中最低下探38323點、下挫達65..."
     }
    ]
   },
