@@ -80,3 +80,4 @@ Andy 12-09 新結構原話：「第一篇應該就是中美貿易，封面就這
 - LOGO：官方來源代找檔放 social/tc/queue/20261209_talent_series/logo_official/（含 SOURCES.md、查無清單）；尚未接進 series_render.py 的 logo()（它目前讀 logo_src → data/logos），第六棒接上並重跑。
 - ⚠️ 未完成（全部）：新結構四篇重做（版面＋文案）。建議順序：1) 先請 tc-channel-lead 依底稿排四篇大綱（每篇＝鉤子封面問句→當時發生什麼事→為何台灣受惠→影響哪些環節→前後數據對比圖→人才薪資→懸念接下一篇）；2) 重寫 series_render.py 的 ep1～ep3、ep4 改成 AI Agent／文字生影片，沿用 hbars／columns／line_chart／bonus_page；3) 分紅頁併入對應期；4) 重跑重疊檢查、ai_review.md、dm_build.py；5) 三方複審（art-director、finance-content-editor、legal-compliance）；6) 依 Andy 規定每篇圖分組用 SendUserFile 傳聊天室。
 - 規定仍有效：全部 draft、不排程、不改 status、不發出；封面小字、年份口徑照舊；總結是否保留，待新結構後再與 Andy 確認。
+- 🔄 LOGO 結果（第五棒補記）：子代理人成功 0 家。公司官網 17 家全被環境網路政策擋（403），維基圖檔下載端 upload.wikimedia.org 限流 429。候選檔（維基共享資源，已確認存在、未下載）與查無清單見 logo_official/SOURCES.md：有候選＝聯發科、瑞昱、群光、大立光、祥碩、群聯、華邦電（CC BY-SA 須標示）、英業達、智易；查無＝聯詠、鴻準、精成科、漢唐、旺矽、鴻勁、瑞鼎、晶豪科（只能走官網）。解法請主控擇一：等限流後重試維基；經 update_environment 開官網網域（需使用者核可）；或請 Andy 提供檔。第 4 項因此 ⚠️ 未完成。
