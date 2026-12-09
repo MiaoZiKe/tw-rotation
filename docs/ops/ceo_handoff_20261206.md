@@ -141,3 +141,4 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - ⑤已上線：策略卡「>」改開完整名單＋編輯鈕（8ffaec645，兩站 ✅）。②ASML 12-09 17:04 已發三平台。
 - 待 Andy：ASML IG 私訊規則（科技-ASML，逐格已給）回「套好了」轉②登記；「疫情前公司 1u0二劃」原意待問（轉②輪播五棒）；漏私訊 blau.nh 補發；另見 15:20 段待 Andy 清單、15:45 段法遵甲／乙。
 - 待驗：今晚 21:47 維修監工確認健檢修正（3153fc03、d161c9d8）。
+- 21:50 補記：維修監工 ✅ 健檢修正驗收通過（48 個來源 last_ok_date＝資料日 12-08，0 連續失敗、errors／gaps 空）。⚠️ 部署包約 6.85 GB（上限 1 GB 警告），今天 11:27、12:58 兩次 deploy-pages 逾時失敗，13:39 那次成功；列入週六週報處理（縮小部署包），失敗多了提前派 efficiency-planner。
