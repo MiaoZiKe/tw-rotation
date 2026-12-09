@@ -100,7 +100,7 @@
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
         "②IC-8 製作第八棒": "session_018gakVV6He27WwDB6DW8ysk（12-07 Andy 核准「IC-8 核准 先這樣 剩下的下週做」；配音修正 28fd7afa 已完成；無退件，待總主控確認封存規則後封存）",
-        "②輪播第五棒": "session_018gakVR1EQtJdNkNjuw1S4E（12-09 16:00 開，sonnet：七日用量警戒；接 ch2_carousel_20261208.md「第四棒：Andy 新要求與未完成交接」，人才系列第 1 篇改寫、分紅數字、平台原文、LOGO；「1u0二劃」待總主控向 Andy 確認）"
+        "②輪播第五棒": "session_018gakVR1EQtJdNkNjuw1S4E（12-09 16:00 開，sonnet：七日用量警戒；接 ch2_carousel_20261208.md「第四棒：Andy 新要求與未完成交接」，人才系列第 1 篇改寫、分紅數字、平台原文、LOGO；「1u0二劃」待總主控向 Andy 確認；12-09 16:22 Andy：「這輪播做完、我說 OK 才可以交棒，沒做完前超出上限一律先回報問我」→ 不換棒，續做新結構重做）"
       },
       "triggers": {
         "trig_011jP9Ro5mZF6aTaj7DGYEsZ": "②發文監工 17:47／18:47／22:47",
@@ -192,7 +192,8 @@
         "trig_01KG9PRKMDZptAftRzj6fraR（②到點補發 18:07，12-07 第十九棒接手時停用）",
         "trig_011H3z6bEL9dvEbJk67NCSXW（②發文監工 17:47／18:47／22:47，12-07 第十九棒接手時停用）"
       ],
-      "next_video_branch_rule": "AI-Mp4 main 與製作分支無共同祖先，配音修正不併 main；IC-9 起一律從 AI-Mp4 claude/tech-ic-bringup 最新（28fd7afa）開分支"
+      "next_video_branch_rule": "AI-Mp4 main 與製作分支無共同祖先，配音修正不併 main；IC-9 起一律從 AI-Mp4 claude/tech-ic-bringup 最新（28fd7afa）開分支",
+      "carousel_room_rule": "12-09 Andy：輪播室做到該輪播完成且 Andy 說 OK 才交棒；未完成前超出上限先回報問 Andy，不自行換棒"
     },
     "④頻道主控": {
       "session_id": "session_018gakVSegDHFfZ7wiJzysMT",
