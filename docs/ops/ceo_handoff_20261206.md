@@ -153,3 +153,4 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - 已通知新 id：⑤十六棒 VTRMnk、用量監工十四棒 VTpfGK、②二十二棒。
 - 待 Andy（不動）：ASML IG 私訊規則回「套好了」→轉②登記；「疫情前公司 1u0二劃」原意→轉②輪播五棒；其餘見 15:20、15:45 段。週六週報處理部署包 6.85 GB（deploy-pages 偶發逾時）。
 - 22:56 補記：②主控第二十二棒 VSvSFc 改綁完成：發文監工 trig_018L8wvYGd3dKeTHe1bx2CfQ、到點補發 trig_011WRS3ocaFTXXMEdQtiMLGi、週一檢討 trig_01PHEusKNprw9vhNYXZ3RRXL、18:15 Meta 提醒 trig_01BrSRuGyAZ1xM7mjsajuZdD；舊四條已停用；登記表 21f8594c；二十一棒 VRd6 已封存；輪播五棒已通知。⑤十六棒已改回報新 id。
+- 23:25～00:08 補記：規範備份 12-09 跑完（A／F-2／H 三份新版上傳，074807ca）。Andy 看到 Drive「移動舊版」確認框：「我不想要都這樣處理 幫我辦法 不然就別用了」→ 備份排程 trig_01Lr7o 已改成只用 create_file、不移動舊版（舊版 id 記 pending_move_old）；主控自己加免確認清單被系統擋（不能自行放寬權限），已給 Andy 一次性設定法。之後所有排程碰 Drive 一律只用 create_file。
