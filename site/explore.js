@@ -566,12 +566,13 @@
       <header class="sl-ch">
         <span class="sl-ici sl-c-${s.cat}">${icon(s.cat)}</span>
         <div class="sl-tt" title="${esc(s.zh)}"><h3 class="sl-zh">${esc(s.name)}</h3><div class="sl-en">${esc(s.en)}</div></div>
+        ${s.tabId ? `<a class="xp-copy xp-edit" href="${tabHash(s.tabId)}" title="進入這個策略調整條件">編輯</a>` : ''}
         ${s.tabId ? '' : `<button type="button" class="xp-copy" data-copy="${s.id}" ${copyWhy(s) ? 'aria-disabled="true" ' : ''}title="${esc(copyWhy(s) || '複製這張卡的條件，到「我的策略」新增一頁來調整')}">複製到我的策略</button>`}
         <button type="button" class="sl-i${ST.info[s.id] ? ' on' : ''}" data-i="${s.id}" aria-expanded="${!!ST.info[s.id]}" aria-label="篩選條件">i</button>
         ${s.tabId ? `<button type="button" class="xp-x xp-cx" data-xdel="${s.tabId}" aria-label="刪除 ${esc(s.name)}" title="刪除這個策略">×</button>` : ''}
-        <a class="sl-more" href="${s.tabId ? tabHash(s.tabId) : `#explore/${s.id}`}" aria-label="${s.tabId ? `編輯 ${esc(s.name)}` : `看 ${esc(s.name)} 完整名單`}">›</a>
+        <a class="sl-more" href="#explore/${s.id}" aria-label="看 ${esc(s.name)} 完整名單">›</a>
       </header>
-      <div class="sl-meta">${s.tabId && !can ? '還沒有條件，按「›」進去加入條件' : can ? `符合 <em class="sl-n">${m.length}</em> 家・依成交值排序，非推薦名次${s.cat === 'tech' && !useBars(s) ? '（日 K 未載入，用預設口徑）' : ''}` : '尚無資料'}</div>
+      <div class="sl-meta">${s.tabId && !can ? '還沒有條件，按「編輯」進去加入條件' : can ? `符合 <em class="sl-n">${m.length}</em> 家・依成交值排序，非推薦名次${s.cat === 'tech' && !useBars(s) ? '（日 K 未載入，用預設口徑）' : ''}` : '尚無資料'}</div>
       <div class="sl-rows">${can && m.length ? m.slice(0, 3).map((r, i) => rowHTML(s, r, i)).join('') + '<div class="sl-row sl-blank" aria-hidden="true"></div>'.repeat(Math.max(0, 3 - m.length))
         : `<div class="sl-none">${can ? '目前沒有符合的公司' : ''}</div>`}</div>
     </article>`;
@@ -659,7 +660,7 @@
         <td class="sl-oth">${ot.length ? ot.map((x) => `<span>${esc(x)}</span>`).join('') : '—'}</td></tr>`;
     }).join('');
     root.innerHTML = `${LEGAL}
-      <div class="sl-fhead"><a href="#explore" class="sl-back">‹ 選股策略</a>
+      <div class="sl-fhead"><a href="#explore" class="sl-back">‹ 選股策略</a>${s.tabId ? `<a class="xp-copy xp-edit" href="${tabHash(s.tabId)}">編輯條件</a>` : ''}
         <h2><span class="sl-ici sl-c-${s.cat}">${icon(s.cat)}</span>${esc(s.name)} <small>${esc(s.zh)}・${esc(s.en)}</small></h2></div>
       <div class="card sl-finfo"><h3>篩選條件 ${srcI(srcOf(s))}</h3>${infoHTML(s)}</div>
       <div class="card sl-ftbl"><h3>${can ? `符合的公司 <em class="sl-n" id="slFullN">${m.length}</em> 家 <small>依近 20 日平均成交值排序（流動性），不是好壞名次</small>` : '尚無資料'}</h3>
@@ -740,6 +741,7 @@
     const root = $('#v-explore'); if (!root) return;
     FULL.n = 100;
     const seq = ++SHOW_SEQ;
+    if (!SBY[sub] && /^my_/.test(sub)) { const t0 = XT().get(sub.slice(3)); if (t0) myStrat(t0); }   // 12-09 Andy：我的策略卡「›」看完整名單（直接開網址也要能進）
     if (SBY[sub]) {
       ST.cat = SBY[sub].cat;
       if (ST.cat === 'tech' && TS().barsState() !== 'ok' && TS().barsState() !== 'fail') { root.innerHTML = '<div class="card"><div class="empty">技術面日 K 載入中…</div></div>'; return ensureBars().then(() => { if (seq === SHOW_SEQ && location.hash.split('/')[1] === sub) { paintFull(root, SBY[sub]); window.scrollTo(0, 0); } }); }
