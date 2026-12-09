@@ -1033,7 +1033,11 @@ def main(argv=None) -> int:
         for d in sorted(q.glob("*/")) if q.is_dir() else []:
             if not (d / "post.md").is_file():
                 continue
-            p = load(d)
+            try:
+                p = load(d)
+            except Exception as e:  # noqa: BLE001  檔頭壞的草稿不擋整輪檢查（正式發文 load_all 也是跳過）
+                print(f"✗ {d.name}：讀不到（{e}）")
+                continue
             errs = validate(p)
             print(("✗ " if errs else "✓ ") + f"{d.name}（{p['meta'].get('status')}）" + ("：" + "；".join(errs) if errs else ""))
             if errs and p["meta"].get("status") == "approved":
