@@ -1,0 +1,595 @@
+{
+ "1_cover.jpg": "複製 research/cover_v18/ep1_cover.jpg（不改）",
+ "logo_rule": "LOGO 不畫框：白底由外緣轉透明（4919 先裁到內容）、等比放進 112×38 槽、垂直置中",
+ "no_logo": {
+  "2455": "全新：repo 三個 LOGO 資料夾都沒有檔",
+  "2342": "茂矽：data/logos/2342.png 是 64×64 小字標，縮放後字看不清",
+  "3413": "京鼎：repo 三個 LOGO 資料夾都沒有檔",
+  "5443": "均豪：data/logos/5443.png 只有 16×16，放大糊掉"
+ },
+ "min_label_gap_rule_px": 24,
+ "2_shift.jpg": {
+  "overlap": 0,
+  "numbers": 1,
+  "min_font": 30,
+  "num_limit": 6
+ },
+ "3_ic_design.jpg": {
+  "overlap": 0,
+  "numbers": 44,
+  "min_font": 30,
+  "num_limit": "放寬（啞鈴圖）",
+  "rows": [
+   {
+    "code": "3006",
+    "name": "晶豪科",
+    "salary_2019": 156.8,
+    "salary_2021": 433.3,
+    "salary_chg": "+176%",
+    "people_2019": 433,
+    "people_2021": 472,
+    "people_chg": "+9%",
+    "label_gap_px": 27.1875,
+    "logo": "data/logos/3006.png"
+   },
+   {
+    "code": "3034",
+    "name": "聯詠",
+    "salary_2019": 239.8,
+    "salary_2021": 401.8,
+    "salary_chg": "+68%",
+    "people_2019": 2112,
+    "people_2021": 2463,
+    "people_chg": "+17%",
+    "label_gap_px": 61.084257184796,
+    "logo": "data/logos/3034.png"
+   },
+   {
+    "code": "2454",
+    "name": "聯發科",
+    "salary_2019": 233.9,
+    "salary_2021": 399.2,
+    "salary_chg": "+71%",
+    "people_2019": 8218,
+    "people_2021": 9094,
+    "people_chg": "+11%",
+    "label_gap_px": 62.97414825401734,
+    "logo": "data/logos/hd/2454_commons1.png"
+   },
+   {
+    "code": "8016",
+    "name": "矽創",
+    "salary_2019": 165.5,
+    "salary_2021": 388.5,
+    "salary_chg": "+135%",
+    "people_2019": 385,
+    "people_2021": 363,
+    "people_chg": "−6%",
+    "label_gap_px": 59.75177688504323,
+    "logo": "data/logos/8016.png"
+   },
+   {
+    "code": "2379",
+    "name": "瑞昱",
+    "salary_2019": 181.9,
+    "salary_2021": 327.0,
+    "salary_chg": "+80%",
+    "people_2019": 3582,
+    "people_2021": 4446,
+    "people_chg": "+24%",
+    "label_gap_px": 115.45496948393077,
+    "logo": "data/logos/hd/2379_official.png"
+   },
+   {
+    "code": "8299",
+    "name": "群聯",
+    "salary_2019": 190.5,
+    "salary_2021": 217.6,
+    "salary_chg": "+14%",
+    "people_2019": 1621,
+    "people_2021": 2403,
+    "people_chg": "+48%",
+    "label_gap_px": 194.97577062731762,
+    "logo": "data/logos/8299.png"
+   },
+   {
+    "code": "3443",
+    "name": "創意",
+    "salary_2019": 175.6,
+    "salary_2021": 185.6,
+    "salary_chg": "+6%",
+    "people_2019": 565,
+    "people_2021": 644,
+    "people_chg": "+14%",
+    "label_gap_px": 229.2359684023486,
+    "logo": "data/logos/3443.png"
+   },
+   {
+    "code": "4961",
+    "name": "天鈺",
+    "salary_2019": 117.5,
+    "salary_2021": 183.6,
+    "salary_chg": "+56%",
+    "people_2019": 387,
+    "people_2021": 416,
+    "people_chg": "+7%",
+    "label_gap_px": 219.68973076328803,
+    "logo": "data/logos/4961.png"
+   },
+   {
+    "code": "2458",
+    "name": "義隆電子",
+    "salary_2019": 159.4,
+    "salary_2021": 179.8,
+    "salary_chg": "+13%",
+    "people_2019": 863,
+    "people_2021": 1015,
+    "people_chg": "+18%",
+    "label_gap_px": 222.45187924907293,
+    "logo": "social/tc/queue/20261209_talent_series/logo_user/2458_elan_andy.png"
+   },
+   {
+    "code": "4919",
+    "name": "新唐",
+    "salary_2019": 109.7,
+    "salary_2021": 134.1,
+    "salary_chg": "+22%",
+    "people_2019": 1367,
+    "people_2021": 1405,
+    "people_chg": "+3%",
+    "label_gap_px": 255.67034919653895,
+    "logo": "social/tc/queue/20261209_talent_series/logo_user/4919_nuvoton_andy.png"
+   }
+  ],
+  "min_label_gap_px": 27.1875,
+  "why": [
+   [
+    "晶豪科",
+    "2021 營收年增 56%"
+   ],
+   [
+    "矽創",
+    "2021 驅動 IC 缺貨漲價，營收年增 61%"
+   ],
+   [
+    "瑞昱",
+    "2021 營收 1,055 億元，年增 36%"
+   ]
+  ]
+ },
+ "4_foundry.jpg": {
+  "overlap": 0,
+  "numbers": 41,
+  "min_font": 30,
+  "num_limit": "放寬（啞鈴圖）",
+  "rows": [
+   {
+    "code": "2330",
+    "name": "台積電",
+    "salary_2019": 159.6,
+    "salary_2021": 185.1,
+    "salary_chg": "+16%",
+    "people_2019": 43430,
+    "people_2021": 53212,
+    "people_chg": "+23%",
+    "label_gap_px": 30.59375,
+    "logo": "data/logos/hd/2330_commons2.png"
+   },
+   {
+    "code": "6770",
+    "name": "力積電",
+    "salary_2019": null,
+    "salary_2021": 131.5,
+    "salary_chg": "未上市",
+    "people_2019": null,
+    "people_2021": 7357,
+    "people_chg": "—",
+    "label_gap_px": 142.06174027552674,
+    "logo": "data/logos/6770.png"
+   },
+   {
+    "code": "5347",
+    "name": "世界先進",
+    "salary_2019": 91.7,
+    "salary_2021": 118.4,
+    "salary_chg": "+29%",
+    "people_2019": 4959,
+    "people_2021": 4915,
+    "people_chg": "−1%",
+    "label_gap_px": 161.8384319286872,
+    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/5347.png"
+   },
+   {
+    "code": "2303",
+    "name": "聯電",
+    "salary_2019": 97.1,
+    "salary_2021": 115.0,
+    "salary_chg": "+18%",
+    "people_2019": 13580,
+    "people_2021": 12987,
+    "people_chg": "−4%",
+    "label_gap_px": 168.52856564019453,
+    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2303.png"
+   },
+   {
+    "code": "3105",
+    "name": "穩懋",
+    "salary_2019": 89.3,
+    "salary_2021": 92.6,
+    "salary_chg": "+4%",
+    "people_2019": 2675,
+    "people_2021": 3146,
+    "people_chg": "+18%",
+    "label_gap_px": 242.60474068071312,
+    "logo": "data/logos/3105.png"
+   },
+   {
+    "code": "3016",
+    "name": "嘉晶",
+    "salary_2019": 67.7,
+    "salary_2021": 85.1,
+    "salary_chg": "+26%",
+    "people_2019": 647,
+    "people_2021": 592,
+    "people_chg": "−9%",
+    "label_gap_px": 246.36238857374394,
+    "logo": "data/logos/3016.png"
+   },
+   {
+    "code": "2455",
+    "name": "全新",
+    "salary_2019": 64.4,
+    "salary_2021": 84.5,
+    "salary_chg": "+31%",
+    "people_2019": 227,
+    "people_2021": 234,
+    "people_chg": "+3%",
+    "label_gap_px": 247.54300040518638,
+    "logo": "無：全新：repo 三個 LOGO 資料夾都沒有檔"
+   },
+   {
+    "code": "3707",
+    "name": "漢磊",
+    "salary_2019": 68.9,
+    "salary_2021": 80.6,
+    "salary_chg": "+17%",
+    "people_2019": 1524,
+    "people_2021": 816,
+    "people_chg": "−46%",
+    "label_gap_px": 255.21697730956248,
+    "logo": "data/logos/3707.png"
+   },
+   {
+    "code": "8086",
+    "name": "宏捷科",
+    "salary_2019": 66.2,
+    "salary_2021": 74.6,
+    "salary_chg": "+13%",
+    "people_2019": 494,
+    "people_2021": 815,
+    "people_chg": "+65%",
+    "label_gap_px": 267.02309562398705,
+    "logo": "data/logos/8086.png"
+   },
+   {
+    "code": "2342",
+    "name": "茂矽",
+    "salary_2019": 61.7,
+    "salary_2021": 70.7,
+    "salary_chg": "+15%",
+    "people_2019": 591,
+    "people_2021": 568,
+    "people_chg": "−4%",
+    "label_gap_px": 274.69707252836304,
+    "logo": "無：茂矽：data/logos/2342.png 是 64×64 小字標，縮放後字看不清"
+   }
+  ],
+  "min_label_gap_px": 30.59375,
+  "why": [
+   [
+    "全新",
+    "2021 營收年增 36%"
+   ],
+   [
+    "世界先進",
+    "2021 營收年增 33%，稅後純益 118 億元"
+   ],
+   [
+    "嘉晶",
+    "2021 營收年增 25%"
+   ]
+  ]
+ },
+ "5_equipment.jpg": {
+  "overlap": 0,
+  "numbers": 43,
+  "min_font": 30,
+  "num_limit": "放寬（啞鈴圖）",
+  "rows": [
+   {
+    "code": "3131",
+    "name": "弘塑",
+    "salary_2019": 120.2,
+    "salary_2021": 160.7,
+    "salary_chg": "+34%",
+    "people_2019": 149,
+    "people_2021": 161,
+    "people_chg": "+8%",
+    "label_gap_px": 27.2265625,
+    "logo": "data/logos/3131.png"
+   },
+   {
+    "code": "2404",
+    "name": "漢唐",
+    "salary_2019": 122.9,
+    "salary_2021": 119.0,
+    "salary_chg": "−3%",
+    "people_2019": 691,
+    "people_2021": 794,
+    "people_chg": "+15%",
+    "label_gap_px": 139.55784701571793,
+    "logo": "data/logos/hd/2404_official.png"
+   },
+   {
+    "code": "6196",
+    "name": "帆宣",
+    "salary_2019": 95.9,
+    "salary_2021": 111.6,
+    "salary_chg": "+16%",
+    "people_2019": 738,
+    "people_2021": 740,
+    "people_chg": "±0%",
+    "label_gap_px": 154.95317810110453,
+    "logo": "data/logos/6196.png"
+   },
+   {
+    "code": "3413",
+    "name": "京鼎",
+    "salary_2019": 90.6,
+    "salary_2021": 109.3,
+    "salary_chg": "+21%",
+    "people_2019": 303,
+    "people_2021": 257,
+    "people_chg": "−15%",
+    "label_gap_px": 160.93629858751058,
+    "logo": "無：京鼎：repo 三個 LOGO 資料夾都沒有檔"
+   },
+   {
+    "code": "5536",
+    "name": "聖暉",
+    "salary_2019": 108.0,
+    "salary_2021": 99.8,
+    "salary_chg": "−8%",
+    "people_2019": 226,
+    "people_2021": 277,
+    "people_chg": "+23%",
+    "label_gap_px": 178.31806234069666,
+    "logo": "data/logos/5536.png"
+   },
+   {
+    "code": "5443",
+    "name": "均豪",
+    "salary_2019": 95.4,
+    "salary_2021": 95.7,
+    "salary_chg": "±0%",
+    "people_2019": 404,
+    "people_2021": 391,
+    "people_chg": "−3%",
+    "label_gap_px": 219.31475015930323,
+    "logo": "無：均豪：data/logos/5443.png 只有 16×16，放大糊掉"
+   },
+   {
+    "code": "2467",
+    "name": "志聖",
+    "salary_2019": 84.0,
+    "salary_2021": 92.1,
+    "salary_chg": "+10%",
+    "people_2019": 330,
+    "people_2021": 328,
+    "people_chg": "−1%",
+    "label_gap_px": 224.67963439889547,
+    "logo": "data/logos/2467.png"
+   },
+   {
+    "code": "3583",
+    "name": "辛耘",
+    "salary_2019": 66.6,
+    "salary_2021": 74.9,
+    "salary_chg": "+12%",
+    "people_2019": 528,
+    "people_2021": 544,
+    "people_chg": "+3%",
+    "label_gap_px": 269.42297021028037,
+    "logo": "data/logos/3583.png"
+   },
+   {
+    "code": "3680",
+    "name": "家登",
+    "salary_2019": 43.0,
+    "salary_2021": 62.9,
+    "salary_chg": "+46%",
+    "people_2019": 239,
+    "people_2021": 348,
+    "people_chg": "+46%",
+    "label_gap_px": 300.639251008921,
+    "logo": "data/logos/3680.png"
+   },
+   {
+    "code": "6139",
+    "name": "亞翔",
+    "salary_2019": 70.2,
+    "salary_2021": 46.3,
+    "salary_chg": "−34%",
+    "people_2019": 378,
+    "people_2021": 421,
+    "people_chg": "+11%",
+    "label_gap_px": 283.6493468564146,
+    "logo": "data/logos/6139.png"
+   }
+  ],
+  "min_label_gap_px": 27.2265625,
+  "why": [
+   [
+    "家登",
+    "2021 營收年增 24%"
+   ],
+   [
+    "弘塑",
+    "2021 營收年增 47%"
+   ],
+   [
+    "京鼎",
+    "2021 營收年增 23%"
+   ]
+  ]
+ },
+ "6_system.jpg": {
+  "overlap": 0,
+  "numbers": 44,
+  "min_font": 30,
+  "num_limit": "放寬（啞鈴圖）",
+  "rows": [
+   {
+    "code": "2317",
+    "name": "鴻海",
+    "salary_2019": 153.8,
+    "salary_2021": 182.9,
+    "salary_chg": "+19%",
+    "people_2019": 3590,
+    "people_2021": 3611,
+    "people_chg": "+1%",
+    "label_gap_px": 27.2265625,
+    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2317.png"
+   },
+   {
+    "code": "2353",
+    "name": "宏碁",
+    "salary_2019": 112.2,
+    "salary_2021": 165.1,
+    "salary_chg": "+47%",
+    "people_2019": 1513,
+    "people_2021": 1578,
+    "people_chg": "+4%",
+    "label_gap_px": 76.83300485620589,
+    "logo": "data/logos/2353.png"
+   },
+   {
+    "code": "2377",
+    "name": "微星",
+    "salary_2019": 110.5,
+    "salary_2021": 160.6,
+    "salary_chg": "+45%",
+    "people_2019": 2221,
+    "people_2021": 2764,
+    "people_chg": "+24%",
+    "label_gap_px": 89.37395938446014,
+    "logo": "data/logos/2377.png"
+   },
+   {
+    "code": "2357",
+    "name": "華碩",
+    "salary_2019": 117.3,
+    "salary_2021": 150.4,
+    "salary_chg": "+28%",
+    "people_2019": 5426,
+    "people_2021": 6219,
+    "people_chg": "+15%",
+    "label_gap_px": 117.80012298183647,
+    "logo": "data/logos/2357.png"
+   },
+   {
+    "code": "2382",
+    "name": "廣達",
+    "salary_2019": 115.1,
+    "salary_2021": 117.4,
+    "salary_chg": "+2%",
+    "people_2019": 7019,
+    "people_2021": 9164,
+    "people_chg": "+31%",
+    "label_gap_px": 220.76712285570125,
+    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2382.png"
+   },
+   {
+    "code": "3231",
+    "name": "緯創",
+    "salary_2019": 111.4,
+    "salary_2021": 110.1,
+    "salary_chg": "−1%",
+    "people_2019": 7409,
+    "people_2021": 9674,
+    "people_chg": "+31%",
+    "label_gap_px": 240.48839556004032,
+    "logo": "social/tc/queue/20261209_talent_series/logo_src/3231.png"
+   },
+   {
+    "code": "2324",
+    "name": "仁寶",
+    "salary_2019": 107.9,
+    "salary_2021": 105.9,
+    "salary_chg": "−2%",
+    "people_2019": 6915,
+    "people_2021": 8214,
+    "people_chg": "+19%",
+    "label_gap_px": 250.24247130423805,
+    "logo": "site/articles/logos/2324.png"
+   },
+   {
+    "code": "4938",
+    "name": "和碩",
+    "salary_2019": 98.9,
+    "salary_2021": 98.4,
+    "salary_chg": "−1%",
+    "people_2019": 7202,
+    "people_2021": 8418,
+    "people_chg": "+17%",
+    "label_gap_px": 293.3243803607468,
+    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/4938.png"
+   },
+   {
+    "code": "6669",
+    "name": "緯穎",
+    "salary_2019": 130.2,
+    "salary_2021": 97.8,
+    "salary_chg": "−25%",
+    "people_2019": 603,
+    "people_2021": 1654,
+    "people_chg": "+174%",
+    "label_gap_px": 177.09507441977803,
+    "logo": "social/tc/queue/20261209_talent_series/logo_src/6669.png"
+   },
+   {
+    "code": "2356",
+    "name": "英業達",
+    "salary_2019": 92.0,
+    "salary_2021": 83.8,
+    "salary_chg": "−9%",
+    "people_2019": 4315,
+    "people_2021": 5427,
+    "people_chg": "+26%",
+    "label_gap_px": 312.55384397073664,
+    "logo": "data/logos/2356.png"
+   }
+  ],
+  "min_label_gap_px": 27.2265625,
+  "why": [
+   [
+    "宏碁",
+    "2021 獲利 11 年新高，營收年增 15%"
+   ],
+   [
+    "微星",
+    "2021 營收、獲利創新高，營收年增 38%"
+   ],
+   [
+    "華碩",
+    "2021 營收年增 30%"
+   ]
+  ]
+ },
+ "7_next.jpg": {
+  "overlap": 0,
+  "numbers": 0,
+  "min_font": 30,
+  "num_limit": 6
+ }
+}
