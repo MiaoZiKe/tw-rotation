@@ -135,3 +135,9 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - 15:25 補記：Token 補跑完成（ledger 9211ee36；五室合計 76.47 美元；全部 seven_day allowed_warning 到 12-11 07:00）。②主控第二十一棒 VRd6 改綁完成：監工 trig_011jP9、補發 01W1dp、週一 01XjUu、Meta 提醒 01XSvt；輪播第四棒 session_018gakVShCX2cP9wQEeEMhJL（sonnet，人才系列四篇收尾）；二十棒與輪播三棒已封存（9597b24b）。健檢 last_ok_date 停 12-07 已派 data-steward 查，結果待補。
 - 15:45 補記：個股卡（art.live）投顧法評估 docs/legal/20261209_art_live_stock_link.md（307fb6a4）：現在低風險；收費前要 Andy 選甲（拿掉 art.live 付費差異）或乙（個股頁移出技術評分／券商目標價），並決定「相關公司」卡片要不要加免責小字（草稿見檔案 5-1）。健檢 last_ok_date 根因＝記本輪交易日、inst 輪沒寫健康、無交易日時退回今天；data-steward 修正中。
 - 16:10 補記：健檢修正 3153fc03＋d161c9d8（health_changed 只觸發「回寫資料湖」，不動盤後消息／前向驗證／部署；tests/test_daily_health_gate.py）。待驗：今晚 18:30／21:30 盤後輪後，21:47 維修監工看 source_health 各來源 last_ok_date 是否為資料自己的日期、Actions 沒有多一次部署或多一篇盤後消息。
+
+## 12-09 18:20 總主控 VTV8kU 交接備用（前文 22 萬）
+- 現役：總主控 VTV8kU（5 排程見 15:20 段）；②主控二十一棒 VRd6（session_018gakVRd6fweXUt4LF1TDpR）；②輪播第五棒 session_018gakVR1EQtJdNkNjuw1S4E（sonnet）；⑤十六棒 VTRMnk（24 萬，已交棒段 fed76cf7d，Andy 在線請他 /clear，否則下次有網站工作時開十七棒）；用量監工十四棒 session_018gakVTpfGKzbgF4oUPFJsH（trig_014UpL，3200c26b）。
+- ⑤已上線：策略卡「>」改開完整名單＋編輯鈕（8ffaec645，兩站 ✅）。②ASML 12-09 17:04 已發三平台。
+- 待 Andy：ASML IG 私訊規則（科技-ASML，逐格已給）回「套好了」轉②登記；「疫情前公司 1u0二劃」原意待問（轉②輪播五棒）；漏私訊 blau.nh 補發；另見 15:20 段待 Andy 清單、15:45 段法遵甲／乙。
+- 待驗：今晚 21:47 維修監工確認健檢修正（3153fc03、d161c9d8）。
