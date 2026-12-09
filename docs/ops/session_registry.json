@@ -106,7 +106,6 @@
       "scope": "②科技透明圈全部；底下自開②Reels、②輪播兩個子聊天室（Andy 12-05：輪播、Reels 放到該頻道主控底下）",
       "children": {
         "②IC-8 製作第八棒": "session_018gakVV6He27WwDB6DW8ysk（12-07 Andy 核准「IC-8 核准 先這樣 剩下的下週做」；配音修正 28fd7afa 已完成；無退件，待總主控確認封存規則後封存）",
-        "②輪播第五棒": "session_018gakVR1EQtJdNkNjuw1S4E（12-09 16:00 開，sonnet：七日用量警戒；接 ch2_carousel_20261208.md「第四棒：Andy 新要求與未完成交接」，人才系列第 1 篇改寫、分紅數字、平台原文、LOGO；「1u0二劃」待總主控向 Andy 確認；12-09 16:22 Andy：「這輪播做完、我說 OK 才可以交棒，沒做完前超出上限一律先回報問我」→ 不換棒，續做新結構重做）",
         "②輪播第六棒（新主題 A）": "session_018gakVSN741DmcvBHNCN1cm（12-10 00:20 開，opus；Andy 令：非本科跨科技業人口變化、半導體帶動就業；不可與第五棒人才系列重複；交接 ch2_carousel_A_20261210.md；做完 Andy 說 OK 才關）",
         "②輪播第七棒（新主題 B）": "session_018gakVR6nYLU89vnUuGSFP9（12-10 00:20 開，opus；Andy 令：房價物價通膨 vs 薪資、公司規模成長 vs 員工薪資成長；交接 ch2_carousel_B_20261210.md；做完 Andy 說 OK 才關）"
       },
@@ -179,7 +178,8 @@
         "②IC-8 製作第五棒": "session_018gakVUF9QWtMoLDRSxEySX（前文 36.8 萬超限，總主控中斷；交接 01c5ee6、審片 7.3；待 Andy 說「封存」）",
         "②IC-8 製作第六棒": "session_018gakVTBwQUm8eTVALzw8KU（sonnet 一直問 Andy、7.3 分送渲染，Andy 要求改回 Opus；交接後待 Andy 說「封存」）",
         "②輪播第三棒": "session_018gakVTxbkZnjEvdyYTzwwV（30 萬超限，交接 ch2_carousel_20261208.md，12-09 第二十一棒封存）",
-        "②輪播第四棒": "session_018gakVShCX2cP9wQEeEMhJL（15 萬交棒，封面標籤與第 1 篇封面已改，12-09 16:00 封存）"
+        "②輪播第四棒": "session_018gakVShCX2cP9wQEeEMhJL（15 萬交棒，封面標籤與第 1 篇封面已改，12-09 16:00 封存）",
+        "②輪播第五棒": "session_018gakVR1EQtJdNkNjuw1S4E（Andy 12-10「先做到這裏即可」＝收；EP1 approved 12-10 12:00；EP2～EP4 未照新方式重做，Andy 要續做時另開新輪播室讀 ch2_carousel_20261208.md 末段；12-10 封存）"
       },
       "child_triggers": {
         "trig_01T9DuNjszodwQ1hFz8rTJVr": "S-07 第二棒 12-05 16:20 送 TTS（一次）"
