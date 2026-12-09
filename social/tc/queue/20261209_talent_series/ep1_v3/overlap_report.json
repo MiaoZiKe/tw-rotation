@@ -1,0 +1,52 @@
+{
+ "2_why.jpg": {
+  "overlap": 0,
+  "numbers": 2,
+  "min_font": 30
+ },
+ "3_timeline.jpg": {
+  "overlap": 0,
+  "numbers": 3,
+  "min_font": 30
+ },
+ "4_china_plus1.jpg": {
+  "overlap": 0,
+  "numbers": 4,
+  "min_font": 30
+ },
+ "5_gain.jpg": {
+  "overlap": 0,
+  "numbers": 5,
+  "min_font": 30
+ },
+ "6_industry.jpg": {
+  "overlap": 0,
+  "numbers": 6,
+  "min_font": 30
+ },
+ "7_export_share.jpg": {
+  "overlap": 0,
+  "numbers": 6,
+  "min_font": 30
+ },
+ "8_foundry.jpg": {
+  "overlap": 0,
+  "numbers": 6,
+  "min_font": 30
+ },
+ "9_reshoring.jpg": {
+  "overlap": 0,
+  "numbers": 3,
+  "min_font": 30
+ },
+ "10_talent.jpg": {
+  "overlap": 0,
+  "numbers": 4,
+  "min_font": 30
+ },
+ "11_next.jpg": {
+  "overlap": 0,
+  "numbers": 0,
+  "min_font": 30
+ }
+}
