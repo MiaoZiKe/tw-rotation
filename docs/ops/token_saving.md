@@ -23,7 +23,8 @@ Andy 原話：「改善做法 全部幫我處裡最好，並且需要安排時�
 配套：查別的聊天室進度用 get_session（看 task_summary），不要用 list_events（一次就是上萬字 JSON）；子聊天室回報限 10 行內。
 
 ## 二、時時監控（專人：用量監工）
-- 排程（12-08 Andy「監控不用這麼頻繁，監控只出現在有影片在製作的情況」）：每 4 小時一次（台北 10:13／14:13／18:13／22:13），由用量監工常駐室跑，只做量測與提醒，不改產品。
+- **★ 12-09 改掛鉤式**（Andy「監工換成 Hook 形式觸發 只要在製作影片後 4H 監控一次 其餘停止監控」）：監工排程 `trig_014UpLCtfWM12N41D7fWGCpT` **平時停用（enabled=false），不跑任何巡檢**。掛鉤兩個動作：①**開影片室時**，開室者（頻道主控／總主控）`update_trigger trig_014UpLCtfWM12N41D7fWGCpT enabled=true`；②**影片室交件收室時**，收室者查登記表，若已無其他 working 影片室，`update_trigger … enabled=false`。啟用期間每 4 小時巡檢一次，巡檢發現已無影片室 working 也自行停用排程後結束。
+- 排程（12-08 Andy「監控不用這麼頻繁，監控只出現在有影片在製作的情況」，啟用期間）：每 4 小時一次（台北 10:13／14:13／18:13／22:13），由用量監工常駐室跑，只做量測與提醒，不改產品。
 - 第 0 步：先讀 `session_registry.json` 找現役影片製作室（IC-、影片、Reels），各 get_session；沒有任何影片室是 working → 立刻結束，不讀檔、不寫快照、不發訊息、不 commit。
 - 影片室照 CLAUDE.md 12-07「做到完才關」，監工不因前文長度要求它換棒；前文門檻只套用非影片室。
 - 量什麼：所有自己帳號的聊天室（list_sessions mine），逐個 get_session 讀 usage.cost_usd、context_usage.used_tokens、狀態；和上次快照（本檔「三、快照」）比。
