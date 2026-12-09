@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-12-09T17:00+08:00
 weekday: 三
 platforms: ig, threads
@@ -9,6 +9,22 @@ video: tech-asml.mp4
 images: cover.jpg
 title: 科技透明圈影片：設備五大-1，艾司摩爾 ASML（曝光）（tech-asml v1）
 hook_type: 問句（接上一支）＋反差（全世界只有一家）
+urls_ig: https://www.instagram.com/reel/DguN0UDztN3/
+ids_ig: 18085616255739836
+verified_ig: VIDEO
+urls_threads: https://www.threads.com/@tech_01010909/post/DguN7lPN7WT
+ids_threads: 18140853865636417
+ids_threads_reply: 18156719434558590
+verified_threads: VIDEO
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/DguOC3BnFj_
+ids_fb: 1642334033744239
+urls_fb: https://www.facebook.com/reel/1642334033744239/
+fb_posted_at: 2026-12-09T17:04+08:00
+fb_error: 
+done: ig, threads
+urls: https://www.instagram.com/reel/DguN0UDztN3/ https://www.threads.com/@tech_01010909/post/DguN7lPN7WT https://www.threads.com/@tech_01010909/post/DguOC3BnFj_
+posted_at: 2026-12-09T17:04+08:00
+error: 
 ---
 # 頻道②「科技透明圈」：影片「設備五大-1：艾司摩爾 ASML（曝光）」
 
