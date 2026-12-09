@@ -182,21 +182,23 @@ def p4():
         pg.reg(name + "籤", name, chip)
         pg.text(((chip[0] + chip[2]) / 2, 373), ttl, F(32, 900), col, name + "籤字", name + "籤", anchor="mm")
 
-    def item(x, y, label, val, sub, vcol, parent, k, code=None):
+    def item(x, y, label, val, subs, vcol, parent, k, code=None):
         lx = x
         if code:
             logo(pg, code, x, y - 4, 44, parent)
             lx = x + 56
         pg.text((lx, y), label, F(28, 900), INK, f"項名{k}", parent)
         pg.text((x, y + 44), val, F(40, 900), vcol, f"項值{k}", parent)
-        para(pg, x, y + 100, sub, F(26, 500), SUB, 430, f"項說{k}", parent, 32)
+        for j, sb in enumerate(subs):
+            wrap_check(pg, sb, F(26, 500), 440)
+            pg.text((x, y + 100 + j * 32), sb, F(26, 500), SUB, f"項說{k}{j}", parent)
 
-    item(70, 428, "半導體業每月徵才", "2.7 萬 → 4.1 萬", "2024 下半年→2026・104 報告", E["dk"], "增加卡", 0)
-    item(70, 568, "緯穎全球員工", "4,725 → 10,635 人", "2021→2024・永續報告", E["dk"], "增加卡", 1, "6669")
-    item(70, 708, "光收發模組出貨", "+56.5%", "2025 預估逾 3,190 萬個・TrendForce 預估", E["dk"], "增加卡", 2)
-    item(580, 428, "軟體網路業每月徵才", "比高峰期少", "104 報告；高峰月份核不到，不寫數字", SUB, "減少卡", 3)
-    item(580, 568, "文字生影片 Sora", "已停止服務", "App 2026-04-26、API 2026-09-24", SUB, "減少卡", 4)
-    para(pg, 580, 716, "「位移效應」是 104 的用語", F(26, 700), MUTE, 430, "註", "減少卡", 32)
+    item(70, 424, "半導體業每月徵才", "2.7 萬 → 4.1 萬", ["2024 下半年→2026・104"], E["dk"], "增加卡", 0)
+    item(70, 574, "緯穎全球員工", "4,725 → 10,635 人", ["2021→2024・永續報告"], E["dk"], "增加卡", 1, "6669")
+    item(70, 724, "光收發模組預估出貨", "+56.5%", ["2025 逾 3,190 萬個・TrendForce"], E["dk"], "增加卡", 2)
+    item(580, 424, "軟體網路業每月徵才", "比高峰期少", ["104 報告・高峰月份核不到"], SUB, "減少卡", 3)
+    item(580, 574, "文字生影片 Sora", "已停止服務", ["App 04-26・API 09-24（2026）"], SUB, "減少卡", 4)
+    para(pg, 580, 740, "「位移效應」是 104 的用語", F(26, 700), MUTE, 430, "註", "減少卡", 32)
     rb(pg, 924, [("左欄徵才增加", True), ("右欄徵才減少", True), ("影片工具已有收掉的", False)])
     return pg
 
@@ -258,7 +260,7 @@ def p7():
     pg.card(L, "折線卡")
     legend(pg, 70, 342, [("AI 伺服器出貨年增", E["dk"], E["lt"], None, E["col"])], "折線卡")
     line_chart(pg, (60, 430, 620, 880), [2023, 2024, 2025], [(E["col"], {2023: 38.4, 2024: 41.5, 2025: 24.0})], 0, 50,
-               [(0, 2023, "+38.4%", 0, -38), (0, 2024, "+41.5%", 0, -38), (0, 2025, "約 +24%", 0, -38)], "折線卡")
+               [(0, 2023, "+38.4%", 16, -38), (0, 2024, "+41.5%", 0, -38), (0, 2025, "約 +24%", -14, -38)], "折線卡")
     R = (660, 318, 1040, 900)
     columns(pg, R, [("逾 3,190 萬個", 56.5, E["col"], "+56.5%", "")], 70, head="光收發模組", name="光卡", vfont=44, xfont=28)
     rb(pg, 924, [("全是 TrendForce 預估", True), ("2025 年增預估下修", False), ("光模組預估多 56.5%", False)])
@@ -279,7 +281,7 @@ def p8():
     SEGC = dict(SEG)
     SEGC["零組件"] = SEG["供應商"]
     top, rh = 388, 62
-    mid, half, lim = 790, 170, 25
+    mid, half, lim = 780, 130, 25
     pg.d.line((mid, top, mid, top + rh * len(rows)), fill=GREY, width=3)
     for i, (code, nm, seg, a, b, ch) in enumerate(rows):
         cy = top + rh * i + rh / 2
