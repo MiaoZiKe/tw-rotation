@@ -3,17 +3,18 @@
   "updated_at": "2026-12-08T16:10+08:00",
   "roles": {
     "主控": {
-      "session_id": "session_018gakVTMDm63tHfS8BtRNRj",
-      "since": "2026-12-08T02:24+08:00",
+      "session_id": "session_018gakVTV8kU1PDnncBWiEsB",
+      "since": "2026-12-09T15:20+08:00",
       "model": "opus",
       "triggers": {
-        "trig_0194f2PHTznrqhCVPAS3h6DZ": "Token 每日檢查 15:17",
-        "trig_01DSBvPMywrE2fBTuakj2Zb3": "資料維修監工 平日 21:47",
-        "trig_01BUVv4MampctHCP2eG1KwSN": "規範備份 Drive 23:23",
-        "trig_013rycnr5gqbf4e1NoiAz1U5": "網站週報 週六 10:23",
-        "trig_016YLx2AyqsXQvf54gf3QX4U": "Meta 權杖到期提醒 12-17 一次"
+        "trig_01KKcNo6JDuUtK74cU1RPEL5": "Token 每日檢查 15:17",
+        "trig_0185vtPSmsaeFCNafwkRixGF": "資料維修監工 平日 21:47",
+        "trig_01WbRF9RkqYyvfCLWojCWgtj": "規範備份 Drive 23:23",
+        "trig_01BhXNsVPY5rSwXRsf5XGU8n": "網站週報 週六 10:23",
+        "trig_0135SHm1PdcuecestyMSpDPx": "Meta 權杖到期提醒 12-17 一次"
       },
       "previous": [
+        "session_018gakVTMDm63tHfS8BtRNRj（前文 32 萬超限，12-09 15:20 改開新室接手；5 排程已改綁並停用；已封存）",
         "session_018gakVUwHeUjFrjrVjCRW6V（前文 24.8 萬交棒，12-08 02:20；5 排程已改綁新總主控並停用；待 Andy 確認封存規則後代封存）",
         "session_018gakVSSJKhxiNpQwSkNqoi（前文 25.8 萬交棒，12-07 19:55；5 排程已改綁新總主控並停用；待 Andy 在總主控室確認封存規則後代封存）",
         "session_018gakVS7ht3eqGs4vtFnn9G（前文近 25 萬交棒，12-07 17:50；5 排程已改綁新總主控並停用；待 Andy 在總主控室說「封存」）",
@@ -22,6 +23,11 @@
         "session_018gakVRULphs4QPh4QnkrLo"
       ],
       "previous_triggers": [
+        "trig_0194f2PHTznrqhCVPAS3h6DZ",
+        "trig_01DSBvPMywrE2fBTuakj2Zb3",
+        "trig_01BUVv4MampctHCP2eG1KwSN",
+        "trig_013rycnr5gqbf4e1NoiAz1U5",
+        "trig_016YLx2AyqsXQvf54gf3QX4U（以上 5 條 12-09 15:20 已停用）",
         "trig_01UKSE1D97CkCzSfPWUYFt9P",
         "trig_01EFcaZvrC9YAMB8E5th2Bsh",
         "trig_015R7xyrVz7oawamXkbQxaoF",
