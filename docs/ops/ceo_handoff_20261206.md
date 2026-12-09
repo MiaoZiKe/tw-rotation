@@ -146,3 +146,9 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 ## 12-09 22:55 總主控 VTV8kU 到 24.6 萬交棒（Andy 未在本室上線 → 開新室）
 - 讀 12-09 15:20 段起到本段即可接續。②主控二十一棒 VRd6 也到 24 萬，交接 442887ee（ch2_master_20261205.md 末段「12-09 22:50」），由新總主控開②二十二棒改綁②四排程（trig_011jP9／01W1dp／01XjUu／01XSvt）。
 - 待 Andy：ASML 私訊規則「套好了」、「疫情前公司 1u0二劃」原意；其餘見 15:20、15:45 段。週六週報要處理部署包 6.85 GB。
+
+## 12-09 22:52 總主控 VRr5Y2（session_018gakVRr5Y22Z9pL6UAaAU4）接手
+- 舊 VTV8kU 前文 24.6 萬、Andy 未上線 → 依換棒雙軌開新室；舊室已封存。5 排程改綁（23:23 備份先綁）：Token 15:17 trig_01NaLqjpGBtPdS9icDRxRtwS、維修監工 21:47 trig_01MDnZcB1eZX8BXQY9cc9mhd、備份 23:23 trig_01Lr7oXX9os96xKxxSqmKh9p、週報 週六 10:23 trig_01MCkTHYHJnnYsHdf4XdVV9J、Meta 權杖 12-17 trig_01RkiqyzftaiWSS9FkSqadtz；舊 5 條已停用；登記表 bc25c708。
+- ②：已開②主控第二十二棒 session_018gakVSvSFcdvxwvvvwsfvq（opus），由它改綁②四排程（trig_011jP9／01W1dp／01XjUu／01XSvt）、更新登記表、封存二十一棒 VRd6；②輪播第五棒 VR1EQt 歸它管。12-11 07:00 前只換棒不開新題。結果待二十二棒回報補記。
+- 已通知新 id：⑤十六棒 VTRMnk、用量監工十四棒 VTpfGK、②二十二棒。
+- 待 Andy（不動）：ASML IG 私訊規則回「套好了」→轉②登記；「疫情前公司 1u0二劃」原意→轉②輪播五棒；其餘見 15:20、15:45 段。週六週報處理部署包 6.85 GB（deploy-pages 偶發逾時）。
