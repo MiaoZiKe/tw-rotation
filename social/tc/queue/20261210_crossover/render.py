@@ -70,9 +70,9 @@ save(pg, "5_shortage.jpg")
 
 # 6 為何都想來
 pg = page(6)
-top = K.page_title(pg, "為何大家都想擠進來？", "受僱員工平均年薪，2024 年", kicker="為何想來")
+top = K.page_title(pg, "為何大家都想擠進來？", "本國籍全時受僱員工平均年薪，2024 年", kicker="為何想來")
 K.big_compare(pg, (K.X0, top, K.X1, K.BODY_END),
-    dict(label="全國受僱員工", num="73.2萬", dir=None, sub="平均總薪資"),
+    dict(label="全國", num="77.6萬", dir=None, sub="平均總薪資"),
     dict(label="新竹市（竹科所在）", num="129.8萬", dir="up", sub="全台縣市第一"))
 K.conclusion_bar(pg, "竹科所在的新竹市，平均年薪全台最高", "產業集中的地方，薪水就往上拉")
 save(pg, "6_pay.jpg")
