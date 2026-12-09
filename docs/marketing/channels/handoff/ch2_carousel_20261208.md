@@ -71,3 +71,12 @@ Andy 12-09 原話：「科技人才變化這標題太小，疫情前那個太大
   4. 每家出現的公司都要有 LOGO：先清點四篇與私訊文章出現的公司 vs site/articles/logos，缺的補官方來源並記 SOURCES.md；精成科、群光、聯發科／旺矽比對仍待人工。
   5. 「疫情前公司 1u0二劃」Andy 原字讀不出，暫解為「疫情前公司範圍說明」，建議主控向 Andy 確認。
 - 狀態：全部 draft、未排程、未發出。
+
+## 12-09 第五棒交接（給第六棒）
+Andy 12-09 新結構原話：「第一篇應該就是中美貿易，封面就這主軸，疫情就一篇就好，再來是 GPT 問世，後來是 AI Agent 和 Text to Video 等等出現。中美貿易也需要說明當時發生的情況，為何台灣受惠且是最大、影響了哪些產業，並且需要有產業影響前後的數據圖表對比，例如半導體代工可能中美貿易前是中國有大部分占比，影響後都移動到台灣台積電身上等等。疫情那波也要說明當時時空背景發生的事情、為何台灣受惠，需要先有說明再進行分析，內文這部分幫我找專業的人進行安排，重點是封面需要鉤子式問法，快速抓目光，後續內容邏輯且重點，最後是讓人想繼續看。」
+- 「疫情前公司 1u0二劃」：疑為「疫情前公司」說明之誤，已被新結構（第 1 篇＝中美貿易、疫情只一篇）涵蓋，不必再問。
+- ✅ 已推 main（commit e002a546）：第 1 篇內頁改成各環節 2019→2025 變動；三篇補「公司公布分紅」頁（series_render.py 的 bonus_page）；dm_build.py 圖檔改用檔名後綴查找（頁序重排不再壞）；私訊文章傳聞標「未證實」；platform_bonus_research.md 第九節＝PTT Tech_Job 可直連，實查 167 篇（爬法：直連 ptt.cc 搜尋頁，Cookie over18=1），2017～2025 台積電、大立光、聯電、廣達、仁寶、鴻海數字與傳聞分級。Dcard 403、disp.cc 與公開資訊觀測站仍連不到。
+- 研究底稿（三位專業研究員寫，路徑 social/tc/queue/20261209_talent_series/research/）：ep1_tradewar.md（半導體鏈分析，中美貿易背景與前後數據、6 個封面問句）、ep2_covid.md（財經內容編輯，疫情）、ep3_ep4_ai.md（AI 伺服器分析，GPT 問世、AI Agent 與文字生影片）。若檔案缺，代表該研究員未完成，先重派。
+- LOGO：官方來源代找檔放 social/tc/queue/20261209_talent_series/logo_official/（含 SOURCES.md、查無清單）；尚未接進 series_render.py 的 logo()（它目前讀 logo_src → data/logos），第六棒接上並重跑。
+- ⚠️ 未完成（全部）：新結構四篇重做（版面＋文案）。建議順序：1) 先請 tc-channel-lead 依底稿排四篇大綱（每篇＝鉤子封面問句→當時發生什麼事→為何台灣受惠→影響哪些環節→前後數據對比圖→人才薪資→懸念接下一篇）；2) 重寫 series_render.py 的 ep1～ep3、ep4 改成 AI Agent／文字生影片，沿用 hbars／columns／line_chart／bonus_page；3) 分紅頁併入對應期；4) 重跑重疊檢查、ai_review.md、dm_build.py；5) 三方複審（art-director、finance-content-editor、legal-compliance）；6) 依 Andy 規定每篇圖分組用 SendUserFile 傳聊天室。
+- 規定仍有效：全部 draft、不排程、不改 status、不發出；封面小字、年份口徑照舊；總結是否保留，待新結構後再與 Andy 確認。
