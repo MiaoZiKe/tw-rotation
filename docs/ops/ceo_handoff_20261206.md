@@ -132,3 +132,4 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - 12-09 Token 每日檢查（舊室沒跑）已派 resource-auditor 補跑，結果補記於下。
 - ②：Andy 12-09 白天仍未上線 → 已開②主控第二十一棒 session_018gakVRd6fweXUt4LF1TDpR，由它改綁②四排程（含 18:15 Meta 規則提醒 trig_01NTZJ）、開②輪播第四棒、封存二十棒與輪播三棒；12-11 07:00 前只換棒不開新題。⑤十六棒 VTRMnk、用量監工十三棒 VRyZyi 已通知新 id。
 - 待 Andy：連接器關閉（只留 Google 雲端硬碟）；P 項（選股回測區圈出不滿意處或回「結案」）；②候選題 1～4、輪播四項、輪播封面 A/B；IG「科技-顯影」Meta 規則補套＋4 位漏私訊者手動補發；Actions 擴充等「Actions 做 1、2、3」；備份改 Actions 等「備份改 Actions」（需 Google 金鑰）；資料健檢檔 last_ok_date 停在 12-07 待查。
+- 15:25 補記：Token 補跑完成（ledger 9211ee36；五室合計 76.47 美元；全部 seven_day allowed_warning 到 12-11 07:00）。②主控第二十一棒 VRd6 改綁完成：監工 trig_011jP9、補發 01W1dp、週一 01XjUu、Meta 提醒 01XSvt；輪播第四棒 session_018gakVShCX2cP9wQEeEMhJL（sonnet，人才系列四篇收尾）；二十棒與輪播三棒已封存（9597b24b）。健檢 last_ok_date 停 12-07 已派 data-steward 查，結果待補。
