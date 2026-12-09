@@ -4,7 +4,7 @@
     "last_error": null,
     "last_fail_date": null,
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
     "last_state": "ok"
   },
   "crosscheck": {
@@ -20,7 +20,7 @@
     },
     "TWSE": {
       "lake_date": "2026-12-09",
-      "lake_rows": 1343,
+      "lake_rows": 1336,
       "official_date": "2026-12-09",
       "official_rows": 1336,
       "rows_ok": true,
@@ -28,7 +28,7 @@
       "sample_mismatch": [],
       "verdict": "ok"
     },
-    "at": "2026-12-10T05:49:00+08:00",
+    "at": "2026-12-10T07:15:04+08:00",
     "verdict": "ok"
   },
   "etf.exright_notice": {
@@ -140,7 +140,7 @@
     "last_error": null,
     "last_fail_date": null,
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
     "last_state": "ok"
   },
   "macro.fred_calendar": {
@@ -148,7 +148,7 @@
     "last_error": null,
     "last_fail_date": null,
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
     "last_state": "ok"
   },
   "macro.intl": {
@@ -156,7 +156,7 @@
     "last_error": null,
     "last_fail_date": null,
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
     "last_state": "ok"
   },
   "mis.index_minute": {
@@ -164,7 +164,7 @@
     "last_error": null,
     "last_fail_date": "2026-11-07",
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
     "last_state": "ok"
   },
   "mis.market_snapshot": {
@@ -184,27 +184,27 @@
   },
   "mktfut.fut_inst": {
     "consecutive_fail": 0,
-    "last_error": null,
+    "last_error": "回空（0 筆）",
     "last_fail_date": "2026-12-09",
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
-    "last_state": "ok"
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
+    "last_state": "fail"
   },
   "mktfut.fut_oi": {
     "consecutive_fail": 0,
-    "last_error": null,
+    "last_error": "回空（0 筆）",
     "last_fail_date": "2026-12-09",
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
-    "last_state": "ok"
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
+    "last_state": "fail"
   },
   "mktfut.margin_total": {
     "consecutive_fail": 0,
-    "last_error": null,
+    "last_error": "回空（0 筆）",
     "last_fail_date": "2026-12-09",
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
-    "last_state": "ok"
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
+    "last_state": "fail"
   },
   "mops.insider_holdings": {
     "consecutive_fail": 0,
@@ -219,7 +219,7 @@
     "last_error": null,
     "last_fail_date": "2026-11-06",
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
     "last_state": "ok"
   },
   "news.broker_views": {
@@ -227,7 +227,7 @@
     "last_error": null,
     "last_fail_date": "2026-11-05",
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
     "last_state": "ok"
   },
   "news.collect": {
@@ -235,7 +235,7 @@
     "last_error": null,
     "last_fail_date": null,
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
     "last_state": "ok"
   },
   "next_wave.forward_log": {
@@ -251,7 +251,7 @@
     "last_error": null,
     "last_fail_date": "2026-12-09",
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
     "last_state": "skipped"
   },
   "risk.notice": {
@@ -283,15 +283,15 @@
     "last_error": null,
     "last_fail_date": "2026-11-05",
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
-    "last_state": "skipped"
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
+    "last_state": "ok"
   },
   "tape.collect": {
     "consecutive_fail": 0,
     "last_error": null,
     "last_fail_date": "2026-12-10",
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
     "last_state": "skipped"
   },
   "tdcc.shareholding": {
@@ -307,7 +307,7 @@
     "last_error": null,
     "last_fail_date": "2026-11-24",
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
     "last_state": "ok"
   },
   "tpex.price_daily": {
@@ -315,7 +315,7 @@
     "last_error": null,
     "last_fail_date": "2026-11-24",
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
     "last_state": "ok"
   },
   "twse.company_info": {
@@ -371,7 +371,7 @@
     "last_error": null,
     "last_fail_date": null,
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
     "last_state": "ok"
   },
   "twse.price_daily": {
@@ -379,7 +379,7 @@
     "last_error": null,
     "last_fail_date": null,
     "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-09T21:48:50.096775+00:00",
+    "last_seen": "2026-12-09T23:14:56.285698+00:00",
     "last_state": "ok"
   },
   "twse.revenue": {
