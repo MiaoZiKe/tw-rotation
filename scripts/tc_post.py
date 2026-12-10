@@ -288,6 +288,21 @@ def validate(p: dict, check_files: bool = True) -> list[str]:
     return errs
 
 
+MIN_BODY = 200  # 2026-12-10 lessons #157：IG／Threads 主文少於 200 字給警告（目標 250～450）
+
+
+def short_text_warnings(p: dict) -> list[str]:
+    """主文太短只警告不擋發（Andy 12-10「底下內文這麼短?」）。"""
+    out = []
+    if p.get("meta", {}).get("status") == "posted":
+        return out
+    if "ig" in p.get("platforms", []) and p.get("caption") and len(p["caption"]) < MIN_BODY:
+        out.append(f"ig.txt 只有 {len(p['caption'])} 字，少於 {MIN_BODY}（目標 250～450 字）")
+    if "threads" in p.get("platforms", []) and p.get("main") and len(p["main"]) < MIN_BODY:
+        out.append(f"threads.txt 主文只有 {len(p['main'])} 字，少於 {MIN_BODY}（目標 250～450 字、上限 500）")
+    return out
+
+
 def rel(p: dict, img: str) -> str:
     """圖的 repo 相對路徑（raw.githubusercontent.com 公開網址用；圖要先在 main 上）。"""
     return f"social/tc/queue/{p['id']}/{img}"
@@ -1040,6 +1055,9 @@ def main(argv=None) -> int:
                 continue
             errs = validate(p)
             print(("✗ " if errs else "✓ ") + f"{d.name}（{p['meta'].get('status')}）" + ("：" + "；".join(errs) if errs else ""))
+            # 2026-12-10 Andy 看 EP1「底下內文這麼短?」（lessons #157）：主文 <200 字只警告，目標 250～450 字
+            for w in short_text_warnings(p):
+                print(f"  ⚠ {d.name}：{w}")
             if errs and p["meta"].get("status") == "approved":
                 bad += 1
                 print(f"::warning::{d.name} 格式不合格（run 時只標這一篇、不讓整輪失敗）：{'；'.join(errs)[:200]}")
