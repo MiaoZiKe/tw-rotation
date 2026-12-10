@@ -26,7 +26,7 @@
       "official_rows": 1336,
       "verdict": "lake_ahead"
     },
-    "at": "2026-12-10T16:51:22+08:00",
+    "at": "2026-12-10T17:20:59+08:00",
     "verdict": "ok"
   },
   "etf.exright_notice": {
@@ -78,19 +78,19 @@
     "last_state": "ok"
   },
   "finmind.institutional": {
-    "consecutive_fail": 0,
-    "last_error": null,
-    "last_fail_date": "2026-12-09",
+    "consecutive_fail": 1,
+    "last_error": "回空（0 筆）",
+    "last_fail_date": "2026-12-10",
     "last_ok_date": "2026-12-10",
-    "last_seen": "2026-12-10T08:51:20.359219+00:00",
-    "last_state": "ok"
+    "last_seen": "2026-12-10T09:20:56.603794+00:00",
+    "last_state": "fail"
   },
   "finmind.institutional_bulk": {
     "consecutive_fail": 0,
     "last_error": null,
     "last_fail_date": "2026-11-12",
     "last_ok_date": "2026-12-10",
-    "last_seen": "2026-12-10T08:51:20.359219+00:00",
+    "last_seen": "2026-12-10T09:20:56.603794+00:00",
     "last_state": "ok"
   },
   "finmind.market_institutional": {
@@ -130,7 +130,7 @@
     "last_error": null,
     "last_fail_date": null,
     "last_ok_date": "2026-12-10",
-    "last_seen": "2026-12-10T08:51:20.359219+00:00",
+    "last_seen": "2026-12-10T09:20:56.603794+00:00",
     "last_state": "ok"
   },
   "macro.fred": {
@@ -182,28 +182,28 @@
     "last_state": "ok"
   },
   "mktfut.fut_inst": {
-    "consecutive_fail": 0,
-    "last_error": null,
-    "last_fail_date": "2026-12-09",
+    "consecutive_fail": 1,
+    "last_error": "回空（0 筆）",
+    "last_fail_date": "2026-12-10",
     "last_ok_date": "2026-12-10",
-    "last_seen": "2026-12-10T08:51:20.359219+00:00",
-    "last_state": "ok"
+    "last_seen": "2026-12-10T09:20:56.603794+00:00",
+    "last_state": "fail"
   },
   "mktfut.fut_oi": {
-    "consecutive_fail": 0,
-    "last_error": null,
-    "last_fail_date": "2026-12-09",
+    "consecutive_fail": 1,
+    "last_error": "回空（0 筆）",
+    "last_fail_date": "2026-12-10",
     "last_ok_date": "2026-12-10",
-    "last_seen": "2026-12-10T08:51:20.359219+00:00",
-    "last_state": "ok"
+    "last_seen": "2026-12-10T09:20:56.603794+00:00",
+    "last_state": "fail"
   },
   "mktfut.margin_total": {
-    "consecutive_fail": 0,
-    "last_error": null,
-    "last_fail_date": "2026-12-09",
+    "consecutive_fail": 1,
+    "last_error": "回空（0 筆）",
+    "last_fail_date": "2026-12-10",
     "last_ok_date": "2026-12-10",
-    "last_seen": "2026-12-10T08:51:20.359219+00:00",
-    "last_state": "ok"
+    "last_seen": "2026-12-10T09:20:56.603794+00:00",
+    "last_state": "fail"
   },
   "mops.insider_holdings": {
     "consecutive_fail": 0,
@@ -290,7 +290,7 @@
     "last_error": null,
     "last_fail_date": "2026-12-10",
     "last_ok_date": "2026-12-10",
-    "last_seen": "2026-12-10T08:51:20.359219+00:00",
+    "last_seen": "2026-12-10T09:20:56.603794+00:00",
     "last_state": "skipped"
   },
   "tdcc.shareholding": {
