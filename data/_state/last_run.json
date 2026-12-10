@@ -150,11 +150,11 @@
       ]
     },
     "margin_total": {
-      "stored": 0
+      "stored": 1
     },
     "mktfut.margin_total": {
       "ok": true,
-      "rows": 8
+      "rows": 9
     },
     "fut_inst": {
       "stored": 0
@@ -176,16 +176,16 @@
       "seconds": 0.2
     },
     "inst_daily": {
-      "stored": 228
+      "stored": 296
     },
     "institutional_codes": {
-      "requested": 383,
-      "returned": 228
+      "requested": 330,
+      "returned": 296
     },
     "finmind.institutional": {
       "ok": true,
-      "rows": 228,
-      "seconds": 57.1
+      "rows": 296,
+      "seconds": 67.7
     },
     "inst_flags": {
       "rebuild": true,
@@ -207,7 +207,7 @@
       "inst_daily": {
         "label": "個股三大法人",
         "latest": "2026-12-10",
-        "rows": 1886,
+        "rows": 2182,
         "median": 2202.5,
         "status": "ok",
         "reason": null
@@ -222,11 +222,11 @@
       },
       "margin_total": {
         "label": "整體融資融券",
-        "latest": "2026-12-09",
-        "rows": 0,
+        "latest": "2026-12-10",
+        "rows": 1,
         "median": 1.0,
-        "status": "warn",
-        "reason": "behind"
+        "status": "ok",
+        "reason": null
       },
       "fut_inst": {
         "label": "期貨三大法人",
@@ -245,20 +245,14 @@
         "reason": null
       }
     },
-    "warn": [
-      "margin_total"
-    ],
-    "warn_labels": [
-      "整體融資融券"
-    ]
+    "warn": [],
+    "warn_labels": []
   },
-  "warn": [
-    "margin_total"
-  ],
-  "started_at": "2026-12-10T11:50:14.891419+00:00",
-  "finished_at": "2026-12-10T11:51:44.462676+00:00",
-  "duration_seconds": 89.6,
+  "warn": [],
+  "started_at": "2026-12-10T12:50:22.038905+00:00",
+  "finished_at": "2026-12-10T12:51:43.985853+00:00",
+  "duration_seconds": 81.9,
   "trade_date": "2026-12-10",
   "complete": true,
-  "finmind_budget_left": 0
+  "finmind_budget_left": 173
 }
