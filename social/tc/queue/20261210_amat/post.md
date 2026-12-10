@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-12-10T18:00+08:00
 weekday: 四
 platforms: ig, threads
@@ -10,6 +10,22 @@ images: cover.jpg
 title: 科技透明圈影片：設備五大-2，應用材料（沉積、離子佈植）（tech-amat v1）
 hook_type: 問句（接上一支）
 deferred_until: 2026-12-10T18:05+08:00
+urls_ig: https://www.instagram.com/reel/Dgw7cmWiGH_/
+ids_ig: 18017819136003467
+verified_ig: VIDEO
+urls_threads: https://www.threads.com/@tech_01010909/post/Dgw7jwExgly
+ids_threads: 18233846242330519
+ids_threads_reply: 17915791257665690
+verified_threads: VIDEO
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/Dgw7q0amxm4
+ids_fb: 1512925900934602
+urls_fb: https://www.facebook.com/reel/1512925900934602/
+fb_posted_at: 2026-12-10T18:22+08:00
+fb_error: 
+done: ig, threads
+urls: https://www.instagram.com/reel/Dgw7cmWiGH_/ https://www.threads.com/@tech_01010909/post/Dgw7jwExgly https://www.threads.com/@tech_01010909/post/Dgw7q0amxm4
+posted_at: 2026-12-10T18:22+08:00
+error: 
 ---
 # 頻道②「科技透明圈」：影片「設備五大-2：應用材料（沉積、離子佈植）」
 
