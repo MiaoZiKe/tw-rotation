@@ -159,3 +159,9 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - 現役：總主控 VRr5Y2（5 排程見 22:52 段；備份 trig_01Lr7o 已改只用 create_file）；②主控二十二棒 VSvSFc；②輪播 A 第六棒 session_018gakVSN741DmcvBHNCN1cm（非本科跨科技業，標題 Andy 已定、7 張草稿圖已預覽、第 6 頁口徑已修 77.6 萬、等 Andy OK 排程；檔頭格式錯誤已令補正）；②輪播 B 第七棒 session_018gakVR6nYLU89vnUuGSFP9（通膨 vs 薪資，9 張線框已預覽，等 Andy 選標題／OK 做正式稿）；⑤十六棒 VTRMnk（24.5 萬，下次有網站工作開十七棒）；用量監工十四棒 VTpfGK。
 - 輪播第五棒已封存（Andy「先做到這裏即可」，1762f90f）；EP1 排 12-10 12:00（只圖＋說明，無 hashtag／留言／關鍵字，lessons #156），②二十二棒 12:20 查發出；EP2～EP4 未重做，續做另開新室。
 - 待 Andy：主題 A OK、主題 B 標題；Drive 確認框選甲／乙／丙（建議甲不動）；其餘見 15:20、15:45 段。週六週報處理部署包 6.85 GB。
+
+## 12-10 10:15 總主控 VRr5Y2 到 25 萬交棒（Andy 在線 → 請他在本室 /clear，排程與登記表不動）
+- /clear 後只讀本檔 12-09 22:52 段起到檔尾即可接續。
+- EP1（social/tc/queue/20261210_tradewar_ep1）12:00 發：Andy 10:0x 問「內文這麼短?」「沒有 Hash Tag 上面提到的公司 和相關消息?」→ 已改 IG 約 780 字（主文＋14 家 2019→2020 消息＋18 個主題標籤）、Threads 主文＋第 1 則留言各家消息＋#半導體（c7ee29bd、c90fa8be，--check ✓）。lessons #157（主文 250～450 字、交件附實際原文、主題標籤含提到的公司）；--check 加短主文警告（47e29da8）。②二十二棒 12:20 查發出。
+- ②待修（1 月排程，用量警戒 12-11 07:00 解除後）：20270120_system_rack、20270124_system_sites ig.txt 空＋threads 缺主文；20270125_ic_flow threads 缺主文；主文 <200 字：20270128_ic_verify、20270129_ic_layout、20270131_ic_tapeout。
+- 待 Andy：主題 A（VSN741）OK 排程、主題 B（VR6nYL）選標題；Drive 確認框甲／乙／丙。
