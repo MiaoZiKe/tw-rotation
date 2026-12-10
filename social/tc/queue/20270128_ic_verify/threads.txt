@@ -5,6 +5,8 @@
 
 留言「晶片校對」，我把完整解說回覆給你
 
+#半導體
+
 【第 1 則留言】
 出處（查證截至 2026/12/07）：
 ・驗證、最高可達七成：SemiAnalysis https://newsletter.semianalysis.com/p/the-eda-primer-from-rtl-to-silicon、Siemens https://blogs.sw.siemens.com/verificationhorizons/

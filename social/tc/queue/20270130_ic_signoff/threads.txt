@@ -7,6 +7,8 @@
 
 留言「晶片驗收」，我把完整解說回覆給你
 
+#半導體
+
 【第 1 則留言】
 出處（查證截至 2026/12/06）：
 ・簽核四項：Wikipedia https://en.wikipedia.org/wiki/Signoff_(electronic_design_automation)

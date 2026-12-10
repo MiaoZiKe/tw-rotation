@@ -9,6 +9,8 @@
 
 留言「規格書」，我把完整解說回覆給你
 
+#半導體
+
 【第 1 則留言】
 出處：
 ・設計流程第一步是定規格：Synopsys https://www.synopsys.com/glossary/what-is-asic-design.html

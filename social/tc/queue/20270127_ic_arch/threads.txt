@@ -9,6 +9,8 @@
 
 留言「電路藍圖」，我把完整解說回覆給你
 
+#半導體
+
 【第 1 則留言】
 出處（查證截至 2026/12/06）：
 ・分區：Perforce https://www.perforce.com/blog/mdx/design-partitioning
