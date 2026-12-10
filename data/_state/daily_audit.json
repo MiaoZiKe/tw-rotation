@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T09:08:10+08:00",
+  "checked_at": "2026-12-10T12:39:35+08:00",
   "today": "2026-12-10",
   "expected_price_date": "2026-12-09",
   "is_trading_day": true,
@@ -285,7 +285,7 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "pages.yml 今天有成功執行 25 次",
+          "why": "pages.yml 今天有成功執行 23 次",
           "evidence": [
             "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48439543970",
             "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48430436689",
