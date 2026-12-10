@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-12-10T12:00+08:00
 weekday: 四
 platforms: ig, threads
@@ -8,6 +8,18 @@ images: 1_cover.jpg, 2_shift.jpg, 3_ic_design.jpg, 4_foundry.jpg, 5_equipment.jp
 title: 近年台灣科技發展 EP1：中美貿易戰開打，客戶為何轉單台灣？
 hook_type: 提問
 dm_keyword:
+urls_ig: https://www.instagram.com/p/DgwQaxlIdvB/
+ids_ig: 17981895951172786
+verified_ig: CAROUSEL_ALBUM
+urls_threads: https://www.threads.com/@tech_01010909/post/DgwQeREoRbb
+ids_threads: 18134151797502022
+ids_threads_reply: 18149990554582102
+verified_threads: CAROUSEL_ALBUM
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/DgwQgWwoaoV
+done: ig, threads
+urls: https://www.instagram.com/p/DgwQaxlIdvB/ https://www.threads.com/@tech_01010909/post/DgwQeREoRbb https://www.threads.com/@tech_01010909/post/DgwQgWwoaoV
+posted_at: 2026-12-10T12:05+08:00
+error: 
 ---
 
 > Andy 12-09 確認 v11 並指示排 12/10 12:00 發文（status 由本次依 Andy 指示改為 approved）。
