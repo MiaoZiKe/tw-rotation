@@ -1,16 +1,5 @@
 {
  "items": {
-  "db6c0722fc95a36f": {
-   "key": "db6c0722fc95a36f",
-   "created_at": "2026-11-09T22:03:58+08:00",
-   "layer": "A",
-   "platform": "threads",
-   "target_id": "18145765843712068",
-   "post_id": "18208976707374891",
-   "author": "9886c29ce59d8f92",
-   "status": "skipped",
-   "reason": "ceo-session 判斷不適合回"
-  },
   "f43f14dc71c7fb67": {
    "key": "f43f14dc71c7fb67",
    "created_at": "2026-11-11T15:38:47+08:00",
