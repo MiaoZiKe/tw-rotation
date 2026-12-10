@@ -84,7 +84,7 @@ K.flow_steps(pg, (K.X0, top, K.X1, K.BODY_END), [
     dict(tag="入口", title="操作技術員、品管、廠務環安", body="六成不限科系，企業多半自己訓練", kind="up"),
     dict(tag="補強", title="職訓班或跨域學程", body="勞動部 2025 年開 65 班", kind="blue"),
     dict(tag="往上", title="製程助理工程師", body="設備、研發工程師仍以電機、機械本科為主", kind="grey")])
-K.conclusion_bar(pg, "先挑對入口，比先補證照有用", "留言「跨科系」拿完整版")
+K.conclusion_bar(pg, "先挑對入口，比先補證照有用", "再靠職訓班或學程往上走")
 save(pg, "7_entry.jpg")
 
 K.contact_sheet(out, HERE / "contact_sheet.jpg")
