@@ -13,3 +13,4 @@
   - preview/p01～p09.png（線框草稿，非定稿，未用 AI 生圖）＋ preview.html ＋ build_preview.py；重疊檢查程式 9 頁 0 筆、人工 9 頁 0 筆。
   - research/macro.md（物價 CPI 原表、薪資兩源＋實質反算、房價所得比 2019Q2 vs 2025Q2；住宅價格指數 2019 值各源衝突，不用）、research/companies.md（4 家營收、EPS、非主管薪資 2019～2025）。
 - ⚠️ 待辦（Andy 說 OK 後）：① 正式設計稿（色系照頻道規範）；② 聯發科、日月光投控 LOGO 缺（官網被環境擋）；③ legal-compliance 審文案與私訊文章；④ 留言關鍵字「對帳」登記 dm_config.json；⑤ 廣達 2019 EPS 4.14 只有資料湖單一來源，發文前二查。全部 draft、未排程。
+- ✅ 12-10 依上級轉達 lessons #157～#159 改稿：ig.txt（主文 440 字＋各家 2025 財報近況＋9 個主題標籤含 4 家公司）、threads.txt（主文 450、第 1 則留言 288，皆 ≤500）、post.md（draft、2099 佔位、weekday 四）、1～9.jpg；第 9 頁拿掉留言引導（#156 留言關鍵字仍待 Andy 明說）。tc_post --check 通過。

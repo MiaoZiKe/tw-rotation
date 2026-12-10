@@ -31,7 +31,7 @@ dots=''.join(f'<circle cx={x} cy={y} r=12 fill="#1f5fbf"/><text x={x} y={y-28} t
 cards.append(('down',f'''<h2>獎金跟著景氣走，<br>薪水也會<em>往下</em></h2><svg viewBox="0 0 1000 700" class=chart><polyline points="{poly}" fill=none stroke="#1f5fbf" stroke-width="8"/>{dots}<text x=470 y=420 font-size=40 fill="#c0392b">2021→2023　-27%</text></svg>
 <p class=note>聯發科非主管平均年薪。年薪有一大塊是員工酬勞，公司少賺就少發</p>'''))
 cards.append(('end',f'''<h2>看 offer，<br>先看兩個數字</h2><ol class=list><li>非主管<b>中位數</b><small>不被少數高薪拉高</small></li><li>近 3 年有沒有<b>大起大落</b><small>獎金占比越高，波動越大</small></li></ol>
-<p class=sum>6 年下來，科技業薪水跑贏物價，<br>但沒有跑贏公司。</p><div class=cta>留言「對帳」拿 4 家完整數字</div>'''))
+<p class=sum>6 年下來，科技業薪水跑贏物價，<br>但沒有跑贏公司。</p>'''))
 css='''*{box-sizing:border-box}body{margin:0;background:#ddd;font-family:"Noto Sans CJK TC","Noto Sans TC",sans-serif}
 .card{width:1080px;height:1350px;background:#f7f9fc;margin:20px auto;padding:90px 80px;position:relative;color:#13233d;overflow:hidden}
 .pg{position:absolute;right:60px;bottom:40px;font-size:28px;color:#889}.draft{position:absolute;left:60px;bottom:40px;font-size:26px;color:#c0392b}
