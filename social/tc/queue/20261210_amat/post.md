@@ -9,6 +9,7 @@ video: tech-amat.mp4
 images: cover.jpg
 title: 科技透明圈影片：設備五大-2，應用材料（沉積、離子佈植）（tech-amat v1）
 hook_type: 問句（接上一支）
+deferred_until: 2026-12-10T18:05+08:00
 ---
 # 頻道②「科技透明圈」：影片「設備五大-2：應用材料（沉積、離子佈植）」
 
