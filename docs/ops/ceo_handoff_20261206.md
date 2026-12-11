@@ -171,3 +171,11 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - 待驗：send_later trig_01S4cWJTiWHZ9ppTfKNTueE1 於 12-11 16:05 驗 mis.index_minute／optivx.daily 是否恢復。
 - 進行中子室（歸②主控）：影片 IC-9 session_018gakVR3QdcxtvP9Rqndpye、T-1 session_018gakVSTZj5YpVrUnepCziz、T-2 session_018gakVSVCh5FDKuo7TgBKdC；EP2 疫情篇輪播 session_018gakVSokAfEPpzv456mwNH（7 張 draft 已預覽，等 Andy OK→美編審→排 13～16 整點，避開 17:00 科林）。
 - 等 Andy：主題 A 輪播（加不加「跨科系」關鍵字、排程時間）；主題 B 線框是否 OK（圖已傳）；Meta Muse 結論已回覆（台灣未上線、無可呼叫介面），未入提案檔。
+
+## 12-11 16:10 總主控 VRr5Y2 交棒段（前文 28.4 萬，超過 25 萬）
+- 盤前誤報修復（5892606d9）驗收：16:05 讀 source_health，mis.index_minute／optivx.daily consecutive_fail 已歸 0，但 last_ok_date 仍是 12-10；15:37 那輪 daily（07:38Z 起）還在跑。**接手第一件**：該輪跑完後再讀一次，兩者 last_ok_date 要是 2026-12-11；optivx 若算不出＝真欄位改版，派 data-scraper 修到恢復。
+- Token 檢查 12-11 完成（ledger 5f517b9c7）；15 條排程都指向現役，不需改綁。
+- 待 Andy：輪播主題 A（跨科系關鍵字＋排程）session_018gakVSN741DmcvBHNCN1cm；主題 B 線框 session_018gakVR6nYLU89vnUuGSFP9；EP4 第二棒 session_018gakVQovGwgaKgHhMm9Qfv（10 頁 draft，第 9 頁廣達 4.2 月／緯創 3 月出處）。
+- 影片室 3 並行：IC-9 VR3Qdc、T-1 VSTZj5、T-2 VSVCh5（做完才關、超上限只提醒）；②主控第二十三棒 VSuuzr 等三片完成才換棒（Andy 令）。
+- ⑤網站主控第十六棒 VTRMnk 閒置待 /clear。
+- Andy 12-11「我核准的 舊觀聊天室」→ 已查，核准過的聊天室都已封存。
