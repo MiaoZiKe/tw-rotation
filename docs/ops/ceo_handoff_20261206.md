@@ -165,3 +165,9 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - EP1（social/tc/queue/20261210_tradewar_ep1）12:00 發：Andy 10:0x 問「內文這麼短?」「沒有 Hash Tag 上面提到的公司 和相關消息?」→ 已改 IG 約 780 字（主文＋14 家 2019→2020 消息＋18 個主題標籤）、Threads 主文＋第 1 則留言各家消息＋#半導體（c7ee29bd、c90fa8be，--check ✓）。lessons #157（主文 250～450 字、交件附實際原文、主題標籤含提到的公司）；--check 加短主文警告（47e29da8）。②二十二棒 12:20 查發出。
 - ②待修（1 月排程，用量警戒 12-11 07:00 解除後）：20270120_system_rack、20270124_system_sites ig.txt 空＋threads 缺主文；20270125_ic_flow threads 缺主文；主文 <200 字：20270128_ic_verify、20270129_ic_layout、20270131_ic_tapeout。
 - 待 Andy：主題 A（VSN741）OK 排程、主題 B（VR6nYL）選標題；Drive 確認框甲／乙／丙。
+
+## 12-11 10:35 總主控（session_018gakVRr5Y22Z9pL6UAaAU4）交接段（前文約 20 萬，備用）
+- 已完成：12-10 資料維修監工（盤前誤報修 5892606d9）；規範備份 F-2、H 上傳新版（a50732c98）；影片室最多 3 並行規則（d0ad923f3）；②主控換第二十三棒 session_018gakVSuuzr7H1xUoGza1H8（四排程已改綁，舊第二十二棒已封存）。
+- 待驗：send_later trig_01S4cWJTiWHZ9ppTfKNTueE1 於 12-11 16:05 驗 mis.index_minute／optivx.daily 是否恢復。
+- 進行中子室（歸②主控）：影片 IC-9 session_018gakVR3QdcxtvP9Rqndpye、T-1 session_018gakVSTZj5YpVrUnepCziz、T-2 session_018gakVSVCh5FDKuo7TgBKdC；EP2 疫情篇輪播 session_018gakVSokAfEPpzv456mwNH（7 張 draft 已預覽，等 Andy OK→美編審→排 13～16 整點，避開 17:00 科林）。
+- 等 Andy：主題 A 輪播（加不加「跨科系」關鍵字、排程時間）；主題 B 線框是否 OK（圖已傳）；Meta Muse 結論已回覆（台灣未上線、無可呼叫介面），未入提案檔。
