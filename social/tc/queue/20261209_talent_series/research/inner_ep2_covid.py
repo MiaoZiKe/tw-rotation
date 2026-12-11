@@ -372,6 +372,40 @@ def p2_shift(pg):
     K.conclusion_bar(pg, "台灣工廠沒停，筆電、晶片訂單湧進來", "訂單太多，工廠開始大量找人")
 
 
+def draw_icon(pg, kind, x, y, sz, parent):
+    """Andy 12-11：數字卡右上補對應圖示（向量手繪，藍＋橘）。"""
+    from PIL import ImageDraw
+    X, Y, SZ = x, y, sz
+    can = Image.new("RGBA", (120, 120), (0, 0, 0, 0))
+    d, O = ImageDraw.Draw(can), K.ORANGE_D
+    x, y, sz = 18, 18, 84
+    if kind == "people":        # 三個人頭＋橘色驚嘆號：人才缺口
+        for k, (cx, r) in enumerate(((x + 18, 10), (x + 46, 13), (x + 74, 10))):
+            cy = y + 30 if k != 1 else y + 24
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=BLUE)
+            d.pieslice((cx - r * 1.9, cy + r + 2, cx + r * 1.9, cy + r * 4.6), 180, 360, fill=BLUE)
+        d.ellipse((x + sz - 26, y - 4, x + sz + 2, y + 24), fill=O)
+        d.rectangle((x + sz - 14, y + 1, x + sz - 10, y + 13), fill=WHITE)
+        d.rectangle((x + sz - 14, y + 16, x + sz - 10, y + 19), fill=WHITE)
+    elif kind == "factory":     # 廠房＋煙囪：科學園區
+        d.polygon([(x, y + sz), (x, y + 40), (x + 26, y + 54), (x + 26, y + 40), (x + 52, y + 54), (x + 52, y + 20),
+                   (x + 66, y + 20), (x + 66, y + 6), (x + 78, y + 6), (x + 78, y + sz)], fill=BLUE)
+        for k in range(3):
+            d.rectangle((x + 8 + k * 22, y + 64, x + 20 + k * 22, y + 74), fill=WHITE)
+        d.ellipse((x + 62, y - 12, x + 84, y + 4), fill=O)
+    else:                       # 長條＋上升箭頭：薪資成長
+        for k, h in enumerate((24, 40, 58)):
+            d.rounded_rectangle((x + 6 + k * 26, y + sz - h, x + 26 + k * 26, y + sz), 4, fill=BLUE)
+        d.line((x + 4, y + 46, x + 36, y + 26, x + 56, y + 34, x + 80, y + 6), fill=O, width=7)
+        d.polygon([(x + 84, y + 2), (x + 64, y + 4), (x + 80, y + 20)], fill=O)
+    bb = can.getbbox()
+    can = can.crop(bb)
+    r = SZ / max(can.size)
+    can = can.resize((round(can.width * r), round(can.height * r)), Image.LANCZOS)
+    pg.im.paste(can, (int(X), int(Y)), can)
+    pg.reg(f"{parent}圖示", parent, (int(X), int(Y), int(X) + can.width, int(Y) + can.height))
+
+
 def p3_hiring(pg):
     """Andy 12-11 二改：要 LOGO、更生動、補當年徵才盛況。上：新聞頭條框；下：四張數字卡（台積電附 LOGO）。"""
     top = K.page_title(pg, "疫情掀起科技大徵才", "半導體與科技廠一起搶人")
@@ -397,6 +431,10 @@ def p3_hiring(pg):
         dict(num="約 1.3 萬人", label="科學園區多出工作", note="竹科、中科、南科合計", dir="up"),
         dict(num="+24%", label="科技業薪資成長", note="四環節前十名平均", dir="up"),
     ], cols=2, name="徵才卡")
+    bx = {nm: b for nm, _p, b in pg.boxes}
+    for i, kind in ((1, "people"), (2, "factory"), (3, "growth")):
+        cb = bx[f"徵才卡{i}"]
+        draw_icon(pg, kind, cb[2] - 28 - 56, cb[1] + 16, 56, f"徵才卡{i}")
     K.conclusion_bar(pg, "職缺比人多，連非本科都被搶", "接著看：四個環節誰的薪水漲最多")
 
 
