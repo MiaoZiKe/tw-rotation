@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-12-11T17:00+08:00
 weekday: 五
 platforms: ig, threads
@@ -10,6 +10,22 @@ images: cover.jpg
 title: 科技透明圈影片：設備五大-3，科林研發（蝕刻）（tech-lam v1）
 hook_type: 問句（接上一支）
 deferred_until: 2026-12-11T18:05+08:00
+urls_ig: https://www.instagram.com/reel/DgzewxwhnFq/
+ids_ig: 17920615950511938
+verified_ig: VIDEO
+urls_threads: https://www.threads.com/@tech_01010909/post/Dgze4ChRDLC
+ids_threads: 17921511189259786
+ids_threads_reply: 18114736616222001
+verified_threads: VIDEO
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/Dgze_GalSLa
+ids_fb: 1187280170472523
+urls_fb: https://www.facebook.com/reel/1187280170472523/
+fb_posted_at: 2026-12-11T18:09+08:00
+fb_error: 
+done: ig, threads
+urls: https://www.instagram.com/reel/DgzewxwhnFq/ https://www.threads.com/@tech_01010909/post/Dgze4ChRDLC https://www.threads.com/@tech_01010909/post/Dgze_GalSLa
+posted_at: 2026-12-11T18:09+08:00
+error: 
 ---
 # 頻道②「科技透明圈」：影片「設備五大-3：科林研發（蝕刻）」
 

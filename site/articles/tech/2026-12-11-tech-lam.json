@@ -195,6 +195,32 @@
    ]
   },
   {
+   "t": "h",
+   "text": "發布紀錄"
+  },
+  {
+   "t": "p",
+   "text": "這支影片已於台北時間 2026-12-11 18:09 發布到 Instagram、Threads、Facebook 粉專（帳號 @tech_01010909）。"
+  },
+  {
+   "t": "links",
+   "title": "影片公開網址",
+   "items": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/reel/DgzewxwhnFq/"
+    },
+    {
+     "label": "Threads",
+     "url": "https://www.threads.com/@tech_01010909/post/Dgze4ChRDLC"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/reel/1187280170472523/"
+    }
+   ]
+  },
+  {
    "t": "rel",
    "title": "延伸閱讀",
    "items": [
@@ -254,5 +280,12 @@
  ],
  "confidence": "中高：構造與物理原理為官方新聞稿、專利與期刊（高）；營收為公司財報（高）；速度提升為公司說法、排名與台灣據點為媒體報導或研究機構（中）；實際溫度、腔數查不到，不寫",
  "status": "published",
- "video": "tech-lam（科技透明圈每日短影片）"
+ "video": "tech-lam（科技透明圈每日短影片）",
+ "social": {
+  "ig": "https://www.instagram.com/reel/DgzewxwhnFq/",
+  "threads": "https://www.threads.com/@tech_01010909/post/Dgze4ChRDLC",
+  "fb": "https://www.facebook.com/reel/1187280170472523/",
+  "format": "video",
+  "queue": "20261211_lam"
+ }
 }
