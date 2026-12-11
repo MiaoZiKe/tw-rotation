@@ -47,6 +47,10 @@ E2.PICK = {"chip": [c for c, _ in CHIP], "cool": [c for c, _ in COOL], "link": [
 SEG_TOTAL = {k: E3.seg_total(v) for k, v in E2.PICK.items()}
 E2.SEG_SUB = {k: f"年薪中位數（萬元）｜{len(E2.PICK[k])} 家合計：平均年薪 {a * 100:+.0f}%、人數 {b * 100:+.0f}%"
               for k, (a, b) in SEG_TOTAL.items()}
+# Andy 12-11「緯穎呢?」：緯穎放回伺服器頁（名稱標＊），但 2025 申報人數 4,210→1,296 範圍改變，不算進 4 家合計
+SYS_PAGE = SYS + [("6669", "緯穎＊")]
+E2.PICK["sys"] = E2.PICK["sys"] + ["6669"]
+E2.SEG_SUB["sys"] = E2.SEG_SUB["sys"].replace("年薪中位數（萬元）｜4 家合計", "中位數（萬）｜4 家合計（不含＊）")
 R = K.REPO
 for c in ("3017", "3324", "6805", "2301", "2383", "2368", "6274", "3081", "4979", "6515", "3443", "2308"):
     E2.LOGO_SRC.setdefault(c, R / f"data/logos/{c}.png")
@@ -117,7 +121,7 @@ PAGES = [
     ("5_chip.jpg", E2.rank_page("晶片與封測：AI 受惠五家", CHIP, "chip", "晶片"), True),
     ("6_cooling_power.jpg", E2.rank_page("散熱與電源：整櫃受惠五家", COOL, "cool", "散熱"), True),
     ("7_pcb_optical.jpg", E2.rank_page("高速傳輸：板子與光通訊五家", LINK, "link", "傳輸"), True),
-    ("8_system.jpg", E2.rank_page("AI 伺服器組裝：四家", SYS, "sys", "系統"), True),
+    ("8_system.jpg", E2.rank_page("AI 伺服器組裝：五家", SYS_PAGE, "sys", "系統"), True),
     ("9_bonus.jpg", BP.page, True),
     ("10_end.jpg", p9_end, False),
 ]

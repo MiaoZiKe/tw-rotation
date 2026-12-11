@@ -321,9 +321,21 @@
  },
  "8_system.jpg": {
   "overlap": 0,
-  "numbers": 29,
+  "numbers": 34,
   "min_font": 30,
   "rows": [
+   {
+    "code": "6669",
+    "name": "緯穎＊",
+    "salary_y1": 77.4,
+    "salary_y2": 227.0,
+    "salary_chg": "+193%",
+    "people_y1": 4210,
+    "people_y2": 1296,
+    "people_chg": "−69%",
+    "label_gap_px": 27.1875,
+    "logo": "social/tc/queue/20261209_talent_series/logo_src/6669.png"
+   },
    {
     "code": "2382",
     "name": "廣達",
@@ -333,7 +345,7 @@
     "people_y1": 10444,
     "people_y2": 10886,
     "people_chg": "+4%",
-    "label_gap_px": 118.90122767857144,
+    "label_gap_px": 132.700325868984,
     "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2382.png"
    },
    {
@@ -345,7 +357,7 @@
     "people_y1": 3923,
     "people_y2": 4096,
     "people_chg": "+4%",
-    "label_gap_px": 38.2265625,
+    "label_gap_px": 90.47288602941171,
     "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2317.png"
    },
    {
@@ -357,7 +369,7 @@
     "people_y1": 1954,
     "people_y2": 2095,
     "people_chg": "+7%",
-    "label_gap_px": 330.8803013392857,
+    "label_gap_px": 260.391251671123,
     "logo": "data/logos/2376.png"
    },
    {
@@ -369,11 +381,11 @@
     "people_y1": 11128,
     "people_y2": 13999,
     "people_chg": "+26%",
-    "label_gap_px": 268.94408017113096,
+    "label_gap_px": 225.68848178475935,
     "logo": "social/tc/queue/20261209_talent_series/logo_src/3231.png"
    }
   ],
-  "min_label_gap_px": 38.2265625,
+  "min_label_gap_px": 27.1875,
   "why": [
    [
     "緯創",
@@ -394,6 +406,11 @@
     "鴻海",
     "AI 機櫃",
     "AI 機櫃出貨倍數成長 → 營收增 18%"
+   ],
+   [
+    "緯穎＊",
+    "雲端伺服器",
+    "＊人數範圍改變；雲端 AI → 營收增 164%"
    ]
   ]
  },
