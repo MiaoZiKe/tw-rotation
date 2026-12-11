@@ -367,6 +367,7 @@
     ]
   },
   "legal_pending": [
+    "downstream",
     "upstream",
     "talentgap",
     "retention",
@@ -532,7 +533,6 @@
       "ic_tapeout": "謝謝留言！「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-31-tech-ic-tapeout",
       "ic_bringup": "謝謝留言！「第一批晶片回來，會直接量產嗎？點亮、除錯、改版」完整解說放在這：https://liguligu-puipui.com/#article/2027-02-01-tech-ic-bringup",
       "ic_massprod": "謝謝留言！「過關之後，怎麼大量生產？放行量產與設計服務統包」完整解說放在這：https://liguligu-puipui.com/#article/2027-02-02-tech-ic-mass",
-      "ictype_soc": "謝謝留言！「手機的大腦：一顆晶片塞進整支手機」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-soc",
       "ictype_soc": "謝謝留言！「手機的大腦：一顆晶片塞進整支手機」完整解說放在這：https://liguligu-puipui.com/#article/2027-02-03-tech-ictype-soc",
       "type_ai": "謝謝留言！「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整解說放在這：https://liguligu-puipui.com/#article/2027-02-04-tech-ictype-gpu",
       "ictype_pmic": "謝謝留言！「把一路電分成各零件要的電壓」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-pmic",

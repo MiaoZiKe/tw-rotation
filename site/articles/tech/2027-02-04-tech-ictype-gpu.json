@@ -1,0 +1,479 @@
+{
+ "id": "2027-02-04-tech-ictype-gpu",
+ "cat": "tech",
+ "title": "AI 為什麼用顯示卡晶片：同時做幾千件小事",
+ "subtitle": "科技透明圈",
+ "date": "2027-02-04",
+ "updated": "2026-12-11",
+ "tags": [
+  "科技透明圈",
+  "IC 種類",
+  "AI 晶片",
+  "顯示卡",
+  "平行運算",
+  "客製晶片"
+ ],
+ "summary": "AI 算的不難，是多，一次要做成千上萬個乘法加法。處理器像幾位教授，什麼難題都會但一次只能解幾題；顯示卡晶片像一操場小學生，只會簡單算術但同時開工。旁邊還要並排高頻寬記憶體、粗壯供電，散熱常用液冷；有些雲端服務商針對自己的用途設計 AI 晶片，台灣的創意電子、世芯提供這類設計服務",
+ "reading_min": 7,
+ "blocks": [
+  {
+   "t": "lead",
+   "text": "結論：AI 要算的東西不難，是多，一次要做成千上萬個乘法加法；一般處理器像幾位教授，什麼難題都會、但一次只能解幾題，顯示卡晶片像一操場的小學生，只會簡單算術、但同時開工，所以大量簡單算術更適合交給小學生（NVIDIA 開發者文件；AWS；比喻為本頻道的解釋）。算得快還要資料餵得進來、供電與散熱跟得上；有些雲端服務商乾脆為自己的用途設計 AI 專用晶片，台灣的創意電子、世芯就提供這類晶片的設計服務（台積電官網；Tom's Hardware）。",
+   "more": "這篇分四段：乘加運算、教授與小學生、資料與電熱、訂製晶片與設計服務。"
+  },
+  {
+   "t": "sum",
+   "title": "3 個重點",
+   "items": [
+    "AI 的核心是大量乘加：神經網路每一層都能寫成矩陣乘法，矩陣乘法由大量「乘了再累加」組成（NVIDIA 開發者文件）。",
+    "處理器少數核心、一次處理少數工作；顯示卡晶片核心數量多得多、同時處理大量工作，所以適合平行算（NVIDIA 部落格；AWS；教授與小學生為本頻道的比喻）。",
+    "雲端服務商為自己的用途設計 AI 專用晶片是趨勢；創意電子、世芯提供這類晶片的設計服務（Tom's Hardware；台積電官網）。"
+   ]
+  },
+  {
+   "t": "term",
+   "title": "先懂這幾個詞",
+   "items": [
+    {
+     "k": "乘加運算",
+     "v": "先乘、再把結果累加起來；矩陣乘法就由大量乘加組成（NVIDIA 開發者文件）。"
+    },
+    {
+     "k": "處理器（CPU）",
+     "v": "核心數量少、搭配大容量快取，擅長一件件循序處理（NVIDIA 部落格；AWS）。"
+    },
+    {
+     "k": "顯示卡晶片（GPU）",
+     "v": "核心數量多，可同時處理大量工作，擅長平行運算（NVIDIA 部落格；AWS）。"
+    },
+    {
+     "k": "高頻寬記憶體（HBM）",
+     "v": "與運算晶粒並排封裝、專門快速供資料的記憶體，本文只一句帶過（台積電官網；詳見本站 HBM 篇）。"
+    },
+    {
+     "k": "液冷（冷板）",
+     "v": "冷板貼在晶片上，冷卻液流過板內的細小流道把熱帶走（Vertiv）。"
+    },
+    {
+     "k": "AI 專用晶片（ASIC）",
+     "v": "針對特定用途設計的晶片，彈性比通用晶片低（Tom's Hardware）。"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "乘加運算：AI 要算的，是大量簡單的乘法加法"
+  },
+  {
+   "t": "p",
+   "text": "怎麼運作：神經網路每一層的前向傳播、梯度計算，都可以直接寫成矩陣乘法；矩陣乘法就是一格一格地「乘了再累加」，結果表格裡的每一格，都是一串乘法加起來（NVIDIA 開發者文件）。所以 AI 算的不難，是多：一次要做成千上萬個乘法加法，本文不寫確切次數。哪裡像比喻：像算一大張成績單，每一格都要把幾個數字相乘再加總，格子一多，要算的次數就跟著暴增（比喻為本頻道的解釋）。"
+  },
+  {
+   "t": "steps",
+   "title": "結果表格裡的一格，怎麼算出來",
+   "items": [
+    {
+     "label": "取一列、一行",
+     "text": "左邊表格取一列，右邊表格取一行。",
+     "icon": "chip"
+    },
+    {
+     "label": "對應相乘",
+     "text": "同位置的兩個數字兩兩相乘。"
+    },
+    {
+     "label": "全部加總",
+     "text": "把乘出來的結果累加起來。"
+    },
+    {
+     "label": "填進一格",
+     "text": "得到結果表格裡的一格；整張表格有很多格，每一格都重複一次。"
+    }
+   ],
+   "note": "示意步驟；本文不寫表格大小與乘加次數（本頻道的整理）。",
+   "source": "NVIDIA 開發者文件〈Matrix Multiplication Background〉"
+  },
+  {
+   "t": "img",
+   "layout": "obj",
+   "title": "矩陣相乘：一格就是一串乘加",
+   "items": [
+    {
+     "src": "articles/tech/img/ictype-gpu/mac.jpg",
+     "alt": "兩張數字表格相乘的示意畫面，結果表格一格一格被填上",
+     "cap": "左右兩張表格相乘，結果表格一格一格填上，每一格都是一串乘加（影片截圖，示意）。"
+    }
+   ],
+   "note": "影片截圖，示意動畫，只留主畫面、裁掉字幕列。"
+  },
+  {
+   "t": "h",
+   "text": "教授與小學生：處理器與顯示卡晶片的分工"
+  },
+  {
+   "t": "p",
+   "text": "怎麼運作：處理器的核心數量少、搭配大容量快取，一次處理少數工作，擅長一件件循序處理；顯示卡晶片的核心數量多得多，可以同時處理大量工作，擅長平行運算（NVIDIA 部落格；AWS）。單顆核心比較簡單，但數量多、一起開工。AI 剛好就是大量簡單算術，更適合交給核心多的那一邊（本頻道的整理）。哪裡像比喻：處理器像幾位教授，什麼難題都會，但一次只能解幾題；顯示卡晶片像一操場的小學生，只會簡單算術，但同時開工（比喻為本頻道的解釋）。"
+  },
+  {
+   "t": "compare",
+   "title": "比喻對照：教授 vs 小學生 ⇄ 處理器 vs 顯示卡晶片（同號對同號）",
+   "cols": [
+    {
+     "label": "比喻：教授",
+     "tone": "neutral",
+     "points": [
+      "① 幾位教授",
+      "② 什麼難題都會",
+      "③ 一次只解幾題"
+     ],
+     "verdict": "難題一題題解"
+    },
+    {
+     "label": "本體：處理器",
+     "tone": "neutral",
+     "points": [
+      "① 少數核心、大快取",
+      "② 工作種類彈性大",
+      "③ 一次處理少數工作"
+     ],
+     "verdict": "擅長循序"
+    },
+    {
+     "label": "比喻：小學生",
+     "tone": "neutral",
+     "points": [
+      "① 一操場的小學生",
+      "② 只會簡單算術",
+      "③ 同時開工"
+     ],
+     "verdict": "簡單題一起算"
+    },
+    {
+     "label": "本體：顯示卡晶片",
+     "tone": "accent",
+     "points": [
+      "① 核心數量多得多",
+      "② 每顆核心較簡單",
+      "③ 同時處理大量工作"
+     ],
+     "verdict": "擅長平行"
+    }
+   ],
+   "note": "比喻為本頻道的解釋。比喻的限度：現代處理器也有多個核心，顯示卡晶片也不是只能做簡單算術；這裡只講兩者設計上的取向不同，不比誰快多少，也不寫算力倍數。",
+   "source": "NVIDIA 部落格〈What's the Difference Between a CPU and a GPU?〉；AWS〈The difference between GPUs and CPUs〉"
+  },
+  {
+   "t": "img",
+   "layout": "obj",
+   "title": "排隊一題題做，對上一次一起算",
+   "items": [
+    {
+     "src": "articles/tech/img/ictype-gpu/cpugpu.jpg",
+     "alt": "左邊處理器少數大核心、題目排隊；右邊顯示卡晶片密密麻麻小核心",
+     "cap": "左：處理器少數大核心，題目排隊一題題進；右：顯示卡晶片滿滿小核心，同時開工（影片截圖，示意）。"
+    }
+   ],
+   "note": "影片截圖，示意動畫，非實物比例，不代表任何廠牌；只留主畫面、裁掉字幕列。"
+  },
+  {
+   "t": "h",
+   "text": "餵資料、供電與散熱：算得快，旁邊的配套也要跟上"
+  },
+  {
+   "t": "p",
+   "text": "怎麼運作：算得快，資料也要餵得進來，所以運算晶粒旁邊並排著高頻寬記憶體，一起放在矽中介層上，再接合到封裝載板（台積電官網；WikiChip）；記憶體本身怎麼疊，本站 HBM 篇另有說明，這裡一句帶過。這麼多核心同時算，吃電又燙：電源要多相輪流供電，各相錯開輪流導通，降低輸出漣波（TI；Analog Devices）；熱常靠冷板液冷帶走，冷卻液流過貼在晶片上的冷板、吸熱後經分配單元把熱交出去（Vertiv；Supermicro）。哪裡像比喻：像一大群人同時吃飯，要有人不斷把菜端上桌，還要有人收盤子，缺哪一邊都會卡住（比喻為本頻道的解釋）。"
+  },
+  {
+   "t": "stack",
+   "title": "運算晶粒與 HBM 怎麼放在同一塊底座上",
+   "layers": [
+    {
+     "label": "運算晶粒＋HBM（並排）",
+     "sub": "HBM 在晶粒旁邊，不是疊在晶粒上",
+     "w": 1.0,
+     "tone": "accent"
+    },
+    {
+     "label": "矽中介層",
+     "sub": "高密度走線，連接晶粒與 HBM",
+     "w": 0.82,
+     "tone": "neutral"
+    },
+    {
+     "label": "封裝載板",
+     "sub": "底部再接到電路板",
+     "w": 0.64,
+     "tone": "neutral"
+    }
+   ],
+   "note": "示意圖，寬度只表示層次，不是實際大小與配置；本文不寫 HBM 層數與容量（本頻道的解釋）。",
+   "source": "台積電官網〈CoWoS〉；WikiChip〈CoWoS〉"
+  },
+  {
+   "t": "img",
+   "layout": "obj",
+   "title": "並排封裝、多相供電、冷板液冷",
+   "items": [
+    {
+     "src": "articles/tech/img/ictype-gpu/hbm.jpg",
+     "alt": "加速卡爆炸示意圖：運算晶粒與兩側記憶體並排在中介層與載板上",
+     "cap": "中間是運算晶粒，旁邊並排著高頻寬記憶體，下面是中介層與載板（影片截圖，示意）。"
+    },
+    {
+     "src": "articles/tech/img/ictype-gpu/power.jpg",
+     "alt": "電路板示意圖：晶片周圍排列多組供電元件",
+     "cap": "晶片四周一組組供電元件，多相輪流供電（影片截圖，示意）。"
+    },
+    {
+     "src": "articles/tech/img/ictype-gpu/cooling.jpg",
+     "alt": "冷板液冷示意圖：冷卻液流過冷板吸熱後送往右側分配單元",
+     "cap": "冷卻液流過貼在晶片上的冷板，吸熱後送走（影片截圖，示意）。"
+    }
+   ],
+   "note": "影片截圖，示意動畫，非實物比例，不代表任何廠牌；只留主畫面、裁掉字幕列。"
+  },
+  {
+   "t": "h",
+   "text": "訂製晶片與設計服務：針對自己的用途設計"
+  },
+  {
+   "t": "p",
+   "text": "怎麼運作：有些雲端服務商為自己的工作負載，乾脆量身訂做只做 AI 的晶片，針對自己的用途設計；這類專用晶片對特定運算較有效率，換來的是彈性較低（Tom's Hardware）。也有公司提供這類晶片的設計服務：台灣的創意電子（GUC）、世芯（Alchip），就提供這類晶片的設計服務（台積電官網〈OIP：Alchip、GUC〉）。哪裡像比喻：像訂製西裝，只照這個人的身形裁，用不到的布料剪掉（比喻為本頻道的解釋）。"
+  },
+  {
+   "t": "compare",
+   "title": "比喻對照：訂製西裝 ⇄ 訂製 AI 晶片（同號對同號）",
+   "cols": [
+    {
+     "label": "比喻：訂製西裝",
+     "tone": "neutral",
+     "points": [
+      "① 照這個人的身形裁",
+      "② 剪掉用不到的布",
+      "③ 換來穿別人不一定合身"
+     ],
+     "verdict": "為一個人而做"
+    },
+    {
+     "label": "本體：訂製 AI 晶片",
+     "tone": "accent",
+     "points": [
+      "① 針對自己的用途設計",
+      "② 只留 AI 要用的區塊",
+      "③ 換來彈性較低"
+     ],
+     "verdict": "為一種用途而做"
+    }
+   ],
+   "note": "比喻為本頻道的解釋。比喻的限度：本文不比較訂製晶片與通用晶片誰比較省電或比較快，查證時沒有獨立數據。",
+   "source": "Tom's Hardware〈The custom AI ASIC state of play〉2026-05"
+  },
+  {
+   "t": "img",
+   "layout": "obj",
+   "title": "剪掉多餘，只留 AI",
+   "items": [
+    {
+     "src": "articles/tech/img/ictype-gpu/custom.jpg",
+     "alt": "訂製晶片示意圖：只留下 AI 用的運算區塊與兩側記憶體",
+     "cap": "通用晶片砍掉用不到的區塊，只留下 AI 用的部分（影片截圖，示意）。"
+    }
+   ],
+   "note": "影片截圖，示意動畫，非實物比例，不代表任何廠牌；只留主畫面、裁掉字幕列。"
+  },
+  {
+   "t": "h",
+   "text": "這篇文章提到的公司"
+  },
+  {
+   "t": "stocks",
+   "title": "本文提到的公司",
+   "items": [
+    {
+     "code": "3443",
+     "name": "創意",
+     "mkt": "TWSE",
+     "biz": "創意電子（GUC）：提供晶片設計服務（台積電官網〈OIP：GUC〉）；HBM 相關 IP（創意新聞稿，TrendForce 轉載）。",
+     "why": "本集點名：提供 AI 等客製晶片的設計服務。",
+     "logo": "articles/logos/3443.png"
+    },
+    {
+     "code": "3661",
+     "name": "世芯-KY",
+     "mkt": "TWSE",
+     "biz": "世芯（Alchip）：提供 HPC／AI 晶片設計服務（台積電官網〈OIP：Alchip〉）。",
+     "why": "本集點名：提供 AI 等客製晶片的設計服務。",
+     "logo": "articles/logos/3661.svg"
+    }
+   ],
+   "note": "僅說明本文提到的公司與其公開業務，不談買賣，也不代表任何合作關係。本文整理公開資訊，不構成投資建議。"
+  },
+  {
+   "t": "p",
+   "text": "兩家都只作為「提供設計服務」的例子，本文不寫客戶、市占、營收或股價。"
+  },
+  {
+   "t": "h",
+   "text": "看影片"
+  },
+  {
+   "t": "mp4",
+   "src": "media/tech/20270204v_type_ai/video.mp4",
+   "title": "AI 為什麼用顯示卡晶片：同時做幾千件小事",
+   "note": "影片 1080×1920；影片為示意動畫，非實際比例。",
+   "poster": "media/tech/20270204v_type_ai/cover.jpg"
+  },
+  {
+   "t": "cover",
+   "src": "media/tech/20270204v_type_ai/cover.jpg",
+   "alt": "AI 為什麼用顯示卡晶片：同時做幾千件小事：影片封面",
+   "title": "AI 為什麼用顯示卡晶片：同時做幾千件小事",
+   "note": "影片封面原圖（1080×1920）。"
+  },
+  {
+   "t": "h",
+   "text": "對你代表什麼"
+  },
+  {
+   "t": "p",
+   "text": "然後呢：讀到「AI 加速器」「平行運算」，想成很多簡單核心同時算；讀到「高頻寬記憶體」「液冷」，想成讓它們吃得飽、散得掉熱的配套；讀到「客製晶片」「設計服務」，想成有公司為特定用途訂做晶片、也有公司幫忙設計（本頻道的解釋）。"
+  },
+  {
+   "t": "steps",
+   "title": "下次讀到 AI 晶片新聞，可以這樣讀",
+   "items": [
+    {
+     "label": "讀到「平行運算」",
+     "text": "想一下：大量簡單算術，很多核心同時做。",
+     "icon": "chip"
+    },
+    {
+     "label": "讀到「記憶體、供電、液冷」",
+     "text": "想一下：這是讓晶片吃得飽、供得上電、散得掉熱的配套。"
+    },
+    {
+     "label": "讀到「客製晶片」",
+     "text": "想一下：針對自己用途設計，不等於一定比較快或省電。"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "本文不寫的：市占、排名、算力倍數、功耗與電壓數字、HBM 層數與容量、雲端客戶名稱、誰的晶片比較好，也不談買賣。"
+  },
+  {
+   "t": "rel",
+   "title": "延伸閱讀",
+   "items": [
+    {
+     "id": "2026-11-19-tech-hbm",
+     "title": "HBM 高頻寬記憶體",
+     "why": "本集一句帶過的記憶體，這篇講它本身怎麼疊。"
+    },
+    {
+     "id": "2026-11-20-tech-server",
+     "title": "AI 伺服器",
+     "why": "這些加速卡裝在機櫃哪裡，這篇講。"
+    },
+    {
+     "id": "2027-02-02-tech-ic-mass",
+     "title": "過關之後，怎麼大量生產？放行量產與設計服務統包",
+     "why": "設計服務公司怎麼接手後段，這篇講。"
+    }
+   ]
+  },
+  {
+   "t": "callout",
+   "text": "本文為公開資訊整理，技術說明來自晶圓廠夥伴頁、廠商技術文件與媒體報導（出處見文末來源，查證時多只讀到搜尋摘要，未逐頁開原文），僅說明產業分工與技術原理，不談買賣。文中提到的公司僅為例子，不構成任何買賣或投資建議；個股頁的行情與指標為公開資料的統計呈現，非推薦。比喻與標「本頻道的解釋」處為本頻道的說明方式。插圖與影片為示意，非特定機型或廠商產品；公司標誌取自各公司官網，商標屬各公司所有。查證截至 2026/12/11。"
+  }
+ ],
+ "sources": [
+  {
+   "title": "神經網路層可直接表示成矩陣乘法",
+   "publisher": "NVIDIA 開發者文件〈Matrix Multiplication Background〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://docs.nvidia.com/deeplearning/performance/dl-performance-fully-connected/index.html"
+  },
+  {
+   "title": "CPU 少數核心、GPU 大量核心同時處理",
+   "publisher": "NVIDIA 部落格〈What's the Difference Between a CPU and a GPU?〉2009-12-16",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://blogs.nvidia.com/blog/2009/12/16/whats-the-difference-between-a-cpu-and-a-gpu"
+  },
+  {
+   "title": "CPU 核心較少、循序；GPU 核心較多、平行",
+   "publisher": "AWS〈The difference between GPUs and CPUs〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://aws.amazon.com/compare/the-difference-between-gpus-and-cpus/"
+  },
+  {
+   "title": "CoWoS：運算晶粒與 HBM 並排在矽中介層上",
+   "publisher": "台積電 3DFabric〈CoWoS〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm"
+  },
+  {
+   "title": "矽中介層上高密度互連、HBM",
+   "publisher": "台積電官網〈HPC Wafer Level System Integration〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://www.tsmc.com/english/dedicatedFoundry/technology/platform_HPC_tech_WLSI"
+  },
+  {
+   "title": "CoWoS 製程流程：晶粒、中介層、載板",
+   "publisher": "WikiChip〈CoWoS〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://en.wikichip.org/wiki/cowos"
+  },
+  {
+   "title": "多相降壓：自然交錯、降低漣波",
+   "publisher": "TI〈Multiphase solutions: processor core power〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://ti.com/power-management/multiphase.html"
+  },
+  {
+   "title": "四相交錯降低漣波",
+   "publisher": "Analog Devices〈Simplify your data center's 48V-to-12V power conversion〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://www.analog.com/en/resources/technical-articles/simplify-your-data-centers-48vto12v-power-conversion.html"
+  },
+  {
+   "title": "直接晶片液冷：冷板、冷卻液、CDU 排熱",
+   "publisher": "Vertiv〈Understanding direct-to-chip cooling in HPC infrastructure〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://www.vertiv.com/en-us/about/news-and-insights/articles/educational-articles/understanding-direct-to-chip-cooling-in-hpc-infrastructure-a-deep-dive-into-liquid-cooling"
+  },
+  {
+   "title": "歧管供液給每台伺服器並收回熱液到 CDU",
+   "publisher": "Supermicro〈Liquid Cooling Components〉資料表",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://www.supermicro.com/solutions/datasheet_Liquid_Cooling_Components.pdf"
+  },
+  {
+   "title": "雲端大廠為自家負載造 AI 專用晶片；專用晶片彈性較低",
+   "publisher": "Tom's Hardware〈The custom AI ASIC state of play〉2026-05",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia"
+  },
+  {
+   "title": "世芯：專注 HPC／AI ASIC 設計服務",
+   "publisher": "台積電官網〈OIP：Alchip〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://www.tsmc.com/dedicatedFoundry/oip/value_chain_aggregator_alchip"
+  },
+  {
+   "title": "創意：提供設計服務與 HBM 相關 IP",
+   "publisher": "台積電官網〈OIP Value Chain Alliance：GUC〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://www.tsmc.com/english/dedicatedFoundry/oip/value-chain-alliance/guc"
+  },
+  {
+   "title": "創意 2024-09 新聞稿：HBM3E IP 被多家採用",
+   "publisher": "TrendForce 轉載創意新聞稿 2024-09-25",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://www.trendforce.com/news/2024/09/25/news-guc-announces-hbm3e-ip-adoption-by-multiple-csps-and-successful-collaboration-with-micron/"
+  }
+ ],
+ "confidence": "中：乘加與矩陣乘法來自 NVIDIA 文件（中高，兩份同源，教科書第二來源待補）；處理器與顯示卡差異有 NVIDIA、AWS 兩來源（高）；CoWoS、液冷、多相供電為原理通則（高）；創意、世芯業務取自台積電夥伴頁與創意新聞稿（TrendForce 轉載）（中高），整顆晶片的客戶只見媒體傳聞故不寫；多只讀到搜尋摘要、未逐頁開原文；比喻為本頻道的整理。",
+ "status": "published",
+ "video": "tech-type-ai（科技透明圈每日短影片）"
+}
