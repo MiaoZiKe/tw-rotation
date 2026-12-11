@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-12-11T12:00+08:00
 weekday: 五
 platforms: ig, threads
@@ -8,6 +8,18 @@ images: 1_cover.jpg, 2_shift.jpg, 3_hiring.jpg, 4_ic_design.jpg, 5_foundry.jpg, 
 title: 近年台灣科技發展 EP2：全球封城停工，訂單為何湧向台灣？
 hook_type: 提問
 dm_keyword:
+urls_ig: https://www.instagram.com/p/Dgy1RDuldE8/
+ids_ig: 18020050292995568
+verified_ig: CAROUSEL_ALBUM
+urls_threads: https://www.threads.com/@tech_01010909/post/Dgy1VpZFeYb
+ids_threads: 17914498458596790
+ids_threads_reply: 18024233624953340
+verified_threads: CAROUSEL_ALBUM
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/Dgy1X7nFQBY
+done: ig, threads
+urls: https://www.instagram.com/p/Dgy1RDuldE8/ https://www.threads.com/@tech_01010909/post/Dgy1VpZFeYb https://www.threads.com/@tech_01010909/post/Dgy1X7nFQBY
+posted_at: 2026-12-11T12:05+08:00
+error: 
 ---
 
 > 12-11 11:4x Andy：「安排12:00發布」→ approved。
