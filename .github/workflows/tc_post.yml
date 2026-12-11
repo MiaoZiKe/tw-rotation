@@ -37,14 +37,49 @@ jobs:
   post:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      TC_SPARSE: "1"   # 圖檔只補這輪要發的稿；格式檢查認 git 索引（scripts/tc_post.py has_file）
     steps:
+      # 2026-12-11 Andy 問「為何這麼慢」：全量 checkout（整棵樹約 6 GB、2 GB 是舊影片）卡 4 分鐘才開始發文。
+      # 改 sparse-checkout＋blob:none＋fetch-depth 1：只取程式、設定與佇列文字檔（約 30 MB），
+      # 下一步再只補「這輪要發／FB 要補」那幾篇的圖與影片。lessons：docs/marketing/channels/tc/lessons.md
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /scripts/
+            /state/
+            /docs/marketing/social_unit/
+            /docs/marketing/channels/channels.json
+            /social/tc/
+            !/social/tc/queue/*/**/*.mp4
+            !/social/tc/queue/*/**/*.mov
+            !/social/tc/queue/*/**/*.jpg
+            !/social/tc/queue/*/**/*.jpeg
+            !/social/tc/queue/*/**/*.png
+            !/social/tc/queue/*/**/*.gif
+            !/social/tc/queue/*/**/*.webp
+            /social/news/log/
+            /site/articles/tech/
+            /pipeline/groups/
+            /data/company_info/
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q requests   # EAA 權杖找 IG 帳號編號重用 healing_post（要 requests）
+      - name: 只補這輪要用的圖檔與影片
+        env:
+          IN_POST: ${{ inputs.post }}
+          IN_FB: ${{ inputs.fb_only }}
+        run: |
+          python scripts/tc_sparse_paths.py --post "$IN_POST" --fb-only "$IN_FB" > "$RUNNER_TEMP/sparse.txt"
+          if [ -s "$RUNNER_TEMP/sparse.txt" ]; then git sparse-checkout add --stdin < "$RUNNER_TEMP/sparse.txt"; fi
+          du -sh --exclude=.git . || true
       - name: 先檢查格式（不連外）
         run: python scripts/tc_post.py --check
       # 2026-11-23 FB 粉專：只讀檢查（fb_check=true 時只跑這一步）

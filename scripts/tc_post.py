@@ -234,6 +234,31 @@ def cta_check(p: dict, cfg: dict | None = None) -> list[str]:
     return out
 
 
+_TRACKED: set[str] | None = None
+
+
+def has_file(path: Path) -> bool:
+    """檔案在不在。2026-12-11 工作流改 sparse-checkout（TC_SPARSE=1）：圖／影片只補「這輪要發」的稿，
+    其他稿的圖檔不在硬碟上但在 git 索引裡 → 算在（發文用 raw 網址取圖，不讀本機檔）。"""
+    global _TRACKED
+    if path.is_file():
+        return True
+    if os.environ.get("TC_SPARSE") != "1":
+        return False
+    if _TRACKED is None:
+        import subprocess  # noqa: PLC0415
+        try:
+            out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z", "--", "social/tc/queue"],
+                                 capture_output=True, check=True).stdout.decode("utf-8", "replace")
+            _TRACKED = {x for x in out.split("\0") if x}
+        except Exception:  # noqa: BLE001
+            _TRACKED = set()
+    try:
+        return path.resolve().relative_to(ROOT).as_posix() in _TRACKED
+    except ValueError:
+        return False
+
+
 def validate(p: dict, check_files: bool = True) -> list[str]:
     m, errs = p["meta"], []
     for w in cta_check(p):
@@ -261,7 +286,7 @@ def validate(p: dict, check_files: bool = True) -> list[str]:
             errs.append("media: video 但 video: 沒填影片檔名")
         elif not v.lower().endswith(VIDEO_EXT):
             errs.append(f"{v} 不是 mp4／mov 影片")
-        elif check_files and not (p["dir"] / v).is_file():
+        elif check_files and not has_file(p["dir"] / v):
             errs.append(f"找不到影片檔 {v}")
     elif not p["images"]:
         errs.append("封面一定要有圖：images 沒填")
@@ -270,7 +295,7 @@ def validate(p: dict, check_files: bool = True) -> list[str]:
     for x in p["images"]:
         if not x.lower().endswith((".jpg", ".jpeg")):
             errs.append(f"{x} 不是 JPEG（IG 只收 JPEG）")
-        elif check_files and not (p["dir"] / x).is_file():
+        elif check_files and not has_file(p["dir"] / x):
             errs.append(f"找不到圖檔 {x}")
     if "ig" in p["platforms"]:
         if not p["caption"]:
