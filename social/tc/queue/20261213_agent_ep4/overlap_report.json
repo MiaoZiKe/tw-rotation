@@ -1,0 +1,405 @@
+{
+ "1_cover.jpg": "research/cover_ep4_agent.py（EP3 版型；鉤子 AI 開始做事了，誰在搶人？；19 家合計平均年薪 +16%）",
+ "seg_total": {
+  "chip": [
+   19.0,
+   10.0
+  ],
+  "cool": [
+   7.6,
+   7.2
+  ],
+  "link": [
+   12.7,
+   11.7
+  ],
+  "sys": [
+   6.9,
+   13.2
+  ]
+ },
+ "min_label_gap_rule_px": 24,
+ "2_why_agent.jpg": {
+  "overlap": 0,
+  "numbers": 1,
+  "min_font": 30
+ },
+ "3_ai_rack.jpg": {
+  "overlap": 0,
+  "numbers": 14,
+  "min_font": 30
+ },
+ "4_hiring.jpg": {
+  "overlap": 0,
+  "numbers": 13,
+  "min_font": 30
+ },
+ "5_chip.jpg": {
+  "overlap": 0,
+  "numbers": 28,
+  "min_font": 30,
+  "rows": [
+   {
+    "code": "6515",
+    "name": "穎崴",
+    "salary_y1": 91.5,
+    "salary_y2": 128.4,
+    "salary_chg": "+40%",
+    "people_y1": 741,
+    "people_y2": 822,
+    "people_chg": "+11%",
+    "label_gap_px": 252.65809684977876,
+    "logo": "data/logos/6515.png"
+   },
+   {
+    "code": "2330",
+    "name": "台積電",
+    "salary_y1": 264.5,
+    "salary_y2": 316.2,
+    "salary_chg": "+20%",
+    "people_y1": 68647,
+    "people_y2": 74988,
+    "people_chg": "+9%",
+    "label_gap_px": 122.5134852577454,
+    "logo": "data/logos/hd/2330_commons2.png"
+   },
+   {
+    "code": "5274",
+    "name": "信驊★",
+    "salary_y1": 400.4,
+    "salary_y2": 453.7,
+    "salary_chg": "+13%",
+    "people_y1": 117,
+    "people_y2": 129,
+    "people_chg": "+10%",
+    "label_gap_px": 27.2265625,
+    "logo": "data/logos/5274.png"
+   },
+   {
+    "code": "2449",
+    "name": "京元電",
+    "salary_y1": 69.6,
+    "salary_y2": 71.9,
+    "salary_chg": "+3%",
+    "people_y1": 6905,
+    "people_y2": 8141,
+    "people_chg": "+18%",
+    "label_gap_px": 321.8123596556886,
+    "logo": "data/logos/2449.png"
+   },
+   {
+    "code": "3443",
+    "name": "創意★",
+    "salary_y1": 255.9,
+    "salary_y2": 257.6,
+    "salary_chg": "+1%",
+    "people_y1": 668,
+    "people_y2": 674,
+    "people_chg": "+1%",
+    "label_gap_px": 174.1230392475918,
+    "logo": "data/logos/3443.png"
+   }
+  ],
+  "min_label_gap_px": 27.2265625,
+  "why": [
+   [
+    "台積電",
+    "AI 晶圓代工",
+    "AI 加速器先進製程放量 → 營收增 32%"
+   ],
+   [
+    "信驊★",
+    "伺服器 BMC",
+    "雲端 AI 伺服器 BMC 出貨增 → 營收增 41%"
+   ],
+   [
+    "創意★",
+    "ASIC 設計",
+    "AI ASIC 進入量產期 → 營收增 36%"
+   ],
+   [
+    "穎崴",
+    "測試座",
+    "AI GPU 測試座出貨 → 營收增 36%"
+   ],
+   [
+    "京元電",
+    "晶片測試",
+    "GPU／ASIC 測試訂單增 → 營收增 30%"
+   ]
+  ]
+ },
+ "6_cooling_power.jpg": {
+  "overlap": 0,
+  "numbers": 29,
+  "min_font": 30,
+  "rows": [
+   {
+    "code": "6805",
+    "name": "富世達",
+    "salary_y1": 70.6,
+    "salary_y2": 81.3,
+    "salary_chg": "+15%",
+    "people_y1": 88,
+    "people_y2": 98,
+    "people_chg": "+11%",
+    "label_gap_px": 282.70736933003127,
+    "logo": "data/logos/6805.png"
+   },
+   {
+    "code": "3017",
+    "name": "奇鋐",
+    "salary_y1": 106.4,
+    "salary_y2": 122.1,
+    "salary_chg": "+15%",
+    "people_y1": 523,
+    "people_y2": 555,
+    "people_chg": "+6%",
+    "label_gap_px": 150.46303929874875,
+    "logo": "data/logos/3017.png"
+   },
+   {
+    "code": "3324",
+    "name": "雙鴻",
+    "salary_y1": 112.8,
+    "salary_y2": 126.6,
+    "salary_chg": "+12%",
+    "people_y1": 200,
+    "people_y2": 255,
+    "people_chg": "+27%",
+    "label_gap_px": 137.97285583941607,
+    "logo": "data/logos/3324.png"
+   },
+   {
+    "code": "2308",
+    "name": "台達電",
+    "salary_y1": 154.3,
+    "salary_y2": 166.5,
+    "salary_chg": "+8%",
+    "people_y1": 12290,
+    "people_y2": 13046,
+    "people_chg": "+6%",
+    "label_gap_px": 38.2265625,
+    "logo": "site/articles/logos/2308.png"
+   },
+   {
+    "code": "2301",
+    "name": "光寶科",
+    "salary_y1": 124.6,
+    "salary_y2": 123.1,
+    "salary_chg": "−1%",
+    "people_y1": 4322,
+    "people_y2": 4726,
+    "people_chg": "+9%",
+    "label_gap_px": 157.52404848800836,
+    "logo": "data/logos/2301.png"
+   }
+  ],
+  "min_label_gap_px": 38.2265625,
+  "why": [
+   [
+    "奇鋐",
+    "水冷板",
+    "GB200 液冷放量 → 營收增 95%"
+   ],
+   [
+    "雙鴻",
+    "液冷模組",
+    "AI 伺服器液冷出貨 → 營收增 48%"
+   ],
+   [
+    "富世達",
+    "液冷快接頭",
+    "GB 系列液冷快接頭 → 營收增 52%"
+   ],
+   [
+    "台達電",
+    "AI 電源",
+    "AI 資料中心電源、液冷 → 營收增 32%"
+   ],
+   [
+    "光寶科",
+    "AI 電源",
+    "AI 電源櫃與備援電池 → 營收增 21%"
+   ]
+  ]
+ },
+ "7_pcb_optical.jpg": {
+  "overlap": 0,
+  "numbers": 31,
+  "min_font": 30,
+  "rows": [
+   {
+    "code": "3081",
+    "name": "聯亞",
+    "salary_y1": 75.7,
+    "salary_y2": 98.3,
+    "salary_chg": "+30%",
+    "people_y1": 293,
+    "people_y2": 326,
+    "people_chg": "+11%",
+    "label_gap_px": 27.9609375,
+    "logo": "social/tc/queue/20261209_talent_series/logo_user/3081_uigc_andy.png"
+   },
+   {
+    "code": "2368",
+    "name": "金像電",
+    "salary_y1": 71.6,
+    "salary_y2": 84.6,
+    "salary_chg": "+18%",
+    "people_y1": 2366,
+    "people_y2": 2673,
+    "people_chg": "+13%",
+    "label_gap_px": 112.25239773882117,
+    "logo": "data/logos/2368.png"
+   },
+   {
+    "code": "2383",
+    "name": "台光電",
+    "salary_y1": 88.8,
+    "salary_y2": 97.4,
+    "salary_chg": "+10%",
+    "people_y1": 967,
+    "people_y2": 1062,
+    "people_chg": "+10%",
+    "label_gap_px": 33.49833269817066,
+    "logo": "data/logos/2383.png"
+   },
+   {
+    "code": "6274",
+    "name": "台燿",
+    "salary_y1": 85.8,
+    "salary_y2": 90.7,
+    "salary_chg": "+6%",
+    "people_y1": 936,
+    "people_y2": 1007,
+    "people_chg": "+8%",
+    "label_gap_px": 85.72116361788619,
+    "logo": "data/logos/6274.png"
+   },
+   {
+    "code": "4979",
+    "name": "華星光",
+    "salary_y1": 49.1,
+    "salary_y2": 51.2,
+    "salary_chg": "+4%",
+    "people_y1": 401,
+    "people_y2": 478,
+    "people_chg": "+19%",
+    "label_gap_px": 328.7512862042683,
+    "logo": "data/logos/4979.png"
+   }
+  ],
+  "min_label_gap_px": 27.9609375,
+  "why": [
+   [
+    "台光電",
+    "CCL 基板",
+    "AI 交換器高速基板 → 營收增 46%"
+   ],
+   [
+    "金像電",
+    "伺服器板",
+    "ASIC 伺服器 PCB 放量 → 營收增 54%"
+   ],
+   [
+    "台燿",
+    "CCL 基板",
+    "800G 交換器材料升級 → 營收增 32%"
+   ],
+   [
+    "聯亞",
+    "雷射晶粒",
+    "800G 矽光雷射需求增 → 營收增 82%"
+   ],
+   [
+    "華星光",
+    "光模組晶粒",
+    "800G 光源與模組放量 → 營收增 27%"
+   ]
+  ]
+ },
+ "8_system.jpg": {
+  "overlap": 0,
+  "numbers": 29,
+  "min_font": 30,
+  "rows": [
+   {
+    "code": "2382",
+    "name": "廣達",
+    "salary_y1": 149.0,
+    "salary_y2": 171.6,
+    "salary_chg": "+15%",
+    "people_y1": 10444,
+    "people_y2": 10886,
+    "people_chg": "+4%",
+    "label_gap_px": 118.90122767857144,
+    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2382.png"
+   },
+   {
+    "code": "2317",
+    "name": "鴻海",
+    "salary_y1": 193.7,
+    "salary_y2": 202.8,
+    "salary_chg": "+5%",
+    "people_y1": 3923,
+    "people_y2": 4096,
+    "people_chg": "+4%",
+    "label_gap_px": 38.2265625,
+    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2317.png"
+   },
+   {
+    "code": "2376",
+    "name": "技嘉",
+    "salary_y1": 102.0,
+    "salary_y2": 103.2,
+    "salary_chg": "+1%",
+    "people_y1": 1954,
+    "people_y2": 2095,
+    "people_chg": "+7%",
+    "label_gap_px": 330.8803013392857,
+    "logo": "data/logos/2376.png"
+   },
+   {
+    "code": "3231",
+    "name": "緯創",
+    "salary_y1": 125.3,
+    "salary_y2": 119.7,
+    "salary_chg": "−4%",
+    "people_y1": 11128,
+    "people_y2": 13999,
+    "people_chg": "+26%",
+    "label_gap_px": 268.94408017113096,
+    "logo": "social/tc/queue/20261209_talent_series/logo_src/3231.png"
+   }
+  ],
+  "min_label_gap_px": 38.2265625,
+  "why": [
+   [
+    "緯創",
+    "整櫃組裝",
+    "GB200／GB300 整櫃出貨 → 營收增 108%"
+   ],
+   [
+    "廣達",
+    "整櫃組裝",
+    "GB200 放量、GB300 起步 → 營收增 51%"
+   ],
+   [
+    "技嘉",
+    "AI 伺服器",
+    "GB200／GB300 伺服器出貨 → 營收增 27%"
+   ],
+   [
+    "鴻海",
+    "AI 機櫃",
+    "AI 機櫃出貨倍數成長 → 營收增 18%"
+   ]
+  ]
+ },
+ "9_end.jpg": {
+  "overlap": 0,
+  "numbers": 0,
+  "min_font": 30
+ }
+}
