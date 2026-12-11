@@ -7,8 +7,8 @@
       "sha256": "58dea95b974d760b84b5844502aec4864c41ea7adbd90f938145718d7d7b46a6"
     },
     "A_入口與總規則.md": {
-      "id": "1716xB5I8hhf471JVA7lSMnDHBiUJ1PFr",
-      "sha256": "b3756976805d672fc6530d5bb31a48d5a6e5e66041d6cc6debdcaf185feb6420"
+      "id": "1lSHVV9dK2Rc8rSZIwPc1x4X-brQw-7VE",
+      "sha256": "bdff778156e046253a59d4cbd0ce8f98398933f2f3c9fd9da3ba6bed17f22b5b"
     },
     "B_網站系統與資料管線.md": {
       "id": "1BZPH1MnBobFV80fnFOr14UWFv7FvGjfL",
@@ -31,8 +31,8 @@
       "sha256": "e41eef30ef2de5db0e779a6475d12a9810dd489c8f8edd87468e80089e52ac40"
     },
     "F-2_頻道②科技透明圈.md": {
-      "id": "1txPnwSafZ26aNS1vKbsPOTSp7w6S5fXU",
-      "sha256": "ece1354747554b834a14351e1609b85910b64fa7ce7c33749173b6019e7095b2"
+      "id": "1urdunsxo40DrhPjPsi93xUCnzm8EosuU",
+      "sha256": "896789e3f1ec50855805fddec7ecdf731f496aaee97c1d903f5ddebb790ae8a5"
     },
     "F-3_頻道③CaffAIne.md": {
       "id": "1wyaIMfdOyu-FlHs1cJzTYWQoBnF9yuRz",
@@ -47,8 +47,8 @@
       "sha256": "52c235defd854fff0956b21c9e667b767cd8b87fff05768468e6f1a591b1d13e"
     },
     "H_組織與對話管理.md": {
-      "id": "17uLLc5WL9g0J4QxyveGoVEohTqWweJmr",
-      "sha256": "9f7d06d7315812300466d676845682619e99723b3d11ccd699bbc300ff58cf2e"
+      "id": "1ekHuDtRzTdhaJVEZ-Psp-gnEfg1mXlD5",
+      "sha256": "835a6177658a54f057c82a0c8a1f643bd2ab477fffbb4bb14ae98e4e28637a13"
     },
     "I_影片製作_ai-mp4_CaffAIne分支.md": {
       "id": "1z8toiRhL05sgLRRgpVRBR5qv6ejR5qCJ",
@@ -61,9 +61,9 @@
       "sha256": "aeeaaf619cff4a3afd8789e0a0b0836e14a4500b7f7dee29f90aa92bfd7030d3"
     },
     "I_影片製作_ai-mp4_main.md": {
-      "id": "148ts723s7oJ_FXBpNBoVAqFE8B0LXZgx",
+      "id": "1TdLib8LxbiVqbHEMQ9YM9n3TFwFw_Cz-",
       "branch": "main",
-      "sha256": "f12555d5f07cd4adbc6273b765618192defb42bba6b2cbeb9c1293d49f63ecb4"
+      "sha256": "b3f7043b687afe90305a31d368de63eb80d9b4f420c6444cb59684dad0307ec8"
     }
   },
   "old_folder": "1Na3jf4ZXqMzrB4l9rgsgc0RxmPFXfCTb",
@@ -101,6 +101,10 @@
     "1sopVOh2C8E23eYghFjGTer5_T2kho1CP": "F-2_頻道②科技透明圈_至1209.md",
     "1w4tQAthJORIbjOdHAcevBsHm3xUg6Zgz": "H_組織與對話管理_至1209.md",
     "11dB1PrOcAbDzhhZhuA4ZQ_2mvuEVMFeZ": "F-2_頻道②科技透明圈_至1210.md",
-    "19dHUUyHDIm3RFT2WpCCX4u6whwy9ez4v": "H_組織與對話管理_至1210.md"
+    "19dHUUyHDIm3RFT2WpCCX4u6whwy9ez4v": "H_組織與對話管理_至1210.md",
+    "1716xB5I8hhf471JVA7lSMnDHBiUJ1PFr": "A_入口與總規則_至1211.md",
+    "1txPnwSafZ26aNS1vKbsPOTSp7w6S5fXU": "F-2_頻道②科技透明圈_至1211.md",
+    "17uLLc5WL9g0J4QxyveGoVEohTqWweJmr": "H_組織與對話管理_至1211.md",
+    "148ts723s7oJ_FXBpNBoVAqFE8B0LXZgx": "I_影片製作_ai-mp4_main_至1211.md"
   }
 }
