@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T-1 規範對照表</title><style>
+:root{--bg:#f6f8fb;--fg:#14213d;--mut:#5b6b85;--card:#fff;--line:#d9e1ee;--ok:#0a7a3d;--okbg:#e6f6ec;--wn:#9a5b00;--wnbg:#fff3dc;--ac:#1f5fd6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1624;--fg:#e8eefb;--mut:#9fb0cc;--card:#18223a;--line:#2a3856;--ok:#5fd68c;--okbg:#14301f;--wn:#ffc261;--wnbg:#3a2c10;--ac:#7aa7ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;padding:24px 16px 64px}
+main{max-width:1040px;margin:0 auto}h1{font-size:24px;margin:0 0 6px}h2{font-size:18px;margin:32px 0 6px;color:var(--ac)}
+.sub{color:var(--mut);margin:0 0 16px}.note{color:var(--mut);font-size:13px;margin:0 0 8px}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}.sum span{padding:6px 12px;border-radius:999px;font-weight:600;font-size:14px}
+.sum .o{background:var(--okbg);color:var(--ok)}.sum .w{background:var(--wnbg);color:var(--wn)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--bg);font-size:13px;color:var(--mut)}
+td.n{width:44px;font-weight:700;white-space:nowrap}td.s{width:70px;white-space:nowrap;font-weight:700}tr.ok td.s{color:var(--ok)}tr.wn td.s{color:var(--wn)}tr.wn{background:var(--wnbg)}
+td.r{width:28%}
+@media(max-width:700px){table,thead,tbody,tr,td,th{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:8px 0}td{border:0;padding:3px 12px;width:auto!important}}
+</style></head><body><main>
+<h1>T-1「手機晶片」規範對照表</h1>
+<p class="sub">影片：一顆晶片憑什麼管整支手機？（IC 種類系列第 1 集）｜成片 v3（md5 f64c8627…，68.60 秒，2058 幀）｜排程 2027-02-03（三）17:00｜製表 2026-12-11 台北｜發文包 social/tc/queue/20270203_type_mobile/</p>
+<div class="sum"><span class="o">✅ 28 條</span><span class="w">⚠️ 9 條（皆已知、不擋；Andy 已核准成片 v3）</span></div>
+<h2>一、video_rules.md「★★ 12-11 總整理」15 條</h2>
+<p class="note">與舊條衝突以本節為準。依據欄的「pace2」＝ai-mp4 videos/tech-type-mobile/chk/pace2-check.py（本棒在 71f1597 上重跑：通過）。</p>
+<table><thead><tr><th>#</th><th>規範</th><th>結果</th><th>依據（秒數、檔案、commit）</th></tr></thead><tbody>
+<tr class="ok"><td class="n">1</td><td class="r">旁白原速 atempo 1.00、每幕念完停 1.0 秒再換幕（#164）</td><td class="s">✅</td><td>HANDOFF「原速＋換幕停 1.0 秒」：atempo 1.00、不跑 s1-tighten、不移調；run-v8.sh TECH_HOLD 0.85＋headSec 0.15。v3 無聲 3 段各 1.01–1.02 秒（24.6／48.4／58.1 秒＝換幕停 1.0 秒）。共用 pace-check v8 門檻（4.55–4.85 字/秒、念完到換幕 0.6–0.8 秒）被 Andy 原速指示取代，實測 4.20 字/秒、0.97–1.00 秒（見下表 ⚠️）。</td></tr>
+<tr class="ok"><td class="n">2</td><td class="r">說明句只用金手指第三版；音高窗 120–155 Hz 只當參考</td><td class="s">✅</td><td>voice-profile tech-b3＝TECH_B3_LINE，與 docs/prompts/tech-旁白金手指.md 第 10 行一字不差（voice-ack.md 第 1 條）；v3 錄音 f0 122.4 Hz（落在 120–155 窗內）。commit 2570adc、71f1597。</td></tr>
+<tr class="ok"><td class="n">3</td><td class="r">配音每錄一次就做整支有聲片給 Andy；自動關卡只附參考；Andy 說「重配」才重錄；一次只錄一抽</td><td class="s">✅</td><td>12-11 v3-preview（render-chunks run 48746610914）整支有聲片先給 Andy，Andy 核准 v3；voice-ack.md 第 4、5、6 條；錄前 tts-budget --need 1、--max=1。</td></tr>
+<tr class="wn"><td class="n">4</td><td class="r">易念錯字改稿：走完→跑完、桌子→書桌；「上」不准念成「喪」</td><td class="s">⚠️</td><td>念稿已改（s1「流程跑完」、s3「一張書桌」；tts-subst.json 記替身；genscript 替身字檢查 0 項）。asr：s1「跑完」解成 paowan、s3「書桌」解成 shuzuo（桌的 zh 解成 z，voice-gate 標念偏）；「上」念法回報於 HANDOFF 試聽版段。voice-gate 另標 s4「主」21.9 秒、s5「找」31.7 秒、「主」31.9 秒（捲舌念偏 5/25＝20%）。Andy 已核准 v3（voice-ack／HANDOFF 記）。</td></tr>
+<tr class="ok"><td class="n">5</td><td class="r">不准只給單句／單幕音檔，至少整支有旁白影片</td><td class="s">✅</td><td>交 Andy 的是整支有聲影片 tech-type-mobile.v3-preview.mp4（非音檔、非靜態封面）。</td></tr>
+<tr class="ok"><td class="n">6</td><td class="r">步調：鏡頭 ≥2.5 秒、同幕 ≤2 鏡、標籤 ≥2.0 秒且每幕 ≤2 張、爆炸分組標名每組 ≥2 秒、關鍵畫面停 1.5 秒</td><td class="s">✅</td><td>pace2-check（鏡頭 ≥75 幀、同幕 ≤2 鏡、標籤 ≥60 幀、每幕 ≤2 張）通過；label-check 通過（最短標籤 s9「時脈（示意）」2.00 秒）；s2 分組標名複審已改（mech 審 bdb0226）。關鍵畫面停 1.5 秒屬審片項，art／mech 審無退件。</td></tr>
+<tr class="ok"><td class="n">7</td><td class="r">畫面出處列只寫正式名稱，不得出現內部檔名、路徑</td><td class="s">✅</td><td>source-check.py 通過；script.json scenes.sources＝「聯發科官網：天璣產品頁」「Arm 官網：智慧型手機方案」「NXP 官網部落格：PoP 封裝」「Arm 官網：big.LITTLE 技術說明」「Android 文件：熱管理」「聯發科官網」，無 research.md。</td></tr>
+<tr class="ok"><td class="n">8</td><td class="r">影片交件＝成片＋已上線精選文章網址＋規範逐條對照表</td><td class="s">✅</td><td>成片 v3；文章 https://liguligu-puipui.com/#article/2027-02-03-tech-ictype-soc 已上線（site/articles/tech/index.json 有列，d8cdb83a6 published）；對照表＝本頁。附註：dm_config 的 ictype_soc 目前仍在 legal_pending 名單，文章已過三方審，待主控／法遵確認後移出。</td></tr>
+<tr class="ok"><td class="n">9</td><td class="r">所有預覽在②主控室直接播放，不用下載</td><td class="s">✅</td><td>屬主控交件動作（SendUserFile）；發文包內已含 tech-type-mobile.v3.mp4 與 cover.jpg 供主控預覽。</td></tr>
+<tr class="ok"><td class="n">10</td><td class="r">渲染、抽幀、檢查、壓縮一律 GitHub Actions</td><td class="s">✅</td><td>成片 v3 由 render-chunks run 48746610914 渲染；抽幀／靜態檢查走 tech-checks（run 48722154283）。本棒本機只跑輕量 python 檢查（pace2／source／label），未渲染。</td></tr>
+<tr class="ok"><td class="n">11</td><td class="r">製作多工、念稿定稿即配音</td><td class="s">✅</td><td>段落 A–H 拆給多人（H 在 claude/tech-type-mobile-h 平行，已併 c9cdb07）；念稿 258 字定稿後配音。</td></tr>
+<tr class="ok"><td class="n">12</td><td class="r">影片室最多 3 間並行，做完同步開下一支</td><td class="s">✅</td><td>屬主控排程（session_registry video_queue），本棒不涉；T-2 已排 02-04，T-1 排 02-03。</td></tr>
+<tr class="wn"><td class="n">13</td><td class="r">核准與發文授權只認 Andy 親口；轉述不算</td><td class="s">⚠️</td><td>post.md status 依指示維持 draft；andy_approved 欄寫「核准成片 v3」為②主控轉述，approved 由主控依本條處理。</td></tr>
+<tr class="ok"><td class="n">14</td><td class="r">每段落獨立 CHK（六點逐條打分），未過不進下一段</td><td class="s">✅</td><td>chk/A–G 各有 art／mech／self 紀錄（H 為 self）；art 全片審＋複審、mech 全片審＋複審均簽核（docs/reviews/2026-12-11-tech-type-mobile-art.md、-mech.md，皆 ≥8）。</td></tr>
+<tr class="ok"><td class="n">15</td><td class="r">輪播規則（只指多張圖貼文，不含 Reels）</td><td class="s">✅</td><td>不適用：T-1 是 Reels 影片。</td></tr>
+</tbody></table>
+<h2>二、Andy 六點（video_rules.md「12-11 Andy 六點」；分鏡驗收表 storyboard_acceptance.md）</h2>
+<p class="note">六點秒數取自驗收表估算（配音前）；v3 配音後實際秒數以 timeline.json 為準。</p>
+<table><thead><tr><th>#</th><th>規範</th><th>結果</th><th>依據（秒數、檔案、commit）</th></tr></thead><tbody>
+<tr class="wn"><td class="n">①</td><td class="r">開頭接上一篇＋3 秒鉤子</td><td class="s">⚠️</td><td>s1 念「上一集流程跑完，手機那顆憑什麼管全部？」（接 IC-9、問句）；第 0 幀已有剖開的手機＋主晶片發光＋大字「一顆晶片憑什麼管整支手機？」＋kicker「接上集：晶片量產」；hook-gate 0 error。⚠️ 原速下 s1 念完 3.63 秒（&gt;3 秒），因封面句第 0 幀已在，Andy 已核准。art 全片審 ①＝9。</td></tr>
+<tr class="ok"><td class="n">②</td><td class="r">結尾留懸念＋預告下一篇＋互動</td><td class="s">✅</td><td>s9「要訓練大型 AI，這顆扛不住。AI 為什麼要用顯示卡？」接 T-2 s1；s10「留言『手機晶片』…下一集，看 AI 晶片」；片尾卡「下一集 ▶ AI 晶片」。片尾卡落定靜止約 1.6 秒，art 複審接受。art ②＝9。</td></tr>
+<tr class="ok"><td class="n">③</td><td class="r">設備、硬體＝爆炸解析圖</td><td class="s">✅</td><td>s2 整機沿厚度拆（背蓋→石墨片／線圈→主機板＋電池＋相機→中框→螢幕，分組標名複審已改）；s4 PoP 剖面與錫球；s9 顯示卡零件。mech／art ③＝8。</td></tr>
+<tr class="ok"><td class="n">④</td><td class="r">講到電就畫電路圖</td><td class="s">✅</td><td>s6 降壓＋四路開關電路圖（極性、上下開關互補、電感電容、共同接地回負極）；s7 數據機→射頻→功放→天線直排圖（標名複審已改）。mech ④＝8。</td></tr>
+<tr class="ok"><td class="n">⑤</td><td class="r">運作與執行畫面生動</td><td class="s">✅</td><td>s3 資料包短跳、s4 讀寫雙向脈衝、s5 任務分派亮燈、s6 熱擴散與時脈降速、s7 電波擴散；全片約每 1–2 秒有事件；frame-check 0–1664 幀 0 error；s11 片尾卡靜止為已接受例外。</td></tr>
+<tr class="ok"><td class="n">⑥</td><td class="r">水、空氣、電、電漿、光子物理正確</td><td class="s">✅</td><td>電流方向正確、先熱後降速（f1055→f1068 已驗）、熱由晶片往外傳導、熱空氣向上、電波同心擴散越遠越淡；水（均溫板蒸氣／液體方向正確）；電漿本集不出場（標「不適用」）。mech ⑥＝8。</td></tr>
+</tbody></table>
+<h2>三、配音規範 voice_rules.md 9 條（voice-ack.md 已寫「已讀配音規範 v1」）</h2>
+<table><thead><tr><th>#</th><th>規範</th><th>結果</th><th>依據（秒數、檔案、commit）</th></tr></thead><tbody>
+<tr class="ok"><td class="n">1</td><td class="r">說明句只用金手指第三版</td><td class="s">✅</td><td>voice-profile.mjs TECH_B3_LINE；commit 2570adc。</td></tr>
+<tr class="wn"><td class="n">2</td><td class="r">改稿避開易念錯字</td><td class="s">⚠️</td><td>已改走完→跑完、桌子→書桌；但 s3「書桌」「桌」自動檢查標捲舌念偏（zh→z）。Andy 核准。</td></tr>
+<tr class="ok"><td class="n">3</td><td class="r">術語、英文縮寫只放畫面不念</td><td class="s">✅</td><td>念稿只念「AI」（拆成 A I），PMIC、PoP、NPU 等只在畫面。</td></tr>
+<tr class="ok"><td class="n">4</td><td class="r">錄前跑 tts-budget --need 1；整支一次請求、一次一抽</td><td class="s">✅</td><td>voice-ack.md 第 4 條；HANDOFF 配音紀錄（12-11 額度：用 1、剩 9；重配輪 3 次不合格後依指示停）。</td></tr>
+<tr class="ok"><td class="n">5</td><td class="r">配好先給 Andy：整支有聲片、跟動畫同步</td><td class="s">✅</td><td>v3-preview 試聽版整支渲染（run 48746610914）。</td></tr>
+<tr class="wn"><td class="n">6</td><td class="r">自動關卡只當參考，不自判再抽</td><td class="s">⚠️</td><td>s4「主」、s5「找」「主」、s3「桌」標念偏；asr 10 幕全過；列數值給 Andy，未自行再抽，Andy 核准 v3。</td></tr>
+<tr class="wn"><td class="n">7</td><td class="r">原速、不加速、不刪停頓、不移調；每幕念完停 1.0 秒</td><td class="s">⚠️</td><td>atempo 1.00；v3 全片 68.6 秒、4.20 字/秒。共用 pace-check v8 門檻被 Andy 原速取代（⚠️，非缺陷）；s1 念完 3.63 秒。</td></tr>
+<tr class="ok"><td class="n">8</td><td class="r">句首不得有稿外語助詞；捲舌念清楚；語氣正常</td><td class="s">✅</td><td>asr-gate「句首稿外音」檢查（開頭 0.5 秒內判 error）：v3 無；tts-check 對齊信心全 ≥0.86（最低字另列）、CER&gt;15% 的幕 0；起音誤差中位數 20 ms、最大 40 ms。</td></tr>
+<tr class="ok"><td class="n">9</td><td class="r">錄音原檔當場進 git</td><td class="s">✅</td><td>videos/tech-type-mobile/take/ 內 6 檔（含 v3 用的 take-20261211-083621-f0122.4-reject1.orig.wav），commit eddb7ee。</td></tr>
+</tbody></table>
+<h2>四、鉤子封面</h2>
+<table><thead><tr><th>#</th><th>規範</th><th>結果</th><th>依據（秒數、檔案、commit）</th></tr></thead><tbody>
+<tr class="ok"><td class="n">a</td><td class="r">封面主句＝試問句、≤15 字、無小字（#145、#119）</td><td class="s">✅</td><td>主句「一顆晶片憑什麼／管整支手機？」13 字、問句，script.json cover.sub＝空字串。</td></tr>
+<tr class="wn"><td class="n">b</td><td class="r">封面版型照既有（頁首、IC 種類標籤）</td><td class="s">⚠️</td><td>queue/20270203_type_mobile/cover.jpg 目前為成片第 0 幀抽出（含 kicker「接上集：晶片量產」與字幕，**暫代**）；ai-mp4 claude/tech-type-mobile 的 videos/tech-type-mobile/cover.jpg 尚未出現，出現後須換並重審。</td></tr>
+<tr class="ok"><td class="n">c</td><td class="r">第 0 幀即有主視覺與大字</td><td class="s">✅</td><td>f0 抽幀已確認：剖開的手機＋主晶片發光＋大字封面句。</td></tr>
+</tbody></table>
+<h2>五、LOGO（lessons #146）與出處正式名稱</h2>
+<table><thead><tr><th>#</th><th>規範</th><th>結果</th><th>依據（秒數、檔案、commit）</th></tr></thead><tbody>
+<tr class="ok"><td class="n">a</td><td class="r">念到公司名的那一幕，畫面同時出現官方 LOGO（聯發科）</td><td class="s">✅</td><td>s8「台灣的聯發科，就在設計這種手機主晶片」；LOGO 1262–1367 幀顯示 3.5 秒、念到才亮；站內 LOGO site/articles/logos/2454.png／2454.svg（SOURCES.md 第 69、70 列，未改色）。art 複審：f1350、f1360 公司卡完整，f1368 硬切 s9 無殘影。</td></tr>
+<tr class="wn"><td class="n">b</td><td class="r">LOGO 來源／授權</td><td class="s">⚠️</td><td>官方 mediatek.com/brand-logos-chips 使用條款本環境打不開、未確認；Wikimedia Commons 頁標公有領域（作者 MediaTek Inc.）。僅作辨識，不寫「可自由商用」；發文前人工點開核。</td></tr>
+<tr class="ok"><td class="n">c</td><td class="r">畫面出處列：機構＋文件名，無內部檔名</td><td class="s">✅</td><td>同第一節第 7 條（source-check 通過）。</td></tr>
+<tr class="wn"><td class="n">d</td><td class="r">貼文出處（ig.txt／threads.txt）：機構＋文件名＋網址，無 research.md</td><td class="s">⚠️</td><td>已用正式名稱（聯發科天璣官網、Arm 官網〈big.LITTLE〉〈DynamIQ〉〈Smartphones〉、NXP 部落格、Analog Devices《Analog Dialogue》、Android 開放原始碼專案〈Thermal mitigation〉、Baseten）。⚠️ 研調只讀 WebSearch 摘要，聯發科／Arm 官網原頁（WebFetch 打不開）發文前須人工點開核；Baseten 一項信心中、官方「資料中心訓練」逐字未取到，列入核對。</td></tr>
+</tbody></table>
+<h2>已知 ⚠️ 彙整</h2><ul><li>s1 念完 3.63 秒（&gt;3 秒）；封面句第 0 幀已在，鉤子成立。</li><li>s3「書桌」「桌」捲舌，s4、s5「主」「找」自動檢查標念偏（捲舌念偏 5/25）；Andy 已核准。</li><li>共用 pace-check v8 門檻被 Andy 原速指示取代（4.20 字/秒、念完到換幕 0.97–1.00 秒）。</li><li>聯發科、Arm 官網出處發文前須人工點開核；聯發科 LOGO 官方使用條款未確認。</li><li>cover.jpg 暫以第 0 幀代；正式封面出現後須換。</li><li>三方審尚未執行（本棒無 Agent 工具）。</li></ul>
+</main></body></html>

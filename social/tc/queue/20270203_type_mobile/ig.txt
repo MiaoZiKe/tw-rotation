@@ -1,0 +1,24 @@
+🧠 上一集流程跑完，這一集問：一顆晶片憑什麼管整支手機？
+
+手機裡的運算、畫面、上網、拍照，多半擠在同一顆主晶片上。像把整間辦公室塞進一張書桌，會計、美編、總機各坐一角，文件不用跑遠，快又省電。記憶體常常另做一顆，直接疊在主晶片上，像桌上加一層書架。
+
+電池小，核心就分大小：打遊戲給大核心，滑社群給小核心，像大事找主管、雜事給助理。電從電池進來分成好幾路，盡量只給工作中的那一塊；重活太久會發燙，手機就把晶片降速。另有一塊專門跟基地台講話，把資料變成電波。
+
+台灣的聯發科，就在設計這種手機主晶片。可是要訓練大型 AI，這顆扛不住，AI 為什麼要用顯示卡？下一集，看 AI 晶片。
+
+留言「手機晶片」，我把完整解說傳給你
+
+—
+出處（查證截至 2026/12/11）：
+・手機主晶片整合 CPU、GPU、NPU、ISP 與 5G 數據機＝聯發科（MediaTek）天璣官網〈Dimensity 手機晶片產品頁〉https://www.mediatek.com/products/smartphones/mediatek-dimensity-9500 ；Arm 官網〈Smartphones〉https://www.arm.com/markets/consumer-technologies/smartphones
+・記憶體疊在主晶片上（PoP 封裝）＝NXP 部落格〈Mobile package got smaller〉https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-MOBILE-PACKAGE-GOT-SMALLER
+・大小核分工、背景輕負載交給省電的小核＝Arm 官網〈big.LITTLE〉https://arm.com/technologies/big-little ；〈DynamIQ〉https://arm.com/technologies/dynamiq
+・電源管理晶片分多路供電＝Analog Devices《Analog Dialogue》〈SoC it to me: Supercharge with PMIC〉https://www.analog.com/en/resources/analog-dialogue/articles/soc-it-to-me-supercharge-with-pmic.html
+・過熱時系統降頻節流＝Android 開放原始碼專案〈Thermal mitigation〉https://source.android.com/docs/core/power/thermal-mitigation
+・聯發科設計手機主晶片＝聯發科官網天璣產品線 https://i.mediatek.com/dimensity
+・手機端 AI 多做推論、大模型訓練在資料中心＝Baseten《Inference Engineering》本地推論章 https://www.baseten.co/inference-engineering/book/03-hardware/local-inference/
+・書桌、書架、主管與助理是我們的比喻
+本文僅說明產業分工，非投資建議。影片為示意動畫，非實際比例；影片中的公司 LOGO 取自公司官網與公開共享資源，僅作辨識，商標屬各公司所有。
+完整解說：https://liguligu-puipui.com/#article/2027-02-03-tech-ictype-soc
+
+#科技透明圈 #手機晶片 #手機主晶片 #SoC #IC設計 #半導體 #科技業 #聯發科 #MediaTek #semiconductor
