@@ -1,4 +1,4 @@
-# 驗收段落「電源晶片文章1211」（site/articles/tech/tech-ictype-pmic.json，IC 種類 T-3）
+# 驗收段落「電源晶片文章1211」（site/articles/tech/2027-02-05-tech-ictype-pmic.json，IC 種類 T-3）
 # 由 _uitest.py 用 exec 載入：ok()、wait_until()、register() 直接可用，不要 import _uitest。
 # flake8: noqa
 # 真的操作：日期還沒到（2027-02-05）也要能用直接連結打開；數圖表型別 ≥4、每個小標底下有圖、公司卡真的出現、聯發科卡連個股頁、手機桌機無橫向捲軸，並截圖。
@@ -17,7 +17,7 @@ def t_ictype_pmic_1211(b, base, code):
         c.add_init_script("try{localStorage.setItem('tw.tour','done');localStorage.setItem('tw.live.on','0');}catch(e){}")
         c.route("**/fonts.googleapis.com/**", lambda r: r.abort())
         pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(f"{W}:{e}"))
-        pg.goto(base + "#article/tech-ictype-pmic", wait_until="domcontentloaded")
+        pg.goto(base + "#article/2027-02-05-tech-ictype-pmic", wait_until="domcontentloaded")
         ag = pg.get_by_role("button", name="同意並繼續")
         if ag.count():
             try: ag.first.click(timeout=1500)
