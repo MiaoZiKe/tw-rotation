@@ -11,3 +11,5 @@
 - 段落順序：A s1｜B s2–s3｜C s4｜D s5｜E s6｜F s7｜G s8｜H s9–s10＋片尾卡；每段 mechanical-engineer＋art-director 各審，≥8 過。
 - 待辦：B～H 逐段做與審→渲染前檢查→send_message 主控申請配音（tts-budget --need 1，等「T-1 可配音」）→`bash scripts/three/tts-pitch-take.sh tech-type-mobile --max=1`→take 當場進 git→run-v8.sh post→s1 實測 ≤3.0 秒（否則刪字）→Actions render-chunks 渲染→審片→交主控。
 - 已知待核：聯發科等官網本機打不開（研調靠搜尋摘要）；LOGO 用 Commons 原檔，發文前人工核授權；改了共用 Hud.tsx／hudLayout.ts（鉤子大字可 \n 換行，舊片不變）。
+- 12-11 13:4x 更新：A～H 八段全部兩審過（H 在分支 claude/tech-type-mobile-h 6e5efb8，待併）。配音已錄（take-20261211-045912-f0146.3.orig.wav，40eeb22；額度用 1、剩約 9）；s1 壓停頓＋s1 單獨加速到合計 1.18 上限，念完 3.10 秒（再查起音空白，仍 >3.0 列 ⚠️）；s4 asr 24% 標待人耳確認（Whisper 單截僅兩同音字差），交件以整支有聲片標秒數給 Andy 聽（主控同意，不傳片段）；s8 公司卡念完停留 1.0 秒例外（第 40 條優先，其他幕 0.8）。
+- 下一步：建模工程 1 合併 H→重跑 post／s1-tighten→全片 voiced tech-checks＋full-sheet→派兩位做全片渲染前獨立審片（docs/reviews/）→push-render-assets.sh→render-chunks→成片審片→交件（SendUserFile＋主控取 mp4 路徑）。
