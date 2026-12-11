@@ -22,6 +22,6 @@
 ・世芯提供 HPC／AI 晶片設計服務＝台積電開放創新平台夥伴頁（公司介紹）https://www.tsmc.com/dedicatedFoundry/oip/value_chain_aggregator_alchip
 ・創意電子提供晶片設計服務與 HBM 相關 IP＝台積電開放創新平台夥伴頁 https://www.tsmc.com/english/dedicatedFoundry/oip/value-chain-alliance/guc ；創意 2024-09 新聞稿（TrendForce 轉載）https://www.trendforce.com/news/2024/09/25/news-guc-announces-hbm3e-ip-adoption-by-multiple-csps-and-successful-collaboration-with-micron/
 ・教授、小學生、餵資料、量身訂做是我們的比喻
-本文僅說明產業分工，非投資建議。影片為示意動畫，非實際比例。商標屬各公司所有。
+本文僅說明產業分工，非投資建議。影片為示意動畫，非實際比例；影片中的公司 LOGO 取自各公司官網，商標屬各公司所有。
 
 #科技透明圈 #AI晶片 #顯示卡 #GPU #ASIC #HBM #液冷 #IC設計 #半導體 #科技業 #創意電子 #世芯 #世芯KY #semiconductor

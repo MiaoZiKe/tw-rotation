@@ -14,9 +14,9 @@ hook_type: 問句
 # 頻道②「科技透明圈」：影片「AI 為何用顯示卡？」（GPU 與 AI 加速器，IC 種類系列第 2 集）
 
 - 依據：IC 種類系列 T-2（上一集 T-1「手機的大腦」、下一集 T-3「電源晶片」）。
-- 狀態：draft（Andy 已核准成片，status 改 approved 與發文授權由②主控室處理；本棒不改）。
+- 狀態：approved（Andy 12-11 核准，②主控室已改）。
 - 核准：✅ Andy 12-11「T-2 核准可以準備發布」（②主控室；pending_approvals.md T-2 列）。
-- 成片：AI-Mp4 claude/tech-type-ai e830caa `out-preview/tech-type-ai/tech-type-ai.v3.mp4`（與核准的 v3-preview 同檔），60.80 秒，1080×1920／30fps，md5 80d2fcafd2d3e07a8199024a84392881（本資料夾 tech-type-ai.mp4，md5.txt 同值）。
+- 成片：發文用第四版 tech-type-ai.v4.mp4（Andy 12-11 選用），md5 c41b0eb96b68ff31a57c6c95841f3ed7（md5.txt 同值）；舊第三版 tech-type-ai.mp4（AI-Mp4 e830caa v3，60.80 秒，md5 80d2fcaf…）僅留存不發。
 - 封面：照 IC-7／IC-8 封面版型（AI-Mp4 Cover 組件，同頁首、同字級與配色），由 script.json cover 渲染 → cover.jpg；主句「AI 為何／用顯示卡？」（提問、9 字、無小字，#145）；右上分類標籤「IC 種類：AI 晶片」為版型固定元素。s1「上一集是手機大腦，AI 為何用顯示卡？」提問句（#145）。
 - 公司與 LOGO（#146）：成片 s9 念「創意電子、世芯」，畫面同幕出現兩家官方 LOGO（AI-Mp4 public/logos/guc.png、alchip.svg，官網下載未改色）；站內 LOGO 已有 site/articles/logos/3443.png（創意）、3661.svg（世芯-KY），來源記於 site/articles/logos/SOURCES.md，私訊精選文章上線時公司卡沿用並附站內個股連結 #stock/3443、#stock/3661。NVIDIA、AWS、台積電、Vertiv、Tom's Hardware 只在出處列作文件來源，主文不點名。
 - 排程：2027-02-04（四）18:00（與 2026-12-05 相差 61 天＝奇數→18:00，#124；`TZ=Asia/Taipei date` 驗 Thursday）；當天佇列無其他影片。

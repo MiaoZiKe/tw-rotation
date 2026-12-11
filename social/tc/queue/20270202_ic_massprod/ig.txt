@@ -16,7 +16,7 @@
 ・世芯晶片設計與量產服務＝維基百科〈Alchip〉https://en.wikipedia.org/wiki/Alchip
 ・乾式蝕刻靠電漿＝華盛頓大學 https://epsc.wustl.edu/imse/website/ti_rie.html
 ・晶圓清洗用超純水＝Xylem https://www.xylem.com/en-tm/resources/faqs/ultrapure-water-for-microelectronics-faqs/
-・無塵室氣流由上往下＝維基百科〈Fan filter unit〉
+・無塵室氣流由上往下＝維基百科〈Fan filter unit〉https://en.wikipedia.org/wiki/Fan_filter_unit
 ・印報紙、燈泡點一下、蓋房子找統包是我們的比喻
 本文僅說明產業分工，非投資建議。影片為示意動畫，非實際比例；影片中的公司 LOGO 取自各公司官網，商標屬各公司所有。
 
