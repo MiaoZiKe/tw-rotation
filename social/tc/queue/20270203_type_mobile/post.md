@@ -1,7 +1,7 @@
 ---
 channel: tc
-status: draft
-andy_approved: 2026-12-11「核准成片 v3」（②主控轉述；發文授權與改 approved 由主控依 video_rules 第 13 條處理）
+status: approved
+andy_approved: 2026-12-11「T-1 核准可以準備發布」（Andy 於②主控室親口，成片 v3 md5 f64c8627）
 scheduled_at: 2027-02-03T17:00+08:00
 weekday: 三
 platforms: ig, threads
