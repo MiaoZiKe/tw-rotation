@@ -1,6 +1,6 @@
 {
  "_說明": "唯一登記表（ceo_plan_20261204.md 第四節）。所有排程 prompt 讀這裡取角色的現役 session，不寫死 id。換新時：寫交接→通知主控→主控開新室→同一步改綁該角色全部排程（create 新＋停用舊）→更新本檔推 main→封存舊室。",
- "updated_at": "2026-12-11T10:20+08:00",
+ "updated_at": "2026-12-11T10:27+08:00",
  "roles": {
   "主控": {
    "session_id": "session_018gakVRr5Y22Z9pL6UAaAU4",
@@ -110,7 +110,8 @@
     "②輪播第七棒（新主題 B）": "session_018gakVR6nYLU89vnUuGSFP9（12-10 00:20 開，opus；Andy 令：房價物價通膨 vs 薪資、公司規模成長 vs 員工薪資成長；交接 ch2_carousel_B_20261210.md；做完 Andy 說 OK 才關）",
     "②影片 IC-9 製作室": "session_018gakVR3QdcxtvP9Rqndpye（12-11 10:05 開，opus；Andy 12-11「影片幫我安排繼續做」＋六點：開頭接續＋3S 鉤子、結尾預告、爆炸解析圖、電路圖、運作畫面生動、水空氣電電漿光子物理正確；每段落獨立審查 CHK；先做 IC-8 入佇列；一支一室做到交件無退件才關；用量監工 trig_014UpLCtfWM12N41D7fWGCpT 已開）",
     "②影片 T-1 手機晶片製作室": "session_018gakVSTZj5YpVrUnepCziz（12-11 10:19 開，opus；Andy 12-11「影片製作可以開3個多工」；AI-Mp4 claude/tech-type-mobile；六點＋每段落 CHK；TTS 由主控配給，順序 IC-9→T-1→T-2；交件無退件才關）",
-    "②影片 T-2 AI 晶片製作室": "session_018gakVSVCh5FDKuo7TgBKdC（12-11 10:19 開，opus；同上；AI-Mp4 claude/tech-type-ai；交件無退件才關）"
+    "②影片 T-2 AI 晶片製作室": "session_018gakVSVCh5FDKuo7TgBKdC（12-11 10:19 開，opus；同上；AI-Mp4 claude/tech-type-ai；交件無退件才關）",
+    "②輪播 EP2 疫情篇": "session_018gakVSokAfEPpzv456mwNH（12-11 10:26 總主控開；Andy「我昨天中午發布的系列 麻煩幫我貼上來第二篇 疫情時期的 要快」；避開 17:00 科林，做好即排最近整點）"
    },
    "triggers": {
     "trig_01Ga96bXxn6t37a3w3jBZ2Z7": "②發文監工 17:47／18:47／22:47",
