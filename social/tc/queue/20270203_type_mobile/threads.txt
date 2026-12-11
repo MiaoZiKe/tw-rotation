@@ -13,7 +13,7 @@
 
 【第 1 則留言】
 各家消息：
-・聯發科（MediaTek）：官網天璣系列為智慧型手機晶片，產品頁列出 CPU、GPU、NPU、ISP 與 5G 數據機整合在同一顆 SoC；聯發科為無晶圓廠設計公司，只做設計。
+・聯發科（MediaTek）：官網天璣系列為智慧型手機晶片，產品頁列出 CPU、GPU、NPU、ISP 與 5G 數據機整合在同一顆 SoC；聯發科為無晶圓廠設計公司，不自設晶圓廠。
 出處（查證截至 2026/12/11）：
 ・聯發科天璣官網產品頁、Arm 官網〈Smartphones〉〈big.LITTLE〉
 ・NXP 部落格〈Mobile package got smaller〉
@@ -21,5 +21,5 @@
 ・Android 開放原始碼專案〈Thermal mitigation〉
 ・Baseten《Inference Engineering》本地推論章
 完整網址見 IG 貼文。書桌、書架、主管與助理是我們的比喻。
-本文僅說明產業分工，非投資建議。影片為示意動畫。
+本文僅說明產業分工，非投資建議。影片為示意動畫。商標屬各公司所有。
 #聯發科 #MediaTek #手機晶片 #SoC #IC設計
