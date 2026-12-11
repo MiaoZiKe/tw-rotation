@@ -30,7 +30,7 @@ def page(pg):
     K.T(pg, (e[2] + 84, ly), "非主管平均年薪", 30, 900, K.INK, "圖例藍字", "page", "lm", num=0)
     rows = D["rows"]
     y = top + 52
-    bot = K.BODY_END - 150
+    bot = K.BODY_END - 198
     rh = (bot - y) / len(rows)
     lab_w = 250
     bx0 = x0 + lab_w
@@ -38,23 +38,27 @@ def page(pg):
     gmax = max(max(_g(r["b"]) or 0, _g(r["s"]) or 0) for r in rows)
     for i, r in enumerate(rows):
         ry = y + i * rh
-        cb = (x0, ry + 9, x1, ry + rh - 9)
+        cb = (x0, ry + 8, x1, ry + rh - 8)
         cn = f"列{i}"
         pg.d.rounded_rectangle(cb, 18, fill=K.BLUE_L if i % 2 == 0 else K.WHITE)
         pg.reg(cn, "page", cb)
         cy = (cb[1] + cb[3]) / 2
         if not E2.logo_slot(pg, r["code"], x0 + 16, cy, 80, 44, cn, f"{cn}LOGO"):
             raise SystemExit(f"{r['name']} 沒有 LOGO")
-        K.T(pg, (x0 + 108, cy), r["name"], 34, 900, K.INK, f"{cn}名", cn, "lm", num=0)
+        if r.get("m"):
+            K.T(pg, (x0 + 108, cy - 18), r["name"], 34, 900, K.INK, f"{cn}名", cn, "lm", num=0)
+            K.T(pg, (x0 + 104, cy + 20), r["m"], 30, 900, K.ORANGE_D if r["m"] != "月數不估" else GREY_T, f"{cn}月", cn, "lm", num=0)
+        else:
+            K.T(pg, (x0 + 108, cy), r["name"], 34, 900, K.INK, f"{cn}名", cn, "lm", num=0)
         for k, (key, col, unit) in enumerate((("b", K.ORANGE, "億"), ("s", K.BLUE, "萬"))):
-            yy = cy - 26 if k == 0 else cy + 26
+            yy = cy - 20 if k == 0 else cy + 20
             p = r[key]
             if p is None:
                 K.T(pg, (bx0, yy), r.get(f"{key}_note", "查無"), 30, 700, GREY_T, f"{cn}{key}缺", cn, "lm", num=0)
                 continue
             g = _g(p)
             w = max(8, bmax * g / gmax)
-            bb = (bx0, yy - 15, bx0 + w, yy + 15)
+            bb = (bx0, yy - 12, bx0 + w, yy + 12)
             pg.d.rounded_rectangle(bb, 8, fill=col)
             pg.reg(f"{cn}{key}條", cn, bb)
             fmt = (lambda v: f"{v:,.0f}") if p[1] >= 100 else (lambda v: f"{v:.1f}")
@@ -65,4 +69,5 @@ def page(pg):
     pg.reg("口徑框", "page", nb)
     K.T(pg, (x0 + 24, bot + 50), "分紅＝員工酬勞總額；台積電含業績獎金", 30, 700, K.SUB, "口徑1", "口徑框", "lm", num=0)
     K.T(pg, (x0 + 24, bot + 98), "年薪＝非主管平均；廣達、緯創分紅查無", 30, 700, K.SUB, "口徑2", "口徑框", "lm", num=0)
-    K.conclusion_bar(pg, "分紅漲得比年薪快", "台積電分紅翻倍，年薪 +43%")
+    K.T(pg, (x0 + 24, bot + 146), "月數＝分紅÷人數÷月薪估算；＊緯穎為 2024", 30, 700, K.SUB, "口徑3", "口徑框", "lm", num=0)
+    K.conclusion_bar(pg, "分紅漲得比年薪快", "台積電分紅翻倍，約等於 8 個月薪水")
