@@ -2,13 +2,12 @@
   "steps": {
     "twse.price_daily": {
       "ok": true,
-      "rows": 1345,
-      "seconds": 0.7,
-      "stale": true
+      "rows": 1346,
+      "seconds": 1.3
     },
     "official_refresh": {
-      "status": "stale",
-      "official_date": "2026-12-09",
+      "status": "ready",
+      "official_date": "2026-12-10",
       "provisional_date": "2026-12-10"
     },
     "price_daily": {
@@ -16,8 +15,8 @@
     },
     "twse.market": {
       "ok": true,
-      "rows": 7,
-      "seconds": 0.0
+      "rows": 8,
+      "seconds": 0.2
     },
     "market_daily": {
       "stored": 0
@@ -25,7 +24,7 @@
     "tpex.price_daily": {
       "ok": true,
       "rows": 1016,
-      "seconds": 28.5
+      "seconds": 9.1
     },
     "tape.collect": {
       "ok": true,
@@ -34,18 +33,17 @@
       "skipped": "沒有待補的交易日"
     },
     "mis.index_minute": {
-      "ok": true,
-      "rows": 840,
-      "seconds": 1.1
-    },
-    "index_intraday": {
-      "stored": 0
+      "ok": false,
+      "rows": 0,
+      "seconds": 1.0
     },
     "taifex.futures_minute": {
       "ok": true,
-      "rows": 0,
-      "seconds": 1.1,
-      "skipped": "窗內候選日都處理過或今天的檔還沒出"
+      "rows": 838,
+      "seconds": 2.3
+    },
+    "index_intraday": {
+      "stored": 838
     },
     "news.collect": {
       "ok": true,
@@ -53,7 +51,7 @@
       "seconds": 2.7
     },
     "news": {
-      "stored": 42
+      "stored": 32
     },
     "news.broker_views": {
       "ok": true,
@@ -61,35 +59,35 @@
       "seconds": 0.0
     },
     "broker_views": {
-      "stored": 1
+      "stored": 2
     },
     "mops.material_news": {
       "ok": true,
-      "rows": 118,
-      "seconds": 0.3
+      "rows": 134,
+      "seconds": 0.8
     },
     "material_news": {
-      "stored": 0
+      "stored": 134
     },
     "macro.intl": {
       "ok": true,
       "rows": 4517,
-      "seconds": 1.1
+      "seconds": 2.0
     },
     "intl_daily": {
-      "stored": 5
+      "stored": 1
     },
     "macro.fred": {
       "ok": true,
-      "rows": 15735,
-      "seconds": 3.1
+      "rows": 15736,
+      "seconds": 5.7
     },
     "macro": {
-      "stored": 3
+      "stored": 1
     },
     "macro.fred_calendar": {
       "ok": true,
-      "rows": 19,
+      "rows": 18,
       "seconds": 0.8
     },
     "macro_calendar": {
@@ -100,27 +98,27 @@
     },
     "mktfut.margin_total": {
       "ok": true,
-      "rows": 9
+      "rows": 8
     },
     "fut_inst": {
       "stored": 0
     },
     "mktfut.fut_inst": {
       "ok": true,
-      "rows": 81
+      "rows": 72
     },
     "fut_oi": {
       "stored": 0
     },
     "mktfut.fut_oi": {
       "ok": true,
-      "rows": 27
+      "rows": 24
     },
     "optivx.daily": {
-      "ok": true,
+      "ok": false,
       "rows": 0,
-      "seconds": 0.0,
-      "skipped": "湖裡已到 2026-12-10（今天 2026-12-10），窗內已處理過，不用再抓"
+      "seconds": 0.4,
+      "error": "FinMind 回 3080 列但算不出隱含波動率（欄位或契約月份可能改了）"
     },
     "margin_total_otc": {
       "stored": 0
@@ -141,24 +139,21 @@
     }
   },
   "errors": [],
-  "empty": [],
+  "empty": [
+    "optivx.daily"
+  ],
   "gaps": [],
   "rebuilt": [],
   "phase": "news",
-  "index_minute_days": {
-    "FUT": [
-      "2026-12-10"
-    ],
-    "OTC": [
-      "2026-12-10"
-    ],
-    "TSE": [
-      "2026-12-10"
+  "taifex_minute_days": {
+    "FUT_N": [
+      "2026-12-10",
+      "2026-12-11"
     ]
   },
-  "started_at": "2026-12-10T21:16:05.814480+00:00",
-  "finished_at": "2026-12-10T21:36:06.956699+00:00",
-  "duration_seconds": 1201.1,
+  "started_at": "2026-12-11T00:43:45.719748+00:00",
+  "finished_at": "2026-12-11T01:01:56.460193+00:00",
+  "duration_seconds": 1090.7,
   "trade_date": null,
   "complete": true,
   "freshness": {
@@ -209,11 +204,11 @@
     "warn_labels": []
   },
   "warn": [],
-  "finmind_budget_left": 440,
+  "finmind_budget_left": 439,
   "tables": [
     {
       "table": "price_daily",
-      "rows": 10071849,
+      "rows": 10071852,
       "latest": "2026-12-10"
     },
     {
@@ -223,8 +218,8 @@
     },
     {
       "table": "margin_daily",
-      "rows": 2748350,
-      "latest": "2026-12-09"
+      "rows": 2748446,
+      "latest": "2026-12-10"
     },
     {
       "table": "margin_total",
@@ -363,23 +358,23 @@
     },
     {
       "table": "news",
-      "rows": 18101,
+      "rows": 18133,
       "latest": "2026-12-11"
     },
     {
       "table": "broker_views",
-      "rows": 454,
-      "latest": "2026-12-10"
+      "rows": 456,
+      "latest": "2026-12-11"
     },
     {
       "table": "intl_daily",
-      "rows": 42935,
-      "latest": "2026-12-10"
+      "rows": 42936,
+      "latest": "2026-12-11"
     },
     {
       "table": "macro",
-      "rows": 15735,
-      "latest": "2026-12-09"
+      "rows": 15736,
+      "latest": "2026-12-10"
     },
     {
       "table": "macro_calendar",
@@ -393,8 +388,8 @@
     },
     {
       "table": "dividend_results",
-      "rows": 26890,
-      "latest": "2026-11-27"
+      "rows": 26891,
+      "latest": "2026-12-10"
     },
     {
       "table": "next_wave_forward",
@@ -403,7 +398,7 @@
     },
     {
       "table": "etf_dividend_events",
-      "rows": 4537,
+      "rows": 4577,
       "latest": "—"
     },
     {
@@ -433,13 +428,13 @@
     },
     {
       "table": "index_intraday",
-      "rows": 439246,
+      "rows": 440084,
       "latest": "—"
     },
     {
       "table": "material_news",
-      "rows": 7988,
-      "latest": "2026-12-09"
+      "rows": 8122,
+      "latest": "2026-12-10"
     },
     {
       "table": "company_website",
@@ -448,8 +443,8 @@
     },
     {
       "table": "daytrade_daily",
-      "rows": 779723,
-      "latest": "2026-12-09"
+      "rows": 780140,
+      "latest": "2026-12-10"
     },
     {
       "table": "sbl_daily",
@@ -469,7 +464,7 @@
   ],
   "groups_health": {
     "reviewed": "2026-09-21",
-    "days_since_review": 80,
+    "days_since_review": 81,
     "is_stale": false,
     "group_count": 95,
     "code_count": 444,
