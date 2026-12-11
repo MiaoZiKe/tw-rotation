@@ -1,5 +1,23 @@
 {
- "1_cover.jpg": "research/cover_ep3_ai.py（EP2 定案版型；鉤子 AI 新世代，誰在搶人？；緯穎 +45%）",
+ "1_cover.jpg": "research/cover_ep3_ai.py（EP2 定案版型；鉤子 AI 新世代，誰在搶人？；23 家合計平均年薪 +15%）",
+ "seg_total": {
+  "ic": [
+   16.8,
+   2.6
+  ],
+  "fd": [
+   16.7,
+   1.6
+  ],
+  "eq": [
+   14.9,
+   9.7
+  ],
+  "sys": [
+   6.3,
+   7.0
+  ]
+ },
  "min_label_gap_rule_px": 24,
  "2_why_ai.jpg": {
   "overlap": 0,
@@ -13,12 +31,12 @@
  },
  "4_hiring.jpg": {
   "overlap": 0,
-  "numbers": 7,
+  "numbers": 11,
   "min_font": 30
  },
  "5_ic_design.jpg": {
   "overlap": 0,
-  "numbers": 41,
+  "numbers": 44,
   "min_font": 30,
   "rows": [
    {
@@ -164,7 +182,7 @@
  },
  "6_foundry.jpg": {
   "overlap": 0,
-  "numbers": 27,
+  "numbers": 30,
   "min_font": 30,
   "rows": [
    {
@@ -259,7 +277,7 @@
  },
  "7_equipment.jpg": {
   "overlap": 0,
-  "numbers": 25,
+  "numbers": 28,
   "min_font": 30,
   "rows": [
    {
@@ -354,7 +372,7 @@
  },
  "8_system.jpg": {
   "overlap": 0,
-  "numbers": 26,
+  "numbers": 29,
   "min_font": 30,
   "rows": [
    {

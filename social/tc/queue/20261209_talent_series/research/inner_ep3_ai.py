@@ -55,6 +55,23 @@ E2.STAR = STAR
 E2.WHY = WHY
 E2.WHY_TITLE = WHY_TITLE
 E2.PICK = {"ic": [c for c, _ in IC], "fd": [c for c, _ in FD], "eq": [c for c, _ in EQ], "sys": [c for c, _ in SYS]}
+
+
+def seg_total(codes):
+    """整體口徑（Andy 12-11「不該只有單間公司要整體」）：N 家合計平均年薪＝Σ(人數×平均薪資)÷Σ人數、人數合計，兩年同一批公司。"""
+    tot = {Y1: [0, 0.0], Y2: [0, 0.0]}
+    with open(E2.CSV, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            y = int(r["year"])
+            if r["code"] in codes and y in tot and r["avg"]:
+                tot[y][0] += float(r["n"]); tot[y][1] += float(r["n"]) * float(r["avg"])
+    (n1, p1), (n2, p2) = tot[Y1], tot[Y2]
+    return (p2 / n2) / (p1 / n1) - 1, n2 / n1 - 1
+
+
+SEG_TOTAL = {k: seg_total(v) for k, v in E2.PICK.items()}
+E2.SEG_SUB = {k: f"年薪中位數（萬元）｜{len(E2.PICK[k])} 家合計：平均年薪 {a * 100:+.0f}%、人數 {b * 100:+.0f}%"
+              for k, (a, b) in SEG_TOTAL.items()}
 R = K.REPO
 E2.LOGO_SRC.update({
     "3443": R / "data/logos/3443.png", "5269": R / "data/logos/hd/5269_commons0.png",
@@ -443,7 +460,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     import cover_ep3_ai as CV
     CV.make(OUT / "1_cover.jpg")
-    report = {"1_cover.jpg": "research/cover_ep3_ai.py（EP2 定案版型；鉤子 AI 新世代，誰在搶人？；緯穎 +45%）", "min_label_gap_rule_px": E2.MIN_GAP}
+    report = {"1_cover.jpg": "research/cover_ep3_ai.py（EP2 定案版型；鉤子 AI 新世代，誰在搶人？；23 家合計平均年薪 +15%）", "seg_total": {k: [round(a * 100, 1), round(b * 100, 1)] for k, (a, b) in SEG_TOTAL.items()}, "min_label_gap_rule_px": E2.MIN_GAP}
     paths = [OUT / "1_cover.jpg"]
     base = K.MAX_NUMS
     K.TITLE_TOP = 170

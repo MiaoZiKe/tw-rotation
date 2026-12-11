@@ -340,9 +340,12 @@ def why_box(pg, items):
         cy += WHY_GAP
 
 
+SEG_SUB = {}   # EP3 起：各環節副標改含「N 家合計」整體口徑（Andy 12-11）；空＝沿用舊副標
+
+
 def rank_page(title, rows, key, name):
     def fx(pg):
-        top = K.page_title(pg, title, f"非主管年薪中位數 {Y1}→{Y2}（萬元）")
+        top = K.page_title(pg, title, SEG_SUB.get(key) or f"非主管年薪中位數 {Y1}→{Y2}（萬元）")
         rows2 = [(c, n + ("★" if c in STAR else "")) for c, n in rows if c in PICK[key]]
         recs, mg = Dumbbell(pg, (X0, top, X1, note_box(WHY[key])[1] - 24), by_growth(rows2), name=name).draw()
         why_box.key = key
