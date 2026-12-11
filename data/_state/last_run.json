@@ -3,7 +3,7 @@
     "tape.collect": {
       "ok": false,
       "rows": 0,
-      "seconds": 0.9,
+      "seconds": 0.7,
       "dates_pending": [
         "20261211"
       ]
@@ -175,19 +175,19 @@
     "finmind.institutional_bulk": {
       "ok": true,
       "rows": 894,
-      "seconds": 0.4
+      "seconds": 0.3
     },
     "inst_daily": {
-      "stored": 894
+      "stored": 465
     },
     "institutional_codes": {
       "requested": 467,
-      "returned": 0
+      "returned": 465
     },
     "finmind.institutional": {
-      "ok": false,
-      "rows": 0,
-      "seconds": 108.0
+      "ok": true,
+      "rows": 465,
+      "seconds": 108.3
     },
     "inst_flags": {
       "rebuild": true,
@@ -200,8 +200,7 @@
   },
   "errors": [],
   "empty": [
-    "tape.collect",
-    "finmind.institutional"
+    "tape.collect"
   ],
   "gaps": [],
   "rebuilt": [],
@@ -212,7 +211,7 @@
       "inst_daily": {
         "label": "個股三大法人",
         "latest": "2026-12-11",
-        "rows": 894,
+        "rows": 1359,
         "median": 2200.0,
         "status": "pending",
         "reason": "thin"
@@ -254,9 +253,9 @@
     "warn_labels": []
   },
   "warn": [],
-  "started_at": "2026-12-11T08:19:13.098936+00:00",
-  "finished_at": "2026-12-11T08:21:27.290379+00:00",
-  "duration_seconds": 134.2,
+  "started_at": "2026-12-11T09:21:01.827926+00:00",
+  "finished_at": "2026-12-11T09:23:07.062030+00:00",
+  "duration_seconds": 125.2,
   "trade_date": "2026-12-11",
   "complete": true,
   "finmind_budget_left": 35
