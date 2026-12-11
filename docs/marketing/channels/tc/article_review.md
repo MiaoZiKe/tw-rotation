@@ -35,6 +35,7 @@
 | 2026-12-06 | 2027-01-30 IC 上游 6 簽核（tech-ic-signoff） | tc-channel-lead 依清單自審：通過（7 種圖表型別、每個小標有圖、影片截圖實物圖） | 自審：通過（兩組比喻對照、掃描鏈 5 步、三段式） | 自審：通過（無必改；發文前人工點開出處） | 未獨立審：文章 status draft、index 標 draft；三方獨立審過再改 published（social/tc/queue/20270130_ic_signoff/article_review.md） |
 | 2026-12-07 | 2027-01-28-tech-ic-verify（IC-4） | 修改後通過（已改） | 修改後通過（已改） | 修改後通過（已改） | 見 main commit（社群入佇列） |
 | 2026-12-07 | 2027-01-29-tech-ic-layout（IC-5） | 修改後通過（已改） | 修改後通過（已改） | 修改後通過（已改） | 同上 |
+| 2026-12-11 | 2027-02-03-tech-ictype-soc（T-1 手機晶片） | 修改後通過（已改）：數據機段補訊號鏈插圖、超大核標籤縮短（390 不截字）、第 3 步圖示換散熱、均熱板標籤縮短 | 修改後通過（已改）：刪 5 類／8 類數字卡、表格補「是否同一顆晶片」、供電流程只留三路、AI 數字只留 Baseten 並標推算、聯發科段補怎麼運作、刪「銷售表現」以外的排名字眼 | 修改後通過（已改）：結尾聲明改回固定原句、刪「不代表任何合作關係」、fabless 標公司官網、TechInsights 改引 Electronics360、SemiAnalysis 移除；發文前人工點開聯發科、Arm 等出處 | 見本次推 main（id 改 2027-02-03-tech-ictype-soc） |
 
 ## art-director 12-09（科技人才變化四篇：ep1_trade／ep2_covid／ep3_ai／ep4_summary，39 張圖＋4 篇 dm_article.html）
 
