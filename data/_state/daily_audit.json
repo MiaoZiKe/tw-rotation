@@ -1,87 +1,29 @@
 {
-  "checked_at": "2026-12-11T23:51:39+08:00",
-  "today": "2026-12-11",
+  "checked_at": "2026-12-12T05:20:43+08:00",
+  "today": "2026-12-12",
   "expected_price_date": "2026-12-11",
-  "is_trading_day": true,
+  "is_trading_day": false,
   "summary": {
     "fail": 0,
-    "pending": 4,
+    "pending": 2,
     "ok": 2,
-    "skip": 0,
-    "disabled": 2
+    "skip": 3,
+    "disabled": 1
   },
   "items": [
     {
       "id": "premarket",
       "name": "盤前消息（交易日 08:40 前）",
-      "status": "pending",
-      "gates": {
-        "run": {
-          "ok": true,
-          "why": "social-live 今天有成功執行 20 次",
-          "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48815113309",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48786507619",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48781496638"
-          ],
-          "busy": false,
-          "hard": false
-        },
-        "content": {
-          "ok": true,
-          "why": "盤前消息日期 2026-12-11、5 則",
-          "evidence": [
-            "2026-12-11"
-          ],
-          "busy": false,
-          "hard": false
-        },
-        "publish": {
-          "ok": false,
-          "why": "pages.yml 正在部署中（還沒跑完）",
-          "evidence": [],
-          "busy": true,
-          "hard": false
-        }
-      },
-      "deadline": "2026-12-11T08:40:00+08:00",
-      "remedy": null
+      "status": "skip",
+      "gates": {},
+      "why": "今天不該做（非交易日）"
     },
     {
       "id": "postmarket",
       "name": "盤後消息（交易日 21:40 前）",
-      "status": "pending",
-      "gates": {
-        "run": {
-          "ok": true,
-          "why": "daily.yml 今天有成功執行 6 次",
-          "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48797541162",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48776231327",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48767857899"
-          ],
-          "busy": false,
-          "hard": false
-        },
-        "content": {
-          "ok": true,
-          "why": "盤後消息日期 2026-12-11、5 則",
-          "evidence": [
-            "2026-12-11"
-          ],
-          "busy": false,
-          "hard": false
-        },
-        "publish": {
-          "ok": false,
-          "why": "pages.yml 正在部署中（還沒跑完）",
-          "evidence": [],
-          "busy": true,
-          "hard": false
-        }
-      },
-      "deadline": "2026-12-11T21:40:00+08:00",
-      "remedy": null
+      "status": "skip",
+      "gates": {},
+      "why": "今天不該做（非交易日）"
     },
     {
       "id": "data",
@@ -191,9 +133,9 @@
     {
       "id": "close_post",
       "name": "頻道①盤後主貼文（交易日 18:20 前）",
-      "status": "disabled",
+      "status": "skip",
       "gates": {},
-      "why": "未啟用（post_quota.json 的 close 沒開，不是失敗）"
+      "why": "今天不該做（非交易日）"
     },
     {
       "id": "healing",
@@ -243,7 +185,7 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "權杖檔更新於 2026-12-10T16:03:26+00:00",
+          "why": "權杖檔更新於 2026-12-11T17:12:25+00:00",
           "evidence": [
             "meta_token.json"
           ],
@@ -277,11 +219,11 @@
       "gates": {
         "run": {
           "ok": true,
-          "why": "pages.yml 今天有成功執行 27 次",
+          "why": "pages.yml 今天有成功執行 28 次",
           "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48815095069",
             "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48781484850",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48775312275",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48767124132"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48775312275"
           ],
           "busy": false,
           "hard": false
@@ -328,22 +270,6 @@
       "date": "2026-12-11",
       "count": 0,
       "attempts": []
-    },
-    "meta": {
-      "date": "2026-12-10",
-      "count": 1,
-      "attempts": [
-        {
-          "at": "2026-12-10T22:56:26+08:00",
-          "workflow": "meta_token_refresh.yml",
-          "inputs": {},
-          "ok": true,
-          "msg": "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48574051558",
-          "run_id": null,
-          "run_status": null,
-          "run_conclusion": null
-        }
-      ]
     },
     "premarket": {
       "date": "2026-12-11",
