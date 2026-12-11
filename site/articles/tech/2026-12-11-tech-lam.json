@@ -90,9 +90,9 @@
    "t": "ul",
    "items": [
     "ICP 是感應耦合電漿（Inductively Coupled Plasma）：線圈通射頻電流，產生變化的磁場，穿過陶瓷窗，在腔內感應出電場，把氣體點成電漿。上表的線圈加陶瓷窗，就是這個原理（科林稱自家做法為 TCP，業界歸為感應耦合電漿）。",
-    "另一種常見做法是 CCP，電容耦合電漿：腔內放兩片平行電極，射頻加在電極之間，電漿夾在兩片之間產生。上面這段提到的介電蝕刻腔，上噴淋頭、下吸盤的平行結構，就接近這一類，但科林官網沒有明寫，本文不下定論。",
-    "一般教科書與期刊的說法：ICP 在較低氣壓下就能得到密度高的電漿，所以常用在要刻得又深又直的蝕刻；密度與離子能量可以分開調，線圈功率管電漿多密，吸盤偏壓管離子撞得多用力。CCP 這兩件事綁在一起，較難分開調。",
-    "和上一篇應用材料對照：那篇的濺鍍用直流電漿加磁控、化學氣相沉積多為平行板電漿，與 ICP 不同；ICP 要到蝕刻這一步才出現。"
+    "另一種常見做法是 CCP，電容耦合電漿：腔內放兩片平行電極，射頻加在電極之間，電漿夾在兩片之間產生。科林 2016 年的新聞稿把自家 Flex 介電蝕刻系統稱為電容耦合電漿（CCP）反應腔；至於上面這段的腔體細節，公司沒有逐項公開，本文不延伸推論。",
+    "一般教科書與期刊的說法：ICP 在較低氣壓下就能得到密度高的電漿，所以常用在要刻得又深又直的蝕刻；密度與離子能量可以分開調，線圈功率管電漿多密，吸盤偏壓管離子撞得多用力。CCP 這兩件事較為綁在一起（雙頻設計可部分分開），不如 ICP 容易單獨調。",
+    "和上一篇應用材料對照：那篇的濺鍍用直流電漿加磁控、化學氣相沉積多為平行板電漿，與 ICP 不同；本篇的導體蝕刻腔才是 ICP 的典型用法。"
    ]
   },
   {
@@ -248,7 +248,7 @@
   },
   {
    "title": "ICP 與 CCP 電漿的差異",
-   "publisher": "Lieberman & Lichtenberg《Principles of Plasma Discharges and Materials Processing》（Wiley）；Hopwood〈Review of inductively coupled plasmas for plasma processing〉，Plasma Sources Sci. Technol. 1, 109（1992）；科林研發官網蝕刻產品頁（Kiyo、Flex）",
+   "publisher": "Lieberman & Lichtenberg《Principles of Plasma Discharges and Materials Processing》（Wiley）；Hopwood〈Review of inductively coupled plasmas for plasma processing〉，Plasma Sources Sci. Technol. 1, 109（1992）；科林研發新聞稿與官網蝕刻說明（Kiyo 為 transformer coupled 導體蝕刻、Flex 為 CCP 介電蝕刻）",
    "date": "查證日 2026-12-11"
   }
  ],
