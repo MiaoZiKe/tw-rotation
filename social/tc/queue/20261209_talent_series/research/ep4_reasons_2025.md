@@ -33,3 +33,8 @@
 
 ## 第 9 頁：分紅與年薪（Andy 12-11 新增）
 期間 2023→2025（鴻海 2022 年度分紅查無，取同期間）。分紅＝員工酬勞總額（億元）：台積電 1,001.81→2,061.46（業績獎金＋分紅合計，https://technews.tw/?p=1187067 、https://money.udn.com/money/story/5607/9321760 ，高）；緯穎 8.0→35.0（股東會議事錄原文，https://www.wiwynn.com/hubfs/Investors/Shareholders_Services/2026_Minutes_CN.pdf ，高）；技嘉 5.89→12.03（議事錄，https://www.gigabyte.com/FileUpload/TW/SiteMap/82/images/MeetingReport-115-3.pdf ，高）；鴻海 82.66→117.52（https://www.nownews.com/news/6439562 、https://www.peoplenews.tw/?p=58307 ，中）。廣達、緯創：三輪搜尋查無董事會決議金額（缺 MOPS／年報；wistron.com 本環境連不上）。年薪＝非主管平均（CSV）；緯穎 2025 人數口徑變不比。
+
+## 12-11 緯穎員工酬勞核對（第二棒）
+- 以公司公告為準：緯穎股東會議事錄「報告事項三、員工酬勞及董事酬勞分派情形」——112 年度 8 億元（提撥 5.039%，2024_Minutes_CN.pdf）、113 年度 16 億元（5.322%，2025_Minutes_CN.pdf）、114 年度 35 億元（5.18%，2026_Minutes_CN.pdf），皆現金發放。網址 https://www.wiwynn.com/hubfs/Investors/Shareholders_Services/<年>_Minutes_CN.pdf 。
+- 11.9 億元查無任何公告依據，數值≈92 萬×1,296 人，推為反推值，不採用。
+- 章程第二十一條：員工酬勞對象得包括控制或從屬公司員工；2025 母公司非主管申報僅 1,296 人（台南分公司分割），35 億÷1,296＝270 萬不合理 → 第 9 頁緯穎「月數不估」，與鴻海同理由；第 8 頁原因句改「台南廠分割、人數不可比」。

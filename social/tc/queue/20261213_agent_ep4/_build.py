@@ -4,7 +4,7 @@ from pathlib import Path
 H = Path(__file__).parent
 m = (H / '_main.txt').read_text().strip(); n = (H / '_news.txt').read_text().strip()
 co = ("OpenAI 輝達 台積電 信驊 創意 穎崴 京元電 奇鋐 雙鴻 富世達 台達電 光寶科 "
-      "台光電 金像電 台燿 聯亞 華星光 緯創 廣達 技嘉 鴻海").split()
+      "台光電 金像電 台燿 聯亞 華星光 緯創 廣達 技嘉 鴻海 緯穎").split()
 kw = "半導體 科技業 AI AIAgent 科技業薪資 液冷".split()
 ig_tags = (kw + co)[:30]
 over = (kw + co)[30:]          # IG 放不下的公司 → Threads 第 1 則留言
