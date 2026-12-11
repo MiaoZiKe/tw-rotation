@@ -118,3 +118,6 @@
 - 任務敘述「立錡（6286.TW，現為聯發科子公司）」中的股票代號可能已不存在（2016 年全面持股後下市）；請別在畫面或字幕寫 6286。
 - 專案 tw-rotation 的供應鏈 yaml 若以 6286 收錄立錡，也需另行核對（本次未讀該檔）。
 - 念稿檔頭「數字：0 個」成立；念稿「約 250 字」未逐字核算。
+
+## LOGO 更新（2026-12-11 晚）
+- 經 Andy 同意自立錡官網下載導覽列向量原檔：https://www.richtek.com/en/media_12a23baa9f496cceb3d12d9a73b3816f8e4dd7200.svg ，md5 4e3e103ed9006cc24832cfac29db19b2，存 public/logos/richtek.svg（深藍 #072B61，無 script）。上方「官網與 Wikimedia 取不到」為當時紀錄，已由此取代。

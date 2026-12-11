@@ -74,5 +74,5 @@
 2026-11-23 科技文章補強時取不到（本環境連官網被擋 403、共享資源 429 或沒有檔），暫用文字卡，待環境允許連官網後補：6640 均華、3711 日月光投控、AMKR 安靠、042700 韓美半導體、0522 ASMPT、6274 新川、3017 奇鋐、2059 川湖、6805 富世達、6361 荏原、KLAC、7735、6501 日立、6959 兆捷。取不到的原因：1. 官網擋機器人或首頁無 logo 檔（日月光 3711 403、安靠 AMKR 逾時、奇鋐 3017／富世達 6805 Incapsula 擋、川湖 2059 逾時、力旺 3529 403、荏原 6361 403、日立先端科技 6501 403、KLA 機器人驗證頁、韓美 042700 首頁引用的 logo2.png 回 404）；2. logo 檔放在 CDN 被擋（ASMPT 0522 的 d2o7emhzwey5ns.cloudfront.net、迪恩士 7735 的 hdjp-corporateweb-files.screen.co.jp，proxy 連線失敗）；3. 維基共享資源持續回 429（ASMPT Asmpt_logo_2022.svg、日立先端科技 Hitachi_High-Tech.png 等）或查無檔案。
 鴻海 2317 已於 2026-12-04 改用共享資源 Foxconn_logo.svg 補上（見上表）。
 AMAX、Equus：無公開 LOGO，用縮寫卡，不自繪商標（S-04 整機文，2026-12-04）。
-立錡（Richtek，已非上市、為聯發科子公司）：官方 LOGO 本環境 richtek.com 403、維基共享資源 429，未取得；文字卡，不自繪商標（T-3 電源晶片，2026-12-11）。 補記（12-11 晚）：T-3 影片 s8 的立錡 LOGO 用立錡官網原檔 SVG（ai-mp4 public/logos/richtek.svg，未改色、未變形，僅作公司辨識），出處立錡官網；站內精選文章仍用文字卡（site 端無此檔、不自繪）。
+立錡（Richtek，已非上市、為聯發科子公司）：站內精選文章用文字卡，不自繪商標。T-3 影片 s8 的立錡 LOGO 為立錡官網導覽列向量原檔 https://www.richtek.com/en/media_12a23baa9f496cceb3d12d9a73b3816f8e4dd7200.svg（2026-12-11 經 Andy 同意自官網下載，md5 4e3e103ed9006cc24832cfac29db19b2，存 ai-mp4 public/logos/richtek.svg，未改色、未變形）。
 | 4919 | 新唐 | 4919.png | https://www.nuvoton.com/export/system/modules/com.thesys.project.nuvoton/resources/images/Nuvoton_logo.png（新唐官網首頁，2026-12-11 下載） | 原檔 1200×630 只裁白邊，不改色、不重畫 |

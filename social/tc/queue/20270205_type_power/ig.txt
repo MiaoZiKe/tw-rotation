@@ -18,7 +18,7 @@
 ・降壓轉換器常見切換頻率約 1～3 MHz（每秒百萬次以上）＝Analog Devices 產品頁〈LTC3307A〉https://www.analog.com/en/products/ltc3307a.html ；Renesas〈DA9068 資料手冊〉https://www.renesas.com/en/document/dst/da9068-datasheet
 ・降壓電路兩階段電流、電感與電容把方波磨成平穩輸出＝Texas Instruments〈Buck Converter Design Basics（SLUP432）〉https://www.ti.com/lit/pdf/slup432 ；Microchip〈Synchronous Buck Converter Overview〉https://developerhelp.microchip.com/xwiki/bin/view/applications/power/switching-regulators-/design-analyzer/synchronous-buck-converter-overview/
 ・處理器判斷忙閒、經介面請求電源管理晶片調整電壓或關閉電源軌＝美國專利 US 12034373〈Electronic devices and methods of controlling power in electronic devices〉https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12034373
-・類比晶片多半不用先進製程＝科技新報（2015-09-08）〈數位類比一家親：從聯發科、立錡合併效益理解兩種 IC 的差異〉https://technews.tw/2015/09/08/digital-analogy-ic-mediatek-richtek/
+・類比晶片不一定要最先進製程＝科技新報（2015-09-08）〈數位類比一家親：從聯發科、立錡合併效益理解兩種 IC 的差異〉https://technews.tw/2015/09/08/digital-analogy-ic-mediatek-richtek/
 ・立錡做電源管理晶片＝立錡官網〈Company Profile〉https://www.richtek.com/About%20Richtek/Company%20Profile
 ・高樓下層水壓大、用減壓閥控制＝美國能源部 PNNL〈Service Water Pressure〉https://basc.pnnl.gov/resource-guides/service-water-pressure
 ・大樓水塔、減壓閥是我們的比喻；「不一定要最先進製程、更看設計經驗」是本頻道的整理解讀，並非原廠說法
