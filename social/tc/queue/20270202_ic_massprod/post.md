@@ -1,8 +1,7 @@
 ---
 channel: tc
-status: draft
+status: approved
 andy_approved: 2026-12-11「IC-9 核准可以準備發布」（主控室收到，②主控轉）
-blocked_by: 三方獨立審（art-director、finance-content-editor、legal-compliance）由②主控派；過了才改 approved、文章去 draft、dm_config 移出 legal_pending（內部處理，不問 Andy）
 scheduled_at: 2027-02-02T18:00+08:00
 weekday: 二
 platforms: ig, threads
