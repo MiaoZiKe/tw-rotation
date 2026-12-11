@@ -350,39 +350,78 @@ def rank_page(title, rows, key, name):
     return fx
 
 
-def p2_shift(pg):
-    """Andy 12-11 退件：第 2 頁要更生動 → 上：封城工廠（圖示）→ 訂單箭頭載著筆電／網通／晶片 → 台灣；下：出口三年長條，2021 橘色創高。"""
-    from inner_v3_kit import GREY as G0
-    top = K.page_title(pg, "訂單為何湧向台灣？", "2020 疫情，各國封城、遠距上班上課")
-    box = (X0, top, X1, top + 300)
-    pg.reg("轉單", "page", box)
-    cw = 270
-    lb, rb = (X0, top, X0 + cw, box[3]), (X1 - cw, top, X1, box[3])
-    pg.d.rounded_rectangle(lb, 28, fill=V5.DOWN_BG); pg.reg("轉單左", "轉單", lb)
-    pg.d.rounded_rectangle(rb, 28, fill=BLUE); pg.reg("轉單右", "轉單", rb)
-    draw_icon(pg, "lockdown", lb[0] + cw / 2 - 48, top + 26, 96, "轉單左")
-    K.T(pg, (lb[0] + cw / 2, top + 178), "各國", 64, 900, G0, "轉單左國", "轉單左", "mm", num=0)
-    K.T(pg, (lb[0] + cw / 2, top + 250), "封城停工", 34, 700, SUB, "轉單左句", "轉單左", "mm", num=0)
-    K.T(pg, (rb[0] + cw / 2, top + 110), "台灣", 96, 900, WHITE, "轉單右國", "轉單右", "mm", num=0)
-    K.T(pg, (rb[0] + cw / 2, top + 210), "工廠照常", 34, 700, WHITE, "轉單右句", "轉單右", "mm", num=0)
-    K.T(pg, (rb[0] + cw / 2, top + 254), "出貨", 34, 700, WHITE, "轉單右句2", "轉單右", "mm", num=0)
-    ax0, ax1 = lb[2] + 24, rb[0] - 24
-    K.T(pg, ((ax0 + ax1) / 2, top + 26), "訂單湧進", 38, 900, BLUE_D, "轉單箭字", "轉單", "mm", num=0)
-    K.arrow_r(pg, ax0, top + 84, ax1, 18, 44, BLUE, "轉單箭", "轉單")
-    cwid = 120
-    gap = (ax1 - ax0 - 3 * cwid) / 2
+def world_map(pg, box, name="地圖"):
+    """Andy 12-11：上方改全球地圖，各地箭頭都指向台灣。點陣地圖（world-atlas 110m，Natural Earth 公有領域）。"""
+    from PIL import ImageDraw
+    x0, y0, x1, y1 = box
+    pg.d.rounded_rectangle(box, 28, fill=K.BLUE_L)
+    pg.reg(name, "page", box)
+    L0, L1, A0, A1 = -128, 162, -52, 70           # 經度、緯度範圍
+    pad = 18
+    mw, mh = x1 - x0 - 2 * pad, y1 - y0 - 2 * pad
+    P = lambda lon, lat: (x0 + pad + (lon - L0) / (L1 - L0) * mw, y0 + pad + (A1 - lat) / (A1 - A0) * mh)
+    mask = Image.new("L", (int(mw) + 2 * pad, int(mh) + 2 * pad), 0)
+    md = ImageDraw.Draw(mask)
+    for ring in json.load(open(HERE / "world_land_110m.json")):
+        if any(abs(p[0] - q[0]) > 180 for p, q in zip(ring, ring[1:])):
+            continue        # 跨國際換日線的小島（斐濟等）會拉出一條橫線，略過
+        md.polygon([(P(lo, la)[0] - x0, P(lo, la)[1] - y0) for lo, la in ring], fill=255)
+    step, rd = 13, 4.2
+    for yy in range(int(y0 + pad), int(y1 - pad), step):
+        for xx in range(int(x0 + pad), int(x1 - pad), step):
+            if mask.getpixel((xx - x0, yy - y0)):
+                pg.d.ellipse((xx - rd, yy - rd, xx + rd, yy + rd), fill=(178, 196, 222))
+    tx, ty = P(121, 23.7)
+    srcs = [("美國", -98, 38, -0.30), ("歐洲", 10, 48, -0.25), ("印度", 78, 21, -0.25), ("日本", 139, 37, 0.45)]
+    for k, (nm, lo, la, bend) in enumerate(srcs):
+        sx, sy = P(lo, la)
+        dx, dy = tx - sx, ty - sy
+        cx, cy = (sx + tx) / 2 - dy * bend, (sy + ty) / 2 + dx * bend
+        pts = [((1 - u) ** 2 * sx + 2 * (1 - u) * u * cx + u * u * tx, (1 - u) ** 2 * sy + 2 * (1 - u) * u * cy + u * u * ty)
+               for u in [i / 40 for i in range(41)]]
+        cut = [p for p in pts if (p[0] - tx) ** 2 + (p[1] - ty) ** 2 > 34 ** 2]
+        pg.d.line(cut, fill=K.ORANGE, width=7, joint="curve")
+        ex, ey = cut[-1]; px, py = cut[-3]
+        import math
+        a = math.atan2(ey - py, ex - px)
+        hd = [(ex + 22 * math.cos(a), ey + 22 * math.sin(a)),
+              (ex + 14 * math.cos(a + 2.3), ey + 14 * math.sin(a + 2.3)),
+              (ex + 14 * math.cos(a - 2.3), ey + 14 * math.sin(a - 2.3))]
+        pg.d.polygon(hd, fill=K.ORANGE)
+        pg.d.ellipse((sx - 9, sy - 9, sx + 9, sy + 9), fill=(150, 160, 175))
+        lab_anchor = {"美國": "mt", "歐洲": "mt", "印度": "rm", "日本": "mb"}[nm]
+        oy = {"mb": -14, "lb": -12, "mt": 14, "rm": 0}[lab_anchor]
+        ox = {"lb": 12, "rm": -16}.get(lab_anchor, 0)
+        K.T(pg, (sx + ox, sy + oy), nm + " 封城", 30, 900, SUB, f"{name}源{k}", name, lab_anchor, num=0)
+    pg.d.ellipse((tx - 22, ty - 22, tx + 22, ty + 22), fill=BLUE, outline=WHITE, width=5)
+    pg.reg(f"{name}台灣點", name, (tx - 22, ty - 22, tx + 22, ty + 22))
+    tb = (tx - 98, ty + 34, tx + 98, ty + 86)
+    pg.d.rounded_rectangle(tb, 14, fill=BLUE)
+    pg.reg(f"{name}台灣框", name, tb)
+    K.T(pg, ((tb[0] + tb[2]) / 2, (tb[1] + tb[3]) / 2), "台灣照常出貨", 30, 900, WHITE, f"{name}台灣字", f"{name}台灣框", "mm", num=0)
+    # 左下：訂單是什麼（筆電、網通、晶片）
+    K.T(pg, (x0 + 30, y1 - 62), "訂單湧進：", 32, 900, BLUE_D, f"{name}品標", name, "lm", num=0)
+    cx0 = x0 + 30 + K.tw("訂單湧進：", 32, 900) + 8
     for k, (ic, lab) in enumerate((("laptop", "筆電"), ("router", "網通"), ("chip", "晶片"))):
-        cx0 = ax0 + k * (cwid + gap)
-        cb = (cx0, top + 128, cx0 + cwid, box[3])
-        pg.d.rounded_rectangle(cb, 20, fill=WHITE, outline=LINE, width=2)
-        pg.reg(f"產品{k}", "轉單", cb)
-        draw_icon(pg, ic, cx0 + cwid / 2 - 38, top + 142, 76, f"產品{k}")
-        K.T(pg, (cx0 + cwid / 2, box[3] - 30), lab, 32, 900, INK, f"產品{k}字", f"產品{k}", "mm", num=0)
-    K.bars(pg, (X0, box[3] + 28, X1, K.BODY_END), [
-        dict(label="2019", value=3293.4, text="3,293", tag="疫情前"),
+        w = 56 + 12 + K.tw(lab, 30, 900) + 20
+        cb = (cx0, y1 - 96, cx0 + w, y1 - 28)
+        pg.d.rounded_rectangle(cb, 16, fill=WHITE, outline=LINE, width=2)
+        pg.reg(f"產品{k}", name, cb)
+        draw_icon(pg, ic, cx0 + 12, y1 - 90, 56, f"產品{k}")
+        K.T(pg, (cx0 + 12 + 56 + 10, (cb[1] + cb[3]) / 2), lab, 30, 900, INK, f"產品{k}字", f"產品{k}", "lm", num=0)
+        cx0 = cb[2] + 12
+
+
+def p2_shift(pg):
+    """Andy 12-11 二退：上方改全球地圖、各地箭頭指向台灣；下方出口從 2018 算起。"""
+    top = K.page_title(pg, "訂單為何湧向台灣？", "2020 疫情，各國封城、遠距上班上課")
+    world_map(pg, (X0, top, X1, top + 440))
+    K.bars(pg, (X0, top + 468, X1, K.BODY_END), [
+        dict(label="2018", value=3340.2, text="3,340", tag="貿易戰"),
+        dict(label="2019", value=3293.4, text="3,293", tag="−1.4%"),
         dict(label="2020", value=3452.8, text="3,453", tag="+4.9%"),
-        dict(label="2021", value=4464.5, text="4,465", tag="+29.4% 創當時新高"),
-    ], "台灣全年出口（億美元）", highlight=2, name="出口")
+        dict(label="2021", value=4464.5, text="4,465", tag="+29.4% 當時新高"),
+    ], "台灣全年出口（億美元）", highlight=3, name="出口")
     K.conclusion_bar(pg, "台灣工廠沒停，筆電、晶片訂單湧進來", "訂單太多，工廠開始大量找人")
 
 
