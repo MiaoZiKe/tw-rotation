@@ -75,3 +75,4 @@
 鴻海 2317 已於 2026-12-04 改用共享資源 Foxconn_logo.svg 補上（見上表）。
 AMAX、Equus：無公開 LOGO，用縮寫卡，不自繪商標（S-04 整機文，2026-12-04）。
 立錡（Richtek，已非上市、為聯發科子公司）：官方 LOGO 本環境 richtek.com 403、維基共享資源 429，未取得；文字卡，不自繪商標（T-3 電源晶片，2026-12-11）。
+| 4919 | 新唐 | 4919.png | https://www.nuvoton.com/export/system/modules/com.thesys.project.nuvoton/resources/images/Nuvoton_logo.png（新唐官網首頁，2026-12-11 下載） | 原檔 1200×630 只裁白邊，不改色、不重畫 |
