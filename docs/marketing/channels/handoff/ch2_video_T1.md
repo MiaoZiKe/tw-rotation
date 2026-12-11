@@ -22,3 +22,4 @@
 - 交件格式：s1 原句「上一集流程走完，手機那顆憑什麼管全部？」、封面「一顆晶片憑什麼管整支手機？」（皆問句）、分支 commit、mp4 raw 網址 https://github.com/MiaoZiKe/AI-Mp4/raw/renders/series2/renders/tech-type-mobile.v2.mp4（核實）、秒數、md5、關卡數值、六點對應秒數（storyboard_acceptance.md）、出處（research.md 正式名稱）、已知問題（s1 念完 >3 秒；s4 asr 24% 待人耳確認；聯發科 LOGO 授權與官網原文發文前人工核），結尾「✅ 全部要求完成」或「⚠️ 未完成：…」。
 - 審查員：chk/ 與 docs/reviews/2026-12-11-tech-type-mobile-*.md 有全部紀錄；成片若需審，另派 art-director＋mechanical-engineer 看 final-sheet。
 - 收室條件：交件且 Andy 沒退件；收室時若無其他 working 影片室，update_trigger trig_014UpLCtfWM12N41D7fWGCpT enabled=false。
+- 12-11 16:0x 追加（主控轉 Andy「影片是否有附精選文章連結、規範是否 Follow」）：交件必附 ①精選文章 tech-ictype-soc（https://liguligu-puipui.com/#article/tech-ictype-soc，#125 三方審後上線）——已派 tc-channel-lead 子工作者建檔＋三方審＋推 main（site/articles/tech/2027-02-03-tech-ictype-soc.json），/clear 後先查 main 是否有此檔、deploy_wait 是否 ✅；②規範逐條對照表（六點＋步調＋聲音段第 0／0b 條＋出處正式名稱＋LOGO #146＋鉤子封面）做成 HTML 隨交件傳。
