@@ -36,7 +36,7 @@ def load():
 
 
 IC = [("5274", "信驊"), ("2379", "瑞昱"), ("5269", "祥碩"), ("8299", "群聯"), ("2454", "聯發科")]   # Andy 12-11：拿掉創意、智原、M31（營收衰退，非 AI 受惠）
-FD = [("2330", "台積電"), ("3711", "日月光"), ("6239", "力成"), ("2449", "京元電"), ("2303", "聯電")]
+FD = [("2330", "台積電"), ("3711", "日月光"), ("6239", "力成"), ("2449", "京元電")]   # Andy 12-11「排名只留受惠的」：拿掉聯電（少吃 AI）
 EQ = [("6223", "旺矽"), ("6187", "萬潤"), ("3413", "京鼎"), ("3583", "辛耘"), ("3131", "弘塑")]
 SYS = [("2376", "技嘉"), ("2382", "廣達"), ("2317", "鴻海"), ("3231", "緯創"), ("6669", "緯穎")]
 
@@ -448,7 +448,7 @@ PAGES = [
     ("3_ai.jpg", p3_map, True),
     ("4_hiring.jpg", p4_hiring, True),
     ("5_ic_design.jpg", E2.rank_page("IC 設計：AI 相關前五名", IC, "ic", "設計"), True),
-    ("6_foundry.jpg", E2.rank_page("晶圓代工與封測：五大廠", FD, "fd", "代工"), True),
+    ("6_foundry.jpg", E2.rank_page("晶圓代工與封測：AI 受惠四家", FD, "fd", "代工"), True),
     ("7_equipment.jpg", E2.rank_page("台廠設備：AI 擴產五家", EQ, "eq", "設備"), True),
     ("8_system.jpg", E2.rank_page("AI 伺服器：五家", SYS, "sys", "系統"), True),
     ("9_next.jpg", p8_next, False),
@@ -459,7 +459,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     import cover_ep3_ai as CV
     CV.make(OUT / "1_cover.jpg")
-    report = {"1_cover.jpg": "research/cover_ep3_ai.py（EP2 定案版型；鉤子 AI 新世代，誰在搶人？；20 家合計平均年薪 +16%）", "seg_total": {k: [round(a * 100, 1), round(b * 100, 1)] for k, (a, b) in SEG_TOTAL.items()}, "min_label_gap_rule_px": E2.MIN_GAP}
+    report = {"1_cover.jpg": "research/cover_ep3_ai.py（EP2 定案版型；鉤子 AI 新世代，誰在搶人？；19 家合計平均年薪 +17%）", "seg_total": {k: [round(a * 100, 1), round(b * 100, 1)] for k, (a, b) in SEG_TOTAL.items()}, "min_label_gap_rule_px": E2.MIN_GAP}
     paths = [OUT / "1_cover.jpg"]
     base = K.MAX_NUMS
     K.TITLE_TOP = 170

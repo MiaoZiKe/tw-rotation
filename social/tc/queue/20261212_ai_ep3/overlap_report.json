@@ -1,13 +1,13 @@
 {
- "1_cover.jpg": "research/cover_ep3_ai.py（EP2 定案版型；鉤子 AI 新世代，誰在搶人？；20 家合計平均年薪 +16%）",
+ "1_cover.jpg": "research/cover_ep3_ai.py（EP2 定案版型；鉤子 AI 新世代，誰在搶人？；19 家合計平均年薪 +17%）",
  "seg_total": {
   "ic": [
    18.2,
    2.5
   ],
   "fd": [
-   16.7,
-   1.6
+   18.5,
+   2.0
   ],
   "eq": [
    14.9,
@@ -131,7 +131,7 @@
  },
  "6_foundry.jpg": {
   "overlap": 0,
-  "numbers": 30,
+  "numbers": 23,
   "min_font": 30,
   "rows": [
    {
@@ -181,18 +181,6 @@
     "people_chg": "+3%",
     "label_gap_px": 315.3281599813433,
     "logo": "data/logos/2449.png"
-   },
-   {
-    "code": "2303",
-    "name": "聯電",
-    "salary_y1": 157.7,
-    "salary_y2": 161.1,
-    "salary_chg": "+2%",
-    "people_y1": 12508,
-    "people_y2": 12122,
-    "people_chg": "−3%",
-    "label_gap_px": 175.15680970149253,
-    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2303.png"
    }
   ],
   "min_label_gap_px": 27.2265625,
@@ -216,11 +204,6 @@
     "京元電",
     "晶片測試",
     "AI GPU 測試訂單增 → 營收增 12%"
-   ],
-   [
-    "聯電",
-    "成熟製程",
-    "少吃 AI，靠 22/28 奈米 → 營收增 4.4%"
    ]
   ]
  },
