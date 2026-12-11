@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<rect width="600" height="340" rx="14" fill="#fbf8f2"/>
+<path d="M40 215 L40 185 Q40 165 62 160 L150 150 L205 105 Q215 95 235 95 L395 95 Q415 95 427 110 L465 150 L540 158 Q562 162 562 185 L562 215 Q562 230 545 230 L40 230 Z" fill="#c9d3df" stroke="#3d4757" stroke-width="4"/>
+<path d="M215 112 H320 V150 H170 Z" fill="#dfeefa" stroke="#3d4757" stroke-width="3"/>
+<path d="M330 112 H390 Q402 112 410 122 L440 150 H330 Z" fill="#dfeefa" stroke="#3d4757" stroke-width="3"/>
+<circle cx="140" cy="232" r="40" fill="#3d4757"/><circle cx="140" cy="232" r="16" fill="#cfd6e0"/>
+<circle cx="465" cy="232" r="40" fill="#3d4757"/><circle cx="465" cy="232" r="16" fill="#cfd6e0"/>
+<path d="M260 190 V160 Q260 150 270 150 Q280 150 280 160 V190 Z" fill="#8a5a2b"/>
+<path d="M255 190 H300 V178" fill="none" stroke="#8a5a2b" stroke-width="9"/>
+<g font-size="20" font-weight="700" fill="#fff" text-anchor="middle">
+<rect x="236" y="116" width="58" height="26" rx="5" fill="#2f6f5e"/><text x="265" y="136">MCU</text>
+<rect x="378" y="112" width="52" height="24" rx="5" fill="#2f6f5e"/><text x="404" y="131" font-size="18">MCU</text>
+<rect x="248" y="196" width="58" height="26" rx="5" fill="#2f6f5e"/><text x="277" y="216">MCU</text>
+<rect x="476" y="168" width="58" height="26" rx="5" fill="#2f6f5e"/><text x="505" y="188">MCU</text>
+</g>
+<g font-size="22" fill="#2b3342" text-anchor="middle">
+<text x="265" y="55">車窗</text><path d="M265 62 V114" stroke="#2b3342" stroke-width="2"/>
+<text x="405" y="55">雨刷</text><path d="M405 62 V110" stroke="#2b3342" stroke-width="2"/>
+<text x="277" y="304">座椅</text><path d="M277 282 V224" stroke="#2b3342" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="505" y="304">引擎控制</text><path d="M505 270 V196" stroke="#2b3342" stroke-width="2" stroke-dasharray="4 3"/>
+</g>
+<text x="40" y="328" font-size="21" fill="#6b7a90">示意圖，不代表任何車款與實際顆數</text>
+</svg>
