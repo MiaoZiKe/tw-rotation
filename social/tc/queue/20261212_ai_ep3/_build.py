@@ -3,7 +3,7 @@ IG 標籤 ≤30：產業關鍵詞優先，公司超出部分放 Threads 第 1 �
 from pathlib import Path
 H = Path(__file__).parent
 m = (H / '_main.txt').read_text().strip(); n = (H / '_news.txt').read_text().strip()
-co = ("OpenAI 輝達 信驊 瑞昱 祥碩 群聯 聯發科 創意 智原 M31 台積電 日月光 力成 京元電 "
+co = ("OpenAI 輝達 信驊 瑞昱 祥碩 群聯 聯發科 台積電 日月光 力成 京元電 "
       "旺矽 萬潤 京鼎 辛耘 弘塑 技嘉 廣達 鴻海 緯創 緯穎 聯電").split()
 kw = "半導體 科技業 AI ChatGPT 科技業薪資 AI伺服器".split()
 ig_tags = (kw + co)[:30]

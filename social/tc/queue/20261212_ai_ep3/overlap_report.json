@@ -1,9 +1,9 @@
 {
- "1_cover.jpg": "research/cover_ep3_ai.py（EP2 定案版型；鉤子 AI 新世代，誰在搶人？；23 家合計平均年薪 +15%）",
+ "1_cover.jpg": "research/cover_ep3_ai.py（EP2 定案版型；鉤子 AI 新世代，誰在搶人？；20 家合計平均年薪 +16%）",
  "seg_total": {
   "ic": [
-   16.8,
-   2.6
+   18.2,
+   2.5
   ],
   "fd": [
    16.7,
@@ -36,7 +36,7 @@
  },
  "5_ic_design.jpg": {
   "overlap": 0,
-  "numbers": 44,
+  "numbers": 29,
   "min_font": 30,
   "rows": [
    {
@@ -60,7 +60,7 @@
     "people_y1": 5073,
     "people_y2": 5284,
     "people_chg": "+4%",
-    "label_gap_px": 117.05924421193231,
+    "label_gap_px": 118.11133868243246,
     "logo": "data/logos/hd/2379_official.png"
    },
    {
@@ -72,7 +72,7 @@
     "people_y1": 267,
     "people_y2": 288,
     "people_chg": "+8%",
-    "label_gap_px": 207.12895146927872,
+    "label_gap_px": 209.23591638513517,
     "logo": "data/logos/hd/5269_commons0.png"
    },
    {
@@ -84,7 +84,7 @@
     "people_y1": 3639,
     "people_y2": 3783,
     "people_chg": "+4%",
-    "label_gap_px": 248.48990914403385,
+    "label_gap_px": 251.08128167229734,
     "logo": "data/logos/8299.png"
    },
    {
@@ -96,44 +96,8 @@
     "people_y1": 11432,
     "people_y2": 11566,
     "people_chg": "+1%",
-    "label_gap_px": 94.30479185218155,
+    "label_gap_px": 95.09039273648648,
     "logo": "data/logos/hd/2454_commons1.png"
-   },
-   {
-    "code": "3443",
-    "name": "創意★",
-    "salary_y1": 259.8,
-    "salary_y2": 255.9,
-    "salary_chg": "−2%",
-    "people_y1": 669,
-    "people_y2": 668,
-    "people_chg": "±0%",
-    "label_gap_px": 207.85552092609078,
-    "logo": "data/logos/3443.png"
-   },
-   {
-    "code": "3035",
-    "name": "智原★",
-    "salary_y1": 198.0,
-    "salary_y2": 180.2,
-    "salary_chg": "−9%",
-    "people_y1": 599,
-    "people_y2": 625,
-    "people_chg": "+4%",
-    "label_gap_px": 281.09641445903833,
-    "logo": "data/logos/3035.png"
-   },
-   {
-    "code": "6643",
-    "name": "M31",
-    "salary_y1": 202.2,
-    "salary_y2": 175.8,
-    "salary_chg": "−13%",
-    "people_y1": 244,
-    "people_y2": 268,
-    "people_chg": "+10%",
-    "label_gap_px": 265.1188780053428,
-    "logo": "data/logos/6643.png"
    }
   ],
   "min_label_gap_px": 27.2265625,
@@ -162,21 +126,6 @@
     "聯發科",
     "手機晶片",
     "旗艦手機晶片回升 → 營收增 22%"
-   ],
-   [
-    "創意★",
-    "ASIC",
-    "AI 案流片遞延 → 營收減 4.6%"
-   ],
-   [
-    "智原★",
-    "ASIC",
-    "量產案庫存調整 → 營收減 8%"
-   ],
-   [
-    "M31",
-    "矽智財",
-    "晶圓廠開案延後 → 營收減 8%"
    ]
   ]
  },
