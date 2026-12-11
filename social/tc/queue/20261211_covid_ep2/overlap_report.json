@@ -5,7 +5,7 @@
  "min_label_gap_rule_px": 24,
  "2_shift.jpg": {
   "overlap": 0,
-  "numbers": 1,
+  "numbers": 3,
   "min_font": 30,
   "num_limit": 6
  },
@@ -17,7 +17,7 @@
  },
  "4_ic_design.jpg": {
   "overlap": 0,
-  "numbers": 41,
+  "numbers": 42,
   "min_font": 30,
   "num_limit": "放寬（啞鈴圖）",
   "rows": [
@@ -30,7 +30,7 @@
     "people_y1": 450,
     "people_y2": 472,
     "people_chg": "+5%",
-    "label_gap_px": 27.1875,
+    "label_gap_px": 48.1484375,
     "logo": "data/logos/3006.png"
    },
    {
@@ -42,7 +42,7 @@
     "people_y1": 375,
     "people_y2": 363,
     "people_chg": "−3%",
-    "label_gap_px": 58.37698995363212,
+    "label_gap_px": 76.43514538253476,
     "logo": "data/logos/8016.png"
    },
    {
@@ -54,7 +54,7 @@
     "people_y1": 3984,
     "people_y2": 4446,
     "people_chg": "+12%",
-    "label_gap_px": 112.19291924265849,
+    "label_gap_px": 126.26622874806799,
     "logo": "data/logos/hd/2379_official.png"
    },
    {
@@ -66,7 +66,7 @@
     "people_y1": 8741,
     "people_y2": 9094,
     "people_chg": "+4%",
-    "label_gap_px": 61.927714451313705,
+    "label_gap_px": 80.67916827666158,
     "logo": "data/logos/hd/2454_commons1.png"
    },
    {
@@ -78,7 +78,7 @@
     "people_y1": 2293,
     "people_y2": 2463,
     "people_chg": "+7%",
-    "label_gap_px": 60.11761012364764,
+    "label_gap_px": 79.03752897990728,
     "logo": "data/logos/3034.png"
    },
    {
@@ -90,7 +90,7 @@
     "people_y1": 390,
     "people_y2": 416,
     "people_chg": "+7%",
-    "label_gap_px": 212.0271348531685,
+    "label_gap_px": 216.8089499613601,
     "logo": "data/logos/4961.png"
    },
    {
@@ -102,7 +102,7 @@
     "people_y1": 1379,
     "people_y2": 1405,
     "people_chg": "+2%",
-    "label_gap_px": 246.4887364760433,
+    "label_gap_px": 248.06323657264295,
     "logo": "social/tc/queue/20261209_talent_series/logo_user/4919_nuvoton_andy.png"
    },
    {
@@ -114,11 +114,23 @@
     "people_y1": 1014,
     "people_y2": 1015,
     "people_chg": "±0%",
-    "label_gap_px": 214.67267194744977,
+    "label_gap_px": 219.20826893353933,
     "logo": "social/tc/queue/20261209_talent_series/logo_user/2458_elan_andy.png"
+   },
+   {
+    "code": "3592",
+    "name": "瑞鼎★",
+    "salary_y1": null,
+    "salary_y2": 371.9,
+    "salary_chg": "2022 上市",
+    "people_y1": null,
+    "people_y2": null,
+    "people_chg": "—",
+    "label_gap_px": 79.91638089258117,
+    "logo": "data/logos/3592.png"
    }
   ],
-  "min_label_gap_px": 27.1875,
+  "min_label_gap_px": 48.1484375,
   "why": [
    [
     "晶豪科",
@@ -351,7 +363,7 @@
  },
  "7_system.jpg": {
   "overlap": 0,
-  "numbers": 21,
+  "numbers": 26,
   "min_font": 30,
   "num_limit": "放寬（啞鈴圖）",
   "rows": [
@@ -364,7 +376,7 @@
     "people_y1": 2651,
     "people_y2": 2764,
     "people_chg": "+4%",
-    "label_gap_px": 51.953994666048175,
+    "label_gap_px": 119.34381537656907,
     "logo": "data/logos/2377.png"
    },
    {
@@ -376,7 +388,7 @@
     "people_y1": 1539,
     "people_y2": 1578,
     "people_chg": "+3%",
-    "label_gap_px": 27.2265625,
+    "label_gap_px": 100.75513206066955,
     "logo": "data/logos/2353.png"
    },
    {
@@ -388,8 +400,20 @@
     "people_y1": 5716,
     "people_y2": 6219,
     "people_chg": "+9%",
-    "label_gap_px": 108.00284090909088,
+    "label_gap_px": 161.47816422594144,
     "logo": "data/logos/2357.png"
+   },
+   {
+    "code": "2317",
+    "name": "鴻海",
+    "salary_y1": 166.2,
+    "salary_y2": 182.9,
+    "salary_chg": "+10%",
+    "people_y1": 3567,
+    "people_y2": 3611,
+    "people_chg": "+1%",
+    "label_gap_px": 27.2265625,
+    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2317.png"
    },
    {
     "code": "2382",
@@ -400,7 +424,7 @@
     "people_y1": 8295,
     "people_y2": 9164,
     "people_chg": "+10%",
-    "label_gap_px": 300.3373434601113,
+    "label_gap_px": 308.795175209205,
     "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2382.png"
    }
   ],
@@ -420,6 +444,11 @@
     "華碩",
     "電腦品牌",
     "遠距需求旺、缺料仍熱銷 → 營收增 30%"
+   ],
+   [
+    "鴻海",
+    "代工龍頭",
+    "遠距筆電、伺服器需求旺 → 營收 5.94 兆創新高"
    ],
    [
     "廣達",

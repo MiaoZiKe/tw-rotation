@@ -32,7 +32,7 @@ WHY_HEAD = 64          # 原因框標題區高（v10 由 76 縮）
 
 # 名單（依 2019 營收排；畫圖時改依 2021 薪資由高到低）
 IC10 = [("2454", "聯發科"), ("3034", "聯詠"), ("2379", "瑞昱"), ("8299", "群聯"), ("8016", "矽創"),
-        ("3006", "晶豪科"), ("3443", "創意"), ("4919", "新唐"), ("2458", "義隆電子"), ("4961", "天鈺")]
+        ("3006", "晶豪科"), ("3443", "創意"), ("4919", "新唐"), ("2458", "義隆電子"), ("4961", "天鈺"), ("3592", "瑞鼎")]
 FD10 = [("2330", "台積電"), ("2303", "聯電"), ("5347", "世界先進"), ("3105", "穩懋"),
         ("3707", "漢磊"), ("3016", "嘉晶"), ("2455", "全新"), ("8086", "宏捷科"), ("3081", "聯亞"), ("2342", "茂矽")]
 EQ10 = [("6196", "帆宣"), ("2404", "漢唐"), ("6139", "亞翔"), ("5536", "聖暉"), ("3413", "京鼎"),
@@ -62,15 +62,17 @@ WHY = {   # Andy 12-11：每家一行、缺貨要寫為何缺、要寫跟疫情�
     "sys": [("微星", "電競、顯卡", "宅在家打電動、挖礦搶顯卡 → 營收增 38%"),
             ("宏碁", "筆電", "宅經濟帶旺筆電 → 營收增 15%"),
             ("華碩", "電腦品牌", "遠距需求旺、缺料仍熱銷 → 營收增 30%"),
+            ("鴻海", "代工龍頭", "遠距筆電、伺服器需求旺 → 營收 5.94 兆創新高"),
             ("廣達", "筆電代工", "遠距換機潮 → 筆電出貨 7,530 萬台增 26%")],
 }
 WHY_TITLE = {"ic": "疫情帶來什麼影響？　★＝面板驅動 IC"}
 # Andy 12-11：IC 留前 8 名；代工留台積電、聯電、世界先進、漢磊＋全新；設備、系統挑疫情最受惠
-PICK = {"ic": ["3006", "8016", "2379", "2454", "3034", "4961", "4919", "2458"],
+PICK = {"ic": ["3006", "8016", "2379", "2454", "3034", "4961", "4919", "2458", "3592"],
         "fd": ["2330", "2303", "5347", "3707", "2455"],
         "eq": ["3131", "2467", "6196", "3583", "3413"],
-        "sys": ["2377", "2353", "2357", "2382"]}
-STAR = {"3034", "4961"}
+        "sys": ["2377", "2353", "2357", "2317", "2382"]}
+STAR = {"3034", "4961", "3592"}
+LATE = {"3592": 2022}   # Andy 12-11：瑞鼎 2022 上市，畫 2022 單點
 
 # ---------------------------------------------------------------- LOGO（不加框）
 R = K.REPO
@@ -79,7 +81,7 @@ LOGO_SRC = {
     "2454": R / "data/logos/hd/2454_commons1.png", "3034": R / "data/logos/3034.png",
     "2379": R / "data/logos/hd/2379_official.png", "8299": R / "data/logos/8299.png",
     "8016": R / "data/logos/8016.png", "3006": R / "data/logos/3006.png", "3443": R / "data/logos/3443.png",
-    "4961": R / "data/logos/4961.png",
+    "4961": R / "data/logos/4961.png", "3592": R / "data/logos/3592.png",
     "4919": SER / "logo_user/4919_nuvoton_andy.png", "2458": SER / "logo_user/2458_elan_andy.png",
     "2330": R / "data/logos/hd/2330_commons2.png", "2303": V6L / "2303.png", "5347": V6L / "5347.png",
     "6770": R / "data/logos/6770.png", "3105": R / "data/logos/3105.png", "3707": R / "data/logos/3707.png",
@@ -154,7 +156,7 @@ def load():
     with open(CSV, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             y = int(r["year"])
-            if y in (2019, 2020, 2021) and r["med"]:
+            if y in (2019, 2020, 2021, 2022) and r["med"]:
                 out.setdefault(r["code"], {})[y] = (int(float(r["n"])), float(r["med"]) / 10)
     return out
 
@@ -168,6 +170,10 @@ def sal(c, y):
 
 def ppl(c, y):
     return DATA[c][y][0] if y in DATA.get(c, {}) else None
+
+
+def y2v(c):
+    return sal(c, Y2) if sal(c, Y2) is not None else sal(c, LATE.get(c, Y2))
 
 
 def pct(a, b):
@@ -192,11 +198,11 @@ class Dumbbell:
         self.r = 11
         self.name_x = X0 + 14 + self.slot[0] + 12
         self.name_end = self.name_x + max(K.tw(n, self.fs_name, 900) for _, n in rows)
-        vals = [v for c, _ in rows for v in (sal(c, Y1), sal(c, Y2)) if v is not None]
+        vals = [v for c, _ in rows for v in (sal(c, Y1), y2v(c)) if v is not None]
         self.vmin, self.vmax = min(vals), max(vals)
         vw = max(K.tw(f"{v:.1f}", self.fs_val, 900) for v in vals)
         self.plot0 = self.name_end + 14 + vw + 10 + self.r
-        self.pct_txt = {c: (pct(sal(c, Y1), sal(c, Y2)) if sal(c, Y1) else ("未上市", 0)) for c, _ in rows}
+        self.pct_txt = {c: (pct(sal(c, Y1), sal(c, Y2)) if sal(c, Y1) else (f"{LATE.get(c, 2022)} 上市", 0)) for c, _ in rows}
         half = max(K.tw(s, self.fs_pct, 900 if p else 700) for s, p in self.pct_txt.values()) / 2
         # 右值標籤最右緣 ≤ 漲幅欄最寬字左緣 − MIN_GAP − 4（多留 4px 吸收字形誤差）
         self.plot1 = self.PC - half - (MIN_GAP + 4) - vw - 10 - self.r
@@ -232,10 +238,10 @@ class Dumbbell:
             cy = (rb[1] + rb[3]) / 2
             has_logo = logo_slot(pg, c, X0 + 14, cy, *self.slot, rn, f"{rn}LOGO")
             K.T(pg, (self.name_x, cy), cname, self.fs_name, 900, INK, f"{rn}名", rn, "lm", num=0)
-            a, b = sal(c, Y1), sal(c, Y2)
+            a, b = sal(c, Y1), y2v(c)
             if a is None:            # 力積電：2019 未上市，只畫 2021 單點
                 xb = self.X(b)
-                d.ellipse((xb - r, cy - r, xb + r, cy + r), fill=BLUE)
+                d.ellipse((xb - r, cy - r, xb + r, cy + r), fill=WHITE, outline=BLUE, width=5)   # 空心＝2022 值
                 pg.reg(f"{rn}鈴", rn, (xb - r, cy - r, xb + r, cy + r))
                 rbx = K.T(pg, (xb + r + 10, cy), f"{b:.1f}", self.fs_val, 900, BLUE_D, f"{rn}右值", rn, "lm")
             else:
@@ -340,35 +346,39 @@ def rank_page(title, rows, key, name):
     return fx
 
 
-def transfer2(pg, box, name="轉單"):
-    """照 EP1 第 2 頁 transfer：左灰卡 → 藍箭頭「訂單」→ 右藍卡；只換字。"""
-    from inner_v3_kit import GREY as G0
-    x0, y0, x1, y1 = box
-    pg.reg(name, "page", box)
-    cw = 360
-    lb, rb = (x0, y0, x0 + cw, y1), (x1 - cw, y0, x1, y1)
-    pg.d.rounded_rectangle(lb, 28, fill=V5.DOWN_BG)
-    pg.reg(f"{name}左", name, lb)
-    pg.d.rounded_rectangle(rb, 28, fill=BLUE)
-    pg.reg(f"{name}右", name, rb)
-    cy = (y0 + y1) / 2
-    for bx, nm, big, small, c1, c2 in ((lb, "左", "各國", "封城停工", G0, SUB),
-                                       (rb, "右", "台灣", "工廠照常出貨", WHITE, WHITE)):
-        mx = (bx[0] + bx[2]) / 2
-        K.T(pg, (mx, cy - 34), big, 96, 900, c1, f"{name}{nm}國", f"{name}{nm}", "mm", num=0)
-        K.T(pg, (mx, cy + 62), small, 36, 700, c2, f"{name}{nm}句", f"{name}{nm}", "mm", num=0)
-    ax0, ax1 = lb[2] + 24, rb[0] - 24
-    K.T(pg, ((ax0 + ax1) / 2, cy - 52), "訂單", 44, 900, BLUE_D, f"{name}箭字", name, "mm", num=0)
-    K.arrow_r(pg, ax0, cy + 10, ax1, 22, 56, BLUE, f"{name}箭", name)
-
-
 def p2_shift(pg):
+    """Andy 12-11 退件：第 2 頁要更生動 → 上：封城工廠（圖示）→ 訂單箭頭載著筆電／網通／晶片 → 台灣；下：出口三年長條，2021 橘色創高。"""
+    from inner_v3_kit import GREY as G0
     top = K.page_title(pg, "訂單為何湧向台灣？", "2020 疫情，各國封城、遠距上班上課")
-    mid = top + 400
-    transfer2(pg, (X0, top, X1, mid))
-    K.stat_cards(pg, (X0, mid + 32, X1, K.BODY_END), [
-        dict(num="+29.4%", label="台灣出口", note="2021 全年，比 2020 年，史上最高", dir="up", hero=True),
-    ], cols=1, name="佐證卡")
+    box = (X0, top, X1, top + 300)
+    pg.reg("轉單", "page", box)
+    cw = 270
+    lb, rb = (X0, top, X0 + cw, box[3]), (X1 - cw, top, X1, box[3])
+    pg.d.rounded_rectangle(lb, 28, fill=V5.DOWN_BG); pg.reg("轉單左", "轉單", lb)
+    pg.d.rounded_rectangle(rb, 28, fill=BLUE); pg.reg("轉單右", "轉單", rb)
+    draw_icon(pg, "lockdown", lb[0] + cw / 2 - 48, top + 26, 96, "轉單左")
+    K.T(pg, (lb[0] + cw / 2, top + 178), "各國", 64, 900, G0, "轉單左國", "轉單左", "mm", num=0)
+    K.T(pg, (lb[0] + cw / 2, top + 250), "封城停工", 34, 700, SUB, "轉單左句", "轉單左", "mm", num=0)
+    K.T(pg, (rb[0] + cw / 2, top + 110), "台灣", 96, 900, WHITE, "轉單右國", "轉單右", "mm", num=0)
+    K.T(pg, (rb[0] + cw / 2, top + 210), "工廠照常", 34, 700, WHITE, "轉單右句", "轉單右", "mm", num=0)
+    K.T(pg, (rb[0] + cw / 2, top + 254), "出貨", 34, 700, WHITE, "轉單右句2", "轉單右", "mm", num=0)
+    ax0, ax1 = lb[2] + 18, rb[0] - 18
+    K.T(pg, ((ax0 + ax1) / 2, top + 26), "訂單湧進", 38, 900, BLUE_D, "轉單箭字", "轉單", "mm", num=0)
+    K.arrow_r(pg, ax0, top + 84, ax1, 18, 44, BLUE, "轉單箭", "轉單")
+    cwid = 128
+    gap = (ax1 - ax0 - 3 * cwid) / 2
+    for k, (ic, lab) in enumerate((("laptop", "筆電"), ("router", "網通"), ("chip", "晶片"))):
+        cx0 = ax0 + k * (cwid + gap)
+        cb = (cx0, top + 128, cx0 + cwid, box[3])
+        pg.d.rounded_rectangle(cb, 20, fill=WHITE, outline=LINE, width=2)
+        pg.reg(f"產品{k}", "轉單", cb)
+        draw_icon(pg, ic, cx0 + cwid / 2 - 38, top + 142, 76, f"產品{k}")
+        K.T(pg, (cx0 + cwid / 2, box[3] - 30), lab, 32, 900, INK, f"產品{k}字", f"產品{k}", "mm", num=0)
+    K.bars(pg, (X0, box[3] + 28, X1, K.BODY_END), [
+        dict(label="2019", value=3293.4, text="3,293", tag="疫情前"),
+        dict(label="2020", value=3452.8, text="3,453", tag="+4.9%"),
+        dict(label="2021", value=4464.5, text="4,465", tag="+29.4% 創當時新高"),
+    ], "台灣全年出口（億美元）", highlight=2, name="出口")
     K.conclusion_bar(pg, "台灣工廠沒停，筆電、晶片訂單湧進來", "訂單太多，工廠開始大量找人")
 
 
@@ -393,6 +403,34 @@ def draw_icon(pg, kind, x, y, sz, parent):
         for k in range(3):
             d.rectangle((x + 8 + k * 22, y + 64, x + 20 + k * 22, y + 74), fill=WHITE)
         d.ellipse((x + 62, y - 12, x + 84, y + 4), fill=O)
+    elif kind == "laptop":      # 筆電：螢幕＋底座
+        d.rounded_rectangle((x + 10, y + 10, x + 74, y + 56), 6, fill=BLUE)
+        d.rectangle((x + 16, y + 16, x + 68, y + 50), fill=WHITE)
+        d.polygon([(x, y + 62), (x + 84, y + 62), (x + 78, y + 72), (x + 6, y + 72)], fill=BLUE)
+        d.rectangle((x + 34, y + 62, x + 50, y + 65), fill=O)
+    elif kind == "router":      # 網通：分享器＋兩支天線＋訊號
+        d.rounded_rectangle((x + 4, y + 44, x + 80, y + 72), 8, fill=BLUE)
+        d.line((x + 18, y + 44, x + 12, y + 16), fill=BLUE, width=6)
+        d.line((x + 66, y + 44, x + 72, y + 16), fill=BLUE, width=6)
+        for k in range(3):
+            d.ellipse((x + 22 + k * 16, y + 55, x + 30 + k * 16, y + 63), fill=O)
+        d.arc((x + 28, y + 6, x + 56, y + 34), 200, 340, fill=O, width=5)
+        d.arc((x + 20, y - 4, x + 64, y + 40), 205, 335, fill=O, width=5)
+    elif kind == "chip":        # 晶片：方塊＋四邊接腳
+        d.rounded_rectangle((x + 18, y + 18, x + 66, y + 66), 6, fill=BLUE)
+        d.rounded_rectangle((x + 30, y + 30, x + 54, y + 54), 4, fill=O)
+        for k in range(4):
+            q = x + 24 + k * 12
+            d.rectangle((q, y + 6, q + 5, y + 18), fill=BLUE); d.rectangle((q, y + 66, q + 5, y + 78), fill=BLUE)
+            d.rectangle((x + 6, q, x + 18, q + 5), fill=BLUE); d.rectangle((x + 66, q, x + 78, q + 5), fill=BLUE)
+    elif kind == "lockdown":    # 封城：灰色廠房＋紅色禁止符號
+        g = (150, 160, 175)
+        d.polygon([(x, y + sz), (x, y + 44), (x + 24, y + 56), (x + 24, y + 44), (x + 48, y + 56), (x + 48, y + 24),
+                   (x + 60, y + 24), (x + 60, y + 10), (x + 70, y + 10), (x + 70, y + sz)], fill=g)
+        R0 = (214, 58, 58)
+        d.ellipse((x + 40, y + 38, x + 88, y + 86), fill=WHITE)
+        d.ellipse((x + 42, y + 40, x + 86, y + 84), outline=R0, width=7)
+        d.line((x + 50, y + 48, x + 78, y + 76), fill=R0, width=7)
     else:                       # 長條＋上升箭頭：薪資成長
         for k, h in enumerate((24, 40, 58)):
             d.rounded_rectangle((x + 6 + k * 26, y + sz - h, x + 26 + k * 26, y + sz), 4, fill=BLUE)
@@ -450,10 +488,10 @@ def p8_next(pg):
 PAGES = [
     ("2_shift.jpg", p2_shift, False),
     ("3_hiring.jpg", p3_hiring, False),
-    ("4_ic_design.jpg", rank_page("IC 設計前八名薪水", IC10, "ic", "設計"), True),
+    ("4_ic_design.jpg", rank_page("IC 設計前八名＋瑞鼎", IC10, "ic", "設計"), True),
     ("5_foundry.jpg", rank_page("晶圓代工：疫情受惠五家", FD10, "fd", "代工"), True),
     ("6_equipment.jpg", rank_page("台廠設備：疫情受惠五家", EQ10, "eq", "設備"), True),
-    ("7_system.jpg", rank_page("系統廠：疫情受惠四家", SYS10, "sys", "系統"), True),
+    ("7_system.jpg", rank_page("系統廠：疫情受惠五家", SYS10, "sys", "系統"), True),
     ("8_next.jpg", p8_next, False),
 ]
 
