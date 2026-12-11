@@ -36,3 +36,24 @@
 建議（不擋發）：a. Threads 第 1 則留言「只做設計」改「不自設晶圓廠」較精確（fabless 仍銷售晶片，避免被讀成只賣設計）；b. Threads 第 1 則留言免責補「商標屬各公司所有」與 IG 一致（#121 ③聲明原句）。
 
 必改 0 項。結論：**通過**。
+
+## tc-channel-lead（2026-12-11 台北，只審不改檔）
+結論：**頻道規則通過**（貼文包本身無必改）；**dm_config 的 ictype_soc 暫不移出 legal_pending**。
+
+| 項目 | 依據 | 結果 |
+|---|---|---|
+| 主文字數 | #157（250～450） | ✅ IG 主文約 311 字、Threads 主文約 273 字（不含出處與標籤） |
+| 主題標籤＝產業關鍵詞＋所有提到公司 | #158、#159、#160 | ✅ IG 10 個：關鍵詞 #半導體 #科技業 #手機晶片 #手機主晶片 #SoC #IC設計 #semiconductor＋品牌＋#聯發科 #MediaTek（主文只點名聯發科）；Threads 主文 #半導體 #科技業，公司標籤在第 1 則留言 |
+| 各家消息放 Threads 第 1 則留言 | #158 | ✅ 聯發科一則（官網天璣產品頁、無晶圓廠），中立、無市占排名 |
+| 不用「我們拉了／找了」 | #159 | ✅（「是我們的比喻」屬出處說明，不在禁用句型） |
+| 附加項 | #156（已由 #157～#160 對三項作廢） | ✅ post.md 已列附加項：留言關鍵字、標籤、第 1 則留言、文章連結 |
+| 留言關鍵字「手機晶片」 | #117 | ✅ ig／threads 固定句一致；dm_config post_keywords.ictype_soc＝["手機晶片"] |
+| 精選文章連結 | #117、#125 | ✅ ig.txt 為 https://liguligu-puipui.com/#article/2027-02-03-tech-ictype-soc；site/articles/tech/index.json 有列、文章 status published；ig_dm、threads_reply 網址相同 |
+| 出處不含內部檔名 | 頻道規則 | ✅ ig.txt／threads.txt 只有公開網址與機構名，無 .md／.json／queue／script 等內部檔名 |
+| 提到公司附 LOGO | #146 | ✅ 依 post.md：s8 念聯發科同幕有官方 LOGO（畫面以 art-director 審為準） |
+| 排程 | #124 | ✅ 2027-02-03T17:00+08:00；與 12-05 差 60 天（偶數）＝17:00；`TZ=Asia/Taipei date` 驗為 Wednesday，與 weekday「三」一致 |
+| status | 不准改 status | ✅ draft |
+
+dm_config ictype_soc：精選文章已過三方審（article_review.md 第 39 列，法遵修改後通過已改），但**貼文文案＋IG 私訊＋Threads 回覆文字的 legal-compliance 尚未審**（本檔上方「未審」）。依 legal_pending_note「法遵審過後把代號拿掉」，須等 legal-compliance 審完這三份回覆文字才移出；移出時同步在 legal_note／legal_pending_note 記日期與結論。
+
+非擋發建議：① IG 私訊標題「手機的大腦：一顆晶片塞進整支手機」與影片題名「一顆晶片憑什麼管整支手機？」不同，請法遵審回覆文字時一併決定是否統一；② cover.jpg 仍是第 0 幀暫代（含 kicker 與字幕），正式封面出來後須 art-director 重審，未換前不建議改 approved。
