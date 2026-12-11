@@ -8,4 +8,11 @@
 
 留言「整櫃」，我把完整解說傳給你
 
-#科技透明圈 #AI伺服器 #整櫃 #系統廠 #機櫃 #硬體工程師 #半導體 #科技業 #伺服器 #semiconductor
+—
+出處（查證截至 2026/12/04，皆為公司公布）：
+・華碩〈ASUS's 6 Layers Rack-Scale Validation for NVIDIA Vera Rubin NVL72〉https://servers.asus.com/insight/ASUS-Rack-Scale-Validationn-for-NVIDIA-Vera-Rubin-NVL72
+・美超微新聞稿〈Now Shipping NVIDIA Vera Rubin NVL72 Racks〉2026-09-23 https://www.supermicro.com/en/pressreleases/supermicro-now-shipping-nvidia-vera-rubin-nvl72-racks
+・大樓交屋是本頻道的比喻；各家做法不同
+影片為示意動畫，非特定機型；商標屬各公司所有。
+
+#科技透明圈 #AI伺服器 #整櫃 #系統廠 #機櫃 #硬體工程師 #半導體 #科技業 #伺服器 #semiconductor #華碩 #美超微

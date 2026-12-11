@@ -1,3 +1,4 @@
+【主文】
 一顆晶片，從想法到大量生產，要過哪幾關？
 
 規格書 → 畫藍圖 → 反覆檢查 → 排電路 → 總驗收 → 交件做光罩 → 第一批回來通電改版 → 大量生產。
@@ -8,8 +9,14 @@
 
 台灣的創意電子、世芯幫客戶從電路佈局一路做到出貨，力旺授權現成的記憶體電路區塊。
 
-這八關，系列會一集拆一關。留言「晶片流程」，我把完整解說傳給你
-
-出處：SemiAnalysis、AllAboutCircuits、台積電 OIP 公司介紹、鉅亨網（完整網址見私訊文章）；比喻是我們的比喻，各家流程細節不同。
+這八關，系列會一集拆一關。留言「晶片流程」，我把完整解說回覆給你
 
 #半導體
+
+【第 1 則留言】
+出處（查證截至 2026/12/05）：
+・流程：SemiAnalysis https://newsletter.semianalysis.com/p/the-eda-primer-from-rtl-to-silicon
+・改光罩：AllAboutCircuits https://www.allaboutcircuits.com/industry-articles/first-pass-silicon-success-at-advanced-nodes-how-to-de-risk-tapeout/
+・創意電子、世芯：台積電 OIP 介紹；力旺：鉅亨網簡介
+蓋房子、印刷底片是本頻道的比喻；影片為示意動畫。
+#科技透明圈 #IC設計 #半導體 #晶片 #科技業 #創意電子 #世芯 #力旺

@@ -27,7 +27,7 @@
 ・做出來才發現錯要改光罩＝AllAboutCircuits https://www.allaboutcircuits.com/industry-articles/first-pass-silicon-success-at-advanced-nodes-how-to-de-risk-tapeout/
 ・創意電子、世芯的設計服務＝創意電子官網 https://www.guc-asic.com/zh-tw/、世芯官網 https://www.alchip.com/en/；台積電 OIP 公司介紹 https://www.tsmc.com/dedicatedFoundry/oip/value_chain_aggregator_guc、https://www.tsmc.com/english/dedicatedFoundry/oip/value-chain-alliance/alchip
 ・力旺的授權業務＝鉅亨網公司簡介 https://www.cnyes.com/twstock/intro.aspx?code=3529
-・蓋房子、印刷底片是我們的比喻；各家流程細節不同
+・蓋房子、印刷底片是本頻道的比喻；各家流程細節不同
 影片為示意動畫，非特定公司產品；商標屬各公司所有。
 
 #科技透明圈 #IC設計 #半導體 #晶片 #IC設計流程 #晶片設計 #半導體工程師 #科技業 #semiconductor
