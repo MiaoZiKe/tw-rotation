@@ -102,3 +102,9 @@ Andy 12-09 新結構原話：「第一篇應該就是中美貿易，封面就這
 - 定稿元素（不得默改，lessons #155）：系列名「近年台灣科技發展」、封面 v20 B 案（半導體人才需求 +44.4%／科技業薪資成長 +32%）、四階段圖塊方案 A（2023 AI 爆發）、EP 章右上、啞鈴圖依 2019→2020 漲幅排序、LOGO 無框。
 - 未做：EP2（疫情）、EP3（AI 爆發）、EP4（AI Agent）尚未照 EP1 新方式（啞鈴圖前十名＋具體原因句、單純發文）重做；舊 v3 草稿在 ep2_v3～ep4_v3。EP1 2021 暴漲（疫情期）留給 EP2。原因查證底稿：research/reasons2020_*.md、reasons_*.md、ep1_v10_factcheck.md、ep1_v5_data.md。
 - 其他：tc_post.py --check 已改為遇壞檔頭跳過；20261210_crossover/post.md（第六棒草稿）缺檔頭待補。
+
+## 12-11 EP2 疫情篇輪播室（session_018gakVSokAfEPpzv456mwNH）進度
+- 草稿：social/tc/queue/20261211_covid_ep2/（8 張，draft、2099 防誤發）；製圖 research/inner_ep2_covid.py（由 inner_v11_ep1 改 2020→2021）、封面 research/cover_ep2_covid.py（單一大數字 6,741 億美元，Andy 指定）。
+- Andy 12-11 退件待改：①原因框每家一行、凡「缺貨」要寫為何缺貨、要寫跟疫情的關係；②IC 設計只留前 8 名（2020→2021 漲幅：晶豪科、矽創、瑞昱、聯發科、聯詠、天鈺、新唐、義隆電子），天鈺、聯詠、瑞鼎三家特別標「面板缺貨」；查瑞鼎分紅（3592 2022 上市，觀測站只有 2022 起，2022 非主管中位數 371.9 萬）；③代工只留台積電、聯電、漢磊（Andy 原字「和累」暫解為漢磊）、世界先進＋一家疫情受惠廠；④設備、系統廠只挑疫情最受惠的幾家。
+- 研究員已派（finance-content-editor）查原因句與瑞鼎；結果回來後改 WHY 與各頁名單、重出、傳圖、推 main。
+- 未做：art-director 審（ai_review.md）、tc_post --check、首則留言出處全文。Andy 說 OK 才改 approved，時段避開 17:00 科林。
