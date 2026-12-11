@@ -108,13 +108,14 @@
     "②IC-8 製作第八棒": "session_018gakVV6He27WwDB6DW8ysk（12-07 Andy 核准「IC-8 核准 先這樣 剩下的下週做」；配音修正 28fd7afa 已完成；無退件，待總主控確認封存規則後封存）",
     "②輪播第六棒（新主題 A）": "session_018gakVSN741DmcvBHNCN1cm（12-10 00:20 開，opus；Andy 令：非本科跨科技業人口變化、半導體帶動就業；不可與第五棒人才系列重複；交接 ch2_carousel_A_20261210.md；做完 Andy 說 OK 才關）",
     "②輪播第七棒（新主題 B）": "session_018gakVR6nYLU89vnUuGSFP9（12-10 00:20 開，opus；Andy 令：房價物價通膨 vs 薪資、公司規模成長 vs 員工薪資成長；交接 ch2_carousel_B_20261210.md；做完 Andy 說 OK 才關）",
-    "②影片 IC-9 製作室": "session_018gakVR3QdcxtvP9Rqndpye（12-11 10:05 開，opus；Andy 12-11「影片幫我安排繼續做」＋六點：開頭接續＋3S 鉤子、結尾預告、爆炸解析圖、電路圖、運作畫面生動、水空氣電電漿光子物理正確；每段落獨立審查 CHK；先做 IC-8 入佇列；一支一室做到交件無退件才關；用量監工 trig_014UpLCtfWM12N41D7fWGCpT 已開）",
+    "②影片 IC-9 製作室": "已完成封存：Andy 12-11 核准（md5 752e3b12），入佇列 20270202_ic_massprod（draft，待獨立審後 approved）；session_018gakVR3QdcxtvP9Rqndpye",
     "②影片 T-1 手機晶片製作室": "session_018gakVSTZj5YpVrUnepCziz（12-11 10:19 開，opus；Andy 12-11「影片製作可以開3個多工」；AI-Mp4 claude/tech-type-mobile；六點＋每段落 CHK；TTS 由主控配給，順序 IC-9→T-1→T-2；交件無退件才關）",
     "②影片 T-2 AI 晶片製作室": "已完成封存：Andy 12-11 核准、選第四版（md5 c41b0eb9），排 2027-02-04 18:00（main 43c15d774）；session_018gakVSVCh5FDKuo7TgBKdC",
     "②輪播 EP2 疫情篇": "已完成並封存（12-11 12:05 發出）：session_018gakVSokAfEPpzv456mwNH、session_018gakVQyTFgRzsUg9coh9c3、session_018gakVUf8YwQAE5UzvdnVf1",
     "②輪播 EP3": "session_018gakVSW72EAzTsXhm3yqMw（Andy 12-11「這篇OK」→ 排 2026-12-12 12:00，排好即關）；第一棒 session_018gakVUgEXXaQiwYvpAwpPK 已封存",
     "②輪播 EP4": "session_018gakVQovGwgaKgHhMm9Qfv（第二棒，12-11 15:07 開；前棒 session_018gakVUfDkWygkfAtqVvasg 到上限待封存；待核緯穎員工酬勞口徑）",
-    "②影片 T-3 電源晶片製作室": "session_018gakVUMHk6ttdkbYcWHNZH（12-11 15:38 開，opus；排 2027-02-05 17:00；交件無退件才關）"
+    "②影片 T-3 電源晶片製作室": "session_018gakVUMHk6ttdkbYcWHNZH（12-11 15:38 開，opus；排 2027-02-05 17:00；交件無退件才關）",
+    "②影片 T-4 MCU 製作室": "session_018gakVSs46rYVnSMTtXAhUq（12-11 16:02 開，opus；排 2027-02-06 18:00；交件無退件才關）"
    },
    "triggers": {
     "trig_01Ga96bXxn6t37a3w3jBZ2Z7": "②發文監工 17:47／18:47／22:47",
