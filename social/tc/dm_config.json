@@ -525,15 +525,15 @@
       "system_compare": "謝謝留言！「組一台筆電和組一櫃 AI 伺服器，差在哪」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-22-tech-system-compare",
       "ic_flow": "謝謝留言！「一顆晶片從想法到大量生產，要過哪幾關」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-25-tech-ic-flow",
       "ic_spec": "謝謝留言！「想清楚要做什麼：晶片的規格書」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-26-tech-ic-spec",
-      "ic_arch": "謝謝留言！「畫藍圖：先分區，再用文字寫出電路，常用的買現成」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-arch",
-      "ic_verify": "謝謝留言！「反覆檢查：設計最花時間的一關」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-verify",
-      "ic_layout": "謝謝留言！「把藍圖排成電路圖：擺位置、拉線」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-layout",
-      "ic_signoff": "謝謝留言！「電路圖排好了，還要驗什麼？簽核四項，再預留檢修孔」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-signoff",
-      "ic_tapeout": "謝謝留言！「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-tapeout",
-      "ic_bringup": "謝謝留言！「第一批晶片回來，會直接量產嗎？點亮、除錯、改版」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-bringup",
-      "ic_massprod": "謝謝留言！「過關之後，怎麼大量生產？放行量產與設計服務統包」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-mass",
+      "ic_arch": "謝謝留言！「畫藍圖：先分區，再用文字寫出電路，常用的買現成」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-27-tech-ic-arch",
+      "ic_verify": "謝謝留言！「反覆檢查：設計最花時間的一關」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-28-tech-ic-verify",
+      "ic_layout": "謝謝留言！「把藍圖排成電路圖：擺位置、拉線」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-29-tech-ic-layout",
+      "ic_signoff": "謝謝留言！「電路圖排好了，還要驗什麼？簽核四項，再預留檢修孔」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-30-tech-ic-signoff",
+      "ic_tapeout": "謝謝留言！「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整解說放在這：https://liguligu-puipui.com/#article/2027-01-31-tech-ic-tapeout",
+      "ic_bringup": "謝謝留言！「第一批晶片回來，會直接量產嗎？點亮、除錯、改版」完整解說放在這：https://liguligu-puipui.com/#article/2027-02-01-tech-ic-bringup",
+      "ic_massprod": "謝謝留言！「過關之後，怎麼大量生產？放行量產與設計服務統包」完整解說放在這：https://liguligu-puipui.com/#article/2027-02-02-tech-ic-mass",
       "ictype_soc": "謝謝留言！「手機的大腦：一顆晶片塞進整支手機」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-soc",
-      "type_ai": "謝謝留言！「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-gpu",
+      "type_ai": "謝謝留言！「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整解說放在這：https://liguligu-puipui.com/#article/2027-02-04-tech-ictype-gpu",
       "ictype_pmic": "謝謝留言！「把一路電分成各零件要的電壓」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-pmic",
       "ictype_mcu": "謝謝留言！「家電裡的小電腦」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-mcu",
       "ictype_ddi": "謝謝留言！「螢幕背後的指揮」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-ddi",
@@ -862,31 +862,31 @@
         "已經將「想清楚要做什麼：晶片的規格書」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-26-tech-ic-spec"
       ],
       "ic_arch": [
-        "已經將「畫藍圖：先分區，再用文字寫出電路，常用的買現成」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-arch"
+        "已經將「畫藍圖：先分區，再用文字寫出電路，常用的買現成」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-27-tech-ic-arch"
       ],
       "ic_verify": [
-        "已經將「反覆檢查：設計最花時間的一關」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-verify"
+        "已經將「反覆檢查：設計最花時間的一關」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-28-tech-ic-verify"
       ],
       "ic_layout": [
-        "已經將「把藍圖排成電路圖：擺位置、拉線」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-layout"
+        "已經將「把藍圖排成電路圖：擺位置、拉線」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-29-tech-ic-layout"
       ],
       "ic_signoff": [
-        "已經將「電路圖排好了，還要驗什麼？簽核四項，再預留檢修孔」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-signoff"
+        "已經將「電路圖排好了，還要驗什麼？簽核四項，再預留檢修孔」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-30-tech-ic-signoff"
       ],
       "ic_tapeout": [
-        "已經將「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-tapeout"
+        "已經將「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-01-31-tech-ic-tapeout"
       ],
       "ic_bringup": [
-        "已經將「第一批晶片回來，會直接量產嗎？點亮、除錯、改版」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-bringup"
+        "已經將「第一批晶片回來，會直接量產嗎？點亮、除錯、改版」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-02-01-tech-ic-bringup"
       ],
       "ic_massprod": [
-        "已經將「過關之後，怎麼大量生產？放行量產與設計服務統包」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-mass"
+        "已經將「過關之後，怎麼大量生產？放行量產與設計服務統包」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-02-02-tech-ic-mass"
       ],
       "ictype_soc": [
         "已經將「手機的大腦：一顆晶片塞進整支手機」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ictype-soc"
       ],
       "type_ai": [
-        "已經將「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ictype-gpu"
+        "已經將「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-02-04-tech-ictype-gpu"
       ],
       "ictype_pmic": [
         "已經將「把一路電分成各零件要的電壓」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ictype-pmic"
