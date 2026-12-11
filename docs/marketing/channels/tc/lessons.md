@@ -614,3 +614,8 @@
 - 原因：dm_config 回覆文字寫 `#article/tech-ic-mass` 這類短寫法，但網站與會員 Worker 只認完整 id（`site/articles/tech/<日期>-tech-<slug>.json`），短寫法點開是「這篇文章暫時讀不到」；ic_bringup 等已啟用的回覆受影響；downstream 文章未建卻已移出 legal_pending。
 - 已處置：已上線篇（ic_arch～ic_massprod、type_ai）全改完整 id；downstream 放回 legal_pending。
 - 避免方法（可檢查）：`tests/test_tc_dm_links.py`——不在 legal_pending 的私訊連結，對不到 `site/articles/*/<id>.json` 就讓 pytest 紅。私訊連結一律寫完整 id。
+
+## #165（12-11 Andy 聽 T-1 新配音：「為什麼這個語氣這麼怪 你到底有沒有Follow 規範 前面 欸屁欸 就跟其他影片一樣好好介紹 難嗎 重配」）
+- 原因：T-1 室重配時叫製作工程沿用「tech-b」說明句（只因上一抽 146 Hz 被 Andy 說 OK），沒照主控與 video_rules「★★ 12-11 總整理」改用 Andy 11-27 鎖定的金手指第三版；tech-b 的「帶點興奮、像跟朋友分享」讓開頭冒出稿外語助詞、語氣浮。自動關卡只比稿內字，抓不到稿外多出的「欸」。
+- 已處置：重配改用金手指第三版（tech-b3）並設為科技片預設；先解碼舊抽開頭查明多出的音；新抽錄完直接做整支試聽片給 Andy。
+- 避免方法（落檔）：①科技片配音說明句只准用金手指第三版，voice-profile 預設改 tech-b3，tech-b 不再當預設；②asr-gate 加「句首／開頭稿外語助詞（欸、呃、嗯、那個…）」判 error；③影片室接到「沿用上一抽」類決定時，先對總整理確認說明句版本再錄。
