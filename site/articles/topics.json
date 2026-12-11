@@ -1,6 +1,108 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-11",
  "topics": [
+  {
+   "id": "n_fed_hike_1211",
+   "cat": "news",
+   "title": "Fed 年底升息一碼：華許時代利率路徑怎麼看",
+   "why": "Fed 12-09 會議一致決議升息 1 碼（台北 12-10 凌晨公布，Central Banking 與 Cointelegraph 12-09 報導），讀者會問明年還升不升、對台股資金有什麼影響；點陣圖細節寫稿前再查第二來源",
+   "score": 5,
+   "format_hint": "文章",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "n_tsla_spacex_1211",
+   "cat": "news",
+   "title": "特斯拉併 SpaceX 喊停：為何一天跌 10%",
+   "why": "12-07 兩家公司因估值談不攏終止合併談判，特斯拉收 368.12 美元、跌 10.36%（inside.com.tw、The Motley Fool 12-07 數字一致），同日 SPY 只跌 0.95%，讀者想知道合併溢價怎麼一次蒸發",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "n_ai_debt_1211",
+   "cat": "news",
+   "title": "AI 資料中心靠借錢蓋：債市為何開始緊張",
+   "why": "12-04 那斯達克跌 2.37%、甲骨文跌 9.44%、輝達跌 7.81%（兩來源數字一致），12-07 甲骨文創三年多低點，市場焦點轉向 AI 基建的融資成本；角度為融資與債務，不重述 OpenAI 營收",
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "i_pkg_equip_1211",
+   "cat": "intro",
+   "title": "先進封裝設備鏈：黏晶、鍵合到檢測怎麼分工",
+   "why": "CoWoS 擴產帶動封裝設備需求，讀者常問擴產錢花在哪些機台；本站有先進封裝族群頁與半導體設備題材可對照",
+   "site_links": [
+    "#industry/group/ai_adv_packaging",
+    "#heatmap/theme/semi_equipment"
+   ],
+   "score": 4,
+   "format_hint": "文章",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "i_hdd_chain_1211",
+   "cat": "intro",
+   "title": "機械硬碟鏈：磁頭、碟片到資料中心冷儲存",
+   "why": "AI 資料量暴增讓大容量硬碟重新吃緊，讀者會問 SSD 當道為何硬碟還缺；可與本站 SSD 系列文章互補",
+   "site_links": [
+    "#industry/semiconductor/dg/memory_module"
+   ],
+   "score": 3,
+   "format_hint": "文章",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "i_gallium_germ_1211",
+   "cat": "intro",
+   "title": "鎵與鍺怎麼傳到晶片：礦源、精煉到化合物基板",
+   "why": "關鍵礦物出口管制反覆成為新聞，讀者會問這兩種金屬用在哪；講環節分工，接本站第三代半導體 3D 圖",
+   "site_links": [
+    "#industry/group/wide_bandgap"
+   ],
+   "score": 3,
+   "format_hint": "文章",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "k_igbt_1211",
+   "cat": "know",
+   "title": "IGBT 是什麼？電動車逆變器裡的大電流開關",
+   "why": "用本站第三代半導體 3D 圖（wide_bandgap）對照矽 IGBT 與 SiC MOSFET；讀者常問電動車電控為何改用 SiC",
+   "site_links": [
+    "#industry/group/wide_bandgap"
+   ],
+   "score": 4,
+   "format_hint": "文章＋3D 圖",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "k_busbar_1211",
+   "cat": "know",
+   "title": "機櫃匯流排是什麼？48V 電怎麼送到每台主機",
+   "why": "用本站 AI 伺服器機櫃 3D 圖（ai_server）與電源 3D 圖（server_psu）講電源架到主機那段銅排；接續 PSU、VRM 兩篇",
+   "site_links": [
+    "#industry/ai_server",
+    "#industry/group/server_psu"
+   ],
+   "score": 4,
+   "format_hint": "文章＋3D 圖",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "k_tim_1211",
+   "cat": "know",
+   "title": "導熱介面材料是什麼？晶片與散熱器間那層膏",
+   "why": "用本站氣冷 3D 圖（air_cooling）與液冷 3D 圖（liquid_cooling）講晶片到均熱片、水冷板之間的那一層；接續均熱片、水冷板兩篇",
+   "site_links": [
+    "#industry/group/air_cooling",
+    "#industry/group/liquid_cooling"
+   ],
+   "score": 4,
+   "format_hint": "文章＋3D 圖",
+   "added": "2026-12-11"
+  },
   {
    "id": "n_odm_halt_rumor_1209",
    "cat": "news",
