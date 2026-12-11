@@ -544,3 +544,8 @@
 - 原因：tc_post.yml 用 actions/checkout 全量取整棵樹（約 6 GB，其中 social/tc 舊影片 2 GB），run 48710155651 光 checkout 就 4 分鐘（12:01:49→12:05:48），12:00 核准的稿 12:05 才發出；發文本身只要 1 分多。
 - 已處置：EP2 已發出（IG https://www.instagram.com/p/Dgy1RDuldE8/ 、Threads https://www.threads.com/@tech_01010909/post/Dgy1VpZFeYb ）；tc_post.yml 改 sparse-checkout（不取舊圖與影片）＋filter blob:none＋fetch-depth 1，取檔約 30 MB；新增 scripts/tc_sparse_paths.py 只補「20 分鐘內到點的 approved 稿、FB 待補影片、手動指定資料夾」的圖檔；tc_post.py 的 has_file 在 TC_SPARSE=1 時認 git 索引，格式檢查結果與全量完全相同（本機比對）。cancel-in-progress 維持 false。
 - 避免：新增會讀檔的發文步驟，先確認路徑在 tc_post.yml 的 sparse-checkout 清單裡；改完看下一輪 run 的 checkout 秒數（目標 < 30 秒）。其他只讀 social/ 的發文工作流照同法改。
+
+## #162（12-11 Andy：「動作太慢，之前不會這麼慢…慢為何 是否需要派工 多工處理」，T-1 室）
+- 原因（實測）：①退件重做：T-1 前 6 段每段都至少退 1 輪（F 3 輪），重做約 75 分；②單線製作：1 位建模工程依序做 6 段，首版約 75 分（E 電路＋散熱 27 分）；③送審串行：審查時建模閒置、建模時審查閒置，14 次往返約 30 分。
+- 已處置：段落 H 派第二位建模工程在獨立分支（claude/tech-type-mobile-h）與段落 G 平行做，審查平行派；檢查與抽幀全在共用 Actions tech-checks，整片渲染用 render-chunks 多台。
+- 避免方法（落檔）：①每次退件項寫成自動檢查（T-1 已有 6 支：static-check、label-check＋label-probe、frame-check 的 ≥20px／主體與空白／外殼空白／動態出界），新片開工先拷到 videos/<slug>/chk/ 跑，首版先過；②影片室開工即「每段一位建模工程、各用獨立分支或 worktree」平行做，審查與下一段製作重疊，主控開室指示要寫明；③常見退件清單（元素 ≥20px、標籤一次一張且目標可見、主體 ≥45% 舞台、上方空白 ≤25%、動態不出界、每 2–4 秒一事件）寫進建模交辦第一段。
