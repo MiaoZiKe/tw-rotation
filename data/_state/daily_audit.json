@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-11T04:09:06+08:00",
+  "checked_at": "2026-12-11T09:40:19+08:00",
   "today": "2026-12-11",
   "expected_price_date": "2026-12-10",
   "is_trading_day": true,
   "summary": {
     "fail": 0,
-    "pending": 2,
-    "ok": 4,
+    "pending": 4,
+    "ok": 2,
     "skip": 0,
     "disabled": 2
   },
@@ -17,31 +17,31 @@
       "status": "pending",
       "gates": {
         "run": {
-          "ok": false,
-          "why": "social-live 窗口內沒有成功的執行（找到 0 次）",
-          "evidence": [],
+          "ok": true,
+          "why": "social-live 今天有成功執行 3 次",
+          "evidence": [
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48688137111",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48680727250",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48655042839"
+          ],
           "busy": false,
           "hard": false
         },
         "content": {
-          "ok": false,
-          "why": "盤前消息日期 2026-12-10、5 則",
+          "ok": true,
+          "why": "盤前消息日期 2026-12-11、5 則",
           "evidence": [
-            "2026-12-10"
+            "2026-12-11"
           ],
           "busy": false,
           "hard": false
         },
         "publish": {
-          "ok": true,
-          "why": "GitHub Pages（備援） 部署到 a699cb2，已包含最新資料；Cloudflare 主站 部署到 a699cb2，已包含最新資料",
-          "evidence": [
-            "a699cb2dca62722ec1d29e914586faa065062118",
-            "a699cb2dca62722ec1d29e914586faa065062118"
-          ],
-          "busy": false,
-          "hard": false,
-          "cf_ok": true
+          "ok": false,
+          "why": "pages.yml 正在部署中（還沒跑完）",
+          "evidence": [],
+          "busy": true,
+          "hard": false
         }
       },
       "deadline": "2026-12-11T08:40:00+08:00",
@@ -69,15 +69,11 @@
           "hard": false
         },
         "publish": {
-          "ok": true,
-          "why": "GitHub Pages（備援） 部署到 a699cb2，已包含最新資料；Cloudflare 主站 部署到 a699cb2，已包含最新資料",
-          "evidence": [
-            "a699cb2dca62722ec1d29e914586faa065062118",
-            "a699cb2dca62722ec1d29e914586faa065062118"
-          ],
-          "busy": false,
-          "hard": false,
-          "cf_ok": true
+          "ok": false,
+          "why": "pages.yml 正在部署中（還沒跑完）",
+          "evidence": [],
+          "busy": true,
+          "hard": false
         }
       },
       "deadline": "2026-12-11T21:40:00+08:00",
@@ -86,13 +82,13 @@
     {
       "id": "data",
       "name": "每日資料更新（價量／法人／融資券／ETF）",
-      "status": "ok",
+      "status": "pending",
       "gates": {
         "run": {
           "ok": true,
-          "why": "daily.yml 今天有成功的 price／full 輪 3 次",
+          "why": "daily.yml 今天有成功的 price／full 輪 4 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48578903187"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48683209423"
           ],
           "busy": false,
           "hard": false,
@@ -134,8 +130,8 @@
           "deadline": "2026-12-10 18:40:00+08:00"
         },
         "screen": {
-          "ok": true,
-          "why": "主站 403（執行環境讀不到，改依 Cloudflare 部署紀錄：已含最新資料）；備援：總覽 2026-12-10／法人 2026-12-10／三大法人頁 2026-12-10（應有 2026-12-10）",
+          "ok": false,
+          "why": "主站讀不到（HTTP Error 403: Forbidden）；備援：總覽 2026-12-10／法人 2026-12-10／三大法人頁 2026-12-10（應有 2026-12-10）",
           "evidence": [],
           "busy": false,
           "hard": false,
@@ -170,23 +166,19 @@
           "deadline": "2026-12-10 21:40:00+08:00"
         },
         "etf_screen": {
-          "ok": true,
-          "why": "主站 403（執行環境讀不到 ETF 檔，改依 Cloudflare 部署紀錄）；備援：ETF 頁 2026-12-10／成分股 2026-12-10（應有 2026-12-10）",
+          "ok": false,
+          "why": "主站讀不到 ETF 檔（HTTP Error 403: Forbidden）；備援：ETF 頁 2026-12-10／成分股 2026-12-10（應有 2026-12-10）",
           "evidence": [],
           "busy": false,
           "hard": false,
           "deadline": "2026-12-10 21:40:00+08:00"
         },
         "publish": {
-          "ok": true,
-          "why": "GitHub Pages（備援） 部署到 a699cb2，已包含最新資料；Cloudflare 主站 部署到 a699cb2，已包含最新資料",
-          "evidence": [
-            "a699cb2dca62722ec1d29e914586faa065062118",
-            "a699cb2dca62722ec1d29e914586faa065062118"
-          ],
-          "busy": false,
-          "hard": false,
-          "cf_ok": true
+          "ok": false,
+          "why": "pages.yml 正在部署中（還沒跑完）",
+          "evidence": [],
+          "busy": true,
+          "hard": false
         }
       },
       "deadline": "2026-12-10T18:40:00+08:00",
@@ -277,15 +269,15 @@
     {
       "id": "website",
       "name": "網站部署（GitHub Pages＋Cloudflare 主站）",
-      "status": "ok",
+      "status": "pending",
       "gates": {
         "run": {
           "ok": true,
-          "why": "pages.yml 今天有成功執行 18 次",
+          "why": "pages.yml 今天有成功執行 17 次",
           "evidence": [
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48569510360",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48556711791",
-            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48547188570"
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48681452965",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48655021456",
+            "https://github.com/MiaoZiKe/tw-rotation/actions/runs/48569510360"
           ],
           "busy": false,
           "hard": false
@@ -299,15 +291,11 @@
           "deadline": "2026-12-10 18:40:00+08:00"
         },
         "publish": {
-          "ok": true,
-          "why": "GitHub Pages（備援） 部署到 a699cb2，已包含最新資料；Cloudflare 主站 部署到 a699cb2，已包含最新資料",
-          "evidence": [
-            "a699cb2dca62722ec1d29e914586faa065062118",
-            "a699cb2dca62722ec1d29e914586faa065062118"
-          ],
-          "busy": false,
-          "hard": false,
-          "cf_ok": true
+          "ok": false,
+          "why": "pages.yml 正在部署中（還沒跑完）",
+          "evidence": [],
+          "busy": true,
+          "hard": false
         }
       },
       "deadline": null,
