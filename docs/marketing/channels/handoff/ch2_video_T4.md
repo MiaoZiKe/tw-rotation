@@ -7,3 +7,4 @@
 - 新唐 LOGO：改用官網原檔（www.nuvoton.com …/Nuvoton_logo.png，只裁白邊），文章 4919.png 與 ai-mp4 本分支 public/logos/nuvoton.png 已換；預設環境已加開 www.nuvoton.com。
 - 製作：第一位建模工程做骨架＋A（s1）＋B（s2 洗衣機爆炸、s3 MCU 爆炸）中；C–F 段待骨架接口出來後平行派。
 - 配音前必讀 docs/marketing/channels/tc/voice_rules.md、寫 voice-ack.md；向主控申請、一次一抽、原速 atempo 1.00、每幕停 1.0 秒。
+- 12-11 交件（等 Andy 回覆）：成片 ai-mp4 claude/tech-type-mcu out-preview/tech-type-mcu/tech-type-mcu.voice1b.mp4，md5 9d7d2b141627409405401147e9fc9ee4，58.33 秒，run 48757685303，畫面 1d344ab；配音 take/take-20261211-093108-f0137.9-reject1.orig.wav（137.9 Hz）。六段 CHK 全過（chk/AB、CD、EF.md）。文章已上 main（a903b9a80，部署 c35304711）。Andy 說「重配」才重錄；退件依原話修後重渲（重產指令見 ai-mp4 videos/tech-type-mcu/HANDOFF.md）。
