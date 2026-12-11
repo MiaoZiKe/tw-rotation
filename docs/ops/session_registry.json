@@ -120,8 +120,9 @@
     "②輪播 EP2 疫情篇": "已完成並封存（12-11 12:05 發出）：session_018gakVSokAfEPpzv456mwNH、session_018gakVQyTFgRzsUg9coh9c3、session_018gakVUf8YwQAE5UzvdnVf1",
     "②輪播 EP3": "session_018gakVSW72EAzTsXhm3yqMw（Andy 12-11「這篇OK」→ 排 2026-12-12 12:00，排好即關）；第一棒 session_018gakVUgEXXaQiwYvpAwpPK 已封存",
     "②輪播 EP4": "session_018gakVQovGwgaKgHhMm9Qfv（第二棒，12-11 15:07 開；前棒 session_018gakVUfDkWygkfAtqVvasg 到上限待封存；待核緯穎員工酬勞口徑）",
-    "②影片 T-3 電源晶片製作室": "已完成封存：Andy 核准 v1（md5 ad6e4c40），佇列 20270205_type_power draft，待 Andy 選 v1／v2 後主控改 approved",
-    "②影片 T-4 MCU 製作室": "已完成封存：Andy 核准 v2（md5 dbe4ea86），排 2027-02-06 18:00 approved（main 2ff186b96）"
+    "②影片 T-3 電源晶片製作室": "已完成封存：Andy 選 v2「T-3 用第二版 排 02-05」「PASS」（md5 c37c366e），approved 2027-02-05 17:00",
+    "②影片 T-4 MCU 製作室": "已完成封存：Andy 核准 v2（md5 dbe4ea86），排 2027-02-06 18:00 approved（main 2ff186b96）",
+    "②影片 設備-6 ASM 先藝科技": "session_018gakVV8mxfNeXirykTZQXW（12-11 04:36 開；Andy「目前是5 大Vender 需要再加一間 ASM 先藝科技」「做完給我看」；暫排 2027-02-07 日 17:00）"
    },
    "triggers": {
     "trig_01Ga96bXxn6t37a3w3jBZ2Z7": "②發文監工 17:47／18:47／22:47",
