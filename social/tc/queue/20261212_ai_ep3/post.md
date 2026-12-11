@@ -4,13 +4,14 @@ status: draft
 scheduled_at: 2099-12-31T12:00+08:00
 weekday: 四
 platforms: ig, threads
-images: 1_cover.jpg, 2_ai.jpg, 3_hiring.jpg, 4_ic_design.jpg, 5_foundry.jpg, 6_equipment.jpg, 7_system.jpg, 8_next.jpg, 9_view.jpg
-title: 近年台灣科技發展 EP3：訂單轉冷時，誰還在加人搶人？
+images: 1_cover.jpg, 2_why_ai.jpg, 3_ai.jpg, 4_hiring.jpg, 5_ic_design.jpg, 6_foundry.jpg, 7_equipment.jpg, 8_system.jpg, 9_next.jpg
+title: 近年台灣科技發展 EP3：AI 新世代，誰在搶人？
 hook_type: 提問
 dm_keyword:
 ---
 
-> 草稿：status draft、2099 防誤發。Andy 提供「他的看法」（第 9 頁）並說 OK 才改 approved 排時段（避開當天影片 17:00／18:00）。
-> 製圖：`../20261209_talent_series/research/inner_ep3_ai.py`（沿用 inner_ep2_covid.py 元件，期間 2022→2023）、封面 `cover_ep3_ai.py`；原因句 `ep3_why.json`、第 3 頁 `ep3_p3.json`、輝達曲線 `ep3_nvidia.json`、看法 `ep3_andy_view.json`。
-> 文案：`_main.txt`（主文）＋`_news.txt`（各家消息）→ `python3 _build.py` 產 ig.txt／threads.txt。
-> 出處：`../20261209_talent_series/research/ep3_reasons.md`（研究員查證，含來源網址與信心）；薪資與人數＝`docs/marketing/channels/tc/data/nonmgr_salary_tech_2019_2025.csv`；台達電 2023 營收 4,012.27 億、+4.4%（technews 2024-01-10 https://finance.technews.tw/2024/01/10/delta-2308-202312-financial-report/ ）。
+> 草稿：status draft、2099 防誤發。Andy 12-11 退件改版（看法頁拿掉、期間改 2023→2024、補信驊、新增 AI 為何爆發流程頁、統計頁補各環節公司）；Andy 說 OK 才改 approved 排時段（避開當天影片 17:00／18:00）。
+> 頁序：1 封面（AI 新世代，誰在搶人？）→ 2 AI 為何爆發（流程）→ 3 訂單為何找上台灣（地圖＋輝達曲線到 2024 Q4）→ 4 誰在搶人（數字卡＋收錄公司）→ 5～8 四環節 → 9 懸念接 EP4。
+> 製圖：`../20261209_talent_series/research/inner_ep3_ai.py`（沿用 inner_ep2_covid.py 元件，期間 2023→2024）、封面 `cover_ep3_ai.py`；原因句 `ep3_why.json`、第 4 頁 `ep3_p3.json`、輝達曲線 `ep3_nvidia.json`；輝達 LOGO 由 `site/articles/logos/NVDA.svg` 經 `svg_mini.py` 轉成 `logo_user/nvda_from_svg.png`。
+> 文案：`_main.txt`（主文）＋`_news.txt`（各家消息）→ `python3 _build.py` 產 ig.txt／threads.txt；IG 標籤 30 個（關鍵詞 6＋公司 24），聯電放 Threads 第 1 則留言（Threads 留言含全部 25 家）。
+> 出處：`../20261209_talent_series/research/ep3_reasons_2024.md`（每家 2024 營收與原因、來源網址、信心、查無項目）；薪資與人數＝`docs/marketing/channels/tc/data/nonmgr_salary_tech_2019_2025.csv`。美編審查：`ai_review.md`。

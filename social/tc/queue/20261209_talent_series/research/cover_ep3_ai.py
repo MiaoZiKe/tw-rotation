@@ -1,5 +1,6 @@
 """EP3 封面：沿用 EP2 定案版型（cover_v16.build_cover，單一大數字卡），只換 EP3 鉤子與數字。
-數字：緯穎（AI 伺服器）非主管全時員工 2,172 → 2,895 人（2022 → 2023，+33%），
+Andy 12-11 退件：鉤子改「AI 新世代，誰在搶人？」；數字改 2023→2024。
+數字：緯穎（AI 伺服器）非主管全時員工 2,895 → 4,210 人（2023 → 2024，+45%），
 來源 docs/marketing/channels/tc/data/nonmgr_salary_tech_2019_2025.csv（證交所／櫃買非主管薪資公開資料）。
 """
 from __future__ import annotations
@@ -12,8 +13,8 @@ sys.path.insert(0, str(HERE))
 import cover_v19 as v19
 import cover_v10 as v10
 
-EP3 = (3, "訂單轉冷時，", [("誰還在", False), ("加人搶人？", True)], "GPT 問世 2022-11 起",
-       ("AI 伺服器廠緯穎・非主管員工", "+33%", 150, "2,172 → 2,895 人（2022 → 2023）・證交所公開資料"))
+EP3 = (3, "AI 新世代，", [("誰在", False), ("搶人？", True)], "AI 爆發 2023→2024",
+       ("AI 伺服器廠緯穎・非主管員工", "+45%", 150, "2,895 → 4,210 人（2023 → 2024）・證交所公開資料"))
 
 
 def make(out: Path):
@@ -22,7 +23,7 @@ def make(out: Path):
     pg = v19.v16.build_cover(3)
     issues = v19.v16.audit16(pg, 3)
     pg.save(out)
-    print("封面：緯穎非主管員工 +33%；檢查：", "通過" if not issues else issues)
+    print("封面：緯穎非主管員工 +45%；檢查：", "通過" if not issues else issues)
     if issues:
         raise SystemExit(1)
 

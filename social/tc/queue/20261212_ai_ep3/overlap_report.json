@@ -1,453 +1,453 @@
 {
- "1_cover.jpg": "research/cover_ep3_ai.py（EP2 定案版型，換 EP3 鉤子與數字）",
+ "1_cover.jpg": "research/cover_ep3_ai.py（EP2 定案版型；鉤子 AI 新世代，誰在搶人？；緯穎 +45%）",
  "min_label_gap_rule_px": 24,
- "2_ai.jpg": {
+ "2_why_ai.jpg": {
   "overlap": 0,
-  "numbers": 11,
+  "numbers": 0,
   "min_font": 30
  },
- "3_hiring.jpg": {
+ "3_ai.jpg": {
   "overlap": 0,
-  "numbers": 4,
+  "numbers": 13,
   "min_font": 30
  },
- "4_ic_design.jpg": {
+ "4_hiring.jpg": {
   "overlap": 0,
-  "numbers": 39,
+  "numbers": 7,
+  "min_font": 30
+ },
+ "5_ic_design.jpg": {
+  "overlap": 0,
+  "numbers": 41,
   "min_font": 30,
   "rows": [
    {
-    "code": "3443",
-    "name": "創意★",
-    "salary_y1": 216.3,
-    "salary_y2": 259.8,
-    "salary_chg": "+20%",
-    "people_y1": 646,
-    "people_y2": 669,
-    "people_chg": "+4%",
-    "label_gap_px": 166.34058189655173,
-    "logo": "data/logos/3443.png"
-   },
-   {
-    "code": "5269",
-    "name": "祥碩",
-    "salary_y1": 188.2,
-    "salary_y2": 205.4,
-    "salary_chg": "+9%",
-    "people_y1": 251,
-    "people_y2": 267,
-    "people_chg": "+6%",
-    "label_gap_px": 243.20483477011499,
-    "logo": "data/logos/hd/5269_commons0.png"
-   },
-   {
-    "code": "2458",
-    "name": "義隆",
-    "salary_y1": 157.2,
-    "salary_y2": 171.5,
-    "salary_chg": "+9%",
-    "people_y1": 998,
-    "people_y2": 934,
-    "people_chg": "−6%",
-    "label_gap_px": 284.2489188218391,
-    "logo": "social/tc/queue/20261209_talent_series/logo_user/2458_elan_andy.png"
-   },
-   {
-    "code": "6643",
-    "name": "M31★",
-    "salary_y1": 197.6,
-    "salary_y2": 202.2,
-    "salary_chg": "+2%",
-    "people_y1": 221,
-    "people_y2": 244,
-    "people_chg": "+10%",
-    "label_gap_px": 247.07920258620697,
-    "logo": "data/logos/6643.png"
-   },
-   {
-    "code": "3035",
-    "name": "智原★",
-    "salary_y1": 207.2,
-    "salary_y2": 198.0,
-    "salary_chg": "−4%",
-    "people_y1": 591,
-    "people_y2": 599,
-    "people_chg": "+1%",
-    "label_gap_px": 244.02550287356325,
-    "logo": "data/logos/3035.png"
-   },
-   {
-    "code": "3034",
-    "name": "聯詠",
-    "salary_y1": 322.2,
-    "salary_y2": 302.8,
-    "salary_chg": "−6%",
-    "people_y1": 2676,
-    "people_y2": 2852,
-    "people_chg": "+7%",
-    "label_gap_px": 104.7904094827586,
-    "logo": "data/logos/3034.png"
+    "code": "5274",
+    "name": "信驊★",
+    "salary_y1": 292.3,
+    "salary_y2": 400.4,
+    "salary_chg": "+37%",
+    "people_y1": 107,
+    "people_y2": 117,
+    "people_chg": "+9%",
+    "label_gap_px": 27.2265625,
+    "logo": "data/logos/5274.png"
    },
    {
     "code": "2379",
     "name": "瑞昱",
-    "salary_y1": 306.9,
-    "salary_y2": 259.3,
-    "salary_chg": "−16%",
-    "people_y1": 4780,
-    "people_y2": 5073,
-    "people_chg": "+6%",
-    "label_gap_px": 112.31473060344831,
+    "salary_y1": 259.3,
+    "salary_y2": 324.6,
+    "salary_chg": "+25%",
+    "people_y1": 5073,
+    "people_y2": 5284,
+    "people_chg": "+4%",
+    "label_gap_px": 117.05924421193231,
     "logo": "data/logos/hd/2379_official.png"
+   },
+   {
+    "code": "5269",
+    "name": "祥碩",
+    "salary_y1": 205.4,
+    "salary_y2": 248.6,
+    "salary_chg": "+21%",
+    "people_y1": 267,
+    "people_y2": 288,
+    "people_chg": "+8%",
+    "label_gap_px": 207.12895146927872,
+    "logo": "data/logos/hd/5269_commons0.png"
+   },
+   {
+    "code": "8299",
+    "name": "群聯★",
+    "salary_y1": 178.4,
+    "salary_y2": 213.7,
+    "salary_chg": "+20%",
+    "people_y1": 3639,
+    "people_y2": 3783,
+    "people_chg": "+4%",
+    "label_gap_px": 248.48990914403385,
+    "logo": "data/logos/8299.png"
    },
    {
     "code": "2454",
     "name": "聯發科",
-    "salary_y1": 374.7,
-    "salary_y2": 309.4,
-    "salary_chg": "−17%",
-    "people_y1": 10756,
-    "people_y2": 11432,
-    "people_chg": "+6%",
-    "label_gap_px": 30.2265625,
+    "salary_y1": 309.4,
+    "salary_y2": 343.8,
+    "salary_chg": "+11%",
+    "people_y1": 11432,
+    "people_y2": 11566,
+    "people_chg": "+1%",
+    "label_gap_px": 94.30479185218155,
     "logo": "data/logos/hd/2454_commons1.png"
+   },
+   {
+    "code": "3443",
+    "name": "創意★",
+    "salary_y1": 259.8,
+    "salary_y2": 255.9,
+    "salary_chg": "−2%",
+    "people_y1": 669,
+    "people_y2": 668,
+    "people_chg": "±0%",
+    "label_gap_px": 207.85552092609078,
+    "logo": "data/logos/3443.png"
+   },
+   {
+    "code": "3035",
+    "name": "智原★",
+    "salary_y1": 198.0,
+    "salary_y2": 180.2,
+    "salary_chg": "−9%",
+    "people_y1": 599,
+    "people_y2": 625,
+    "people_chg": "+4%",
+    "label_gap_px": 281.09641445903833,
+    "logo": "data/logos/3035.png"
+   },
+   {
+    "code": "6643",
+    "name": "M31",
+    "salary_y1": 202.2,
+    "salary_y2": 175.8,
+    "salary_chg": "−13%",
+    "people_y1": 244,
+    "people_y2": 268,
+    "people_chg": "+10%",
+    "label_gap_px": 265.1188780053428,
+    "logo": "data/logos/6643.png"
    }
   ],
-  "min_label_gap_px": 30.2265625,
+  "min_label_gap_px": 27.2265625,
   "why": [
    [
-    "創意★",
-    "ASIC",
-    "AI 客製晶片案增加 → 營收增 9%"
-   ],
-   [
-    "祥碩",
-    "高速傳輸",
-    "高速傳輸晶片需求 → 營收增 22%"
-   ],
-   [
-    "義隆",
-    "觸控晶片",
-    "筆電寒冬、清庫存 → 營收減 7.5%"
-   ],
-   [
-    "M31★",
-    "矽智財",
-    "矽智財授權擴大 → 營收增 18.5%"
-   ],
-   [
-    "智原★",
-    "ASIC",
-    "ASIC 案挹注 → 全年每股賺 6.39 元"
-   ],
-   [
-    "聯詠",
-    "面板驅動",
-    "面板清庫存 → 營收持平、獲利下滑"
+    "信驊★",
+    "伺服器 BMC",
+    "AI 伺服器 BMC 量價齊升 → 營收增 106%"
    ],
    [
     "瑞昱",
     "網通晶片",
-    "消費電子清庫存 → 營收減 15%"
+    "客戶回補庫存、網通回溫 → 營收增 19%"
+   ],
+   [
+    "祥碩",
+    "高速傳輸",
+    "USB4 普及、AMD 平台 → 營收增 26%"
+   ],
+   [
+    "群聯★",
+    "AI 儲存",
+    "AI 帶動企業級 SSD → 營收增 22%"
    ],
    [
     "聯發科",
     "手機晶片",
-    "手機庫存偏高 → 營收減 21%"
+    "旗艦手機晶片回升 → 營收增 22%"
+   ],
+   [
+    "創意★",
+    "ASIC",
+    "AI 案流片遞延 → 營收減 4.6%"
+   ],
+   [
+    "智原★",
+    "ASIC",
+    "量產案庫存調整 → 營收減 8%"
+   ],
+   [
+    "M31",
+    "矽智財",
+    "晶圓廠開案延後 → 營收減 8%"
    ]
   ]
  },
- "5_foundry.jpg": {
+ "6_foundry.jpg": {
   "overlap": 0,
-  "numbers": 24,
+  "numbers": 27,
   "min_font": 30,
   "rows": [
    {
+    "code": "2330",
+    "name": "台積電",
+    "salary_y1": 224.8,
+    "salary_y2": 264.5,
+    "salary_chg": "+18%",
+    "people_y1": 64614,
+    "people_y2": 68647,
+    "people_chg": "+6%",
+    "label_gap_px": 27.2265625,
+    "logo": "data/logos/hd/2330_commons2.png"
+   },
+   {
     "code": "3711",
     "name": "日月光",
-    "salary_y1": 77.2,
-    "salary_y2": 73.9,
-    "salary_chg": "−4%",
-    "people_y1": 50061,
-    "people_y2": 52948,
-    "people_chg": "+6%",
-    "label_gap_px": 280.4661105225989,
+    "salary_y1": 73.9,
+    "salary_y2": 81.0,
+    "salary_chg": "+10%",
+    "people_y1": 52948,
+    "people_y2": 51163,
+    "people_chg": "−3%",
+    "label_gap_px": 289.2314015858209,
     "logo": "data/logos/3711.png"
    },
    {
-    "code": "2303",
-    "name": "聯電",
-    "salary_y1": 165.6,
-    "salary_y2": 157.7,
-    "salary_chg": "−5%",
-    "people_y1": 12238,
-    "people_y2": 12508,
-    "people_chg": "+2%",
-    "label_gap_px": 139.0354254943503,
-    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2303.png"
+    "code": "6239",
+    "name": "力成",
+    "salary_y1": 63.5,
+    "salary_y2": 68.9,
+    "salary_chg": "+9%",
+    "people_y1": 10723,
+    "people_y2": 10995,
+    "people_chg": "+3%",
+    "label_gap_px": 316.25515391791043,
+    "logo": "data/logos/6239.png"
    },
    {
     "code": "2449",
     "name": "京元電",
-    "salary_y1": 71.1,
-    "salary_y2": 66.5,
-    "salary_chg": "−6%",
-    "people_y1": 6538,
-    "people_y2": 6719,
+    "salary_y1": 66.5,
+    "salary_y2": 69.6,
+    "salary_chg": "+5%",
+    "people_y1": 6719,
+    "people_y2": 6905,
     "people_chg": "+3%",
-    "label_gap_px": 288.98338629943504,
+    "label_gap_px": 315.3281599813433,
     "logo": "data/logos/2449.png"
    },
    {
-    "code": "2330",
-    "name": "台積電",
-    "salary_y1": 243.5,
-    "salary_y2": 224.8,
-    "salary_chg": "−8%",
-    "people_y1": 60049,
-    "people_y2": 64614,
-    "people_chg": "+8%",
-    "label_gap_px": 30.265625,
-    "logo": "data/logos/hd/2330_commons2.png"
-   },
-   {
-    "code": "5347",
-    "name": "世界先進",
-    "salary_y1": 117.9,
-    "salary_y2": 107.6,
-    "salary_chg": "−9%",
-    "people_y1": 5625,
-    "people_y2": 5595,
-    "people_chg": "−1%",
-    "label_gap_px": 205.63772951977398,
-    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/5347.png"
+    "code": "2303",
+    "name": "聯電",
+    "salary_y1": 157.7,
+    "salary_y2": 161.1,
+    "salary_chg": "+2%",
+    "people_y1": 12508,
+    "people_y2": 12122,
+    "people_chg": "−3%",
+    "label_gap_px": 175.15680970149253,
+    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2303.png"
    }
   ],
-  "min_label_gap_px": 30.265625,
+  "min_label_gap_px": 27.2265625,
   "why": [
+   [
+    "台積電",
+    "CoWoS 封裝",
+    "AI 晶片投片、CoWoS 擴產 → 營收增 34%"
+   ],
    [
     "日月光",
     "封測龍頭",
-    "消費電子疲弱 → 營收減 13%"
+    "AI 先進封測營收翻倍 → 營收增 2.3%"
    ],
    [
-    "聯電",
-    "成熟製程",
-    "成熟製程清庫存 → 營收減 20%"
+    "力成",
+    "記憶體封測",
+    "記憶體回溫、投資 HBM → 營收增 4.1%"
    ],
    [
     "京元電",
     "晶片測試",
-    "AI 測試增加難抵衰退 → 營收減 10%"
+    "AI GPU 測試訂單增 → 營收增 12%"
    ],
    [
-    "台積電",
-    "CoWoS 封裝",
-    "CoWoS 滿載難抵寒冬 → 營收減 4.5%"
-   ],
-   [
-    "世界先進",
-    "8 吋代工",
-    "待查證 → 待查證"
+    "聯電",
+    "成熟製程",
+    "少吃 AI，靠 22/28 奈米 → 營收增 4.4%"
    ]
   ]
  },
- "6_equipment.jpg": {
+ "7_equipment.jpg": {
   "overlap": 0,
   "numbers": 25,
   "min_font": 30,
   "rows": [
    {
-    "code": "3583",
-    "name": "辛耘",
-    "salary_y1": 81.7,
-    "salary_y2": 88.6,
-    "salary_chg": "+8%",
-    "people_y1": 587,
-    "people_y2": 606,
-    "people_chg": "+3%",
-    "label_gap_px": 328.26662588967974,
-    "logo": "data/logos/3583.png"
-   },
-   {
     "code": "6223",
     "name": "旺矽",
-    "salary_y1": 110.3,
-    "salary_y2": 116.7,
-    "salary_chg": "+6%",
-    "people_y1": 1619,
-    "people_y2": 1665,
-    "people_chg": "+3%",
-    "label_gap_px": 206.88641755634637,
+    "salary_y1": 116.7,
+    "salary_y2": 133.2,
+    "salary_chg": "+14%",
+    "people_y1": 1665,
+    "people_y2": 1764,
+    "people_chg": "+6%",
+    "label_gap_px": 127.12669483655282,
     "logo": "data/logos/6223.png"
-   },
-   {
-    "code": "3413",
-    "name": "京鼎",
-    "salary_y1": 122.2,
-    "salary_y2": 128.0,
-    "salary_chg": "+5%",
-    "people_y1": 278,
-    "people_y2": 292,
-    "people_chg": "+5%",
-    "label_gap_px": 165.7157287959668,
-    "logo": "social/tc/queue/20261209_talent_series/logo_user/3413_fiti_andy.png"
    },
    {
     "code": "6187",
     "name": "萬潤",
-    "salary_y1": 104.0,
-    "salary_y2": 101.2,
-    "salary_chg": "−3%",
-    "people_y1": 266,
-    "people_y2": 273,
-    "people_chg": "+3%",
-    "label_gap_px": 256.15789961447217,
+    "salary_y1": 101.2,
+    "salary_y2": 113.8,
+    "salary_chg": "+12%",
+    "people_y1": 273,
+    "people_y2": 324,
+    "people_chg": "+19%",
+    "label_gap_px": 212.50390044576523,
     "logo": "data/logos/6187.png"
+   },
+   {
+    "code": "3413",
+    "name": "京鼎",
+    "salary_y1": 128.0,
+    "salary_y2": 135.1,
+    "salary_chg": "+6%",
+    "people_y1": 292,
+    "people_y2": 348,
+    "people_chg": "+19%",
+    "label_gap_px": 129.76500975111446,
+    "logo": "social/tc/queue/20261209_talent_series/logo_user/3413_fiti_andy.png"
+   },
+   {
+    "code": "3583",
+    "name": "辛耘",
+    "salary_y1": 88.6,
+    "salary_y2": 92.9,
+    "salary_chg": "+5%",
+    "people_y1": 606,
+    "people_y2": 681,
+    "people_chg": "+12%",
+    "label_gap_px": 334.4824363855869,
+    "logo": "data/logos/3583.png"
    },
    {
     "code": "3131",
     "name": "弘塑",
-    "salary_y1": 166.0,
-    "salary_y2": 150.4,
-    "salary_chg": "−9%",
-    "people_y1": 169,
-    "people_y2": 174,
-    "people_chg": "+3%",
-    "label_gap_px": 30.265625,
+    "salary_y1": 150.4,
+    "salary_y2": 155.9,
+    "salary_chg": "+4%",
+    "people_y1": 174,
+    "people_y2": 186,
+    "people_chg": "+7%",
+    "label_gap_px": 38.2265625,
     "logo": "data/logos/3131.png"
    }
   ],
-  "min_label_gap_px": 30.265625,
+  "min_label_gap_px": 38.2265625,
   "why": [
-   [
-    "辛耘",
-    "濕製程設備",
-    "CoWoS 濕製程設備需求 → 營收增 22%"
-   ],
    [
     "旺矽",
     "探針卡",
-    "手機與高速運算測試 → 營收增 9.5%"
-   ],
-   [
-    "京鼎",
-    "設備模組",
-    "待查證 → 待查證"
+    "AI、高速傳輸探針卡 → 營收增 25%"
    ],
    [
     "萬潤",
     "封裝設備",
-    "客戶延後擴產 → 前 11 月營收減 51%"
+    "CoWoS 擴產設備出貨 → 營收年增 3.59 倍"
+   ],
+   [
+    "京鼎",
+    "設備模組",
+    "應材設備訂單回升 → 營收增 26%"
+   ],
+   [
+    "辛耘",
+    "濕製程設備",
+    "CoWoS 濕製程設備出貨 → 營收增 40%"
    ],
    [
     "弘塑",
     "濕製程設備",
-    "景氣趨緩、年底 CoWoS 交機 → 營收減 5%"
+    "CoWoS 機台年底交貨 → 營收增 15%"
    ]
   ]
  },
- "7_system.jpg": {
+ "8_system.jpg": {
   "overlap": 0,
   "numbers": 26,
   "min_font": 30,
   "rows": [
    {
-    "code": "3231",
-    "name": "緯創",
-    "salary_y1": 110.7,
-    "salary_y2": 119.6,
-    "salary_chg": "+8%",
-    "people_y1": 10678,
-    "people_y2": 10797,
-    "people_chg": "+1%",
-    "label_gap_px": 161.84830260791364,
-    "logo": "social/tc/queue/20261209_talent_series/logo_src/3231.png"
+    "code": "2376",
+    "name": "技嘉",
+    "salary_y1": 85.6,
+    "salary_y2": 102.0,
+    "salary_chg": "+19%",
+    "people_y1": 1858,
+    "people_y2": 1954,
+    "people_chg": "+5%",
+    "label_gap_px": 260.75775204213244,
+    "logo": "data/logos/2376.png"
    },
    {
     "code": "2382",
     "name": "廣達",
-    "salary_y1": 121.7,
-    "salary_y2": 129.1,
-    "salary_chg": "+6%",
-    "people_y1": 10317,
-    "people_y2": 10352,
-    "people_chg": "±0%",
-    "label_gap_px": 114.49513826438852,
+    "salary_y1": 129.1,
+    "salary_y2": 149.0,
+    "salary_chg": "+15%",
+    "people_y1": 10352,
+    "people_y2": 10444,
+    "people_chg": "+1%",
+    "label_gap_px": 141.06346732588133,
     "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2382.png"
    },
    {
-    "code": "2308",
-    "name": "台達電",
-    "salary_y1": 142.2,
-    "salary_y2": 146.6,
-    "salary_chg": "+3%",
-    "people_y1": 10364,
-    "people_y2": 11651,
-    "people_chg": "+12%",
-    "label_gap_px": 27.265625,
-    "logo": "site/articles/logos/2308.png"
+    "code": "2317",
+    "name": "鴻海",
+    "salary_y1": 177.2,
+    "salary_y2": 193.7,
+    "salary_chg": "+9%",
+    "people_y1": 3690,
+    "people_y2": 3923,
+    "people_chg": "+6%",
+    "label_gap_px": 38.2265625,
+    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2317.png"
    },
    {
-    "code": "2356",
-    "name": "英業達",
-    "salary_y1": 93.9,
-    "salary_y2": 94.8,
-    "salary_chg": "+1%",
-    "people_y1": 5174,
-    "people_y2": 5868,
-    "people_chg": "+13%",
-    "label_gap_px": 304.46498426258995,
-    "logo": "data/logos/2356.png"
+    "code": "3231",
+    "name": "緯創",
+    "salary_y1": 119.6,
+    "salary_y2": 125.3,
+    "salary_chg": "+5%",
+    "people_y1": 10797,
+    "people_y2": 11128,
+    "people_chg": "+3%",
+    "label_gap_px": 212.41994706577816,
+    "logo": "social/tc/queue/20261209_talent_series/logo_src/3231.png"
    },
    {
     "code": "6669",
     "name": "緯穎",
-    "salary_y1": 95.7,
-    "salary_y2": 91.0,
-    "salary_chg": "−5%",
-    "people_y1": 2172,
-    "people_y2": 2895,
-    "people_chg": "+33%",
-    "label_gap_px": 301.97889500899277,
+    "salary_y1": 91.0,
+    "salary_y2": 77.4,
+    "salary_chg": "−15%",
+    "people_y1": 2895,
+    "people_y2": 4210,
+    "people_chg": "+45%",
+    "label_gap_px": 309.7713080395529,
     "logo": "social/tc/queue/20261209_talent_series/logo_src/6669.png"
    }
   ],
-  "min_label_gap_px": 27.265625,
+  "min_label_gap_px": 38.2265625,
   "why": [
    [
-    "緯創",
-    "AI 伺服器板",
-    "電腦衰退、AI 業務成長 → 營收減 12%"
+    "技嘉",
+    "AI 伺服器",
+    "AI 伺服器出貨放量 → 營收增 94%"
    ],
    [
     "廣達",
     "AI 伺服器",
-    "筆電出貨減 19% → 營收減 15%"
+    "AI 伺服器、GB200 小量出貨 → 營收增 30%"
    ],
    [
-    "台達電",
-    "伺服器電源",
-    "資料中心與電動車電源 → 營收增 4.4%"
+    "鴻海",
+    "AI 伺服器",
+    "AI 伺服器拉貨 → 營收增 11%"
    ],
    [
-    "英業達",
-    "伺服器",
-    "GPU 模組缺料、訂單遞延 → 營收減 5%"
+    "緯創",
+    "AI 伺服器板",
+    "AI、通用伺服器跳升 → 營收增 21%"
    ],
    [
     "緯穎",
     "雲端伺服器",
-    "雲端客戶前一年基期高 → 營收減 17%"
+    "雲端 AI 與通用伺服器 → 營收增 49%"
    ]
   ]
  },
- "8_next.jpg": {
-  "overlap": 0,
-  "numbers": 0,
-  "min_font": 30
- },
- "9_view.jpg": {
+ "9_next.jpg": {
   "overlap": 0,
   "numbers": 0,
   "min_font": 30
