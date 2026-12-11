@@ -4,8 +4,8 @@
 - 製作分支：ai-mp4 `claude/tech-type-mobile`（從 claude/tech-ic-massprod a477b13 開），資料夾 `videos/tech-type-mobile/`。
 - 已完成：念稿 script.md（259 字、0 數字、3 比喻；s1「上一集流程走完，手機那顆憑什麼管全部？」、封面「一顆晶片憑什麼管整支手機？」、s9「可是要訓練大型 AI，這顆扛不住。AI 為什麼要用顯示卡？」、s10「留言「手機晶片」…下一集，看 AI 晶片。」，已回報主控轉 T-2）；六點驗收表 storyboard_acceptance.md；research.md、objects.md、physics.md；全片骨架＋段落 A 初版（48853ed）。
 - 段落 A：第 1 輪不過（視覺 7、結構 7）→第 2 輪（987116b，Actions tech-checks run 48701559517 0 error）兩位都過（視覺 ①9 餘 8、結構全 8；chk/A-art.md、A-mech.md）；剩小改：標籤一次一張、勿蓋「示意圖」註記，並寫 chk/label-check.py 自動檢查。chk/static-check.py 已寫。
-- 段落 A～E 皆兩審過（全 8）：A 987116b、B ee705e5、C 6dd199f、D 0f5572e、E 210820b（Actions run 48712410299）。E 第 2 輪時 frame-check 新增「主體上緣 >25%／面積 <45%」，順手推近了已過關 s2 尾、s3、s4 鏡頭，待補抽 f250、300、540、560 送兩位補驗（chk/prev-frames）。自動檢查（#153）：chk/static-check.py、label-check.py＋label-probe.mjs、frame-check.py（資料點 <20px、空場 >60%、裁邊）。
-- 進行中：段落 F（s7 數據機＋電波），完成後連同 prev-frames 派原兩位審查。frame-check 已擴充（移動元素 ≥20px、流動終點落在亮起零件）。Actions 結果分支編號≠run 編號，取圖靠分支 README 對 run（已報主控）。
+- 段落 A～F 皆兩審過（全 8）：A 987116b、B ee705e5、C 6dd199f、D 0f5572e、E 210820b、F 224980f（Actions run 48714853518；F 第 3 輪過，加註「手機電波四面擴散，此處只畫朝塔的一段（示意）」）。前段推近鏡頭補驗兩位皆過。frame-check 已含 ⑥主體／外殼空白、⑧動態元素出界。E 第 2 輪時 frame-check 新增「主體上緣 >25%／面積 <45%」，順手推近了已過關 s2 尾、s3、s4 鏡頭，待補抽 f250、300、540、560 送兩位補驗（chk/prev-frames）。自動檢查（#153）：chk/static-check.py、label-check.py＋label-probe.mjs、frame-check.py（資料點 <20px、空場 >60%、裁邊）。
+- 進行中：段落 G（s8 聯發科 LOGO），之後 H（s9–s10＋片尾卡）。frame-check 已擴充（移動元素 ≥20px、流動終點落在亮起零件）。Actions 結果分支編號≠run 編號，取圖靠分支 README 對 run（已報主控）。
 - Actions 共用檢查：AI-Mp4 main tech-checks.yml（dispatch 輸入 ref／slug／stage／frames；取圖 ci/frames/<slug>-<run>）。
 - Actions：檢查 workflow 由 T-2 室在 AI-Mp4 main 統一建，綠燈前用既有 ci/check/** 觸發 tech-checks.yml；勿自建。
 - 段落順序：A s1｜B s2–s3｜C s4｜D s5｜E s6｜F s7｜G s8｜H s9–s10＋片尾卡；每段 mechanical-engineer＋art-director 各審，≥8 過。
