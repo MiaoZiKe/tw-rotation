@@ -5,9 +5,9 @@
  "min_label_gap_rule_px": 24,
  "2_shift.jpg": {
   "overlap": 0,
-  "numbers": 4,
+  "numbers": 8,
   "min_font": 30,
-  "num_limit": 6
+  "num_limit": "放寬（啞鈴圖）"
  },
  "3_hiring.jpg": {
   "overlap": 0,

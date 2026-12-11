@@ -420,18 +420,47 @@ def world_map(pg, box, name="地圖"):
         cx0 = cb[2] + 12
 
 
+def export_line(pg, box, name="出口"):
+    """Andy 12-11：曲線圖要有 X、Y 軸，最新一點換色（橘）。"""
+    x0, y0, x1, y1 = box
+    pg.reg(name, "page", box)
+    yrs = ["2018", "2019", "2020", "2021"]
+    vals = [3340.2, 3293.4, 3452.8, 4464.5]
+    txt = ["3,340", "3,293", "3,453", "4,465"]
+    lo, hi = 3000, 4800
+    ticks = [3000, 3600, 4200, 4800]
+    px0, px1, py0, py1 = x0 + 110, x1 - 60, y0 + 60, y1 - 64
+    Y = lambda v: py1 - (v - lo) / (hi - lo) * (py1 - py0)
+    Xs = [px0 + 50 + i * (px1 - px0 - 100) / 3 for i in range(4)]
+    for t in ticks:
+        yy = Y(t)
+        pg.d.line((px0, yy, px1, yy), fill=LINE, width=2)
+        K.T(pg, (px0 - 14, yy), f"{t:,}", 30, 700, SUB, f"{name}Y{t}", name, "rm")
+    pg.d.line((px0, py0 - 10, px0, py1), fill=SUB, width=3)          # Y 軸
+    pg.d.line((px0, py1, px1 + 10, py1), fill=SUB, width=3)          # X 軸
+    for i, yr in enumerate(yrs):
+        pg.d.line((Xs[i], py1, Xs[i], py1 + 10), fill=SUB, width=3)
+        K.T(pg, (Xs[i], py1 + 18), yr, 32, 900, K.ORANGE_D if i == 3 else SUB, f"{name}X{i}", name, "mt", num=0)
+    pts = [(Xs[i], Y(v)) for i, v in enumerate(vals)]
+    pg.d.line(pts[:3], fill=BLUE, width=7, joint="curve")
+    pg.d.line(pts[2:], fill=K.ORANGE, width=7)
+    for i, (xx, yy) in enumerate(pts):
+        last = i == 3
+        r = 15 if last else 11
+        pg.d.ellipse((xx - r, yy - r, xx + r, yy + r), fill=K.ORANGE if last else BLUE, outline=WHITE, width=4)
+        pg.reg(f"{name}點{i}", name, (xx - r, yy - r, xx + r, yy + r))
+        K.T(pg, (xx, yy - r - 12), txt[i], 40 if last else 34, 900, K.ORANGE_D if last else BLUE_D, f"{name}值{i}", name, "ms")
+
+
 def p2_shift(pg):
     """Andy 12-11 二退：上方改全球地圖、各地箭頭指向台灣；下方出口從 2018 算起。"""
     top = K.page_title(pg, "訂單為何湧向台灣？", "2020 疫情，各國封城、遠距上班上課")
     world_map(pg, (X0, top, X1, top + 440))
     # Andy 12-11：下方改曲線圖，2018 起
     y0 = top + 468
-    K.T(pg, (X0, y0 + 20), "台灣全年出口（億美元，縱軸 3,000 起）", 30, 900, INK, "出口標", "page", "lm", num=0)
+    K.T(pg, (X0, y0 + 20), "台灣全年出口（億美元）", 30, 900, INK, "出口標", "page", "lm", num=0)
     K.T(pg, (X1, y0 + 20), "2021 年 +29.4%，當時新高", 30, 900, K.ORANGE_D, "出口註", "page", "rm", num=0)
-    K.line(pg, (X0, y0 + 60, X1, K.BODY_END), ["2018", "2019", "2020", "2021"], [
-        dict(name="出口", vals=[v - 3000 for v in (3340.2, 3293.4, 3452.8, 4464.5)], col=BLUE,
-             text=["3,340", "3,293", "3,453", "4,465"], pos="above"),
-    ], 1600, legend=False, name="出口")
+    export_line(pg, (X0, y0 + 56, X1, K.BODY_END))
     K.conclusion_bar(pg, "台灣工廠沒停，筆電、晶片訂單湧進來", "訂單太多，工廠開始大量找人")
 
 
@@ -539,7 +568,7 @@ def p8_next(pg):
 
 
 PAGES = [
-    ("2_shift.jpg", p2_shift, False),
+    ("2_shift.jpg", p2_shift, True),
     ("3_hiring.jpg", p3_hiring, False),
     ("4_ic_design.jpg", rank_page("IC 設計前八名＋瑞鼎", IC10, "ic", "設計"), True),
     ("5_foundry.jpg", rank_page("晶圓代工：疫情受惠五家", FD10, "fd", "代工"), True),
