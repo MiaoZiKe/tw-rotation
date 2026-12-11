@@ -535,3 +535,7 @@
 
 ## 12-11 改標籤後忘了先檢查就推（EP2 Threads 留言 530 字超過 500）
 - 避免：凡動 ig.txt／threads.txt，先跑 `python scripts/tc_post.py --check` 看到 ✓ 才 commit；Threads 留言標籤多時先刪說明括號再刪標籤，公司標籤不可刪。
+
+## 12-11 Andy 說「再給我看一下 貼文 文案」只回文字（Andy：「貼文呢? 你哪裡理解有誤?」）
+- 原因：把「貼文」當成文案，沒傳圖，還寫「這則沒有新圖」。
+- 避免：Andy 說「貼文」＝輪播圖＋文案一起給；只要提到貼文，一律先用 SendUserFile（display render）依頁序傳全部圖，再貼文案，不得以「前面傳過」代替。
