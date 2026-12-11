@@ -26,23 +26,11 @@ N, A, B, G = growth_2020_2021()
 
 
 def make(out: Path):
+    """Andy 12-11：封面用原 EP2 單一大數字「台灣外銷訂單全年（2021，史上最高）6,741 億美元」（cover_v10.EPS 第 2 篇設定）。"""
     v19._ensure_fonts()
-    e = {x[0]: i for i, x in enumerate(v10.EPS)}[2]
-    old = v10.EPS[e]
-    v10.EPS[e] = (2, "全球封城停工，", [("訂單為何", False), ("湧向台灣？", True)], old[3], old[4])
-    v19.HEROES[:] = [("台灣出口年增", "+29.4%"), ("科技業薪資成長", f"+{G:.0f}%")]
-    pg = v19.build_cover(2) if False else _build()
-    issues = v19.audit18(pg, 2)
+    pg = v19.v16.build_cover(2)
+    issues = v19.v16.audit16(pg, 2)
     pg.save(out)
-    print(f"封面：四環節 {N} 家 2020 {A:.1f} 萬 → 2021 {B:.1f} 萬，{G:+.2f}%；檢查：", "通過" if not issues else issues)
+    print("封面：單一大數字 6,741 億美元；檢查：", "通過" if not issues else issues)
     if issues:
         raise SystemExit(1)
-
-
-def _build():
-    orig = v19.v13.card
-    v19.v13.card = v19.card2
-    try:
-        return v19.v16.build_cover(2)
-    finally:
-        v19.v13.card = orig
