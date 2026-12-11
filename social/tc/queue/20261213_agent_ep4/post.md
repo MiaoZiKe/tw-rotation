@@ -1,8 +1,8 @@
 ---
 channel: tc
-status: draft
-scheduled_at: 2099-12-31T12:00+08:00
-weekday: 四
+status: approved
+scheduled_at: 2026-12-13T12:00+08:00
+weekday: 日
 platforms: ig, threads
 images: 1_cover.jpg, 2_why_agent.jpg, 3_ai_rack.jpg, 4_hiring.jpg, 5_chip.jpg, 6_cooling_power.jpg, 7_pcb_optical.jpg, 8_system.jpg, 9_bonus.jpg, 10_end.jpg
 title: 近年台灣科技發展 EP4（完結）：AI 開始做事了，誰在搶人？
