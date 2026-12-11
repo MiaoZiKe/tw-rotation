@@ -1,12 +1,12 @@
 ---
 channel: tc
-status: draft
-andy_approved: 影片 v1 已核准（12-11 Andy 在 T-3 室親口「T-3 電源晶片 v1 核准 PASS」，md5 ad6e4c40）；文案與排程待 Andy 核准後才改 approved
+status: approved
+andy_approved: 2026-12-11「T-3 用第二版 排 02-05」「PASS」（Andy 於②主控室親口，成片 v2 md5 c37c366e，59.93 秒；含 s4 兩組 1.47 秒例外，Andy 接受）
 scheduled_at: 2027-02-05T17:00+08:00
 weekday: 五
 platforms: ig, threads
 media: video
-video: tech-type-power.v1.mp4
+video: tech-type-power.v2.mp4
 images: cover.jpg
 title: 科技透明圈影片：電壓怎麼穩住？把一路電分成各零件要的電壓（IC 種類第 3 集）
 hook_type: 問句

@@ -1,1 +1,2 @@
 ad6e4c40671831b31d00b14c02e6f6ad  tech-type-power.v1.mp4（12-11 Andy 在 T-3 室親口「T-3 電源晶片 v1 核准 PASS」；65.50 秒；ai-mp4 分支 renders/series2 檔 renders/tech-type-power.v1.mp4；v2 備選未採用）
+c37c366e97dc277879b478dfea107450  tech-type-power.v2.mp4（12-11 Andy 選用第二版）
