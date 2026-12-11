@@ -6,3 +6,6 @@
 - 進度（12-11）：A、B 段做完；CHK r1：mechanical-engineer A 過、B ④7 未過（乘加語意、回授接點）；art-director A、B 未過（構圖留白、標籤壓件、舉手不明顯、棋盤太飽和）→ 已退回修改。
 - 規則提醒：每段雙審 ≥8 才進下一段；同項連兩輪退→寫自動檢查（#153）；Andy 12-11「善用 GitHub Action」：本室正在補 ai-mp4 main `.github/workflows/tech-checks.yml`。
 - 配音：排 IC-9→T-1→T-2，等主控回「T-2 可配音」；開錄前 tts-budget --need 1；整支一次請求；原檔產出當下進 git。
+- 12-11 下午更新：A 段雙審過（r2）；B 段結構 r2 過、視覺 r3 過（標籤壓件連兩輪→ videos/tech-type-ai/label-object-check.mjs 已校準）。C 段 s6 封裝爆炸 r1 雙審未過、製作中（9 件分 3 組標名、3D 同幀描邊、補組回畫面、構圖）；標名做法偏離 Andy 字面已報主控。
+- AI-Mp4 main `.github/workflows/tech-checks.yml`（d77ec6a）：四關卡＋抽幀＋拼圖，輸出推 `ci/frames/<slug>-<run>`，容器 `git fetch --depth 1 origin ci/frames/<slug>-<n> && git archive FETCH_HEAD | tar -x -C <dir>` 取圖（artifact 下載網域被擋）。
+- 子代理：製作 C 段起為新代理；審查＝mechanical-engineer、art-director 各一（可續用或重派，交代讀 chk/*.md）。下一段 D s7 供電電路＋液冷、E s8–s9、F s10–s11＋片尾卡。
