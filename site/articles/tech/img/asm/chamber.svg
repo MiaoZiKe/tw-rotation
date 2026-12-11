@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<rect width="640" height="480" rx="14" fill="#fbf8f2"/>
+<g stroke="#3d4757" stroke-width="4" fill="none">
+<line x1="35" y1="190" x2="35" y2="60"/><line x1="83" y1="190" x2="83" y2="60"/><line x1="131" y1="190" x2="131" y2="60"/>
+<line x1="35" y1="60" x2="330" y2="60"/><line x1="330" y1="60" x2="330" y2="100"/>
+</g>
+<rect x="24" y="112" width="22" height="20" rx="3" fill="#3d4757"/><rect x="72" y="112" width="22" height="20" rx="3" fill="#3d4757"/><rect x="120" y="112" width="22" height="20" rx="3" fill="#3d4757"/>
+<circle cx="35" cy="122" r="4" fill="#5cd67a"/><circle cx="83" cy="122" r="4" fill="#5cd67a"/><circle cx="131" cy="122" r="4" fill="#5cd67a"/>
+<rect x="16" y="190" width="38" height="110" rx="13" fill="#e08a2e" stroke="#7a4512" stroke-width="3"/>
+<rect x="64" y="190" width="38" height="110" rx="13" fill="#8d97a6" stroke="#3d4757" stroke-width="3"/>
+<rect x="112" y="190" width="38" height="110" rx="13" fill="#2a9d8f" stroke="#145b52" stroke-width="3"/>
+<g font-size="22" font-weight="700" fill="#fff" text-anchor="middle"><text x="35" y="252">A</text><text x="83" y="252">氮</text><text x="131" y="252">B</text></g>
+<text x="10" y="336" font-size="22" font-weight="700" fill="#2b3342">③ 氣瓶＋快速閥</text>
+<rect x="500" y="14" width="130" height="42" rx="6" fill="#4b4f5c"/>
+<text x="565" y="43" font-size="22" fill="#fff" text-anchor="middle">射頻電源</text>
+<line x1="565" y1="56" x2="565" y2="70" stroke="#7b4fa0" stroke-width="5"/>
+<rect x="515" y="70" width="100" height="36" rx="5" fill="#cfd6e0" stroke="#3d4757" stroke-width="2"/>
+<text x="565" y="96" font-size="20" fill="#2b3342" text-anchor="middle">匹配箱</text>
+<rect x="190" y="112" width="280" height="268" rx="12" fill="#dfe4ea" stroke="#3d4757" stroke-width="4"/>
+<rect x="206" y="146" width="248" height="200" fill="#f4f7fb"/>
+<rect x="180" y="100" width="300" height="28" rx="6" fill="#c3ccd8" stroke="#3d4757" stroke-width="3"/>
+<path d="M565 106 V140 H440 V160" fill="none" stroke="#7b4fa0" stroke-width="5"/>
+<rect x="230" y="160" width="210" height="14" fill="#8d97a6" stroke="#3d4757" stroke-width="2"/>
+<rect x="240" y="176" width="190" height="62" fill="#9b6fd0" opacity=".2"/>
+<g stroke="#e08a2e" stroke-width="3" opacity=".9"><line x1="248" y1="176" x2="248" y2="194"/><line x1="270" y1="176" x2="270" y2="194"/><line x1="292" y1="176" x2="292" y2="194"/><line x1="314" y1="176" x2="314" y2="194"/><line x1="336" y1="176" x2="336" y2="194"/><line x1="358" y1="176" x2="358" y2="194"/><line x1="380" y1="176" x2="380" y2="194"/><line x1="402" y1="176" x2="402" y2="194"/><line x1="424" y1="176" x2="424" y2="194"/></g>
+<text x="335" y="226" font-size="22" fill="#5a3d86" text-anchor="middle">電漿</text>
+<rect x="240" y="240" width="190" height="6" fill="#4a6fa5"/>
+<rect x="225" y="246" width="220" height="28" rx="3" fill="#b9c2cd" stroke="#3d4757" stroke-width="2"/>
+<polyline points="235,260 247,252 259,268 271,252 283,268 295,252 307,268 319,252 331,268 343,252 355,268 367,252 379,268 391,252 403,268 415,252 427,268 435,260" fill="none" stroke="#d9534f" stroke-width="3"/>
+<rect x="325" y="274" width="20" height="132" fill="#8d97a6" stroke="#3d4757" stroke-width="2"/>
+<rect x="265" y="406" width="140" height="44" rx="6" fill="#fff" stroke="#d9534f" stroke-width="3"/>
+<text x="335" y="436" font-size="22" fill="#2b3342" text-anchor="middle">加熱電源</text>
+<rect x="470" y="322" width="52" height="18" fill="#aab4c2" stroke="#3d4757" stroke-width="2"/>
+<circle cx="538" cy="331" r="16" fill="#fff" stroke="#3d4757" stroke-width="3"/>
+<line x1="527" y1="342" x2="549" y2="320" stroke="#3d4757" stroke-width="3"/>
+<rect x="531" y="347" width="14" height="33" fill="#aab4c2" stroke="#3d4757" stroke-width="2"/>
+<rect x="476" y="380" width="156" height="52" rx="8" fill="#2f4b7a"/>
+<text x="554" y="414" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">④ 真空幫浦</text>
+<line x1="478" y1="168" x2="442" y2="168" stroke="#2b3342" stroke-width="2"/>
+<text x="482" y="176" font-size="22" font-weight="700" fill="#2b3342">① 噴淋頭</text>
+<line x1="478" y1="262" x2="447" y2="262" stroke="#2b3342" stroke-width="2"/>
+<text x="482" y="270" font-size="22" font-weight="700" fill="#2b3342">② 晶座</text>
+</svg>

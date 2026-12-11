@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<rect width="640" height="360" rx="14" fill="#fbf8f2"/>
+<text x="160" y="44" font-size="22" font-weight="700" fill="#2b3342" text-anchor="middle">一般鍍膜：口厚底薄</text>
+<text x="480" y="44" font-size="22" font-weight="700" fill="#2b3342" text-anchor="middle">原子層沉積：一樣厚</text>
+<path d="M40 80 H140 V240 H180 V80 H280 V260 H40 Z" fill="#8d97a6" stroke="#3d4757" stroke-width="2"/>
+<g fill="#e08a2e">
+<rect x="40" y="70" width="104" height="10"/><rect x="176" y="70" width="104" height="10"/>
+<polygon points="140,80 150,80 142,238 140,238"/><polygon points="180,80 170,80 178,238 180,238"/>
+<rect x="140" y="237" width="40" height="3"/>
+</g>
+<path d="M360 80 H460 V240 H500 V80 H600 V260 H360 Z" fill="#8d97a6" stroke="#3d4757" stroke-width="2"/>
+<g fill="#2a9d8f">
+<rect x="360" y="72" width="108" height="8"/><rect x="492" y="72" width="108" height="8"/>
+<rect x="460" y="80" width="8" height="160"/><rect x="492" y="80" width="8" height="160"/>
+<rect x="460" y="232" width="40" height="8"/>
+</g>
+<text x="160" y="292" font-size="21" fill="#2b3342" text-anchor="middle">開口長得多</text><text x="160" y="318" font-size="21" fill="#2b3342" text-anchor="middle">溝底薄</text>
+<text x="480" y="292" font-size="21" fill="#2b3342" text-anchor="middle">一次長一層</text><text x="480" y="318" font-size="21" fill="#2b3342" text-anchor="middle">溝頂、溝壁、溝底一樣厚</text>
+
+</svg>
