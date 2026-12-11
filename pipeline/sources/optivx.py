@@ -20,6 +20,7 @@ import pandas as pd
 
 from .. import config
 from ..compute import ivx
+from ..util.tpe_clock import pre_open
 from .optpc import month_range
 
 log = logging.getLogger(__name__)
@@ -31,7 +32,7 @@ def _fetch(a: str, b: str):
     return http.finmind_get("TaiwanOptionDaily", data_id="TXO", start_date=a, end_date=b)
 
 
-def daily_update(today: date | None = None, fetch=None, last: str | None = None) -> pd.DataFrame:
+def daily_update(today: date | None = None, fetch=None, last: str | None = None, now=None) -> pd.DataFrame:
     """從湖裡最後一天的隔天抓到今天。回傳要 append 的列（可能是空的）。"""
     from ..util import store
     today = today or date.today()
@@ -62,6 +63,10 @@ def daily_update(today: date | None = None, fetch=None, last: str | None = None)
     elif out.empty and len(rows) == 0:
         # FinMind 有回應、但 start～today 沒有任何列：休市日，或當天的選擇權結算資料晚上才出 —— 常態
         out.attrs["skipped"] = f"FinMind 尚無 {start}～{today} 的臺指選擇權資料（休市或當天還沒出）"
+    elif out.empty and pre_open(now):
+        # 2026-12-11 誤報根因：08:37 台北（盤前）FinMind 回 3080 列，但那是還沒結算的列，算不出任何一天。
+        # 盤前的 TXO 正式場次本來就還沒出 → 宣告 skipped，不記失敗。盤中、盤後算不出仍記失敗（可能是欄位或契約月份改了）。
+        out.attrs["skipped"] = f"盤前或休市：FinMind 回 {len(rows)} 列但正式場次還沒算得出（{start}～{today}）"
     elif out.empty:
         out.attrs["error"] = f"FinMind 回 {len(rows)} 列但算不出隱含波動率（欄位或契約月份可能改了）"
     return out

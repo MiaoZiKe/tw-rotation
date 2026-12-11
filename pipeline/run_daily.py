@@ -21,6 +21,7 @@ from .compute import flow
 from .groups import loader
 from .sources import exright_notice, inst_official, risk, etf_pcf, tpex_margin, finmind, macro, mis, mktfut, mops, news, optivx, taifex, tape, tdcc, tpex, twse
 from .util import freshness, http, store
+from .util.tpe_clock import pre_open
 from .util.roc import is_tradable_security
 
 logging.basicConfig(
@@ -606,6 +607,12 @@ def collect_index_minute() -> pd.DataFrame:
     """
     df = mis.index_minute_bars()
     df = drop_days_with_taifex(df)
+    if df.empty and pre_open(_tpe_now()):
+        # 2026-12-11 誤報根因：mis 分時檔每天清晨會清空成今天的空檔，盤前（08:43 台北）三檔都回 0 筆是常態。
+        # 以前一律記 ok:false → source_health 連續失敗。盤前／週末宣告 skipped；盤中或盤後回空照舊記失敗。
+        out = pd.DataFrame()
+        out.attrs["skipped"] = "盤前或休市：mis 分時檔今天還沒出（清晨清空），不是失敗"
+        return out
     if not df.empty:
         RESULT["index_minute_days"] = {
             str(s): sorted({str(t)[:10] for t in g["ts"]}) for s, g in df.groupby("symbol")}
