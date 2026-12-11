@@ -4,7 +4,7 @@
     "last_error": null,
     "last_fail_date": null,
     "last_ok_date": "2026-12-10",
-    "last_seen": "2026-12-11T01:01:56.460193+00:00",
+    "last_seen": "2026-12-11T06:21:56.675862+00:00",
     "last_state": "ok"
   },
   "crosscheck": {
@@ -28,7 +28,7 @@
       "sample_mismatch": [],
       "verdict": "ok"
     },
-    "at": "2026-12-11T09:02:03+08:00",
+    "at": "2026-12-11T14:22:01+08:00",
     "verdict": "ok"
   },
   "etf.exright_notice": {
@@ -83,16 +83,16 @@
     "consecutive_fail": 0,
     "last_error": null,
     "last_fail_date": "2026-12-10",
-    "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-10T14:26:58.799341+00:00",
+    "last_ok_date": "2026-12-10",
+    "last_seen": "2026-12-11T06:21:56.675862+00:00",
     "last_state": "ok"
   },
   "finmind.institutional_bulk": {
     "consecutive_fail": 0,
     "last_error": null,
     "last_fail_date": "2026-11-12",
-    "last_ok_date": "2026-12-09",
-    "last_seen": "2026-12-10T14:26:58.799341+00:00",
+    "last_ok_date": "2026-12-10",
+    "last_seen": "2026-12-11T06:21:56.675862+00:00",
     "last_state": "ok"
   },
   "finmind.market_institutional": {
@@ -132,7 +132,7 @@
     "last_error": null,
     "last_fail_date": null,
     "last_ok_date": "2026-12-10",
-    "last_seen": "2026-12-10T12:51:45.243389+00:00",
+    "last_seen": "2026-12-11T06:21:56.675862+00:00",
     "last_state": "ok"
   },
   "macro.fred": {
@@ -188,7 +188,7 @@
     "last_error": null,
     "last_fail_date": "2026-12-10",
     "last_ok_date": "2026-12-10",
-    "last_seen": "2026-12-11T01:01:56.460193+00:00",
+    "last_seen": "2026-12-11T06:21:56.675862+00:00",
     "last_state": "ok"
   },
   "mktfut.fut_oi": {
@@ -196,7 +196,7 @@
     "last_error": null,
     "last_fail_date": "2026-12-10",
     "last_ok_date": "2026-12-10",
-    "last_seen": "2026-12-11T01:01:56.460193+00:00",
+    "last_seen": "2026-12-11T06:21:56.675862+00:00",
     "last_state": "ok"
   },
   "mktfut.margin_total": {
@@ -204,7 +204,7 @@
     "last_error": null,
     "last_fail_date": "2026-12-10",
     "last_ok_date": "2026-12-10",
-    "last_seen": "2026-12-11T01:01:56.460193+00:00",
+    "last_seen": "2026-12-11T06:21:56.675862+00:00",
     "last_state": "ok"
   },
   "mops.insider_holdings": {
@@ -292,7 +292,7 @@
     "last_error": null,
     "last_fail_date": "2026-12-11",
     "last_ok_date": "2026-12-10",
-    "last_seen": "2026-12-11T01:01:56.460193+00:00",
+    "last_seen": "2026-12-11T06:21:56.675862+00:00",
     "last_state": "skipped"
   },
   "tdcc.shareholding": {
