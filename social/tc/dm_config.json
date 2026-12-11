@@ -1,7 +1,7 @@
 {
   "note": "頻道②「科技透明圈」留言關鍵字自動回覆設定（2026-11-08 Andy：「讀主留言我自動傳訊息功能，傳之前還會檢查是否有追蹤」）。Worker workers/tc-dm（IG 私訊）與 scripts/tc_threads_replies.py（Threads 公開回覆）都讀這個檔；改這裡、推 main 即生效（Worker 5 分鐘內會讀到新版）。",
   "legal_reviewed": true,
-  "legal_note": "2026-11-09 法遵審過，修改後可用；追蹤門檻屬未確認風險，依 Andy 指示保留，可用 follow_gate 關閉。2026-11-15 法遵再審：2nm 留言回覆、預設文字、廣達出處句改完可發（措辭「完整解說」、待遇數字固定附「出處：網友公開分享，非公司公告」）。2026-11-16 euv（曝光機）回覆文字照 2nm 已審過的同一套措辭只換標題與文章網址；tc-channel-lead 依法遵清單自查（無投資建議、估算／廠商規格有標），。2026-11-16 法遵複審：euv（曝光機）貼文、留言回覆句可發。 2026-11-16 offer（兩份 offer 怎麼比）回覆文字照 euv 已審過的同一套措辭只換標題與文章網址。 2026-11-17 yield（晶圓良率）回覆文字照 offer 已審過的同一套措辭只換標題與文章網址。 2026-11-23 依 Andy 指示（「幫我先把留言回覆改成『已經將XXX完整內容私訊您囉!~』」「Threads請他訊IG」）：IG 與 Threads 的公開回覆只改措辭成一句話（IG＝已經將「主題」完整內容私訊您囉!~；Threads＝請到 IG 私訊關鍵字），沒有新事實、不放網址；主題沿用各篇已審過的標題。 2026-11-27 法遵審過 gas（特用氣體）、pad（研磨墊）、utility（水氣電）、probe1（探針卡-1）、dicing（晶圓切割）五支貼文與回覆文字，可發（dicing 改一句市場地位措辭）。 2026-11-27 法遵審過 twequip、target、precursor、chem、parts、cleanroom、probe2、wirebond、pkgmat、flipchip、fanout、pkgequip、abf 十三支貼文與回覆文字，可發（wirebond、flipchip 文案公司句補「（公司官網）」出處）。 2026-11-27 法遵審過 wafer1、wafer2、mask1、mask2、resist1、resist2、asml、amat、lam、tel、kla 十一支貼文與回覆文字，可發（wafer2、mask1、mask2、resist1 文案市場地位句補出處；amat「答案是應用材料」改「其中一家大廠是」，網站文章結論同步）。 2026-11-28 法遵審過 abfsub（ABF 載板）、bt（BT 載板）兩支貼文、IG 私訊、Threads 回覆與網站文章，可發：無投資建議、無個股推薦或目標價，公司描述中立且標出處、市占不寫；bt「約九成出自日東紡」依頻道負責人決定保留（TrendForce、DIGITIMES 2026/2/4、Tom's Hardware 三家一致），文案、出處列、文章每處標「媒體報導（研調估計）」；「分析師認為」補「（媒體轉述）」；日東紡擴廠、台玻出貨分開標出處；文章日東紡 3.6 倍標「媒體轉述、尚未讀到原文」；abfsub 原樣通過。 2026-11-29 法遵審過系列 3 後段 glass、tester、finaltest、icdist、ccl、cufoil（貼文文案＋IG 私訊＋Threads 回覆＋網站文章）：無投資建議、無個股推薦或目標價、無股票代號，公司描述中立且標出處、市占一律不寫；tester「媒體報導公司說法」改「媒體報導、公司說法」並補測試機廠商出處標籤；finaltest「快的賣高價」改「快的分到較高等級」（無價格出處）、測試時間倍數標明為媒體轉述愛德萬執行長說法；icdist「原廠通常只接大客戶」補「（媒體報導）」；cufoil 公司句出處標籤改「媒體報導、公司說法」、「這最難」改「兩者互相拉扯」（無出處的難度排名）；glass、ccl 原樣通過，已拿掉。 2026-11-30 法遵審過 downstream（下游總覽）、mobo（AI 伺服器主機板）貼文文案＋IG 私訊＋Threads 回覆：無投資建議、無個股推薦或目標價、無股票代號，公司描述中立且標出處、市占不寫，原樣通過，已拿掉。upstream（上游總覽）未過：開場接上一支違反 lessons #104、公司句缺出處標籤，待改完複審。 2026-11-30 法遵審過 anymajor（科系）、jobshift（職缺）中午輪播文案＋私訊＋Threads 回覆（修改後可發，見 legal_pending_note）；talentgap、retention 待圖重出複審。 2026-12-11 獨立三方審過 ictype_pmic（電源管理晶片）文章與留言回覆文字（IG 私訊、Threads 回覆）：無投資建議、無保證、無股票代號出處，措辭照已審過的「完整解說」那套只換標題與網址，可發，已拿掉。",
+  "legal_note": "2026-11-09 法遵審過，修改後可用；追蹤門檻屬未確認風險，依 Andy 指示保留，可用 follow_gate 關閉。2026-11-15 法遵再審：2nm 留言回覆、預設文字、廣達出處句改完可發（措辭「完整解說」、待遇數字固定附「出處：網友公開分享，非公司公告」）。2026-11-16 euv（曝光機）回覆文字照 2nm 已審過的同一套措辭只換標題與文章網址；tc-channel-lead 依法遵清單自查（無投資建議、估算／廠商規格有標），。2026-11-16 法遵複審：euv（曝光機）貼文、留言回覆句可發。 2026-11-16 offer（兩份 offer 怎麼比）回覆文字照 euv 已審過的同一套措辭只換標題與文章網址。 2026-11-17 yield（晶圓良率）回覆文字照 offer 已審過的同一套措辭只換標題與文章網址。 2026-11-23 依 Andy 指示（「幫我先把留言回覆改成『已經將XXX完整內容私訊您囉!~』」「Threads請他訊IG」）：IG 與 Threads 的公開回覆只改措辭成一句話（IG＝已經將「主題」完整內容私訊您囉!~；Threads＝請到 IG 私訊關鍵字），沒有新事實、不放網址；主題沿用各篇已審過的標題。 2026-11-27 法遵審過 gas（特用氣體）、pad（研磨墊）、utility（水氣電）、probe1（探針卡-1）、dicing（晶圓切割）五支貼文與回覆文字，可發（dicing 改一句市場地位措辭）。 2026-11-27 法遵審過 twequip、target、precursor、chem、parts、cleanroom、probe2、wirebond、pkgmat、flipchip、fanout、pkgequip、abf 十三支貼文與回覆文字，可發（wirebond、flipchip 文案公司句補「（公司官網）」出處）。 2026-11-27 法遵審過 wafer1、wafer2、mask1、mask2、resist1、resist2、asml、amat、lam、tel、kla 十一支貼文與回覆文字，可發（wafer2、mask1、mask2、resist1 文案市場地位句補出處；amat「答案是應用材料」改「其中一家大廠是」，網站文章結論同步）。 2026-11-28 法遵審過 abfsub（ABF 載板）、bt（BT 載板）兩支貼文、IG 私訊、Threads 回覆與網站文章，可發：無投資建議、無個股推薦或目標價，公司描述中立且標出處、市占不寫；bt「約九成出自日東紡」依頻道負責人決定保留（TrendForce、DIGITIMES 2026/2/4、Tom's Hardware 三家一致），文案、出處列、文章每處標「媒體報導（研調估計）」；「分析師認為」補「（媒體轉述）」；日東紡擴廠、台玻出貨分開標出處；文章日東紡 3.6 倍標「媒體轉述、尚未讀到原文」；abfsub 原樣通過。 2026-11-29 法遵審過系列 3 後段 glass、tester、finaltest、icdist、ccl、cufoil（貼文文案＋IG 私訊＋Threads 回覆＋網站文章）：無投資建議、無個股推薦或目標價、無股票代號，公司描述中立且標出處、市占一律不寫；tester「媒體報導公司說法」改「媒體報導、公司說法」並補測試機廠商出處標籤；finaltest「快的賣高價」改「快的分到較高等級」（無價格出處）、測試時間倍數標明為媒體轉述愛德萬執行長說法；icdist「原廠通常只接大客戶」補「（媒體報導）」；cufoil 公司句出處標籤改「媒體報導、公司說法」、「這最難」改「兩者互相拉扯」（無出處的難度排名）；glass、ccl 原樣通過，已拿掉。 2026-11-30 法遵審過 downstream（下游總覽）、mobo（AI 伺服器主機板）貼文文案＋IG 私訊＋Threads 回覆：無投資建議、無個股推薦或目標價、無股票代號，公司描述中立且標出處、市占不寫，原樣通過，已拿掉。upstream（上游總覽）未過：開場接上一支違反 lessons #104、公司句缺出處標籤，待改完複審。 2026-11-30 法遵審過 anymajor（科系）、jobshift（職缺）中午輪播文案＋私訊＋Threads 回覆（修改後可發，見 legal_pending_note）；talentgap、retention 待圖重出複審。 2026-12-11 獨立三方審過 type_power（電源管理晶片）文章與留言回覆文字（IG 私訊、Threads 回覆）：無投資建議、無保證、無股票代號出處，措辭照已審過的「完整解說」那套只換標題與網址，可發，已拿掉。",
   "keywords": [
     "透明"
   ],
@@ -339,7 +339,7 @@
     "type_ai": [
       "AI晶片"
     ],
-    "ictype_pmic": [
+    "type_power": [
       "電源晶片"
     ],
     "ictype_mcu": [
@@ -531,7 +531,7 @@
       "ic_bringup": "謝謝留言！「第一批晶片回來，會直接量產嗎？點亮、除錯、改版」完整解說放在這：https://liguligu-puipui.com/#article/2027-02-01-tech-ic-bringup",
       "ic_massprod": "謝謝留言！「過關之後，怎麼大量生產？放行量產與設計服務統包」完整解說放在這：https://liguligu-puipui.com/#article/2027-02-02-tech-ic-mass",
       "type_ai": "謝謝留言！「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整解說放在這：https://liguligu-puipui.com/#article/2027-02-04-tech-ictype-gpu",
-      "ictype_pmic": "謝謝留言！「把一路電分成各零件要的電壓」完整解說放在這：https://liguligu-puipui.com/#article/2027-02-05-tech-ictype-pmic",
+      "type_power": "謝謝留言！「把一路電分成各零件要的電壓」完整解說放在這：https://liguligu-puipui.com/#article/2027-02-05-tech-ictype-pmic",
       "ictype_mcu": "謝謝留言！「家電裡的小電腦」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-mcu",
       "ictype_ddi": "謝謝留言！「螢幕背後的指揮」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-ddi",
       "ictype_net": "謝謝留言！「讓裝置互相講話：上網和傳輸用的晶片」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-net",
@@ -883,7 +883,7 @@
       "type_ai": [
         "已經將「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-02-04-tech-ictype-gpu"
       ],
-      "ictype_pmic": [
+      "type_power": [
         "已經將「把一路電分成各零件要的電壓」完整資訊給你囉～https://liguligu-puipui.com/#article/2027-02-05-tech-ictype-pmic"
       ],
       "ictype_mcu": [
