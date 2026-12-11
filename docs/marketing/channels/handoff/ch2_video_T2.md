@@ -9,3 +9,6 @@
 - 12-11 下午更新：A 段雙審過（r2）；B 段結構 r2 過、視覺 r3 過（標籤壓件連兩輪→ videos/tech-type-ai/label-object-check.mjs 已校準）。C 段 s6 封裝爆炸 r1 雙審未過、製作中（9 件分 3 組標名、3D 同幀描邊、補組回畫面、構圖）；標名做法偏離 Andy 字面已報主控。
 - AI-Mp4 main `.github/workflows/tech-checks.yml`（d77ec6a）：四關卡＋抽幀＋拼圖，輸出推 `ci/frames/<slug>-<run>`，容器 `git fetch --depth 1 origin ci/frames/<slug>-<n> && git archive FETCH_HEAD | tar -x -C <dir>` 取圖（artifact 下載網域被擋）。
 - 子代理：製作 C 段起為新代理；審查＝mechanical-engineer、art-director 各一（可續用或重派，交代讀 chk/*.md）。下一段 D s7 供電電路＋液冷、E s8–s9、F s10–s11＋片尾卡。
+- 12-11 傍晚更新：A s1、B s2–s5、C s6 雙審全過；D s7（供電多相電路＋冷板液冷）結構 r1 過、視覺 r2 過，待結構確認迴路閉合（bc56ec2）。下一段 E s8–s9（訂製晶片＋光纖光子＋創意／世芯 LOGO：public/logos/guc.png、alchip.svg）、F s10–s11＋片尾卡（懸念電壓表、冷熱通道氣流、留言「AI晶片」、下一集電源晶片）。
+- tech-checks 結果分支已改 ci/frames/<slug>-<run_id>（main 0cc4c2a），README 首行核 run_id／sha。label-object-check.mjs 含壓件／引線穿件（已校準）／被遮／--gap 頁首空白；標籤實際幀數以念完那幀計，全片 ≥45。
+- 交件六點表③須標 ⚠️：s6 逐件標名改 9 件 3 組（主控 12-11 同意，不先問 Andy）。
