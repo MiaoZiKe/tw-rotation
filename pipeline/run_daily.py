@@ -83,6 +83,12 @@ def step(name: str, fn, *args, **kwargs):
     err = (getattr(df, "attrs", None) or {}).get("error") if df is not None else None
     if err:
         RESULT["steps"][name]["error"] = str(err)[:500]
+    # 資料日（2026-12-11）：來源自己知道「這批資料是哪一天的」就掛 attrs["date"]，來源健康的 last_ok_date 以它為準。
+    # 以前一律拿本輪 trade_date（價量日）：18:46 那輪價量還是 T-1（12-10），但 mis 分時已是 12-11、optivx 湖也已到 12-11，
+    # last_ok_date 就被拖在 12-10，監工誤判「來源停在昨天」。
+    _dd = (getattr(df, "attrs", None) or {}).get("date") if df is not None else None
+    if _dd:
+        RESULT["steps"][name]["date"] = str(_dd)[:10]
     skipped = (getattr(df, "attrs", None) or {}).get("skipped") if df is not None else None
     if rows == 0 and skipped and not err:
         # 2026-11-06 資料維修：「這一輪本來就不用抓」（湖裡已有、窗內都處理過、資料源還沒出）不是失敗。
@@ -186,6 +192,14 @@ def _tape_step() -> pd.DataFrame:
         if "tape.collect" not in RESULT["empty"]:
             RESULT["empty"].append("tape.collect")
         RESULT["steps"]["tape.collect"]["dates_pending"] = pending
+        # 2026-12-11 誤報根因：Worker 的 /tape 對「今天／昨天」常常傍晚還回 404（tape-lake 隔天清晨才撿到，12-10 就這樣，
+        # 湖裡最後也是 src=tape 而非重建）。落在寬限期（< REBUILD_AFTER_DAYS 天）的待補日，是「還在等、之後會補」，
+        # 不是失敗：步驟記 ok+skipped，來源健康不累計；仍留在 empty／dates_pending 讓資料狀態亮黃燈。
+        # 超過寬限仍補不到（Yahoo 重建也失敗）才算真失敗。
+        grace = [d for d in pending if (now.date() - datetime.strptime(d, "%Y%m%d").date()).days < tape.REBUILD_AFTER_DAYS]
+        if len(grace) == len(pending) and not RESULT["steps"].get("tape.collect", {}).get("error"):
+            RESULT["steps"]["tape.collect"]["ok"] = True
+            RESULT["steps"]["tape.collect"]["skipped"] = f"Worker KV 尚無 {','.join(grace)}，寬限期內等後續輪／tape-lake 補抓"
     elif "tape.collect" in RESULT["empty"]:
         RESULT["empty"].remove("tape.collect")
     if not pending and _tp.empty and not RESULT["steps"].get("tape.collect", {}).get("error"):
@@ -616,6 +630,8 @@ def collect_index_minute() -> pd.DataFrame:
     if not df.empty:
         RESULT["index_minute_days"] = {
             str(s): sorted({str(t)[:10] for t in g["ts"]}) for s, g in df.groupby("symbol")}
+        # 資料日取檔內每一筆時間的最大值（不是執行當下、也不是價量日），給來源健康的 last_ok_date 用
+        df.attrs["date"] = max(str(t)[:10] for t in df["ts"])
     return df
 
 

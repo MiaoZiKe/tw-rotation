@@ -89,3 +89,20 @@ def test_mis_盤後三檔都空_仍記失敗(monkeypatch, _clean):
     _patch_mis_empty(monkeypatch, AFTER)
     run_daily.step("mis.index_minute", run_daily.collect_index_minute)
     assert run_daily.RESULT["steps"]["mis.index_minute"]["ok"] is False
+
+
+# ---------------------------------------------------------------- last_ok_date 以資料日為準（12-11 晚間修）
+def test_optivx_湖已到今天_回報資料日():
+    out = optivx.daily_update(today=date(2026, 12, 11), fetch=lambda s, e: [], last="2026-12-11", now=AFTER)
+    assert out.attrs["skipped"] and out.attrs["date"] == "2026-12-11"
+
+
+def test_step帶出來源的資料日_health用它而非價量日(monkeypatch):
+    from pipeline.util import source_health
+    monkeypatch.setattr(run_daily, "RESULT", {"steps": {}, "errors": [], "empty": []})
+    df = pd.DataFrame()
+    df.attrs["skipped"] = "湖裡已有"
+    df.attrs["date"] = "2026-12-11"
+    run_daily.step("x.src", lambda: df)
+    h = source_health.update({}, run_daily.RESULT["steps"], "2026-12-10")   # 價量日還停在 T-1
+    assert h["x.src"]["last_ok_date"] == "2026-12-11"

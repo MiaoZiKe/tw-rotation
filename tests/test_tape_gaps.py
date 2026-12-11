@@ -110,3 +110,20 @@ def test_meta_payload帶出tape_rebuilt(monkeypatch, tmp_path):
     m = bp.meta_payload("2026-11-05", 10)
     assert m["tape_rebuilt"][0]["date"] == "2026-10-28"
     assert m["last_run_errors"] == [] and m["last_run_empty"] == []
+
+
+# ---- 2026-12-11：寬限期內 Worker 尚無的日子不算失敗（source_health 不累計），過寬限才算 ----
+def test_寬限期內待補日記ok加skipped且仍亮黃燈(monkeypatch):
+    from datetime import timedelta
+    today = NOW.strftime("%Y%m%d")
+    r = _run_tape(monkeypatch, miss=[today], trade=[today], complete=[])
+    st = r["steps"]["tape.collect"]
+    assert st["ok"] is True and st.get("skipped")
+    assert "tape.collect" in r["empty"] and st["dates_pending"] == [today]
+
+
+def test_超過寬限仍補不到記失敗(monkeypatch):
+    from datetime import timedelta
+    old = (NOW - timedelta(days=tape.REBUILD_AFTER_DAYS + 3)).strftime("%Y%m%d")
+    r = _run_tape(monkeypatch, miss=[old], trade=[old], complete=[])
+    assert r["steps"]["tape.collect"]["ok"] is False

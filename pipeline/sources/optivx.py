@@ -48,6 +48,7 @@ def daily_update(today: date | None = None, fetch=None, last: str | None = None,
         # （2026-11-11 optivx.daily 假紅：11-10 18:30 那輪 runner 的 UTC 日期＝11-10，湖已有 11-10）。
         out = pd.DataFrame()
         out.attrs["skipped"] = f"湖裡已到 {last}（今天 {today}），窗內已處理過，不用再抓"
+        out.attrs["date"] = last      # 資料日＝湖裡最後一天；來源健康的 last_ok_date 才不會被價量日（T-1）拖住
         return out
     # 來源規矩：失敗回空、不拋例外（拋了會被 run_daily 記成錯誤、整輪變紅）；原因掛在 attrs["error"]
     try:
@@ -69,6 +70,8 @@ def daily_update(today: date | None = None, fetch=None, last: str | None = None,
         out.attrs["skipped"] = f"盤前或休市：FinMind 回 {len(rows)} 列但正式場次還沒算得出（{start}～{today}）"
     elif out.empty:
         out.attrs["error"] = f"FinMind 回 {len(rows)} 列但算不出隱含波動率（欄位或契約月份可能改了）"
+    elif "date" in out.columns:
+        out.attrs["date"] = str(out["date"].max())[:10]
     return out
 
 
