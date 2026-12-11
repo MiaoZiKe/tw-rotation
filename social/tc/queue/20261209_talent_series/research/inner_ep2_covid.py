@@ -72,7 +72,8 @@ PICK = {"ic": ["3006", "8016", "2379", "2454", "3034", "4961", "4919", "2458", "
         "eq": ["3131", "2467", "6196", "3583", "3413"],
         "sys": ["2377", "2353", "2357", "2317", "2382"]}
 STAR = {"3034", "4961", "3592"}
-LATE = {"3592": 2022}   # Andy 12-11：瑞鼎 2022 上市，畫 2022 單點
+LATE = {"3592": 2022}
+DBG = None   # Andy 12-11：瑞鼎 2022 上市，畫 2022 單點
 
 # ---------------------------------------------------------------- LOGO（不加框）
 R = K.REPO
@@ -350,29 +351,48 @@ def rank_page(title, rows, key, name):
     return fx
 
 
+def unwrap(ring):
+    """跨國際換日線的環：沿邊界逐點接續經度（不跳 360），再加一份 −360 副本補回換日線另一側。
+    12-11 教訓：不可整塊依正負號搬移，否則亞非歐大陸的西非、西歐會被搬錯（印度因此漏畫）。"""
+    out, off = [], 0
+    for k, (lo, la) in enumerate(ring):
+        if k and lo + off - out[-1][0] > 180:
+            off -= 360
+        elif k and lo + off - out[-1][0] < -180:
+            off += 360
+        out.append((lo + off, la))
+    if not any(abs(p[0] - q[0]) > 180 for p, q in zip(ring, ring[1:])):
+        return [out]
+    return [out, [(lo - 360, la) for lo, la in out], [(lo + 360, la) for lo, la in out]]
+
+
 def world_map(pg, box, name="地圖"):
     """Andy 12-11：上方改全球地圖，各地箭頭都指向台灣。點陣地圖（world-atlas 110m，Natural Earth 公有領域）。"""
     from PIL import ImageDraw
     x0, y0, x1, y1 = box
     pg.d.rounded_rectangle(box, 28, fill=K.BLUE_L)
     pg.reg(name, "page", box)
-    L0, L1, A0, A1 = -128, 162, -52, 70           # 經度、緯度範圍
+    L0, L1, A0, A1 = -180, 180, -58, 84     # Andy 12-11：地圖要完整（全經度）           # 經度、緯度範圍
     pad = 18
     mw, mh = x1 - x0 - 2 * pad, y1 - y0 - 2 * pad
     P = lambda lon, lat: (x0 + pad + (lon - L0) / (L1 - L0) * mw, y0 + pad + (A1 - lat) / (A1 - A0) * mh)
     mask = Image.new("L", (int(mw) + 2 * pad, int(mh) + 2 * pad), 0)
     md = ImageDraw.Draw(mask)
     for ring in json.load(open(HERE / "world_land_110m.json")):
-        if any(abs(p[0] - q[0]) > 180 for p, q in zip(ring, ring[1:])):
-            # 跨國際換日線（歐亞大陸東端、斐濟）：把另一側經度搬到同一側，避免整塊漏畫或拉出橫線
-            east = sum(lo for lo, _ in ring) / len(ring) > 0
-            ring = [((lo + 360 if east and lo < 0 else lo - 360 if not east and lo > 0 else lo), la) for lo, la in ring]
-        md.polygon([(P(lo, la)[0] - x0, P(lo, la)[1] - y0) for lo, la in ring], fill=255)
+        for rg in unwrap(ring):
+            md.polygon([(P(lo, la)[0] - x0, P(lo, la)[1] - y0) for lo, la in rg], fill=255)
+    # Andy 12-11：紅色＝疫情最嚴重地區（美、俄、巴西、墨西哥、印度；美聯社 2021-11 報導五國合占全球病歿約一半）
+    red = Image.new("L", mask.size, 0)
+    rdw = ImageDraw.Draw(red)
+    for ring in json.load(open(HERE / "covid_hit5_110m.json")):
+        for rg in unwrap(ring):
+            rdw.polygon([(P(lo, la)[0] - x0, P(lo, la)[1] - y0) for lo, la in rg], fill=255)
     step, rd = 11, 3.6
     for yy in range(int(y0 + pad), int(y1 - pad), step):
         for xx in range(int(x0 + pad), int(x1 - pad), step):
             if mask.getpixel((xx - x0, yy - y0)):
-                pg.d.ellipse((xx - rd, yy - rd, xx + rd, yy + rd), fill=(178, 196, 222))
+                hot = red.getpixel((xx - x0, yy - y0))
+                pg.d.ellipse((xx - rd, yy - rd, xx + rd, yy + rd), fill=(226, 74, 74) if hot else (178, 196, 222))
     tx, ty = P(121, 23.7)
     srcs = [("美國", -98, 38, -0.30), ("歐洲", 10, 48, -0.25), ("印度", 78, 21, -0.25), ("日本", 139, 37, 0.45)]
     for k, (nm, lo, la, bend) in enumerate(srcs):
@@ -394,7 +414,12 @@ def world_map(pg, box, name="地圖"):
         lab_anchor = {"美國": "mt", "歐洲": "mt", "印度": "rm", "日本": "mb"}[nm]
         oy = {"mb": -14, "lb": -12, "mt": 14, "rm": 0}[lab_anchor]
         ox = {"lb": 12, "rm": -16}.get(lab_anchor, 0)
-        K.T(pg, (sx + ox, sy + oy), nm + " 封城", 30, 900, SUB, f"{name}源{k}", name, lab_anchor, num=0)
+        lx, ly = sx + ox, sy + oy
+        w = K.tw(nm + " 封城", 30, 900)
+        bx = {"m": lx - w / 2, "r": lx - w, "l": lx}[lab_anchor[0]]
+        by = {"t": ly, "b": ly - 40, "m": ly - 20}[lab_anchor[1]]
+        pg.d.rounded_rectangle((bx - 8, by - 2, bx + w + 8, by + 40), 10, fill=(255, 255, 255))
+        K.T(pg, (lx, ly), nm + " 封城", 30, 900, INK, f"{name}源{k}", name, lab_anchor, num=0)
     # Andy 12-11：台灣不能被圓點蓋住 → 畫出台灣島形（放大 2.4 倍示意）＋外圈空心環
     TW = [(121.0, 25.3), (121.6, 25.3), (122.0, 25.0), (121.9, 24.6), (121.6, 24.0), (121.4, 23.1), (120.9, 22.3),
           (120.7, 21.9), (120.6, 22.5), (120.2, 23.0), (120.1, 23.6), (120.4, 24.4), (120.8, 24.9)]
@@ -418,6 +443,10 @@ def world_map(pg, box, name="地圖"):
         draw_icon(pg, ic, cx0 + 12, y1 - 90, 56, f"產品{k}")
         K.T(pg, (cx0 + 12 + 56 + 10, (cb[1] + cb[3]) / 2), lab, 30, 900, INK, f"產品{k}字", f"產品{k}", "lm", num=0)
         cx0 = cb[2] + 12
+    lg = (cx0 + 14, y1 - 62)
+    pg.d.ellipse((lg[0], lg[1] - 9, lg[0] + 18, lg[1] + 9), fill=(226, 74, 74))
+    pg.reg(f"{name}圖例點", name, (lg[0], lg[1] - 9, lg[0] + 18, lg[1] + 9))
+    K.T(pg, (lg[0] + 28, lg[1]), "疫情最嚴重", 30, 900, (200, 50, 50), f"{name}圖例", name, "lm", num=0)
 
 
 def export_line(pg, box, name="出口"):
