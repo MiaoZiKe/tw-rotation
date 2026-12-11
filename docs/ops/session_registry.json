@@ -217,7 +217,8 @@
    "next_video_branch_rule": "AI-Mp4 main 與製作分支無共同祖先，配音修正不併 main；IC-9 起一律從 AI-Mp4 claude/tech-ic-bringup 最新（28fd7afa）開分支",
    "carousel_room_rule": "12-09 Andy：輪播室做到該輪播完成且 Andy 說 OK 才交棒；未完成前超出上限先回報問 Andy，不自行換棒",
    "model": "opus",
-   "video_parallel_rule": "Andy 12-11「影片製作可以開3個多工下去 並且 做完一個才能關閉 再開下一個 超出上限提醒就好」：影片室最多 3 間，關一室補開下一支（T-3 電源晶片起）"
+   "video_parallel_rule": "Andy 12-11「影片製作可以開3個多工下去 並且 做完一個才能關閉 再開下一個 超出上限提醒就好」：影片室最多 3 間，關一室補開下一支（T-3 電源晶片起）",
+   "handover_hold": "Andy 12-11「本室前文已約 23 萬 等到以下影片做完 才可以切換」：IC-9、T-1、T-2 交件無退件前不換棒、不受 25 萬線"
   },
   "④頻道主控": {
    "session_id": "session_018gakVSegDHFfZ7wiJzysMT",
