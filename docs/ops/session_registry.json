@@ -107,7 +107,8 @@
       "children": {
         "②IC-8 製作第八棒": "session_018gakVV6He27WwDB6DW8ysk（12-07 Andy 核准「IC-8 核准 先這樣 剩下的下週做」；配音修正 28fd7afa 已完成；無退件，待總主控確認封存規則後封存）",
         "②輪播第六棒（新主題 A）": "session_018gakVSN741DmcvBHNCN1cm（12-10 00:20 開，opus；Andy 令：非本科跨科技業人口變化、半導體帶動就業；不可與第五棒人才系列重複；交接 ch2_carousel_A_20261210.md；做完 Andy 說 OK 才關）",
-        "②輪播第七棒（新主題 B）": "session_018gakVR6nYLU89vnUuGSFP9（12-10 00:20 開，opus；Andy 令：房價物價通膨 vs 薪資、公司規模成長 vs 員工薪資成長；交接 ch2_carousel_B_20261210.md；做完 Andy 說 OK 才關）"
+        "②輪播第七棒（新主題 B）": "session_018gakVR6nYLU89vnUuGSFP9（12-10 00:20 開，opus；Andy 令：房價物價通膨 vs 薪資、公司規模成長 vs 員工薪資成長；交接 ch2_carousel_B_20261210.md；做完 Andy 說 OK 才關）",
+        "②影片 IC-9 製作室": "session_018gakVR3QdcxtvP9Rqndpye（12-11 10:05 開，opus；Andy 12-11「影片幫我安排繼續做」＋六點：開頭接續＋3S 鉤子、結尾預告、爆炸解析圖、電路圖、運作畫面生動、水空氣電電漿光子物理正確；每段落獨立審查 CHK；先做 IC-8 入佇列；一支一室做到交件無退件才關；用量監工 trig_014UpLCtfWM12N41D7fWGCpT 已開）"
       },
       "triggers": {
         "trig_018L8wvYGd3dKeTHe1bx2CfQ": "②發文監工 17:47／18:47／22:47",
