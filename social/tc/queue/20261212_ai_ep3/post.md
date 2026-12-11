@@ -1,8 +1,8 @@
 ---
 channel: tc
-status: draft
-scheduled_at: 2099-12-31T12:00+08:00
-weekday: 四
+status: approved
+scheduled_at: 2026-12-12T12:00+08:00
+weekday: 六
 platforms: ig, threads
 images: 1_cover.jpg, 2_why_ai.jpg, 3_ai.jpg, 4_hiring.jpg, 5_ic_design.jpg, 6_foundry.jpg, 7_equipment.jpg, 8_system.jpg, 9_next.jpg
 title: 近年台灣科技發展 EP3：AI 新世代，誰在搶人？
