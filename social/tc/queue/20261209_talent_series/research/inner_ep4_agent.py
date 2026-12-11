@@ -20,9 +20,10 @@ sys.path.insert(0, str(HERE))
 import inner_v3_kit as K
 import inner_ep2_covid as E2
 import inner_ep3_ai as E3     # 匯入時會套 EP3 設定，下面全部覆寫成 EP4
+import ep4_bonus_page as BP   # Andy 12-11 新增：AI 受惠公司分紅與年薪成長頁
 
 OUT = K.REPO / "social" / "tc" / "queue" / "20261213_agent_ep4"
-TOTAL, EP = 9, 4
+TOTAL, EP = 10, 4
 Y1, Y2 = 2024, 2025
 E3.Y1, E3.Y2 = Y1, Y2
 
@@ -117,7 +118,8 @@ PAGES = [
     ("6_cooling_power.jpg", E2.rank_page("散熱與電源：整櫃受惠五家", COOL, "cool", "散熱"), True),
     ("7_pcb_optical.jpg", E2.rank_page("高速傳輸：板子與光通訊五家", LINK, "link", "傳輸"), True),
     ("8_system.jpg", E2.rank_page("AI 伺服器組裝：四家", SYS, "sys", "系統"), True),
-    ("9_end.jpg", p9_end, False),
+    ("9_bonus.jpg", BP.page, True),
+    ("10_end.jpg", p9_end, False),
 ]
 
 

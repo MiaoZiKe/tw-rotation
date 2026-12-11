@@ -397,7 +397,12 @@
    ]
   ]
  },
- "9_end.jpg": {
+ "9_bonus.jpg": {
+  "overlap": 0,
+  "numbers": 28,
+  "min_font": 30
+ },
+ "10_end.jpg": {
   "overlap": 0,
   "numbers": 0,
   "min_font": 30

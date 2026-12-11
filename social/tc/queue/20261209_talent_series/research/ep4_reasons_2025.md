@@ -30,3 +30,6 @@
 - 緯穎排除：2025 母公司非主管申報人數 4,210→1,296；2025-03-28 公告台南分公司分割由子公司緯穎智造受讓（推論人員移出母公司，非裁員，未見明文）。
 - 合計口徑：19 家 255.4→296.0 萬元 +15.9%、人數 126,913→140,056 +10.4%；科技業 836 家（兩年都有申報）+9.8%、人數 +2.1%。
 - 不寫：Agent 與伺服器出貨的量化連結（查無）、Sora（2026 已關閉）。
+
+## 第 9 頁：分紅與年薪（Andy 12-11 新增）
+期間 2023→2025（鴻海 2022 年度分紅查無，取同期間）。分紅＝員工酬勞總額（億元）：台積電 1,001.81→2,061.46（業績獎金＋分紅合計，https://technews.tw/?p=1187067 、https://money.udn.com/money/story/5607/9321760 ，高）；緯穎 8.0→35.0（股東會議事錄原文，https://www.wiwynn.com/hubfs/Investors/Shareholders_Services/2026_Minutes_CN.pdf ，高）；技嘉 5.89→12.03（議事錄，https://www.gigabyte.com/FileUpload/TW/SiteMap/82/images/MeetingReport-115-3.pdf ，高）；鴻海 82.66→117.52（https://www.nownews.com/news/6439562 、https://www.peoplenews.tw/?p=58307 ，中）。廣達、緯創：三輪搜尋查無董事會決議金額（缺 MOPS／年報；wistron.com 本環境連不上）。年薪＝非主管平均（CSV）；緯穎 2025 人數口徑變不比。
