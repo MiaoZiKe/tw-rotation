@@ -1,0 +1,24 @@
+🔧 上一集投片了，第一批晶片回來，會直接量產嗎？
+
+答案：很少。
+
+晶片回來，設計公司先做的事是通電：把晶片放上測試板，接上電源，看它動不動，這一步叫點亮。像新車原型第一次發動，燈亮了、有電流，只代表可以開始檢查。
+
+接著跑各種程式，把實際量到的結果跟電腦模擬對一對，像考完試對答案，哪裡不一樣，就是毛病，這叫除錯。
+
+找到毛病，就回頭改設計、再投片一次。新版的名字通常往上加一格，從 A0 變 A1：小問題常只改上面幾層連線的光罩，大問題就得整套重做。命名方式各家不同，這裡說的是常見叫法。
+
+改版有多常見？Wilson Research Group 2024 年的晶片功能驗證調查，受訪的晶片專案只有 14% 第一版就成功。所以改版是常態，不是失敗。
+
+留言「改版」，我把完整解說傳給你
+
+—
+出處（查證截至 2026/12/11）：
+・第一版成功比例 14%＝Wilson Research Group 調查（與 Siemens EDA 合作發布）〈2024 IC/ASIC Functional Verification Trend Report〉https://verificationacademy.com/topics/planning-measurement-and-analysis/wrg-industry-data-and-trends/2024-siemens-eda-and-wilson-research-group-ic-asic-functional-verification-trend-report/
+・同一調查的作者說明＝Siemens Verification Horizons 部落格 https://blogs.sw.siemens.com/verificationhorizons/2025/09/03/why-first-silicon-success-is-getting-harder-for-system-companies
+・A0、A1 版本命名、小改只動金屬層＝WikiChip〈Stepping〉https://en.wikichip.org/wiki/stepping
+・點亮先查電源、時脈、重置＝CHIPKIT 論文 https://arxiv.org/pdf/2001.04504
+・新車發動、考試對答案、稿子重印是我們的比喻
+本文僅說明產業分工，非投資建議。影片為示意動畫，非實際比例。
+
+#科技透明圈 #晶片除錯 #改版 #點亮 #IC設計 #晶片 #半導體 #半導體工程師 #科技業 #WilsonResearchGroup #semiconductor

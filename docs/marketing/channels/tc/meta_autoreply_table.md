@@ -65,7 +65,7 @@
 | 5 | ic_layout | 晶片排線（保留「拉線」） | 謝謝留言！「把藍圖排成電路圖：擺位置、拉線」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-layout | 🆕🕒⚖️ |
 | 6 | ic_signoff | 驗屋 | 謝謝留言！「交件前最後驗收：驗屋，順便預留體檢孔」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-signoff | 🆕🕒⚖️ |
 | 7 | ic_tapeout | 投片 | 謝謝留言！「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-tapeout | 🆕🕒⚖️ |
-| 8 | ic_bringup | 點亮 | 謝謝留言！「第一批晶片回來：點亮、找問題、改版」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-bringup | 🆕🕒⚖️ |
+| 8 | ic_bringup | 改版（保留「點亮」） | 謝謝留言！「第一批晶片回來，會直接量產嗎？點亮、除錯、改版」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-bringup | 🆕🕒⚖️ |
 | 9 | ic_mass | 量產 | 謝謝留言！「放行量產：哪幾關可以整包交給別人做」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-mass | 🆕🕒⚖️ |
 
 ### IC 種類 T-1～T-8（全部🆕新訂、尚未擬稿、無文章）

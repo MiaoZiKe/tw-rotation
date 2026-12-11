@@ -1,0 +1,20 @@
+【主文】
+🔧 上一集投片了，第一批晶片回來，會直接量產嗎？答案：很少。
+
+先通電：晶片放上測試板，接上電源，看它動不動，這叫點亮，像新車原型第一次發動，燈亮了只代表可以開始檢查。
+
+接著跑各種程式，跟電腦模擬對答案，哪裡不一樣就是毛病，這叫除錯。找到毛病就回頭改設計、再投片，版本從 A0 變 A1：小問題常只改上面幾層連線，大問題整套重做（常見叫法，各家不同）。
+
+Wilson Research Group 2024 年的晶片驗證調查，受訪專案只有 14% 第一版就成功，改版是常態，不是失敗。
+
+留言「改版」，我把完整解說回覆給你
+
+#半導體
+
+【第 1 則留言】
+出處（查證截至 2026/12/11）：
+・Wilson Research Group 2024 功能驗證調查（與 Siemens EDA 合作發布），作者說明 https://blogs.sw.siemens.com/verificationhorizons/2025/09/03/why-first-silicon-success-is-getting-harder-for-system-companies
+・WikiChip〈Stepping〉https://en.wikichip.org/wiki/stepping
+・CHIPKIT 論文 https://arxiv.org/pdf/2001.04504
+・新車發動、考試對答案、稿子重印是我們的比喻
+本文僅說明產業分工，非投資建議。影片為示意動畫，非實際比例。

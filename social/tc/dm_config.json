@@ -329,6 +329,7 @@
       "投片"
     ],
     "ic_bringup": [
+      "改版",
       "點亮"
     ],
     "ic_mass": [
@@ -531,7 +532,7 @@
       "ic_layout": "謝謝留言！「把藍圖排成電路圖：擺位置、拉線」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-layout",
       "ic_signoff": "謝謝留言！「電路圖排好了，還要驗什麼？簽核四項，再預留檢修孔」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-signoff",
       "ic_tapeout": "謝謝留言！「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-tapeout",
-      "ic_bringup": "謝謝留言！「第一批晶片回來：點亮、找問題、改版」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-bringup",
+      "ic_bringup": "謝謝留言！「第一批晶片回來，會直接量產嗎？點亮、除錯、改版」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-bringup",
       "ic_mass": "謝謝留言！「放行量產：哪幾關可以整包交給別人做」完整解說放在這：https://liguligu-puipui.com/#article/tech-ic-mass",
       "ictype_soc": "謝謝留言！「手機的大腦：一顆晶片塞進整支手機」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-soc",
       "ictype_gpu": "謝謝留言！「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-gpu",
@@ -878,7 +879,7 @@
         "已經將「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-tapeout"
       ],
       "ic_bringup": [
-        "已經將「第一批晶片回來：點亮、找問題、改版」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-bringup"
+        "已經將「第一批晶片回來，會直接量產嗎？點亮、除錯、改版」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-bringup"
       ],
       "ic_mass": [
         "已經將「放行量產：哪幾關可以整包交給別人做」完整資訊給你囉～https://liguligu-puipui.com/#article/tech-ic-mass"
