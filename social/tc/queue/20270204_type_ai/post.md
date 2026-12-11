@@ -1,13 +1,12 @@
 ---
 channel: tc
-status: draft
-andy_approved: 2026-12-11「T-2 核准可以準備發布」（②主控室，對象 v3-preview md5 80d2fcaf）
-blocked_by: 成片畫面出處列約 2～40 秒寫「research.md」（內部檔名，#7），需只重渲染畫面（配音不動）並經 Andy 同意換片（#155）；見 review_art.md
+status: approved
+andy_approved: 2026-12-11「T-2 核准可以準備發布」＋「用第四版 T-2 排 02-04」（②主控室，成片 v4 md5 c41b0eb9）
 scheduled_at: 2027-02-04T18:00+08:00
 weekday: 四
 platforms: ig, threads
 media: video
-video: tech-type-ai.mp4
+video: tech-type-ai.v4.mp4
 images: cover.jpg
 title: 科技透明圈影片：AI 為何用顯示卡？同時做幾千件小事（IC 種類第 2 集）
 hook_type: 問句
