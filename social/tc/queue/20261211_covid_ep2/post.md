@@ -22,3 +22,13 @@ dm_keyword:
 ・+24%：四環節前十名 40 家非主管薪資中位數平均 122.3→152.1 萬（公開資訊觀測站，本站計算，高）
 ・3.7 份、14.8%：104 2021Q4 半導體求供比、商管背景求職者占比 https://blog.104.com.tw/104data-semiconductor-arts-job/ （原文，高）
 ・非本科「上升多少人」：104 兩篇原文皆無年增，查無，只放占比。
+
+## 原因句出處（12-11 退件改版，研究員查證；多為搜尋摘要＝信心中）
+・驅動 IC 缺貨原因：遠距拉高 IT 面板用量、8 吋產能被 CIS、PMIC 排擠 https://finance.technews.tw/2020/12/30/8in-wafer-2021-lddi/ （原文，高）
+・DDR3 缺貨：三星、海力士退出 DDR3 轉產 https://technews.tw/2021/03/09/the-average-price-of-ddr3-4gb-has-risen-by-nearly-7percent/ （中）
+・顯示卡：宅在家遊戲＋挖礦 https://technews.tw/2021/02/17/cryptocurrencies-gpu-motherboard/ （中）
+・台積電酬勞 712 億 https://finance.technews.tw/2022/02/15/tsmcs-board-of-directors-approves-employee-performance-bonuses-and-dividends-in-2021/ （原文，高）；聯電兩度調價、營收 +20.47% https://finance.technews.tw/2022/01/06/umc-has-a-bumper-harvest-in-2021/ ；世界先進純益 +87.44% https://finance.technews.tw/2022/02/11/vis-2021-financial-report/ ；漢磊營收 +26.6% https://finance.technews.tw/2022/01/10/episil-3707-202112-financial-report/
+・瑞鼎：2021 EPS 65.09 元、平均薪資 611.9 萬上市第一（證交所公布，工商時報 600759、數位時代 69683 摘要，中）；2022 上市，觀測站無 2020～2021 非主管值，所以只放原因框不畫啞鈴。
+・設備：帆宣 +37.2%、弘塑 +47%、志聖 +40%、辛耘 +31%、京鼎 +23%（2021 營收，technews／旺得富摘要，中）
+・系統：微星 +37.8%（資料湖月營收）、宏碁 +15%、華碩 +30%、廣達筆電 7,530 萬台 +25.9% https://finance.technews.tw/2022/01/07/quanta-wistron-fr-202112/ （中）
+・天鈺 2021 營收 229 億、+110%（旺得富 2022-01-10，中）

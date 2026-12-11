@@ -17,7 +17,7 @@
  },
  "4_ic_design.jpg": {
   "overlap": 0,
-  "numbers": 46,
+  "numbers": 41,
   "min_font": 30,
   "num_limit": "放寬（啞鈴圖）",
   "rows": [
@@ -71,7 +71,7 @@
    },
    {
     "code": "3034",
-    "name": "聯詠",
+    "name": "聯詠★",
     "salary_y1": 273.2,
     "salary_y2": 401.8,
     "salary_chg": "+47%",
@@ -83,7 +83,7 @@
    },
    {
     "code": "4961",
-    "name": "天鈺",
+    "name": "天鈺★",
     "salary_y1": 136.5,
     "salary_y2": 183.6,
     "salary_chg": "+35%",
@@ -116,30 +116,6 @@
     "people_chg": "±0%",
     "label_gap_px": 214.67267194744977,
     "logo": "social/tc/queue/20261209_talent_series/logo_user/2458_elan_andy.png"
-   },
-   {
-    "code": "3443",
-    "name": "創意",
-    "salary_y1": 170.5,
-    "salary_y2": 185.6,
-    "salary_chg": "+9%",
-    "people_y1": 601,
-    "people_y2": 644,
-    "people_chg": "+7%",
-    "label_gap_px": 221.63474690880992,
-    "logo": "data/logos/3443.png"
-   },
-   {
-    "code": "8299",
-    "name": "群聯",
-    "salary_y1": 233.2,
-    "salary_y2": 217.6,
-    "salary_chg": "−7%",
-    "people_y1": 1921,
-    "people_y2": 2403,
-    "people_chg": "+25%",
-    "label_gap_px": 191.49591383307575,
-    "logo": "data/logos/8299.png"
    }
   ],
   "min_label_gap_px": 27.1875,
@@ -147,33 +123,43 @@
    [
     "晶豪科",
     "利基記憶體",
-    "利基型 DRAM 缺貨、合約價調漲 → 2021 營收增 56%"
+    "韓廠退出 DDR3 → 缺貨漲價，營收增 56%"
    ],
    [
     "矽創",
     "驅動 IC",
-    "驅動 IC 缺口逾三成、報價調漲 → 2021 營收增 61%"
+    "遠距推升面板用量、8 吋產能不足 → 營收增 61%"
    ],
    [
     "瑞昱",
-    "網通、PC 晶片",
-    "在家上班上課帶旺筆電與網通 → 2021 營收增 36%"
+    "網通晶片",
+    "在家上班上課帶旺筆電與網通 → 營收增 36%"
    ],
    [
     "聯發科",
     "手機晶片",
-    "5G 手機晶片熱賣 → 2021 營收增 53%"
+    "缺晶片漲價、5G 手機晶片熱賣 → 營收增 53%"
    ],
    [
-    "聯詠",
-    "驅動 IC",
-    "驅動 IC 缺貨漲價 → 2021 營收增 69%"
+    "聯詠★",
+    "面板驅動",
+    "遠距筆電平板熱、驅動 IC 缺 → 營收增 69%"
+   ],
+   [
+    "天鈺★",
+    "面板驅動",
+    "遠距帶旺螢幕、驅動 IC 缺 → 營收增逾一倍"
+   ],
+   [
+    "瑞鼎★",
+    "面板驅動",
+    "面板缺貨 → 2021 EPS 65 元、均薪上市第一"
    ]
   ]
  },
  "5_foundry.jpg": {
   "overlap": 0,
-  "numbers": 45,
+  "numbers": 28,
   "min_font": 30,
   "num_limit": "放寬（啞鈴圖）",
   "rows": [
@@ -202,30 +188,6 @@
     "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/5347.png"
    },
    {
-    "code": "3016",
-    "name": "嘉晶",
-    "salary_y1": 71.9,
-    "salary_y2": 85.1,
-    "salary_chg": "+18%",
-    "people_y1": 615,
-    "people_y2": 592,
-    "people_chg": "−4%",
-    "label_gap_px": 243.53624295112786,
-    "logo": "data/logos/3016.png"
-   },
-   {
-    "code": "8086",
-    "name": "宏捷科",
-    "salary_y1": 66.8,
-    "salary_y2": 74.6,
-    "salary_chg": "+12%",
-    "people_y1": 603,
-    "people_y2": 815,
-    "people_chg": "+35%",
-    "label_gap_px": 264.2537593984962,
-    "logo": "data/logos/8086.png"
-   },
-   {
     "code": "3707",
     "name": "漢磊",
     "salary_y1": 72.3,
@@ -250,30 +212,6 @@
     "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2303.png"
    },
    {
-    "code": "3081",
-    "name": "聯亞",
-    "salary_y1": 76.5,
-    "salary_y2": 82.1,
-    "salary_chg": "+7%",
-    "people_y1": 306,
-    "people_y2": 314,
-    "people_chg": "+3%",
-    "label_gap_px": 260.45553336466173,
-    "logo": "social/tc/queue/20261209_talent_series/logo_user/3081_uigc_andy.png"
-   },
-   {
-    "code": "2342",
-    "name": "茂矽",
-    "salary_y1": 67.1,
-    "salary_y2": 70.7,
-    "salary_chg": "+5%",
-    "people_y1": 571,
-    "people_y2": 568,
-    "people_chg": "−1%",
-    "label_gap_px": 282.9488369360902,
-    "logo": "social/tc/queue/20261209_talent_series/logo_user/2342_mosel_andy.png"
-   },
-   {
     "code": "2330",
     "name": "台積電",
     "salary_y1": 181.9,
@@ -284,18 +222,6 @@
     "people_chg": "+12%",
     "label_gap_px": 38.2265625,
     "logo": "data/logos/hd/2330_commons2.png"
-   },
-   {
-    "code": "3105",
-    "name": "穩懋",
-    "salary_y1": 92.4,
-    "salary_y2": 92.6,
-    "salary_chg": "±0%",
-    "people_y1": 2919,
-    "people_y2": 3146,
-    "people_chg": "+8%",
-    "label_gap_px": 232.73801691729318,
-    "logo": "data/logos/3105.png"
    }
   ],
   "min_label_gap_px": 38.2265625,
@@ -303,28 +229,33 @@
    [
     "台積電",
     "晶圓代工",
-    "5G、高效能運算晶片需求，擴產 → 人數增 12%、員工酬勞 712 億元"
-   ],
-   [
-    "全新",
-    "磊晶",
-    "手機射頻元件訂單多、產能吃緊 → 2021 營收增 36%"
-   ],
-   [
-    "世界先進",
-    "8 吋代工",
-    "需求旺、晶圓漲價 → 2021 獲利 118 億元"
+    "缺晶片，產能滿到超過 100% → 酬勞 712 億"
    ],
    [
     "聯電",
     "成熟製程",
-    "成熟製程產能吃緊、代工漲價 → 2021 營收創新高"
+    "遠距缺晶片、一年兩度漲價 → 營收增 20%"
+   ],
+   [
+    "世界先進",
+    "8 吋代工",
+    "8 吋產能被搶、缺貨漲價 → 純益增 87%"
+   ],
+   [
+    "漢磊",
+    "功率元件",
+    "缺晶片調價、碳化矽占比升 → 營收增 27%"
+   ],
+   [
+    "全新",
+    "磊晶",
+    "5G 手機功率放大器需求、產能吃緊 → 營收增 36%"
    ]
   ]
  },
  "6_equipment.jpg": {
   "overlap": 0,
-  "numbers": 41,
+  "numbers": 25,
   "min_font": 30,
   "num_limit": "放寬（啞鈴圖）",
   "rows": [
@@ -349,7 +280,7 @@
     "people_y1": 316,
     "people_y2": 328,
     "people_chg": "+4%",
-    "label_gap_px": 234.83081566870624,
+    "label_gap_px": 282.9813020833333,
     "logo": "data/logos/2467.png"
    },
    {
@@ -361,20 +292,8 @@
     "people_y1": 299,
     "people_y2": 257,
     "people_chg": "−14%",
-    "label_gap_px": 171.3003032124126,
+    "label_gap_px": 207.37807291666672,
     "logo": "social/tc/queue/20261209_talent_series/logo_user/3413_fiti_andy.png"
-   },
-   {
-    "code": "5443",
-    "name": "均豪",
-    "salary_y1": 89.9,
-    "salary_y2": 95.7,
-    "salary_chg": "+6%",
-    "people_y1": 386,
-    "people_y2": 391,
-    "people_chg": "+1%",
-    "label_gap_px": 225.51047585227275,
-    "logo": "social/tc/queue/20261209_talent_series/logo_user/5443_gpm_andy.png"
    },
    {
     "code": "3583",
@@ -385,7 +304,7 @@
     "people_y1": 527,
     "people_y2": 544,
     "people_chg": "+3%",
-    "label_gap_px": 279.361328125,
+    "label_gap_px": 339.58453125,
     "logo": "data/logos/3583.png"
    },
    {
@@ -397,56 +316,8 @@
     "people_y1": 745,
     "people_y2": 740,
     "people_chg": "−1%",
-    "label_gap_px": 165.34564166302448,
+    "label_gap_px": 199.80903645833337,
     "logo": "data/logos/6196.png"
-   },
-   {
-    "code": "3680",
-    "name": "家登",
-    "salary_y1": 61.5,
-    "salary_y2": 62.9,
-    "salary_chg": "+2%",
-    "people_y1": 274,
-    "people_y2": 348,
-    "people_chg": "+27%",
-    "label_gap_px": 310.4291275131119,
-    "logo": "data/logos/3680.png"
-   },
-   {
-    "code": "5536",
-    "name": "聖暉",
-    "salary_y1": 101.5,
-    "salary_y2": 99.8,
-    "salary_chg": "−2%",
-    "people_y1": 242,
-    "people_y2": 277,
-    "people_chg": "+14%",
-    "label_gap_px": 194.49437281468533,
-    "logo": "data/logos/5536.png"
-   },
-   {
-    "code": "2404",
-    "name": "漢唐",
-    "salary_y1": 134.5,
-    "salary_y2": 119.0,
-    "salary_chg": "−12%",
-    "people_y1": 750,
-    "people_y2": 794,
-    "people_chg": "+6%",
-    "label_gap_px": 98.0579244973776,
-    "logo": "data/logos/hd/2404_official.png"
-   },
-   {
-    "code": "6139",
-    "name": "亞翔",
-    "salary_y1": 68.9,
-    "salary_y2": 46.3,
-    "salary_chg": "−33%",
-    "people_y1": 404,
-    "people_y2": 421,
-    "people_chg": "+4%",
-    "label_gap_px": 285.8952278190559,
-    "logo": "data/logos/6139.png"
    }
   ],
   "min_label_gap_px": 27.2265625,
@@ -454,13 +325,33 @@
    [
     "弘塑",
     "濕製程設備",
-    "台積電、封測廠擴建先進封裝 → 2021 營收增 47%"
+    "缺晶片，擴建先進封裝 → 營收增 47%"
+   ],
+   [
+    "志聖",
+    "熱製程設備",
+    "缺料，封裝與載板擴產 → 營收增 40%"
+   ],
+   [
+    "帆宣",
+    "廠務工程",
+    "缺晶片，晶圓廠擴產 → 營收增 37%"
+   ],
+   [
+    "辛耘",
+    "濕製程設備",
+    "缺晶片，半導體擴產 → 營收增 31%"
+   ],
+   [
+    "京鼎",
+    "設備模組",
+    "缺晶片，設備大廠拉貨 → 營收增 23%"
    ]
   ]
  },
  "7_system.jpg": {
   "overlap": 0,
-  "numbers": 43,
+  "numbers": 21,
   "min_font": 30,
   "num_limit": "放寬（啞鈴圖）",
   "rows": [
@@ -473,7 +364,7 @@
     "people_y1": 2651,
     "people_y2": 2764,
     "people_chg": "+4%",
-    "label_gap_px": 85.42074908088239,
+    "label_gap_px": 51.953994666048175,
     "logo": "data/logos/2377.png"
    },
    {
@@ -485,7 +376,7 @@
     "people_y1": 1539,
     "people_y2": 1578,
     "people_chg": "+3%",
-    "label_gap_px": 73.67752757352946,
+    "label_gap_px": 27.2265625,
     "logo": "data/logos/2353.png"
    },
    {
@@ -497,32 +388,8 @@
     "people_y1": 5716,
     "people_y2": 6219,
     "people_chg": "+9%",
-    "label_gap_px": 112.03871783088232,
+    "label_gap_px": 108.00284090909088,
     "logo": "data/logos/2357.png"
-   },
-   {
-    "code": "6669",
-    "name": "緯穎",
-    "salary_y1": 88.1,
-    "salary_y2": 97.8,
-    "salary_chg": "+11%",
-    "people_y1": 1359,
-    "people_y2": 1654,
-    "people_chg": "+22%",
-    "label_gap_px": 268.3039292279411,
-    "logo": "social/tc/queue/20261209_talent_series/logo_src/6669.png"
-   },
-   {
-    "code": "2317",
-    "name": "鴻海",
-    "salary_y1": 166.2,
-    "salary_y2": 182.9,
-    "salary_chg": "+10%",
-    "people_y1": 3567,
-    "people_y2": 3611,
-    "people_chg": "+1%",
-    "label_gap_px": 27.2265625,
-    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2317.png"
    },
    {
     "code": "2382",
@@ -533,74 +400,31 @@
     "people_y1": 8295,
     "people_y2": 9164,
     "people_chg": "+10%",
-    "label_gap_px": 209.1556755514706,
+    "label_gap_px": 300.3373434601113,
     "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/2382.png"
-   },
-   {
-    "code": "2356",
-    "name": "英業達",
-    "salary_y1": 80.9,
-    "salary_y2": 83.8,
-    "salary_chg": "+4%",
-    "people_y1": 5323,
-    "people_y2": 5427,
-    "people_chg": "+2%",
-    "label_gap_px": 315.8383961397059,
-    "logo": "data/logos/2356.png"
-   },
-   {
-    "code": "2324",
-    "name": "仁寶",
-    "salary_y1": 102.6,
-    "salary_y2": 105.9,
-    "salary_chg": "+3%",
-    "people_y1": 7991,
-    "people_y2": 8214,
-    "people_chg": "+3%",
-    "label_gap_px": 239.16613051470586,
-    "logo": "site/articles/logos/2324.png"
-   },
-   {
-    "code": "3231",
-    "name": "緯創",
-    "salary_y1": 108.5,
-    "salary_y2": 110.1,
-    "salary_chg": "+1%",
-    "people_y1": 8803,
-    "people_y2": 9674,
-    "people_chg": "+10%",
-    "label_gap_px": 228.20579044117653,
-    "logo": "social/tc/queue/20261209_talent_series/logo_src/3231.png"
-   },
-   {
-    "code": "4938",
-    "name": "和碩",
-    "salary_y1": 98.7,
-    "salary_y2": 98.4,
-    "salary_chg": "±0%",
-    "people_y1": 7773,
-    "people_y2": 8418,
-    "people_chg": "+8%",
-    "label_gap_px": 271.95528492647054,
-    "logo": "social/tc/queue/20261209_talent_series/ep1_v6/logos/4938.png"
    }
   ],
   "min_label_gap_px": 27.2265625,
   "why": [
    [
     "微星",
-    "電競、顯示卡",
-    "電競需求旺、顯示卡缺貨漲價 → 2021 營收增 38%"
+    "電競、顯卡",
+    "宅在家打電動、挖礦搶顯卡 → 營收增 38%"
    ],
    [
     "宏碁",
     "筆電",
-    "宅經濟帶旺筆電、需求大於供給 → 獲利創 11 年新高"
+    "宅經濟帶旺筆電 → 營收增 15%"
    ],
    [
     "華碩",
     "電腦品牌",
-    "PC 需求旺、出貨仍缺近三成 → 2021 獲利增 68%"
+    "遠距需求旺、缺料仍熱銷 → 營收增 30%"
+   ],
+   [
+    "廣達",
+    "筆電代工",
+    "遠距換機潮 → 筆電出貨 7,530 萬台增 26%"
    ]
   ]
  },
