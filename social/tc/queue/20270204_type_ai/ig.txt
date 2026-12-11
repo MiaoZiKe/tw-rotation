@@ -1,0 +1,27 @@
+🧮 上一集講手機的大腦，這一集問：AI 為何用顯示卡？
+
+答案：AI 算的不難，是多。一次要做成千上萬個乘法加法。
+
+一般處理器像幾位教授，什麼難題都會，但一次只能解幾題；顯示卡晶片像一操場的小學生，只會簡單算術，但同時開工。AI 剛好就是大量簡單算術，交給小學生快得多。
+
+算得快，資料也要餵得進來，所以晶片旁邊並排著高頻寬記憶體（HBM），一起封在同一塊底座上。這麼多人同時算，吃電又燙，要粗壯的供電，還要用液體把熱帶走。
+
+有些雲端服務商乾脆量身訂做只做 AI 的晶片，針對自己的用途設計。台灣的創意電子、世芯，就提供這類晶片的設計服務。
+
+可是幾千顆晶片同時搶電，電壓怎麼穩住？下一集，看電源晶片。
+
+留言「AI晶片」，我把完整解說傳給你
+
+—
+出處（查證截至 2026/12/11）：
+・神經網路的運算可寫成矩陣乘法（大量乘了再加）＝NVIDIA 開發者文件〈Matrix Multiplication Background〉https://docs.nvidia.com/deeplearning/performance/dl-performance-fully-connected/index.html
+・處理器少數核心、顯示卡晶片大量核心同時處理＝AWS〈The difference between GPUs and CPUs〉https://aws.amazon.com/compare/the-difference-between-gpus-and-cpus/
+・運算晶片與 HBM 並排在中介層上封裝＝台積電 3DFabric〈CoWoS〉https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm
+・冷板液冷把熱帶走＝Vertiv〈Understanding direct-to-chip cooling in HPC infrastructure〉https://www.vertiv.com/en-us/about/news-and-insights/articles/educational-articles/understanding-direct-to-chip-cooling-in-hpc-infrastructure-a-deep-dive-into-liquid-cooling
+・雲端服務商為自己用途設計 AI 晶片＝Tom's Hardware〈The custom AI ASIC state of play〉2026-05 https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia
+・世芯提供 HPC／AI 晶片設計服務＝台積電開放創新平台夥伴頁（公司介紹）https://www.tsmc.com/dedicatedFoundry/oip/value_chain_aggregator_alchip
+・創意電子提供晶片設計服務與 HBM 相關 IP＝台積電開放創新平台夥伴頁 https://www.tsmc.com/english/dedicatedFoundry/oip/value-chain-alliance/guc ；創意 2024-09 新聞稿（TrendForce 轉載）https://www.trendforce.com/news/2024/09/25/news-guc-announces-hbm3e-ip-adoption-by-multiple-csps-and-successful-collaboration-with-micron/
+・教授、小學生、餵資料、量身訂做是我們的比喻
+本文僅說明產業分工，非投資建議。影片為示意動畫，非實際比例。商標屬各公司所有。
+
+#科技透明圈 #AI晶片 #顯示卡 #GPU #ASIC #HBM #液冷 #IC設計 #半導體 #科技業 #創意電子 #世芯 #世芯KY #semiconductor

@@ -73,7 +73,7 @@
 | 集 | 主題代號（新訂） | 留言關鍵字（新訂） | 私訊回覆內容 | 狀態 |
 |---|---|---|---|---|
 | T-1 | ictype_soc | 手機晶片 | 謝謝留言！「手機的大腦：一顆晶片塞進整支手機」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-soc | 🆕🕒⚖️ |
-| T-2 | ictype_gpu | AI晶片 | 謝謝留言！「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-gpu | 🆕🕒⚖️ |
+| T-2 | type_ai（原 ictype_gpu，12-11 隨佇列 20270204_type_ai 改名） | AI晶片 | 謝謝留言！「AI 為什麼用顯示卡晶片：同時做幾千件小事」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-gpu | 🆕🕒⚖️ |
 | T-3 | ictype_pmic | 電源晶片 | 謝謝留言！「把一路電分成各零件要的電壓」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-pmic | 🆕🕒⚖️ |
 | T-4 | ictype_mcu | MCU、mcu、微控制器 | 謝謝留言！「家電裡的小電腦」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-mcu | 🆕🕒⚖️ |
 | T-5 | ictype_ddi | 驅動晶片 | 謝謝留言！「螢幕背後的指揮」完整解說放在這：https://liguligu-puipui.com/#article/tech-ictype-ddi | 🆕🕒⚖️ |
