@@ -219,6 +219,10 @@ class Dumbbell:
             pg.reg(f"{self.name}圖例點{k}", self.name, (x, y + 8, x + 28, y + 36))
             b = K.T(pg, (x + 38, y + 22), str(yr), 30, 700, SUB, f"{self.name}圖例{k}", self.name, "lm", num=0)
             x = b[2] + 26
+        if any(c in LATE for c, _ in self.rows):     # 美編必修：空心點＝2022 要進圖例
+            d.ellipse((x, y + 8, x + 28, y + 36), fill=WHITE, outline=BLUE, width=5)
+            pg.reg(f"{self.name}圖例點2", self.name, (x, y + 8, x + 28, y + 36))
+            K.T(pg, (x + 38, y + 22), "2022", 30, 700, SUB, f"{self.name}圖例2", self.name, "lm", num=0)
         K.T(pg, (self.PC, y + 22), "薪資", 30, 700, SUB, f"{self.name}欄頭0", self.name, "mm", num=0)
         K.T(pg, (self.NC, y + 22), "人數", 30, 700, SUB, f"{self.name}欄頭1", self.name, "mm", num=0)
         return y + 50
@@ -362,10 +366,10 @@ def p2_shift(pg):
     K.T(pg, (rb[0] + cw / 2, top + 110), "台灣", 96, 900, WHITE, "轉單右國", "轉單右", "mm", num=0)
     K.T(pg, (rb[0] + cw / 2, top + 210), "工廠照常", 34, 700, WHITE, "轉單右句", "轉單右", "mm", num=0)
     K.T(pg, (rb[0] + cw / 2, top + 254), "出貨", 34, 700, WHITE, "轉單右句2", "轉單右", "mm", num=0)
-    ax0, ax1 = lb[2] + 18, rb[0] - 18
+    ax0, ax1 = lb[2] + 24, rb[0] - 24
     K.T(pg, ((ax0 + ax1) / 2, top + 26), "訂單湧進", 38, 900, BLUE_D, "轉單箭字", "轉單", "mm", num=0)
     K.arrow_r(pg, ax0, top + 84, ax1, 18, 44, BLUE, "轉單箭", "轉單")
-    cwid = 128
+    cwid = 120
     gap = (ax1 - ax0 - 3 * cwid) / 2
     for k, (ic, lab) in enumerate((("laptop", "筆電"), ("router", "網通"), ("chip", "晶片"))):
         cx0 = ax0 + k * (cwid + gap)
