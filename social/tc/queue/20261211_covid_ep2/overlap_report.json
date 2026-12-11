@@ -5,11 +5,17 @@
  "min_label_gap_rule_px": 24,
  "2_shift.jpg": {
   "overlap": 0,
-  "numbers": 2,
+  "numbers": 1,
   "min_font": 30,
   "num_limit": 6
  },
- "3_ic_design.jpg": {
+ "3_hiring.jpg": {
+  "overlap": 0,
+  "numbers": 6,
+  "min_font": 30,
+  "num_limit": 6
+ },
+ "4_ic_design.jpg": {
   "overlap": 0,
   "numbers": 46,
   "min_font": 30,
@@ -165,7 +171,7 @@
    ]
   ]
  },
- "4_foundry.jpg": {
+ "5_foundry.jpg": {
   "overlap": 0,
   "numbers": 45,
   "min_font": 30,
@@ -316,7 +322,7 @@
    ]
   ]
  },
- "5_equipment.jpg": {
+ "6_equipment.jpg": {
   "overlap": 0,
   "numbers": 41,
   "min_font": 30,
@@ -452,7 +458,7 @@
    ]
   ]
  },
- "6_system.jpg": {
+ "7_system.jpg": {
   "overlap": 0,
   "numbers": 43,
   "min_font": 30,
@@ -598,7 +604,7 @@
    ]
   ]
  },
- "7_next.jpg": {
+ "8_next.jpg": {
   "overlap": 0,
   "numbers": 1,
   "min_font": 30,

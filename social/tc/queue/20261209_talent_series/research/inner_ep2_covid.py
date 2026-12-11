@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 SER = HERE.parent
 OUT = K.REPO / "social" / "tc" / "queue" / "20261211_covid_ep2"
 CSV = K.REPO / "docs" / "marketing" / "channels" / "tc" / "data" / "nonmgr_salary_tech_2019_2025.csv"
-TOTAL, EP = 7, 2
+TOTAL, EP = 8, 2
 X0, X1 = K.X0, K.X1
 BAR_MID = (163, 196, 247)
 Y1, Y2 = 2020, 2021             # EP2：疫情期只看 2020→2021
@@ -350,7 +350,21 @@ def p2_shift(pg):
     K.stat_cards(pg, (X0, mid + 32, X1, K.BODY_END), [
         dict(num="+29.4%", label="台灣出口", note="2021 全年，比 2020 年，史上最高", dir="up", hero=True),
     ], cols=1, name="佐證卡")
-    K.conclusion_bar(pg, "台灣工廠沒停，筆電、晶片訂單湧進來", "8 吋晶圓產能吃緊，晶片開始缺貨漲價")
+    K.conclusion_bar(pg, "台灣工廠沒停，筆電、晶片訂單湧進來", "訂單太多，工廠開始大量找人")
+
+
+def p3_hiring(pg):
+    """Andy 12-11：講史上最大科技徵才——就業機會、薪資成長、非本科跨入。來源見 post.md 首則留言。"""
+    top = K.page_title(pg, "疫情掀起科技大徵才", "半導體與科技廠一起搶人")
+    K.stat_cards(pg, (X0, top, X1, K.BODY_END), [
+        dict(num="近 9,000 人", label="台積電計畫招募", note="報導稱歷年新高", dir="up"),
+        dict(num="+44.4%", label="半導體人才缺口", note="比前一年同期", dir="up"),
+        dict(num="約 1.3 萬人", label="科學園區多出工作", note="竹科、中科、南科合計", dir="up"),
+        dict(num="+24%", label="科技業薪資成長", note="四環節前十名平均", dir="up"),
+        dict(num="3.7 份", label="每人可選半導體工作", note="是全體市場的兩倍多", dir="up"),
+        dict(num="14.8%", label="商管背景求職者占比", note="非理工也跨進半導體", dir="up"),
+    ], cols=2, name="徵才卡")
+    K.conclusion_bar(pg, "職缺比人多，連非本科都被搶", "接著看：四個環節誰的薪水漲最多")
 
 
 def p8_next(pg):
@@ -360,11 +374,12 @@ def p8_next(pg):
 
 PAGES = [
     ("2_shift.jpg", p2_shift, False),
-    ("3_ic_design.jpg", rank_page("IC 設計前十名薪水", IC10, "ic", "設計"), True),
-    ("4_foundry.jpg", rank_page("晶圓代工前十名薪水", FD10, "fd", "代工"), True),
-    ("5_equipment.jpg", rank_page("台廠設備前十名薪水", EQ10, "eq", "設備"), True),
-    ("6_system.jpg", rank_page("系統廠前十名薪水", SYS10, "sys", "系統"), True),
-    ("7_next.jpg", p8_next, False),
+    ("3_hiring.jpg", p3_hiring, False),
+    ("4_ic_design.jpg", rank_page("IC 設計前十名薪水", IC10, "ic", "設計"), True),
+    ("5_foundry.jpg", rank_page("晶圓代工前十名薪水", FD10, "fd", "代工"), True),
+    ("6_equipment.jpg", rank_page("台廠設備前十名薪水", EQ10, "eq", "設備"), True),
+    ("7_system.jpg", rank_page("系統廠前十名薪水", SYS10, "sys", "系統"), True),
+    ("8_next.jpg", p8_next, False),
 ]
 
 
