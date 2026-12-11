@@ -373,15 +373,29 @@ def p2_shift(pg):
 
 
 def p3_hiring(pg):
-    """Andy 12-11：講史上最大科技徵才——就業機會、薪資成長、非本科跨入。來源見 post.md 首則留言。"""
+    """Andy 12-11 二改：要 LOGO、更生動、補當年徵才盛況。上：新聞頭條框；下：四張數字卡（台積電附 LOGO）。"""
     top = K.page_title(pg, "疫情掀起科技大徵才", "半導體與科技廠一起搶人")
-    K.stat_cards(pg, (X0, top, X1, K.BODY_END), [
-        dict(num="近 9,000 人", label="台積電計畫招募", note="報導稱歷年新高", dir="up"),
+    heads = [("104", "半導體人才缺口，創六年半新高"),
+             ("104", "職缺比人多，一人可挑近四份工作"),
+             ("媒體", "台積電徵才不限理工，商管也搶")]
+    hb = (X0, top, X1, top + 66 + 54 * len(heads) + 8)
+    pg.d.rounded_rectangle(hb, 24, fill=K.BLUE_L)
+    pg.reg("頭條框", "page", hb)
+    K.T(pg, (X0 + 32, top + 36), "當年徵才有多熱？", 36, 900, INK, "頭條標", "頭條框", "lm", num=0)
+    y = top + 66 + 27
+    for i, (tag, txt) in enumerate(heads):
+        tw = K.tw(tag, 30, 900) + 28
+        tb = (X0 + 32, y - 22, X0 + 32 + tw, y + 22)
+        pg.d.rounded_rectangle(tb, 12, fill=K.ORANGE_D)
+        pg.reg(f"頭條章{i}", "頭條框", tb)
+        K.T(pg, ((tb[0] + tb[2]) / 2, y), tag, 30, 900, WHITE, f"頭條章字{i}", f"頭條章{i}", "mm", num=0)
+        K.T(pg, (tb[2] + 18, y), txt, 32, 700, INK, f"頭條{i}", "頭條框", "lm", num=0)
+        y += 54
+    K.stat_cards(pg, (X0, hb[3] + 20, X1, K.BODY_END), [
+        dict(num="近 9,000 人", label="台積電計畫招募", note="報導稱歷年新高", dir="up", logo=("2330", "台積電")),
         dict(num="+44.4%", label="半導體人才缺口", note="比前一年同期", dir="up"),
         dict(num="約 1.3 萬人", label="科學園區多出工作", note="竹科、中科、南科合計", dir="up"),
         dict(num="+24%", label="科技業薪資成長", note="四環節前十名平均", dir="up"),
-        dict(num="3.7 份", label="每人可選半導體工作", note="是全體市場的兩倍多", dir="up"),
-        dict(num="14.8%", label="商管背景求職者占比", note="非理工也跨進半導體", dir="up"),
     ], cols=2, name="徵才卡")
     K.conclusion_bar(pg, "職缺比人多，連非本科都被搶", "接著看：四個環節誰的薪水漲最多")
 
