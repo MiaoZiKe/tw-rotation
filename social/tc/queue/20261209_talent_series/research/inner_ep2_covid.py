@@ -425,16 +425,20 @@ def p3_hiring(pg):
         K.T(pg, ((tb[0] + tb[2]) / 2, y), tag, 30, 900, WHITE, f"頭條章字{i}", f"頭條章{i}", "mm", num=0)
         K.T(pg, (tb[2] + 18, y), txt, 32, 700, INK, f"頭條{i}", "頭條框", "lm", num=0)
         y += 54
-    K.stat_cards(pg, (X0, hb[3] + 20, X1, K.BODY_END), [
+    # Andy 12-11：圖示與 LOGO 同位置（左上）→ 借用 stat_cards 的 logo 槽
+    ob, ow = K.logo_box, K.logo_w
+    K.logo_box = lambda pg_, code, x, y, size, parent="page", name=None, label=None: (
+        draw_icon(pg_, code[5:], x, y, size, parent) if code.startswith("icon:") else ob(pg_, code, x, y, size, parent, name, label))
+    K.logo_w = lambda code, label, size: size if code.startswith("icon:") else ow(code, label, size)
+    try:
+      K.stat_cards(pg, (X0, hb[3] + 20, X1, K.BODY_END), [
         dict(num="近 9,000 人", label="台積電計畫招募", note="報導稱歷年新高", dir="up", logo=("2330", "台積電")),
-        dict(num="+44.4%", label="半導體人才缺口", note="比前一年同期", dir="up"),
-        dict(num="約 1.3 萬人", label="科學園區多出工作", note="竹科、中科、南科合計", dir="up"),
-        dict(num="+24%", label="科技業薪資成長", note="四環節前十名平均", dir="up"),
+        dict(num="+44.4%", label="半導體人才缺口", note="比前一年同期", dir="up", logo=("icon:people", "")),
+        dict(num="約 1.3 萬人", label="科學園區多出工作", note="竹科、中科、南科合計", dir="up", logo=("icon:factory", "")),
+        dict(num="+24%", label="科技業薪資成長", note="四環節前十名平均", dir="up", logo=("icon:growth", "")),
     ], cols=2, name="徵才卡")
-    bx = {nm: b for nm, _p, b in pg.boxes}
-    for i, kind in ((1, "people"), (2, "factory"), (3, "growth")):
-        cb = bx[f"徵才卡{i}"]
-        draw_icon(pg, kind, cb[2] - 28 - 56, cb[1] + 16, 56, f"徵才卡{i}")
+    finally:
+        K.logo_box, K.logo_w = ob, ow
     K.conclusion_bar(pg, "職缺比人多，連非本科都被搶", "接著看：四個環節誰的薪水漲最多")
 
 
