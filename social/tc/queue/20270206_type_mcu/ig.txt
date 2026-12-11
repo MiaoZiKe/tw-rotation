@@ -1,0 +1,25 @@
+🧺 上一集電分好了，這一集問：誰叫洗衣機動？
+
+答案：是一顆微控制器（MCU），家電裡的小電腦。它把運算、記憶和輸入輸出做在同一顆晶片上，不必再外接一堆零件，所以便宜又省電。
+
+它像照表操課的管家：你按下快洗，它就照寫好的步驟走。先讀水位感測器，把量到的訊號換成數字；再打開進水閥、轉動馬達，時間到就停，一步也不亂改。
+
+閥門和馬達要的電流很大，它不親自去推，而是透過驅動電路下指令，自己只負責判斷和計時。
+
+它不求跑得快，要的是便宜、穩定、待機很久：閒著就讓大部分電路睡覺，有事才醒。所以一輛車裡，常常不只一顆。台灣的新唐，就在做微控制器。
+
+可是螢幕上那麼多小點，又是誰叫它們一起亮？下回，看驅動晶片。
+
+留言「MCU」，我把完整解說傳給你
+
+—
+出處（查證截至 2026/12/11）：
+・微控制器把處理器核心、記憶體、輸入輸出周邊做在同一顆晶片＝Microchip 技術文件〈Components of a Microcontroller〉https://onlinedocs.microchip.com/oxy/GUID-D79ACEBE-41BD-43EF-8E1B-9462847AE13E-en-US-12/GUID-B35CB331-9F80-4D47-AE66-29A62E8EE076.html ；意法半導體（ST）STM32 官方維基〈STM32MCU basics〉https://wiki.st.com/stm32mcu/wiki/STM32StepByStep:STM32MCU_basics
+・低功耗模式：閒置時關掉多數電路、靠計時或感測喚醒＝意法半導體（ST）STM32 官方維基〈How to optimize power consumption on STM32 MCUs〉https://wiki.st.com/stm32mcu/wiki/How_to_optimize_power_consumption_on_STM32_MCUs
+・洗衣機由微控制器讀水壓感測器、經驅動電路控制閥門與馬達＝德州儀器（TI）技術文件〈TIDU466 滾筒洗衣機參考設計〉https://www.ti.com/lit/pdf/tidu466
+・一輛車裡用到多顆微控制器＝Arm Newsroom 官方部落格〈Automotive microcontrollers〉https://newsroom.arm.com/blog/automotive-microcontrollers ；Embedded World（2026-02-05）〈Chip crisis highlights importance〉https://www.embedded-world.de/en/knowledge/2026/02/chip-crisis-highlights-importance-
+・新唐做微控制器＝新唐科技官網 https://www.nuvoton.com/
+・管家是本頻道的比喻；「便宜、穩定」是本頻道的解釋，並非原廠說法
+本文僅說明產業分工，非投資建議。影片為示意動畫，非實際比例；影片中的新唐 LOGO 取自公司官網，商標屬新唐所有。
+
+#科技透明圈 #微控制器 #MCU #單晶片 #IC設計 #半導體 #科技業 #嵌入式系統 #家電 #車用電子 #新唐 #semiconductor
