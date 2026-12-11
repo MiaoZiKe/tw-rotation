@@ -364,9 +364,11 @@ def world_map(pg, box, name="地圖"):
     md = ImageDraw.Draw(mask)
     for ring in json.load(open(HERE / "world_land_110m.json")):
         if any(abs(p[0] - q[0]) > 180 for p, q in zip(ring, ring[1:])):
-            continue        # 跨國際換日線的小島（斐濟等）會拉出一條橫線，略過
+            # 跨國際換日線（歐亞大陸東端、斐濟）：把另一側經度搬到同一側，避免整塊漏畫或拉出橫線
+            east = sum(lo for lo, _ in ring) / len(ring) > 0
+            ring = [((lo + 360 if east and lo < 0 else lo - 360 if not east and lo > 0 else lo), la) for lo, la in ring]
         md.polygon([(P(lo, la)[0] - x0, P(lo, la)[1] - y0) for lo, la in ring], fill=255)
-    step, rd = 13, 4.2
+    step, rd = 11, 3.6
     for yy in range(int(y0 + pad), int(y1 - pad), step):
         for xx in range(int(x0 + pad), int(x1 - pad), step):
             if mask.getpixel((xx - x0, yy - y0)):
@@ -379,7 +381,7 @@ def world_map(pg, box, name="地圖"):
         cx, cy = (sx + tx) / 2 - dy * bend, (sy + ty) / 2 + dx * bend
         pts = [((1 - u) ** 2 * sx + 2 * (1 - u) * u * cx + u * u * tx, (1 - u) ** 2 * sy + 2 * (1 - u) * u * cy + u * u * ty)
                for u in [i / 40 for i in range(41)]]
-        cut = [p for p in pts if (p[0] - tx) ** 2 + (p[1] - ty) ** 2 > 34 ** 2]
+        cut = [p for p in pts if (p[0] - tx) ** 2 + (p[1] - ty) ** 2 > 40 ** 2]
         pg.d.line(cut, fill=K.ORANGE, width=7, joint="curve")
         ex, ey = cut[-1]; px, py = cut[-3]
         import math
@@ -393,9 +395,15 @@ def world_map(pg, box, name="地圖"):
         oy = {"mb": -14, "lb": -12, "mt": 14, "rm": 0}[lab_anchor]
         ox = {"lb": 12, "rm": -16}.get(lab_anchor, 0)
         K.T(pg, (sx + ox, sy + oy), nm + " 封城", 30, 900, SUB, f"{name}源{k}", name, lab_anchor, num=0)
-    pg.d.ellipse((tx - 22, ty - 22, tx + 22, ty + 22), fill=BLUE, outline=WHITE, width=5)
-    pg.reg(f"{name}台灣點", name, (tx - 22, ty - 22, tx + 22, ty + 22))
-    tb = (tx - 98, ty + 34, tx + 98, ty + 86)
+    # Andy 12-11：台灣不能被圓點蓋住 → 畫出台灣島形（放大 2.4 倍示意）＋外圈空心環
+    TW = [(121.0, 25.3), (121.6, 25.3), (122.0, 25.0), (121.9, 24.6), (121.6, 24.0), (121.4, 23.1), (120.9, 22.3),
+          (120.7, 21.9), (120.6, 22.5), (120.2, 23.0), (120.1, 23.6), (120.4, 24.4), (120.8, 24.9)]
+    kx = mw / (L1 - L0) * 2.4
+    isl = [(tx + (lo - 121.0) * kx, ty - (la - 23.6) * kx) for lo, la in TW]
+    pg.d.ellipse((tx - 30, ty - 30, tx + 30, ty + 30), fill=WHITE, outline=BLUE, width=4)
+    pg.d.polygon(isl, fill=BLUE)
+    pg.reg(f"{name}台灣點", name, (tx - 30, ty - 30, tx + 30, ty + 30))
+    tb = (tx - 98, ty + 40, tx + 98, ty + 92)
     pg.d.rounded_rectangle(tb, 14, fill=BLUE)
     pg.reg(f"{name}台灣框", name, tb)
     K.T(pg, ((tb[0] + tb[2]) / 2, (tb[1] + tb[3]) / 2), "台灣照常出貨", 30, 900, WHITE, f"{name}台灣字", f"{name}台灣框", "mm", num=0)
@@ -416,12 +424,14 @@ def p2_shift(pg):
     """Andy 12-11 二退：上方改全球地圖、各地箭頭指向台灣；下方出口從 2018 算起。"""
     top = K.page_title(pg, "訂單為何湧向台灣？", "2020 疫情，各國封城、遠距上班上課")
     world_map(pg, (X0, top, X1, top + 440))
-    K.bars(pg, (X0, top + 468, X1, K.BODY_END), [
-        dict(label="2018", value=3340.2, text="3,340", tag="貿易戰"),
-        dict(label="2019", value=3293.4, text="3,293", tag="−1.4%"),
-        dict(label="2020", value=3452.8, text="3,453", tag="+4.9%"),
-        dict(label="2021", value=4464.5, text="4,465", tag="+29.4% 當時新高"),
-    ], "台灣全年出口（億美元）", highlight=3, name="出口")
+    # Andy 12-11：下方改曲線圖，2018 起
+    y0 = top + 468
+    K.T(pg, (X0, y0 + 20), "台灣全年出口（億美元，縱軸 3,000 起）", 30, 900, INK, "出口標", "page", "lm", num=0)
+    K.T(pg, (X1, y0 + 20), "2021 年 +29.4%，當時新高", 30, 900, K.ORANGE_D, "出口註", "page", "rm", num=0)
+    K.line(pg, (X0, y0 + 60, X1, K.BODY_END), ["2018", "2019", "2020", "2021"], [
+        dict(name="出口", vals=[v - 3000 for v in (3340.2, 3293.4, 3452.8, 4464.5)], col=BLUE,
+             text=["3,340", "3,293", "3,453", "4,465"], pos="above"),
+    ], 1600, legend=False, name="出口")
     K.conclusion_bar(pg, "台灣工廠沒停，筆電、晶片訂單湧進來", "訂單太多，工廠開始大量找人")
 
 
