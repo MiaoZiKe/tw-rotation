@@ -18,7 +18,7 @@
  "blocks": [
   {
    "t": "lead",
-   "text": "結論：洗衣機按下「快洗」後，下指令的是一顆微控制器（MCU），也就是家電裡的小電腦。它把運算、記憶和輸入輸出做在同一顆晶片上，像一位照表操課的管家：照寫好的步驟，讀水位感測器、開進水閥、轉馬達，時間到就停。它不求跑得快，要的是便宜、穩定、待機很久，所以一輛車裡常常不只一顆；台灣的新唐就在做微控制器（Microchip 與意法半導體技術文件；新唐官網；比喻為本頻道的解釋）。",
+   "text": "結論：洗衣機按下「快洗」後，下指令的是一顆微控制器（MCU），也就是家電裡的小電腦。它像一位照表操課的管家，照寫好的步驟讀水位、開進水閥、轉馬達、時間到就停；台灣的新唐就在做微控制器（Microchip 與意法半導體技術文件；新唐官網；比喻為本頻道的解釋）。",
    "more": "這篇分四段：MCU 是什麼、洗衣機快洗怎麼一步步做、它跟手機晶片差在哪、車裡為什麼不只一顆。"
   },
   {
@@ -27,7 +27,7 @@
    "items": [
     "MCU＝把處理器核心、記憶體（快閃放程式、SRAM 放工作資料）、輸入輸出周邊整合在同一顆晶片的小電腦（Microchip 技術文件；意法半導體 STM32 官方維基）。",
     "洗衣機快洗＝讀水位感測器（壓力式）→開進水閥→轉馬達→計時到就停；MCU 的接腳力氣小，閥和馬達要經過驅動電路才推得動（NXP 應用文件 AN1668；德州儀器參考設計 TIDU466；東芝半導體洗衣機應用頁）。",
-    "MCU 不求跑得快，要的是便宜、穩定、待機久：閒置時可進入多段低功耗模式（意法半導體官方維基；瑞薩部落格）。"
+    "MCU 不求跑得快，要的是便宜、穩定、待機久（便宜、穩定為本頻道的解釋）：閒置時可進入多段低功耗模式（意法半導體官方維基；瑞薩部落格）。"
    ]
   },
   {
@@ -93,9 +93,9 @@
      "part": "core",
      "type": "box",
      "x": 50,
-     "y": 110,
+     "y": 100,
      "w": 150,
-     "h": 80,
+     "h": 90,
      "mat": "chip",
      "detail": [
       "grid",
@@ -103,32 +103,22 @@
      ]
     },
     {
-     "part": "flash",
+     "part": "mem",
      "type": "box",
-     "x": 215,
-     "y": 120,
-     "w": 110,
-     "h": 70,
-     "mat": "mem",
-     "detail": "label"
-    },
-    {
-     "part": "sram",
-     "type": "box",
-     "x": 335,
-     "y": 140,
-     "w": 80,
-     "h": 50,
+     "x": 220,
+     "y": 110,
+     "w": 150,
+     "h": 80,
      "mat": "mem",
      "detail": "label"
     },
     {
      "part": "io",
      "type": "box",
-     "x": 430,
-     "y": 120,
-     "w": 90,
-     "h": 70,
+     "x": 390,
+     "y": 110,
+     "w": 130,
+     "h": 80,
      "mat": "logic",
      "detail": "label"
     }
@@ -140,40 +130,31 @@
      "sub": "一步步執行程式",
      "anchor": [
       60,
-      120
+      112
      ]
     },
     {
-     "id": "flash",
-     "label": "快閃記憶體",
-     "sub": "存程式（步驟表）",
+     "id": "mem",
+     "label": "記憶體（快閃＋SRAM）",
+     "sub": "快閃存程式、SRAM 放工作資料",
      "anchor": [
-      225,
-      130
-     ]
-    },
-    {
-     "id": "sram",
-     "label": "SRAM",
-     "sub": "放執行中的資料",
-     "anchor": [
-      342,
-      150
+      230,
+      122
      ]
     },
     {
      "id": "io",
-     "label": "周邊與接腳",
+     "label": "周邊與輸入輸出",
      "sub": "讀感測器、送出控制",
      "anchor": [
-      438,
-      130
+      400,
+      122
      ]
     },
     {
      "id": "base",
      "label": "同一顆晶片的底板",
-     "sub": "四塊都在同一顆晶片裡",
+     "sub": "三組都在同一顆晶片裡",
      "anchor": [
       40,
       205
@@ -183,7 +164,7 @@
   },
   {
    "t": "stack",
-   "title": "一顆 MCU 由內往外：誰做什麼",
+   "title": "一顆 MCU 由內往外：三組零件各做什麼",
    "layers": [
     {
      "label": "運算核心",
@@ -192,20 +173,14 @@
      "tone": "accent"
     },
     {
-     "label": "記憶體",
+     "label": "記憶體（快閃＋SRAM）",
      "sub": "快閃存程式、SRAM 放工作資料",
-     "w": 0.8,
+     "w": 0.85,
      "tone": "accent"
     },
     {
-     "label": "周邊",
-     "sub": "ADC、計時器、PWM、輸入輸出腳",
-     "w": 0.9,
-     "tone": "neutral"
-    },
-    {
-     "label": "接腳",
-     "sub": "焊上電路板、連到感測器與驅動電路",
+     "label": "周邊與輸入輸出",
+     "sub": "ADC、計時器、PWM、接腳",
      "w": 1.0,
      "tone": "neutral"
     }
@@ -219,7 +194,143 @@
   },
   {
    "t": "p",
-   "text": "怎麼運作：你按下按鍵，訊號進到 MCU 的接腳；程式從快閃讀出步驟，一步一步照做。先讀水位：洗衣機水位常見的是壓力式，水位升高會壓縮桶底導氣管裡的空氣，壓力感測器量到變化，輸出電壓經 ADC 換成數字交給核心（NXP 應用文件 AN1668）。再開進水閥：MCU 腳位的力氣很小，家電常見做法是經光耦合與 TRIAC（或繼電器）去切換閥的線圈（NXP 產品選擇指南 SG2040；專利文獻，各機型可不同）。接著轉馬達：變頻馬達是 MCU 輸出 PWM 訊號給驅動電路，再推馬達，不是接腳直接推（東芝半導體洗衣機應用頁；德州儀器 TIDU466）。哪裡像比喻：管家看到水夠了才停水、時間到才停機，每一步都是事先寫好的條件；實際上程式會依感測值分支，所以「一步也不亂改」是比喻（比喻為本頻道的解釋）。"
+   "text": "怎麼運作：你按下按鍵，訊號進到 MCU 的接腳；程式從快閃讀出步驟，一步一步照做。先讀水位：洗衣機水位常見的是壓力式，水位升高會壓縮桶底導氣管裡的空氣，壓力感測器量到變化，輸出電壓經 ADC 換成數字交給核心（NXP 應用文件 AN1668）。再開進水閥：MCU 腳位的力氣很小，家電常見做法是經光耦合與 TRIAC（或繼電器）去切換閥的線圈（NXP 產品選擇指南 SG2040；Whirlpool 專利 US 5130624 以光耦合 TRIAC 驅動器切換小型交流電磁閥；各機型可不同）。接著轉馬達：變頻馬達是 MCU 輸出 PWM 訊號給驅動電路，再推馬達，不是接腳直接推（東芝半導體洗衣機應用頁；德州儀器 TIDU466）。哪裡像比喻：管家看到水夠了才停水、時間到才停機，每一步都是事先寫好的條件；實際上程式會依感測值分支，所以「一步也不亂改」是比喻（比喻為本頻道的解釋）。"
+  },
+  {
+   "t": "illus",
+   "kind": "custom",
+   "style": 2,
+   "title": "洗衣機剖面示意：MCU 與它管的三樣東西",
+   "note": "示意圖，位置與大小都是示意，不是任何機型；水位感測器以壓力式為例，進水閥與馬達的驅動電路省略。",
+   "view": [
+    560,
+    300
+   ],
+   "depth": [
+    36,
+    -20
+   ],
+   "shapes": [
+    {
+     "part": "body",
+     "type": "box",
+     "x": 30,
+     "y": 200,
+     "w": 500,
+     "h": 24,
+     "mat": "steel",
+     "detail": "grid"
+    },
+    {
+     "part": "tub",
+     "type": "box",
+     "x": 150,
+     "y": 70,
+     "w": 200,
+     "h": 130,
+     "mat": "glass",
+     "detail": "label"
+    },
+    {
+     "part": "sensor",
+     "type": "box",
+     "x": 360,
+     "y": 150,
+     "w": 60,
+     "h": 40,
+     "mat": "chip",
+     "detail": "label"
+    },
+    {
+     "part": "valve",
+     "type": "box",
+     "x": 60,
+     "y": 90,
+     "w": 70,
+     "h": 40,
+     "mat": "cu",
+     "detail": "label"
+    },
+    {
+     "part": "motor",
+     "type": "box",
+     "x": 190,
+     "y": 205,
+     "w": 120,
+     "h": 30,
+     "mat": "magnet",
+     "detail": "label"
+    },
+    {
+     "part": "mcu",
+     "type": "box",
+     "x": 440,
+     "y": 90,
+     "w": 80,
+     "h": 50,
+     "mat": "logic",
+     "detail": [
+      "grid",
+      "label"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "id": "mcu",
+     "label": "MCU",
+     "sub": "控制板上的小電腦",
+     "anchor": [
+      440,
+      100
+     ]
+    },
+    {
+     "id": "sensor",
+     "label": "水位感測器",
+     "sub": "壓力式，經桶底導氣管量水位",
+     "anchor": [
+      362,
+      160
+     ]
+    },
+    {
+     "id": "valve",
+     "label": "進水閥",
+     "sub": "MCU 經驅動電路切換",
+     "anchor": [
+      62,
+      100
+     ]
+    },
+    {
+     "id": "motor",
+     "label": "馬達",
+     "sub": "MCU 輸出 PWM 經驅動電路推動",
+     "anchor": [
+      195,
+      213
+     ]
+    },
+    {
+     "id": "tub",
+     "label": "洗衣桶",
+     "sub": "水位升高，導氣管內空氣被壓縮",
+     "anchor": [
+      160,
+      80
+     ]
+    },
+    {
+     "id": "body",
+     "label": "機身底座",
+     "sub": "",
+     "anchor": [
+      40,
+      210
+     ]
+    }
+   ]
   },
   {
    "t": "steps",
@@ -275,11 +386,11 @@
   },
   {
    "t": "h",
-   "text": "跟手機晶片差在哪：不求快，要便宜、穩定、省電"
+   "text": "跟手機晶片差在哪：不求快，重視成本、穩定、省電"
   },
   {
    "t": "p",
-   "text": "怎麼運作：手機這類應用處理器追求速度，時脈在 GHz 等級；MCU 的時脈多在 kHz 到數百 MHz，卻能把運算、記憶與周邊包在一顆裡，閒置時還能進入睡眠、停止、待機等多段低功耗模式，只留計時器或感測器喚醒，越深的模式越省電、喚醒也越久（AWS 技術文章；IBM 技術文章；意法半導體官方維基；瑞薩部落格）。高階 MCU 也有很快的，所以這裡是看多數的定位，不是一律比較慢。哪裡像比喻：手機晶片像一位全能的辦公室職員，什麼都要快；MCU 像專管一件事的管家，不用快，但天天準時、不出錯（比喻為本頻道的解釋）。"
+   "text": "怎麼運作：手機這類應用處理器追求速度，微處理器的時脈可超過 1 GHz（IBM 技術文章）；MCU 的時脈多在 kHz 到數百 MHz，卻能把運算、記憶與周邊包在一顆裡，閒置時還能進入睡眠、停止、待機等多段低功耗模式，只留計時器或感測器喚醒，越深的模式越省電、喚醒也越久（AWS 技術文章；IBM 技術文章；意法半導體官方維基；瑞薩部落格）。高階 MCU 也有很快的，所以這裡是看多數的定位，不是一律比較慢。哪裡像比喻：手機晶片像一位全能的辦公室職員，什麼都要快；MCU 像專管一件事的管家，不用快，但天天準時、不出錯（比喻為本頻道的解釋）。"
   },
   {
    "t": "table",
@@ -297,22 +408,22 @@
     ],
     [
      "追求什麼",
-     "便宜、穩定、待機久",
+     "便宜、穩定、待機久（本頻道的解釋）",
      "速度與運算量"
     ],
     [
      "記憶體與周邊",
-     "多半做在同一顆晶片內",
+     "常見做在同一顆晶片內（Microchip 技術文件；IBM 技術文章）",
      "常見外接記憶體與其他晶片"
     ],
     [
      "閒置時",
      "進入低功耗模式，只留計時器或感測喚醒",
-     "同樣會省電，但整體耗電與發熱較高"
+     "同樣會省電，但設計目標是速度"
     ],
     [
      "裝在哪",
-     "家電、玩具、車用控制、電動牙刷",
+     "洗衣機等家電控制、車用控制（常見，本頻道的解釋）",
      "手機、平板"
     ]
    ],
@@ -324,34 +435,124 @@
   },
   {
    "t": "p",
-   "text": "怎麼運作：車窗、雨刷、座椅、引擎控制各自要照規則動作，每一塊都可以交給一顆 MCU 專管，就像每個房間各有一位管家。Arm 的文章提到部分新車用到的 MCU 超過百顆；Embedded World 2026 的文章也寫車上有多顆到數十顆不等，兩份資料都支持「不只一顆」（Arm 官方部落格；Embedded World 2026）。近年車廠改用區域化架構，會把部分功能合併，但仍不是只有一顆（Arm 官方部落格）。哪裡像比喻：像一棟大樓每層樓都配一位管家，各管各的設備（比喻為本頻道的解釋）。本文不引用個別數字，因為車款與年份差很多。"
+   "text": "怎麼運作：車窗、雨刷、座椅、引擎控制各自要照規則動作，每一塊都可以交給一顆 MCU 專管。Arm 的文章談到新車用到大量 MCU；Embedded World 2026 的文章也說 MCU 是車上各種電子控制系統的核心，從防鎖死煞車到雨刷都有（Arm 官方部落格；Embedded World 2026）。近年車廠改用區域化架構，會把部分功能合併，但仍不是只有一顆（Arm 官方部落格）。哪裡像比喻：像一棟大樓每層樓都配一位管家，各管各的設備（比喻為本頻道的解釋）。本文不引用個別顆數，因為車款與年份差很多。"
   },
   {
-   "t": "compare",
-   "title": "比喻對照：大樓每層一位管家 ⇄ 車上多顆 MCU（同號對同號）",
-   "cols": [
+   "t": "illus",
+   "kind": "custom",
+   "style": 2,
+   "title": "車身示意：車上各處各有一顆 MCU",
+   "note": "示意圖，只示意「各管一塊功能」，不代表任何車款，也不代表實際顆數與位置。",
+   "view": [
+    560,
+    300
+   ],
+   "depth": [
+    36,
+    -20
+   ],
+   "shapes": [
     {
-     "label": "比喻：每層樓一位管家",
-     "tone": "neutral",
-     "points": [
-      "① 每位只管自己那一層",
-      "② 各自照表操課",
-      "③ 層數越多、管家越多"
-     ],
-     "verdict": "分工，各管各的"
+     "part": "body",
+     "type": "box",
+     "x": 30,
+     "y": 200,
+     "w": 500,
+     "h": 24,
+     "mat": "steel",
+     "detail": "grid"
     },
     {
-     "label": "本體：車上的 MCU",
-     "tone": "accent",
-     "points": [
-      "① 每顆管一塊功能（如車窗、座椅、雨刷）",
-      "② 各自跑自己的程式",
-      "③ 功能越多、MCU 越多"
-     ],
-     "verdict": "分工，各管各的"
+     "part": "window",
+     "type": "box",
+     "x": 90,
+     "y": 110,
+     "w": 100,
+     "h": 50,
+     "mat": "glass",
+     "detail": "label"
+    },
+    {
+     "part": "wiper",
+     "type": "box",
+     "x": 210,
+     "y": 100,
+     "w": 90,
+     "h": 40,
+     "mat": "plastic",
+     "detail": "label"
+    },
+    {
+     "part": "seat",
+     "type": "box",
+     "x": 330,
+     "y": 120,
+     "w": 80,
+     "h": 60,
+     "mat": "rubber",
+     "detail": "label"
+    },
+    {
+     "part": "engine",
+     "type": "box",
+     "x": 430,
+     "y": 110,
+     "w": 90,
+     "h": 70,
+     "mat": "chip",
+     "detail": [
+      "grid",
+      "label"
+     ]
     }
    ],
-   "note": "比喻為本頻道的解釋。比喻的限度：車廠近年也把部分功能整合到較少的控制器上。"
+   "parts": [
+    {
+     "id": "window",
+     "label": "車窗 MCU",
+     "sub": "管升降",
+     "anchor": [
+      92,
+      120
+     ]
+    },
+    {
+     "id": "wiper",
+     "label": "雨刷 MCU",
+     "sub": "管擺動與間歇",
+     "anchor": [
+      212,
+      110
+     ]
+    },
+    {
+     "id": "seat",
+     "label": "座椅 MCU",
+     "sub": "管位置與加熱",
+     "anchor": [
+      332,
+      130
+     ]
+    },
+    {
+     "id": "engine",
+     "label": "引擎控制 MCU",
+     "sub": "管動力相關控制",
+     "anchor": [
+      432,
+      120
+     ]
+    },
+    {
+     "id": "body",
+     "label": "車身",
+     "sub": "各處各有一顆",
+     "anchor": [
+      40,
+      210
+     ]
+    }
+   ]
   },
   {
    "t": "stocks",
@@ -366,7 +567,7 @@
      "logo": "articles/logos/4919.png"
     }
    ],
-   "note": "僅說明本文提到的公司與其公開業務，也不代表任何合作關係。新唐也做語音、電源等其他晶片，「做微控制器」不代表只做這一項。文中提到的 Microchip、意法半導體、NXP、德州儀器、瑞薩、東芝、Arm 僅作為技術文件出處。"
+   "note": "僅說明本文提到的公司與其公開業務。新唐也做語音、電源等其他晶片，「做微控制器」不代表只做這一項。文中提到的 Microchip、意法半導體、NXP、德州儀器、瑞薩、東芝、Arm 僅作為技術文件出處。"
   },
   {
    "t": "h",
@@ -374,7 +575,7 @@
   },
   {
    "t": "p",
-   "text": "然後呢：下次看到洗衣機、冷氣、電動牙刷「按一下就照步驟跑」，背後多半是一顆 MCU 在照程式控制；讀到「微控制器」「MCU」，想的是「便宜、穩定、待機久、各管一件事的小電腦」，而不是跟手機晶片比快慢（本頻道的解釋）。"
+   "text": "然後呢：下次看到洗衣機這類「按一下就照步驟跑」的家電，背後常見是一顆 MCU 在照程式控制（本頻道的解釋）；讀到「微控制器」「MCU」，想的是「便宜、穩定、待機久、各管一件事的小電腦」（便宜、穩定為本頻道的解釋），而不是跟手機晶片比快慢。"
   },
   {
    "t": "steps",
@@ -397,7 +598,7 @@
   },
   {
    "t": "p",
-   "text": "下一集看驅動晶片：螢幕上那麼多小點，是誰叫它們一起亮？本文不寫的：各款 MCU 的時脈、價格、出貨量、車上實際顆數、各公司的市場位置，也不做任何建議。"
+   "text": "接下來可以想：螢幕上那麼多小點，是誰叫它們一起亮？本文不寫的：各款 MCU 的時脈、價格、出貨量、車上實際顆數、各公司的市場位置，也不做任何建議。"
   },
   {
    "t": "callout",
@@ -408,92 +609,98 @@
   {
    "title": "Components of a Microcontroller",
    "publisher": "Microchip 技術文件",
-   "date": "查證日 2026-12-11（搜尋摘要）",
+   "date": "查證日 2026-12-11",
    "url": "https://onlinedocs.microchip.com/oxy/GUID-D79ACEBE-41BD-43EF-8E1B-9462847AE13E-en-US-12/GUID-B35CB331-9F80-4D47-AE66-29A62E8EE076.html"
   },
   {
    "title": "STM32MCU basics",
    "publisher": "意法半導體 STM32 官方維基",
-   "date": "查證日 2026-12-11（搜尋摘要）",
+   "date": "查證日 2026-12-11",
    "url": "https://wiki.st.com/stm32mcu/wiki/STM32StepByStep:STM32MCU_basics"
   },
   {
    "title": "How to optimize power consumption on STM32 MCUs",
    "publisher": "意法半導體 STM32 官方維基",
-   "date": "查證日 2026-12-11（搜尋摘要）",
+   "date": "查證日 2026-12-11",
    "url": "https://wiki.st.com/stm32mcu/wiki/How_to_optimize_power_consumption_on_STM32_MCUs"
   },
   {
    "title": "MCU power saving functions ensure your system isn't a power hog",
    "publisher": "瑞薩（Renesas）部落格",
-   "date": "查證日 2026-12-11（搜尋摘要）",
+   "date": "查證日 2026-12-11",
    "url": "https://www.renesas.com/us/en/blogs/mcu-power-saving-functions-ensure-your-system-isn-t-power-hog"
   },
   {
    "title": "What is a microcontroller?",
    "publisher": "IBM",
-   "date": "查證日 2026-12-11（搜尋摘要）",
+   "date": "查證日 2026-12-11",
    "url": "https://www.ibm.com/topics/microcontroller"
   },
   {
    "title": "Difference between microprocessors and microcontrollers",
    "publisher": "AWS",
-   "date": "查證日 2026-12-11（搜尋摘要）",
+   "date": "查證日 2026-12-11",
    "url": "https://aws.amazon.com/compare/the-difference-between-microprocessors-and-microcontrollers/"
   },
   {
    "title": "Microcontrollers vs. microprocessors",
    "publisher": "IBM",
-   "date": "查證日 2026-12-11（搜尋摘要）",
+   "date": "查證日 2026-12-11",
    "url": "https://www.ibm.com/topics/microcontroller-vs-microprocessor"
   },
   {
    "title": "AN1668 家電水位感測應用文件",
    "publisher": "NXP（Freescale）",
-   "date": "查證日 2026-12-11（搜尋摘要）",
+   "date": "查證日 2026-12-11",
    "url": "https://www.nxp.jp/docs/en/application-note/AN1668.pdf"
   },
   {
    "title": "SG2040 產品選擇指南（洗衣機方塊圖）",
    "publisher": "NXP",
-   "date": "查證日 2026-12-11（搜尋摘要）",
+   "date": "查證日 2026-12-11",
    "url": "https://NXP.com/docs/en/product-selector-guide/SG2040.pdf"
   },
   {
    "title": "TIDU466 滾筒洗衣機參考設計",
    "publisher": "德州儀器（TI）",
-   "date": "查證日 2026-12-11（搜尋摘要）",
+   "date": "2014",
    "url": "https://ti.com/lit/pdf/tidu466"
   },
   {
    "title": "Washing Machine 應用頁",
    "publisher": "東芝半導體",
-   "date": "查證日 2026-12-11（搜尋摘要）",
+   "date": "查證日 2026-12-11",
    "url": "https://toshiba.semicon-storage.com/info/lookup.jsp?pid=washing-machine"
   },
   {
    "title": "Automotive microcontrollers",
    "publisher": "Arm Newsroom 官方部落格",
-   "date": "查證日 2026-12-11（搜尋摘要）",
+   "date": "查證日 2026-12-11",
    "url": "https://newsroom.arm.com/blog/automotive-microcontrollers"
   },
   {
    "title": "Chip crisis highlights importance（Embedded World 2026）",
    "publisher": "Embedded World",
-   "date": "查證日 2026-12-11（搜尋摘要）",
+   "date": "2026-02-05",
    "url": "https://www.embedded-world.de/en/knowledge/2026/02/chip-crisis-highlights-importance-"
   },
   {
    "title": "新唐科技官網首頁",
    "publisher": "新唐科技",
-   "date": "查證日 2026-12-11（搜尋摘要）",
+   "date": "查證日 2026-12-11",
    "url": "https://www.nuvoton.com/"
   },
   {
    "title": "NuMicro Family 32-bit Cortex-M0 新聞稿",
    "publisher": "新唐科技官網",
-   "date": "查證日 2026-12-11（搜尋摘要）",
+   "date": "查證日 2026-12-11",
    "url": "https://www.nuvoton.com/news/news/all/TSNuvotonNews-000075/"
+  },
+  {
+   "title": "US 5130624 Electronic control for an automatic washing machine with a reversing PSC motor",
+   "publisher": "Google Patents（Whirlpool 專利）",
+   "date": "查證日 2026-12-11",
+   "url": "https://patents.google.com/patent/US5130624"
   }
  ],
  "confidence": "中高：MCU 組成、低功耗與車上不只一顆有多家原廠與媒體來源（高）；洗衣機進水閥的驅動做法取自晶片商方塊圖與專利，各機型可異（中）；新唐業務取自官網搜尋摘要（高）；皆只讀到搜尋摘要、未逐頁開原文；比喻為本頻道的整理。",

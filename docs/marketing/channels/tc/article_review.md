@@ -35,6 +35,7 @@
 | 2026-12-06 | 2027-01-30 IC 上游 6 簽核（tech-ic-signoff） | tc-channel-lead 依清單自審：通過（7 種圖表型別、每個小標有圖、影片截圖實物圖） | 自審：通過（兩組比喻對照、掃描鏈 5 步、三段式） | 自審：通過（無必改；發文前人工點開出處） | 未獨立審：文章 status draft、index 標 draft；三方獨立審過再改 published（social/tc/queue/20270130_ic_signoff/article_review.md） |
 | 2026-12-07 | 2027-01-28-tech-ic-verify（IC-4） | 修改後通過（已改） | 修改後通過（已改） | 修改後通過（已改） | 見 main commit（社群入佇列） |
 | 2026-12-07 | 2027-01-29-tech-ic-layout（IC-5） | 修改後通過（已改） | 修改後通過（已改） | 修改後通過（已改） | 同上 |
+| 2026-12-11 | T-4 tech-ictype-mcu（claude/article-mcu） | 修改後通過→已改：補洗衣機剖面圖、車身示意圖，三組命名統一 | 修改後通過→已改：「便宜、穩定」標本頻道解釋、刪「多半／冷氣／牙刷」、顆數不寫 | 修改後通過→已改：刪合作關係句、專利補 US 5130624、LOGO 來源標「未確認」；來源日期：TIDU466＝2014、Embedded World＝2026-02-05，NXP AN1668／SG2040、Arm 發布日未能確認（寫查證日） | 待複審 |
 
 ## art-director 12-09（科技人才變化四篇：ep1_trade／ep2_covid／ep3_ai／ep4_summary，39 張圖＋4 篇 dm_article.html）
 
