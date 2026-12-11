@@ -111,7 +111,7 @@
     "②影片 IC-9 製作室": "session_018gakVR3QdcxtvP9Rqndpye（12-11 10:05 開，opus；Andy 12-11「影片幫我安排繼續做」＋六點：開頭接續＋3S 鉤子、結尾預告、爆炸解析圖、電路圖、運作畫面生動、水空氣電電漿光子物理正確；每段落獨立審查 CHK；先做 IC-8 入佇列；一支一室做到交件無退件才關；用量監工 trig_014UpLCtfWM12N41D7fWGCpT 已開）",
     "②影片 T-1 手機晶片製作室": "session_018gakVSTZj5YpVrUnepCziz（12-11 10:19 開，opus；Andy 12-11「影片製作可以開3個多工」；AI-Mp4 claude/tech-type-mobile；六點＋每段落 CHK；TTS 由主控配給，順序 IC-9→T-1→T-2；交件無退件才關）",
     "②影片 T-2 AI 晶片製作室": "session_018gakVSVCh5FDKuo7TgBKdC（12-11 10:19 開，opus；同上；AI-Mp4 claude/tech-type-ai；交件無退件才關）",
-    "②輪播 EP2 疫情篇": "session_018gakVQyTFgRzsUg9coh9c3（第二棒，12-11 11:19 總主控開；前棒 session_018gakVSokAfEPpzv456mwNH 滿 30 萬，待 Andy 移過去後封存；避開 17:00，做好即排最近整點）"
+    "②輪播 EP2 疫情篇": "session_018gakVUf8YwQAE5UzvdnVf1（第三棒，12-11 12:05 ②主控開：確認 12:00 發出＋tc_post.yml sparse-checkout 加速；第二棒 session_018gakVQyTFgRzsUg9coh9c3 滿 29 萬交棒）"
    },
    "triggers": {
     "trig_01Ga96bXxn6t37a3w3jBZ2Z7": "②發文監工 17:47／18:47／22:47",
