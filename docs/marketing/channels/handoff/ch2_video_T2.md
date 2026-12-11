@@ -12,3 +12,5 @@
 - 12-11 傍晚更新：A s1、B s2–s5、C s6 雙審全過；D s7（供電多相電路＋冷板液冷）結構 r1 過、視覺 r2 過，待結構確認迴路閉合（bc56ec2）。下一段 E s8–s9（訂製晶片＋光纖光子＋創意／世芯 LOGO：public/logos/guc.png、alchip.svg）、F s10–s11＋片尾卡（懸念電壓表、冷熱通道氣流、留言「AI晶片」、下一集電源晶片）。
 - tech-checks 結果分支已改 ci/frames/<slug>-<run_id>（main 0cc4c2a），README 首行核 run_id／sha。label-object-check.mjs 含壓件／引線穿件（已校準）／被遮／--gap 頁首空白；標籤實際幀數以念完那幀計，全片 ≥45。
 - 交件六點表③須標 ⚠️：s6 逐件標名改 9 件 3 組（主控 12-11 同意，不先問 Andy）。
+- 12-11 收尾（本室依 Andy「做好就關閉」由主控封存）：Andy 核准 v3（= v3-preview，md5 80d2fcafd2d3e07a8199024a84392881，佇列 tech-type-ai.mp4）。美編審出出處列內部檔名 → 做 v4（只改出處字，配音／時間軸同 v3，md5 c41b0eb96b68ff31a57c6c95841f3ed7，佇列 tech-type-ai.v4.mp4，ai-mp4 95088ca）；v3／v4 選擇與換片由主控處理。validate 已新增「出處不得含內部檔名」error。
+- 待辦：①私訊文章 tech-ictype-gpu 未建（type_ai 暫留 legal_pending，2/4 前依 #125 寫）；②三方審為 tc-channel-lead 依角色自審，非獨立；③ai-mp4 本分支的共用改動（layout-check 步調／標籤時長、pace v9、PITCH_LO/HI、tts-pitch-take 捲舌與音色收件、voice-profile 金手指第三版、validate 出處檢查、tech-checks 補無聲音檔）需併到其他製作分支或 main；④重產 genscript 用 `bash videos/tech-type-ai/run-v8.sh gen`。
