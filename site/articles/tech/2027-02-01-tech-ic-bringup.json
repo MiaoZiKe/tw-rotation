@@ -1,0 +1,498 @@
+{
+ "id": "2027-02-01-tech-ic-bringup",
+ "cat": "tech",
+ "title": "第一批晶片回來，會直接量產嗎？點亮、除錯、改版",
+ "subtitle": "科技透明圈",
+ "date": "2027-02-01",
+ "updated": "2026-12-11",
+ "tags": [
+  "科技透明圈",
+  "IC 上游",
+  "點亮",
+  "除錯",
+  "改版",
+  "晶片設計"
+ ],
+ "summary": "第一批晶片回來很少直接量產：先通電看它動不動，叫點亮；再跑程式跟電腦模擬對答案，找出毛病，叫除錯；找到就回頭改設計再投片，版本從 A0 變 A1，小改常只動上面幾層，大改全部重做。2024 年調查受訪專案只有 14% 第一版就成功，改版是常態",
+ "reading_min": 7,
+ "blocks": [
+  {
+   "t": "lead",
+   "text": "結論：很少。第一批晶片從晶圓廠回來，設計公司先通電，看它動不動，這叫點亮；接著跑各種程式，把實測結果跟電腦模擬對一對，不一樣的地方就是毛病，這叫除錯；找到毛病就回頭改設計、再投片一次，版本從 A0 變 A1。2024 年一份業界調查，受訪的晶片專案只有 14% 第一版就成功，所以改版是常態，不是失敗（Wilson Research Group 與 Siemens EDA 2024 功能驗證調查；WikiChip；比喻為本頻道的解釋）。",
+   "more": "這篇分四段：點亮、除錯、改版與版本號、為什麼第一版很少直接量產。"
+  },
+  {
+   "t": "sum",
+   "title": "3 個重點",
+   "items": [
+    "點亮＝第一批晶片放上測試板、接上電源，先確認電源、時脈、重置這些最基本的會動，才往下測（CHIPKIT 論文；Electronics For You）。",
+    "除錯＝跑程式，把晶片實際量到的結果跟電腦模擬對答案，哪裡不一樣就是毛病；有些問題在模擬裡看不到，只有真的晶片才會出現（Design & Reuse；維基百科）。",
+    "改版＝回頭改設計、再投片；常見叫法第一版叫 A0，小改（常只動上面幾層金屬連線）數字加一變 A1，大改（所有光罩層都改）換字母變 B0；命名各家不同（WikiChip；維基百科）。"
+   ]
+  },
+  {
+   "t": "term",
+   "title": "先懂這幾個詞",
+   "items": [
+    {
+     "k": "點亮（bring-up）",
+     "v": "第一批晶片回來後第一次通電、讓它跑起來的過程；先查電源順序、時脈、重置與基本對外通訊（CHIPKIT 論文）。"
+    },
+    {
+     "k": "除錯（debug）",
+     "v": "找出晶片實際表現和設計預期不一樣的地方，並查出原因（維基百科〈Post-silicon validation〉）。"
+    },
+    {
+     "k": "改版（respin）",
+     "v": "發現問題後修改設計、重做部分或全部光罩、再投片一次（WikiChip〈Stepping〉）。"
+    },
+    {
+     "k": "版本號（stepping）",
+     "v": "晶片的版本代號，常見從 A0 開始；小改加數字、大改換字母，各家命名不同（WikiChip；維基百科）。"
+    },
+    {
+     "k": "金屬層",
+     "v": "晶片最上面負責連線的幾層；只改這幾層，只要重做這幾層的光罩（WikiChip；Metal ECO flow）。"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "點亮：通電，先看它動不動"
+  },
+  {
+   "t": "p",
+   "text": "怎麼運作：晶片從晶圓廠回來，先放進測試板上的插座，插座裡的彈簧針頂住晶片底部的接點；接上可調電源，電壓慢慢加上去，看電流正不正常、有沒有反應。一開始只開最基本的部分：電源順序、時脈、重置，以及最簡單的對外通訊，穩定了才把複雜的功能一項項打開（CHIPKIT 論文；Electronics For You）。哪裡像比喻：像新車原型第一次發動，引擎發動、儀表燈亮，只代表可以開始檢查，還不能上路（比喻為本頻道的解釋）。"
+  },
+  {
+   "t": "steps",
+   "title": "點亮這一步，一步一步怎麼走",
+   "items": [
+    {
+     "label": "晶片放上測試板",
+     "text": "插座裡的彈簧針頂住晶片底部接點。",
+     "icon": "chip"
+    },
+    {
+     "label": "接上可調電源",
+     "text": "電壓慢慢加，盯著電流有沒有異常。"
+    },
+    {
+     "label": "先開最基本的",
+     "text": "電源順序、時脈、重置、基本對外通訊。"
+    },
+    {
+     "label": "燈亮、有反應",
+     "text": "代表可以開始測，不代表沒問題。"
+    },
+    {
+     "label": "再一項項打開功能",
+     "text": "穩定了才往下測複雜的部分。"
+    }
+   ],
+   "note": "步驟為簡化示意，各公司、各晶片的做法不同（本頻道的整理）。",
+   "source": "CHIPKIT 論文；Electronics For You"
+  },
+  {
+   "t": "img",
+   "layout": "obj",
+   "title": "點亮：測試板、插座與電源",
+   "items": [
+    {
+     "src": "articles/tech/img/ic-bringup/explode.jpg",
+     "alt": "測試板分解示意圖：走線層、接地層與插座彈簧針",
+     "cap": "把測試板拆開看：走線層、接地層，晶片底下是插座的彈簧針（影片截圖，示意）。"
+    },
+    {
+     "src": "articles/tech/img/ic-bringup/poweron.jpg",
+     "alt": "晶片放上測試板接上可調電源示意圖",
+     "cap": "接上可調電源，電流沿著線路走一圈回來，這一步叫點亮（影片截圖，示意；圖內小字見影片）。"
+    }
+   ],
+   "note": "影片截圖，示意動畫，非實物比例，不代表任何廠牌。"
+  },
+  {
+   "t": "compare",
+   "title": "比喻對照：新車原型第一次發動 ⇄ 晶片點亮（同號對同號）",
+   "cols": [
+    {
+     "label": "比喻：新車原型",
+     "tone": "neutral",
+     "points": [
+      "① 第一次發動引擎",
+      "② 儀表燈亮、引擎有反應",
+      "③ 接著上各種路況測試"
+     ],
+     "verdict": "能發動，不代表能上路"
+    },
+    {
+     "label": "本體：第一批晶片",
+     "tone": "accent",
+     "points": [
+      "① 第一次通電",
+      "② 燈亮了、有電流",
+      "③ 接著跑各種程式找毛病"
+     ],
+     "verdict": "點亮只是開始"
+    }
+   ],
+   "note": "比喻與對應點為本頻道的解釋。比喻的限度：車子出問題可以換零件，晶片裡的電路做好就改不了，只能改設計再做一批。"
+  },
+  {
+   "t": "img",
+   "layout": "obj",
+   "title": "燈亮了，只是開始",
+   "items": [
+    {
+     "src": "articles/tech/img/ic-bringup/car.jpg",
+     "alt": "新車原型第一次發動比喻示意圖",
+     "cap": "新車原型第一次發動：燈亮了、有電流，只代表可以開始檢查（影片截圖，示意）。"
+    }
+   ],
+   "note": "影片截圖，示意動畫。"
+  },
+  {
+   "t": "h",
+   "text": "除錯：跟電腦模擬對答案"
+  },
+  {
+   "t": "p",
+   "text": "怎麼運作：投片之前，設計公司已經在電腦上反覆模擬過，知道每個訊號「應該」長什麼樣子。晶片回來後，用示波器、邏輯分析儀等儀器量真的訊號，再跑各種測試程式，把實測和模擬並排比，哪裡不一樣就圈起來，往回查是哪一段電路造成的（Design & Reuse；維基百科）。為什麼模擬全過還會出錯：模擬用的是簡化過的模型，溫度、雜訊、真實的時間延遲不一定抓得到；曾有案例是模擬全部通過，晶片在測試機上超過某個速度就出錯（Design & Reuse；Electronics For You）。哪裡像比喻：像考完試對答案，答案卷是模擬結果，對不上的題目就是要查的毛病（比喻為本頻道的解釋）。"
+  },
+  {
+   "t": "compare",
+   "title": "比喻對照：考完試對答案 ⇄ 除錯（同號對同號）",
+   "cols": [
+    {
+     "label": "比喻：對答案",
+     "tone": "neutral",
+     "points": [
+      "① 答案卷：標準答案",
+      "② 自己的考卷",
+      "③ 對不上的題目，回頭查哪裡算錯"
+     ],
+     "verdict": "找出錯在哪一題"
+    },
+    {
+     "label": "本體：除錯",
+     "tone": "accent",
+     "points": [
+      "① 電腦模擬：預期的訊號",
+      "② 晶片實測：量到的訊號",
+      "③ 對不上的地方，往回查是哪段電路"
+     ],
+     "verdict": "找出毛病在哪裡"
+    }
+   ],
+   "note": "比喻為本頻道的解釋。比喻的限度：考試的標準答案一定對，模擬模型也可能有誤差，所以對不上時也要確認是不是模擬本身沒算到。"
+  },
+  {
+   "t": "img",
+   "layout": "obj",
+   "title": "示波器上：模擬和實測並排",
+   "items": [
+    {
+     "src": "articles/tech/img/ic-bringup/scope.jpg",
+     "alt": "示波器上模擬與實測波形差異示意圖",
+     "cap": "上下兩條線，一條是電腦模擬、一條是實測，框起來的地方就是不一樣的地方（影片截圖，示意；圖內小字見影片）。"
+    }
+   ],
+   "note": "影片截圖，示意動畫，波形為示意，不是真實量測。"
+  },
+  {
+   "t": "h",
+   "text": "改版：回頭改設計，版本號往上加"
+  },
+  {
+   "t": "p",
+   "text": "怎麼運作：找到毛病，就回頭改設計，再交給晶圓廠做一次，等於再投片。改多少決定要重做多少光罩：問題只在連線，常常只改最上面幾層金屬層，只要重做這幾層的光罩；問題在電晶體本身，或小問題累積太多，就得所有光罩層都重做（WikiChip；Metal ECO flow）。版本號跟著走：常見叫法第一版叫 A0，只改金屬層的小改版數字加一變 A1，所有層都改的大改版換字母變 B0；但各家命名不同，有的公司用完全不同的編號（WikiChip；維基百科；Espressif 文件）。哪裡像比喻：像稿子有錯字，改完要重印；只錯幾個字就換那幾頁，錯太多就整本重排（比喻為本頻道的解釋）。"
+  },
+  {
+   "t": "stack",
+   "title": "晶片的層：小改只動上面，大改全部重做",
+   "layers": [
+    {
+     "label": "上面幾層：金屬連線",
+     "sub": "小改版常只改這幾層的光罩 → 版本 A0 變 A1",
+     "w": 1.0,
+     "tone": "accent"
+    },
+    {
+     "label": "中間：更多層連線",
+     "sub": "看問題在哪，可能一起改",
+     "w": 0.82,
+     "tone": "neutral"
+    },
+    {
+     "label": "最底層：電晶體",
+     "sub": "這裡要改，所有光罩層都得重做 → 換字母 B0",
+     "w": 0.64,
+     "tone": "neutral"
+    }
+   ],
+   "note": "示意圖，寬度只表示層次，不是實際層數與大小；命名為常見叫法，各家不同（本頻道的解釋）。",
+   "source": "WikiChip〈Stepping〉；Metal ECO flow"
+  },
+  {
+   "t": "table",
+   "title": "版本號常見叫法（各家不同）",
+   "cols": [
+    "版本",
+    "代表什麼",
+    "要重做的光罩"
+   ],
+   "rows": [
+    [
+     "A0",
+     "第一版，第一次投片做出來的晶片",
+     "整套"
+    ],
+    [
+     "A1、A2…",
+     "小改版：常只改金屬連線層",
+     "只有改到的那幾層"
+    ],
+    [
+     "B0",
+     "大改版：底層也要改，或小問題累積太多",
+     "所有層"
+    ]
+   ],
+   "note": "出處：WikiChip〈Stepping〉、維基百科〈Stepping level〉。這是常見叫法，不是業界標準；Espressif 等公司用不同編號方式。"
+  },
+  {
+   "t": "img",
+   "layout": "obj",
+   "title": "從 A0 變 A1",
+   "items": [
+    {
+     "src": "articles/tech/img/ic-bringup/respin.jpg",
+     "alt": "找到毛病回頭改設計再投片示意圖",
+     "cap": "找到毛病，回頭改設計，再投片一次（影片截圖，示意）。"
+    },
+    {
+     "src": "articles/tech/img/ic-bringup/stepping.jpg",
+     "alt": "版本 A0 變 A1 與只改上面幾層、全部重做示意圖",
+     "cap": "新版名字往上加一格；左邊只改上面幾層，右邊全部重做（影片截圖，示意；圖內小字見影片）。"
+    }
+   ],
+   "note": "影片截圖，示意動畫，非實物比例，不代表任何廠牌。"
+  },
+  {
+   "t": "h",
+   "text": "為什麼第一版很少直接量產"
+  },
+  {
+   "t": "p",
+   "text": "怎麼運作：晶片越來越大、越來越複雜，模擬再多也不可能把所有情況跑完，有些問題只有真的晶片通電後才看得到。Wilson Research Group 與 Siemens EDA 2024 年發布的功能驗證調查，受訪的晶片專案（ASIC／SoC）只有 14% 第一版就成功，是這份調查二十多年來最低；調查也提到，邏輯與功能錯誤一直是改版的主要原因（Wilson Research Group 與 Siemens EDA 2024 調查；Siemens Verification Horizons）。所以改版是這一行的常態，不是失敗；改到全部過關，才走到最後一關：量產（本頻道的整理）。"
+  },
+  {
+   "t": "kpi",
+   "title": "數字一眼看",
+   "items": [
+    {
+     "label": "第一版就成功的晶片專案（2024 調查）",
+     "value": "14",
+     "unit": "%",
+     "note": "Wilson Research Group／Siemens EDA 2024 調查，受訪 ASIC／SoC 專案"
+    }
+   ],
+   "note": "單一調查的受訪專案比例，不代表所有公司或所有晶片。"
+  },
+  {
+   "t": "chart",
+   "kind": "hbar",
+   "title": "2024 調查：受訪晶片專案，第一版就成功 vs 沒有（單位：%）",
+   "unit": "%",
+   "x": [
+    "第一版就成功",
+    "第一版沒有成功"
+   ],
+   "series": [
+    {
+     "name": "%",
+     "type": "bar",
+     "data": [
+      14,
+      86
+     ],
+     "axis": 0
+    }
+   ],
+   "highlight": [
+    1
+   ],
+   "marks": [
+    {
+     "x": "第一版沒有成功",
+     "text": "由 100% 減 14% 推算"
+    }
+   ],
+   "note": "86% 為本頻道以 100% 減 14% 推算，代表第一版沒有達到調查定義的成功，不等於都做了一次改版。",
+   "source": "Wilson Research Group／Siemens EDA 2024 調查（Verification Academy；Siemens Verification Horizons，查證 2026-12-11）"
+  },
+  {
+   "t": "img",
+   "layout": "obj",
+   "title": "改版是常態；過關才量產",
+   "items": [
+    {
+     "src": "articles/tech/img/ic-bringup/rarely.jpg",
+     "alt": "第一版很少直接量產示意圖",
+     "cap": "第一版常有沒想到的毛病，所以很少直接量產（影片截圖，示意）。"
+    },
+    {
+     "src": "articles/tech/img/ic-bringup/gate.jpg",
+     "alt": "改到全部過關才進量產示意圖",
+     "cap": "一路改到全部過關，才會走到最後一關：量產（影片截圖，示意）。"
+    }
+   ],
+   "note": "影片截圖，示意動畫。"
+  },
+  {
+   "t": "h",
+   "text": "看影片"
+  },
+  {
+   "t": "mp4",
+   "src": "media/tech/20270201v_ic_bringup/video.mp4",
+   "title": "第一批晶片回來，會直接量產嗎？點亮、除錯、改版",
+   "note": "影片 1080×1920；影片為示意動畫，非實際比例。",
+   "poster": "media/tech/20270201v_ic_bringup/cover.jpg"
+  },
+  {
+   "t": "cover",
+   "src": "media/tech/20270201v_ic_bringup/cover.jpg",
+   "alt": "第一批晶片回來，會直接量產嗎？點亮、除錯、改版：影片封面",
+   "title": "第一批晶片回來，會直接量產嗎？點亮、除錯、改版",
+   "note": "影片封面原圖（1080×1920）。"
+  },
+  {
+   "t": "h",
+   "text": "對你代表什麼"
+  },
+  {
+   "t": "p",
+   "text": "然後呢：讀到「晶片已點亮」「首批樣品回來」，代表晶片會動了，但還在除錯；讀到「新版本」「改版」或「B0 版」，代表前一版有要修的地方，這在業界很常見；要到改版過關，才談得上量產（本頻道的解釋）。"
+  },
+  {
+   "t": "steps",
+   "title": "下次讀到晶片新聞，可以這樣讀",
+   "items": [
+    {
+     "label": "讀到「點亮」",
+     "text": "想一下：會動了，還在找毛病，不是可以出貨。",
+     "icon": "chip"
+    },
+    {
+     "label": "讀到「改版」「新版本」",
+     "text": "想一下：前一版有要修的地方，常見、不代表失敗。"
+    },
+    {
+     "label": "讀到版本號 A1、B0",
+     "text": "想一下：數字加一多半是小改，換字母多半是大改，但各家叫法不同。"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "本文不寫的：改版次數、改版費用、良率、時程、奈米數字，也不點名任何公司的晶片；查不到一致的公開數字就不寫。本文沒有提到需要附個股連結的公司；Wilson Research Group 與 Siemens EDA 只作為調查出處。"
+  },
+  {
+   "t": "rel",
+   "title": "延伸閱讀",
+   "items": [
+    {
+     "id": "2027-01-31-tech-ic-tapeout",
+     "title": "交給晶圓廠之前：投片、光罩，小公司怎麼拼團分攤？",
+     "why": "上一關：投片之後，才有第一批晶片回來。"
+    },
+    {
+     "id": "2027-01-28-tech-ic-verify",
+     "title": "反覆檢查：設計最花時間的一關（驗證）",
+     "why": "投片前的電腦模擬，就是除錯時拿來對答案的那份。"
+    },
+    {
+     "id": "2027-01-25-tech-ic-flow",
+     "title": "一顆晶片從想法到大量生產，要過哪幾關？",
+     "why": "整個流程總覽，這一篇只放大「點亮改版」這一關。"
+    }
+   ]
+  },
+  {
+   "t": "callout",
+   "text": "本文為公開資訊整理，技術說明來自產業調查、技術百科、論文與產業技術文章（出處見文末來源，查證時只讀到搜尋摘要，未逐頁開原文），僅說明產業分工與技術原理，不談買賣，不構成任何投資建議。比喻與標「本頻道的解釋」處為本頻道的說明方式。插圖與影片為示意，非特定機型或廠商產品；商標屬各公司所有。查證截至 2026/12/11。"
+  }
+ ],
+ "sources": [
+  {
+   "title": "2024 IC/ASIC 功能驗證趨勢報告：受訪 ASIC／SoC 專案第一版就成功 14%",
+   "publisher": "Verification Academy〈2024 Siemens EDA and Wilson Research Group IC/ASIC Functional Verification Trend Report〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://verificationacademy.com/topics/planning-measurement-and-analysis/wrg-industry-data-and-trends/2024-siemens-eda-and-wilson-research-group-ic-asic-functional-verification-trend-report/"
+  },
+  {
+   "title": "第一版成功比例 14%，二十多年來最低（調查作者說明）",
+   "publisher": "Siemens Verification Horizons 部落格",
+   "date": "2025-09-03（查證日 2026-12-11，搜尋摘要）",
+   "url": "https://blogs.sw.siemens.com/verificationhorizons/2025/09/03/why-first-silicon-success-is-getting-harder-for-system-companies"
+  },
+  {
+   "title": "邏輯與功能錯誤是改版主因（2016 調查）",
+   "publisher": "Siemens Verification Horizons 部落格",
+   "date": "2016-12-02（查證日 2026-12-11，搜尋摘要）",
+   "url": "https://blogs.sw.siemens.com/verificationhorizons/2016/12/02/part-12-the-2016-wilson-research-group-functional-verification-study/"
+  },
+  {
+   "title": "版本號：第一版 A0，小改加數字、大改換字母；只改金屬層與所有層",
+   "publisher": "WikiChip〈Stepping〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://en.wikichip.org/wiki/stepping"
+  },
+  {
+   "title": "版本號：字母多代表底層、數字多代表金屬層，各家不同",
+   "publisher": "維基百科〈Stepping level〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://en.wikipedia.org/wiki/Stepping_level"
+  },
+  {
+   "title": "不同的晶片版本編號方式（反例）",
+   "publisher": "Espressif〈Chip Revision Identification〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://docs.espressif.com/projects/esp-chip-errata/en/latest/01-chip-identification/index.html"
+  },
+  {
+   "title": "只改金屬層：只重做改到那幾層的光罩",
+   "publisher": "Metal ECO flow（技術筆記）",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://eternallearning.github.io/metal-eco-flow"
+  },
+  {
+   "title": "點亮先查時脈、重置、電源順序與基本對外通訊",
+   "publisher": "arXiv〈CHIPKIT〉論文",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://arxiv.org/pdf/2001.04504"
+  },
+  {
+   "title": "晶片回來先拿到穩定的上電程序，再加複雜功能；溫度、雜訊影響",
+   "publisher": "Electronics For You〈Post-silicon validation methodology part 2〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://electronicsforu.com/electronics-projects/electronics-design-guides/post-silicon-validation-methodology-part-2"
+  },
+  {
+   "title": "模擬全過、實片在測試機上出錯的案例",
+   "publisher": "Design & Reuse〈The silicon enigma: Bridging the gap between simulation and silicon〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://www.design-reuse.com/articles/35124/bridging-the-gap-between-simulation-and-silicon.html"
+  },
+  {
+   "title": "晶片製造後的驗證與除錯",
+   "publisher": "維基百科〈Post-silicon validation〉",
+   "date": "查證日 2026-12-11（搜尋摘要）",
+   "url": "https://en.wikipedia.org/wiki/Post-silicon_validation"
+  }
+ ],
+ "confidence": "中高：點亮、除錯、版本號與只改金屬層皆有兩個以上來源；14% 為單一調查（兩處發布數字一致）；全部只讀到搜尋摘要、未逐頁開原文（中）；比喻為本頻道的整理。",
+ "status": "published",
+ "video": "tech-ic-bringup（科技透明圈每日短影片）"
+}
