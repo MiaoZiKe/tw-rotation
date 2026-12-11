@@ -1,0 +1,391 @@
+"""近年台灣科技發展 EP2（疫情 2020→2021）完整貼文。照 EP1 v11 定案方式：
+  啞鈴圖前十名（2020→2021 非主管薪資中位數，依漲幅排序）＋具體原因句、有公司就有 LOGO、單純發文。
+  頁序（8 張）：1 封面 → 2 疫情背景時間軸 → 3 為何台灣受惠 → 4～7 四環節前十名 → 8 懸念接 EP3（GPT 問世）。
+  名單沿用 EP1（2019 營收前十），方便兩篇對照。由 inner_v11_ep1.py 複製改期間（Y1=2020、Y2=2021）。
+執行：python3 social/tc/queue/20261209_talent_series/research/inner_ep2_covid.py
+"""
+from __future__ import annotations
+
+import csv
+import json
+import shutil
+from pathlib import Path
+
+from PIL import Image
+
+import inner_v3_kit as K
+from inner_v3_kit import BLUE, BLUE_D, BLUE_L, GREY, INK, LINE, SUB, WHITE
+import inner_v5_ep1 as V5
+from inner_v6_ep1 import white_to_alpha
+
+HERE = Path(__file__).resolve().parent
+SER = HERE.parent
+OUT = K.REPO / "social" / "tc" / "queue" / "20261211_covid_ep2"
+CSV = K.REPO / "docs" / "marketing" / "channels" / "tc" / "data" / "nonmgr_salary_tech_2019_2025.csv"
+TOTAL, EP = 8, 2
+X0, X1 = K.X0, K.X1
+BAR_MID = (163, 196, 247)
+Y1, Y2 = 2020, 2021             # EP2：疫情期只看 2020→2021
+MIN_GAP = 24            # 數值標籤 ↔ 漲幅欄最小間距（Andy 紅框）
+WHY_FS, WHY_LH, WHY_GAP = 30, 44, 4     # 原因句字級、行高、家與家間距（v10 縮）
+WHY_HEAD = 64          # 原因框標題區高（v10 由 76 縮）
+
+# 名單（依 2019 營收排；畫圖時改依 2021 薪資由高到低）
+IC10 = [("2454", "聯發科"), ("3034", "聯詠"), ("2379", "瑞昱"), ("8299", "群聯"), ("8016", "矽創"),
+        ("3006", "晶豪科"), ("3443", "創意"), ("4919", "新唐"), ("2458", "義隆電子"), ("4961", "天鈺")]
+FD10 = [("2330", "台積電"), ("2303", "聯電"), ("5347", "世界先進"), ("3105", "穩懋"),
+        ("3707", "漢磊"), ("3016", "嘉晶"), ("2455", "全新"), ("8086", "宏捷科"), ("3081", "聯亞"), ("2342", "茂矽")]
+EQ10 = [("6196", "帆宣"), ("2404", "漢唐"), ("6139", "亞翔"), ("5536", "聖暉"), ("3413", "京鼎"),
+        ("2467", "志聖"), ("5443", "均豪"), ("3583", "辛耘"), ("3680", "家登"), ("3131", "弘塑")]
+SYS10 = [("2317", "鴻海"), ("4938", "和碩"), ("2382", "廣達"), ("2324", "仁寶"), ("3231", "緯創"),
+         ("2356", "英業達"), ("2357", "華碩"), ("2353", "宏碁"), ("6669", "緯穎"), ("2377", "微星")]
+
+# 「為什麼漲這麼多」：該頁漲幅最大且查得到原因的 3 家，「原因 → 結果」一句（來源見 ep1_v5_data.md 第九節）
+WHY = {   # 疫情期 2020→2021；來源與信心見 20261211_covid_ep2/post.md 第 1 則留言、ep1_v5_data.md 第八、九節
+    "ic": [("晶豪科", "利基記憶體", "利基型 DRAM 缺貨、合約價調漲 → 2021 營收增 56%"),
+           ("矽創", "驅動 IC", "驅動 IC 缺口逾三成、報價調漲 → 2021 營收增 61%"),
+           ("瑞昱", "網通、PC 晶片", "在家上班上課帶旺筆電與網通 → 2021 營收增 36%"),
+           ("聯發科", "手機晶片", "5G 手機晶片熱賣 → 2021 營收增 53%"),
+           ("聯詠", "驅動 IC", "驅動 IC 缺貨漲價 → 2021 營收增 69%")],
+    "fd": [("全新", "磊晶", "手機射頻元件訂單多、產能吃緊 → 2021 營收增 36%"),
+           ("世界先進", "8 吋代工", "需求旺、晶圓漲價 → 2021 獲利 118 億元"),
+           ("聯電", "成熟製程", "成熟製程產能吃緊、代工漲價 → 2021 營收創新高")],
+    "eq": [("弘塑", "濕製程設備", "台積電、封測廠擴建先進封裝 → 2021 營收增 47%")],
+    "sys": [("微星", "電競、顯示卡", "電競需求旺、顯示卡缺貨漲價 → 2021 營收增 38%"),
+            ("宏碁", "筆電", "宅經濟帶旺筆電、需求大於供給 → 獲利創 11 年新高"),
+            ("華碩", "電腦品牌", "PC 需求旺、出貨仍缺近三成 → 2021 獲利增 68%")],
+}
+
+# ---------------------------------------------------------------- LOGO（不加框）
+R = K.REPO
+V6L = SER / "ep1_v6" / "logos"          # v6 已由 SVG 轉好的透明 PNG（只讀）
+LOGO_SRC = {
+    "2454": R / "data/logos/hd/2454_commons1.png", "3034": R / "data/logos/3034.png",
+    "2379": R / "data/logos/hd/2379_official.png", "8299": R / "data/logos/8299.png",
+    "8016": R / "data/logos/8016.png", "3006": R / "data/logos/3006.png", "3443": R / "data/logos/3443.png",
+    "4961": R / "data/logos/4961.png",
+    "4919": SER / "logo_user/4919_nuvoton_andy.png", "2458": SER / "logo_user/2458_elan_andy.png",
+    "2330": R / "data/logos/hd/2330_commons2.png", "2303": V6L / "2303.png", "5347": V6L / "5347.png",
+    "6770": R / "data/logos/6770.png", "3105": R / "data/logos/3105.png", "3707": R / "data/logos/3707.png",
+    "3016": R / "data/logos/3016.png", "8086": R / "data/logos/8086.png",
+    "2455": SER / "logo_user/2455_vpec_andy.png", "3081": SER / "logo_user/3081_uigc_andy.png", "2342": SER / "logo_user/2342_mosel_andy.png",
+    "3413": SER / "logo_user/3413_fiti_andy.png", "5443": SER / "logo_user/5443_gpm_andy.png",
+    "6196": R / "data/logos/6196.png", "2404": R / "data/logos/hd/2404_official.png",
+    "6139": R / "data/logos/6139.png", "5536": R / "data/logos/5536.png", "2467": R / "data/logos/2467.png",
+    "3583": R / "data/logos/3583.png", "3680": R / "data/logos/3680.png", "3131": R / "data/logos/3131.png",
+    "2317": V6L / "2317.png", "4938": V6L / "4938.png", "2382": V6L / "2382.png",
+    "2324": R / "site/articles/logos/2324.png", "3231": SER / "logo_src/3231.png",
+    "2356": R / "data/logos/2356.png", "2357": R / "data/logos/2357.png", "2353": R / "data/logos/2353.png",
+    "6669": SER / "logo_src/6669.png", "2377": R / "data/logos/2377.png",
+}
+NO_LOGO = {}   # v9：聯亞改用 Andy 提供檔   # v8：全新、茂矽、京鼎、均豪改用 Andy 提供檔
+CROP_FIRST = {"4919", "3413", "5443", "3081"}      # 白底大留白：先裁到內容再去白底
+BG_THR = {"2455": 228, "2342": 228}         # 淡灰藍底（約 240,244,250）：以較低門檻由外緣去底
+FRAME_INSET = {"5536": 0.05, "2356": 0.12}   # favicon 自帶淺灰外框：四邊內縮切掉框（不加框）
+_CACHE = {}
+
+
+def crop_to_content(im, thr=236, pad=4):
+    """裁掉四周近白（RGB 皆 ≥thr）留白，保留 pad px。"""
+    from PIL import ImageChops
+    r, g, b = im.convert("RGB").split()
+    # 三色任一 < thr 就算內容
+    m = ImageChops.lighter(ImageChops.lighter(*(c.point(lambda v: 255 if v < thr else 0) for c in (r, g)),),
+                           b.point(lambda v: 255 if v < thr else 0))
+    bb = m.getbbox()
+    if not bb:
+        return im
+    x0, y0, x1, y1 = bb
+    return im.crop((max(0, x0 - pad), max(0, y0 - pad), min(im.width, x1 + pad), min(im.height, y1 + pad)))
+
+
+def logo_img(code):
+    if code in _CACHE:
+        return _CACHE[code]
+    src = LOGO_SRC.get(code)
+    im = None
+    if code not in NO_LOGO and src is not None and src.exists():
+        im = Image.open(src)
+        if code in CROP_FIRST:
+            im = crop_to_content(im)
+        if code in FRAME_INSET:
+            k = FRAME_INSET[code]
+            w, h = im.size
+            im = im.crop((round(w * k), round(h * k), round(w * (1 - k)), round(h * (1 - k))))
+        im = white_to_alpha(im, thr=BG_THR.get(code, 236))
+        bb = im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox()
+        im = im.crop(bb) if bb else None
+    _CACHE[code] = im
+    return im
+
+
+def logo_slot(pg, code, x, cy, sw, sh, parent, nm):
+    im = logo_img(code)
+    if im is None:
+        return False
+    r = min(sw / im.width, sh / im.height)
+    w, h = max(1, round(im.width * r)), max(1, round(im.height * r))
+    im = im.resize((w, h), Image.LANCZOS)
+    px, py = int(x + (sw - w) / 2), int(cy - h / 2)
+    pg.im.paste(im, (px, py), im)
+    pg.reg(nm, parent, (px, py, px + w, py + h))
+    return True
+
+
+# ---------------------------------------------------------------- 資料
+def load():
+    out = {}
+    with open(CSV, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            y = int(r["year"])
+            if y in (2019, 2020, 2021) and r["med"]:
+                out.setdefault(r["code"], {})[y] = (int(float(r["n"])), float(r["med"]) / 10)
+    return out
+
+
+DATA = load()
+
+
+def sal(c, y):
+    return DATA[c][y][1] if y in DATA.get(c, {}) else None
+
+
+def ppl(c, y):
+    return DATA[c][y][0] if y in DATA.get(c, {}) else None
+
+
+def pct(a, b):
+    p = round((b / a - 1) * 100)
+    return ("+" if p > 0 else "−" if p < 0 else "±") + f"{abs(p)}%", p
+
+
+def by_growth(rows):
+    """依 Y1→Y2 薪資漲幅由高到低。"""
+    return sorted(rows, key=lambda t: (sal(t[0], Y1) is None,
+                                       -(sal(t[0], Y2) / sal(t[0], Y1)) if sal(t[0], Y1) else 0))
+
+
+# ---------------------------------------------------------------- 啞鈴圖（10 列）
+class Dumbbell:
+    PC, NC = 836, 962          # 漲幅欄中心、人數欄中心
+
+    def __init__(self, pg, box, rows, name="啞鈴"):
+        self.pg, self.box, self.rows, self.name = pg, box, rows, name
+        self.fs_name, self.fs_val, self.fs_pct, self.fs_ppl = 30, 30, 36, 30
+        self.slot = (112, 38)
+        self.r = 11
+        self.name_x = X0 + 14 + self.slot[0] + 12
+        self.name_end = self.name_x + max(K.tw(n, self.fs_name, 900) for _, n in rows)
+        vals = [v for c, _ in rows for v in (sal(c, Y1), sal(c, Y2)) if v is not None]
+        self.vmin, self.vmax = min(vals), max(vals)
+        vw = max(K.tw(f"{v:.1f}", self.fs_val, 900) for v in vals)
+        self.plot0 = self.name_end + 14 + vw + 10 + self.r
+        self.pct_txt = {c: (pct(sal(c, Y1), sal(c, Y2)) if sal(c, Y1) else ("未上市", 0)) for c, _ in rows}
+        half = max(K.tw(s, self.fs_pct, 900 if p else 700) for s, p in self.pct_txt.values()) / 2
+        # 右值標籤最右緣 ≤ 漲幅欄最寬字左緣 − MIN_GAP − 4（多留 4px 吸收字形誤差）
+        self.plot1 = self.PC - half - (MIN_GAP + 4) - vw - 10 - self.r
+        self.gaps = []
+
+    def X(self, v):
+        return self.plot0 + (v - self.vmin) / (self.vmax - self.vmin) * (self.plot1 - self.plot0)
+
+    def head(self, y):
+        pg, d = self.pg, self.pg.d
+        x = self.plot0 - 30
+        for k, (yr, col) in enumerate(((Y1, GREY), (Y2, BLUE))):
+            d.ellipse((x, y + 8, x + 28, y + 36), fill=col)
+            pg.reg(f"{self.name}圖例點{k}", self.name, (x, y + 8, x + 28, y + 36))
+            b = K.T(pg, (x + 38, y + 22), str(yr), 30, 700, SUB, f"{self.name}圖例{k}", self.name, "lm", num=0)
+            x = b[2] + 26
+        K.T(pg, (self.PC, y + 22), "薪資", 30, 700, SUB, f"{self.name}欄頭0", self.name, "mm", num=0)
+        K.T(pg, (self.NC, y + 22), "人數", 30, 700, SUB, f"{self.name}欄頭1", self.name, "mm", num=0)
+        return y + 50
+
+    def draw(self):
+        pg, d, r = self.pg, self.pg.d, self.r
+        pg.reg(self.name, "page", self.box)
+        y = self.head(self.box[1])
+        n, g = len(self.rows), 4
+        rh = (self.box[3] - y - g * (n - 1)) / n
+        recs = []
+        for i, (c, cname) in enumerate(self.rows):
+            rb = (X0, y + i * (rh + g), X1, y + i * (rh + g) + rh)
+            rn = f"{self.name}列{i}"
+            d.rounded_rectangle(rb, 14, fill=WHITE, outline=LINE, width=2)
+            pg.reg(rn, self.name, rb)
+            cy = (rb[1] + rb[3]) / 2
+            has_logo = logo_slot(pg, c, X0 + 14, cy, *self.slot, rn, f"{rn}LOGO")
+            K.T(pg, (self.name_x, cy), cname, self.fs_name, 900, INK, f"{rn}名", rn, "lm", num=0)
+            a, b = sal(c, Y1), sal(c, Y2)
+            if a is None:            # 力積電：2019 未上市，只畫 2021 單點
+                xb = self.X(b)
+                d.ellipse((xb - r, cy - r, xb + r, cy + r), fill=BLUE)
+                pg.reg(f"{rn}鈴", rn, (xb - r, cy - r, xb + r, cy + r))
+                rbx = K.T(pg, (xb + r + 10, cy), f"{b:.1f}", self.fs_val, 900, BLUE_D, f"{rn}右值", rn, "lm")
+            else:
+                xa, xb = self.X(a), self.X(b)
+                lx, rx = min(xa, xb), max(xa, xb)
+                d.rounded_rectangle((lx, cy - 5, rx, cy + 5), 5, fill=BAR_MID)
+                d.ellipse((xa - r, cy - r, xa + r, cy + r), fill=GREY)
+                d.ellipse((xb - r, cy - r, xb + r, cy + r), fill=BLUE)
+                pg.reg(f"{rn}鈴", rn, (lx - r, cy - r, rx + r, cy + r))
+                lft, rgt = ((a, SUB, 700), (b, BLUE_D, 900)) if b >= a else ((b, BLUE_D, 900), (a, SUB, 700))
+                K.T(pg, (lx - r - 10, cy), f"{lft[0]:.1f}", self.fs_val, lft[2], lft[1], f"{rn}左值", rn, "rm")
+                rbx = K.T(pg, (rx + r + 10, cy), f"{rgt[0]:.1f}", self.fs_val, rgt[2], rgt[1], f"{rn}右值", rn, "lm")
+            s, p = self.pct_txt[c]
+            if a is None:
+                pbx = K.T(pg, (self.PC, cy), s, 30, 700, SUB, f"{rn}漲", rn, "mm", num=0)
+                K.T(pg, (self.NC, cy), "—", 30, 700, SUB, f"{rn}人", rn, "mm", num=0)
+                s2 = "—"
+            else:
+                pbx = K.T(pg, (self.PC, cy), s, self.fs_pct, 900, BLUE if p > 0 else SUB, f"{rn}漲", rn, "mm")
+                s2, p2 = pct(ppl(c, Y1), ppl(c, Y2))
+                K.T(pg, (self.NC, cy), s2, self.fs_ppl, 700, BLUE_D if p2 > 0 else SUB, f"{rn}人", rn, "mm")
+            gap = pbx[0] - rbx[2]
+            self.gaps.append((cname, gap))
+            if gap < MIN_GAP:
+                raise SystemExit(f"{cname} 數值標籤與漲幅欄只差 {gap}px（< {MIN_GAP}）")
+            src = LOGO_SRC.get(c)
+            recs.append(dict(code=c, name=cname, salary_y1=a and round(a, 1), salary_y2=round(b, 1),
+                             salary_chg=s, people_y1=ppl(c, Y1), people_y2=ppl(c, Y2), people_chg=s2,
+                             label_gap_px=gap,
+                             logo=(str(src.relative_to(K.REPO)) if has_logo else f"無：{NO_LOGO.get(c, '')}")))
+        return recs, min(gp for _, gp in self.gaps)
+
+
+def why_lines(items):
+    """每家拆行：第一行接在「名：」後，超寬就折到第二行（縮排對齊句首）。"""
+    tx = X0 + 60
+    out = []
+    for nm, biz, txt in items:
+        lab = f"{nm}（{biz}）："
+        x_txt = tx + K.tw(lab, WHY_FS, 900) + 2
+        lim = X1 - 28
+        lines, cur = [], ""
+        for ch in txt:
+            if x_txt + K.tw(cur + ch, WHY_FS, 500) > lim:
+                lines.append(cur); cur = ch
+            else:
+                cur += ch
+        lines.append(cur)
+        if len(lines) == 2:     # 折兩行時改在最後一個放得下的「，」後斷行，避免第二行只剩幾個字
+            for k in range(len(txt) - 1, 0, -1):
+                if (txt[k - 1] in "，、" or txt[k] == "→") and x_txt + K.tw(txt[:k], WHY_FS, 500) <= lim \
+                        and x_txt + K.tw(txt[k:], WHY_FS, 500) <= lim:
+                    lines = [txt[:k], txt[k:]]
+                    break
+            else:
+                raise SystemExit(f"找不到「，、→」可斷行處（避免斷在數字或詞中間）：{nm}{txt}")
+        if len(lines) > 2:
+            raise SystemExit(f"原因句超過兩行：{nm}{txt}")
+        out.append((lab, x_txt, lines))
+    return out
+
+
+def why_height(items):
+    return WHY_HEAD + sum(len(l) for _, _, l in why_lines(items)) * WHY_LH + WHY_GAP * (len(items) - 1) + 20
+
+
+def note_box(items):
+    return (X0, K.SAFE_BOTTOM - why_height(items), X1, K.SAFE_BOTTOM)
+
+
+def why_box(pg, items):
+    """最底下的「為什麼漲這麼多」框：原因 → 結果，各家可折兩行。"""
+    NB = note_box(items)
+    x0, y0, x1, y1 = NB
+    pg.d.rounded_rectangle(NB, 24, fill=BLUE_L)
+    pg.reg("原因框", "page", NB)
+    pg.d.rounded_rectangle((x0 + 28, y0 + 22, x0 + 36, y1 - 22), 4, fill=BLUE)
+    pg.reg("原因豎條", "原因框", (x0 + 28, y0 + 22, x0 + 36, y1 - 22))
+    tx = x0 + 60
+    K.T(pg, (tx, y0 + 36), f"{Y1}→{Y2} 為什麼漲？", 34, 900, INK, "原因標", "原因框", "lm", num=0)
+    cy = y0 + WHY_HEAD + WHY_LH / 2
+    for k, (lab, x_txt, lines) in enumerate(why_lines(items)):
+        K.T(pg, (tx, cy), lab, WHY_FS, 900, BLUE_D, f"原因{k}名", "原因框", "lm", num=0)
+        for m, ln in enumerate(lines):
+            e = K.T(pg, (x_txt, cy), ln, WHY_FS, 500, INK, f"原因{k}行{m}", "原因框", "lm")
+            if e[2] > x1 - 20:
+                raise SystemExit(f"原因句超出框：{ln}")
+            cy += WHY_LH
+        cy += WHY_GAP
+
+
+def rank_page(title, rows, key, name):
+    def fx(pg):
+        top = K.page_title(pg, title, f"非主管年薪中位數 {Y1}→{Y2}（萬元）")
+        recs, mg = Dumbbell(pg, (X0, top, X1, note_box(WHY[key])[1] - 24), by_growth(rows), name=name).draw()
+        why_box(pg, WHY[key])
+        return dict(rows=recs, min_label_gap_px=mg, why=WHY[key])
+    return fx
+
+
+def p2_background(pg):
+    top = K.page_title(pg, "2020 疫情來了，發生什麼事？", "封城、遠距、缺晶片，全世界一起搶貨", kicker="先看背景")
+    K.timeline_h(pg, (X0, top, X1, K.BODY_END), [
+        dict(date="2020 初", title="各國封城，\n遠距上班\n上課成常態"),
+        dict(date="2020-04 起", title="台灣 253 天\n無本土病例，\n工廠沒停工"),
+        dict(date="2020 下半年", title="8 吋晶圓\n產能吃緊，\n報價調漲"),
+        dict(date="2021", title="缺晶片\n擴散到汽車"),
+        dict(date="2021 全年", title="台灣出口\n創新高", num="+29.4%", key=True),
+    ])
+    K.conclusion_bar(pg, "需求一次湧進，產能來不及蓋", "訂單為什麼偏偏到台灣？下一頁")
+
+
+def p3_why(pg):
+    top = K.page_title(pg, "訂單為何偏偏到台灣？", "左欄是官方說法，右欄是本站整理，分開看", kicker="為何台灣受惠")
+    K.compare_rows(pg, (X0, top, X1, K.BODY_END), [
+        dict(label="接單", left="財政部：\n防疫得當後，\n台灣獲得轉單",
+             right="2020-04 起 253 天\n無本土病例，工廠\n沒有大規模停工"),
+        dict(label="製程", left="財政部：半導體\n先進製程優勢\n持續發揮",
+             right="代工、封測、IC 設計、\nPCB、組裝同在\n一條鏈，交期短"),
+        dict(label="需求", left="經濟部：美國推\n5G，加上疫情下\n遠距需求",
+             right="出口一半以上\n是電子產品，需求\n直接反映到接單"),
+    ], heads=("官方說法", "本站整理（推論）"))
+    K.conclusion_bar(pg, "多個條件同時成立，不是單一原因", "接著看：四個環節誰的薪水漲最多")
+
+
+def p8_next(pg):
+    K.next_page(pg, EP, "2022 下半年訂單轉冷，", "同年 11 月，誰上線了？", "下一篇 EP3：GPT 問世",
+                cta="追蹤，下一篇接著看", hot="誰上線了")
+
+
+PAGES = [
+    ("2_background.jpg", p2_background, False),
+    ("3_why_taiwan.jpg", p3_why, False),
+    ("4_ic_design.jpg", rank_page("IC 設計前十名薪水", IC10, "ic", "設計"), True),
+    ("5_foundry.jpg", rank_page("晶圓代工前十名薪水", FD10, "fd", "代工"), True),
+    ("6_equipment.jpg", rank_page("台廠設備前十名薪水", EQ10, "eq", "設備"), True),
+    ("7_system.jpg", rank_page("系統廠前十名薪水", SYS10, "sys", "系統"), True),
+    ("8_next.jpg", p8_next, False),
+]
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    import cover_ep2_covid as CV
+    CV.make(OUT / "1_cover.jpg")
+    report = {"1_cover.jpg": "research/cover_ep2_covid.py（EP1 定案 v20 B 版型，換 EP2 鉤子與數字）",
+              "logo_rule": "LOGO 不畫框：白底由外緣轉透明（4919 先裁到內容）、等比放進 112×38 槽、垂直置中",
+              "no_logo": NO_LOGO, "min_label_gap_rule_px": MIN_GAP}
+    paths = [OUT / "1_cover.jpg"]
+    base = K.MAX_NUMS
+    K.TITLE_TOP = 170      # v11 美編必修 2：標題離頁首分隔線 ≥40px
+    for i, (fn, fx, chart) in enumerate(PAGES, start=2):
+        pg = K.new_page(i, TOTAL, ep=EP)
+        K.MAX_NUMS = 80 if chart else base
+        rec = fx(pg)
+        nums, minf = K.save(pg, OUT / fn)
+        K.MAX_NUMS = base
+        report[fn] = dict(overlap=0, numbers=nums, min_font=minf, num_limit=("放寬（啞鈴圖）" if chart else base))
+        if rec:
+            report[fn].update(rec)
+        extra = f"、標籤↔漲幅最小 {rec['min_label_gap_px']:.0f}px" if rec else ""
+        print(f"{fn}：audit 通過（重疊 0）、數字 {nums} 個、最小字 {minf}{extra}")
+        paths.append(OUT / fn)
+    K.contact_sheet(paths, OUT / "contact_sheet.jpg", cols=4)
+    (OUT / "overlap_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
