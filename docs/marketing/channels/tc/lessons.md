@@ -609,3 +609,8 @@
 
 ## 12-11 Andy「記得影片做完 都需要開新子聊天室窗製作 同步進行 別讓我提醒」
 - 避免方法（可檢查）：關閉任一影片室的同一則回覆內必須同時開下一支（video_queue 依序），回報寫「關 X、開 Y」；video_queue 剩 ≤2 支時，主控提前排下一系列題目。
+
+## 12-11 私訊連結短寫法打不開（②精選文章 IC-9／T-2 室查出）
+- 原因：dm_config 回覆文字寫 `#article/tech-ic-mass` 這類短寫法，但網站與會員 Worker 只認完整 id（`site/articles/tech/<日期>-tech-<slug>.json`），短寫法點開是「這篇文章暫時讀不到」；ic_bringup 等已啟用的回覆受影響；downstream 文章未建卻已移出 legal_pending。
+- 已處置：已上線篇（ic_arch～ic_massprod、type_ai）全改完整 id；downstream 放回 legal_pending。
+- 避免方法（可檢查）：`tests/test_tc_dm_links.py`——不在 legal_pending 的私訊連結，對不到 `site/articles/*/<id>.json` 就讓 pytest 紅。私訊連結一律寫完整 id。

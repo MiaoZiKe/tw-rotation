@@ -18,7 +18,7 @@
 1. 新增全文：`site/articles/tech/<id>.json`
 2. 在 `site/articles/tech/index.json` 的 `articles` 陣列最前面加一筆清單項目（給站主在分頁裡看清單用；沒加也能用直接連結打開，只是站主分頁裡看不到）。
 
-`<id>` 規則：只收英數、底線、點、減號，慣例 `YYYY-MM-DD-tech-<影片 slug>`，例如 `2026-11-15-tech-2nm`。直接連結＝`https://liguligu-puipui.com/#article/<id>`。
+`<id>` 規則：只收英數、底線、點、減號，慣例 `YYYY-MM-DD-tech-<影片 slug>`，例如 `2026-11-15-tech-2nm`。直接連結＝`https://liguligu-puipui.com/#article/<id>`。**私訊（dm_config）連結一律寫完整 id，不准寫 `tech-<slug>` 短寫法（站上對不到檔），`tests/test_tc_dm_links.py` 會擋。**
 
 ### 全文 `<id>.json` 欄位（格式同一般精選文章）
 
