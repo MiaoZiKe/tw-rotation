@@ -1,6 +1,6 @@
 """近年台灣科技發展 EP2（疫情 2020→2021）完整貼文。照 EP1 v11 定案方式：
   啞鈴圖前十名（2020→2021 非主管薪資中位數，依漲幅排序）＋具體原因句、有公司就有 LOGO、單純發文。
-  頁序（8 張）：1 封面 → 2 疫情背景時間軸 → 3 為何台灣受惠 → 4～7 四環節前十名 → 8 懸念接 EP3（GPT 問世）。
+  頁序（7 張，同 EP1 格局）：1 封面 → 2 訂單為何湧向台灣 → 3～6 四環節前十名 → 7 懸念接 EP3（GPT 問世）。
   名單沿用 EP1（2019 營收前十），方便兩篇對照。由 inner_v11_ep1.py 複製改期間（Y1=2020、Y2=2021）。
 執行：python3 social/tc/queue/20261209_talent_series/research/inner_ep2_covid.py
 """
@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 SER = HERE.parent
 OUT = K.REPO / "social" / "tc" / "queue" / "20261211_covid_ep2"
 CSV = K.REPO / "docs" / "marketing" / "channels" / "tc" / "data" / "nonmgr_salary_tech_2019_2025.csv"
-TOTAL, EP = 8, 2
+TOTAL, EP = 7, 2
 X0, X1 = K.X0, K.X1
 BAR_MID = (163, 196, 247)
 Y1, Y2 = 2020, 2021             # EP2：疫情期只看 2020→2021
@@ -320,29 +320,36 @@ def rank_page(title, rows, key, name):
     return fx
 
 
-def p2_background(pg):
-    top = K.page_title(pg, "2020 疫情來了，發生什麼事？", "封城、遠距、缺晶片，全世界一起搶貨", kicker="先看背景")
-    K.timeline_h(pg, (X0, top, X1, K.BODY_END), [
-        dict(date="2020 初", title="各國封城，\n遠距上班\n上課成常態"),
-        dict(date="2020-04 起", title="台灣 253 天\n無本土病例，\n工廠沒停工"),
-        dict(date="2020 下半年", title="8 吋晶圓\n產能吃緊，\n報價調漲"),
-        dict(date="2021", title="缺晶片\n擴散到汽車"),
-        dict(date="2021 全年", title="台灣出口\n創新高", num="+29.4%", key=True),
-    ])
-    K.conclusion_bar(pg, "需求一次湧進，產能來不及蓋", "訂單為什麼偏偏到台灣？下一頁")
+def transfer2(pg, box, name="轉單"):
+    """照 EP1 第 2 頁 transfer：左灰卡 → 藍箭頭「訂單」→ 右藍卡；只換字。"""
+    from inner_v3_kit import GREY as G0
+    x0, y0, x1, y1 = box
+    pg.reg(name, "page", box)
+    cw = 360
+    lb, rb = (x0, y0, x0 + cw, y1), (x1 - cw, y0, x1, y1)
+    pg.d.rounded_rectangle(lb, 28, fill=V5.DOWN_BG)
+    pg.reg(f"{name}左", name, lb)
+    pg.d.rounded_rectangle(rb, 28, fill=BLUE)
+    pg.reg(f"{name}右", name, rb)
+    cy = (y0 + y1) / 2
+    for bx, nm, big, small, c1, c2 in ((lb, "左", "各國", "封城停工", G0, SUB),
+                                       (rb, "右", "台灣", "工廠照常出貨", WHITE, WHITE)):
+        mx = (bx[0] + bx[2]) / 2
+        K.T(pg, (mx, cy - 34), big, 96, 900, c1, f"{name}{nm}國", f"{name}{nm}", "mm", num=0)
+        K.T(pg, (mx, cy + 62), small, 36, 700, c2, f"{name}{nm}句", f"{name}{nm}", "mm", num=0)
+    ax0, ax1 = lb[2] + 24, rb[0] - 24
+    K.T(pg, ((ax0 + ax1) / 2, cy - 52), "訂單", 44, 900, BLUE_D, f"{name}箭字", name, "mm", num=0)
+    K.arrow_r(pg, ax0, cy + 10, ax1, 22, 56, BLUE, f"{name}箭", name)
 
 
-def p3_why(pg):
-    top = K.page_title(pg, "訂單為何偏偏到台灣？", "左欄是官方說法，右欄是本站整理，分開看", kicker="為何台灣受惠")
-    K.compare_rows(pg, (X0, top, X1, K.BODY_END), [
-        dict(label="接單", left="財政部：\n防疫得當後，\n台灣獲得轉單",
-             right="2020-04 起 253 天\n無本土病例，工廠\n沒有大規模停工"),
-        dict(label="製程", left="財政部：半導體\n先進製程優勢\n持續發揮",
-             right="代工、封測、IC 設計、\nPCB、組裝同在\n一條鏈，交期短"),
-        dict(label="需求", left="經濟部：美國推\n5G，加上疫情下\n遠距需求",
-             right="出口一半以上\n是電子產品，需求\n直接反映到接單"),
-    ], heads=("官方說法", "本站整理（推論）"))
-    K.conclusion_bar(pg, "多個條件同時成立，不是單一原因", "接著看：四個環節誰的薪水漲最多")
+def p2_shift(pg):
+    top = K.page_title(pg, "訂單為何湧向台灣？", "2020 疫情，各國封城、遠距上班上課")
+    mid = top + 400
+    transfer2(pg, (X0, top, X1, mid))
+    K.stat_cards(pg, (X0, mid + 32, X1, K.BODY_END), [
+        dict(num="+26.3%", label="台灣接到的外銷訂單", note="2021 全年，比 2020 年，創新高", dir="up", hero=True),
+    ], cols=1, name="佐證卡")
+    K.conclusion_bar(pg, "台灣工廠沒停，筆電、晶片訂單湧進來", "8 吋晶圓產能吃緊，晶片開始缺貨漲價")
 
 
 def p8_next(pg):
@@ -351,13 +358,12 @@ def p8_next(pg):
 
 
 PAGES = [
-    ("2_background.jpg", p2_background, False),
-    ("3_why_taiwan.jpg", p3_why, False),
-    ("4_ic_design.jpg", rank_page("IC 設計前十名薪水", IC10, "ic", "設計"), True),
-    ("5_foundry.jpg", rank_page("晶圓代工前十名薪水", FD10, "fd", "代工"), True),
-    ("6_equipment.jpg", rank_page("台廠設備前十名薪水", EQ10, "eq", "設備"), True),
-    ("7_system.jpg", rank_page("系統廠前十名薪水", SYS10, "sys", "系統"), True),
-    ("8_next.jpg", p8_next, False),
+    ("2_shift.jpg", p2_shift, False),
+    ("3_ic_design.jpg", rank_page("IC 設計前十名薪水", IC10, "ic", "設計"), True),
+    ("4_foundry.jpg", rank_page("晶圓代工前十名薪水", FD10, "fd", "代工"), True),
+    ("5_equipment.jpg", rank_page("台廠設備前十名薪水", EQ10, "eq", "設備"), True),
+    ("6_system.jpg", rank_page("系統廠前十名薪水", SYS10, "sys", "系統"), True),
+    ("7_next.jpg", p8_next, False),
 ]
 
 

@@ -3,19 +3,13 @@
  "logo_rule": "LOGO 不畫框：白底由外緣轉透明（4919 先裁到內容）、等比放進 112×38 槽、垂直置中",
  "no_logo": {},
  "min_label_gap_rule_px": 24,
- "2_background.jpg": {
-  "overlap": 0,
-  "numbers": 3,
-  "min_font": 30,
-  "num_limit": 6
- },
- "3_why_taiwan.jpg": {
+ "2_shift.jpg": {
   "overlap": 0,
   "numbers": 2,
   "min_font": 30,
   "num_limit": 6
  },
- "4_ic_design.jpg": {
+ "3_ic_design.jpg": {
   "overlap": 0,
   "numbers": 46,
   "min_font": 30,
@@ -171,7 +165,7 @@
    ]
   ]
  },
- "5_foundry.jpg": {
+ "4_foundry.jpg": {
   "overlap": 0,
   "numbers": 42,
   "min_font": 30,
@@ -317,7 +311,7 @@
    ]
   ]
  },
- "6_equipment.jpg": {
+ "5_equipment.jpg": {
   "overlap": 0,
   "numbers": 41,
   "min_font": 30,
@@ -453,7 +447,7 @@
    ]
   ]
  },
- "7_system.jpg": {
+ "6_system.jpg": {
   "overlap": 0,
   "numbers": 43,
   "min_font": 30,
@@ -599,7 +593,7 @@
    ]
   ]
  },
- "8_next.jpg": {
+ "7_next.jpg": {
   "overlap": 0,
   "numbers": 1,
   "min_font": 30,
