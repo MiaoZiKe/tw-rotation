@@ -1,0 +1,31 @@
+"""EP3 封面：沿用 EP2 定案版型（cover_v16.build_cover，單一大數字卡），只換 EP3 鉤子與數字。
+數字：緯穎（AI 伺服器）非主管全時員工 2,172 → 2,895 人（2022 → 2023，+33%），
+來源 docs/marketing/channels/tc/data/nonmgr_salary_tech_2019_2025.csv（證交所／櫃買非主管薪資公開資料）。
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import cover_v19 as v19
+import cover_v10 as v10
+
+EP3 = (3, "訂單轉冷時，", [("誰還在", False), ("加人搶人？", True)], "GPT 問世 2022-11 起",
+       ("AI 伺服器廠緯穎・非主管員工", "+33%", 150, "2,172 → 2,895 人（2022 → 2023）・證交所公開資料"))
+
+
+def make(out: Path):
+    v19._ensure_fonts()
+    v10.EPS[:] = [EP3 if e[0] == 3 else e for e in v10.EPS]
+    pg = v19.v16.build_cover(3)
+    issues = v19.v16.audit16(pg, 3)
+    pg.save(out)
+    print("封面：緯穎非主管員工 +33%；檢查：", "通過" if not issues else issues)
+    if issues:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    make(Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "_ep3_cover_test.jpg")
