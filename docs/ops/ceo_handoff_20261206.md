@@ -179,3 +179,9 @@ create_session → get_trigger→create_trigger（persistent_session_id 新室�
 - 影片室 3 並行：IC-9 VR3Qdc、T-1 VSTZj5、T-2 VSVCh5（做完才關、超上限只提醒）；②主控第二十三棒 VSuuzr 等三片完成才換棒（Andy 令）。
 - ⑤網站主控第十六棒 VTRMnk 閒置待 /clear。
 - Andy 12-11「我核准的 舊觀聊天室」→ 已查，核准過的聊天室都已封存。
+
+## 12-12 10:40 總主控 VV3ibW（session_018gakVV3ibWPN9LErJVE5NB）交接段（前文約 20 萬，備用）
+- 已完成：12-11 接手、5 主控排程改綁（Token trig_01EDkEpJ／資料監工 trig_01Pp4dy1／備份 trig_0136vJ28／週報 trig_01QFd5bb／Meta 權杖 trig_01NUDCQM）、前棒 VRr5Y2 已封存；三項來源誤報修 2d7662b76、兩站 ✅（12-12 00:06）；12-11 規範備份 A、F-2、H、I-main 上傳。
+- 用量監工排程 trig_014UpLCtfWM12N41D7fWGCpT 已停用（無影片室）；下次開影片室先換新監工棒再 enabled=true。
+- 進行中（12-12 週報）：data-steward 健康週報＋自主優化（worktree）；新提案 P-1212-01～05 已推（79348f431），product-design-lead 補設計評估中。Token 週報：本週約 1168 美元（影片室佔 64%），建議影片室前文 40 萬上限報備、每日快照必寫、收室入帳。
+- 待 Andy：科技-科林私訊規則「套好了」；輪播主題 A／B、EP4 OK；新提案勾選（建議 ≤3 項）。
