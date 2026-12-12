@@ -252,12 +252,13 @@ def sync(p: dict, env: dict, now: datetime, dry_run: bool = False, force: bool =
         bad = spec_errors(probe(video))
         if bad:
             raise FBError("影片不合 FB Reels 規格：" + "；".join(bad))
-        if not p.get("caption"):
+        description = p.get("fb_caption") or p.get("caption")
+        if not description:
             raise FBError("ig.txt 是空的")
         if dry_run:
             log(f"[dry-run] {pid_}：會發 FB Reels 到粉專 {page}（{video.name}，{video.stat().st_size // 1024} KB）；沒有真的發")
             return {}
-        r = post_reel(page, tok, video, p["caption"])
+        r = post_reel(page, tok, video, description)
         log(f"{pid_}：FB Reels {r['state']} {r['permalink']}")
         return {"ids_fb": r["id"], "urls_fb": r["permalink"], "fb_posted_at": now.astimezone(TAIPEI).strftime(
             "%Y-%m-%dT%H:%M+08:00"), "fb_error": ""}

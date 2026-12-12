@@ -168,6 +168,7 @@ def load(d: Path) -> dict:
     p["media"] = (meta.get("media", "") or "image").strip().lower()
     p["video"] = (meta.get("video", "") or "").strip()
     p["caption"] = (d / "ig.txt").read_text(encoding="utf-8").strip() if (d / "ig.txt").is_file() else ""
+    p["fb_caption"] = (d / "fb.txt").read_text(encoding="utf-8").strip() if (d / "fb.txt").is_file() else ""
     p["main"], p["reply"] = ("", "")
     if (d / "threads.txt").is_file():
         try:
