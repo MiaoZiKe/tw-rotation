@@ -68,16 +68,23 @@ def test_券商引述_新聞有但沒目標價是skipped_沒新聞不是():
 
 
 def test_恐慌指數_FinMind回空列表是skipped_回None是error_有列算不出是error():
-    from datetime import date
+    from datetime import date, datetime
     d = date(2026, 11, 6)
-    a = optivx.daily_update(today=d, fetch=lambda s, e: [], last="2026-11-05")
+    # 2026-12-12 修：pre_open(now) 讀真實時鐘，CI 台北 09:00 前跑會把「有列算不出」改判成盤前 skipped，
+    # 測試就紅（12-12 00:48Z、12-11 21:07Z 兩輪 daily collect 都是這個原因）。這裡釘在盤中 10:00，結果不再依賴跑的時間。
+    midday = datetime(2026, 11, 6, 10, 0)
+    a = optivx.daily_update(today=d, fetch=lambda s, e: [], last="2026-11-05", now=midday)
     assert a.empty and a.attrs.get("skipped") and not a.attrs.get("error")
-    b = optivx.daily_update(today=d, fetch=lambda s, e: None, last="2026-11-05")
+    b = optivx.daily_update(today=d, fetch=lambda s, e: None, last="2026-11-05", now=midday)
     assert b.attrs.get("error") and not b.attrs.get("skipped")
     rows = [{"date": "2026-11-06", "option_id": "TXO", "contract_date": "202611", "strike_price": 100,
              "call_put": "call", "settlement_price": 1.0, "trading_session": "position"}]
-    c = optivx.daily_update(today=d, fetch=lambda s, e: rows, last="2026-11-05")
+    c = optivx.daily_update(today=d, fetch=lambda s, e: rows, last="2026-11-05", now=midday)
     assert c.empty and c.attrs.get("error") and not c.attrs.get("skipped")
+    # 盤前同樣的輸入＝skipped（這是刻意的設計，不是失敗），明確釘住兩條分支
+    pre = datetime(2026, 11, 6, 8, 0)
+    p = optivx.daily_update(today=d, fetch=lambda s, e: rows, last="2026-11-05", now=pre)
+    assert p.empty and p.attrs.get("skipped") and not p.attrs.get("error")
 
 
 def test_60分K已在湖裡是skipped(monkeypatch):
