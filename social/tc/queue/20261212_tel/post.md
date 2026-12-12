@@ -9,6 +9,7 @@ video: tech-tel.mp4
 images: cover.jpg
 title: 科技透明圈影片：設備五大-4，東京威力科創（塗佈顯影、爐管）（tech-tel v3）
 hook_type: 問句（接上一支）
+deferred_until: 2026-12-12T18:01+08:00
 ---
 # 頻道②「科技透明圈」：影片「設備五大-4：東京威力科創」
 
