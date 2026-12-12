@@ -1,6 +1,6 @@
 ---
 channel: tc
-status: approved
+status: posted
 scheduled_at: 2026-12-12T12:00+08:00
 weekday: 六
 platforms: ig, threads
@@ -8,6 +8,18 @@ images: 1_cover.jpg, 2_why_ai.jpg, 3_ai.jpg, 4_hiring.jpg, 5_ic_design.jpg, 6_fo
 title: 近年台灣科技發展 EP3：AI 新世代，誰在搶人？
 hook_type: 提問
 dm_keyword:
+urls_ig: https://www.instagram.com/p/Dg1Zp5jjtmX/
+ids_ig: 17923047882463351
+verified_ig: CAROUSEL_ALBUM
+urls_threads: https://www.threads.com/@tech_01010909/post/Dg1Zt8jDh7w
+ids_threads: 17966172584999057
+ids_threads_reply: 18074084744567458
+verified_threads: CAROUSEL_ALBUM
+urls_threads_reply: https://www.threads.com/@tech_01010909/post/Dg1ZwEADkuW
+done: ig, threads
+urls: https://www.instagram.com/p/Dg1Zp5jjtmX/ https://www.threads.com/@tech_01010909/post/Dg1Zt8jDh7w https://www.threads.com/@tech_01010909/post/Dg1ZwEADkuW
+posted_at: 2026-12-12T12:01+08:00
+error: 
 ---
 
 > 草稿：status draft、2099 防誤發。Andy 12-11 退件改版（看法頁拿掉、期間改 2023→2024、補信驊、新增 AI 為何爆發流程頁、統計頁補各環節公司）；Andy 說 OK 才改 approved 排時段（避開當天影片 17:00／18:00）。
