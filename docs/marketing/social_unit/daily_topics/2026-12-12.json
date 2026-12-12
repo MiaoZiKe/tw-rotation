@@ -1,0 +1,482 @@
+{
+  "target_date": "2026-12-12",
+  "data_date": "2026-12-11",
+  "warning": "",
+  "n": 8,
+  "track_a": {
+    "name": "A 總經",
+    "schedule": [
+      {
+        "date_et": "2026-12-10",
+        "tw_time": "12/10 21:30",
+        "kind": "cpi",
+        "title": "美國 CPI 消費者物價",
+        "ref": "",
+        "org": "美國勞工統計局（BLS）",
+        "via": "fred",
+        "phase": "已過公布日",
+        "confidence": "待查證"
+      }
+    ],
+    "news": [
+      {
+        "title": "梁傑財紐約地鐵遇害案持續發酵！川普簽行政命令：未成年重犯加重量刑 開除在校或學校活動中實施暴力犯罪的学生",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6690490",
+        "date": "2026-12-11",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這件事的來龍去脈：背景與時間線",
+          "它對利率、匯率、油價或台股資金流的傳導路徑（描述，不預測）",
+          "過去類似事件發生時市場怎麼反應（歷史對照）"
+        ]
+      },
+      {
+        "title": "AI若崩盤 美元恐比網路泡沫時期跌得更慘！德銀揭3大原因",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6690175",
+        "date": "2026-12-11",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這件事的來龍去脈：背景與時間線",
+          "它對利率、匯率、油價或台股資金流的傳導路徑（描述，不預測）",
+          "過去類似事件發生時市場怎麼反應（歷史對照）"
+        ]
+      },
+      {
+        "title": "星展前三季賺 103 億超車去年！執行總裁陳淑珊喊讓每項任務都有 AI 代理",
+        "source": "technews",
+        "url": "https://finance.technews.tw/2026/12/11/dbs-remit/",
+        "date": "2026-12-11",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這件事的來龍去脈：背景與時間線",
+          "它對利率、匯率、油價或台股資金流的傳導路徑（描述，不預測）",
+          "過去類似事件發生時市場怎麼反應（歷史對照）"
+        ]
+      },
+      {
+        "title": "德州砸近5億美元掃進334根金條 財政主計長直言不信任美元",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6690361",
+        "date": "2026-12-11",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這件事的來龍去脈：背景與時間線",
+          "它對利率、匯率、油價或台股資金流的傳導路徑（描述，不預測）",
+          "過去類似事件發生時市場怎麼反應（歷史對照）"
+        ]
+      },
+      {
+        "title": "中國宣布了！習近平將赴美出席G20峰會",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6690674",
+        "date": "2026-12-11",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這件事的來龍去脈：背景與時間線",
+          "它對利率、匯率、油價或台股資金流的傳導路徑（描述，不預測）",
+          "過去類似事件發生時市場怎麼反應（歷史對照）"
+        ]
+      },
+      {
+        "title": "《紐時》佛里曼：以色列「邪惡政府」下台了",
+        "source": "cnyes",
+        "url": "https://news.cnyes.com/news/id/6690466",
+        "date": "2026-12-11",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這件事的來龍去脈：背景與時間線",
+          "它對利率、匯率、油價或台股資金流的傳導路徑（描述，不預測）",
+          "過去類似事件發生時市場怎麼反應（歷史對照）"
+        ]
+      },
+      {
+        "title": "美伊戰爭傷荷包  Fed 續升息可能雪上加霜",
+        "source": "technews",
+        "url": "https://finance.technews.tw/2026/12/11/us-iran-war-hits-wallets-as-further-fed-rate-hikes-could-worsen-the-pain/",
+        "date": "2026-12-11",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這件事的來龍去脈：背景與時間線",
+          "它對利率、匯率、油價或台股資金流的傳導路徑（描述，不預測）",
+          "過去類似事件發生時市場怎麼反應（歷史對照）"
+        ]
+      },
+      {
+        "title": "黃金今年暴跌 16.4%恐創 13 年最差，WGC：跌勢可能已見底",
+        "source": "technews",
+        "url": "https://technews.tw/2026/12/11/gold-price-2026/",
+        "date": "2026-12-11",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這件事的來龍去脈：背景與時間線",
+          "它對利率、匯率、油價或台股資金流的傳導路徑（描述，不預測）",
+          "過去類似事件發生時市場怎麼反應（歷史對照）"
+        ]
+      }
+    ]
+  },
+  "track_b": {
+    "name": "B 科技",
+    "news": [
+      {
+        "title": "英飛凌拓展 SiC 供應版圖，印度規劃斥資 1.41 億美元建廠",
+        "source": "technews",
+        "url": "https://technews.tw/2026/12/11/infineon-expands-sic-supply-india-141m-factory/",
+        "date": "2026-12-11",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這項技術或產品是什麼（一張圖看懂）",
+          "它在 AI／半導體供應鏈的位置",
+          "台股相關供應鏈介紹（依環節）"
+        ]
+      },
+      {
+        "title": "Garmin 擴張全球生產據點，台灣產值高達九成",
+        "source": "technews",
+        "url": "https://finance.technews.tw/2026/12/11/garmin-playground-2026/",
+        "date": "2026-12-11",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這項技術或產品是什麼（一張圖看懂）",
+          "它在 AI／半導體供應鏈的位置",
+          "台股相關供應鏈介紹（依環節）"
+        ]
+      },
+      {
+        "title": "美封殺中國獲取晶片管道，東南亞資料中心多項建設急喊卡",
+        "source": "technews",
+        "url": "https://technews.tw/2026/12/11/southeast-asia-data-center-stopped/",
+        "date": "2026-12-11",
+        "groups": [
+          "石化與塑膠產業",
+          "銅箔 / 玻纖布 / 樹脂"
+        ],
+        "companies": [
+          {
+            "code": "1303",
+            "name": "南亞"
+          }
+        ],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "為何 AI 伺服器需求強（雲端業者資本支出與模型訓練）",
+          "AI 伺服器供應鏈介紹：哪個零件由誰做",
+          "上下游合作關係：誰供貨給誰",
+          "這個環節目前邁向哪個階段",
+          "台股 AI 伺服器供應鏈介紹（依環節）"
+        ]
+      },
+      {
+        "title": "繼 6 小時蓋車站後再出招，JR 西日本攜手 Serendix 擬推全球首座「3D 列印月台」",
+        "source": "technews",
+        "url": "https://technews.tw/2026/12/11/japanese-rail-company-reveals-3d-printed-earthquake-resistant-railway-platform/",
+        "date": "2026-12-11",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這項技術或產品是什麼（一張圖看懂）",
+          "它在 AI／半導體供應鏈的位置",
+          "台股相關供應鏈介紹（依環節）"
+        ]
+      },
+      {
+        "title": "從晶片盯到光學引擎！三星藉垂直整合要挑戰台積電矽光子領先地位",
+        "source": "technews",
+        "url": "https://finance.technews.tw/2026/12/11/samsung-aims-to-challenge-tsmcs-leading-position-in-silicon-photonics-through-vertical-integration/",
+        "date": "2026-12-11",
+        "groups": [
+          "晶圓代工",
+          "矽光子晶圓代工"
+        ],
+        "companies": [
+          {
+            "code": "2330",
+            "name": "台積電"
+          }
+        ],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "晶圓代工的製程流程怎麼走（從矽晶圓到完成 IC 的主要步驟）",
+          "先進製程為什麼這麼貴、卡在哪裡",
+          "半導體製程流程怎麼走（設計→製造→封裝→測試）",
+          "半導體上下游合作關係：誰供貨給誰",
+          "這個環節目前邁向哪個階段"
+        ]
+      },
+      {
+        "title": "美議員提《TRACE 法案》，擬要求 GitHub、Hugging Face 上傳下載中國 AI 模型須實名登記",
+        "source": "technews",
+        "url": "https://infosecu.technews.tw/2026/12/11/us-bill-targets-anonymous-access-to-foreign-ai-hacking-tools/",
+        "date": "2026-12-11",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這項技術或產品是什麼（一張圖看懂）",
+          "它在 AI／半導體供應鏈的位置",
+          "台股相關供應鏈介紹（依環節）"
+        ]
+      },
+      {
+        "title": "中國企業尋求在美國租用輝達晶片算力，繞開出口管制",
+        "source": "technews",
+        "url": "https://technews.tw/2026/12/11/chinese-companies-seek-legal-access-to-nvidia-computing-power-in-the-us/",
+        "date": "2026-12-11",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這項技術或產品是什麼（一張圖看懂）",
+          "它在 AI／半導體供應鏈的位置",
+          "台股相關供應鏈介紹（依環節）"
+        ]
+      },
+      {
+        "title": "Facebook 前設計師打造 AI 信件軟體 Sunflower，主打「更安靜的收件匣」",
+        "source": "technews",
+        "url": "https://technews.tw/2026/12/11/sunflower-launches-gmail-app-with-10-pro-plan-and-4-2m-raised/",
+        "date": "2026-12-11",
+        "groups": [],
+        "companies": [],
+        "also_reported_by": [],
+        "key_point": "",
+        "confidence": "待查證",
+        "extension_topics": [
+          "這項技術或產品是什麼（一張圖看懂）",
+          "它在 AI／半導體供應鏈的位置",
+          "台股相關供應鏈介紹（依環節）"
+        ]
+      }
+    ],
+    "lectures": [
+      {
+        "date": "2026-12-14",
+        "code": "1220",
+        "name": "台榮",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-14",
+        "code": "2405",
+        "name": "輔信",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-14",
+        "code": "2425",
+        "name": "承啟",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-14",
+        "code": "3149",
+        "name": "正達",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-14",
+        "code": "8488",
+        "name": "吉源-KY",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-14",
+        "code": "9919",
+        "name": "康那香",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-15",
+        "code": "1233",
+        "name": "天仁",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-15",
+        "code": "1234",
+        "name": "黑松",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-15",
+        "code": "6168",
+        "name": "宏齊",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-15",
+        "code": "6201",
+        "name": "亞弘電",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-15",
+        "code": "9955",
+        "name": "佳龍",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-16",
+        "code": "1437",
+        "name": "勤益控",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-16",
+        "code": "1590",
+        "name": "亞德客-KY",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-16",
+        "code": "5706",
+        "name": "鳳凰",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-16",
+        "code": "6128",
+        "name": "上福",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-16",
+        "code": "8429",
+        "name": "金麗-KY",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-17",
+        "code": "1341",
+        "name": "富林-KY",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-17",
+        "code": "2250",
+        "name": "IKKA-KY",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-17",
+        "code": "3296",
+        "name": "勝德",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-17",
+        "code": "3515",
+        "name": "華擎",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-17",
+        "code": "4582",
+        "name": "聚恆-創",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-17",
+        "code": "6215",
+        "name": "和椿",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-17",
+        "code": "9911",
+        "name": "櫻花",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-18",
+        "code": "1315",
+        "name": "達新",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      },
+      {
+        "date": "2026-12-18",
+        "code": "3030",
+        "name": "德律",
+        "note": "公司重大訊息公告（公開資訊觀測站），僅列事實，非推薦",
+        "confidence": "待查證"
+      }
+    ]
+  }
+}
