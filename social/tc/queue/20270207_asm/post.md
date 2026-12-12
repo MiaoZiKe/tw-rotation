@@ -1,16 +1,18 @@
 ---
 channel: tc
-status: draft
+status: approved
 scheduled_at: 2027-02-07T17:00+08:00
 weekday: 日
 platforms: ig, threads
 media: video
 video: tech-asm.mp4
 images: cover.jpg
-title: 科技透明圈影片：設備大廠-6，ASM 先藝科技（原子層沉積）（tech-asm）
+title: 科技透明圈影片：設備大廠-6，ASM 先藝科技（原子層沉積）（tech-asm a1）
 hook_type: 問句（接上集：設備五大）
 ---
 # 頻道②「科技透明圈」：影片「設備大廠-6：ASM（先藝科技，ASM International）」
+
+- 2026-12-12 Andy 在 ASM 製作室親口核准（「帮我放在 GitHub 上面，已经核准了。」）→ status 改 approved。成片：ai-mp4 out-preview/tech-asm/voiced/tech-asm.a1.mp4（A 版片尾＝預告驅動晶片；73.40 秒、1080×1920、30fps、md5 bbc974e39c4108413fda0dee5d6424d1；Actions voiced-preview run 48889062414）。封面取 1.5 秒畫面（大字「還有誰主打原子層？」）。網站 site/media/tech/20270207v_asm/ 為同一支重新壓縮的小檔。
 
 - status 寫 draft，等 Andy 回「核准」才改 approved（不得排程發文）。成片尚未渲染：tech-asm.mp4 與 cover.jpg 還沒放進本資料夾，渲好後放入並跑 `python scripts/tc_article_sync.py` 補文章「看影片」區塊。
 - 排程暫定：2027-02-07（日）17:00（`TZ=Asia/Taipei date -d 2027-02-07 +%A`＝Sunday）。
